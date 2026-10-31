@@ -15,38 +15,57 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+/*
+ * Copyright 2013-2026 consulo.io
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package com.intellij.plugins.haxe.config.sdk;
 
 import consulo.disposer.Disposable;
 import consulo.application.ApplicationManager;
-import consulo.ui.ModalityState;
 import consulo.application.ReadAction;
 import consulo.configurable.ConfigurationException;
 import consulo.content.bundle.AdditionalDataConfigurable;
 import consulo.content.bundle.Sdk;
 import consulo.content.bundle.SdkModificator;
-import consulo.disposer.Disposer;
 import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.config.sdk.ui.HaxeAdditionalConfigurablePanel;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeRuntimeTool;
-import consulo.application.util.concurrent.AppExecutorUtil;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
-import consulo.disposer.Disposer;
+import consulo.application.Application;
+import consulo.application.concurrent.coroutine.DisposableCoroutineScope;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.util.concurrent.coroutine.step.CodeExecution;
+import consulo.ui.UIAction;
+import consulo.ui.Component;
+import consulo.ui.annotation.RequiredUIAccess;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
-  private final HaxeAdditionalConfigurablePanel myHaxeAdditionalConfigurablePanel;
+  // Consulo: the panel needs the UI disposable, so it is created in createUIComponent
+  private @Nullable HaxeAdditionalConfigurablePanel myHaxeAdditionalConfigurablePanel;
+  private @Nullable Disposable myUiDisposable;
   private Sdk mySdk;
-  private Disposable myValidatorsDisposable;
 
   public HaxeAdditionalConfigurable() {
-    myHaxeAdditionalConfigurablePanel = new HaxeAdditionalConfigurablePanel();
   }
 
   @Override
@@ -54,19 +73,18 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
     mySdk = sdk;
   }
 
+  @RequiredUIAccess
   @Override
-  public JComponent createComponent() {
-    // the SDK editor creates the component before reset() fills the fields,
-    // so a stored path that does not resolve warns on open
-    if (myValidatorsDisposable == null) {
-      myValidatorsDisposable = Disposer.newDisposable();
-      myHaxeAdditionalConfigurablePanel.registerValidators(myValidatorsDisposable);
-    }
+  public Component createUIComponent(Disposable parentDisposable) {
+    myUiDisposable = parentDisposable;
+    myHaxeAdditionalConfigurablePanel = new HaxeAdditionalConfigurablePanel(parentDisposable);
     return myHaxeAdditionalConfigurablePanel.getPanel();
   }
 
+  @RequiredUIAccess
   @Override
   public boolean isModified() {
+    if (myHaxeAdditionalConfigurablePanel == null) return false;
     final HaxeSdkData haxeSdkData = getHaxeSdkData();
     return haxeSdkData == null ||
            !myHaxeAdditionalConfigurablePanel.getNekoBinPath().equals(haxeSdkData.getNekoBinPath()) ||
@@ -78,8 +96,10 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
            myHaxeAdditionalConfigurablePanel.getRemoveCompletionDuplicatesFlag() ^ haxeSdkData.getRemoveCompletionDuplicatesFlag();
   }
 
+  @RequiredUIAccess
   @Override
   public void apply() throws ConfigurationException {
+    if (myHaxeAdditionalConfigurablePanel == null) return;
     final HaxeSdkData haxeSdkData = getHaxeSdkData();
     // An SDK entry can lack HaxeSdkData (created by an old plugin version, or a
     // deferred setup write that never ran). Returning here would silently drop
@@ -111,8 +131,10 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
     return mySdk.getSdkAdditionalData() instanceof HaxeSdkData ? (HaxeSdkData)mySdk.getSdkAdditionalData() : null;
   }
 
+  @RequiredUIAccess
   @Override
   public void reset() {
+    if (myHaxeAdditionalConfigurablePanel == null) return;
     updateInheritedDefaults();
 
     final HaxeSdkData haxeSdkData = getHaxeSdkData();
@@ -133,10 +155,9 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
       final boolean bRemoveDuplicates = haxeSdkData.getRemoveCompletionDuplicatesFlag();
       myHaxeAdditionalConfigurablePanel.setRemoveCompletionDuplicatesFlag(bRemoveDuplicates);
     }
-    myHaxeAdditionalConfigurablePanel.getPanel().repaint();
   }
 
-  private static @NonNull String toSystemDependentName(String nekoBinPath) {
+  private static String toSystemDependentName(String nekoBinPath) {
     return FileUtil.toSystemDependentName(nekoBinPath == null ? "" : nekoBinPath);
   }
 
@@ -151,13 +172,22 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
   // or a slow/network PATH freezes the SDK editor on every reset
   private void updateInheritedDefaults() {
     String homePath = mySdk.getHomePath();
-    ReadAction.nonBlocking(() -> computeInheritedDefaults(homePath))
-      .finishOnUiThread(ModalityState.defaultModalityState(), this::applyInheritedDefaults)
-      .submit(AppExecutorUtil.getAppExecutorService());
+    if (myUiDisposable == null) return;
+    // Consulo: background step + UI step instead of ReadAction.nonBlocking
+    DisposableCoroutineScope.launchAsync(
+      Application.get().coroutineContext(),
+      myUiDisposable,
+      () -> Coroutine
+        .first(CodeExecution.<Object, InheritedDefaults>apply(ignored -> computeInheritedDefaults(homePath)))
+        .then(UIAction.<InheritedDefaults, InheritedDefaults>apply(defaults -> {
+          applyInheritedDefaults(defaults);
+          return defaults;
+        }))
+    );
   }
 
   /** What the empty fields inherit: the haxelib bundled in the home, otherwise each runtime's own variables, then the PATH. */
-  @NonNull
+  
   private static InheritedDefaults computeInheritedDefaults(@Nullable String homePath) {
     String bundledHaxelib = homePath != null ? HaxeSdkUtilBase.getHaxelibPathByFolderPath(homePath) : null;
     String haxelib = bundledHaxelib != null ? bundledHaxelib : environmentOrPathDefault(HaxeRuntimeTool.HAXELIB);
@@ -172,15 +202,16 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
     return tool.fromEnvironmentOrPath(HaxeRuntimeTool.PROCESS_ENVIRONMENT);
   }
 
-  private void applyInheritedDefaults(@NonNull InheritedDefaults defaults) {
+  @RequiredUIAccess
+  private void applyInheritedDefaults(InheritedDefaults defaults) {
+    if (myHaxeAdditionalConfigurablePanel == null) return;
     myHaxeAdditionalConfigurablePanel.setInheritedDefaults(defaults.haxelib(), defaults.neko(), defaults.hl(), defaults.node());
   }
 
+  @RequiredUIAccess
   @Override
   public void disposeUIResources() {
-    if (myValidatorsDisposable != null) {
-      Disposer.dispose(myValidatorsDisposable);
-      myValidatorsDisposable = null;
-    }
+    myHaxeAdditionalConfigurablePanel = null;
+    myUiDisposable = null;
   }
 }

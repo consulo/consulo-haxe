@@ -36,9 +36,10 @@ public class NMMLFileType extends XmlLikeFileType {
     super(XMLLanguage.INSTANCE);
   }
 
+  // Consulo: FileType#getId is upstream's (non-localized) file type name
   @Override
-  public LocalizeValue getName() {
-    return HaxeBundle.messageValue("nme.nmml");
+  public String getId() {
+    return "NMML";
   }
 
   @Override

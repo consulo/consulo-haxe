@@ -10,7 +10,6 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.stub.StubElement;
 import consulo.haxe.psi.stub.StubElementFactory;
 import consulo.language.ast.IElementType;
-import org.jspecify.annotations.NonNull;
 
 import java.util.function.BiFunction;
 
@@ -32,7 +31,7 @@ public class HaxeComponentNameStubFactory implements StubElementFactory<HaxeComp
   }
 
   @Override
-  public @NonNull HaxeComponentNameStub createStub(@NonNull HaxeComponentName psi,
+  public HaxeComponentNameStub createStub(HaxeComponentName psi,
                                                    StubElement<? extends PsiElement> parentStub) {
     return new HaxeComponentNameStub(parentStub, myElementType, psi.getName());
   }

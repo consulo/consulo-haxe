@@ -92,6 +92,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.config;
   exports com.intellij.plugins.haxe.config.sdk;
   exports com.intellij.plugins.haxe.config.sdk.impl;
+  exports com.intellij.plugins.haxe.config.sdk.ui;
   exports com.intellij.plugins.haxe.display.client;
   exports com.intellij.plugins.haxe.display.haxe3;
   exports com.intellij.plugins.haxe.display.protocol;

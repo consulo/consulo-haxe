@@ -8,12 +8,11 @@ import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.SyntheticElement;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 import consulo.haxe.java.psi.PsiElementFactory;
 
 public class HaxeUnknownClass extends AbstractHaxePsiClass implements HaxeClass, SyntheticElement {
 
-    private static ASTNode getNode(@NonNull PsiElement context) {
+    private static ASTNode getNode(PsiElement context) {
         ASTNode node = context.getNode();
         if(node != null && context.isPhysical())  return node;
         PsiElementFactory factory = JavaPsiFacade.getInstance(context.getProject()).getElementFactory();

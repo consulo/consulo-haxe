@@ -11,7 +11,6 @@ import consulo.language.psi.stub.StubIndex;
 import consulo.language.psi.stub.StubIndexKey;
 import consulo.language.psi.stub.StringStubIndexExtension;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -53,7 +52,7 @@ public class HaxeClassNameStubIndex extends StringStubIndexExtension<HaxeClass> 
             .toList();
   }
 
-  private static boolean removeNotTargeted(@NonNull HaxeClass haxeClass) {
+  private static boolean removeNotTargeted(HaxeClass haxeClass) {
     PsiFile containingFile = haxeClass.getContainingFile();
     if (HaxeIndexUtil.fileBelongToPlatformSpecificStd(containingFile)) {
       return false;

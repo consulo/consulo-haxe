@@ -8,7 +8,6 @@ import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
 import com.intellij.plugins.haxe.model.*;
 import consulo.index.io.DataIndexer;
 import consulo.language.psi.stub.FileContent;
-import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.List;
@@ -32,7 +31,7 @@ public class HaxeFullyQualifiedNameIndexer implements DataIndexer<String, HaxeCo
     }
 
     @Override
-    public Map<String, HaxeComponentIndexData> map(@NonNull FileContent inputData) {
+    public Map<String, HaxeComponentIndexData> map(FileContent inputData) {
         if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
 
             if(HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {
@@ -94,7 +93,7 @@ public class HaxeFullyQualifiedNameIndexer implements DataIndexer<String, HaxeCo
 
 
 
-    private static @NonNull Map<String, HaxeComponentIndexData> collectAllClassMembers(List<HaxeClassModel> classes) {
+    private static Map<String, HaxeComponentIndexData> collectAllClassMembers(List<HaxeClassModel> classes) {
         final Map<String, HaxeComponentIndexData> result = new HashMap<>();
         for (HaxeClassModel classModel : classes) {
             if (classModel.getName() == null

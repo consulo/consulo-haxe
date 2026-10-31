@@ -15,6 +15,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+/*
+ * Copyright 2013-2026 consulo.io
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.intellij.plugins.haxe.config.sdk;
 
 import consulo.application.ApplicationManager;
@@ -26,8 +42,11 @@ import consulo.content.bundle.SdkAdditionalData;
 import consulo.content.bundle.SdkModel;
 import consulo.content.bundle.SdkModificator;
 import consulo.content.bundle.SdkType;
-import com.intellij.openapi.projectRoots.impl.ProjectJdkImpl;
-import consulo.content.OrderRootType;
+import consulo.application.Application;
+import java.nio.file.Path;
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
 import consulo.util.jdom.JDOMUtil;
 import consulo.application.util.SystemInfo;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -48,22 +67,15 @@ import consulo.content.base.DocumentationOrderRootType;
 @ExtensionImpl
 public class HaxeSdkType extends SdkType {
 
-  public HaxeSdkType() {
-    super(HaxeCommonBundle.message("haxe.sdk.name"));
-  }
+  // Consulo: the id stays "HAXE_SDK" so SDKs configured with the earlier Consulo plugin keep working
+  private static final Set<String> ourAllowedRootTypeIds = Set.of(BinariesOrderRootType.ID, SourcesOrderRootType.ID, DocumentationOrderRootType.ID);
 
-  @Override
-  public Image getIcon() {
-    return icons.HaxeIcons.HAXE_LOGO;
+  public HaxeSdkType() {
+    super("HAXE_SDK", HaxeBundle.messageValue("haxe.sdk.name.presentable"), icons.HaxeIcons.HAXE_LOGO);
   }
 
   public static HaxeSdkType getInstance() {
-    return SdkType.findInstance(HaxeSdkType.class);
-  }
-
-  @Override
-  public LocalizeValue getPresentableName() {
-    return HaxeBundle.messageValue("haxe.sdk.name.presentable");
+    return Application.get().getExtensionPoint(SdkType.class).findExtensionOrFail(HaxeSdkType.class);
   }
 
   @Override
@@ -75,12 +87,13 @@ public class HaxeSdkType extends SdkType {
   public String getVersionString(String sdkHome) {
     if (sdkHome == null) return "(Haxe version not found)";
     final HaxeSdkData haxeSdkData = HaxeSdkUtil.testHaxeSdk(sdkHome);
-    return haxeSdkData != null ? haxeSdkData.getVersion() : super.getVersionString(sdkHome);
+    return haxeSdkData != null ? haxeSdkData.getVersion() : null;
   }
 
   @Override
-  public String suggestHomePath() {
-    return HaxeSdkUtil.suggestHomePath();
+  public Collection<String> suggestHomePaths() {
+    String homePath = HaxeSdkUtil.suggestHomePath();
+    return homePath == null ? List.of() : List.of(homePath);
   }
 
   @Override
@@ -94,8 +107,8 @@ public class HaxeSdkType extends SdkType {
   }
 
   @Override
-  public boolean isRootTypeApplicable(OrderRootType type) {
-    return type == SourcesOrderRootType.ID || type == BinariesOrderRootType.ID || type == DocumentationOrderRootType.ID;
+  public boolean isRootTypeApplicable(String type) {
+    return ourAllowedRootTypeIds.contains(type);
   }
 
   @Override
@@ -124,7 +137,7 @@ public class HaxeSdkType extends SdkType {
   }
 
   @Override
-  public SdkAdditionalData loadAdditionalData(Element additional) {
+  public SdkAdditionalData loadAdditionalData(Sdk currentSdk, Element additional) {
     HaxeSdkData data = XmlSerializer.deserialize(additional, HaxeSdkData.class);
     if (!isWrittenInCurrentFormat(data, additional)) data.markStoredInOldFormat();
     return data;
@@ -142,7 +155,7 @@ public class HaxeSdkType extends SdkType {
   private boolean isWrittenInCurrentFormat(HaxeSdkData data, Element stored) {
     Element current = new Element(stored.getName());
     saveAdditionalData(data, current);
-    return JDOMUtil.write(current).equals(JDOMUtil.write(stored));
+    return JDOMUtil.writeParent(current, "\n").equals(JDOMUtil.writeParent(stored, "\n"));
   }
 
   @Override
@@ -162,7 +175,7 @@ public class HaxeSdkType extends SdkType {
     if(sdkTable.getSdksOfType(this).isEmpty()) {
       String homePath = HaxeSdkUtil.suggestHomePath();
       if(homePath != null) {
-        Sdk sdk = new ProjectJdkImpl(getName(), this, homePath, getVersionString(homePath));
+        Sdk sdk = sdkTable.createSdk(Path.of(homePath), suggestSdkName(null, homePath), this);
         setupSdkPaths(sdk);
         ApplicationManager.getApplication().runWriteAction(() -> sdkTable.addSdk(sdk));
       }

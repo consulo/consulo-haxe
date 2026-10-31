@@ -31,7 +31,6 @@ import consulo.language.ast.IElementType;
 import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
 import consulo.haxe.java.psi.PsiCodeBlock;
@@ -175,7 +174,7 @@ public abstract class HaxeParameterPsiMixinImpl extends HaxeStubBasedNamedCompon
     }
   }
 
-  private @NonNull HaxeModifierList createASTBackedModifierList() {
+  private HaxeModifierList createASTBackedModifierList() {
     HaxeModifierList haxePsiModifierList = new HaxeModifierListImpl(this.getNode());
 
     // Triplicated code! HaxeMethodPsiMixinImpl + HaxeParameterPsiMixinImpl + HaxePsiFieldImpl
@@ -199,7 +198,7 @@ public abstract class HaxeParameterPsiMixinImpl extends HaxeStubBasedNamedCompon
     return haxePsiModifierList;
   }
 
-  private @NonNull HaxeModifierListFromStub createStubBackedModifierList() {
+  private HaxeModifierListFromStub createStubBackedModifierList() {
     HaxeModifierListFromStub list = new HaxeModifierListFromStub(this);
     if (isStatic()) {
       list.addModifier(HaxePsiModifier.STATIC);

@@ -16,7 +16,6 @@ import consulo.language.psi.stub.StubOutputStream;
 import consulo.language.psi.stub.StubSerializer;
 import consulo.language.ast.IElementType;
 import consulo.index.io.StringRef;
-import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
 
@@ -75,7 +74,7 @@ public class HaxeFieldStubSerializer implements StubSerializer<HaxeFieldStub> {
     }
   }
 
-  private static void addToFqn(IndexSink sink, @NonNull HaxeFieldStub stub) {
+  private static void addToFqn(IndexSink sink, HaxeFieldStub stub) {
     HaxeBaseMemberModel model = stub.getPsi().getModel();
     if(model != null) {
       FullyQualifiedInfo qualifiedInfo = model.getQualifiedInfo();

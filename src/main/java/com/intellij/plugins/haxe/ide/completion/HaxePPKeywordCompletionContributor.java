@@ -10,7 +10,6 @@ import consulo.language.pattern.StandardPatterns;
 import com.intellij.plugins.haxe.lang.psi.*;
 import consulo.language.psi.PsiElement;
 import consulo.language.util.ProcessingContext;
-import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
@@ -65,7 +64,7 @@ public class HaxePPKeywordCompletionContributor extends CompletionContributor {
     }
   }
 
-  private static @NonNull String createLookupString(PsiElement position) {
+  private static String createLookupString(PsiElement position) {
     return "#" + position.getText().replace(DUMMY_IDENTIFIER_TRIMMED, "");
   }
 

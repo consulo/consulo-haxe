@@ -37,7 +37,6 @@ import com.intellij.plugins.haxe.hxml.psi.HXMLValue;
 import consulo.language.psi.PsiElement;
 import consulo.language.util.ProcessingContext;
 import lombok.CustomLog;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Comparator;
 import java.util.List;
@@ -178,7 +177,7 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
     };
   }
 
-  private static @NonNull CompletionResultSet reverseSort(@NonNull CompletionResultSet result) {
+  private static CompletionResultSet reverseSort(CompletionResultSet result) {
     LookupElementWeigher lookupElementWeigher = new LookupElementWeigher("ReverseHaxelibVersionWeigher", true, false) {
       @Override
       public Comparable weigh(LookupElement element) {

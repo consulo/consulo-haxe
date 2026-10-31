@@ -11,7 +11,6 @@ import com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.psi.PsiElement;
-import org.jspecify.annotations.NonNull;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.XML_SUB_TAG_START;
 
@@ -33,7 +32,7 @@ public class HaxeXmlFastColorAnnotator implements Annotator, DumbAware {
     }
 
 
-    static boolean isEndOfTag(@NonNull PsiElement element) {
+    static boolean isEndOfTag(PsiElement element) {
         if (element.getParent() instanceof HaxeXmlLiteralExpression xmlExpression) {
             if(element.textMatches(">")) {
                 PsiElement next = UsefulPsiTreeUtil.getNextSiblingSkipWhiteSpacesAndComments(element);

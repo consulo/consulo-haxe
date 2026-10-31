@@ -56,7 +56,6 @@ import consulo.util.collection.ContainerUtil;
 import lombok.CustomLog;
 
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
@@ -524,7 +523,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     PsiElementFactory factory = JavaPsiFacade.getInstance(getProject()).getElementFactory();
     return factory.createType(referenceExpression);
   }
-  @NonNull
+  
   private PsiClassType getPsiImmediateClassType(PsiClass psiClass) {
     return new PsiImmediateClassType(psiClass, new EmptySubstitutor());
   }

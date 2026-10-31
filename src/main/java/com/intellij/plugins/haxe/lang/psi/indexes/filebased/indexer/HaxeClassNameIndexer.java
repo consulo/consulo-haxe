@@ -13,7 +13,6 @@ import com.intellij.plugins.haxe.model.HaxeModuleModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.index.io.DataIndexer;
 import consulo.language.psi.stub.FileContent;
-import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.List;
@@ -24,7 +23,7 @@ import static com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexDataUtil
 public class HaxeClassNameIndexer implements DataIndexer<String, HaxeComponentIndexData, FileContent> {
 
     @Override
-    public Map<String, HaxeComponentIndexData> map(@NonNull FileContent inputData) {
+    public Map<String, HaxeComponentIndexData> map(FileContent inputData) {
         if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
 
             if(HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {

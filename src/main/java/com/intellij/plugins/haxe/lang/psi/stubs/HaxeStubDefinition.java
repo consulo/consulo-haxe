@@ -10,7 +10,6 @@ import consulo.language.psi.stub.DefaultStubBuilder;
 import consulo.haxe.psi.stub.LanguageStubDefinition;
 import consulo.language.psi.stub.PsiFileStub;
 import consulo.language.ast.IElementType;
-import org.jspecify.annotations.NonNull;
 
 
 import static com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubFilterUtil.docsConditionalOrSpacing;
@@ -19,7 +18,7 @@ import static com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubFilterUtil.isElem
 public class HaxeStubDefinition  implements LanguageStubDefinition {
 
     @Override
-    public boolean shouldBuildStubFor(@NonNull VirtualFile file) {
+    public boolean shouldBuildStubFor(VirtualFile file) {
         // NOTE:
         // We have to skip anything that is part of Conditional compilation as different projects may have
         // different flags enabled resulting in different stub trees, and since intellij currently only supports
@@ -40,7 +39,7 @@ public class HaxeStubDefinition  implements LanguageStubDefinition {
     }
 
     @Override
-    public @NonNull StubBuilder getBuilder() {
+    public StubBuilder getBuilder() {
         return new DefaultStubBuilder() {
             @Override
             protected PsiFileStub<?> createStubForFile(PsiFile file) {

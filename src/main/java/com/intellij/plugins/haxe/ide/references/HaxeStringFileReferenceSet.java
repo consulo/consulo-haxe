@@ -40,7 +40,7 @@ class HaxeStringFileReferenceSet extends FileReferenceSet {
     PsiDirectory containingDir = file.getParent();
     if (containingDir != null) contexts.add(containingDir);
 
-    VirtualFile projectDir = file.getProject(.getBaseDir());
+    VirtualFile projectDir = file.getProject().getBaseDir();
     PsiDirectory projectRoot = projectDir != null ? file.getManager().findDirectory(projectDir) : null;
     if (projectRoot != null && !projectRoot.equals(containingDir)) contexts.add(projectRoot);
     return contexts;

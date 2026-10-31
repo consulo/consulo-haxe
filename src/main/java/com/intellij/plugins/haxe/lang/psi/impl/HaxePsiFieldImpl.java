@@ -37,7 +37,6 @@ import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
 
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.OPTIONAL;
 import consulo.haxe.java.psi.PsiClass;
@@ -254,7 +253,7 @@ public abstract class HaxePsiFieldImpl extends HaxeStubBasedNamedComponent<HaxeF
     return this.getModifierList().hasModifierProperty(name);
   }
 
-  private @NonNull HaxeModifierList createASTBackedModifierList() {
+  private HaxeModifierList createASTBackedModifierList() {
     HaxeModifierList list = super.getModifierList();
 
     if (null == list) {
@@ -289,7 +288,7 @@ public abstract class HaxePsiFieldImpl extends HaxeStubBasedNamedComponent<HaxeF
     return this instanceof HaxeLocalVarDeclaration || this instanceof HaxeSwitchCaseCapture;
   }
 
-  private @NonNull HaxeModifierListFromStub createStubBackedModifierList(HaxeFieldStub stub) {
+  private HaxeModifierListFromStub createStubBackedModifierList(HaxeFieldStub stub) {
     HaxeModifierListFromStub list = new HaxeModifierListFromStub(this);
     if (stub.isStatic()) {
       list.addModifier(HaxePsiModifier.STATIC);

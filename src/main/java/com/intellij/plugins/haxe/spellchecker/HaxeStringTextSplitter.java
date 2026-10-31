@@ -6,7 +6,6 @@ import com.intellij.spellchecker.inspections.PlainTextSplitter;
 import consulo.ide.impl.idea.util.Consumer;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
@@ -28,7 +27,7 @@ public class HaxeStringTextSplitter extends PlainTextSplitter {
         super.split(TextWithoutTemplate, range, consumer);
     }
 
-    private @NonNull String getTextWithoutTemplate(String text, Pattern templatePattern) {
+    private String getTextWithoutTemplate(String text, Pattern templatePattern) {
         Matcher matcher = templatePattern.matcher(text);
         return matcher.replaceAll(this::spaceFill);
     }

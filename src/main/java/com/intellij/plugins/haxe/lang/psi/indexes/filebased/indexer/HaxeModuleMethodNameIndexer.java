@@ -9,7 +9,6 @@ import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.index.io.DataIndexer;
 import consulo.language.psi.stub.FileContent;
-import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.List;
@@ -20,7 +19,7 @@ import static com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexDataUtil
 public class HaxeModuleMethodNameIndexer implements DataIndexer<String, HaxeComponentIndexData, FileContent> {
 
     @Override
-    public Map<String, HaxeComponentIndexData> map(@NonNull FileContent inputData) {
+    public Map<String, HaxeComponentIndexData> map(FileContent inputData) {
         if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
 
             if (HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {
@@ -40,7 +39,7 @@ public class HaxeModuleMethodNameIndexer implements DataIndexer<String, HaxeComp
         return Map.of();
     }
 
-    private static @NonNull Map<String, HaxeComponentIndexData> collectModuleMethods(HaxeModuleModel model) {
+    private static Map<String, HaxeComponentIndexData> collectModuleMethods(HaxeModuleModel model) {
         final Map<String, HaxeComponentIndexData> result = new HashMap<>();
         List<HaxeNamedComponent> namedComponents = model.getAllHaxeNamedComponents(HaxeComponentType.METHOD);
         for (HaxeNamedComponent component : namedComponents) {

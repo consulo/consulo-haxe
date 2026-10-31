@@ -33,7 +33,6 @@ import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -77,7 +76,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     return null;
   }
 
-  private static @org.jspecify.annotations.Nullable PsiElement findArgumentClosestToCaret(@NonNull UpdateParameterInfoContext context) {
+  private static @org.jspecify.annotations.Nullable PsiElement findArgumentClosestToCaret(UpdateParameterInfoContext context) {
     PsiElement caretElement = context.getFile().findElementAt(context.getEditor().getCaretModel().getOffset());
     // null at end of file; the sibling skips null at an argument list's edges
     if (caretElement == null) return null;

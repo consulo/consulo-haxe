@@ -18,7 +18,6 @@ import consulo.application.util.CachedValuesManager;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.util.collection.ContainerUtil;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
@@ -90,7 +89,7 @@ public class HaxeNamedSubComponentUtil {
         });
     }
 
-    private static @NonNull List<HaxeNamedComponent> getComponentsFromStub(HaxeModuleStub stub) {
+    private static List<HaxeNamedComponent> getComponentsFromStub(HaxeModuleStub stub) {
         List<HaxeNamedComponent> list = new ArrayList<>();
         for (StubElement<?> element : stub.getChildrenStubs()) {
             if(!(element instanceof HaxeEmptyContainerStub)) {

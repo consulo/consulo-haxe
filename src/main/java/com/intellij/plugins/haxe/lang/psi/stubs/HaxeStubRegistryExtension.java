@@ -7,14 +7,13 @@ import com.intellij.plugins.haxe.lang.psi.stubs.serializers.*;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import consulo.haxe.psi.stub.StubRegistry;
 import consulo.haxe.psi.stub.StubRegistryExtension;
-import org.jspecify.annotations.NonNull;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 
 
 public class HaxeStubRegistryExtension implements StubRegistryExtension {
     @Override
-    public void register(@NonNull StubRegistry stubRegistry) {
+    public void register(StubRegistry stubRegistry) {
 
         //TODO clean up, no need for element type here
         stubRegistry.registerStubSerializer(HaxeTokenTypeSets.HAXE_FILE, new HaxeFileStubSerializer());
@@ -97,7 +96,7 @@ public class HaxeStubRegistryExtension implements StubRegistryExtension {
         stubRegistry.registerStubFactory(ABSTRACT_FROM_TYPE, new HaxeContainerStubFactory<>((HaxeElementType)ABSTRACT_FROM_TYPE, HaxeAbstractFromTypeImpl::new));
     }
 
-    private static void registerHaxeImportTypes(@NonNull StubRegistry stubRegistry) {
+    private static void registerHaxeImportTypes(StubRegistry stubRegistry) {
         stubRegistry.registerStubSerializer(PACKAGE_STATEMENT, new HaxePackageStubSerializer(PACKAGE_STATEMENT));
         stubRegistry.registerStubFactory(PACKAGE_STATEMENT, new HaxePackageStubFactory((HaxeElementType)PACKAGE_STATEMENT));
         stubRegistry.registerStubSerializer(IMPORT_STATEMENT, new HaxeImportStubSerializer(IMPORT_STATEMENT));
@@ -106,7 +105,7 @@ public class HaxeStubRegistryExtension implements StubRegistryExtension {
         stubRegistry.registerStubFactory(USING_STATEMENT, new HaxeUsingStubFactory((HaxeElementType)USING_STATEMENT));
     }
 
-    private static void registerHaxeFieldTypes(@NonNull StubRegistry stubRegistry) {
+    private static void registerHaxeFieldTypes(StubRegistry stubRegistry) {
         stubRegistry.registerStubSerializer(FIELD_DECLARATION, new HaxeFieldStubSerializer(FIELD_DECLARATION));
         stubRegistry.registerStubFactory(FIELD_DECLARATION, new HaxeFieldStubFactory((HaxeElementType)FIELD_DECLARATION, HaxeFieldDeclarationImpl::new));
 
@@ -123,7 +122,7 @@ public class HaxeStubRegistryExtension implements StubRegistryExtension {
         stubRegistry.registerStubFactory(ANONYMOUS_TYPE_FIELD, new HaxeFieldStubFactory((HaxeElementType)ANONYMOUS_TYPE_FIELD, HaxeAnonymousTypeFieldImpl::new));
     }
 
-    private static void registerHaxeMethodTypes(@NonNull StubRegistry stubRegistry) {
+    private static void registerHaxeMethodTypes(StubRegistry stubRegistry) {
         stubRegistry.registerStubSerializer(METHOD_DECLARATION, new HaxeMethodStubSerializer(METHOD_DECLARATION));
         stubRegistry.registerStubFactory(METHOD_DECLARATION, new HaxeMethodStubFactory((HaxeElementType)METHOD_DECLARATION, HaxeMethodDeclarationImpl::new));
 
@@ -137,7 +136,7 @@ public class HaxeStubRegistryExtension implements StubRegistryExtension {
         stubRegistry.registerStubFactory(MODULE_METHOD_DECLARATION, new HaxeMethodStubFactory((HaxeElementType)MODULE_METHOD_DECLARATION, HaxeModuleMethodDeclarationImpl::new));
     }
 
-    private static void registerHaxeClassTypes(@NonNull StubRegistry stubRegistry) {
+    private static void registerHaxeClassTypes(StubRegistry stubRegistry) {
         stubRegistry.registerStubSerializer(CLASS_DECLARATION, new HaxeClassStubSerializer(CLASS_DECLARATION));
         stubRegistry.registerStubFactory(CLASS_DECLARATION, new HaxeClassStubFactory((HaxeElementType)CLASS_DECLARATION, HaxeClassDeclarationImpl::new));
 

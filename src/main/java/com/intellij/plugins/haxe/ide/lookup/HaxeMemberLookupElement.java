@@ -32,7 +32,6 @@ import com.intellij.plugins.haxe.util.HaxePresentableUtil;
 import icons.HaxeIcons;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -193,7 +192,7 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
    * It will call this method a second time once the expensive calculations are done.
    */
   @Override
-  public void renderElement(@NonNull LookupElementPresentation presentation) {
+  public void renderElement(LookupElementPresentation presentation) {
     if (presentableText == null) {
       calculateBasePresentation();
     }

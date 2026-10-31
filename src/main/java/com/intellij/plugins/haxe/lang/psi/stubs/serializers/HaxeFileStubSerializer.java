@@ -9,7 +9,6 @@ import consulo.language.psi.stub.StubInputStream;
 import consulo.language.psi.stub.StubOutputStream;
 import consulo.language.psi.stub.StubSerializer;
 import consulo.index.io.StringRef;
-import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
 
@@ -32,7 +31,7 @@ public class HaxeFileStubSerializer implements StubSerializer<HaxeFileStub> {
   }
 
   @Override
-  public void indexStub(@NonNull HaxeFileStub stub, IndexSink sink) {
+  public void indexStub(HaxeFileStub stub, IndexSink sink) {
     if (HaxeFile.isImportHx(stub.getFileName())) {
       sink.occurrence(HaxeImportHxStubIndex.KEY, stub.getPackageName());
     }

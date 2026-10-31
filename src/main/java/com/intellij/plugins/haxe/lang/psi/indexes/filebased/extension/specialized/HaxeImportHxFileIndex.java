@@ -20,7 +20,6 @@ import consulo.index.io.EnumeratorStringDescriptor;
 import consulo.index.io.KeyDescriptor;
 import consulo.index.io.VoidDataExternalizer;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 import consulo.annotation.component.ExtensionImpl;
@@ -61,7 +60,7 @@ public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void>
     public DataIndexer<String, Void, FileContent> getIndexer() {
         return new DataIndexer<String, Void, FileContent>() {
             @Override
-            public Map<String, Void> map(@NonNull FileContent inputData) {
+            public Map<String, Void> map(FileContent inputData) {
                 if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
                     if (HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {
                         return Map.of();

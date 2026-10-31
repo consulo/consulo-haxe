@@ -5,17 +5,15 @@ import consulo.ui.ModalityState;
 import consulo.application.WriteAction;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import com.intellij.openapi.startup.ProjectActivity;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import consulo.util.collection.ContainerUtil;
-import kotlin.Unit;
-import kotlin.coroutines.Continuation;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
-import consulo.util.concurrent.coroutine.Continuation;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.content.bundle.SdkTable;
+import consulo.project.startup.PostStartupActivity;
+import consulo.ui.UIAccess;
 
 /**
  * Rewrites Haxe SDK entries stored by an older plugin version in the current
@@ -23,15 +21,13 @@ import consulo.content.bundle.SdkTable;
  * mismatch" error on every save.
  */
 @ExtensionImpl
-public class HaxeSdkFormatUpgrade implements ProjectActivity {
+public class HaxeSdkFormatUpgrade implements PostStartupActivity {
 
-  @Nullable
   @Override
-  public Object execute(Project project, Continuation<? super Unit> continuation) {
+  public void runActivity(Project project, UIAccess uiAccess) {
     if (!HaxeReadActions.compute(HaxeSdkFormatUpgrade::sdksInOldFormat).isEmpty()) {
       ApplicationManager.getApplication().invokeLater(HaxeSdkFormatUpgrade::rewriteSdksInOldFormat, ModalityState.nonModal());
     }
-    return null;
   }
 
   /** Commits every Haxe SDK still stored in an older format; the commit writes the current one. */

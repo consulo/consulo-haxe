@@ -20,11 +20,11 @@ package com.intellij.plugins.haxe.buildsystem.hxml;
 import consulo.language.file.LanguageFileType;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
 import java.nio.charset.StandardCharsets;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 public class HXMLFileType extends LanguageFileType {
 
@@ -36,12 +36,14 @@ public class HXMLFileType extends LanguageFileType {
     super(HXMLLanguage.INSTANCE);
   }
 
-  public String getName() {
-    return HaxeBundle.message("hxml.file.type.name");
+  // Consulo: FileType#getId is upstream's (non-localized) file type name
+  @Override
+  public String getId() {
+    return "HXML";
   }
 
-  public String getDescription() {
-    return HaxeBundle.message("hxml.file.type.description");
+  public LocalizeValue getDescription() {
+    return HaxeBundle.messageValue("hxml.file.type.description");
   }
 
   public String getDefaultExtension() {
@@ -53,7 +55,7 @@ public class HXMLFileType extends LanguageFileType {
   }
 
   @Override
-  public String getCharset(VirtualFile file, byte @NonNull [] content) {
+  public String getCharset(VirtualFile file, byte [] content) {
     return StandardCharsets.UTF_8.name();
   }
 }

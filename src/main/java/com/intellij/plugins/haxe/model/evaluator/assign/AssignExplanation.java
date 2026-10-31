@@ -4,7 +4,6 @@ import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.language.psi.PsiElement;
 import lombok.Getter;
-import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -60,7 +59,7 @@ public class AssignExplanation {
                 .collect(Collectors.joining(", "));
     }
 
-    private @NonNull String buildIncompatibleTypeMessage(Map.Entry<String, String> entry) {
+    private String buildIncompatibleTypeMessage(Map.Entry<String, String> entry) {
         return HaxeBundle.message("haxe.semantic.incompatible.type.have.wants", entry.getKey(), entry.getValue());
     }
 

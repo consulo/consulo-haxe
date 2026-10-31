@@ -17,9 +17,10 @@ public class HaxelibJsonFileType extends JsonFileType {
     super(JsonLanguage.INSTANCE);
   }
 
+  // Consulo: FileType#getId is upstream's (non-localized) file type name
   @Override
-  public LocalizeValue getName() {
-    return HaxeBundle.messageValue("haxelib.project.file.name");
+  public String getId() {
+    return "Haxelib.json";
   }
 
   @Override

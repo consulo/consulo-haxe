@@ -6,11 +6,10 @@ import com.intellij.spellchecker.inspections.PlainTextSplitter;
 import com.intellij.spellchecker.inspections.WordSplitter;
 import consulo.language.spellcheker.tokenizer.EscapeSequenceTokenizer;
 import consulo.language.spellcheker.tokenizer.TokenConsumer;
-import org.jspecify.annotations.NonNull;
 
 public class HaxeStringLiteralTokenizer extends EscapeSequenceTokenizer<HaxeStringLiteralExpression> {
     @Override
-    public void tokenize(@NonNull HaxeStringLiteralExpression element, TokenConsumer consumer) {
+    public void tokenize(HaxeStringLiteralExpression element, TokenConsumer consumer) {
         if (HaxeStringTemplateUtils.isStringWithtemplates(element)) {
             consumer.consumeToken(element, HaxeStringTextSplitter.getInstance());
         } else {

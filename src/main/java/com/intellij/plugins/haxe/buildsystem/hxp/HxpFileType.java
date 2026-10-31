@@ -5,7 +5,6 @@ import consulo.language.file.LanguageFileType;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
 import java.nio.charset.StandardCharsets;
@@ -28,9 +27,10 @@ public final class HxpFileType extends LanguageFileType {
     super(HaxeLanguage.INSTANCE, true);
   }
 
+  // Consulo: FileType#getId is upstream's (non-localized) file type name
   @Override
-  public LocalizeValue getName() {
-    return LocalizeValue.of("HXP");
+  public String getId() {
+    return "HXP";
   }
 
   @Override
@@ -56,7 +56,7 @@ public final class HxpFileType extends LanguageFileType {
   }
 
   @Override
-  public String getCharset(VirtualFile file, byte @NonNull [] content) {
+  public String getCharset(VirtualFile file, byte [] content) {
     return StandardCharsets.UTF_8.name();
   }
 }

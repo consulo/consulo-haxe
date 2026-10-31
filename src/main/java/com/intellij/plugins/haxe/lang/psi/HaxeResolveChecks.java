@@ -34,7 +34,6 @@ import consulo.language.psi.resolve.ResolveState;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
@@ -2944,7 +2943,7 @@ public final class HaxeResolveChecks {
 
 
 
-  private static @NonNull List<HaxeFakePsiElement> getOrCreateFakeForBind(HaxeReference reference, HaxeIdentifier haxeIdentifier, HaxeNamedComponent namedComponent) {
+  private static List<HaxeFakePsiElement> getOrCreateFakeForBind(HaxeReference reference, HaxeIdentifier haxeIdentifier, HaxeNamedComponent namedComponent) {
     synchronized (reference) {
       HaxeFakePsiElement fakePsi = reference.getUserData(FAKE_PSI_KEY);
       if (fakePsi != null) {

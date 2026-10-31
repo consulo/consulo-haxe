@@ -10,7 +10,6 @@ import consulo.haxe.psi.stub.EmptyStubSerializer;
 import consulo.language.psi.stub.IndexSink;
 import consulo.language.psi.stub.StubElement;
 import consulo.language.ast.IElementType;
-import org.jspecify.annotations.NonNull;
 
 public class HaxeModuleStubSerializer implements EmptyStubSerializer<HaxeModuleStub> {
 
@@ -26,7 +25,7 @@ public class HaxeModuleStubSerializer implements EmptyStubSerializer<HaxeModuleS
   }
 
   @Override
-  public @NonNull HaxeModuleStub instantiate(StubElement<?> element) {
+  public HaxeModuleStub instantiate(StubElement<?> element) {
     return new HaxeModuleStub(element, myElementType);
   }
 

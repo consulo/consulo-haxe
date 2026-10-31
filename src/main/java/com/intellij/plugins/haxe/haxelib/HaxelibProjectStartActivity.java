@@ -4,26 +4,22 @@ import consulo.application.ApplicationManager;
 import consulo.application.ReadAction;
 import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
-import com.intellij.openapi.startup.ProjectActivity;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
-import kotlin.Unit;
-import kotlin.coroutines.Continuation;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
-import consulo.util.concurrent.coroutine.Continuation;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.project.startup.PostStartupActivity;
+import consulo.ui.UIAccess;
 @CustomLog
 @ExtensionImpl
-public class HaxelibProjectStartActivity implements ProjectActivity {
-  @Nullable
+public class HaxelibProjectStartActivity implements PostStartupActivity {
   @Override
-  public Object execute(Project project, Continuation<? super Unit> continuation) {
+  public void runActivity(Project project, UIAccess uiAccess) {
     if (log.isDebugEnabled()) log.debug("Project opened event  for " + project);
 
     if (!ApplicationManager.getApplication().isUnitTestMode() && hasLegacyHaxeModules(project)) {
       HaxelibProjectUpdater.getInstance().openProject(project);
     }
-    return null;
   }
 
   /**
@@ -33,6 +29,6 @@ public class HaxelibProjectStartActivity implements ProjectActivity {
    * tracking.
    */
   static boolean hasLegacyHaxeModules(Project project) {
-    return !ReadAction.computeBlocking(() -> HaxeModuleType.getHaxeModules(project)).isEmpty();
+    return !ReadAction.compute(() -> HaxeModuleType.getHaxeModules(project)).isEmpty();
   }
 }

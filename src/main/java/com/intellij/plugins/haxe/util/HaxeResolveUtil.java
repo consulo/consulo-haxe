@@ -57,7 +57,6 @@ import consulo.util.io.PathUtil;
 import consulo.util.collection.ContainerUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
@@ -1680,7 +1679,7 @@ public class HaxeResolveUtil {
   }
 
 
-  public static String getReferenceTextFromStubOrPsi(@NonNull HaxeReference reference) {
+  public static String getReferenceTextFromStubOrPsi(HaxeReference reference) {
     if(reference instanceof HaxeReferenceImpl haxeReference) {
       HaxeReferenceExpressionStub stub = haxeReference.getStub();
       if(stub != null) {

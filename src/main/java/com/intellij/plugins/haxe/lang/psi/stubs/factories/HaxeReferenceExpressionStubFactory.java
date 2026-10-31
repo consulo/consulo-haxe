@@ -9,7 +9,6 @@ import consulo.language.psi.stub.StubElement;
 import consulo.haxe.psi.stub.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import consulo.language.ast.IElementType;
-import org.jspecify.annotations.NonNull;
 
 import java.util.function.BiFunction;
 
@@ -32,7 +31,7 @@ public class HaxeReferenceExpressionStubFactory implements StubElementFactory<Ha
   }
 
   @Override
-  public @NonNull HaxeReferenceExpressionStub createStub(@NonNull HaxeReferenceExpression psi,
+  public HaxeReferenceExpressionStub createStub(HaxeReferenceExpression psi,
                                                          StubElement<? extends PsiElement> parentStub) {
     return new HaxeReferenceExpressionStub(parentStub, myElementType, psi.getText());
   }

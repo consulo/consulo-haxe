@@ -19,11 +19,11 @@ package com.intellij.plugins.haxe;
 
 import consulo.language.file.LanguageFileType;
 import consulo.virtualFileSystem.VirtualFile;
-import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
 import java.nio.charset.StandardCharsets;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 public class HaxeFileType extends LanguageFileType {
   public static final HaxeFileType INSTANCE = new HaxeFileType();
@@ -34,12 +34,14 @@ public class HaxeFileType extends LanguageFileType {
     super(HaxeLanguage.INSTANCE);
   }
 
-  public String getName() {
-    return HaxeBundle.message("haxe.file.type.name");
+  // Consulo: FileType#getId is upstream's (non-localized) file type name
+  @Override
+  public String getId() {
+    return "Haxe";
   }
 
-  public String getDescription() {
-    return HaxeBundle.message("haxe.file.type.description");
+  public LocalizeValue getDescription() {
+    return HaxeBundle.messageValue("haxe.file.type.description");
   }
 
   public String getDefaultExtension() {
@@ -51,7 +53,7 @@ public class HaxeFileType extends LanguageFileType {
   }
 
   @Override
-  public String getCharset(VirtualFile file, byte @NonNull [] content) {
+  public String getCharset(VirtualFile file, byte [] content) {
     return StandardCharsets.UTF_8.name();
   }
 }

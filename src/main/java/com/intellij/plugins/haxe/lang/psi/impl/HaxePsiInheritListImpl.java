@@ -27,7 +27,6 @@ import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.util.collection.ArrayFactory;
 import lombok.CustomLog;
-import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -97,7 +96,7 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
 
 
 
-  private PsiClassType @NonNull [] createPsiClassTypesForCodeReference(PsiJavaCodeReferenceElement[] ref) {
+  private PsiClassType [] createPsiClassTypesForCodeReference(PsiJavaCodeReferenceElement[] ref) {
     PsiElementFactory factory = JavaPsiFacade.getInstance(getProject()).getElementFactory();
     PsiClassType[] types = new PsiClassType[ref.length];
     for (int i = 0; i < ref.length; i++) {
@@ -105,7 +104,7 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
     }
     return types;
   }
-  private PsiClassType @NonNull [] createPsiClassTypes(HaxeClass[] ref) {
+  private PsiClassType [] createPsiClassTypes(HaxeClass[] ref) {
     PsiElementFactory factory = JavaPsiFacade.getInstance(getProject()).getElementFactory();
     PsiClassType[] types = new PsiClassType[ref.length];
     for (int i = 0; i < ref.length; i++) {
@@ -156,7 +155,7 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
     return typeList;
 
   }
-  private @NonNull List<HaxeType> getExtendsTypes() {
+  private List<HaxeType> getExtendsTypes() {
     List<HaxeType> typeList = new ArrayList<>();
     List<HaxeExtendsDeclaration> declarations = PsiTreeUtil.getStubChildrenOfTypeAsList(this, HaxeExtendsDeclaration.class);
 
@@ -168,7 +167,7 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
     return typeList;
   }
 
-  private @NonNull List<HaxeType> getImplementTypes() {
+  private List<HaxeType> getImplementTypes() {
     List<HaxeType> typeList = new ArrayList<>();
     List<HaxeImplementsDeclaration> declarations = PsiTreeUtil.getStubChildrenOfTypeAsList(this, HaxeImplementsDeclaration.class);
 
