@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.haxelib.definitions;
 
+import jakarta.inject.Inject;
 import consulo.disposer.Disposable;
 import consulo.application.ApplicationManager;
 import consulo.module.Module;
@@ -52,6 +53,7 @@ public class HaxeDefineDetectionManager implements Disposable {
   }
 
   private  Project myProject;
+  @Inject
   public HaxeDefineDetectionManager(Project project) {
     myProject = project;
   }

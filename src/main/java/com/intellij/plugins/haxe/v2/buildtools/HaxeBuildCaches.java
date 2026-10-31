@@ -35,7 +35,7 @@ public final class HaxeBuildCaches {
     HaxeLimeProjectInfoService.getInstance(project).clearCache();
     HaxeNmeProjectInfoService.getInstance(project).clearCache();
     HaxeCompilerCaches.clearAndRehighlight(project, reason);
-    HaxeBuildEventListener.publisher(project).derivedCachesCleared();
+    HaxeBuildEventListener.Events.publisher(project).derivedCachesCleared();
   }
 
   /** {@link #clearDerivedCaches} plus haxelib's metadata caches and its installed picture. Call on the EDT. */

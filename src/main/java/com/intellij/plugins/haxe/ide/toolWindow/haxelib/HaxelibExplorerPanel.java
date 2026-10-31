@@ -16,7 +16,9 @@ import consulo.module.ModuleManager;
 import consulo.application.dumb.DumbAware;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import consulo.module.content.ModuleRootManager;
+import consulo.language.util.ModuleUtilCore;
+import consulo.haxe.module.extension.HaxeModuleExtension;
+import consulo.localize.LocalizeValue;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.ui.ex.toolWindow.ToolWindow;
 import consulo.project.ui.wm.ToolWindowManager;
@@ -150,7 +152,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     // type-to-highlight while the tree is focused; no auto-expand - that
     // would fire a lazy info fetch per library the search passes over
     TreeSpeedSearch.installOn(tree, false, HaxelibExplorerPanel::speedSearchText);
-    PopupHandler.installPopupMenu(tree, HaxelibExplorerActions.createGroup(this), "HaxelibExplorerPopup");
+    PopupHandler.installPopupHandler(tree, HaxelibExplorerActions.createGroup(this), "HaxelibExplorerPopup");
 
     searchField.addDocumentListener(new DocumentAdapter() {
       @Override
@@ -743,7 +745,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
       Module module = haxeModule();
       if (module == null) return null;
       // haxeModule() guarantees a configured SDK; lookupSdk's fallback would probe a process
-      Sdk sdk = ModuleRootManager.getInstance(module).getSdk();
+      Sdk sdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
       if (sdk == null) return null;
       VirtualFile moduleDir = module.getModuleDir();
       VirtualFile root = HaxelibUtil.getLibraryBasePath(sdk, moduleDir);
@@ -798,7 +800,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     // per-thread read form.
     return HaxeReadActions.compute(() -> {
       for (Module module : ModuleManager.getInstance(project).getModules()) {
-        Sdk sdk = ModuleRootManager.getInstance(module).getSdk();
+        Sdk sdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
         if (sdk != null && HaxelibSdkUtils.isValidHaxeSdk(sdk)) {
           return module;
         }
@@ -860,7 +862,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
   private final class RefreshAction extends AnAction implements DumbAware {
     private RefreshAction() {
-      super(() -> HaxeBundle.message("haxelib.explorer.refresh"), AllIcons.Actions.Refresh);
+      super(HaxeBundle.messageValue("haxelib.explorer.refresh"), LocalizeValue.empty(), AllIcons.Actions.Refresh);
     }
 
     @Override

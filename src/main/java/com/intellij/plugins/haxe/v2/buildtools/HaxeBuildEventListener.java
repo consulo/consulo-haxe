@@ -70,17 +70,23 @@ public interface HaxeBuildEventListener extends EventListener {
   default void anyBuildEvent() {
   }
 
-  /** A listener reacting the same way to every event. */
-  static HaxeBuildEventListener onAny(Runnable reaction) {
-    return new HaxeBuildEventListener() {
-      @Override
-      public void anyBuildEvent() {
-        reaction.run();
-      }
-    };
-  }
+  // Consulo: a topic interface may hold only void methods, so the static helpers live in a nested class
+  final class Events {
+    private Events() {
+    }
 
-  static HaxeBuildEventListener publisher(Project project) {
-    return project.getMessageBus().syncPublisher(HaxeBuildEventListener.class);
+    /** A listener reacting the same way to every event. */
+    public static HaxeBuildEventListener onAny(Runnable reaction) {
+      return new HaxeBuildEventListener() {
+        @Override
+        public void anyBuildEvent() {
+          reaction.run();
+        }
+      };
+    }
+
+    public static HaxeBuildEventListener publisher(Project project) {
+      return project.getMessageBus().syncPublisher(HaxeBuildEventListener.class);
+    }
   }
 }

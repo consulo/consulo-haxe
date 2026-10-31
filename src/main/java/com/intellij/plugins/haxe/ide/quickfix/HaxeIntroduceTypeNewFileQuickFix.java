@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide.quickfix;
 
+import consulo.localize.LocalizeValue;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.undoRedo.CommandProcessor;
@@ -25,20 +26,19 @@ public class HaxeIntroduceTypeNewFileQuickFix implements LocalQuickFix {
     }
 
     @Override
-    public String getFamilyName() {
-        return HaxeBundle.message("haxe.quickfix.create.type.in.new.file");
+    public LocalizeValue getName() {
+        return HaxeBundle.messageValue("haxe.quickfix.create.type.in.new.file");
     }
 
     @Override
     public void applyFix(Project project, ProblemDescriptor descriptor) {
         CommandProcessor commandProcessor = CommandProcessor.getInstance();
         commandProcessor.markCurrentCommandAsGlobal(project);
-        commandProcessor.allowMergeGlobalCommands(() -> {
-            HaxeCreateTypeDialogBuilder builder = HaxeIntroduceTypeUtil.createTypeDialog(project, myPsiTargetPointer);
-            HaxeFileTemplateUtil.addTemplateKinds(HaxeFileTemplateUtil.getApplicableTemplates(project), builder::addKind);
-            builder.setDefaultText(createDefaultNewFileQname());
-            builder.show(HaxeBundle.message("haxe.quickfix.create.type.failed"), CLASS_TEMPLATE, this::updateElement);
-        });
+        // Consulo: no CommandProcessor.allowMergeGlobalCommands()
+        HaxeCreateTypeDialogBuilder builder = HaxeIntroduceTypeUtil.createTypeDialog(project, myPsiTargetPointer);
+        HaxeFileTemplateUtil.addTemplateKinds(HaxeFileTemplateUtil.getApplicableTemplates(project), builder::addKind);
+        builder.setDefaultText(createDefaultNewFileQname());
+        builder.show(HaxeBundle.message("haxe.quickfix.create.type.failed"), CLASS_TEMPLATE, this::updateElement);
     }
 
     private void updateElement(PsiElement created, String qname) {

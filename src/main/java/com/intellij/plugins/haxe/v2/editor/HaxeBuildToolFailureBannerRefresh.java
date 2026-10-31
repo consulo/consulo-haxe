@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.v2.editor;
 
+import jakarta.inject.Inject;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
 import consulo.fileEditor.EditorNotifications;
@@ -10,6 +11,8 @@ import consulo.annotation.component.ComponentScope;
 @TopicImpl(ComponentScope.PROJECT)
 public final class HaxeBuildToolFailureBannerRefresh implements HaxeBuildEventListener {
   private final Project project;
+
+  @Inject
 
   public HaxeBuildToolFailureBannerRefresh(Project project) {
     this.project = project;

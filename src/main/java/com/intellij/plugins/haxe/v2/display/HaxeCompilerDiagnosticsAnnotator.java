@@ -50,7 +50,7 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
     return settings.isDiagnosticsErrorsEnabled();
   }
 
-  @Override
+  // Consulo: ExternalAnnotator has no paired batch inspection; kept for the batch inspections' short names
   public String getPairedBatchInspectionShortName() {
     return HaxeCompilerDiagnosticsBatchInspections.ERRORS_SHORT_NAME;
   }

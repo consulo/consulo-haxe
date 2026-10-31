@@ -1,32 +1,24 @@
 package com.intellij.plugins.haxe;
 
-import consulo.component.util.localize.AbstractBundle;
-
-import java.lang.ref.Reference;
-import java.lang.ref.SoftReference;
-import java.util.ResourceBundle;
+import consulo.localize.LocalizeKey;
+import consulo.localize.LocalizeValue;
 
 /**
- * Messages related to running the Haxe compiler.
+ * Consulo: messages live in LOCALIZE-LIB ({@code consulo.haxe.HaxeCompilerBundleLocalize.yaml}, converted from
+ * upstream's {@code messages/HaxeCompilerBundle.properties}); keys are looked up dynamically so upstream call sites stay as they are.
  */
-public class HaxeCompilerBundle {
-  private static Reference<ResourceBundle> ourBundle;
+public final class HaxeCompilerBundle {
+  public static final String ID = "consulo.haxe.HaxeCompilerBundleLocalize";
 
-  public static final String BUNDLE = "messages.HaxeCompilerBundle";
-
-  public static String message(String key, Object... params) {
-    return AbstractBundle.message(getBundle(), key, params);
+  private HaxeCompilerBundle() {
   }
 
-  private static ResourceBundle getBundle() {
-    ResourceBundle bundle = null;
+  public static String message(String key, Object... params) {
+    return messageValue(key, params).get();
+  }
 
-    if (ourBundle != null) bundle = ourBundle.get();
-
-    if (bundle == null) {
-      bundle = ResourceBundle.getBundle(BUNDLE);
-      ourBundle = new SoftReference<>(bundle);
-    }
-    return bundle;
+  public static LocalizeValue messageValue(String key, Object... params) {
+    // Consulo: localize keys must be valid identifiers - "-" is stored as "_"
+    return LocalizeKey.of(ID, key.replace('-', '_')).getValue(params);
   }
 }

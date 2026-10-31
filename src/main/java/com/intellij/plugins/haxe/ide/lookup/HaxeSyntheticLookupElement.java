@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
 import consulo.language.editor.completion.lookup.InsertionContext;
-import com.intellij.codeInsight.completion.JavaCompletionUtil;
+import com.intellij.plugins.haxe.ide.lookup.indexed.HaxelookupInsertUtil;
 import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.language.editor.completion.lookup.LookupElementPresentation;
 import com.intellij.plugins.haxe.lang.psi.fakes.HaxeFakePsiElement;
 import lombok.Getter;
 
-import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HaxeSyntheticLookupElement extends LookupElement  implements HaxeLookupElement {
   @Getter private final HaxeCompletionPriorityData priority = new HaxeCompletionPriorityData();
@@ -21,11 +21,11 @@ public class HaxeSyntheticLookupElement extends LookupElement  implements HaxeLo
   private boolean insertParentheses = false;
   private boolean strikeout = false;
   private boolean bold = false;
-  private Icon icon;
+  private Image icon;
 
 
 
-  public HaxeSyntheticLookupElement(HaxeFakePsiElement psiElement, String presentableText, String tailText, String typeText, Icon icon, boolean insertParentheses) {
+  public HaxeSyntheticLookupElement(HaxeFakePsiElement psiElement, String presentableText, String tailText, String typeText, Image icon, boolean insertParentheses) {
     this.psiElement = psiElement;
 
     this.insertParentheses = insertParentheses;
@@ -57,7 +57,7 @@ public class HaxeSyntheticLookupElement extends LookupElement  implements HaxeLo
   @Override
   public void handleInsert(InsertionContext context) {
       if(insertParentheses) {
-        JavaCompletionUtil.insertParentheses(context, this, false, true);
+        HaxelookupInsertUtil.insertParentheses(context, this, true, false); // Consulo: JavaCompletionUtil is not available
       }
   }
 

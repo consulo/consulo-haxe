@@ -1,0 +1,60 @@
+haxe.title:
+    text: "Haxe"
+haxe.sdk.name:
+    text: "Haxe toolkit"
+haxe.target.neko:
+    text: "Neko"
+haxe.target.js:
+    text: "JavaScript"
+haxe.target.swf:
+    text: "Flash"
+haxe.target.cpp:
+    text: "C++"
+haxe.target.php:
+    text: "PHP"
+haxe.target.java:
+    text: "Java"
+haxe.target.csharp:
+    text: "C#"
+haxe.target.python:
+    text: "Python"
+haxe.target.lua:
+    text: "Lua"
+haxe.target.cppia:
+    text: "Cppia"
+haxe.target.hl:
+    text: "HashLink"
+haxe.target.interp:
+    text: "Interpretation"
+haxe.run.module:
+    text: "&Module:"
+no.sdk.for.module:
+    text: "No SDK for module: {0}"
+no.main.class.for.module:
+    text: "No main class for module: {0}"
+no.target.for.module:
+    text: "No target for module: {0}"
+no.output.file.name.for.module:
+    text: "No output file name for module {0}"
+no.project.file.for.module:
+    text: "No project file specified for module {0}"
+invalid.haxe.sdk.for.module:
+    text: "Invalid Haxe toolkit for module: {0}"
+invalid.haxe.sdk:
+    text: "Invalid Haxe SDK"
+no.haxelib.for.sdk:
+    text: "Set haxelib path for sdk: {0}"
+no.nekopath.for.sdk:
+    text: "Set Neko path for sdk: {0}"
+haxe.module.compilation.progress.message:
+    text: "Compiling {0}"
+negative.error.code.message:
+    text: "Negative exit code may indicate neko is not installed or is missing from the path."
+process.threw.exception:
+    text: "Process threw exception: {0}"
+module.0.is.excluded.from.compilation:
+    text: "Module {0} is excluded from compilation."
+output.path.not.found:
+    text: "Output directory {0} was not found and could not be created."
+error.unknown.project.settings.type.for.module.0:
+    text: "Error! Unknown project settings type for module {0}."

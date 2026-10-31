@@ -35,6 +35,8 @@ import java.util.function.Consumer;
 public class HaxeNotificationGroups implements NotificationGroupContributor {
     public static final NotificationGroup HAXELIB_WARNING =
         new NotificationGroup("haxe.haxelib.warning", HaxeBundle.messageValue("haxe.haxelib.library.dependencies"), NotificationDisplayType.BALLOON, true, null);
+    public static final NotificationGroup HAXELIB_SYNC =
+        new NotificationGroup("haxe.haxelib.sync", HaxeBundle.messageValue("haxe.haxelib.sync.notification.group"), NotificationDisplayType.NONE, true, null);
     public static final NotificationGroup COMMAND =
         new NotificationGroup("haxe.command", HaxeBundle.messageValue("haxe.command.notification.group"), NotificationDisplayType.BALLOON, true, null);
     public static final NotificationGroup COMPILER =
@@ -46,7 +48,7 @@ public class HaxeNotificationGroups implements NotificationGroupContributor {
     public static final NotificationGroup PROFILER =
         new NotificationGroup("haxe.profiler", HaxeProfilerBundle.messageValue("haxe.profiler.notification.group"), NotificationDisplayType.BALLOON, true, null);
 
-    private static final List<NotificationGroup> ALL = List.of(HAXELIB_WARNING, COMMAND, COMPILER, DEBUGGER_LEGACY, V1_MIGRATION, PROFILER);
+    private static final List<NotificationGroup> ALL = List.of(HAXELIB_WARNING, HAXELIB_SYNC, COMMAND, COMPILER, DEBUGGER_LEGACY, V1_MIGRATION, PROFILER);
 
     public static NotificationGroup get(String id) {
         for (NotificationGroup group : ALL) {

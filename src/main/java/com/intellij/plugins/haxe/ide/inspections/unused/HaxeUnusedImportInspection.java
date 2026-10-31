@@ -104,7 +104,7 @@ public class HaxeUnusedImportInspection extends LocalInspectionTool {
       result.add(manager.createProblemDescriptor(
         haxeImportStatement,
         TextRange.from(0, haxeImportStatement.getTextLength()),
-        getDisplayName(),
+        getDisplayName().get(),
         ProblemHighlightType.LIKE_UNUSED_SYMBOL,
         isOnTheFly,
         OPTIMIZE_IMPORTS_FIX
@@ -131,7 +131,7 @@ public class HaxeUnusedImportInspection extends LocalInspectionTool {
       final Runnable runnable = optimizer.processFile(file);
       ApplicationManager.getApplication().runWriteAction(new Runnable() {
         public void run() {
-          CommandProcessor.getInstance().executeCommand(project, runnable, getFamilyName(), this);
+          CommandProcessor.getInstance().executeCommand(project, runnable, getName().get(), this);
         }
       });
     }

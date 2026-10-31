@@ -18,6 +18,8 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
 import consulo.xml.language.XmlFileType;
 import consulo.project.ui.notification.NotificationType;
 import consulo.disposer.Disposable;
@@ -580,13 +582,13 @@ public class HaxelibProjectUpdater {
     if (hxmlPath != null && !hxmlPath.isEmpty()) {
       doWriteAction(()->VirtualFileManager.getInstance().syncRefresh());
       //VirtualFileManager.getInstance().syncRefresh();
-      VirtualFile file = LocalFileFinder.findFile(hxmlPath);
+      VirtualFile file = HaxelibProjectUpdater.findLocalFile(hxmlPath);
 
       if (file != null && file.getFileType().equals(HXMLFileType.INSTANCE)) {
         List<String> libList = ApplicationManager.getApplication().runReadAction(new Computable<>() {
           @Override
           public List<String> compute() {
-            VirtualFile file = LocalFileFinder.findFile(hxmlPath);
+            VirtualFile file = HaxelibProjectUpdater.findLocalFile(hxmlPath);
             if (file != null && file.getFileType().equals(HXMLFileType.INSTANCE)) {
               PsiFile hxmlFile = PsiManager.getInstance(project).findFile(file);
               if (hxmlFile != null) {
@@ -642,13 +644,13 @@ public class HaxelibProjectUpdater {
     if (openFLXmlPath != null && !openFLXmlPath.isEmpty()) {
       doWriteAction(()->VirtualFileManager.getInstance().syncRefresh());
       //VirtualFileManager.getInstance().syncRefresh();
-      VirtualFile file = LocalFileFinder.findFile(openFLXmlPath);
+      VirtualFile file = HaxelibProjectUpdater.findLocalFile(openFLXmlPath);
 
       if (file != null && file.getFileType().equals(XmlFileType.INSTANCE)) {
         List<HaxelibUtil.HaxeLibData> data = ApplicationManager.getApplication().runReadAction(new Computable<>() {
           @Override
           public List<HaxelibUtil.HaxeLibData> compute() {
-            VirtualFile file = LocalFileFinder.findFile(openFLXmlPath);
+            VirtualFile file = HaxelibProjectUpdater.findLocalFile(openFLXmlPath);
             if (file != null && file.getFileType().equals(XmlFileType.INSTANCE)) {
               PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
               if (psiFile instanceof XmlFile xmlFile) {
@@ -680,7 +682,7 @@ public class HaxelibProjectUpdater {
                                                            HaxelibSdkUtils.lookupSdk(module));
 
       for (String classpath : projectClasspaths) {
-        VirtualFile file = LocalFileFinder.findFile(classpath);
+        VirtualFile file = HaxelibProjectUpdater.findLocalFile(classpath);
         if (file != null) {
           HaxeLibrary lib = libManager.getLibraryByPath(file.getPath());
           if (null != lib) {
@@ -728,7 +730,7 @@ public class HaxelibProjectUpdater {
       List<HaxelibUtil.HaxeLibData> data = ApplicationManager.getApplication().runReadAction(new Computable<>() {
         @Override
         public List<HaxelibUtil.HaxeLibData> compute() {
-          VirtualFile file = LocalFileFinder.findFile(nmmlPath);
+          VirtualFile file = HaxelibProjectUpdater.findLocalFile(nmmlPath);
           if (file != null && file.getFileType().equals(NMMLFileType.INSTANCE)) {
             PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
             if (psiFile instanceof XmlFile xmlFile) {
@@ -1642,4 +1644,9 @@ public class HaxelibProjectUpdater {
     }
   } // end class projectUpdateQueue
 
+
+  // Consulo: LocalFileFinder is platform-internal
+  private static @Nullable VirtualFile findLocalFile(String path) {
+    return LocalFileSystem.getInstance().findFileByPath(FileUtil.toSystemIndependentName(path));
+  }
 }

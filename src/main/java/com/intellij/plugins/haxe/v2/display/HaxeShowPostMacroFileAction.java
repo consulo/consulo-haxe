@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
+import consulo.ui.ex.action.AnActionWithSyncUpdate;
 import consulo.language.psi.util.EditSourceUtil;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
@@ -31,7 +32,7 @@ import consulo.annotation.component.ActionRef;
  * class and member at the caret when there is one.
  */
 @ActionImpl(id = "Haxe.ShowPostMacroFile", parents = @ActionParentRef(@ActionRef(id = "EditorPopupMenu")))
-public final class HaxeShowPostMacroFileAction extends AnAction {
+public final class HaxeShowPostMacroFileAction extends AnAction implements AnActionWithSyncUpdate {
 
   /** What one invocation previews: the element the target stands for, and where the preview opens. */
   private record Preview(PsiElement previewed, DisplayContext context, HaxeGeneratedPreviewSpot spot) {
@@ -55,7 +56,7 @@ public final class HaxeShowPostMacroFileAction extends AnAction {
   /** The Haxe source the event names when a build macro reaches it and the compiler can serve it; null otherwise. Read action. */
   @Nullable
   private static HaxeFile previewableFile(AnActionEvent e) {
-    Project project = e.getProject();
+    Project project = e.getData(Project.KEY);
     if (project == null || !(e.getData(CommonDataKeys.PSI_FILE) instanceof HaxeFile file)) return null;
     VirtualFile virtualFile = file.getVirtualFile();
     if (virtualFile == null || HaxeGeneratedCodePreview.isPreview(virtualFile)) return null;

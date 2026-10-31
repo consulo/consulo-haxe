@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide.documentation;
 
+import jakarta.inject.Inject;
 import consulo.language.editor.documentation.DocumentationManagerUtil;
 import consulo.language.Language;
 import consulo.codeEditor.DefaultLanguageHighlighterColors;
@@ -38,6 +39,8 @@ public class HaxeDocumentationRenderer {
   private final Project myProject;
   private final HtmlRenderer renderer;
   private final Parser parser;
+
+  @Inject
 
   public HaxeDocumentationRenderer(Project project) {
     List<Extension> extensions = Arrays.asList(

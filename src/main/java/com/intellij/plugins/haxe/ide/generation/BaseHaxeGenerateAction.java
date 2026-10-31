@@ -17,6 +17,7 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
+import consulo.ui.ex.action.AnActionWithSyncUpdate;
 import consulo.language.editor.LangDataKeys;
 import consulo.language.editor.PlatformDataKeys;
 import consulo.ui.ex.action.AnAction;
@@ -33,7 +34,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 /**
  * @author: Fedor.Korotkov
  */
-public abstract class BaseHaxeGenerateAction extends AnAction {
+public abstract class BaseHaxeGenerateAction extends AnAction implements AnActionWithSyncUpdate {
 
   public void actionPerformed(final AnActionEvent e) {
     final Project project = e.getData(PlatformDataKeys.PROJECT);

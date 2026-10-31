@@ -32,9 +32,7 @@ import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiFileFactory;
 import consulo.language.psi.PsiParserFacade;
 import consulo.language.codeStyle.CodeStyleManager;
-import consulo.language.impl.internal.psi.PsiFileFactoryImpl;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.file.light.LightVirtualFile;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -189,8 +187,7 @@ public class HaxeElementGenerator {
   public static HaxeFile createFile(Project myProject, String name, String content) {
     final PsiFileFactory factory = PsiFileFactory.getInstance(myProject);
     final String fileName = name + "." + HaxeFileType.INSTANCE.getDefaultExtension();
-    final LightVirtualFile virtualFile = new LightVirtualFile(fileName, HaxeFileType.INSTANCE, content);
-    final HaxeFile psiFile = (HaxeFile)((PsiFileFactoryImpl)factory).trySetupPsiForFile(virtualFile, HaxeLanguage.INSTANCE, false, true);
+    final HaxeFile psiFile = (HaxeFile)factory.createFileFromText(fileName, HaxeLanguage.INSTANCE, content, false, true);
     assert psiFile != null;
     return psiFile;
   }

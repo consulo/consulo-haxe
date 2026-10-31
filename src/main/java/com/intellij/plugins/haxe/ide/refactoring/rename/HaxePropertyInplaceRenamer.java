@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
 import consulo.language.editor.template.Expression;
-import consulo.undoRedo.internal.StartMarkAction;
 import consulo.codeEditor.Editor;
 import consulo.util.lang.Pair;
 import consulo.document.util.TextRange;
@@ -17,6 +16,7 @@ import consulo.language.psi.PsiReference;
 import consulo.language.psi.scope.LocalSearchScope;
 import consulo.language.psi.search.ReferencesSearch;
 import consulo.language.editor.refactoring.rename.RenameProcessor;
+import consulo.language.editor.refactoring.rename.RenamePsiElementProcessor;
 import consulo.language.editor.refactoring.rename.inplace.MemberInplaceRenamer;
 import consulo.language.editor.refactoring.rename.inplace.MyLookupExpression;
 import consulo.language.editor.refactoring.rename.inplace.VariableInplaceRenamer;
@@ -107,7 +107,7 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
 
   /** Adds the family's other members in the current file, each edited from the end of its prefix to the end of its name. */
   @Override
-  protected void collectAdditionalElementsToRename(List<? super Pair<PsiElement, TextRange>> stringUsages) {
+  protected void collectAdditionalElementsToRename(List<Pair<PsiElement, TextRange>> stringUsages) {
     super.collectAdditionalElementsToRename(stringUsages);
     HaxePropertyFamily family = property == null ? null : HaxePropertyFamily.of(property);
     PsiFile currentFile = PsiDocumentManager.getInstance(myProject).getPsiFile(myEditor.getDocument());
@@ -125,25 +125,35 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
   }
 
   /**
-   * Puts the prefix back on the typed name. An unchanged name is passed on as
-   * the edited part, because the platform skips a rename whose new name
-   * equals its old one.
+   * Puts the prefix back on the typed name, then renames the member with the
+   * family's other members added, and without the family's own automatic
+   * renamer. An unchanged name never gets here: the platform skips a rename
+   * whose new name equals its old (edited) one.
    */
-  @Override
-  protected void performRefactoringRename(String newName, StartMarkAction markAction) {
-    String fullName = editedPrefix + newName;
-    super.performRefactoringRename(fullName.equals(fullOldName) ? myOldName : fullName, markAction);
-  }
-
-  /** Renames the member with the family's other members added, and without the family's own automatic renamer. */
+  // Consulo: performRefactoringRename takes the internal StartMarkAction, so the prefix is put back here instead
   @Override
   protected void performRenameInner(PsiElement element, String newName) {
-    RenameProcessor processor = createRenameProcessor(element, newName);
+    String fullName = editedPrefix + newName;
+    RenamePsiElementProcessor elementProcessor = RenamePsiElementProcessor.forElement(element);
+    // Consulo: no createRenameProcessor() hook; built as MemberInplaceRenamer.performRenameInner does
+    RenameProcessor processor = new RenameProcessor(myProject, element, fullName,
+                                                    elementProcessor.isToSearchInComments(element),
+                                                    elementProcessor.isToSearchForTextOccurrences(element)) {
+      @Override
+      public void doRun() {
+        try {
+          super.doRun();
+        }
+        finally {
+          restoreCaretOffsetAfterRename();
+        }
+      }
+    };
     for (AutomaticRenamerFactory factory : AutomaticRenamerFactory.EP_NAME.getExtensionList()) {
       if (factory instanceof HaxePropertyAccessorRenamerFactory) continue;
-      if (factory.getOptionName() != null && factory.isEnabled() && factory.isApplicable(element)) processor.addRenamerFactory(factory);
+      if (factory.getOptionName().isNotEmpty() && factory.isEnabled() && factory.isApplicable(element)) processor.addRenamerFactory(factory);
     }
-    if (withAccessors) familyRenames(element, newName).forEach(processor::addElement);
+    if (withAccessors) familyRenames(element, fullName).forEach(processor::addElement);
     processor.run();
   }
 

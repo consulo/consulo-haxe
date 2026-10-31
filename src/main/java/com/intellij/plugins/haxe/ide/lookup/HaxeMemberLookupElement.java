@@ -18,7 +18,7 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
 import consulo.language.editor.completion.lookup.InsertionContext;
-import com.intellij.codeInsight.completion.JavaCompletionUtil;
+import com.intellij.plugins.haxe.ide.lookup.indexed.HaxelookupInsertUtil;
 import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.language.editor.completion.lookup.LookupElementPresentation;
 import consulo.language.editor.completion.lookup.LookupElementRenderer;
@@ -357,9 +357,8 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
     }
 
     if (isMethod && !isFunctionType) {
-      final LookupElement[] allItems = context.getElements();
-      final boolean overloadsMatter = allItems.length == 1 && getUserData(JavaCompletionUtil.FORCE_SHOW_SIGNATURE_ATTR) == null;
-      JavaCompletionUtil.insertParentheses(context, this, overloadsMatter, hasParams);
+      // Consulo: JavaCompletionUtil is not available, HaxelookupInsertUtil is its Haxe copy
+      HaxelookupInsertUtil.insertParentheses(context, this, hasParams, false);
     }
   }
 

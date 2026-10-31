@@ -31,7 +31,7 @@ public class HaxeDocFenceInjector implements MultiHostInjector {
   private static final Set<String> HAXE_FENCE_TAGS = Set.of("", "haxe", "hx");
 
   @Override
-  public void getLanguagesToInject(MultiHostRegistrar registrar, PsiElement context) {
+  public void injectLanguages(MultiHostRegistrar registrar, PsiElement context) {
     if (!(context instanceof HaxePsiDocCommentImpl docComment)) return;
     if (!HaxeDocSettings.getInstance().getState().injectCodeFences) return;
     // fences in a dead branch would render full-color injected code inside
@@ -69,7 +69,7 @@ public class HaxeDocFenceInjector implements MultiHostInjector {
   }
 
   @Override
-  public List<? extends Class<? extends PsiElement>> elementsToInjectIn() {
-    return List.of(HaxePsiDocCommentImpl.class);
+  public Class<? extends PsiElement> getElementClass() {
+    return HaxePsiDocCommentImpl.class;
   }
 }

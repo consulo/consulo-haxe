@@ -89,7 +89,7 @@ public class HaxeDeprecatedInspection extends LocalInspectionTool {
         result.add(manager.createProblemDescriptor(
           identifier,
           TextRange.from(0, identifier.getTextLength()),
-          getDisplayName(),
+          getDisplayName().get(),
           ProblemHighlightType.LIKE_DEPRECATED,
           isOnTheFly
         ));

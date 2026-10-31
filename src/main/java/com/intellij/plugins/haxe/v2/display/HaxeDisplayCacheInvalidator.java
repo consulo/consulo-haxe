@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
+import jakarta.inject.Inject;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerListener;
 import consulo.annotation.component.TopicImpl;
@@ -17,6 +18,8 @@ import consulo.annotation.component.ComponentScope;
 public class HaxeDisplayCacheInvalidator implements HaxeCompilationServerListener {
 
   private final Project project;
+
+  @Inject
 
   public HaxeDisplayCacheInvalidator(Project project) {
     this.project = project;

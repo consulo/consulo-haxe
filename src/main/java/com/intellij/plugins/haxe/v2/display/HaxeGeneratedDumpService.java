@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import consulo.ide.impl.idea.openapi.application.PathManager;
+import consulo.container.boot.ContainerPathManager;
 import consulo.application.util.SystemInfo;
 import consulo.util.lang.StringUtil;
 import consulo.util.io.FileUtil;
@@ -209,7 +209,7 @@ public final class HaxeGeneratedDumpService {
   private Path dumpRootFor(String contextKey) {
     String key = project.getLocationHash() + "|" + contextKey;
     String hash = Integer.toHexString(key.hashCode());
-    Path systemRoot = PathManager.getSystemDir().resolve("haxe-dump").resolve(hash);
+    Path systemRoot = ContainerPathManager.get().getSystemDir().resolve("haxe-dump").resolve(hash);
     boolean fitsWindowsCap = !SystemInfo.isWindows
                              || systemRoot.toString().length() + DUMP_TREE_HEADROOM <= WINDOWS_MAX_PATH;
     if (fitsWindowsCap) return systemRoot;

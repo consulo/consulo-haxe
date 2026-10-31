@@ -18,6 +18,7 @@
  */
 package com.intellij.plugins.haxe.ide;
 
+import consulo.language.editor.action.GotoSuperActionHander;
 import consulo.language.editor.DaemonBundle;
 import consulo.language.editor.action.LanguageCodeInsightActionHandler;
 import consulo.codeEditor.Editor;
@@ -49,7 +50,7 @@ import consulo.localize.LocalizeValue;
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
-public class HaxeGotoSuperHandler implements LanguageCodeInsightActionHandler {
+public class HaxeGotoSuperHandler implements GotoSuperActionHander {
   // Consulo: language from upstream plugin.xml registration
   @Override
   public Language getLanguage() {

@@ -21,7 +21,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
+import consulo.ui.image.Image;
 
 import static com.intellij.plugins.haxe.ide.lookup.indexed.HaxelookupInsertUtil.insertParentheses;
 import static com.intellij.plugins.haxe.ide.lookup.lookupItemImportUtil.*;
@@ -34,7 +34,7 @@ public class HaxeIndexedClassLookupElement extends LookupElement implements Haxe
   @Getter private final HaxeComponentType type;
   @Getter private final String name;
   private final String tailText;
-  private final Icon icon;
+  private final Image icon;
 
   private final boolean strikeout = false;
   private final boolean bold = false;

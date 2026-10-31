@@ -66,7 +66,7 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
       state.buildFileByFile = new TreeMap<>();
     }
     this.state = state;
-    HaxeResolveContextListener.publish(project);
+    HaxeResolveContextListener.Events.publish(project);
   }
 
   /**
@@ -90,7 +90,7 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
 
   public void pin(VirtualFile file, String buildFilePath) {
     state.buildFileByFile.put(file.getPath(), buildFilePath);
-    HaxeResolveContextListener.publish(project);
+    HaxeResolveContextListener.Events.publish(project);
   }
 
   /** Back to the automatic choice: drops the pin and the followed context alike. */
@@ -98,7 +98,7 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
     boolean pinned = state.buildFileByFile.remove(file.getPath()) != null;
     boolean followed = followedBuildFileByFile.remove(file.getPath()) != null;
     if (pinned || followed) {
-      HaxeResolveContextListener.publish(project);
+      HaxeResolveContextListener.Events.publish(project);
     }
   }
 
@@ -110,6 +110,6 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
 
   public void follow(VirtualFile file, String buildFilePath) {
     followedBuildFileByFile.put(file.getPath(), buildFilePath);
-    HaxeResolveContextListener.publish(project);
+    HaxeResolveContextListener.Events.publish(project);
   }
 }

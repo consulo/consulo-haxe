@@ -25,6 +25,7 @@ import java.util.regex.Pattern;
 import static com.intellij.plugins.haxe.ide.HaxeCommenter.DOC_COMMENT_PREFIX;
 import static com.intellij.plugins.haxe.ide.HaxeCommenter.DOC_COMMENT_SUFFIX;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.util.lang.ref.SimpleReference;
 
 /// Custom logic to correctly handle completion of haxe documentation block (the default javadoc stuff does not work correctly for haxedocs)
 /// if block is incomplete then this handler will add the end "tag" and make sure we get correct indentation
@@ -35,8 +36,8 @@ public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
     public Result preprocessEnter(
             PsiFile file,
             Editor editor,
-            Ref<Integer> caretOffsetRef,
-            Ref<Integer> caretAdvance,
+            SimpleReference<Integer> caretOffsetRef,
+            SimpleReference<Integer> caretAdvance,
             DataContext dataContext,
             EditorActionHandler originalHandler
     ) {

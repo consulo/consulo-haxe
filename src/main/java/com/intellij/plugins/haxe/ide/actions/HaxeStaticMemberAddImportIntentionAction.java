@@ -91,7 +91,7 @@ public class HaxeStaticMemberAddImportIntentionAction implements HintAction, Que
         .<PsiElement>newNavigator(() -> List.of(psiElements))
         .title(LocalizeValue.of(HaxeBundle.message("choose.class.to.import.title")))
         .processor(processor)
-        .createPopup(project, popup -> popup.showInBestPositionFor(editor));
+        .createPopup(project, editor::showPopupInBestPositionFor);
       });
     }
     else if (!candidates.isEmpty())  {

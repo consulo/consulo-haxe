@@ -1,9 +1,13 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
+import consulo.language.editor.AutoPopupController;
+import consulo.language.editor.completion.lookup.InsertionContext;
 import consulo.language.editor.completion.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.PackageLookupItem;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
+import consulo.language.editor.completion.lookup.TailType;
 import consulo.language.psi.PsiPackage;
+import consulo.platform.base.icon.PlatformIconGroup;
+import consulo.util.lang.StringUtil;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -11,7 +15,8 @@ import java.util.Collection;
 import java.util.List;
 
 
-public class HaxePackageLookupElement extends PackageLookupItem implements HaxeLookupElement {
+// Consulo: PackageLookupItem is Java plugin API; its behavior is inlined here
+public class HaxePackageLookupElement extends LookupElement implements HaxeLookupElement {
   @Getter private final HaxeCompletionPriorityData priority = new HaxeCompletionPriorityData();
   private final PsiPackage aPackage;
 
@@ -25,8 +30,26 @@ public class HaxePackageLookupElement extends PackageLookupItem implements HaxeL
 
 
   public HaxePackageLookupElement(PsiPackage aPackage) {
-    super(aPackage);
     this.aPackage = aPackage;
+  }
+
+  @Override
+  public String getLookupString() {
+    return StringUtil.notNullize(aPackage.getName());
+  }
+
+  @Override
+  public void renderElement(LookupElementPresentation presentation) {
+    super.renderElement(presentation);
+    presentation.setItemText(getLookupString() + ".");
+    presentation.setIcon(PlatformIconGroup.nodesPackage());
+  }
+
+  @Override
+  public void handleInsert(InsertionContext context) {
+    context.setAddCompletionChar(false);
+    TailType.DOT.processTail(context.getEditor(), context.getTailOffset());
+    AutoPopupController.getInstance(context.getProject()).scheduleAutoPopup(context.getEditor());
   }
 
   @Override

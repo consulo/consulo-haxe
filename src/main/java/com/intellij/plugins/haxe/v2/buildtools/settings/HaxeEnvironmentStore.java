@@ -91,7 +91,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
       state.environments = new ArrayList<>();
     }
     this.state = state;
-    HaxeBuildSettingsListener.publisher(project).stateLoaded();
+    HaxeBuildSettingsListener.Events.publisher(project).stateLoaded();
   }
 
   /** Whether the user overrode anything for the container: SDK, compile command, server opt-out or dedicated server. */
@@ -108,7 +108,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
   /** Drops every stored setting of the container (a removed module leaves no stale state behind). */
   public void clearContainer(String containerId) {
     state.environments.removeIf(environment -> containerId.equals(environment.containerId));
-    HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.ALL);
+    HaxeBuildSettingsListener.Events.publisher(project).environmentChanged(containerId, EnvironmentAspect.ALL);
   }
 
   /** SDK name chosen for the container, or null to use the Build Tools default. */
@@ -120,7 +120,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
 
   public void setSdkName(String containerId, @Nullable String sdkName) {
     getOrCreate(containerId).sdkName = sdkName;
-    HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.SDK);
+    HaxeBuildSettingsListener.Events.publisher(project).environmentChanged(containerId, EnvironmentAspect.SDK);
   }
 
   /** A Build command keeps its build file when the file, or a folder above it, is moved or renamed; whether anything changed. */
@@ -152,7 +152,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
     environment.compileActionName = compileCommand == null ? null : compileCommand.actionName();
     environment.compileArguments = compileCommand == null ? "" : compileCommand.arguments();
     environment.skipBuild = false;
-    HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILE_COMMAND);
+    HaxeBuildSettingsListener.Events.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILE_COMMAND);
   }
 
   /** Whether Build Project skips the container, whatever build files it has. */
@@ -168,7 +168,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
     environment.compileActionName = null;
     environment.compileArguments = "";
     environment.skipBuild = true;
-    HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILE_COMMAND);
+    HaxeBuildSettingsListener.Events.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILE_COMMAND);
   }
 
   /** Whether the container's compile command connects to the project's compilation server (when enabled). */
@@ -179,7 +179,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
 
   public void setUsingCompilationServer(String containerId, boolean use) {
     getOrCreate(containerId).useCompilationServer = use;
-    HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILATION_SERVER);
+    HaxeBuildSettingsListener.Events.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILATION_SERVER);
   }
 
   /** Whether the container's builds and compiler requests use a compilation server of their own instead of its SDK's shared one. */
@@ -190,7 +190,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
 
   public void setUsingDedicatedServer(String containerId, boolean dedicated) {
     getOrCreate(containerId).dedicatedServer = dedicated;
-    HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILATION_SERVER);
+    HaxeBuildSettingsListener.Events.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILATION_SERVER);
   }
 
   @Nullable

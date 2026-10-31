@@ -18,6 +18,7 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
+import consulo.language.editor.generation.ImplementMethodHandler;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
@@ -36,7 +37,7 @@ import consulo.annotation.component.ExtensionImpl;
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
-public class HaxeImplementMethodHandler extends BaseHaxeGenerateHandler {
+public class HaxeImplementMethodHandler extends BaseHaxeGenerateHandler implements ImplementMethodHandler {
   // Consulo: language from upstream plugin.xml registration
   @Override
   public Language getLanguage() {

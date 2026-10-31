@@ -19,7 +19,8 @@
 package com.intellij.plugins.haxe.ide.hierarchy;
 
 import consulo.language.editor.TargetElementUtil;
-import com.intellij.codeInsight.TargetElementUtilBase;
+import consulo.language.editor.TargetElementUtilExtender;
+import java.util.Set;
 import consulo.language.editor.CommonDataKeys;
 import consulo.dataContext.DataContext;
 import consulo.codeEditor.Editor;
@@ -37,7 +38,6 @@ import consulo.language.impl.psi.LeafPsiElement;
 import consulo.language.psi.resolve.PsiScopeProcessor;
 import consulo.application.util.CachedValueProvider;
 import consulo.application.util.CachedValuesManager;
-import com.intellij.psi.util.MethodSignatureUtil;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 import org.apache.commons.lang3.NotImplementedException;
@@ -121,7 +121,7 @@ public class HaxeHierarchyUtils {
    * @return A List of found classes, or an empty array if none.
    */
   public static List<HaxeClass> getClassList(HaxeFile psiRoot) {
-    return PsiTreeUtil.getStubChildrenOfTypeAsList(psiRoot.getModule(), HaxeClass.class);
+    return PsiTreeUtil.getStubChildrenOfTypeAsList(psiRoot.getHaxeModule(), HaxeClass.class);
   }
 
   /**
@@ -159,9 +159,7 @@ public class HaxeHierarchyUtils {
         return null;
       }
 
-      final PsiElement targetElement = TargetElementUtil.findTargetElement(editor, TargetElementUtil.ELEMENT_NAME_ACCEPTED |
-                                                                                   TargetElementUtil.REFERENCED_ELEMENT_ACCEPTED |
-                                                                                   TargetElementUtil.LOOKUP_ITEM_ACCEPTED);
+      final PsiElement targetElement = TargetElementUtil.findTargetElement(editor, Set.of(TargetElementUtilExtender.ELEMENT_NAME_ACCEPTED, TargetElementUtilExtender.REFERENCED_ELEMENT_ACCEPTED, TargetElementUtilExtender.LOOKUP_ITEM_ACCEPTED));
       if (log.isDebugEnabled()) {
         log.debug("target element " + targetElement);
       }
@@ -226,7 +224,7 @@ public class HaxeHierarchyUtils {
    * Retrieve the PSI element for the given context (focal point).
    * Returns the leaf-node element at the exact position in the PSI.
    * This does NOT attempt to locate a higher-order PSI element as
-   * {@link TargetElementUtilBase#findTargetElement} would.
+   * {@link TargetElementUtil#findTargetElement} would.
    *
    * @param context - editing context
    * @return The PSI element at the caret position.
@@ -276,8 +274,7 @@ public class HaxeHierarchyUtils {
     final Editor editor = context.getData(Editor.KEY);
     if (editor != null) {
       element = TargetElementUtil.findTargetElement(editor,
-                                    TargetElementUtil.REFERENCED_ELEMENT_ACCEPTED |
-                                    TargetElementUtil.ELEMENT_NAME_ACCEPTED);
+                                    Set.of(TargetElementUtilExtender.REFERENCED_ELEMENT_ACCEPTED, TargetElementUtilExtender.ELEMENT_NAME_ACCEPTED));
     }
 
     return element;
@@ -330,9 +327,7 @@ public class HaxeHierarchyUtils {
     }
 
     final PsiElement targetElement = TargetElementUtil.findTargetElement(editor,
-                                                                             TargetElementUtil.ELEMENT_NAME_ACCEPTED |
-                                                                             TargetElementUtil.REFERENCED_ELEMENT_ACCEPTED |
-                                                                             TargetElementUtil.LOOKUP_ITEM_ACCEPTED);
+                                                                             Set.of(TargetElementUtilExtender.ELEMENT_NAME_ACCEPTED, TargetElementUtilExtender.REFERENCED_ELEMENT_ACCEPTED, TargetElementUtilExtender.LOOKUP_ITEM_ACCEPTED));
     if (log.isDebugEnabled()) {
       log.debug("target element " + targetElement);
     }
@@ -397,7 +392,8 @@ public class HaxeHierarchyUtils {
   public static PsiMethod findBaseMethodInClass(final PsiMethod baseMethod, final PsiClass aClass, final boolean checkBases) {
     if (baseMethod == null) return null; // base method is invalid
     if (cannotBeOverriding(baseMethod)) return null;
-    return MethodSignatureUtil.findMethodBySuperMethod(aClass, baseMethod, checkBases);
+    // Consulo: no MethodSignatureUtil; the light java PSI matches by name and parameter count
+    return aClass.findMethodBySignature(baseMethod, checkBases);
   }
 
   /**

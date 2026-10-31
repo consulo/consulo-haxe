@@ -35,11 +35,6 @@ public class HaxeMissingSemicolonFixer extends HaxeFixAndIntentionAction {
   }
 
   @Override
-  public String getFamilyName() {
-    return HaxeBundle.message("haxe.quickfix.missing.semi.colon");
-  }
-
-  @Override
   public void invoke(Project project,
                      PsiFile file,
                      @Nullable Editor editor,

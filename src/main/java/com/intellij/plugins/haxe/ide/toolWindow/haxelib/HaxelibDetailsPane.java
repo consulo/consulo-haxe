@@ -5,7 +5,7 @@ import com.intellij.plugins.haxe.haxelib.HaxelibLocalDocs.GitCheckout;
 import consulo.ui.ex.awt.BrowserHyperlinkListener;
 import consulo.ui.ex.awt.JBScrollPane;
 import consulo.ui.ex.awt.JBTabbedPane;
-import com.intellij.util.ui.HTMLEditorKitBuilder;
+import consulo.ui.ex.awt.JBHtmlEditorKit;
 import java.net.URL;
 import java.util.List;
 import java.util.Set;
@@ -65,7 +65,7 @@ final class HaxelibDetailsPane {
 
   private static JComponent htmlPane(String html, @Nullable URL base) {
     JEditorPane pane = new JEditorPane();
-    pane.setEditorKit(new HTMLEditorKitBuilder().build());
+    pane.setEditorKit(JBHtmlEditorKit.create());
     pane.setEditable(false);
     if (base != null && pane.getDocument() instanceof HTMLDocument document) {
       document.setBase(base);

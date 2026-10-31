@@ -40,8 +40,8 @@ import consulo.annotation.component.ExtensionImpl;
 @ExtensionImpl
 public class HaxeSuggestIndexNameMacro extends Macro {
   @Override
-  public LocalizeValue getName() {
-    return LocalizeValue.of("haxeSuggestIndexName");
+  public String getName() {
+    return "haxeSuggestIndexName";
   }
 
   @Override
@@ -60,7 +60,7 @@ public class HaxeSuggestIndexNameMacro extends Macro {
     final Set<HaxeComponentName> variables = HaxeMacroUtil.findVariables(at);
     final Set<String> names = new HashSet<String>(ContainerUtil.map(variables, new Function<HaxeComponentName, String>() {
       @Override
-      public String fun(HaxeComponentName name) {
+      public String apply(HaxeComponentName name) {
         return name.getName();
       }
     }));

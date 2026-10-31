@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import consulo.process.ExecutionException;
-import consulo.process.internal.OSProcessHandler;
+import consulo.haxe.process.HaxeOSProcessHandler;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.server.ServerMemory;
@@ -168,7 +168,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
   /** Haxe 3 reads the frames on its stdin and answers on its stderr; closing the channel ends the process. */
   private void connectOverStdio(DisplayProcess process) throws ExecutionException {
     startStdioProcess(process, serverCommandLine(process, HaxeServerGeneration.HAXE_3.listenFlag(), "stdio"));
-    OSProcessHandler handler = process.handler();
+    HaxeOSProcessHandler handler = process.handler();
     if (handler == null) throw new ExecutionException("the process exited at once");
     InputStream stderr = handler.getProcess().getErrorStream();
     String description = "haxe display process over stdio (" + process.executablePath + ")";

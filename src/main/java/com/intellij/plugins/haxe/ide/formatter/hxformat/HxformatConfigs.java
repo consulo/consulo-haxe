@@ -36,6 +36,7 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
+import java.io.InputStream;
 
 /**
  * Manages the project's hxformat.json configs for
@@ -200,6 +201,11 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
    */
   static JsonNode readJsonTree(VirtualFile file) throws IOException {
     return MAPPER.readTree(VirtualFileUtil.loadText(file));
+  }
+
+  // Consulo: the scheme importer receives a stream
+  static JsonNode readJsonTree(InputStream inputStream) throws IOException {
+    return MAPPER.readTree(inputStream);
   }
 
   private record CachedConfig(long stamp, @Nullable JsonNode root) {

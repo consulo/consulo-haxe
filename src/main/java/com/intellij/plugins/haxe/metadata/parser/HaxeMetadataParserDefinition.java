@@ -19,7 +19,7 @@ import consulo.language.ast.ASTNode;
 import consulo.language.parser.ParserDefinition;
 import consulo.language.parser.PsiParser;
 import consulo.language.lexer.Lexer;
-import consulo.project.Project;
+import consulo.language.version.LanguageVersion;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataLexer;
@@ -46,12 +46,12 @@ public class HaxeMetadataParserDefinition implements ParserDefinition {
   }
 
   @Override
-  public Lexer createLexer(Project project) {
+  public Lexer createLexer(LanguageVersion languageVersion) {
     return new HaxeMetadataLexer();
   }
 
   @Override
-  public PsiParser createParser(Project project) {
+  public PsiParser createParser(LanguageVersion languageVersion) {
     return new HaxeMetadataParser();
   }
 
@@ -61,12 +61,12 @@ public class HaxeMetadataParserDefinition implements ParserDefinition {
   }
 
   @Override
-  public TokenSet getCommentTokens() {
+  public TokenSet getCommentTokens(LanguageVersion languageVersion) {
     return TokenSet.EMPTY;
   }
 
   @Override
-  public TokenSet getStringLiteralElements() {
+  public TokenSet getStringLiteralElements(LanguageVersion languageVersion) {
     return TokenSet.EMPTY;
   }
 
@@ -82,7 +82,7 @@ public class HaxeMetadataParserDefinition implements ParserDefinition {
 
   // Required to build for 16x versions.
   @Override
-  public TokenSet getWhitespaceTokens() {
+  public TokenSet getWhitespaceTokens(LanguageVersion languageVersion) {
     return HaxeTokenTypeSets.WHITESPACES;
   }
 }

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import consulo.process.ExecutionException;
-import consulo.ui.NotificationType;
+import consulo.project.ui.notification.NotificationType;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
 import consulo.util.lang.StringUtil;
@@ -12,7 +12,7 @@ import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
 import com.intellij.plugins.haxe.display.transport.HaxeDisplayTransport;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
-import consulo.ide.impl.idea.util.net.NetUtils;
+import consulo.util.io.NetUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
@@ -132,7 +132,7 @@ public final class HaxeCompilationServerManager extends HaxeServerProcessManager
         return configured;
       }
     }
-    return NetUtils.findAvailableSocketPort();
+    return NetUtil.findAvailableSocketPort();
   }
 
   /** Drops the stopped server's failures and request statistics, so a fresh server starts clean. */

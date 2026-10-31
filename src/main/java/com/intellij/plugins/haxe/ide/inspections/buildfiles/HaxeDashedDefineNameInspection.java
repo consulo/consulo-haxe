@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.buildfiles;
 
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.LocalInspectionTool;
 import consulo.language.editor.inspection.ProblemsHolder;
-import com.intellij.modcommand.ModPsiUpdater;
-import com.intellij.modcommand.PsiUpdateModCommandQuickFix;
 import consulo.project.Project;
 import consulo.document.util.TextRange;
 import consulo.util.lang.StringUtil;
@@ -125,7 +125,7 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
     }
   }
 
-  private static final class ReplaceWithCompilerNameFix extends PsiUpdateModCommandQuickFix {
+  private static final class ReplaceWithCompilerNameFix implements LocalQuickFix {
     private static final String CONDITION_DEFINE_TAG = "define";
     private static final Set<String> CONDITION_ATTRIBUTES = Set.of("if", "unless");
 
@@ -140,14 +140,9 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
       return HaxeBundle.messageValue("haxe.inspections.dashed.define.fix", compilerName);
     }
 
-
-    public String getFamilyName() {
-      return HaxeBundle.message("haxe.inspections.dashed.define.fix.family");
-    }
-
     @Override
-    protected void applyFix(Project project, PsiElement element, ModPsiUpdater updater) {
-      switch (element) {
+    public void applyFix(Project project, ProblemDescriptor descriptor) {
+      switch (descriptor.getPsiElement()) {
         case HXMLValue value -> replaceHxmlValue(value);
         case XmlAttributeValue value -> renameAttribute(value);
         default -> { }

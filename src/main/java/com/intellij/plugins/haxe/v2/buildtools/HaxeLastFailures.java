@@ -37,7 +37,7 @@ public abstract class HaxeLastFailures {
                       ? !failure.equals(failures.put(key, failure))
                       : failures.remove(key) != null;
     if (changed && !project.isDisposed()) {
-      HaxeBuildEventListener.publisher(project).failureRecorded(key);
+      HaxeBuildEventListener.Events.publisher(project).failureRecorded(key);
     }
   }
 

@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.spellchecker;
 
 import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeStringTemplateUtils;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
-import com.intellij.spellchecker.inspections.PlainTextSplitter;
-import com.intellij.spellchecker.inspections.WordSplitter;
+import consulo.language.spellcheker.tokenizer.splitter.PlainTextTokenSplitter;
 import consulo.language.spellcheker.tokenizer.EscapeSequenceTokenizer;
 import consulo.language.spellcheker.tokenizer.TokenConsumer;
 
@@ -13,7 +12,7 @@ public class HaxeStringLiteralTokenizer extends EscapeSequenceTokenizer<HaxeStri
         if (HaxeStringTemplateUtils.isStringWithtemplates(element)) {
             consumer.consumeToken(element, HaxeStringTextSplitter.getInstance());
         } else {
-            consumer.consumeToken(element, PlainTextSplitter.getInstance());
+            consumer.consumeToken(element, PlainTextTokenSplitter.getInstance());
         }
     }
 }

@@ -6,9 +6,8 @@ import consulo.ui.ModalityState;
 import consulo.application.ReadAction;
 import consulo.application.WriteAction;
 import consulo.project.Project;
-import consulo.project.RootsChangeRescanningInfo;
+import consulo.module.ModuleManager;
 import consulo.module.content.ProjectFileIndex;
-import consulo.module.content.ProjectRootManager;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.classpaths.HaxeExternalClasspaths.ExternalClasspath;
@@ -109,8 +108,12 @@ public final class HaxeExternalClasspathStore {
   private void refresh() {
     // no model edit: the event alone makes the platform re-read the providers
     Runnable noModelEdit = () -> {};
-    ProjectRootManagerEx rootManager = ProjectRootManager.getInstanceEx(project);
-    WriteAction.run(() -> rootManager.makeRootsChange(noModelEdit, RootsChangeRescanningInfo.RESCAN_DEPENDENCIES_IF_NEEDED));
+    // Consulo: ProjectRootManagerEx is internal; a commit of the unchanged module model fires the roots change
+    WriteAction.run(() -> {
+      if (project.isDisposed()) return;
+      noModelEdit.run();
+      ModuleManager.getInstance(project).getModifiableModel().commit();
+    });
     readSyntheticLibraries();
     PsiManager.getInstance(project).dropPsiCaches();
     DaemonCodeAnalyzer.getInstance(project).restart("haxe: external classpaths changed");

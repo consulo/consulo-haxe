@@ -57,7 +57,8 @@ import consulo.haxe.java.psi.PsiStatement;
 
 @CustomLog
 public class HaxeExpressionEvaluator {
-  static { log.setLevel(LogLevel.INFO); }
+  // Consulo: Logger.setLevel takes LoggerLevel and throws; INFO is the default level anyway
+  //static { log.setLevel(LogLevel.INFO); }
 
 
   static public HaxeExpressionEvaluatorContext evaluate(PsiElement element) {

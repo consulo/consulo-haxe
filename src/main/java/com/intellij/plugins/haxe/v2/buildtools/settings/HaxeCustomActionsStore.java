@@ -198,7 +198,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
     ContainerActions container = getOrCreate(ownerId);
     container.actions.removeIf(existing -> action.name().equals(existing.name));
     container.actions.add(toState(action));
-    HaxeBuildSettingsListener.publisher(project).customActionsChanged(ownerId);
+    HaxeBuildSettingsListener.Events.publisher(project).customActionsChanged(ownerId);
   }
 
   /** Replaces the action named {@code oldName}, keeping its position. */
@@ -207,12 +207,12 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
     for (int i = 0; i < container.actions.size(); i++) {
       if (oldName.equals(container.actions.get(i).name)) {
         container.actions.set(i, toState(action));
-        HaxeBuildSettingsListener.publisher(project).customActionsChanged(ownerId);
+        HaxeBuildSettingsListener.Events.publisher(project).customActionsChanged(ownerId);
         return;
       }
     }
     container.actions.add(toState(action));
-    HaxeBuildSettingsListener.publisher(project).customActionsChanged(ownerId);
+    HaxeBuildSettingsListener.Events.publisher(project).customActionsChanged(ownerId);
   }
 
   public void removeAction(String ownerId, String name) {
@@ -220,7 +220,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
     if (container != null) {
       container.actions.removeIf(action -> name.equals(action.name));
     }
-    HaxeBuildSettingsListener.publisher(project).customActionsChanged(ownerId);
+    HaxeBuildSettingsListener.Events.publisher(project).customActionsChanged(ownerId);
   }
 
   /** The custom actions, of any build file, that run {@code action} of {@code buildFile} before themselves. */
@@ -244,7 +244,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
         }
       }
     }
-    HaxeBuildSettingsListener.publisher(project).customActionsChanged(buildFile);
+    HaxeBuildSettingsListener.Events.publisher(project).customActionsChanged(buildFile);
   }
 
   /** Drops every run-before reference, from any build file, to {@code action} of {@code buildFile}. */
@@ -254,7 +254,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
         actionState.runBefore.removeIf(reference -> names(container.ownerId, reference, buildFile, action));
       }
     }
-    HaxeBuildSettingsListener.publisher(project).customActionsChanged(buildFile);
+    HaxeBuildSettingsListener.Events.publisher(project).customActionsChanged(buildFile);
   }
 
   /**

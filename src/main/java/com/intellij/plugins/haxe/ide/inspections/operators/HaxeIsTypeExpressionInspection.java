@@ -1,7 +1,12 @@
 package com.intellij.plugins.haxe.ide.inspections.operators;
 
 import consulo.language.editor.inspection.ProblemsHolder;
-import com.intellij.codeInspection.options.OptPane;
+import consulo.language.editor.inspection.InspectionToolState;
+import consulo.language.editor.inspection.LocalInspectionToolSession;
+import consulo.configurable.ConfigurableBuilder;
+import consulo.configurable.ConfigurableBuilderState;
+import consulo.configurable.UnnamedConfigurable;
+import consulo.util.xml.serializer.XmlSerializerUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
@@ -9,7 +14,6 @@ import com.intellij.plugins.haxe.lang.psi.HaxeIsTypeExpression;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiElementVisitor;
 
-import static com.intellij.codeInspection.options.OptPane.checkbox;
 import consulo.language.editor.annotation.HighlightSeverity;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -66,17 +70,39 @@ public class HaxeIsTypeExpressionInspection extends HaxeInspection {
   }
 
 
-  @SuppressWarnings("WeakerAccess") // made public for options serialization
-  public boolean enforce41Semantics = false;
+  // Consulo: options live in an InspectionToolState instead of OptPane-bound fields
+  public static class State implements InspectionToolState<State> {
+    @SuppressWarnings("WeakerAccess") // made public for options serialization
+    public boolean enforce41Semantics = false;
 
-  @Override
-  public OptPane getOptionsPane() {
-    return OptPane.pane(
-      checkbox("enforce41Semantics", HaxeBundle.message("haxe.inspections.is.type.expression.inspection.4dot1.compatible.name")));
+    @Override
+    public State getState() {
+      return this;
+    }
+
+    @Override
+    public void loadState(State state) {
+      XmlSerializerUtil.copyBean(state, this);
+    }
+
+    @Override
+    public @Nullable UnnamedConfigurable createConfigurable() {
+      ConfigurableBuilder<ConfigurableBuilderState> builder = ConfigurableBuilder.newBuilder();
+      builder.checkBox(HaxeBundle.messageValue("haxe.inspections.is.type.expression.inspection.4dot1.compatible.name"),
+                       () -> enforce41Semantics,
+                       b -> enforce41Semantics = b);
+      return builder.buildUnnamed();
+    }
   }
 
   @Override
-  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
+  public InspectionToolState<?> createStateProvider() {
+    return new State();
+  }
+
+  @Override
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly, LocalInspectionToolSession session, Object state) {
+    boolean enforce41Semantics = ((State)state).enforce41Semantics;
     HaxeProblemReporter reporter = HaxeProblemReporter.of(holder, getDefaultLevel().getSeverity());
     return new PsiElementVisitor() {
       @Override

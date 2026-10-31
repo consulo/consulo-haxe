@@ -18,7 +18,7 @@ package com.intellij.plugins.haxe.util;
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
 import consulo.process.util.ProcessOutput;
-import consulo.process.local.ExecUtil;
+import consulo.process.util.CapturingProcessUtil;
 import consulo.application.progress.ProgressManager;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
@@ -140,7 +140,7 @@ public class HaxeProcessUtil {
     try {
       if (null != timeLog) timeLog.stamp("Executing " + command);
       log.info("Starting external process: " + command);
-      ProcessOutput output = ExecUtil.execAndGetOutput(line);
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(line);
       if (stderr != null) stderr.addAll(output.getStderrLines());
       if (stdout != null) stdout.addAll(output.getStdoutLines());
 

@@ -1,6 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import consulo.component.extension.ExtensionPointName;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ExtensionAPI;
+import consulo.application.Application;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import org.jspecify.annotations.Nullable;
@@ -11,14 +13,14 @@ import org.jspecify.annotations.Nullable;
  * Diagrams plugin, so an absent extension means the diagram cannot be shown
  * and the entries offering it stay hidden.
  */
+// Consulo: extension points are declared by the interface itself
+@ExtensionAPI(ComponentScope.APPLICATION)
 public interface HaxeLibraryDiagramOpener {
-
-  ExtensionPointName<HaxeLibraryDiagramOpener> EP_NAME = ExtensionPointName.create("com.intellij.plugins.haxe.libraryDiagramOpener");
 
   /** The opener when the Diagrams plugin is present, else null. */
   @Nullable
   static HaxeLibraryDiagramOpener available() {
-    return EP_NAME.getExtensionList().stream().findFirst().orElse(null);
+    return Application.get().getExtensionList(HaxeLibraryDiagramOpener.class).stream().findFirst().orElse(null);
   }
 
   void open(Project project, HaxeBuildFile buildFile);

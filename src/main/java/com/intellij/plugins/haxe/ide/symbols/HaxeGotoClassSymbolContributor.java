@@ -1,6 +1,8 @@
 
 package com.intellij.plugins.haxe.ide.symbols;
 
+import consulo.haxe.navigation.HaxeNameContributor;
+import consulo.ide.navigation.GotoSymbolContributor;
 import consulo.ide.navigation.ChooseByNameContributor;
 import consulo.navigation.NavigationItem;
 import consulo.project.DumbService;
@@ -15,7 +17,7 @@ import java.util.*;
 import consulo.annotation.component.ExtensionImpl;
 
 @ExtensionImpl
-public class HaxeGotoClassSymbolContributor implements ChooseByNameContributor {
+public class HaxeGotoClassSymbolContributor implements GotoSymbolContributor, HaxeNameContributor {
 
 
   @Override

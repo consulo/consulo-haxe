@@ -18,9 +18,9 @@
 package com.intellij.plugins.haxe.ide.library;
 
 import consulo.application.progress.ProgressIndicator;
-import consulo.content.OrderRootType;
+import consulo.localize.LocalizeValue;
 import consulo.content.library.ui.RootDetector;
-import com.intellij.openapi.vfs.JarFileSystem;
+import consulo.virtualFileSystem.archive.ArchiveFileSystem;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.util.VirtualFileVisitor;
@@ -36,7 +36,7 @@ import java.util.List;
  * @author: Fedor.Korotkov
  */
 public class HaxeLibRootDetector extends RootDetector {
-  protected HaxeLibRootDetector(OrderRootType rootType, String presentableRootTypeName) {
+  protected HaxeLibRootDetector(String rootType, LocalizeValue presentableRootTypeName) {
     super(rootType, false, presentableRootTypeName);
   }
 
@@ -48,7 +48,7 @@ public class HaxeLibRootDetector extends RootDetector {
   }
 
   public static void collectRoots(VirtualFile file, final List<VirtualFile> result, @Nullable final ProgressIndicator progressIndicator) {
-    if (file.getFileSystem() instanceof JarFileSystem) {
+    if (file.getFileSystem() instanceof ArchiveFileSystem) {
       return;
     }
     VirtualFileUtil.visitChildrenRecursively(file, new VirtualFileVisitor() {

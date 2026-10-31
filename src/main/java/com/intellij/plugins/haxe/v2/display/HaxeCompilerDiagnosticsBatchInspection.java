@@ -1,0 +1,44 @@
+package com.intellij.plugins.haxe.v2.display;
+
+import consulo.language.editor.inspection.LocalInspectionTool;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.plugins.haxe.HaxeBundle;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
+
+// Consulo: top-level - the component binding generator does not handle nested classes (was HaxeCompilerDiagnosticsBatchInspections.*)
+@ExtensionImpl
+public class HaxeCompilerDiagnosticsBatchInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.compiler.diagnostics.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.compiler.diagnostics");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.ERROR;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
+  @Override
+  public String getShortName() {
+    return HaxeCompilerDiagnosticsBatchInspections.ERRORS_SHORT_NAME;
+  }
+}

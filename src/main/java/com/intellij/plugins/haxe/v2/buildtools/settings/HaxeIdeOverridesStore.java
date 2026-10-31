@@ -90,7 +90,7 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
       }
     }
     this.state = state;
-    HaxeBuildSettingsListener.publisher(project).stateLoaded();
+    HaxeBuildSettingsListener.Events.publisher(project).stateLoaded();
   }
 
   /** The build file's define entries, in name order. */
@@ -166,7 +166,7 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   /** Drops an entry left with nothing set, so the stored file lists only build files that have overrides. */
   private void changed(String buildFilePath) {
     state.buildFiles.removeIf(overrides -> buildFilePath.equals(overrides.buildFilePath) && isEmpty(overrides));
-    HaxeBuildSettingsListener.publisher(project).ideOverridesChanged(buildFilePath);
+    HaxeBuildSettingsListener.Events.publisher(project).ideOverridesChanged(buildFilePath);
   }
 
   private static boolean isEmpty(BuildFileOverrides overrides) {

@@ -96,7 +96,7 @@ public final class HaxeExpressionNames {
     if (!(call.getExpression() instanceof HaxeReferenceExpression callee)) return List.of();
     String method = referenceName(callee);
     if (method == null) return List.of();
-    List<String> words = NameUtilCore.nameToWordList(method);
+    List<String> words = List.of(NameUtilCore.splitNameIntoWords(method));
     boolean namesAProperty = words.size() > 1 && PROPERTY_VERBS.contains(StringUtil.toLowerCase(words.getFirst()));
     if (!namesAProperty) return List.of(method);
 

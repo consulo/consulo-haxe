@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.util;
 
+import consulo.util.io.PathUtil;
 import consulo.util.io.OSAgnosticPathUtil;
-import com.intellij.util.PathUtilRt;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.InvalidPathException;
@@ -24,7 +24,7 @@ public final class HaxeExternalPaths {
   @Nullable
   public static Path pathOf(@Nullable String text) {
     if (text == null || text.isBlank()) return null;
-    if (hasControlCharacter(text) || PathUtilRt.startsWithSeparatorSeparator(text)) return null;
+    if (hasControlCharacter(text) || PathUtil.startsWithSeparatorSeparator(text)) return null;
     try {
       return Path.of(text);
     }

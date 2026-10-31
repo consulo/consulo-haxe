@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.esotericsoftware.kryo.kryo5.util.Null;
 import consulo.language.editor.annotation.AnnotationBuilder;
 import consulo.application.util.RecursionGuard;
 import consulo.application.util.RecursionManager;
@@ -1978,7 +1977,7 @@ public class HaxeExpressionEvaluatorHandlers {
     return null;
   }
 
-  @Null
+  @Nullable
   private static HaxeClass tryGetMethodDeclaringClass(HaxeCallExpression expression) {
     HaxeMethodModel model = tryGetMethodModel(expression);
     if (model != null) {

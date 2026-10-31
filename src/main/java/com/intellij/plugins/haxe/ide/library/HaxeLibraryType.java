@@ -17,25 +17,16 @@
  */
 package com.intellij.plugins.haxe.ide.library;
 
-import consulo.module.Module;
-import com.intellij.openapi.module.ModuleType;
-import consulo.project.Project;
 import consulo.content.library.DummyLibraryProperties;
 import consulo.content.library.LibraryType;
-import consulo.content.library.NewLibraryConfiguration;
 import consulo.content.library.PersistentLibraryKind;
-import consulo.content.library.LibraryTypeService;
 import consulo.content.library.ui.LibraryEditorComponent;
 import consulo.content.library.ui.LibraryPropertiesEditor;
 import consulo.content.library.ui.LibraryRootsComponentDescriptor;
-import com.intellij.openapi.roots.ui.configuration.FacetsProvider;
-import consulo.virtualFileSystem.VirtualFile;
-import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
-import consulo.content.library.LibraryTypeService;
 import consulo.ui.image.Image;
+import consulo.application.Application;
 import consulo.annotation.component.ExtensionImpl;
 
 /**
@@ -60,19 +51,7 @@ public class HaxeLibraryType extends LibraryType<DummyLibraryProperties> {
     return "Haxe";
   }
 
-  @Override
-  public boolean isSuitableModule(Module module, FacetsProvider facetsProvider) {
-    return HaxeModuleType.isHaxeModule(module);
-  }
-
-  @Override
-  public NewLibraryConfiguration createNewLibrary(JComponent parentComponent,
-                                                  @Nullable VirtualFile contextDirectory,
-                                                  Project project) {
-
-    return LibraryTypeService.getInstance()
-      .createLibraryFromFiles(createLibraryRootsComponentDescriptor(), parentComponent, contextDirectory, this, project);
-  }
+  // Consulo: no isSuitableModule()/FacetsProvider; createNewLibrary() default already uses the roots component descriptor
 
   @Override
   public LibraryRootsComponentDescriptor createLibraryRootsComponentDescriptor() {
@@ -85,11 +64,11 @@ public class HaxeLibraryType extends LibraryType<DummyLibraryProperties> {
   }
 
   @Override
-  public @Nullable Image getIcon(@Nullable DummyLibraryProperties properties) {
+  public @Nullable Image getIcon() {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 
   public static HaxeLibraryType getInstance() {
-    return LibraryType.EP_NAME.findExtension(HaxeLibraryType.class);
+    return Application.get().getExtensionPoint(LibraryType.class).findExtension(HaxeLibraryType.class);
   }
 }

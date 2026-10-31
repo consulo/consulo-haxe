@@ -2036,3 +2036,5 @@ haxe.roots.offer.title:
     text: "Configure Folders from Build File"
 haxe.roots.offer.message:
     text: "Mark folders based on {0}? Its classpath directories become source roots and its output locations are excluded."
+haxe.haxelib.sync.notification.group:
+    text: "Haxelib Synchronization"

@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.ide.lookup.indexed;
 
 import consulo.language.editor.CodeInsightSettings;
 import consulo.language.editor.completion.lookup.TailType;
-import com.intellij.codeInsight.TailTypes;
 import consulo.language.editor.completion.lookup.InsertionContext;
 import consulo.language.editor.completion.CompletionStyleUtil;
 import consulo.language.editor.completion.lookup.ParenthesesInsertHandler;
@@ -13,8 +12,6 @@ import consulo.codeEditor.Editor;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.psi.PsiUtilCore;
 
 public class HaxelookupInsertUtil {
    public  static PsiElement insertParentheses(InsertionContext context,
@@ -25,10 +22,10 @@ public class HaxelookupInsertUtil {
         char completionChar = context.getCompletionChar();
         PsiFile file = context.getFile();
 
-        TailType tailType = completionChar == '(' ? TailTypes.noneType() :
-                completionChar == ':' ? TailTypes.conditionalExpressionColonType() :
+        TailType tailType = completionChar == '(' ? TailType.NONE :
+                completionChar == ':' ? TailType.COND_EXPR_COLON :
                         LookupItem.handleCompletionChar(context.getEditor(), item, completionChar);
-        boolean hasTail = tailType != TailTypes.noneType() && tailType != TailTypes.unknownType();
+        boolean hasTail = tailType != TailType.NONE && tailType != TailType.UNKNOWN;
         boolean smart = completionChar == Lookup.COMPLETE_STATEMENT_SELECT_CHAR;
 
         if (completionChar == '(' || completionChar == '.' || completionChar == ',' || completionChar == ';' || completionChar == ':' || completionChar == ' ') {
@@ -46,7 +43,8 @@ public class HaxelookupInsertUtil {
 
         CommonCodeStyleSettings styleSettings = CompletionStyleUtil.getCodeStyleSettings(context);
         PsiElement elementAt = file.findElementAt(context.getStartOffset());
-        if (elementAt == null || !(elementAt.getParent() instanceof PsiMethodReferenceExpression)) {
+        // Consulo: the Java method-reference / lambda checks of the JavaCompletionUtil original do not apply to Haxe PSI
+        {
             boolean hasParameters = hasParams;
             boolean spaceBetweenParentheses = hasParams && styleSettings.SPACE_WITHIN_METHOD_CALL_PARENTHESES;
             new ParenthesesInsertHandler<>(styleSettings.SPACE_BEFORE_METHOD_CALL_PARENTHESES, spaceBetweenParentheses,
@@ -54,17 +52,6 @@ public class HaxelookupInsertUtil {
                 @Override
                 protected boolean placeCaretInsideParentheses(InsertionContext context1, LookupElement item1) {
                     return hasParameters;
-                }
-
-                @Override
-                protected PsiElement findExistingLeftParenthesis(InsertionContext context) {
-                    PsiElement token = super.findExistingLeftParenthesis(context);
-                    return isPartOfLambda(token) ? null : token;
-                }
-
-                private static boolean isPartOfLambda(PsiElement token) {
-                    return token != null && token.getParent() instanceof PsiExpressionList &&
-                            PsiUtilCore.getElementType(PsiTreeUtil.nextVisibleLeaf(token.getParent())) == JavaTokenType.ARROW;
                 }
             }.handleInsert(context, item);
         }

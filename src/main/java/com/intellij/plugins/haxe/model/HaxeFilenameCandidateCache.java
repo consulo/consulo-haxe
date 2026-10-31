@@ -41,7 +41,7 @@ public final class HaxeFilenameCandidateCache {
   /** All files with this name in project+library scope; empty means a definitive miss. */
   public Collection<VirtualFile> candidatesFor(String fileName) {
     return byName.computeIfAbsent(fileName, name ->
-      FilenameIndex.getVirtualFilesByName(name, GlobalSearchScope.allScope(project)));
+      FilenameIndex.getVirtualFilesByName(project, name, GlobalSearchScope.allScope(project)));
   }
 
   public void clearCaches() {

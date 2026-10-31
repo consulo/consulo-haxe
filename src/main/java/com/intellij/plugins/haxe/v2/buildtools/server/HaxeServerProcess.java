@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.internal.OSProcessHandler;
+import consulo.haxe.process.HaxeOSProcessHandler;
 import consulo.process.event.ProcessEvent;
 import consulo.process.event.ProcessListener;
 import consulo.process.ProcessOutputType;
@@ -31,7 +31,7 @@ class HaxeServerProcess {
   @Nullable final String sdkName;
   final String displayName;
   final HaxeServerConsoleOutput output = new HaxeServerConsoleOutput();
-  private volatile OSProcessHandler handler;
+  private volatile HaxeOSProcessHandler handler;
   int port = -1;
 
   HaxeServerProcess(String id, String executablePath, @Nullable String sdkName, String displayName) {
@@ -42,13 +42,13 @@ class HaxeServerProcess {
   }
 
   boolean isAlive() {
-    OSProcessHandler current = handler;
+    HaxeOSProcessHandler current = handler;
     return current != null && !current.isProcessTerminated();
   }
 
   /** The handler of the running process; null after a stop. A termination callback compares its handler with this one. */
   @Nullable
-  OSProcessHandler handler() {
+  HaxeOSProcessHandler handler() {
     return handler;
   }
 
@@ -62,8 +62,8 @@ class HaxeServerProcess {
   void start(GeneralCommandLine commandLine,
              boolean stdio,
              IntFunction<String> terminatedMessage,
-             ObjIntConsumer<OSProcessHandler> onTerminated) throws ExecutionException {
-    OSProcessHandler started = newHandler(commandLine, stdio);
+             ObjIntConsumer<HaxeOSProcessHandler> onTerminated) throws ExecutionException {
+    HaxeOSProcessHandler started = newHandler(commandLine, stdio);
     started.addProcessListener(new Forwarder(started, terminatedMessage, onTerminated));
     // assigned before the start, so a process that dies at once still matches its handler
     handler = started;
@@ -76,7 +76,7 @@ class HaxeServerProcess {
    * stdin for a {@code -D display-stdin} request that carries no buffer, and
    * an open pipe nobody writes would hang that request.
    */
-  private static void closeInput(OSProcessHandler started) {
+  private static void closeInput(HaxeOSProcessHandler started) {
     OutputStream input = started.getProcessInput();
     if (input == null) return;
     try {
@@ -88,7 +88,7 @@ class HaxeServerProcess {
 
   /** Stops the process. The handler is cleared first, so the termination callback recognizes a deliberate stop. */
   void stop() {
-    OSProcessHandler current = handler;
+    HaxeOSProcessHandler current = handler;
     handler = null;
     port = -1;
     if (current != null && !current.isProcessTerminated()) {
@@ -96,31 +96,21 @@ class HaxeServerProcess {
     }
   }
 
-  private static OSProcessHandler newHandler(GeneralCommandLine commandLine, boolean stdio) throws ExecutionException {
-    return new OSProcessHandler(commandLine) {
-      // a server is a long-running, mostly idle daemon, and the default reader busy-polls and wastes CPU
-      @Override
-      protected BaseOutputReader.Options readerOptions() {
-        return BaseOutputReader.Options.forMostlySilentProcess();
-      }
-
-      // a stdio server answers on stderr, which its display channel reads instead of the console
-      @Override
-      protected boolean processHasSeparateErrorStream() {
-        return !stdio;
-      }
-    };
+  private static HaxeOSProcessHandler newHandler(GeneralCommandLine commandLine, boolean stdio) throws ExecutionException {
+    // a server is a long-running, mostly idle daemon, and the default reader busy-polls and wastes CPU;
+    // a stdio server answers on stderr, which its display channel reads instead of the console
+    return HaxeOSProcessHandler.start(commandLine, BaseOutputReader.Options.forMostlySilentProcess(), !stdio);
   }
 
   /** Forwards the process output to the console and reports the end of the process. */
   private final class Forwarder implements ProcessListener {
-    private final OSProcessHandler started;
+    private final HaxeOSProcessHandler started;
     private final IntFunction<String> terminatedMessage;
-    private final ObjIntConsumer<OSProcessHandler> onTerminated;
+    private final ObjIntConsumer<HaxeOSProcessHandler> onTerminated;
 
-    Forwarder(OSProcessHandler started,
+    Forwarder(HaxeOSProcessHandler started,
               IntFunction<String> terminatedMessage,
-              ObjIntConsumer<OSProcessHandler> onTerminated) {
+              ObjIntConsumer<HaxeOSProcessHandler> onTerminated) {
       this.started = started;
       this.terminatedMessage = terminatedMessage;
       this.onTerminated = onTerminated;

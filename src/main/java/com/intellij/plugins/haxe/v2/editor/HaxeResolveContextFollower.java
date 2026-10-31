@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.v2.editor;
 
+import jakarta.inject.Inject;
 import consulo.fileEditor.FileEditorManager;
 import consulo.fileEditor.event.FileEditorManagerEvent;
 import consulo.fileEditor.event.FileEditorManagerListener;
@@ -36,6 +37,8 @@ public final class HaxeResolveContextFollower implements FileEditorManagerListen
   private static final Key<Boolean> OPENED = Key.create("haxe.resolve.context.opened");
 
   private final Project project;
+
+  @Inject
 
   public HaxeResolveContextFollower(Project project) {
     this.project = project;

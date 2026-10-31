@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.ReadAction;
 import consulo.fileEditor.FileEditorManager;
-import consulo.navigation.OpenFileDescriptor;
+import consulo.navigation.OpenFileDescriptorFactory;
 import consulo.project.Project;
 import consulo.util.dataholder.Key;
 import consulo.util.lang.StringUtil;
@@ -132,7 +132,7 @@ public final class HaxeGeneratedCodePreview {
 
   /** Opens a prepared preview in the editor and closes the older previews it replaces. EDT only. */
   public static void openPrepared(Project project, PreparedPreview prepared) {
-    new OpenFileDescriptor(project, prepared.file(), prepared.offset()).navigate(true);
+    OpenFileDescriptorFactory.getInstance(project).builder(prepared.file()).offset(prepared.offset()).build().navigate(true);
     closeReplacedPreviews(project, prepared.file());
   }
 

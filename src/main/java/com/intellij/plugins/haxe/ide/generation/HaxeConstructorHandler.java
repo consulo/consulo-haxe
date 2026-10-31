@@ -35,6 +35,8 @@ import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.lang.StringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -91,7 +93,7 @@ public class HaxeConstructorHandler extends BaseHaxeGenerateHandler {
 
         boolean first = true;
 
-        PsiElement anchor = clazz.getBodyPsi() != null ? PsiTreeUtil.getDeepestVisibleFirst(clazz.getBodyPsi()) : null;
+        PsiElement anchor = clazz.getBodyPsi() != null ? getDeepestVisibleFirst(clazz.getBodyPsi()) : null;
 
         List<HaxeFieldModel> fields = clazz.getFields();
         for (HaxeFieldModel field : fields) {
@@ -172,6 +174,15 @@ public class HaxeConstructorHandler extends BaseHaxeGenerateHandler {
         }
       }
     }
+  }
+
+  // Consulo: PsiTreeUtil.getDeepestVisibleFirst is missing
+  private static @Nullable PsiElement getDeepestVisibleFirst(PsiElement psiElement) {
+    PsiElement first = PsiTreeUtil.getDeepestFirst(psiElement);
+    if (StringUtil.isEmptyOrSpaces(first.getText())) {
+      first = PsiTreeUtil.nextVisibleLeaf(first);
+    }
+    return first;
   }
 }
 

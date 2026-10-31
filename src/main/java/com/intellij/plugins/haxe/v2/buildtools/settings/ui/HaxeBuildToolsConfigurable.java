@@ -1,14 +1,17 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
+import jakarta.inject.Inject;
+import consulo.configurable.ProjectConfigurable;
+import consulo.ui.annotation.RequiredUIAccess;
+import consulo.ui.Component;
 import consulo.disposer.Disposable;
-import consulo.ui.ModalityState;
+import consulo.application.Application;
 import consulo.application.ReadAction;
 import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.configurable.SearchableConfigurable;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import consulo.disposer.Disposer;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 import com.intellij.plugins.haxe.util.HaxeModuleDetection;
@@ -23,13 +26,11 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import consulo.application.util.concurrent.AppExecutorUtil;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import consulo.disposer.Disposer;
 import consulo.localize.LocalizeValue;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.content.bundle.SdkTable;
@@ -38,7 +39,7 @@ import consulo.content.bundle.SdkTable;
  * Settings page under Build, Execution, Deployment | Build Tools | Haxe.
  */
 @ExtensionImpl
-public final class HaxeBuildToolsConfigurable implements SearchableConfigurable {
+public final class HaxeBuildToolsConfigurable implements ProjectConfigurable, SearchableConfigurable {
   // Consulo: registration metadata from upstream plugin.xml
   @Override
   public String getParentId() {
@@ -50,7 +51,8 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
 
   private final Project project;
   private HaxeBuildToolsSettingsPanel panel;
-  private Disposable validatorsDisposable;
+
+  @Inject
 
   public HaxeBuildToolsConfigurable(Project project) {
     this.project = project;
@@ -66,20 +68,21 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
     return HaxeBundle.messageValue("haxe.build.tools.configurable.name");
   }
 
+  @RequiredUIAccess
   @Override
-  public @Nullable JComponent createComponent() {
+  public @Nullable Component createUIComponent(Disposable parentDisposable) {
     if (panel == null) {
-      panel = new HaxeBuildToolsSettingsPanel();
+      panel = new HaxeBuildToolsSettingsPanel(parentDisposable);
       panel.addSdkSelectionListener(this::updateInheritedDefaults);
       // before reset() fills the fields, so a stored path that does not resolve warns on open
-      validatorsDisposable = Disposer.newDisposable();
-      panel.registerValidators(validatorsDisposable);
+      panel.registerValidators(parentDisposable);
     }
     reset();
     return panel.getComponent();
   }
 
   /** The grayed defaults the empty overrides inherit, recomputed for the SDK currently selected in the panel. */
+  @RequiredUIAccess
   private void updateInheritedDefaults() {
     HaxeBuildToolsSettingsPanel currentPanel = panel;
     String sdkName = currentPanel.getSelectedSdkName();
@@ -87,7 +90,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
     // or a slow/network PATH freezes the settings dialog on each SDK change
     ReadAction.nonBlocking(() -> HaxeToolPathResolver.inheritedRuntimeDefaults(sdkName))
       .expireWhen(() -> panel != currentPanel)
-      .finishOnUiThread(ModalityState.defaultModalityState(), defaults -> {
+      .finishOnUiThread(Application::getDefaultModalityState, defaults -> {
         boolean selectionUnchanged = Objects.equals(sdkName, currentPanel.getSelectedSdkName());
         if (selectionUnchanged) {
           currentPanel.setInheritedDefaults(defaults);
@@ -96,6 +99,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
       .submit(AppExecutorUtil.getAppExecutorService());
   }
 
+  @RequiredUIAccess
   @Override
   public boolean isModified() {
     if (panel == null) return false;
@@ -113,6 +117,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
            || panel.isLiveTestReporting() != settings.isLiveTestReporting();
   }
 
+  @RequiredUIAccess
   @Override
   public void apply() {
     if (panel == null) return;
@@ -163,7 +168,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
       HaxeDisplayProcessManager.getInstance(project).stopAll();
     }
     // the tool window's rows and the define context derive from these settings
-    HaxeBuildSettingsListener.publisher(project).compilerSettingsChanged();
+    HaxeBuildSettingsListener.Events.publisher(project).compilerSettingsChanged();
   }
 
   /** Haxe modules without an Environment override follow the default SDK. */
@@ -172,7 +177,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
     HaxeEnvironmentStore environment = HaxeEnvironmentStore.getInstance(project);
     ReadAction.nonBlocking(() -> modulesFollowingDefaultSdk(environment))
       .inSmartMode(project)
-      .finishOnUiThread(ModalityState.defaultModalityState(), names -> {
+      .finishOnUiThread(Application::getDefaultModalityState, names -> {
         for (String moduleName : names) {
           applier.applyAsync(moduleName, HaxeToolPathResolver.effectiveSdkName(project, moduleName));
         }
@@ -190,6 +195,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
     return names;
   }
 
+  @RequiredUIAccess
   @Override
   public void reset() {
     if (panel == null) return;
@@ -209,10 +215,6 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
 
   @Override
   public void disposeUIResources() {
-    if (validatorsDisposable != null) {
-      Disposer.dispose(validatorsDisposable);
-      validatorsDisposable = null;
-    }
     panel = null;
   }
 

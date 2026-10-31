@@ -27,11 +27,13 @@ public class HaxeConsoleFilterProvider implements ConsoleFilterProviderEx {
   @Override
   public Filter [] getDefaultFilters(Project project, SearchScope scope) {
     List<Filter> filters = new ArrayList<>();
+    // Consulo: the provider receives a plain SearchScope
+    GlobalSearchScope globalScope = scope instanceof GlobalSearchScope gs ? gs : GlobalSearchScope.allScope(project);
 
     if (HaxeProjectSettings.getInstance(project).getDetectCodeReferencesInConsole()) {
-      filters.add(new HaxeCompilerMessageFilter(project, scope));
-      filters.add(new HaxeStackTraceFilter(project, scope));
-      filters.add(new HaxeUtestFailureFilter(project, scope));
+      filters.add(new HaxeCompilerMessageFilter(project, globalScope));
+      filters.add(new HaxeStackTraceFilter(project, globalScope));
+      filters.add(new HaxeUtestFailureFilter(project, globalScope));
     }
     return filters.toArray(Filter[]::new);
   }

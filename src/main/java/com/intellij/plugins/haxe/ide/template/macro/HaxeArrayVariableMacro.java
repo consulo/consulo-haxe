@@ -44,8 +44,8 @@ import consulo.annotation.component.ExtensionImpl;
 @ExtensionImpl
 public class HaxeArrayVariableMacro extends Macro {
   @Override
-  public LocalizeValue getName() {
-    return LocalizeValue.of("haxeArrayVariable");
+  public String getName() {
+    return "haxeArrayVariable";
   }
 
   @Override

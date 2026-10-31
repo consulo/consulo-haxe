@@ -3,7 +3,6 @@ package com.intellij.plugins.haxe.model;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.*;
 import consulo.application.util.CachedValuesManager;
-import lombok.val;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -42,14 +41,14 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
   }
 
   private static List<HaxeType> _getCompositeTypes(HaxeAnonymousType anonymousType) {
-    val items = new ArrayList<HaxeType>();
+    var items = new ArrayList<HaxeType>();
     if (anonymousType != null) {
       items.addAll(anonymousType.getTypeList());
     }
     return items;
   }
   private static List<HaxeType> _getExtendsTypes(HaxeAnonymousType anonymousType) {
-    val items = new ArrayList<HaxeType>();
+    var items = new ArrayList<HaxeType>();
     List<HaxeAnonymousTypeBody> bodyList = anonymousType.getAnonymousTypeBodyList();
     for (HaxeAnonymousTypeBody anonymousTypeBody : bodyList) {
       if (anonymousTypeBody != null) {

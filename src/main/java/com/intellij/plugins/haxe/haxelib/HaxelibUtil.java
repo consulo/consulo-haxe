@@ -16,6 +16,7 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
+import consulo.platform.Platform;
 import consulo.module.Module;
 import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
@@ -65,7 +66,7 @@ public class HaxelibUtil {
 
   static Key<VirtualFile> HaxelibRootKey = new Key<VirtualFile>("Haxelib.rootDirectory");
 
-  static final String HAXELIB_LOG_ID = "Haxelib Synchronization";
+  static final String HAXELIB_LOG_ID = "haxe.haxelib.sync";
 
   // TODO: Figure out what the haxelib configuration is coming from and watch for changes, to invalidate the cache.
   //       (In practice this will not change often.
@@ -193,7 +194,7 @@ public class HaxelibUtil {
         logWarningEvent(HaxeBundle.message("haxelib.synchronization.title"), s);
         continue; // break??
       }
-      s = FileUtil.normalize(s);
+      s = FileUtil.normalize(s, Platform.current().os().isWindows());
       if (FileUtil.startsWith(s, rootName)) {
         String libClasspath = FileUtil.getRelativePath(rootName, s, '/');
         String[] libParts = libClasspath.split("/");  // Instead of FileUtil.splitpath() because normalized names use '/'

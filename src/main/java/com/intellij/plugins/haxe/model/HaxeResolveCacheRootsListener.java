@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.model;
 
+import jakarta.inject.Inject;
 import consulo.project.Project;
 import consulo.module.content.layer.event.ModuleRootEvent;
 import consulo.module.content.layer.event.ModuleRootListener;
@@ -17,6 +18,8 @@ import consulo.annotation.component.ComponentScope;
 public final class HaxeResolveCacheRootsListener implements ModuleRootListener {
 
   private final Project project;
+
+  @Inject
 
   public HaxeResolveCacheRootsListener(Project project) {
     this.project = project;

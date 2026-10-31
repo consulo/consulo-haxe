@@ -15,8 +15,6 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
-import consulo.annotation.component.TopicImpl;
-import consulo.annotation.component.ComponentScope;
 
 /**
  * Turns file-system changes to build files into {@link HaxeBuildEventListener}
@@ -24,8 +22,9 @@ import consulo.annotation.component.ComponentScope;
  * file with a build-file extension counts, so a configuration file that a
  * build file includes does too. The IDE's own settings files are xml as
  * well and are left out, as are files outside the project's content.
+ * <p>
+ * Consulo: VFS events are application-level - dispatched per open project by {@link com.intellij.plugins.haxe.v2.HaxeProjectBulkFileListener}.
  */
-@TopicImpl(ComponentScope.PROJECT)
 public final class HaxeBuildFileChangeListener implements BulkFileListener {
   /** Where the IDE keeps its settings (workspace.xml, the plugin's stores), saved on the IDE's own schedule. */
   private static final String IDE_SETTINGS_FOLDER = "/.idea/";
@@ -39,7 +38,7 @@ public final class HaxeBuildFileChangeListener implements BulkFileListener {
   @Override
   public void after(List<? extends VFileEvent> events) {
     if (project.isDisposed()) return;
-    HaxeBuildEventListener publisher = HaxeBuildEventListener.publisher(project);
+    HaxeBuildEventListener publisher = HaxeBuildEventListener.Events.publisher(project);
     for (VFileEvent event : events) {
       announce(event, publisher);
     }

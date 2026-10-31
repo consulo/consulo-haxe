@@ -41,13 +41,9 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
   private static final String DOUBLE_QUOTES = "\"";
 
   public ConvertQuotesIntention() {
-    setText(getFamilyName());
+    setText(HaxeBundle.messageValue("haxe.intention.convert.quotes.family"));
   }
 
-  @Override
-  public LocalizeValue getName() {
-    return HaxeBundle.messageValue("haxe.intention.convert.quotes.family");
-  }
 
   @Override
   public boolean isAvailable(Project project, Editor editor, PsiFile file) {
@@ -66,15 +62,15 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
   }
 
   /** The label says what the switch does to a {@code $}: the two quote kinds differ in exactly that. */
-  private static String labelFor(HaxeStringLiteralExpression expression) {
+  private static LocalizeValue labelFor(HaxeStringLiteralExpression expression) {
     if (isWrappedWithDoubleQuotes(expression)) {
       return hasDollar(expression)
-             ? HaxeBundle.message("haxe.quickfix.convert.to.single.quotes.interpolating")
-             : HaxeBundle.message("haxe.quickfix.surround.with.single.quotation.marks");
+             ? HaxeBundle.messageValue("haxe.quickfix.convert.to.single.quotes.interpolating")
+             : HaxeBundle.messageValue("haxe.quickfix.surround.with.single.quotation.marks");
     }
     return hasInterpolation(expression)
-           ? HaxeBundle.message("haxe.quickfix.convert.to.double.quotes.plain.text")
-           : HaxeBundle.message("haxe.quickfix.surround.with.double.quotation.marks");
+           ? HaxeBundle.messageValue("haxe.quickfix.convert.to.double.quotes.plain.text")
+           : HaxeBundle.messageValue("haxe.quickfix.surround.with.double.quotation.marks");
   }
 
   /** The string literal at the caret of a Haxe file, or null. */

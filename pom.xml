@@ -97,6 +97,7 @@
                         <dependency>com.intellij.xml</dependency>
                         <dependency>com.intellij.regexp</dependency>
                         <dependency>consulo.json</dependency>
+                        <dependency>com.intellij.spellchecker</dependency>
                     </dependencies>
                     <packaging>
                         <skip>${dev.mode}</skip>
@@ -325,6 +326,12 @@
         <dependency>
             <groupId>consulo</groupId>
             <artifactId>consulo-language-editor-api</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>consulo</groupId>
+            <artifactId>consulo-language-spellchecker-api</artifactId>
             <version>${project.version}</version>
             <scope>provided</scope>
         </dependency>

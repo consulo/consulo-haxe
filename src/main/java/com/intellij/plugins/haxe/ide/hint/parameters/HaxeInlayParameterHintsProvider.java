@@ -26,6 +26,7 @@ import consulo.language.editor.inlay.InlayParameterHintsProvider;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import consulo.language.Language;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.localize.LocalizeValue;
 
 @ExtensionImpl
 public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvider {
@@ -36,11 +37,11 @@ public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvi
   }
 
 
-  Option showHintsForConstructors = new Option("haxe.parameter.hint.constructor", ()-> HaxeHintBundle.message("haxe.parameter.hint.constructor.description"), true);
-  Option showHintsForMethodCalls = new Option("haxe.parameter.hint.method", ()-> HaxeHintBundle.message("haxe.parameter.hint.method.description"), true);
-  Option showHintsForEnumConstructors = new Option("haxe.parameter.hint.enum.constructor", ()-> HaxeHintBundle.message("haxe.parameter.hint.enum.constructor.description"), true);
+  Option showHintsForConstructors = new Option("haxe.parameter.hint.constructor", HaxeHintBundle.messageValue("haxe.parameter.hint.constructor.description"), true);
+  Option showHintsForMethodCalls = new Option("haxe.parameter.hint.method", HaxeHintBundle.messageValue("haxe.parameter.hint.method.description"), true);
+  Option showHintsForEnumConstructors = new Option("haxe.parameter.hint.enum.constructor", HaxeHintBundle.messageValue("haxe.parameter.hint.enum.constructor.description"), true);
 
-  Option showHintsForAnyParameterExpressions = new Option("haxe.parameter.hint.parameter.all", ()-> HaxeHintBundle.message("haxe.parameter.hint.parameter.all.description"), false);
+  Option showHintsForAnyParameterExpressions = new Option("haxe.parameter.hint.parameter.all", HaxeHintBundle.messageValue("haxe.parameter.hint.parameter.all.description"), false);
 
   @Override
   public List<Option> getSupportedOptions() {
@@ -66,6 +67,12 @@ public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvi
       "startsWith(*)",
       "endsWith(*)"
     );
+  }
+
+  // Consulo: preview sample required by the platform
+  @Override
+  public LocalizeValue getPreviewFileText() {
+    return LocalizeValue.of("class A {\n  static function foo(name:String, isChanged:Bool) {}\n\n  static function bar() {\n    foo(\"\", false);\n  }\n}");
   }
 
 
@@ -132,7 +139,6 @@ public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvi
     }
   }
 
-  @Nullable
   private void handleNewExpressions(HaxeNewExpression newExpression, List<InlayInfo> infoList) {
     HaxeCallExpressionContextContainer contextContainer = HaxeCallExpressionUtil.createContextForConstructorCall(newExpression);
     HaxeCallExpressionEvaluation validation = contextContainer.evaluateContexts();

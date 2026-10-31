@@ -177,7 +177,7 @@ public final class HaxeLanguageLevelUtil {
    * highlighting restarts. Every path that changes a level setting calls this.
    */
   public static void notifyLanguageLevelChanged(Project project) {
-    HaxeBuildSettingsListener.publisher(project).compilerSettingsChanged();
+    HaxeBuildSettingsListener.Events.publisher(project).compilerSettingsChanged();
     DaemonCodeAnalyzer.getInstance(project).restart("haxe: language level changed");
   }
 }

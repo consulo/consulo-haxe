@@ -1,0 +1,10 @@
+compiler.working.path:
+    text: "Working path: {0}"
+compiler.output.path:
+    text: "Output path: {0}"
+compiler.output.file:
+    text: "Output file: {0}"
+compiler.cancellation.stopping.process:
+    text: "Build cancelled. Stopping the compiler process..."
+compiler.cancellation.killing.process:
+    text: "Compiler process did not stop after cancellation. Killing the process tree..."

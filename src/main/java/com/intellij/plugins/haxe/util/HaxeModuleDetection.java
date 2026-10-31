@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.util;
 
 import consulo.module.Module;
-import com.intellij.openapi.module.ModuleType;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
@@ -24,7 +23,7 @@ public final class HaxeModuleDetection {
     if (module.isDisposed()) return false;
     if (HaxeModuleType.isHaxeModule(module)) return true;
     if (HaxeEnvironmentStore.getInstance(module.getProject()).getSdkName(module.getName()) != null) return true;
-    GlobalSearchScope scope = module.getModuleContentScope();
+    GlobalSearchScope scope = GlobalSearchScope.moduleContentScope(module);
     return FileTypeIndex.containsFileOfType(HaxeFileType.INSTANCE, scope)
            || FileTypeIndex.containsFileOfType(HXMLFileType.INSTANCE, scope);
   }

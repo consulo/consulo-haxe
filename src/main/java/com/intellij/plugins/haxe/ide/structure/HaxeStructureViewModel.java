@@ -17,13 +17,13 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
-import consulo.ide.IdeBundle;
+import consulo.ide.localize.IdeLocalize;
 import consulo.fileEditor.structureView.StructureViewModel;
 import consulo.language.editor.structureView.StructureViewModelBase;
 import consulo.fileEditor.structureView.StructureViewTreeElement;
-import com.intellij.ide.structureView.impl.java.VisibilitySorter;
 import consulo.fileEditor.structureView.tree.ActionPresentation;
 import consulo.fileEditor.structureView.tree.ActionPresentationData;
+import consulo.fileEditor.structureView.tree.Filter;
 import consulo.fileEditor.structureView.tree.Sorter;
 import consulo.fileEditor.structureView.tree.TreeElement;
 import consulo.codeEditor.Editor;
@@ -33,8 +33,11 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.ide.impl.idea.util.PlatformIcons;
+import consulo.platform.base.icon.PlatformIconGroup;
+import consulo.localize.LocalizeValue;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Comparator;
 
 /**
  * @author: Fedor.Korotkov
@@ -42,7 +45,7 @@ import org.jspecify.annotations.Nullable;
 public class HaxeStructureViewModel extends StructureViewModelBase implements StructureViewModel.ElementInfoProvider {
   public HaxeStructureViewModel(PsiFile psiFile, @Nullable Editor editor) {
     super(psiFile, editor, new HaxeStructureViewElement(psiFile));
-    withSorters(Sorter.ALPHA_SORTER, VisibilitySorter.INSTANCE);
+    withSorters(Sorter.ALPHA_SORTER, VISIBILITY_SORTER);
     withSuitableClasses(HaxeNamedComponent.class, HaxeClass.class);
   }
 
@@ -90,10 +93,52 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
       return new ActionPresentationData(
         HaxeBundle.message("action.structureview.show.fields"),
         null,
-        PlatformIcons.FIELD_ICON
+        PlatformIconGroup.nodesField()
       );
     }
 
+    public String getName() {
+      return ID;
+    }
+  };
+
+  // Consulo: VisibilitySorter/AccessLevelProvider are Java plugin API; same ordering over HaxeStructureViewElement
+  private static final Sorter VISIBILITY_SORTER = new Sorter() {
+    public static final String ID = "VISIBILITY_SORTER";
+
+    @Override
+    public Comparator getComparator() {
+      return (o1, o2) -> {
+        int accessLevel1 = getAccessLevel(o1);
+        int accessLevel2 = getAccessLevel(o2);
+        if (accessLevel1 == accessLevel2) {
+          return getSubLevel(o1) - getSubLevel(o2);
+        }
+        return accessLevel2 - accessLevel1;
+      };
+    }
+
+    private static int getAccessLevel(Object element) {
+      return element instanceof HaxeStructureViewElement viewElement ? viewElement.getAccessLevel() : -1;
+    }
+
+    private static int getSubLevel(Object element) {
+      return element instanceof HaxeStructureViewElement viewElement ? viewElement.getSubLevel() : 0;
+    }
+
+    @Override
+    public boolean isVisible() {
+      return true;
+    }
+
+    @Override
+    public ActionPresentation getPresentation() {
+      return new ActionPresentationData(IdeLocalize.actionStructureviewSortByVisibility(),
+                                        LocalizeValue.empty(),
+                                        PlatformIconGroup.objectbrowserVisibilitysort());
+    }
+
+    @Override
     public String getName() {
       return ID;
     }

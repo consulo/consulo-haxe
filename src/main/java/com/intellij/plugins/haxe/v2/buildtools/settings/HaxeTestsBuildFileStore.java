@@ -72,7 +72,7 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
       state.excludedFiles = new ArrayList<>();
     }
     this.state = state;
-    HaxeBuildSettingsListener.publisher(project).stateLoaded();
+    HaxeBuildSettingsListener.Events.publisher(project).stateLoaded();
   }
 
   /** A marked or excluded tests build file keeps its mark when it, or a folder above it, is moved or renamed; whether anything changed. */
@@ -208,6 +208,6 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   }
 
   private void notifyChanged(String containerId) {
-    HaxeBuildSettingsListener.publisher(project).testsMarkChanged(containerId);
+    HaxeBuildSettingsListener.Events.publisher(project).testsMarkChanged(containerId);
   }
 }

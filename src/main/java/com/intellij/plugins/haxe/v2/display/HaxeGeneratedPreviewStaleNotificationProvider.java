@@ -1,16 +1,17 @@
 package com.intellij.plugins.haxe.v2.display;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.fileEditor.EditorNotificationBuilder;
 import consulo.fileEditor.FileEditor;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
-import consulo.ide.impl.idea.ui.EditorNotificationPanel;
 import consulo.fileEditor.EditorNotificationProvider;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.JComponent;
-import java.util.function.Function;
+import java.util.function.Supplier;
 import consulo.annotation.component.ExtensionImpl;
+import jakarta.inject.Inject;
 
 /**
  * Banner on a generated-code preview whose dump is older than the Haxe
@@ -21,21 +22,28 @@ import consulo.annotation.component.ExtensionImpl;
 @ExtensionImpl
 public final class HaxeGeneratedPreviewStaleNotificationProvider implements EditorNotificationProvider {
 
-  @Override
-  @Nullable
-  public Function<? super FileEditor, ? extends JComponent> collectNotificationData(Project project,
-                                                                                   VirtualFile file) {
-    if (!HaxeGeneratedCodePreview.isStale(project, file)) return null;
-    return fileEditor -> stalePanel(project, file, fileEditor);
+  private final Project project;
+
+  @Inject
+  public HaxeGeneratedPreviewStaleNotificationProvider(Project project) {
+    this.project = project;
   }
 
-  private static EditorNotificationPanel stalePanel(Project project,
-                                                    VirtualFile file,
-                                                    FileEditor fileEditor) {
-    EditorNotificationPanel panel = new EditorNotificationPanel(fileEditor, EditorNotificationPanel.Status.Warning)
-      .text(HaxeBundle.message("haxe.generated.preview.stale"));
-    String regenerate = HaxeBundle.message("haxe.generated.preview.regenerate");
-    panel.createActionLabel(regenerate, () -> HaxeGeneratedPreviewTarget.regenerate(project, file, fileEditor));
-    return panel;
+  @Override
+  public String getId() {
+    return "haxe-generated-preview-stale";
+  }
+
+  @Override
+  @RequiredReadAction
+  public @Nullable EditorNotificationBuilder buildNotification(VirtualFile file,
+                                                               FileEditor fileEditor,
+                                                               Supplier<EditorNotificationBuilder> builderFactory) {
+    if (!HaxeGeneratedCodePreview.isStale(project, file)) return null;
+    return builderFactory.get()
+      .asWarning()
+      .withText(HaxeBundle.messageValue("haxe.generated.preview.stale"))
+      .withAction(HaxeBundle.messageValue("haxe.generated.preview.regenerate"),
+                  event -> HaxeGeneratedPreviewTarget.regenerate(project, file, fileEditor));
   }
 }

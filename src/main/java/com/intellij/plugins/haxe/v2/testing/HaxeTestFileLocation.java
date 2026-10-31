@@ -25,7 +25,7 @@ public final class HaxeTestFileLocation {
                              String compileRelativePath) {
     String normalized = compileRelativePath.replace('\\', '/');
     String simpleName = normalized.substring(normalized.lastIndexOf('/') + 1);
-    for (VirtualFile candidate : FilenameIndex.getVirtualFilesByName(simpleName, scope)) {
+    for (VirtualFile candidate : FilenameIndex.getVirtualFilesByName(project, simpleName, scope)) {
       if (candidate.getPath().endsWith("/" + normalized) || candidate.getPath().equals(normalized)) {
         return PsiManager.getInstance(project).findFile(candidate);
       }

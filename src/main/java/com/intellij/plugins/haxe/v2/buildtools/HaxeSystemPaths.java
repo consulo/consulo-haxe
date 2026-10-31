@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import consulo.ide.impl.idea.openapi.application.PathManager;
+import consulo.container.boot.ContainerPathManager;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,7 +22,7 @@ public final class HaxeSystemPaths {
 
   /** {@code <ide-system>/haxe/<name>/<contentHash>}; nothing is created on disk. */
   public static Path cacheDirectory(String name, String contentHash) {
-    return Path.of(PathManager.getSystemPath(), "haxe", name, contentHash);
+    return Path.of(ContainerPathManager.get().getSystemPath(), "haxe", name, contentHash);
   }
 
   /**

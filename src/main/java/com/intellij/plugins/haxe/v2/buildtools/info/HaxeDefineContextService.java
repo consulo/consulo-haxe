@@ -665,7 +665,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   /** The module set decides which build files exist and which build owns a source file: every define set starts over. */
   private final class ModuleChanges implements ModuleListener {
     @Override
-    public void modulesAdded(Project project, List<? extends Module> modules) {
+    public void moduleAdded(Project project, Module module) {
       invalidateAndRefresh();
     }
 

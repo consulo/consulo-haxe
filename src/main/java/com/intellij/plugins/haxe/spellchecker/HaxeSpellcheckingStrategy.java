@@ -7,15 +7,10 @@ import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiNamedElement;
 import consulo.haxe.java.psi.PsiDocComment;
-import com.intellij.spellchecker.DocCommentTokenizer;
-import com.intellij.spellchecker.NamedElementTokenizer;
-import com.intellij.spellchecker.inspections.SpellCheckingInspection;
+import consulo.language.psi.PsiNameIdentifierOwner;
 import consulo.language.spellcheker.SpellcheckingStrategy;
 import consulo.language.spellcheker.tokenizer.Tokenizer;
-
-import java.util.Set;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOUBLE_QUOTE;
 import consulo.haxe.java.psi.PsiMethod;
@@ -32,14 +27,9 @@ public class HaxeSpellcheckingStrategy extends SpellcheckingStrategy implements 
     return HaxeLanguage.INSTANCE;
   }
 
-    private final NamedElementTokenizer namedElementTokenizer = new NamedElementTokenizer();
+    // Consulo: no NamedElementTokenizer/DocCommentTokenizer; the platform's name-identifier and comment
+    // tokenizers (myNameIdentifierOwnerTokenizer, myCommentTokenizer) cover the same elements
     private final HaxeStringLiteralTokenizer stringLiteralTokenizer = new HaxeStringLiteralTokenizer();
-    private final DocCommentTokenizer myDocCommentTokenizer = new DocCommentTokenizer();
-
-    @Override
-    public Tokenizer getTokenizer(PsiElement element, Set<SpellCheckingInspection.SpellCheckingScope> scope) {
-        return super.getTokenizer(element, scope);
-    }
 
     @Override
     public Tokenizer getTokenizer(PsiElement element) {
@@ -47,15 +37,15 @@ public class HaxeSpellcheckingStrategy extends SpellcheckingStrategy implements 
         if (element instanceof PsiMethod psiMethod && psiMethod.isConstructor()) return EMPTY_TOKENIZER;
 
         if (element instanceof PsiDocComment) {
-            return useTextLevelSpellchecking() ? EMPTY_TOKENIZER : myDocCommentTokenizer;
+            return useTextLevelSpellchecking() ? EMPTY_TOKENIZER : myCommentTokenizer;
         }
 
         if (element instanceof HaxeStringLiteralExpression literalExpression) {
             return useTextLevelSpellchecking() ? EMPTY_TOKENIZER : stringLiteralTokenizer;
         }
 
-        if (element instanceof PsiNamedElement) {
-            return namedElementTokenizer;
+        if (element instanceof PsiNameIdentifierOwner) {
+            return myNameIdentifierOwnerTokenizer;
         }
         if (shouldIgnore(element)) {
             return EMPTY_TOKENIZER;
@@ -71,7 +61,7 @@ public class HaxeSpellcheckingStrategy extends SpellcheckingStrategy implements 
     }
 
 
-    @Override
+    // Consulo: SpellcheckingStrategy has no useTextLevelSpellchecking() hook
     public boolean useTextLevelSpellchecking() {
         return Registry.is("spellchecker.grazie.enabled", false);
     }

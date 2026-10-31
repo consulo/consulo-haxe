@@ -37,7 +37,7 @@ public class HaxeCompilerRemovableCodeAnnotator extends HaxeCompilerDiagnosticsA
     return settings.isDiagnosticsRemovableCodeEnabled();
   }
 
-  @Override
+  // Consulo: ExternalAnnotator has no paired batch inspection; kept for the batch inspections' short names
   public String getPairedBatchInspectionShortName() {
     return HaxeCompilerDiagnosticsBatchInspections.REMOVABLE_CODE_SHORT_NAME;
   }

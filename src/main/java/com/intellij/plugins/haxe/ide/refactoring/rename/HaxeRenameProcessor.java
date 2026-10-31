@@ -24,13 +24,13 @@ import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiReference;
-import consulo.content.scope.SearchScope;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.editor.refactoring.event.RefactoringElementListener;
 import consulo.language.editor.refactoring.rename.RenamePsiElementProcessor;
 import consulo.usage.UsageInfo;
 import consulo.language.util.IncorrectOperationException;
 import consulo.util.collection.MultiMap;
+import consulo.localize.LocalizeValue;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -91,14 +91,14 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
 
 
   @Override
+  // Consulo: findReferences has no search-scope parameter
   public Collection<PsiReference> findReferences(PsiElement element,
-                                                 SearchScope searchScope,
                                                  boolean searchInCommentsAndStrings) {
     // To stop constructors from being renamed, this is the place where we would, ultimately, like to
     // prevent the inclusion of the constructor itself.  However, the RenameJavaClassProcessor *also*
     // tries to handle the rename and we can't preempt the constructor being included via that code path.
 
-      return super.findReferences(element, searchScope, searchInCommentsAndStrings);
+      return super.findReferences(element, searchInCommentsAndStrings);
   }
 
 
@@ -210,13 +210,13 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
   @Override
   public void findExistingNameConflicts(PsiElement element,
                                         String newName,
-                                        MultiMap<PsiElement, String> conflicts,
+                                        MultiMap<PsiElement, LocalizeValue> conflicts,
                                         Map<PsiElement, String> allRenames) {
     allRenames.forEach((psiElement, name) ->  findConflict(conflicts, psiElement, name));
   }
 
 
-  private void findConflict(MultiMap<PsiElement, String> conflicts, PsiElement element, String newName) {
+  private void findConflict(MultiMap<PsiElement, LocalizeValue> conflicts, PsiElement element, String newName) {
     if (element instanceof HaxeComponentName componentName) {
       element = componentName.getParent();
     }
@@ -228,7 +228,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
         FullyQualifiedInfo newQname = info.withClassName(newName);
         HaxeClass resolvedClass = HaxeResolveUtil.findClassByQName(newQname.toString(), element);
         if (resolvedClass != null) {
-          conflicts.putValue(resolvedClass, HaxeRefactoringBundle.message("class.0.already.exists", newName));
+          conflicts.putValue(resolvedClass, HaxeRefactoringBundle.messageValue("class.0.already.exists", newName));
         }
       }
     } else if (element instanceof HaxeMethod method) {
@@ -238,7 +238,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
         FullyQualifiedInfo newQname = info.withMemberName(newName);
         PsiElement resolved = HaxeResolveUtil.findClassOrMemberByQName(newQname.toString(), element);
         if (resolved instanceof HaxeMethod) {
-          conflicts.putValue(resolved, HaxeRefactoringBundle.message("method.0.already.exists", newName));
+          conflicts.putValue(resolved, HaxeRefactoringBundle.messageValue("method.0.already.exists", newName));
         }
       }
     } else if (element instanceof HaxePsiField field) {
@@ -248,7 +248,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
         FullyQualifiedInfo newQname = info.withMemberName(newName);
         PsiElement resolved = HaxeResolveUtil.findClassOrMemberByQName(newQname.toString(), element);
         if (resolved instanceof HaxePsiField) {
-          conflicts.putValue(resolved, HaxeRefactoringBundle.message("field.0.already.exists", newName));
+          conflicts.putValue(resolved, HaxeRefactoringBundle.messageValue("field.0.already.exists", newName));
         }
       }
     }
@@ -266,7 +266,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
     return showYesNoCancelDialog(module.getProject(),
             HaxeRefactoringBundle.message("also.rename.module.message"),
             HaxeRefactoringBundle.message("also.rename.module.title"),
-            getYesButton(), getNoButton(), getCancelButton(),
+            YES_BUTTON, NO_BUTTON, CANCEL_BUTTON,
             getQuestionIcon());
 
   }
@@ -278,7 +278,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
     return showYesNoCancelDialog(mainClass.getProject(),
             HaxeRefactoringBundle.message("also.rename.class.message", type),
             HaxeRefactoringBundle.message("also.rename.class.title"),
-            getYesButton(), getNoButton(),getCancelButton(),
+            YES_BUTTON, NO_BUTTON, CANCEL_BUTTON,
             getQuestionIcon());
   }
 

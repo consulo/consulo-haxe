@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide.quickfix;
 
+import consulo.localize.LocalizeValue;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.fileTemplate.FileTemplate;
@@ -31,21 +32,20 @@ public class HaxeIntroduceTypeInModuleQuickFix implements LocalQuickFix {
     }
 
     @Override
-    public String getFamilyName() {
-        return HaxeBundle.message("haxe.quickfix.create.type.in.module");
+    public LocalizeValue getName() {
+        return HaxeBundle.messageValue("haxe.quickfix.create.type.in.module");
     }
 
     @Override
     public void applyFix(Project project, ProblemDescriptor descriptor) {
         CommandProcessor.getInstance().markCurrentCommandAsGlobal(project);
-        CommandProcessor.getInstance().allowMergeGlobalCommands(() -> {
-            HaxeCreateTypeDialogBuilder builder = HaxeIntroduceTypeUtil.createTypeDialog(project, myPsiTargetPointer);
-            List<FileTemplate> typeTemplates =
-              HaxeFileTemplateUtil.getApplicableTemplates(project, fileTemplate -> TYPE_TEMPLATE_NAMES.contains(fileTemplate.getName()));
-            HaxeFileTemplateUtil.addTemplateKinds(typeTemplates, builder::addKind);
-            builder.setDefaultText(createDefaultModuleQname());
-            builder.show(HaxeBundle.message("haxe.quickfix.create.type.failed"), CLASS_TEMPLATE, this::updateElement);
-        });
+        // Consulo: no CommandProcessor.allowMergeGlobalCommands()
+        HaxeCreateTypeDialogBuilder builder = HaxeIntroduceTypeUtil.createTypeDialog(project, myPsiTargetPointer);
+        List<FileTemplate> typeTemplates =
+          HaxeFileTemplateUtil.getApplicableTemplates(project, fileTemplate -> TYPE_TEMPLATE_NAMES.contains(fileTemplate.getName()));
+        HaxeFileTemplateUtil.addTemplateKinds(typeTemplates, builder::addKind);
+        builder.setDefaultText(createDefaultModuleQname());
+        builder.show(HaxeBundle.message("haxe.quickfix.create.type.failed"), CLASS_TEMPLATE, this::updateElement);
     }
 
     private void updateElement(PsiElement created, String qname) {

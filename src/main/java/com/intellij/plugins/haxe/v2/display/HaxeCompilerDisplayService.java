@@ -152,8 +152,8 @@ public final class HaxeCompilerDisplayService implements Disposable {
   public HaxeCompilerDisplayService(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);
-    connection.subscribe(HaxeBuildSettingsListener.class, HaxeBuildSettingsListener.onAny(contextInputs::incModificationCount));
-    connection.subscribe(HaxeBuildEventListener.class, HaxeBuildEventListener.onAny(contextInputs::incModificationCount));
+    connection.subscribe(HaxeBuildSettingsListener.class, HaxeBuildSettingsListener.Events.onAny(contextInputs::incModificationCount));
+    connection.subscribe(HaxeBuildEventListener.class, HaxeBuildEventListener.Events.onAny(contextInputs::incModificationCount));
     connection.subscribe(HaxeResolveContextListener.class, (HaxeResolveContextListener)contextInputs::incModificationCount);
   }
 

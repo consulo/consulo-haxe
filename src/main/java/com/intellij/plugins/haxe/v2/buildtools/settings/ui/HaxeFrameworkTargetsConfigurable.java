@@ -1,5 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
+import consulo.configurable.ApplicationConfigurable;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
+import consulo.disposer.Disposable;
+import consulo.ui.Component;
 import consulo.application.AllIcons;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
@@ -40,7 +44,7 @@ import consulo.localize.LocalizeValue;
  * flag is the tool's target word; removing every row restores the built-in
  * defaults on next use.
  */
-public abstract class HaxeFrameworkTargetsConfigurable implements SearchableConfigurable {
+public abstract class HaxeFrameworkTargetsConfigurable implements ApplicationConfigurable, SearchableConfigurable {
 
   private final Framework framework;
   private final String id;
@@ -67,7 +71,7 @@ public abstract class HaxeFrameworkTargetsConfigurable implements SearchableConf
   }
 
   @Override
-  public @Nullable JComponent createComponent() {
+  public @Nullable Component createUIComponent(Disposable parentDisposable) {
     model.setItems(HaxeFrameworkTargetSettings.getInstance().getTargetRows(framework));
     TableView<TargetRow> table = new TableView<>(model);
     JPanel tablePanel = ToolbarDecorator.createDecorator(table)
@@ -82,7 +86,7 @@ public abstract class HaxeFrameworkTargetsConfigurable implements SearchableConf
     JPanel panel = new JPanel(new BorderLayout());
     panel.add(tablePanel, BorderLayout.CENTER);
     panel.add(hint, BorderLayout.SOUTH);
-    return panel;
+    return TargetAWT.wrap(panel);
   }
 
   @Override

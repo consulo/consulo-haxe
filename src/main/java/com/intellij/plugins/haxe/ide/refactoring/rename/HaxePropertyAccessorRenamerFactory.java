@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import consulo.component.PropertiesComponent;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.model.HaxePropertyFamily;
 import consulo.language.psi.PsiElement;
@@ -9,7 +8,8 @@ import consulo.language.editor.refactoring.rename.AutomaticRenamerFactory;
 import consulo.usage.UsageInfo;
 
 import java.util.Collection;
-import consulo.component.PropertiesComponent;
+import consulo.application.ApplicationPropertiesComponent;
+import consulo.localize.LocalizeValue;
 import consulo.annotation.component.ExtensionImpl;
 
 /**
@@ -28,18 +28,18 @@ public class HaxePropertyAccessorRenamerFactory implements AutomaticRenamerFacto
   }
 
   @Override
-  public String getOptionName() {
-    return HaxeRefactoringBundle.message("rename.property.accessors.option");
+  public LocalizeValue getOptionName() {
+    return HaxeRefactoringBundle.messageValue("rename.property.accessors.option");
   }
 
   @Override
   public boolean isEnabled() {
-    return PropertiesComponent.getInstance().getBoolean(ENABLED_KEY, true);
+    return ApplicationPropertiesComponent.getInstance().getBoolean(ENABLED_KEY, true);
   }
 
   @Override
   public void setEnabled(boolean enabled) {
-    PropertiesComponent.getInstance().setValue(ENABLED_KEY, enabled, true);
+    ApplicationPropertiesComponent.getInstance().setValue(ENABLED_KEY, enabled, true);
   }
 
   @Override

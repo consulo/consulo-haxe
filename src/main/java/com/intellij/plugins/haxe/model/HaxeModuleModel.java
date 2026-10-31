@@ -38,7 +38,7 @@ public class HaxeModuleModel implements HaxeCommonMembersModel {
 
   private ArrayList<HaxeModel> findFieldsAndMethods() {
     ArrayList<HaxeModel> members = new ArrayList<>();
-    List<? extends HaxeNamedComponent> namedComponents = PsiTreeUtil.getChildrenOfAnyType(module, HaxeModuleFieldDeclaration.class, HaxeModuleMethodDeclaration.class);
+    List<? extends HaxeNamedComponent> namedComponents = getChildrenOfAnyType(module, HaxeModuleFieldDeclaration.class, HaxeModuleMethodDeclaration.class);
     for (HaxeNamedComponent declaration : namedComponents) {
       if (declaration instanceof HaxeModuleFieldDeclaration fieldDeclaration) {
           members.add(fieldDeclaration.getModel());
@@ -161,4 +161,18 @@ public class HaxeModuleModel implements HaxeCommonMembersModel {
     public HaxeClassModel getMainClass() {
         return getClass(getName());
     }
+
+  // Consulo: PsiTreeUtil#getChildrenOfAnyType is not available
+  @SafeVarargs
+  private static <T extends PsiElement> List<T> getChildrenOfAnyType(@Nullable PsiElement element, Class<? extends T>... classes) {
+    List<T> result = new ArrayList<>();
+    if (element == null) return result;
+    for (PsiElement child = element.getFirstChild(); child != null; child = child.getNextSibling()) {
+      if (PsiTreeUtil.instanceOf(child, classes)) {
+        @SuppressWarnings("unchecked") T t = (T)child;
+        result.add(t);
+      }
+    }
+    return result;
+  }
 }

@@ -56,7 +56,7 @@ public final class HaxeActiveBuildFileStore implements PersistentStateComponent<
   @Override
   public void loadState(State state) {
     this.state = state;
-    HaxeBuildSettingsListener.publisher(project).stateLoaded();
+    HaxeBuildSettingsListener.Events.publisher(project).stateLoaded();
   }
 
   /** The active build file stays active when it, or a folder above it, is moved or renamed; whether anything changed. */
@@ -75,7 +75,7 @@ public final class HaxeActiveBuildFileStore implements PersistentStateComponent<
 
   public void setActiveFile(String filePath) {
     state.activeFile = filePath;
-    HaxeBuildSettingsListener.publisher(project).activeBuildFileChanged();
+    HaxeBuildSettingsListener.Events.publisher(project).activeBuildFileChanged();
   }
 
   /**

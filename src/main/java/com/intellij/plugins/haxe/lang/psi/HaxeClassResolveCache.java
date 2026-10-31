@@ -18,6 +18,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
+import jakarta.inject.Inject;
 import consulo.application.progress.ProgressIndicatorProvider;
 import consulo.project.Project;
 import consulo.language.psi.AnyPsiChangeListener;
@@ -44,6 +45,8 @@ public class HaxeClassResolveCache {
     ProgressIndicatorProvider.checkCanceled(); // We hope this method is being called often enough to cancel daemon processes smoothly
     return project.getService(HaxeClassResolveCache.class);
   }
+
+  @Inject
 
   public HaxeClassResolveCache(Project project) { project.getMessageBus().connect().subscribe(AnyPsiChangeListener.class, new AnyPsiChangeListener() {
     @Override

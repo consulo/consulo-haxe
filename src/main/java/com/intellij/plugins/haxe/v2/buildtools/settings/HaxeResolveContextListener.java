@@ -17,10 +17,16 @@ public interface HaxeResolveContextListener {
 
   void resolveContextChanged();
 
-  /** Announces a choice; a store built without a project (state tests) announces nothing. */
-  static void publish(@Nullable Project project) {
-    if (project != null) {
-      project.getMessageBus().syncPublisher(HaxeResolveContextListener.class).resolveContextChanged();
+  /** Consulo: the topic processor treats every interface method as a topic method, statics included. */
+  final class Events {
+    private Events() {
+    }
+
+    /** Announces a choice; a store built without a project (state tests) announces nothing. */
+    public static void publish(@Nullable Project project) {
+      if (project != null) {
+        project.getMessageBus().syncPublisher(HaxeResolveContextListener.class).resolveContextChanged();
+      }
     }
   }
 }

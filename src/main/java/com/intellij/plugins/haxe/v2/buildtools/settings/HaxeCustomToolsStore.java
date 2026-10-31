@@ -116,7 +116,7 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
     ContainerTools container = getOrCreate(ownerId);
     container.tools.removeIf(existing -> tool.name().equals(existing.name));
     container.tools.add(toState(tool));
-    HaxeBuildSettingsListener.publisher(project).customToolsChanged(ownerId);
+    HaxeBuildSettingsListener.Events.publisher(project).customToolsChanged(ownerId);
   }
 
   /** Replaces the tool named {@code oldName}, keeping its position. */
@@ -125,12 +125,12 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
     for (int i = 0; i < container.tools.size(); i++) {
       if (oldName.equals(container.tools.get(i).name)) {
         container.tools.set(i, toState(tool));
-        HaxeBuildSettingsListener.publisher(project).customToolsChanged(ownerId);
+        HaxeBuildSettingsListener.Events.publisher(project).customToolsChanged(ownerId);
         return;
       }
     }
     container.tools.add(toState(tool));
-    HaxeBuildSettingsListener.publisher(project).customToolsChanged(ownerId);
+    HaxeBuildSettingsListener.Events.publisher(project).customToolsChanged(ownerId);
   }
 
   public void removeTool(String ownerId, String name) {
@@ -138,7 +138,7 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
     if (container != null) {
       container.tools.removeIf(tool -> name.equals(tool.name));
     }
-    HaxeBuildSettingsListener.publisher(project).customToolsChanged(ownerId);
+    HaxeBuildSettingsListener.Events.publisher(project).customToolsChanged(ownerId);
   }
 
   private static CustomTool toTool(ToolState toolState) {

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.util.ui;
 
-import consulo.ui.fileChooser.FileChooser;
+import consulo.ui.UIAccess;
 import consulo.fileChooser.FileChooserDescriptor;
 import consulo.project.Project;
 import consulo.ui.ex.awt.TextFieldWithBrowseButton;
@@ -34,10 +34,12 @@ public final class HaxePathFieldChoosers {
     field.getTextField().setColumns(25);
 
     field.addActionListener(e -> {
-      VirtualFile file = FileChooser.chooseFile(descriptor, project, currentSelection(field));
-      if (file != null) {
-        field.setText(FileUtil.toSystemDependentName(file.getPath()));
-      }
+      UIAccess uiAccess = UIAccess.current();
+      FileChooser.chooseFile(descriptor, project, currentSelection(field)).whenCompleteAsync((file, error) -> {
+        if (file != null) {
+          field.setText(FileUtil.toSystemDependentName(file.getPath()));
+        }
+      }, uiAccess);
     });
   }
 

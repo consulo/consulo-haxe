@@ -50,7 +50,7 @@ public class AssignExplanation {
 
 
     public String createMissingMembersMessage() {
-        return Strings.join(getMissingMembers(), ", ");
+        return StringUtil.join(getMissingMembers(), ", ");
     }
 
     public String createWrongTypeMembersMessage() {

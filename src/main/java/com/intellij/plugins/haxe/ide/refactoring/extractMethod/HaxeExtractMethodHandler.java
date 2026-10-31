@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractMethod;
 
 import consulo.language.editor.CodeInsightUtilCore;
-import consulo.ide.impl.idea.codeInsight.template.impl.TemplateManagerImpl;
+import consulo.language.editor.template.TemplateManager;
 import consulo.language.editor.template.TemplateState;
 import consulo.dataContext.DataContext;
 import consulo.language.editor.WriteCommandAction;
@@ -46,7 +46,7 @@ public class HaxeExtractMethodHandler extends HaxeIntroduceHandler {
     final Editor editor = operation.getEditor();
     final Project project = editor.getProject();
     if (editor.getSettings().isVariableInplaceRenameEnabled()) {
-      final TemplateState templateState = TemplateManagerImpl.getTemplateState(operation.getEditor());
+      final TemplateState templateState = TemplateManager.getInstance(project).getTemplateState(operation.getEditor());
       if (templateState != null && !templateState.isFinished()) {
         return;
       }

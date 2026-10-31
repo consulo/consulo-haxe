@@ -18,7 +18,7 @@
 package com.intellij.plugins.haxe.editor;
 
 import consulo.application.CommonBundle;
-import com.intellij.ide.util.FQNameCellRenderer;
+import consulo.ui.ex.awt.ColoredListCellRenderer;
 import consulo.project.Project;
 import consulo.ui.ex.awt.DialogWrapper;
 import consulo.ui.ex.awt.VerticalFlowLayout;
@@ -80,7 +80,13 @@ public class HaxeRestoreReferencesDialog extends DialogWrapper {
   protected JComponent createCenterPanel() {
     final JPanel panel = new JPanel(new BorderLayout(UIUtil.DEFAULT_HGAP, UIUtil.DEFAULT_VGAP));
     myList = new JBList<>(myNamedElements);
-    myList.setCellRenderer(new FQNameCellRenderer());
+    // Consulo: FQNameCellRenderer is not public API; the elements are plain qualified names
+    myList.setCellRenderer(new ColoredListCellRenderer<String>() {
+      @Override
+      protected void customizeCellRenderer(JList<? extends String> list, String value, int index, boolean selected, boolean hasFocus) {
+        append(value);
+      }
+    });
     panel.add(ScrollPaneFactory.createScrollPane(myList), BorderLayout.CENTER);
 
     panel.add(new JBLabel(HaxeBundle.message("dialog.paste.on.import.text"), SMALL, BRIGHTER), BorderLayout.NORTH);

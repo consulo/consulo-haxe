@@ -17,11 +17,14 @@
  */
 package com.intellij.plugins.haxe.util;
 
+import consulo.haxe.module.extension.HaxeModuleExtension;
+import consulo.language.util.ModuleUtilCore;
 import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import com.intellij.openapi.roots.LibraryOrSdkOrderEntry;
+import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
+import consulo.module.content.layer.orderEntry.ModuleExtensionWithSdkOrderEntry;
 import consulo.module.content.ModuleRootManager;
 import consulo.module.content.layer.orderEntry.OrderEntry;
 import consulo.content.OrderRootType;
@@ -63,7 +66,7 @@ public class PsiFileUtils {
     Module[] modules = ModuleManager.getInstance(project).getModules();
     List<VirtualFile> roots = new ArrayList<VirtualFile>();
     for (Module module : modules) {
-      Sdk sdk = ModuleRootManager.getInstance(module).getSdk();
+      Sdk sdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
       if (null != sdk) {
         roots.addAll(Arrays.asList(sdk.getRootProvider().getFiles(BinariesOrderRootType.ID)));
       }
@@ -74,8 +77,8 @@ public class PsiFileUtils {
       // project module - this loop visits every module and collects those
       // directly.
       for (OrderEntry entry : ModuleRootManager.getInstance(module).getOrderEntries()) {
-        if (entry instanceof LibraryOrSdkOrderEntry libraryOrSdkEntry) {
-          Collections.addAll(roots, libraryOrSdkEntry.getRootFiles(BinariesOrderRootType.ID));
+        if (entry instanceof LibraryOrderEntry || entry instanceof ModuleExtensionWithSdkOrderEntry) {
+          Collections.addAll(roots, entry.getFiles(BinariesOrderRootType.ID));
         }
       }
     }

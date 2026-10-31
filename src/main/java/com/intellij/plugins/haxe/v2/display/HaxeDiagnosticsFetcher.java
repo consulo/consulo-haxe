@@ -51,26 +51,10 @@ final class HaxeDiagnosticsFetcher {
                  long documentStamp) {
   }
 
-  private record CacheEntry(long documentStamp, long timestampMillis, List<Diagnostic> diagnostics) {
+  record CacheEntry(long documentStamp, long timestampMillis, List<Diagnostic> diagnostics) {
   }
 
-  /**
-   * Last known diagnostics per file path, one map per PROJECT: a file open in
-   * two projects must not render the other project's diagnostics, and one
-   * project's cache clear must not wipe the others. Entries outlive the TTL
-   * as the fallback for transient failures; the service is disposed with its
-   * project.
-   */
-  @ServiceAPI(ComponentScope.PROJECT)
-  @ServiceImpl
-  @Singleton
-  static final class Cache {
-    private final Map<String, CacheEntry> entries = new ConcurrentHashMap<>();
 
-    static Cache getInstance(Project project) {
-      return project.getService(Cache.class);
-    }
-  }
 
   /** Long enough to span one daemon pass over all annotators, short enough to never serve a stale edit. */
   private static final long CACHE_TTL_MILLIS = 5_000;
@@ -128,7 +112,7 @@ final class HaxeDiagnosticsFetcher {
    */
   @Nullable
   static List<Diagnostic> fetch(Request request) {
-    Map<String, CacheEntry> cache = Cache.getInstance(request.service().getProject()).entries;
+    Map<String, CacheEntry> cache = HaxeDiagnosticsCache.getInstance(request.service().getProject()).entries;
     String key = request.filePath();
     CacheEntry cached = cache.get(key);
     boolean sameText = cached != null && cached.documentStamp() == request.documentStamp();
@@ -173,7 +157,7 @@ final class HaxeDiagnosticsFetcher {
   }
 
   static void clearCache(Project project) {
-    Cache.getInstance(project).entries.clear();
+    HaxeDiagnosticsCache.getInstance(project).entries.clear();
   }
 
   private static void evictOldest(Map<String, CacheEntry> cache) {

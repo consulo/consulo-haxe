@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
+import consulo.localize.LocalizeValue;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -28,8 +29,8 @@ public class HaxeIntroduceMethodParameterIntention extends HaxeUnresolvedSymbolI
 
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.intention.create.parameter", expressionText, myDeclarationName);
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.intention.create.parameter", expressionText, myDeclarationName);
   }
 
 

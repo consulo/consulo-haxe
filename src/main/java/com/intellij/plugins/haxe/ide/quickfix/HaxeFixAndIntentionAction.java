@@ -28,9 +28,4 @@ abstract public class HaxeFixAndIntentionAction extends LocalQuickFixAndIntentio
   protected HaxeFixAndIntentionAction(@Nullable PsiElement startElement, @Nullable PsiElement endElement) {
     super(startElement, endElement);
   }
-
-  @Override
-  public LocalizeValue getName() {
-    return LocalizeValue.of("semantic");
-  }
 }

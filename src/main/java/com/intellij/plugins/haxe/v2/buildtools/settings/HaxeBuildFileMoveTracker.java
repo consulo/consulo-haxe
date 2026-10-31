@@ -8,15 +8,14 @@ import consulo.virtualFileSystem.event.VFilePropertyChangeEvent;
 
 import java.util.ArrayList;
 import java.util.List;
-import consulo.annotation.component.TopicImpl;
-import consulo.annotation.component.ComponentScope;
 
 /**
  * Keeps every store entry keyed by a file path with its file when it, or a
  * folder above it, moves or is renamed (run configurations keep theirs in a
  * tracker of their own, built on {@link #movesIn}).
+ * <p>
+ * Consulo: VFS events are application-level - dispatched per open project by {@link com.intellij.plugins.haxe.v2.HaxeProjectBulkFileListener}.
  */
-@TopicImpl(ComponentScope.PROJECT)
 public final class HaxeBuildFileMoveTracker implements BulkFileListener {
 
   /** A file or folder renamed or moved: every stored path at or below {@code oldPath} now lives at or below {@code newPath}. */
@@ -37,7 +36,7 @@ public final class HaxeBuildFileMoveTracker implements BulkFileListener {
       changed |= moveStored(move.oldPath(), move.newPath());
     }
     if (changed) {
-      HaxeBuildSettingsListener.publisher(project).buildFilesChanged();
+      HaxeBuildSettingsListener.Events.publisher(project).buildFilesChanged();
     }
   }
 

@@ -35,7 +35,7 @@ import consulo.localize.LocalizeValue;
  */
 public final class HaxeBuildFilesProjectAware implements ExternalSystemProjectAware {
 
-  private static final ProjectSystemId SYSTEM_ID = new ProjectSystemId(LocalizeValue.localizeTODO("HAXE"), "Haxe");
+  private static final ProjectSystemId SYSTEM_ID = new ProjectSystemId("HAXE", LocalizeValue.localizeTODO("Haxe"));
 
   private final Project project;
   private final ExternalSystemProjectId projectId;

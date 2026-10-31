@@ -27,6 +27,7 @@ open module com.intellij.plugins.haxe {
   requires consulo.language.code.style.api;
   requires consulo.language.code.style.ui.api;
   requires consulo.language.editor.api;
+  requires consulo.language.spellchecker.api;
   requires consulo.language.editor.refactoring.api;
   requires consulo.language.editor.ui.api;
   requires consulo.language.impl;

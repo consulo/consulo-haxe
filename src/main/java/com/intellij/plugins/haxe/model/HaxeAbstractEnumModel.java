@@ -62,7 +62,7 @@ public class HaxeAbstractEnumModel extends HaxeAbstractClassModel implements Hax
     if( haxeClass instanceof AbstractHaxePsiClass psiClass) {
       HaxeClassStub greenStub = psiClass.getGreenStub();
       if(greenStub != null) {
-        List<StubElement<?>> stubs = greenStub.getChildrenStubs();
+        List<StubElement> stubs = greenStub.getChildrenStubs();
         return stubs.stream()
           .filter(HaxeFieldStub.class::isInstance)
           .map(StubElement::getPsi)

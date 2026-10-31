@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide;
 
+import consulo.language.editor.wolfAnalyzer.WolfFileProblemFilter;
 import consulo.virtualFileSystem.fileType.FileTypeRegistry;
 import consulo.util.lang.function.Condition;
 import consulo.virtualFileSystem.VirtualFile;
@@ -13,9 +14,9 @@ import consulo.annotation.component.ExtensionImpl;
  * compiler diagnostics marker) are silently dropped.
  */
 @ExtensionImpl
-public final class HaxeProblemFileHighlightFilter implements Condition<VirtualFile> {
+public final class HaxeProblemFileHighlightFilter implements WolfFileProblemFilter {
   @Override
-  public boolean value(VirtualFile virtualFile) {
+  public boolean isToBeHighlighted(VirtualFile virtualFile) {
     return FileTypeRegistry.getInstance().isFileOfType(virtualFile, HaxeFileType.INSTANCE);
   }
 }

@@ -171,7 +171,7 @@ public class HaxelibCommandUtils {
     }
     try {
       Process process = builder.start();
-      BaseOSProcessHandler handler = new BaseOSProcessHandler(process, null, null);
+      HaxeOSProcessHandler handler = new HaxeOSProcessHandler(process, null, null);
       handler.addProcessListener(new CapturingProcessAdapter()
       {
         @Override

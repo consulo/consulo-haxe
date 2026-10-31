@@ -1,16 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.projectmodel;
 
-import consulo.application.ReadAction;
 import consulo.project.Project;
-import consulo.ui.ex.awt.MessageDialogBuilder;
-import consulo.ui.ex.awt.Messages;
 import consulo.virtualFileSystem.VirtualFile;
-import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
-import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
-import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
-import java.util.List;
-import consulo.ui.ex.awt.MessageDialogBuilder;
 
 /**
  * After a build file is registered (or marked as a tests build), offers to
@@ -28,19 +19,9 @@ public final class HaxeSourceRootsOffer {
   }
 
   public static void offerFor(Project project, String containerId, VirtualFile file) {
-    HaxeBuildFileType type = ReadAction.compute(() -> HaxeBuildFileScanner.detectType(project, file));
-    if (type == null) return;
-    HaxeBuildFile buildFile = new HaxeBuildFile(file, type);
-    List<String> uncovered = ReadAction.compute(
-      () -> HaxeSourceRootsInitializer.INSTANCE.uncoveredSourceDirs(project, containerId, buildFile));
-    if (uncovered.isEmpty()) return;
-
-    boolean accepted = MessageDialogBuilder
-      .yesNo(HaxeBundle.message("haxe.roots.offer.title"), HaxeBundle.message("haxe.roots.offer.message", file.getName()))
-      .icon(Messages.getQuestionIcon())
-      .ask(project);
-    if (!accepted) return;
-
-    HaxeSourceRootsApplier.getInstance(project).applyFromBuildFileAsync(containerId, buildFile);
+    // TODO Consulo: HaxeSourceRootsInitializer.uncoveredSourceDirs and HaxeSourceRootsApplier.applyFromBuildFileAsync
+    //  are Kotlin sources on the IntelliJ workspace model, not ported; the offer is not shown until they are.
+    //  Upstream: detect the build file type, compute the uncovered classpath directories, ask
+    //  (MessageDialogBuilder.yesNo(...).icon(Messages.getQuestionIcon()).project(project).isYes()) and apply.
   }
 }

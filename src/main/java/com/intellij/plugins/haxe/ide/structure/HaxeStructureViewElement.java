@@ -18,7 +18,6 @@
 package com.intellij.plugins.haxe.ide.structure;
 
 import consulo.fileEditor.structureView.StructureViewTreeElement;
-import com.intellij.ide.structureView.impl.java.AccessLevelProvider;
 import consulo.fileEditor.structureView.tree.SortableTreeElement;
 import consulo.fileEditor.structureView.tree.TreeElement;
 import consulo.navigation.ItemPresentation;
@@ -30,7 +29,6 @@ import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.util.PsiUtil;
 import consulo.ui.ex.OpenSourceUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -40,7 +38,11 @@ import java.util.List;
 /**
  * @author: Fedor.Korotkov
  */
-public class HaxeStructureViewElement implements StructureViewTreeElement, AccessLevelProvider, SortableTreeElement {
+public class HaxeStructureViewElement implements StructureViewTreeElement, SortableTreeElement {
+  // Consulo: AccessLevelProvider/PsiUtil are Java plugin API; levels match PsiUtil.ACCESS_LEVEL_*
+  private static final int ACCESS_LEVEL_PUBLIC = 4;
+  private static final int ACCESS_LEVEL_PROTECTED = 3;
+
   private final PsiElement myElement;
 
   public HaxeStructureViewElement(final PsiElement element) {
@@ -102,7 +104,6 @@ public class HaxeStructureViewElement implements StructureViewTreeElement, Acces
     return result.toArray(new TreeElement[0]);
   }
 
-  @Override
   public int getAccessLevel() {
     HaxeNamedComponent namedComponent = null;
     if (myElement instanceof HaxeNamedComponent) {
@@ -111,10 +112,9 @@ public class HaxeStructureViewElement implements StructureViewTreeElement, Acces
     else if (myElement.getParent() instanceof HaxeNamedComponent) {
       namedComponent = (HaxeNamedComponent)myElement.getParent();
     }
-    return namedComponent == null || !namedComponent.isPublic() ? PsiUtil.ACCESS_LEVEL_PROTECTED : PsiUtil.ACCESS_LEVEL_PUBLIC;
+    return namedComponent == null || !namedComponent.isPublic() ? ACCESS_LEVEL_PROTECTED : ACCESS_LEVEL_PUBLIC;
   }
 
-  @Override
   public int getSubLevel() {
     return 0;
   }

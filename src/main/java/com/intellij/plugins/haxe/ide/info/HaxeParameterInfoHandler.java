@@ -19,7 +19,9 @@
  */
 package com.intellij.plugins.haxe.ide.info;
 
+import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.language.editor.parameterInfo.CreateParameterInfoContext;
+import consulo.language.editor.parameterInfo.ParameterInfoContext;
 import consulo.language.editor.parameterInfo.ParameterInfoHandler;
 import consulo.language.editor.parameterInfo.ParameterInfoUIContext;
 import consulo.language.editor.parameterInfo.UpdateParameterInfoContext;
@@ -50,6 +52,17 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
   @Override
   public Language getLanguage() {
     return HaxeLanguage.INSTANCE;
+  }
+
+  // Consulo: abstract in the platform, defaults upstream
+  @Override
+  public boolean couldShowInLookup() {
+    return false;
+  }
+
+  @Override
+  public Object @Nullable [] getParametersForLookup(LookupElement item, ParameterInfoContext context) {
+    return null;
   }
 
 

@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.move;
 
-import com.intellij.openapi.roots.PackageIndex;
+import consulo.module.content.DirectoryIndex;
 import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxePackageStatement;
@@ -49,20 +49,15 @@ public class HaxeFileMoveHandler extends MoveFileHandler {
 
   @Override
   public void prepareMovedFile(PsiFile file, PsiDirectory moveDestination, Map<PsiElement, PsiElement> oldToNewMap) {
-    file.putUserData(destinationPackageKey, PackageIndex.getInstance(file.getProject()).getPackageNameByDirectory(moveDestination.getVirtualFile()));
+    file.putUserData(destinationPackageKey, DirectoryIndex.getInstance(file.getProject()).getPackageName(moveDestination.getVirtualFile()));
   }
 
   @Override
   public List<UsageInfo> findUsages(PsiFile psiFile, PsiDirectory newParent, boolean searchInComments, boolean searchInNonJavaFiles) {
     return null;
   }
-// 2024.x
-//  @Override
-//  public void retargetUsages(List<UsageInfo> usageInfos, Map<PsiElement, PsiElement> oldToNewMap) {}
-
-// 2025.x
   @Override
-  public void retargetUsages(List<? extends UsageInfo> list, Map<PsiElement, PsiElement> map) {}
+  public void retargetUsages(List<UsageInfo> usageInfos, Map<PsiElement, PsiElement> oldToNewMap) {}
 
   @Override
   public void updateMovedFile(PsiFile file) throws IncorrectOperationException {

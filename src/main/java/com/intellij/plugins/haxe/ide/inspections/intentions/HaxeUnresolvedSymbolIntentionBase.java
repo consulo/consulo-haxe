@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
+import consulo.localize.LocalizeValue;
 import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
@@ -48,10 +49,6 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
     return SmartPointerManager.getInstance(element.getProject()).createSmartPsiElementPointer(element);
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
 
 

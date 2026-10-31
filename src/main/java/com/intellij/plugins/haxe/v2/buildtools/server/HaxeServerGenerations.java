@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.v2.buildtools.server;
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
 import consulo.process.util.ProcessOutput;
-import consulo.process.local.ExecUtil;
+import consulo.process.util.CapturingProcessUtil;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.display.client.HaxeVersionProbe;
 import com.intellij.plugins.haxe.display.protocol.InitializeResult.SemVer;
@@ -15,7 +15,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import consulo.process.util.ProcessOutput;
 
 /**
  * The {@link HaxeServerGeneration} an SDK's haxe speaks: from the SDK's
@@ -55,7 +54,7 @@ public final class HaxeServerGenerations {
   /** The generation the executable's {@code -version} answer names; haxe 3 prints it on stderr, newer ones on stdout. */
   private static HaxeServerGeneration ask(String executablePath) {
     try {
-      ProcessOutput output = ExecUtil.execAndGetOutput(new GeneralCommandLine(executablePath, "-version"));
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(new GeneralCommandLine(executablePath, "-version"));
       SemVer version = HaxeVersionProbe.parse(output.getStdout() + "\n" + output.getStderr());
       return version != null && version.major() < 4 ? HaxeServerGeneration.HAXE_3 : HaxeServerGeneration.HAXE_4;
     } catch (ExecutionException e) {

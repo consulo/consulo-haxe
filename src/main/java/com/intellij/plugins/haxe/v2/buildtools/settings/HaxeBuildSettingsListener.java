@@ -84,18 +84,24 @@ public interface HaxeBuildSettingsListener extends EventListener {
   default void anySettingChanged() {
   }
 
-  /** A listener reacting the same way to every choice. */
-  static HaxeBuildSettingsListener onAny(Runnable reaction) {
-    return new HaxeBuildSettingsListener() {
-      @Override
-      public void anySettingChanged() {
-        reaction.run();
-      }
-    };
-  }
+  /** Consulo: the topic processor allows only void methods on a topic interface, statics included. */
+  final class Events {
+    private Events() {
+    }
 
-  /** The project's publisher; {@link #NONE} without a project. */
-  static HaxeBuildSettingsListener publisher(@Nullable Project project) {
-    return project == null ? NONE : project.getMessageBus().syncPublisher(HaxeBuildSettingsListener.class);
+    /** A listener reacting the same way to every choice. */
+    public static HaxeBuildSettingsListener onAny(Runnable reaction) {
+      return new HaxeBuildSettingsListener() {
+        @Override
+        public void anySettingChanged() {
+          reaction.run();
+        }
+      };
+    }
+
+    /** The project's publisher; {@link #NONE} without a project. */
+    public static HaxeBuildSettingsListener publisher(@Nullable Project project) {
+      return project == null ? NONE : project.getMessageBus().syncPublisher(HaxeBuildSettingsListener.class);
+    }
   }
 }

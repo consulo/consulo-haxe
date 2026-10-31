@@ -17,7 +17,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
+import consulo.ui.image.Image;
 import java.util.Set;
 
 import static com.intellij.plugins.haxe.ide.lookup.lookupItemImportUtil.*;
@@ -42,7 +42,7 @@ public class HaxeIndexedStaticMemberLookupElement extends LookupElement implemen
   private String _typeValue;
 
   private boolean presentationCalculated = false;
-  private Icon icon;
+  private Image icon;
 
 
 

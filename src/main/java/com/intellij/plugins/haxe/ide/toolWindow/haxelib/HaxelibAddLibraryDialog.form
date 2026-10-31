@@ -17,13 +17,13 @@
           <text resource-bundle="messages/HaxeBundle" key="haxelib.explorer.add.dialog.name"/>
         </properties>
       </component>
-      <component id="h1002" class="com.intellij.ui.components.JBTextField" binding="nameField">
+      <component id="h1002" class="consulo.ui.ex.awt.JBTextField" binding="nameField">
         <constraints>
           <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
       </component>
-      <component id="h1003" class="com.intellij.ui.components.JBRadioButton" binding="devRadio">
+      <component id="h1003" class="consulo.ui.ex.awt.JBRadioButton" binding="devRadio">
         <constraints>
           <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -31,13 +31,13 @@
           <text resource-bundle="messages/HaxeBundle" key="haxelib.explorer.add.dialog.dev"/>
         </properties>
       </component>
-      <component id="h1004" class="com.intellij.openapi.ui.TextFieldWithBrowseButton" binding="devDirectoryField">
+      <component id="h1004" class="consulo.ui.ex.awt.TextFieldWithBrowseButton" binding="devDirectoryField">
         <constraints>
           <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
       </component>
-      <component id="h1005" class="com.intellij.ui.components.JBRadioButton" binding="gitRadio">
+      <component id="h1005" class="consulo.ui.ex.awt.JBRadioButton" binding="gitRadio">
         <constraints>
           <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -45,7 +45,7 @@
           <text resource-bundle="messages/HaxeBundle" key="haxelib.explorer.add.dialog.git"/>
         </properties>
       </component>
-      <component id="h1006" class="com.intellij.ui.components.JBTextField" binding="gitUrlField">
+      <component id="h1006" class="consulo.ui.ex.awt.JBTextField" binding="gitUrlField">
         <constraints>
           <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -60,7 +60,7 @@
           <text resource-bundle="messages/HaxeBundle" key="haxelib.explorer.git.dialog.ref"/>
         </properties>
       </component>
-      <component id="h1008" class="com.intellij.ui.components.JBTextField" binding="gitRefField">
+      <component id="h1008" class="consulo.ui.ex.awt.JBTextField" binding="gitRefField">
         <constraints>
           <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>

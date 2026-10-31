@@ -8,7 +8,8 @@ import consulo.application.dumb.DumbAware;
 import com.intellij.plugins.haxe.HaxeBundle;
 import java.util.EnumSet;
 import java.util.Set;
-import java.util.function.Supplier;
+import consulo.localize.LocalizeValue;
+import consulo.platform.base.icon.PlatformIconGroup;
 import consulo.ui.image.Image;
 
 /**
@@ -40,23 +41,23 @@ final class HaxelibExplorerFilters {
   DefaultActionGroup createToggleGroup() {
     DefaultActionGroup group = new DefaultActionGroup();
     group.add(new FilterToggle(Filter.INSTALLED,
-                               () -> HaxeBundle.message("haxelib.explorer.filter.installed"),
+                               HaxeBundle.messageValue("haxelib.explorer.filter.installed"),
                                AllIcons.Actions.Checked));
     group.add(new FilterToggle(Filter.NOT_INSTALLED,
-                               () -> HaxeBundle.message("haxelib.explorer.filter.not.installed"),
+                               HaxeBundle.messageValue("haxelib.explorer.filter.not.installed"),
                                AllIcons.Actions.Download));
     group.add(new FilterToggle(Filter.DEV,
-                               () -> HaxeBundle.message("haxelib.explorer.filter.dev"),
+                               HaxeBundle.messageValue("haxelib.explorer.filter.dev"),
                                AllIcons.Nodes.HomeFolder));
     group.add(new FilterToggle(Filter.GIT,
-                               () -> HaxeBundle.message("haxelib.explorer.filter.git"),
-                               AllIcons.Vcs.Branch));
+                               HaxeBundle.messageValue("haxelib.explorer.filter.git"),
+                               PlatformIconGroup.vcsBranch()));
     group.addSeparator();
     group.add(new FilterToggle(Filter.ONLY_UPDATES,
-                               () -> HaxeBundle.message("haxelib.explorer.filter.only.updates"),
-                               AllIcons.General.ArrowUp));
+                               HaxeBundle.messageValue("haxelib.explorer.filter.only.updates"),
+                               PlatformIconGroup.generalArrowup()));
     group.add(new FilterToggle(Filter.BEHIND_LATEST,
-                               () -> HaxeBundle.message("haxelib.explorer.filter.behind.latest"),
+                               HaxeBundle.messageValue("haxelib.explorer.filter.behind.latest"),
                                AllIcons.Vcs.History));
     return group;
   }
@@ -64,8 +65,8 @@ final class HaxelibExplorerFilters {
   private final class FilterToggle extends ToggleAction implements DumbAware {
     private final Filter filter;
 
-    private FilterToggle(Filter filter, Supplier<String> text, Image icon) {
-      super(text, icon);
+    private FilterToggle(Filter filter, LocalizeValue text, Image icon) {
+      super(text, LocalizeValue.empty(), icon);
       this.filter = filter;
     }
 

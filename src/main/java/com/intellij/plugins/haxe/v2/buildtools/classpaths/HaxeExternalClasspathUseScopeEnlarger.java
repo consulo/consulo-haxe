@@ -12,7 +12,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
-import consulo.language.psi.UseScopeEnlarger;
 import consulo.annotation.component.ExtensionImpl;
 
 /**
@@ -21,7 +20,7 @@ import consulo.annotation.component.ExtensionImpl;
  * links them, so the platform's own use scope would miss their usages.
  */
 @ExtensionImpl
-public final class HaxeExternalClasspathUseScopeEnlarger extends UseScopeEnlarger {
+public final class HaxeExternalClasspathUseScopeEnlarger implements UseScopeEnlarger {
 
   @Override
   public @Nullable SearchScope getAdditionalUseScope(PsiElement element) {
@@ -37,6 +36,6 @@ public final class HaxeExternalClasspathUseScopeEnlarger extends UseScopeEnlarge
       .filter(Objects::nonNull)
       .map(GlobalSearchScope::moduleScope)
       .toList();
-    return moduleScopes.isEmpty() ? null : GlobalSearchScope.union(moduleScopes);
+    return moduleScopes.isEmpty() ? null : GlobalSearchScope.union(moduleScopes.toArray(GlobalSearchScope[]::new));
   }
 }

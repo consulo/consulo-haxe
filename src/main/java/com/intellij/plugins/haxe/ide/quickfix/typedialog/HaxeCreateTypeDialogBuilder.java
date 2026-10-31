@@ -7,13 +7,17 @@ import consulo.virtualFileSystem.util.VirtualFileUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.application.ReadAction;
 import consulo.undoRedo.CommandProcessor;
-import consulo.language.editor.WriteCommandAction;
 import consulo.module.Module;
 import consulo.project.Project;
 import consulo.ui.ex.InputValidator;
 import consulo.ui.ex.InputValidatorEx;
 import consulo.ui.ex.awt.MessageDialogBuilder;
 import consulo.ui.ex.popup.JBPopup;
+import consulo.ui.TextBox;
+import consulo.ui.image.Image;
+import consulo.ui.HasValidator;
+import consulo.localize.LocalizeValue;
+import consulo.util.lang.Trinity;
 import consulo.disposer.Disposer;
 import consulo.util.lang.StringUtil;
 import consulo.virtualFileSystem.VirtualFile;
@@ -28,14 +32,10 @@ import consulo.language.psi.PsiPackage;
 import consulo.language.psi.scope.GlobalSearchScope;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
 import java.io.IOException;
 import java.util.*;
 import java.util.List;
 import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import consulo.disposer.Disposer;
-import consulo.ui.ex.awt.MessageDialogBuilder;
 
 
 public class HaxeCreateTypeDialogBuilder {
@@ -52,11 +52,8 @@ public class HaxeCreateTypeDialogBuilder {
     private String myTitle = HaxeBundle.message("haxe.defaults.popup.title");
     private int numberOfGenerics = 0;
     private String myDefaultText = null;
-    private final List<CreateWithTemplatesDialogPanel.TemplatePresentation> myTemplatesList = new ArrayList<>();
+    private final List<Trinity<LocalizeValue, Image, String>> myTemplatesList = new ArrayList<>();
     private InputValidator myInputValidator = new HaxeTypeQnameNameValidator();
-
-    @Nullable
-    private  BiFunction<? super String, ? super CreateWithTemplatesDialogPanel.TemplatePresentation, Boolean> myKindSelector;
 
     private HaxeCreateTypeDialogBuilder(Module module, VirtualFile sourceRoot) {
         mySourceRoot = sourceRoot;
@@ -75,10 +72,10 @@ public class HaxeCreateTypeDialogBuilder {
     }
 
     public HaxeCreateTypeDialogBuilder addKind(String kind,
-                                               @Nullable Icon icon,
+                                               @Nullable Image icon,
                                                String templateName) {
 
-        myTemplatesList.add(new CreateWithTemplatesDialogPanel.TemplatePresentation(kind, icon, templateName));
+        myTemplatesList.add(Trinity.create(LocalizeValue.of(kind), icon, templateName));
         return this;
     }
 
@@ -88,39 +85,34 @@ public class HaxeCreateTypeDialogBuilder {
                                             @Nullable BiConsumer<? super T,String> elementConsumer) {
 
 
-        CreateWithTemplatesDialogPanel contentPanel = new CreateWithTemplatesDialogPanel(selectedItem, myTemplatesList);
+        CreateWithTemplatesDialogPanel contentPanel = new CreateWithTemplatesDialogPanel(myTemplatesList, selectedItem);
         ElementCreator elementCreator = createElementCreator(myModule, errorTitle, contentPanel, numberOfGenerics);
-        JBPopup popup = NewItemPopupUtil.createNewItemPopup(myTitle, contentPanel, contentPanel.getNameField());
+        JBPopup popup = NewItemPopupUtil.createNewItemPopup(LocalizeValue.of(myTitle), contentPanel.getComponent(), contentPanel.getNameField());
 
         if (myDefaultText != null) {
-            JTextField textField = contentPanel.getTextField();
-            textField.setText(myDefaultText);
-            textField.selectAll();
+            TextBox textField = contentPanel.getTextField();
+            textField.setValue(myDefaultText);
+            // TODO Consulo: TextBox has no selectAll()
         }
 
-        if (myKindSelector != null) {
-            contentPanel.setTemplateSelectorMatcher(myKindSelector);
-        }
+        // Consulo: errors are reported through the panel validator instead of setError()
+        contentPanel.addValidator(newElementName -> {
+            if (myInputValidator != null && !myInputValidator.canClose(newElementName)) {
+                String errorMessage = InputValidatorEx.getErrorText(myInputValidator, newElementName, HaxeBundle.message("haxe.defaults.incorrect.name"));
+                return new HasValidator.ValidationInfo(errorMessage);
+            }
+            return null;
+        });
 
         contentPanel.setApplyAction(e -> {
             String newElementName = contentPanel.getEnteredName();
             if (StringUtil.isEmptyOrSpaces(newElementName)) return;
 
-            boolean isValid = myInputValidator == null || myInputValidator.canClose(newElementName);
-
-            if (isValid) {
-                popup.closeOk(e);
-                //noinspection unchecked
-                T createdElement = (T) createElement(newElementName, elementCreator);
-                if (createdElement != null && elementConsumer != null) {
-                    elementConsumer.accept(createdElement, newElementName);
-                }
-            } else {
-                String errorMessage = Optional.ofNullable(myInputValidator)
-                        .filter(validator -> validator instanceof InputValidatorEx)
-                        .map(validator -> ((InputValidatorEx) validator).getErrorText(newElementName))
-                        .orElse(HaxeBundle.message("haxe.defaults.incorrect.name"));
-                contentPanel.setError(errorMessage);
+            popup.closeOk(e);
+            //noinspection unchecked
+            T createdElement = (T) createElement(newElementName, elementCreator);
+            if (createdElement != null && elementConsumer != null) {
+                elementConsumer.accept(createdElement, newElementName);
             }
         });
 
@@ -130,7 +122,7 @@ public class HaxeCreateTypeDialogBuilder {
 
     private static ElementCreator createElementCreator(Module module, String errorTitle, CreateWithTemplatesDialogPanel contentPanel, int numberOfGenerics) {
         HaxeTypeCreator typeCreator = new HaxeTypeCreator();
-        return new ElementCreator(module.getProject(), errorTitle) {
+        return new ElementCreator(module.getProject(), LocalizeValue.of(errorTitle)) {
             final int generics = numberOfGenerics;
 
             @Override
@@ -144,8 +136,8 @@ public class HaxeCreateTypeDialogBuilder {
             }
 
             @Override
-            protected String getActionName(String newName) {
-                return typeCreator.getActionName(newName, contentPanel.getSelectedTemplate());
+            protected LocalizeValue getActionName(String newName) {
+                return LocalizeValue.of(typeCreator.getActionName(newName, contentPanel.getSelectedTemplate()));
             }
 
             private HaxeFile fileToAppendTypeIn(String newName, Module module) {
@@ -185,7 +177,7 @@ public class HaxeCreateTypeDialogBuilder {
             String title = HaxeBundle.message("haxe.quickfix.create.type.missing.package.title");
             String question = HaxeBundle.message("haxe.quickfix.create.type.missing.package.message", packageName);
             MessageDialogBuilder.YesNo createPackageDialog = MessageDialogBuilder.yesNo(title, question);
-            boolean ask = ReadAction.compute(() -> createPackageDialog.ask(myProject));
+            boolean ask = ReadAction.compute(() -> createPackageDialog.project(myProject).isYes());
             if (ask) {
                 createHaxePackage(myProject, mySourceRoot, packageName);
                 return true;
@@ -200,9 +192,11 @@ public class HaxeCreateTypeDialogBuilder {
     /** Creates the package's folder chain under the source root. */
     private void createHaxePackage(Project myProject, VirtualFile sourceRoot, String packageName) {
         CommandProcessor.getInstance().runUndoTransparentAction(() -> {
-            WriteCommandAction.writeCommandAction(myProject)
-                    .withName(HaxeBundle.message("haxe.quickfix.create.type.create.packages"))
-                    .withGlobalUndo()
+            CommandProcessor.getInstance().newCommand()
+                    .project(myProject)
+                    .name(HaxeBundle.messageValue("haxe.quickfix.create.type.create.packages"))
+                    .inGlobalUndoAction()
+                    .inWriteAction()
                     .run(() -> {
                         try {
                             VirtualFile packageFolder = VirtualFileUtil.createDirectoryIfMissing(sourceRoot, packageName.replace('.', '/'));

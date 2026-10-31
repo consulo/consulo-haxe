@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
+import consulo.ui.ex.action.AnActionWithSyncUpdate;
 import consulo.application.AllIcons;
-import consulo.ide.impl.idea.ide.actions.RevealFileAction;
-import consulo.ui.NotificationType;
+import consulo.platform.Platform;
+import consulo.project.ui.notification.NotificationType;
+import consulo.ui.UIAccess;
+import consulo.ui.ex.awt.util.AskWithOpenFileInFileManager;
 import consulo.ui.ex.action.ActionManager;
-import com.intellij.openapi.actionSystem.ActionUiKind;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;
 import consulo.language.editor.CommonDataKeys;
 import consulo.dataContext.DataContext;
-import consulo.ui.ex.action.util.ActionUtil;
-import consulo.ide.impl.idea.openapi.actionSystem.impl.SimpleDataContext;
-import consulo.ui.fileChooser.FileChooser;
 import consulo.fileChooser.FileChooserDescriptor;
 import consulo.fileChooser.FileChooserDescriptorFactory;
 import consulo.ui.ex.action.DumbAwareAction;
@@ -36,6 +35,7 @@ import java.util.function.Supplier;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibMutations;
 import org.jspecify.annotations.Nullable;
 import consulo.fileChooser.FileChooser;
+import consulo.localize.LocalizeValue;
 
 /**
  * The explorer tree's context menu: install/remove/set-current on a VERSION
@@ -76,10 +76,11 @@ final class HaxelibExplorerActions {
     return action;
   }
 
-  private abstract static class ExplorerAction extends DumbAwareAction {
+  private abstract static class ExplorerAction extends DumbAwareAction implements AnActionWithSyncUpdate {
     final HaxelibExplorerPanel panel;
 
-    ExplorerAction(HaxelibExplorerPanel panel, Supplier<String> text) {
+    // Consulo: action text is a LocalizeValue
+    ExplorerAction(HaxelibExplorerPanel panel, LocalizeValue text) {
       super(text);
       this.panel = panel;
     }
@@ -123,7 +124,7 @@ final class HaxelibExplorerActions {
 
   private static final class InstallAndSetCurrent extends ExplorerAction {
     private InstallAndSetCurrent(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.set.current"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.install.set.current"));
     }
 
     @Override
@@ -146,7 +147,7 @@ final class HaxelibExplorerActions {
 
   private static final class InstallVersion extends ExplorerAction {
     private InstallVersion(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.version"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.install.version"));
     }
 
     @Override
@@ -174,7 +175,7 @@ final class HaxelibExplorerActions {
 
   private static final class SetCurrent extends ExplorerAction {
     private SetCurrent(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.set.current"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.set.current"));
     }
 
     @Override
@@ -206,7 +207,7 @@ final class HaxelibExplorerActions {
 
   private static final class RemoveVersion extends ExplorerAction {
     private RemoveVersion(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.remove.version"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.remove.version"));
     }
 
     @Override
@@ -266,7 +267,7 @@ final class HaxelibExplorerActions {
 
   private static final class InstallLatest extends ExplorerAction {
     private InstallLatest(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.latest"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.install.latest"));
     }
 
     @Override
@@ -287,7 +288,7 @@ final class HaxelibExplorerActions {
 
   private static final class SetDevDirectory extends ExplorerAction {
     private SetDevDirectory(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.set.dev"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.set.dev"));
     }
 
     @Override
@@ -301,14 +302,17 @@ final class HaxelibExplorerActions {
     public void actionPerformed(AnActionEvent e) {
       LibraryRow row = selectedLibrary();
       if (row == null) return;
-      FileChooserDescriptor descriptor = FileChooserDescriptorFactory.singleDir()
-        .withTitle(HaxeBundle.message("haxelib.explorer.action.set.dev.chooser.title", row.name()));
-      VirtualFile chosen = FileChooser.chooseFile(descriptor, panel.getProject(), currentDevDirectory(row));
-      if (chosen == null) return;
-      String directory = FileUtil.toSystemDependentName(chosen.getPath());
-      mutate(HaxeBundle.message("haxelib.explorer.action.set.dev.progress", row.name()),
-             row.name(),
-             () -> HaxelibInstaller.setDev(panel.getProject(), row.name(), directory));
+      FileChooserDescriptor descriptor = FileChooserDescriptorFactory.createSingleFolderDescriptor()
+        .withTitle(HaxeBundle.messageValue("haxelib.explorer.action.set.dev.chooser.title", row.name()));
+      // Consulo: the chooser is asynchronous
+      UIAccess uiAccess = UIAccess.current();
+      FileChooser.chooseFile(descriptor, panel.getProject(), currentDevDirectory(row)).whenCompleteAsync((chosen, error) -> {
+        if (chosen == null) return;
+        String directory = FileUtil.toSystemDependentName(chosen.getPath());
+        mutate(HaxeBundle.message("haxelib.explorer.action.set.dev.progress", row.name()),
+               row.name(),
+               () -> HaxelibInstaller.setDev(panel.getProject(), row.name(), directory));
+      }, uiAccess);
     }
 
     /** The chooser's starting point: the registered dev directory when one exists. */
@@ -321,7 +325,13 @@ final class HaxelibExplorerActions {
 
   private static final class AddLibrary extends ExplorerAction {
     private AddLibrary(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.add.library"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.add.library"));
+    }
+
+    @Override
+    public void update(AnActionEvent e) {
+      // Consulo: AnActionWithSyncUpdate requires an update; always available
+      e.getPresentation().setEnabledAndVisible(true);
     }
 
     @Override
@@ -348,7 +358,7 @@ final class HaxelibExplorerActions {
 
   private static final class InstallFromGitRepository extends ExplorerAction {
     private InstallFromGitRepository(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.git"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.install.git"));
     }
 
     @Override
@@ -377,7 +387,7 @@ final class HaxelibExplorerActions {
 
   private static final class RemoveDevDirectory extends ExplorerAction {
     private RemoveDevDirectory(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.remove.dev"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.remove.dev"));
     }
 
     @Override
@@ -404,7 +414,7 @@ final class HaxelibExplorerActions {
 
   private static final class RemoveLibrary extends ExplorerAction {
     private RemoveLibrary(HaxelibExplorerPanel panel) {
-      super(panel, () -> HaxeBundle.message("haxelib.explorer.action.remove.library"));
+      super(panel, HaxeBundle.messageValue("haxelib.explorer.action.remove.library"));
     }
 
     @Override
@@ -427,14 +437,15 @@ final class HaxelibExplorerActions {
   /** Reveals the selected version's install directory in the system file manager, named for that manager. */
   private static final class ShowVersionInFileManager extends ExplorerAction {
     private ShowVersionInFileManager(HaxelibExplorerPanel panel) {
-      super(panel, RevealFileAction::getActionName);
+      // Consulo: RevealFileAction is not API; same naming and opening through the platform
+      super(panel, LocalizeValue.lazy(() -> AskWithOpenFileInFileManager.getActionName(null)));
     }
 
     @Override
     public void update(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       // directory resolution reads the disk - the perform side handles a missing one
-      boolean applicable = entry != null && entry.installed() && RevealFileAction.isDirectoryOpenSupported();
+      boolean applicable = entry != null && entry.installed();
       e.getPresentation().setEnabledAndVisible(applicable);
     }
 
@@ -444,10 +455,10 @@ final class HaxelibExplorerActions {
       if (entry == null) return;
       Path directory = versionDirectory(entry);
       if (directory == null) {
-        notifyMissingDirectory(RevealFileAction.getActionName(), entry);
+        notifyMissingDirectory(AskWithOpenFileInFileManager.getActionName(null).get(), entry);
         return;
       }
-      RevealFileAction.openDirectory(directory);
+      Platform.current().openDirectoryInFileManager(directory, UIAccess.current());
     }
   }
 
@@ -459,7 +470,7 @@ final class HaxelibExplorerActions {
       List.of("Terminal.OpenInTerminal", "Terminal.OpenInReworkedTerminal");
 
     private OpenVersionInTerminal(HaxelibExplorerPanel panel) {
-      super(panel, OpenVersionInTerminal::terminalActionText);
+      super(panel, LocalizeValue.lazy(OpenVersionInTerminal::terminalActionText));
     }
 
     @Override
@@ -478,31 +489,33 @@ final class HaxelibExplorerActions {
       VirtualFile directoryFile = directory == null ? null
                                                     : LocalFileSystem.getInstance().refreshAndFindFileByNioFile(directory);
       if (directoryFile == null) {
-        notifyMissingDirectory(terminalActionText(), entry);
+        notifyMissingDirectory(terminalActionText().get(), entry);
         return;
       }
 
-      DataContext context = SimpleDataContext.builder()
+      DataContext context = DataContext.builder()
         .add(CommonDataKeys.PROJECT, panel.getProject())
         .add(CommonDataKeys.VIRTUAL_FILE, directoryFile)
         .build();
       for (String actionId : TERMINAL_ACTION_IDS) {
         AnAction delegate = ActionManager.getInstance().getAction(actionId);
         if (delegate == null) continue;
-        AnActionEvent delegateEvent = AnActionEvent.createEvent(delegate, context, null, e.getPlace(), ActionUiKind.NONE, null);
-        ActionUtil.updateAction(delegate, delegateEvent);
+        // Consulo: only synchronously updatable delegates can be asked whether they apply
+        AnActionEvent delegateEvent = AnActionEvent.createFromAnAction(delegate, null, e.getPlace(), context);
+        if (delegate instanceof AnActionWithSyncUpdate syncUpdate) {
+          syncUpdate.update(delegateEvent);
+        }
         if (delegateEvent.getPresentation().isEnabledAndVisible()) {
-          ActionUtil.performAction(delegate, delegateEvent);
+          ActionManager.getInstance().performActionDumbAware(delegate, delegateEvent);
           return;
         }
       }
     }
 
     /** The terminal plugin's own menu text, so this entry matches the platform's Open In menu. */
-    private static String terminalActionText() {
+    private static LocalizeValue terminalActionText() {
       AnAction action = registeredTerminalAction();
-      String text = action != null ? action.getTemplatePresentation().getText() : null;
-      return text != null ? text : "";
+      return action != null ? action.getTemplatePresentation().getTextValue() : LocalizeValue.empty();
     }
 
     @Nullable

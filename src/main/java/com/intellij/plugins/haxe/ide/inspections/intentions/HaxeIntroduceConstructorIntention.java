@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
+import consulo.localize.LocalizeValue;
 import consulo.language.editor.intention.HighPriorityAction;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
@@ -37,8 +38,8 @@ public class HaxeIntroduceConstructorIntention
     }
 
     @Override
-    public String getText() {
-        return HaxeBundle.message("haxe.intention.create.constructor", typeName);
+    public LocalizeValue getText() {
+        return HaxeBundle.messageValue("haxe.intention.create.constructor", typeName);
     }
 
     @Override

@@ -18,8 +18,6 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import consulo.process.event.ProcessEvent;
-import consulo.process.event.ProcessListener;
 import consulo.logging.Logger;
 import consulo.util.io.FileUtil;
 import consulo.util.lang.StringUtil;
@@ -30,8 +28,8 @@ import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.config.NMETarget;
 import com.intellij.plugins.haxe.config.OpenFLTarget;
 import com.intellij.plugins.haxe.module.HaxeModuleSettingsBase;
-import com.intellij.util.BooleanValueHolder;
-import com.intellij.util.PathUtilRt;
+import consulo.util.io.PathUtil;
+import consulo.util.lang.ref.SimpleReference;
 import consulo.util.lang.text.StringTokenizer;
 
 import java.io.File;
@@ -77,7 +75,7 @@ public class HaxeCommonCompilerUtil {
 
     final List<List<String>> commandLines = generateCommandLines(context);
 
-    final BooleanValueHolder hasErrors = new BooleanValueHolder(false);
+    final SimpleReference<Boolean> hasErrors = SimpleReference.create(false);
     try {
       for (List<String> commandLine : commandLines) {
         // Output extra debug information to the console window. Note that process output, and these lines,
@@ -90,9 +88,8 @@ public class HaxeCommonCompilerUtil {
         context.infoHandler(HaxeCompilerBundle.message("compiler.output.file", context.getOutputFileName()));
 
 
-        // NOTE: this code also runs inside the external JPS build process, whose classpath
-        // only has the util-8/util_rt platform jars: no GeneralCommandLine, and no
-        // Killable*/Colored* process handlers.  Stick to ProcessBuilder + BaseOSProcessHandler.
+        // Consulo: a plain Process with its own output pump - cancellation needs the Process
+        // itself to stop the whole process tree
         final String commandLineString = String.join(" ", commandLine);
         final ProcessBuilder processBuilder =
           HaxeSdkUtilBase.createProcessBuilder(commandLine, workingDirectory, context.getHaxeSdkData());
@@ -100,30 +97,24 @@ public class HaxeCommonCompilerUtil {
         final HaxeCompilerProcessHandler processHandler =
           new HaxeCompilerProcessHandler(context, processBuilder.start(), commandLineString, Charset.defaultCharset());
 
-        processHandler.addProcessListener(new ProcessListener() {
-          @Override
-          public void processTerminated(ProcessEvent event) {
-            int exitcode = event.getExitCode();
-            hasErrors.setValue(exitcode != 0);
-            if (exitcode < 0) {
-              context.infoHandler(HaxeCommonBundle.message("negative.error.code.message"));
-            }
-          }
-        });
-
         processHandler.startNotify();
         if (waitFor(context, processHandler)){
           return false;
+        }
+        int exitcode = processHandler.getExitCode();
+        hasErrors.set(exitcode != 0);
+        if (exitcode < 0) {
+          context.infoHandler(HaxeCommonBundle.message("negative.error.code.message"));
         }
       }
     }
     catch (IOException e) {
       context.errorHandler(HaxeCommonBundle.message("process.threw.exception", e.getMessage()));
-      hasErrors.setValue(true);
+      hasErrors.set(true);
       return false;
     }
 
-    return !hasErrors.getValue();
+    return !hasErrors.get();
   }
 
   private static boolean waitFor(CompilationContext context, HaxeCompilerProcessHandler processHandler) {
@@ -224,13 +215,13 @@ public class HaxeCommonCompilerUtil {
 
     if (settings.isUseOpenFLToBuild()) {
       String openFLPath = settings.getOpenFLPath();
-      workingPath = PathUtilRt.getParentPath(openFLPath);
+      workingPath = PathUtil.getParentPath(openFLPath);
     } else if (settings.isUseNmmlToBuild()) {
       String nmmlPath = settings.getNmmlPath();
-      workingPath = PathUtilRt.getParentPath(nmmlPath);
+      workingPath = PathUtil.getParentPath(nmmlPath);
     } else if (settings.isUseHxmlToBuild()) {
       String hxmlPath = settings.getHxmlPath();
-      workingPath = PathUtilRt.getParentPath(hxmlPath);
+      workingPath = PathUtil.getParentPath(hxmlPath);
     } else if (settings.isUseUserPropertiesToBuild()) {
       workingPath = findCwdInCommandLineArguments(settings);
     }

@@ -19,7 +19,6 @@ package com.intellij.plugins.haxe.util;
 import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
 import lombok.CustomLog;
 
-import javax.management.RuntimeErrorException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**

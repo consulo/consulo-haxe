@@ -31,8 +31,8 @@ import consulo.annotation.component.ExtensionImpl;
 @ExtensionImpl
 public class HaxeSuggestVariableNameMacro extends Macro {
   @Override
-  public LocalizeValue getName() {
-    return LocalizeValue.of("haxeSuggestVariableName");
+  public String getName() {
+    return "haxeSuggestVariableName";
   }
 
   @Override

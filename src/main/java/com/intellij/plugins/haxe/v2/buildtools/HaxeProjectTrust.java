@@ -3,12 +3,13 @@ package com.intellij.plugins.haxe.v2.buildtools;
 import consulo.process.ExecutionException;
 import consulo.project.ui.notification.Notification;
 import consulo.project.ui.notification.NotificationAction;
-import consulo.ui.NotificationType;
+import consulo.project.ui.notification.NotificationType;
 import consulo.disposer.Disposable;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.application.ApplicationManager;
 import consulo.project.Project;
 import consulo.ui.ex.awt.MessageDialogBuilder;
+import consulo.ui.ex.awt.Messages;
 import com.intellij.plugins.haxe.HaxeBundle;
 import java.util.concurrent.atomic.AtomicBoolean;
 import consulo.annotation.component.ComponentScope;
@@ -43,7 +44,7 @@ public final class HaxeProjectTrust {
     if (isTrusted(project)) {
       return true;
     }
-    SessionState state = project.getService(SessionState.class);
+    HaxeProjectTrustSession state = project.getService(HaxeProjectTrustSession.class);
     if (state.warned.compareAndSet(false, true)) {
       ApplicationManager.getApplication().invokeLater(() -> notifyEvaluationDisabled(project));
     }
@@ -65,8 +66,10 @@ public final class HaxeProjectTrust {
              HaxeBundle.message("haxe.trust.dialog.message", actionName))
       .yesText(HaxeBundle.message("haxe.trust.dialog.trust"))
       .noText(HaxeBundle.message("haxe.trust.dialog.cancel"))
-      .asWarning()
-      .ask(project);
+      // Consulo: no asWarning()/ask(project); warning icon and project set explicitly
+      .icon(Messages.getWarningIcon())
+      .project(project)
+      .isYes();
     // Consulo: no trusted-projects model to update
     return trusted;
   }
@@ -111,18 +114,4 @@ public final class HaxeProjectTrust {
     HaxeCommandNotifications.notify(project, title, content, NotificationType.WARNING, trustAction);
   }
 
-  /**
-   * Once-per-session dedupe for the background-evaluation warning; doubles
-   * as the project-lifetime parent for the app-bus trust subscription.
-   */
-  @ServiceAPI(ComponentScope.PROJECT)
-  @ServiceImpl
-  @Singleton
-  static final class SessionState implements Disposable {
-    final AtomicBoolean warned = new AtomicBoolean();
-
-    @Override
-    public void dispose() {
-    }
-  }
 }

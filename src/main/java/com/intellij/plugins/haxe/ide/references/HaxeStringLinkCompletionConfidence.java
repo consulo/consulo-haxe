@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.references;
 
 import consulo.language.editor.completion.CompletionConfidence;
-import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
 import consulo.language.psi.PsiElement;
@@ -43,8 +42,7 @@ public class HaxeStringLinkCompletionConfidence extends CompletionConfidence {
   private static final Pattern QNAME_TWO_DOTS = Pattern.compile("[A-Za-z_]\\w*\\.\\w+\\.[\\w.]*");
 
   @Override
-  public ThreeState shouldSkipAutopopup(Editor editor,
-                                                 PsiElement contextElement,
+  public ThreeState shouldSkipAutopopup(PsiElement contextElement,
                                                  PsiFile psiFile,
                                                  int offset) {
     HaxeStringLiteralExpression literal = PsiTreeUtil.getParentOfType(contextElement, HaxeStringLiteralExpression.class, false);

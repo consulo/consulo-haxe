@@ -37,7 +37,7 @@ public final class HaxeCompilerCaches {
     HaxeCompilerUsageService.getInstance(project).clearCaches();
     HaxeCompilerHoverTypes.getInstance(project).clearCaches();
     HaxeCompilerTypeLookupService.getInstance(project).clearCaches();
-    HaxeCompilerInlayService.getInstance(project).clearCaches();
+    // Consulo: HaxeCompilerInlayService (compiler type inlays) moved to legacy, not ported
     HaxeGeneratedDumpService.getInstance(project).clearCaches();
 
     HaxeGeneratedCodePreview.clearCaches();

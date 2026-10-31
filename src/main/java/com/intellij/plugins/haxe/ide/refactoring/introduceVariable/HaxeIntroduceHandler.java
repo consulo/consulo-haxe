@@ -19,8 +19,8 @@
 package com.intellij.plugins.haxe.ide.refactoring.introduceVariable;
 
 import consulo.language.editor.CodeInsightUtilCore;
-import consulo.language.editor.impl.internal.template.TemplateBuilderImpl;
-import consulo.ide.impl.idea.codeInsight.template.impl.TemplateManagerImpl;
+import consulo.language.editor.template.TemplateBuilder;
+import consulo.language.editor.template.TemplateManager;
 import consulo.language.editor.template.TemplateState;
 import consulo.language.editor.inject.EditorWindow;
 import consulo.language.ast.ASTNode;
@@ -34,7 +34,6 @@ import consulo.document.Document;
 import consulo.codeEditor.Editor;
 import consulo.codeEditor.SelectionModel;
 import consulo.project.Project;
-import consulo.language.editor.Pass;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.refactoring.HaxeRefactoringUtil;
@@ -52,11 +51,11 @@ import consulo.language.psi.PsiRecursiveElementVisitor;
 import consulo.language.psi.PsiWhiteSpace;
 import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.editor.refactoring.IntroduceTargetChooser;
 import consulo.language.editor.refactoring.action.RefactoringActionHandler;
 import consulo.language.editor.refactoring.introduce.inplace.InplaceVariableIntroducer;
 import consulo.language.editor.refactoring.introduce.inplace.OccurrencesChooser;
 import consulo.language.editor.refactoring.util.CommonRefactoringUtil;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import org.intellij.lang.regexp.RegExpFile;
 import org.jspecify.annotations.Nullable;
@@ -146,7 +145,7 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
     }
     final Editor editor = operation.getEditor();
     if (editor.getSettings().isVariableInplaceRenameEnabled()) {
-      final TemplateState templateState = TemplateManagerImpl.getTemplateState(operation.getEditor());
+      final TemplateState templateState = TemplateManager.getInstance(operation.getProject()).getTemplateState(operation.getEditor());
       if (templateState != null && !templateState.isFinished()) {
         return;
       }
@@ -266,14 +265,15 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
       IntroduceTargetChooser.showChooser(
         editor,
         expressions,
-        new Pass<HaxeExpression>() {
+        new Consumer<HaxeExpression>() {
           @Override
-          public void pass(HaxeExpression expression) {
+          public void accept(HaxeExpression expression) {
             operation.setElement(expression);
             performActionOnElement(operation);
           }
         }, new Function<HaxeExpression, String>() {
-          public String fun(HaxeExpression expression) {
+          @Override
+          public String apply(HaxeExpression expression) {
             return expression.getText();
           }
         }
@@ -333,9 +333,9 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
         OccurrencesChooser.simpleChooser(editor).showChooser(
           operation.getElement(),
           operation.getOccurrences(),
-          new Pass<OccurrencesChooser.ReplaceChoice>() {
+          new Consumer<OccurrencesChooser.ReplaceChoice>() {
             @Override
-            public void pass(OccurrencesChooser.ReplaceChoice replaceChoice) {
+            public void accept(OccurrencesChooser.ReplaceChoice replaceChoice) {
               operation.setReplaceAll(replaceChoice == OccurrencesChooser.ReplaceChoice.ALL);
               performInplaceIntroduce(operation);
             }
@@ -654,7 +654,7 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
     }
 
     @Override
-    protected void addAdditionalVariables(TemplateBuilderImpl builder) {
+    protected void addAdditionalVariables(TemplateBuilder builder) {
       if (additional != null) {
         for (Map.Entry<HaxeComponentName, String> entry : additional.entrySet()) {
         builder.replaceElement(entry.getKey(), entry.getValue());

@@ -1,7 +1,8 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import consulo.language.editor.completion.CompletionConfidence;
-import consulo.codeEditor.Editor;
+import consulo.document.Document;
+import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.util.lang.ThreeState;
@@ -28,7 +29,10 @@ public class HaxeLambdaCompletionConfidence extends CompletionConfidence {
   public ThreeState shouldSkipAutopopup(PsiElement contextElement,
                                                  PsiFile psiFile,
                                                  int offset) {
-    boolean fillingIn = HaxeLambdaLookups.isLambdaTemplateActive(psiFile.getProject(), editor.getDocument());
+    // Consulo: no editor is passed in; use the file's document
+    Document document = PsiDocumentManager.getInstance(psiFile.getProject()).getDocument(psiFile);
+    if (document == null) return ThreeState.UNSURE;
+    boolean fillingIn = HaxeLambdaLookups.isLambdaTemplateActive(psiFile.getProject(), document);
     return fillingIn ? ThreeState.YES : ThreeState.UNSURE;
   }
 }

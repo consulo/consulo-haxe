@@ -42,7 +42,6 @@ public class HXMLColorSettingsPage implements ColorSettingsPage {
   };
 
   @Nullable
-  @Override
   public Image getIcon() {
     return HaxeIcons.HAXE_LOGO;
   }

@@ -2,16 +2,15 @@ package com.intellij.plugins.haxe.spellchecker;
 
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeStringTemplateUtils;
-import com.intellij.spellchecker.inspections.PlainTextSplitter;
-import consulo.ide.impl.idea.util.Consumer;
+import consulo.language.spellcheker.tokenizer.splitter.PlainTextTokenSplitter;
+import consulo.language.spellcheker.tokenizer.splitter.SplitContext;
 import org.apache.commons.lang3.StringUtils;
-import org.jspecify.annotations.Nullable;
 
 import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class HaxeStringTextSplitter extends PlainTextSplitter {
+public class HaxeStringTextSplitter extends PlainTextTokenSplitter {
 
     private static final HaxeStringTextSplitter INSTANCE = new HaxeStringTextSplitter();
 
@@ -21,10 +20,11 @@ public class HaxeStringTextSplitter extends PlainTextSplitter {
 
 
     @Override
-    public void split(@Nullable String text, TextRange range, Consumer<TextRange> consumer) {
-        String TextWithoutTemplate = getTextWithoutTemplate(text, HaxeStringTemplateUtils.longTemplate);
+    public void split(SplitContext context, TextRange range) {
+        // Consulo: the splitter works on a SplitContext; the template-free text gets a context of its own
+        String TextWithoutTemplate = getTextWithoutTemplate(context.getText(), HaxeStringTemplateUtils.longTemplate);
         TextWithoutTemplate = getTextWithoutTemplate(TextWithoutTemplate, HaxeStringTemplateUtils.shortTemplate);
-        super.split(TextWithoutTemplate, range, consumer);
+        super.split(SplitContext.of(TextWithoutTemplate, context::addWord), range);
     }
 
     private String getTextWithoutTemplate(String text, Pattern templatePattern) {

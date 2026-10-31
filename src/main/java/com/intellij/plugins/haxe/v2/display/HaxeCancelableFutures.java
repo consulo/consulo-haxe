@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.progress.ProgressIndicator;
-import consulo.application.impl.internal.progress.ProgressIndicatorUtils;
+import consulo.application.progress.ProgressManager;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
@@ -9,7 +9,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import consulo.application.internal.ProgressIndicatorUtils;
 
 /**
  * Waits for work that runs on a pooled thread and blocks in socket IO, so it
@@ -37,7 +36,21 @@ final class HaxeCancelableFutures {
   @Nullable
   static <T> T awaitUnderReadLock(Future<T> future, long timeoutMs, String label) {
     long deadline = System.currentTimeMillis() + timeoutMs;
-    ProgressIndicatorUtils.awaitWithCheckCanceled(() -> future.isDone() || System.currentTimeMillis() >= deadline);
+    // Consulo: ProgressIndicatorUtils is internal; poll with the plain cancellation check (a non-blocking
+    // read action's indicator is cancelled by a pending write action)
+    while (!future.isDone() && System.currentTimeMillis() < deadline) {
+      ProgressManager.checkCanceled();
+      try {
+        future.get(10, TimeUnit.MILLISECONDS);
+      }
+      catch (TimeoutException | ExecutionException stillRunningOrFailed) {
+        // the loop condition decides; a failure is reported below
+      }
+      catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return null;
+      }
+    }
     if (!future.isDone()) {
       log.info(label + " gave no answer within " + timeoutMs + " ms");
       return null;

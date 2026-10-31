@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.v2.buildtools;
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
 import consulo.process.util.ProcessOutput;
-import consulo.ide.impl.idea.openapi.application.PathManager;
+import consulo.container.boot.ContainerPathManager;
 import consulo.logging.Logger;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
@@ -242,7 +242,7 @@ public final class LimeProjects {
 
   /** The export root display runs are pointed at: a plugin folder under the IDE's system directory, never created. */
   static String displayAppPath() {
-    return PathManager.getSystemDir()
+    return ContainerPathManager.get().getSystemDir()
       .resolve("haxe")
       .resolve("lime-display")
       .toString();

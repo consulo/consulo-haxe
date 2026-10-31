@@ -9,15 +9,14 @@ import consulo.fileEditor.EditorNotifications;
 import consulo.util.collection.ContainerUtil;
 
 import java.util.List;
-import consulo.annotation.component.TopicImpl;
-import consulo.annotation.component.ComponentScope;
 
 /**
  * Re-queries the stale banner of every open generated-code preview when a
  * Haxe source changes on disk. The banner is collected later, after
  * {@link HaxeSavedSourcesStamp} has counted the same change.
+ * <p>
+ * Consulo: VFS events are application-level - dispatched per open project by {@link com.intellij.plugins.haxe.v2.HaxeProjectBulkFileListener}.
  */
-@TopicImpl(ComponentScope.PROJECT)
 public final class HaxeGeneratedPreviewStaleRefresh implements BulkFileListener {
   private final Project project;
 

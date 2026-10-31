@@ -38,6 +38,7 @@ import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.W
 import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.BlankLinesOption.*;
 import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.SpacingOption.*;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.configurable.Configurable;
 
 /**
  * @author: Fedor.Korotkov
@@ -51,11 +52,11 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
 
   // the platform's group titles are locale-sensitive, so they are read when
   // the tab is built rather than captured into the tables
-  private static final Supplier<String> SPACES_AROUND_OPERATORS = platformGroup(groups -> groups.SPACES_AROUND_OPERATORS);
-  private static final Supplier<String> SPACES_WITHIN = platformGroup(groups -> groups.SPACES_WITHIN);
-  private static final Supplier<String> SPACES_OTHER = platformGroup(groups -> groups.SPACES_OTHER);
-  private static final Supplier<String> BLANK_LINES = platformGroup(groups -> groups.BLANK_LINES);
-  private static final Supplier<String> BLANK_LINES_KEEP = platformGroup(groups -> groups.BLANK_LINES_KEEP);
+  private static final Supplier<String> SPACES_AROUND_OPERATORS = () -> CodeStyleSettingsCustomizable.SPACES_AROUND_OPERATORS;
+  private static final Supplier<String> SPACES_WITHIN = () -> CodeStyleSettingsCustomizable.SPACES_WITHIN;
+  private static final Supplier<String> SPACES_OTHER = () -> CodeStyleSettingsCustomizable.SPACES_OTHER;
+  private static final Supplier<String> BLANK_LINES = () -> CodeStyleSettingsCustomizable.BLANK_LINES;
+  private static final Supplier<String> BLANK_LINES_KEEP = () -> CodeStyleSettingsCustomizable.BLANK_LINES_KEEP;
   private static final Supplier<String> EXPRESSION_BODY_GROUP = haxeGroup("haxe.codestyle.wrapping.expression.body.group");
   private static final Supplier<String> STRUCTURE_EXTENSION_GROUP = haxeGroup("haxe.codestyle.wrapping.structure.extension.group");
   private static final Supplier<String> RETURN_GROUP = haxeGroup("haxe.codestyle.wrapping.return.group");
@@ -111,7 +112,6 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
    * the platform's second-reformat flow applies: a reformat that kept custom
    * breaks reports them, and repeating it offers to drop them.
    */
-  @Override
   public boolean usesCommonKeepLineBreaks() {
     return true;
   }
@@ -133,7 +133,7 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
   }
 
   @Override
-  public CodeStyleConfigurable createConfigurable(CodeStyleSettings baseSettings, CodeStyleSettings modelSettings) {
+  public Configurable createSettingsPage(CodeStyleSettings baseSettings, CodeStyleSettings modelSettings) {
     return new HaxeCodeStyleConfigurable(baseSettings, modelSettings);
   }
 
@@ -290,9 +290,6 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
     }
   }
 
-  private static Supplier<String> platformGroup(Function<CodeStyleSettingsCustomizableOptions, String> pick) {
-    return () -> pick.apply(CodeStyleSettingsCustomizableOptions.getInstance());
-  }
 
   private static Supplier<String> haxeGroup(String titleKey) {
     return () -> HaxeCodeStyleBundle.message(titleKey);

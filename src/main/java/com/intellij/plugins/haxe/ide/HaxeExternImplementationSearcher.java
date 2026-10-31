@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide;
 
+import consulo.language.psi.search.DefinitionsScopedSearchExecutor;
 import consulo.project.util.query.QueryExecutorBase;
 import consulo.module.Module;
 import consulo.module.ModuleManager;
@@ -38,7 +39,8 @@ import java.util.function.Predicate;
  * source and shows the post-macro truth.
  */
 @ExtensionImpl
-public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiElement, DefinitionsScopedSearch.SearchParameters> {
+public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiElement, DefinitionsScopedSearch.SearchParameters>
+  implements DefinitionsScopedSearchExecutor {
 
   public HaxeExternImplementationSearcher() {
     super(true);

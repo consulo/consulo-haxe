@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import consulo.ui.NotificationType;
+import consulo.project.ui.notification.NotificationType;
 import consulo.application.progress.ProgressIndicator;
 import consulo.application.progress.Task;
 import consulo.project.Project;

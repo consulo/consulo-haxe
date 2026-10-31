@@ -63,7 +63,7 @@ public class HaxeRefactoringUtil {
     return ContainerUtil.map(usedComponentNames, new Function<>() {
       @Nullable
       @Override
-      public String fun(HaxeComponentName componentName) {
+      public String apply(HaxeComponentName componentName) {
         return componentName.getName();
       }
     });

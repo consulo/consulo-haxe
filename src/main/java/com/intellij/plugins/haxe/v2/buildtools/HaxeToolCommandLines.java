@@ -1,15 +1,17 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.PathEnvironmentVariableUtil;
-import consulo.ide.impl.idea.execution.configurations.PtyCommandLine;
+import consulo.platform.Platform;
+import consulo.platform.PlatformOperatingSystem;
 import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
+import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Command lines for tool runs. Console runs go under a
@@ -32,9 +34,8 @@ public final class HaxeToolCommandLines {
                                                List<String> command,
                                                @Nullable String workDirectory) {
     Path workingDirectory = workDirectory == null ? null : Path.of(workDirectory);
-    // the pty hard-wraps output at its column count, and the console view is no terminal
-    GeneralCommandLine commandLine = new PtyCommandLine(withResolvedExecutable(command))
-      .withInitialColumns(PtyCommandLine.MAX_COLUMNS)
+    // Consulo: PtyCommandLine is internal; a plain pipe is used, so console-device prompts get no typed answers
+    GeneralCommandLine commandLine = new GeneralCommandLine(withResolvedExecutable(command))
       .withWorkingDirectory(workingDirectory)
       .withEnvironment(LimeProjects.commandEnvironment(command));
     return withContainerSdkOnPath(project, containerId, commandLine);
@@ -72,7 +73,33 @@ public final class HaxeToolCommandLines {
   private static List<String> withResolvedExecutable(List<String> command) {
     if (command.isEmpty()) return command;
     List<String> resolved = new ArrayList<>(command);
-    resolved.set(0, PathEnvironmentVariableUtil.findExecutableInWindowsPath(command.getFirst()));
+    resolved.set(0, findExecutableInWindowsPath(command.getFirst()));
     return resolved;
+  }
+
+  // Consulo: PathEnvironmentVariableUtil has no findExecutableInWindowsPath
+  private static String findExecutableInWindowsPath(String exePath) {
+    PlatformOperatingSystem os = Platform.current().os();
+    if (!os.isWindows() || exePath.indexOf('/') >= 0 || exePath.indexOf('\\') >= 0) return exePath;
+    String path = os.getEnvironmentVariable("PATH");
+    if (path == null) return exePath;
+    String pathExt = os.getEnvironmentVariable("PATHEXT");
+    List<String> extensions = new ArrayList<>();
+    if (exePath.indexOf('.') >= 0) {
+      extensions.add("");
+    }
+    else {
+      for (String extension : (pathExt == null ? ".COM;.EXE;.BAT;.CMD" : pathExt).split(";")) {
+        if (!extension.isBlank()) extensions.add(extension.trim().toLowerCase(Locale.ROOT));
+      }
+    }
+    for (String entry : path.split(File.pathSeparator)) {
+      if (entry.isBlank()) continue;
+      for (String extension : extensions) {
+        File candidate = new File(entry, exePath + extension);
+        if (candidate.isFile()) return candidate.getPath();
+      }
+    }
+    return exePath;
   }
 }

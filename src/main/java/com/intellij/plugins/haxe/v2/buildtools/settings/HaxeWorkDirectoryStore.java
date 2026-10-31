@@ -100,6 +100,6 @@ public final class HaxeWorkDirectoryStore implements PersistentStateComponent<Ha
       entry.workDirectory = workDirectory;
       state.files.add(entry);
     }
-    HaxeBuildSettingsListener.publisher(project).workDirectoryChanged(buildFilePath);
+    HaxeBuildSettingsListener.Events.publisher(project).workDirectoryChanged(buildFilePath);
   }
 }

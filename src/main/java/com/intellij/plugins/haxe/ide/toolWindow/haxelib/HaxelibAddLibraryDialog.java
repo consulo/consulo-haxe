@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
 import consulo.application.ApplicationManager;
-import consulo.ui.ModalityState;
 import consulo.fileChooser.FileChooserDescriptor;
 import consulo.fileChooser.FileChooserDescriptorFactory;
 import consulo.project.Project;
@@ -16,7 +15,6 @@ import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
 import consulo.ui.ex.awt.event.DocumentAdapter;
 import consulo.ui.ex.awt.JBRadioButton;
 import consulo.ui.ex.awt.JBTextField;
-import consulo.http.HttpRequests;
 import consulo.ui.ex.awt.JBUI;
 import org.jspecify.annotations.Nullable;
 
@@ -25,11 +23,14 @@ import javax.swing.event.DocumentEvent;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.URLConnection;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.regex.Pattern;
-import consulo.ui.ex.awt.JBRadioButton;
 
 /**
  * Registers a library that is NOT in the haxelib catalog, so the name cannot
@@ -68,8 +69,8 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
     gitRadio.addActionListener(e -> updateMethodEnablement());
     updateMethodEnablement();
 
-    FileChooserDescriptor directories = FileChooserDescriptorFactory.singleDir()
-      .withTitle(HaxeBundle.message("haxelib.explorer.add.dialog.dev.chooser.title"));
+    FileChooserDescriptor directories = FileChooserDescriptorFactory.createSingleFolderDescriptor()
+      .withTitle(HaxeBundle.messageValue("haxelib.explorer.add.dialog.dev.chooser.title"));
     HaxePathFieldChoosers.browseInto(project, devDirectoryField, directories);
 
     devDirectoryField.getTextField().getDocument().addDocumentListener(new DocumentAdapter() {
@@ -123,7 +124,7 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
         // the dialog is MODAL: without its modality state the fill would
         // only run after it closes
         ApplicationManager.getApplication().invokeLater(() -> fillName(name),
-                                                        ModalityState.stateForComponent(nameField));
+                                                        ApplicationManager.getApplication().getModalityStateForComponent(nameField));
       }
     });
   }
@@ -131,13 +132,17 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
   @Nullable
   private static String fetchHaxelibJsonName(String rawUrl) {
     try {
-      String content = HttpRequests.request(rawUrl)
-        .connectTimeout(3000)
-        .readTimeout(3000)
-        .readString();
+      // Consulo: plain URLConnection, consulo.http is not a dependency of this module
+      URLConnection connection = URI.create(rawUrl).toURL().openConnection();
+      connection.setConnectTimeout(3000);
+      connection.setReadTimeout(3000);
+      String content;
+      try (InputStream stream = connection.getInputStream()) {
+        content = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+      }
       return new HaxelibMetadata(content).getName();
     }
-    catch (IOException e) {
+    catch (IOException | IllegalArgumentException e) {
       return null;
     }
   }

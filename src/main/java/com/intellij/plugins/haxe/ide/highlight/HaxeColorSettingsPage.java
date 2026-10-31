@@ -121,8 +121,6 @@ public class HaxeColorSettingsPage implements ColorSettingsPage {
   public LocalizeValue getDisplayName() {
     return HaxeBundle.messageValue("haxe.title");
   }
-
-  @Override
   public Image getIcon() {
     return icons.HaxeIcons.HAXE_LOGO;
   }

@@ -14,7 +14,6 @@ import consulo.util.io.PathUtil;
 import consulo.application.util.concurrent.AppExecutorUtil;
 import consulo.util.collection.ContainerUtil;
 import org.jspecify.annotations.Nullable;
-import org.jetbrains.concurrency.CancellablePromise;
 
 import java.util.List;
 import java.util.Map;

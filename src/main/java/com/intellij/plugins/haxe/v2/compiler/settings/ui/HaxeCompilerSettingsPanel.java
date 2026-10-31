@@ -8,7 +8,7 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompletionMode;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeDisplayConnectionMode;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
 import consulo.ui.ex.awt.JBScrollPane;
-import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
+import consulo.ui.ex.awt.SimpleListCellRenderer;
 import consulo.ui.ex.awt.table.TableView;
 import consulo.ui.ex.awt.ColumnInfo;
 import consulo.ui.ex.awt.table.ListTableModel;
@@ -101,7 +101,7 @@ public final class HaxeCompilerSettingsPanel {
   private void createUIComponents() {
     defaultLevelCombo = createLevelChoiceCombo(this::defaultChoiceText);
     completionModeCombo = new ComboBox<>(HaxeCompletionMode.values());
-    completionModeCombo.setRenderer(BuilderKt.textListCellRenderer("", HaxeCompletionMode::getPresentableText));
+    completionModeCombo.setRenderer(SimpleListCellRenderer.create("", HaxeCompletionMode::getPresentableText));
     connectionModeCombo = createConnectionModeCombo(HaxeServerGeneration.HAXE_4);
     haxe3ConnectionModeCombo = createConnectionModeCombo(HaxeServerGeneration.HAXE_3);
     tableModel = new ListTableModel<>(new ModuleColumn(), new LevelColumn());
@@ -188,7 +188,7 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   public HaxeCompletionMode getCompletionMode() {
-    HaxeCompletionMode selected = completionModeCombo.getItem();
+    HaxeCompletionMode selected = (HaxeCompletionMode)completionModeCombo.getSelectedItem();
     return selected != null ? selected : HaxeCompletionMode.IDE_AND_COMPILER;
   }
 
@@ -197,7 +197,7 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   public HaxeDisplayConnectionMode getDisplayConnectionMode(HaxeServerGeneration generation) {
-    HaxeDisplayConnectionMode selected = connectionModeComboFor(generation).getItem();
+    HaxeDisplayConnectionMode selected = (HaxeDisplayConnectionMode)connectionModeComboFor(generation).getSelectedItem();
     return selected != null ? selected : HaxeDisplayConnectionMode.DEFAULT;
   }
 
@@ -285,7 +285,7 @@ public final class HaxeCompilerSettingsPanel {
   /** The chosen explicit default level, or null for "use compiler level". */
   @Nullable
   public HaxeLanguageLevel getSelectedDefaultLevel() {
-    LevelChoice choice = defaultLevelCombo.getItem();
+    LevelChoice choice = (LevelChoice)defaultLevelCombo.getSelectedItem();
     return choice == null ? null : choice.level();
   }
 
@@ -391,7 +391,7 @@ public final class HaxeCompilerSettingsPanel {
   /** The connection modes, named by the flags a server of the generation starts with. */
   private static ComboBox<HaxeDisplayConnectionMode> createConnectionModeCombo(HaxeServerGeneration generation) {
     ComboBox<HaxeDisplayConnectionMode> combo = new ComboBox<>(HaxeDisplayConnectionMode.values());
-    combo.setRenderer(BuilderKt.textListCellRenderer("", (HaxeDisplayConnectionMode mode) -> mode.getPresentableText(generation)));
+    combo.setRenderer(SimpleListCellRenderer.<HaxeDisplayConnectionMode>create("", mode -> mode.getPresentableText(generation)));
     return combo;
   }
 
@@ -402,7 +402,7 @@ public final class HaxeCompilerSettingsPanel {
       model.addElement(LevelChoice.of(level));
     }
     ComboBox<LevelChoice> combo = new ComboBox<>(model);
-    combo.setRenderer(BuilderKt.textListCellRenderer("", choiceText::apply));
+    combo.setRenderer(SimpleListCellRenderer.create("", choiceText::apply));
     return combo;
   }
 

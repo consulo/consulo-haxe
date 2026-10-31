@@ -30,7 +30,7 @@ public class HaxeMetadataLookupElement extends LookupElement {
 
         this.presentableText = ":" + docs.getMetadata();
         this.tailText = docs.getArguments().isEmpty() ? "" : "(" + String.join(",", docs.getArguments()) + ")";
-        this.typeText = Strings.join(docs.getPlatforms(), ", ");
+        this.typeText = String.join(", ", docs.getPlatforms());
 
         this.icon = AllIcons.Nodes.Annotationtype;
         this.insertParentheses = !docs.getArguments().isEmpty();

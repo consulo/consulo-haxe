@@ -34,7 +34,7 @@ public class HaxeCompilerUnusedImportAnnotator extends HaxeCompilerDiagnosticsAn
     return settings.isDiagnosticsUnusedImportsEnabled();
   }
 
-  @Override
+  // Consulo: ExternalAnnotator has no paired batch inspection; kept for the batch inspections' short names
   public String getPairedBatchInspectionShortName() {
     return HaxeCompilerDiagnosticsBatchInspections.UNUSED_IMPORT_SHORT_NAME;
   }

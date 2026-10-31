@@ -22,7 +22,8 @@ import consulo.logging.Logger;
 import consulo.module.Module;
 import consulo.content.bundle.Sdk;
 import consulo.content.bundle.SdkAdditionalData;
-import consulo.module.content.ModuleRootManager;
+import consulo.language.util.ModuleUtilCore;
+import consulo.haxe.module.extension.HaxeModuleExtension;
 import consulo.application.util.SystemInfo;
 import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
@@ -84,10 +85,7 @@ public class HaxeSdkUtilBase {
   @Nullable
   public static HaxeSdkAdditionalDataBase getSdkData(@Nullable Module module) {
     if(module != null) {
-      ModuleRootManager manager = ModuleRootManager.getInstance(module);
-      if (manager != null) {
-        return getSdkData(manager.getSdk());
-      }
+      return getSdkData(ModuleUtilCore.getSdk(module, HaxeModuleExtension.class));
     }
     return null;
   }

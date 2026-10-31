@@ -39,38 +39,38 @@ import consulo.ui.image.Image;
  * Consulo: icons come from ICON-LIB (consulo.haxe.HaxeIconGroup) as {@link Image}s.
  */
 public class HaxeIcons {
-  public static final Image Class = HaxeIconGroup.nodes_class();
-  public static final Image Enum = HaxeIconGroup.nodes_enum();
-  public static final Image Typedef = HaxeIconGroup.nodes_typedef();
-  public static final Image Interface = HaxeIconGroup.nodes_interface();
-  public static final Image Method = HaxeIconGroup.nodes_method();
-  public static final Image Field = HaxeIconGroup.nodes_field();
-  public static final Image Parameter = HaxeIconGroup.nodes_parameter();
-  public static final Image Variable = HaxeIconGroup.nodes_variable();
-  public static final Image Module = HaxeIconGroup.nodes_module();
-  public static final Image Abstract = HaxeIconGroup.nodes_abstract();
+  public static final Image Class = HaxeIconGroup.nodesClass();
+  public static final Image Enum = HaxeIconGroup.nodesEnum();
+  public static final Image Typedef = HaxeIconGroup.nodesTypedef();
+  public static final Image Interface = HaxeIconGroup.nodesInterface();
+  public static final Image Method = HaxeIconGroup.nodesMethod();
+  public static final Image Field = HaxeIconGroup.nodesField();
+  public static final Image Parameter = HaxeIconGroup.nodesParameter();
+  public static final Image Variable = HaxeIconGroup.nodesVariable();
+  public static final Image Module = HaxeIconGroup.nodesModule();
+  public static final Image Abstract = HaxeIconGroup.nodesAbstract();
   //TODO create Icon
-  public static final Image Anonymous = HaxeIconGroup.nodes_abstract();
+  public static final Image Anonymous = HaxeIconGroup.nodesAbstract();
 
-  public static final Image TYPEDEF_GUTTER = HaxeIconGroup.nodes_typedefgutter();
+  public static final Image TYPEDEF_GUTTER = HaxeIconGroup.nodesTypedefgutter();
 
-  public static final Image HAXELIB_JSON = HaxeIconGroup.nodes_file();
+  public static final Image HAXELIB_JSON = HaxeIconGroup.nodesFile();
 
   public static final Image HAXE_LOGO = HaxeIconGroup.haxe_logo();
-  public static final Image NMML_LOGO = HaxeIconGroup.buildsystem_nme();
-  public static final Image LIME_LOGO = HaxeIconGroup.buildsystem_lime();
-  public static final Image OPENFL_LOGO = HaxeIconGroup.buildsystem_openfl();
+  public static final Image NMML_LOGO = HaxeIconGroup.buildsystemNme();
+  public static final Image LIME_LOGO = HaxeIconGroup.buildsystemLime();
+  public static final Image OPENFL_LOGO = HaxeIconGroup.buildsystemOpenfl();
 
   public static final Image HAXE_RELOAD = HaxeIconGroup.haxe_reload();
 
-  public static final Image HASHLINK = HaxeIconGroup.other_hashlink_logo();
-  public static final Image VSHAXE = HaxeIconGroup.other_vshaxe_logo();
+  public static final Image HASHLINK = HaxeIconGroup.otherHashlink_logo();
+  public static final Image VSHAXE = HaxeIconGroup.otherVshaxe_logo();
 
-  public static final Image DEBUGGER_VSHAXE = HaxeIconGroup.debugger_haxe_logo_vshaxe();
-  public static final Image DEBUGGER_EVAL = HaxeIconGroup.debugger_haxe_logo_eval();
-  public static final Image DEBUGGER_WEB = HaxeIconGroup.debugger_haxe_logo_web();
-  public static final Image DEBUGGER_HASHLINK = HaxeIconGroup.debugger_haxe_logo_hashlink();
-  public static final Image DEBUGGER_HXCPP = HaxeIconGroup.debugger_haxe_logo_hxcpp();
+  public static final Image DEBUGGER_VSHAXE = HaxeIconGroup.debuggerHaxe_logo_vshaxe();
+  public static final Image DEBUGGER_EVAL = HaxeIconGroup.debuggerHaxe_logo_eval();
+  public static final Image DEBUGGER_WEB = HaxeIconGroup.debuggerHaxe_logo_web();
+  public static final Image DEBUGGER_HASHLINK = HaxeIconGroup.debuggerHaxe_logo_hashlink();
+  public static final Image DEBUGGER_HXCPP = HaxeIconGroup.debuggerHaxe_logo_hxcpp();
 
 
   public static final Image HAXE_LOGO_GRAY_13 = HaxeIconGroup.haxe_logo_gray_13();

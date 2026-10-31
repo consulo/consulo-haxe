@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg id="master-artboard" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
-     style="enable-background:new 0 0 336 235.2;" width="16px" height="16px">
+     style="enable-background:new 0 0 336 235.2;" width="16" height="16">
     <rect id="ee-background" x="0" y="0" width="16" height="16"
           style="fill: white; fill-opacity: 0; pointer-events: none;"/>
     <defs>
-        <style id="ee-google-fonts">@import url(https://fonts.googleapis.com/css?family=Audiowide:400);</style>
     </defs>
 
 

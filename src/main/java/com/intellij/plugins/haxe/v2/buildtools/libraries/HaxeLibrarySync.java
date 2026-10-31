@@ -27,7 +27,7 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibPathParser.LibrarySection;
-import com.intellij.plugins.haxe.v2.migration.HaxeV1Migrator;
+import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFrameworks;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
@@ -170,7 +170,7 @@ public final class HaxeLibrarySync {
       HaxeLibraryDefinesStore.getInstance(project).replaceAll(result.definesByModule());
       HaxeLibraryGraph.getInstance(project).replaceAll(result.libraries(), result.closuresByModule());
       HaxeInstalledLibraries.getInstance(project).refreshAsync();
-      HaxeBuildEventListener.publisher(project).librariesSynced();
+      HaxeBuildEventListener.Events.publisher(project).librariesSynced();
     }
     if (onFinished != null) {
       onFinished.run();
@@ -236,7 +236,8 @@ public final class HaxeLibrarySync {
    * the module gets the sync's libraries once it is converted.
    */
   private static boolean legacyEngineOwns(Project project, Module module) {
-    if (!HaxeV1Migrator.isLegacy(module)) return false;
+    // Consulo: no V1/V2 module type split; upstream's HaxeV1Migrator.isLegacy is the Haxe module type check
+    if (!HaxeModuleType.isHaxeModule(module)) return false;
     if (HaxelibProjectUpdater.tracksProject(project)) return true;
     for (OrderEntry entry : ModuleRootManager.getInstance(module).getOrderEntries()) {
       if (entry instanceof LibraryOrderEntry library && isLegacyManaged(library.getLibraryName())) return true;

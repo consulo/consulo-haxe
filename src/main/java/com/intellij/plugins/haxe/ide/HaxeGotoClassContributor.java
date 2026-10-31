@@ -17,6 +17,8 @@
  */
 package com.intellij.plugins.haxe.ide;
 
+import consulo.haxe.navigation.HaxeNameContributor;
+import consulo.ide.navigation.GotoClassOrTypeContributor;
 import consulo.ide.navigation.ChooseByNameContributor;
 import consulo.navigation.NavigationItem;
 import consulo.project.Project;
@@ -34,7 +36,7 @@ import consulo.annotation.component.ExtensionImpl;
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
-public class HaxeGotoClassContributor implements ChooseByNameContributor {
+public class HaxeGotoClassContributor implements GotoClassOrTypeContributor, HaxeNameContributor {
   @Override
   public NavigationItem[] getItemsByName(String name, String pattern, Project project, boolean includeNonProjectItems) {
     final GlobalSearchScope scope = includeNonProjectItems ? GlobalSearchScope.allScope(project) : GlobalSearchScope.projectScope(project);

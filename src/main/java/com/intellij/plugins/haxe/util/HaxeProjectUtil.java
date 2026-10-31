@@ -16,10 +16,8 @@
 package com.intellij.plugins.haxe.util;
 
 import consulo.project.Project;
-import consulo.project.internal.ProjectManagerEx;
-import consulo.content.bundle.Sdk;
-import consulo.module.content.ProjectRootManager;
-import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
+import consulo.project.ProjectManager;
+import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 
 public class HaxeProjectUtil {
   private HaxeProjectUtil() {} // Static interface only.
@@ -39,14 +37,13 @@ public class HaxeProjectUtil {
    *         do; the default project if none are open.
    */
   public static Project getLikelyCurrentProject() {
-    Project[] projects = ProjectManagerEx.getInstance().getOpenProjects();
+    // Consulo: no project SDK - a project with a Haxe module is the Haxe project
+    Project[] projects = ProjectManager.getInstance().getOpenProjects();
     for (Project project : projects) {
-      ProjectRootManager mgr = ProjectRootManager.getInstance(project);
-      Sdk sdk = null != mgr ? mgr.getProjectSdk() : null;
-      if (sdk instanceof HaxeSdkType) {
+      if (!HaxeModuleType.getHaxeModules(project).isEmpty()) {
         return project;
       }
     }
-    return projects.length > 0 ? projects[0] : ProjectManagerEx.getInstanceEx().getDefaultProject();
+    return projects.length > 0 ? projects[0] : ProjectManager.getInstance().getDefaultProject();
   }
 }

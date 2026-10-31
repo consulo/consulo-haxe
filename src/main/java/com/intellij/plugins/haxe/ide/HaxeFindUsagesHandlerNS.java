@@ -116,7 +116,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
       public boolean processInReadAction(final PsiReference ref) {
         TextRange rangeInElement = ref.getRangeInElement();
         return processor
-          .process(new UsageInfo(ref.getElement(), rangeInElement.getStartOffset(), rangeInElement.getEndOffset(), false));
+          .test(new UsageInfo(ref.getElement(), rangeInElement.getStartOffset(), rangeInElement.getEndOffset(), false));
       }
     };
   }

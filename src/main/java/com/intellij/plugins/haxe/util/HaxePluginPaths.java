@@ -1,6 +1,7 @@
 package com.intellij.plugins.haxe.util;
 
-import consulo.ide.impl.idea.openapi.application.PathManager;
+import java.io.File;
+import consulo.container.plugin.PluginManager;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Files;
@@ -19,9 +20,9 @@ public final class HaxePluginPaths {
   /** The plugin's installation directory, or null when it cannot be derived (exploded test classpath). */
   @Nullable
   public static Path pluginHome() {
-    Path jar = PathManager.getJarForClass(HaxePluginPaths.class);
-    Path lib = jar != null ? jar.getParent() : null;
-    return lib != null ? lib.getParent() : null;
+    // Consulo: the plugin directory itself (its jars live under lib/)
+    File home = PluginManager.getPluginPath(HaxePluginPaths.class);
+    return home != null ? home.toPath() : null;
   }
 
   /** A file shipped under the plugin directory, or null when the plugin home cannot be derived or the file is missing. */

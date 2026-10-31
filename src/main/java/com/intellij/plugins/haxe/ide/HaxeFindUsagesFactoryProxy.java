@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide;
 
+import jakarta.inject.Inject;
 import consulo.find.FindUsagesHandler;
 import consulo.find.FindUsagesHandlerFactory;
 import consulo.project.Project;
@@ -24,6 +25,7 @@ public final class HaxeFindUsagesFactoryProxy extends FindUsagesHandlerFactory {
   private final Project project;
   private final HaxeFindUsagesHandlerFactory staticFactory;
 
+  @Inject
   public HaxeFindUsagesFactoryProxy(Project project) {
     this.project = project;
     this.staticFactory = new HaxeFindUsagesHandlerFactory(project);

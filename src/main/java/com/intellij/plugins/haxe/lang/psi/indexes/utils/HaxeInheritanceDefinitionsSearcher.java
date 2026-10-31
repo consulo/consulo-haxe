@@ -18,6 +18,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi.indexes.utils;
 
+import consulo.language.psi.search.DefinitionsScopedSearchExecutor;
 import consulo.project.util.query.QueryExecutorBase;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeComponentType;
@@ -38,7 +39,8 @@ import java.util.function.Predicate;
 import consulo.annotation.component.ExtensionImpl;
 
 @ExtensionImpl
-public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiElement, DefinitionsScopedSearch.SearchParameters> {
+public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiElement, DefinitionsScopedSearch.SearchParameters>
+  implements DefinitionsScopedSearchExecutor {
 
   public HaxeInheritanceDefinitionsSearcher() {
     super(true);

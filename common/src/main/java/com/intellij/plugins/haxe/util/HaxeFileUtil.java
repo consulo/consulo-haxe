@@ -15,6 +15,7 @@
  */
 package com.intellij.plugins.haxe.util;
 
+import consulo.platform.Platform;
 import consulo.util.io.FileUtil;
 import consulo.virtualFileSystem.LocalFileSystem;
 import consulo.virtualFileSystem.VirtualFile;
@@ -175,6 +176,6 @@ public class HaxeFileUtil {
     if (null == path) {
       return "";
     }
-    return FileUtil.normalize(path);
+    return FileUtil.normalize(path, Platform.current().os().isWindows());
   }
 }

@@ -123,7 +123,6 @@ public class HaxeMetadataUtils {
     return null != foundMeta && (null == meta || foundMeta.isType(meta));
   }
 
-  @Nullable
   private static void findPrevMeta(PsiElement self, Consumer<HaxeMeta> lambda) {
     if (null == self || null == lambda) return;
     PsiElement prev = UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpacesAndComments(self, true);

@@ -15,10 +15,10 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import consulo.project.ui.notification.Notification;
-import consulo.ui.NotificationType;
-import consulo.project.ui.notification.Notifications;
-import consulo.application.ApplicationManager;
+import consulo.haxe.HaxeNotificationGroups;
+import consulo.localize.LocalizeValue;
+import consulo.project.ui.notification.NotificationService;
+import consulo.project.ui.notification.NotificationType;
 
 /**
  * Sends user notifications to the event log.
@@ -28,47 +28,49 @@ public class HaxeEventLogUtil {
   private HaxeEventLogUtil() {}
 
   /**
-   * Posts/displays a user message to the event log.  May force the event log pane to
-   * open depending upon the {@link NotificationType} of the {@link Notification}.
+   * Posts/displays a user message to the event log.
    *
-   * @param n Notification to post/display.
+   * @param id - notification group id, see {@link HaxeNotificationGroups}.
    */
-  public static void SendToEventLog(Notification n) {
-    Notifications sink = ApplicationManager.getApplication().getMessageBus().syncPublisher(Notifications.TOPIC);
-    sink.notify(n);
+  private static void sendToEventLog(String id, String title, NotificationType type, String... details) {
+    NotificationService.getInstance()
+      .newOfType(HaxeNotificationGroups.get(id), type)
+      .title(LocalizeValue.of(title))
+      .content(LocalizeValue.of(concat(details)))
+      .notify(null);
   }
 
   /**
    * Post/display an error message to the event log.  This *WILL* force the event log to open.
    *
-   * @param id - Group display ID.  Used for grouping messages.  See {@link Notification}.
+   * @param id - notification group id, see {@link HaxeNotificationGroups}.
    * @param title
    * @param details
    */
   public static void error(String id, String title, String... details) {
-    SendToEventLog(new Notification(id, title, concat(details), NotificationType.ERROR));
+    sendToEventLog(id, title, NotificationType.ERROR, details);
   }
 
   /**
    * Post/display a warning message to the event log.  Does NOT force the event log to open.
    *
-   * @param id - Group display ID.  Used for grouping messages.  See {@link Notification}.
+   * @param id - notification group id, see {@link HaxeNotificationGroups}.
    * @param title
    * @param details
    */
   public static void warn(String id, String title, String... details) {
-    SendToEventLog(new Notification(id, title, concat(details), NotificationType.WARNING));
+    sendToEventLog(id, title, NotificationType.WARNING, details);
   }
 
   /**
    * Post/display an informational message to the event log.  Does NOT force the event log to open.
    *
-   * @param id - Group display ID.  Used for grouping messages.  See {@link Notification}.
+   * @param id - notification group id, see {@link HaxeNotificationGroups}.
    * @param title
    * @param details
    */
   public static void info(String id, String title, String... details) {
-    SendToEventLog(new Notification(id, title, concat(details), NotificationType.INFORMATION));
+    sendToEventLog(id, title, NotificationType.INFORMATION, details);
   }
 
   /**

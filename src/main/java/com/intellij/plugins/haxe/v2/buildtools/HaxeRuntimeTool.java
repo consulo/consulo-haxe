@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import consulo.process.PathEnvironmentVariableUtil;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
@@ -110,8 +109,13 @@ public enum HaxeRuntimeTool {
   public String fromPath(Environment environment) {
     String path = environment.get(PATH_VARIABLE);
     if (path == null) return null;
-    File onPath = PathEnvironmentVariableUtil.findInPath(executableName(), path, null);
-    return onPath != null ? onPath.getAbsolutePath() : null;
+    // Consulo: PathEnvironmentVariableUtil has no lookup over a given PATH value
+    for (String entry : path.split(File.pathSeparator)) {
+      if (entry.isEmpty()) continue;
+      File onPath = new File(entry, executableName());
+      if (onPath.isFile()) return onPath.getAbsolutePath();
+    }
+    return null;
   }
 
   /** The environment's copy, else the PATH's: what an empty SDK field inherits, and what a new SDK starts with. */

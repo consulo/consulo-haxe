@@ -18,7 +18,7 @@
 package com.intellij.plugins.haxe.ide.template;
 
 import consulo.language.editor.template.context.TemplateActionContext;
-import consulo.language.editor.template.context.TemplateContextType;
+import consulo.language.editor.template.context.BaseTemplateContextType;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import consulo.annotation.component.ExtensionImpl;
@@ -27,9 +27,10 @@ import consulo.annotation.component.ExtensionImpl;
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
-public class HaxeTemplateContextType extends TemplateContextType {
-  protected HaxeTemplateContextType() {
-    super( HaxeBundle.message("haxe.language.id"));
+public class HaxeTemplateContextType extends BaseTemplateContextType {
+  // Consulo: context id from upstream plugin.xml registration
+  public HaxeTemplateContextType() {
+    super("HAXE", HaxeBundle.messageValue("haxe.language.id"));
   }
 
   @Override

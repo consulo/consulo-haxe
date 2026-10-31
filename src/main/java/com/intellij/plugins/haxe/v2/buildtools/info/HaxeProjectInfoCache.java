@@ -143,7 +143,7 @@ final class HaxeProjectInfoCache<V> {
       Set<Runnable> toRun = callbacks != null ? callbacks : Set.of();
       ApplicationManager.getApplication().invokeLater(() -> {
         if (!project.isDisposed()) {
-          HaxeBuildEventListener.publisher(project).evaluationLanded(key.filePath());
+          HaxeBuildEventListener.Events.publisher(project).evaluationLanded(key.filePath());
           toRun.forEach(Runnable::run);
         }
       });

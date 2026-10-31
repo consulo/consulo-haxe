@@ -20,10 +20,18 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.LITHEX;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.ui.color.ColorValue;
 import consulo.ui.color.RGBColor;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
 
 /** Colour swatches for six-digit hex literals; the marker sits on the literal token, as line markers must. */
 @ExtensionImpl
 public class HaxeColorProvider implements ElementColorProvider {
+  // Consulo: ElementColorProvider is language scoped
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   // a six-digit hex literal (0xRRGGBB) in either case; shorter literals and ones carrying alpha are not colors
   private static final Pattern COLOR_LITERAL = Pattern.compile("^0x[0-9a-f]{6}$", Pattern.CASE_INSENSITIVE);

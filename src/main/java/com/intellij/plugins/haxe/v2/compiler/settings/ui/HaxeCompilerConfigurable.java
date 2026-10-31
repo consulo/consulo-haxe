@@ -1,5 +1,10 @@
 package com.intellij.plugins.haxe.v2.compiler.settings.ui;
 
+import jakarta.inject.Inject;
+import consulo.configurable.ProjectConfigurable;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
+import consulo.disposer.Disposable;
+import consulo.ui.Component;
 import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.configurable.Configurable;
@@ -26,7 +31,7 @@ import consulo.annotation.component.ExtensionImpl;
  * Settings page under Build, Execution, Deployment | Compiler | Haxe Compiler.
  */
 @ExtensionImpl
-public final class HaxeCompilerConfigurable implements SearchableConfigurable, Configurable.NoScroll {
+public final class HaxeCompilerConfigurable implements ProjectConfigurable, SearchableConfigurable, Configurable.NoScroll {
   // Consulo: registration metadata from upstream plugin.xml
   @Override
   public String getParentId() {
@@ -38,6 +43,8 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
 
   private final Project project;
   private HaxeCompilerSettingsPanel panel;
+
+  @Inject
 
   public HaxeCompilerConfigurable(Project project) {
     this.project = project;
@@ -54,12 +61,12 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
   }
 
   @Override
-  public @Nullable JComponent createComponent() {
+  public @Nullable Component createUIComponent(Disposable parentDisposable) {
     if (panel == null) {
       panel = new HaxeCompilerSettingsPanel();
     }
     reset();
-    return panel.getComponent();
+    return TargetAWT.wrap(panel.getComponent());
   }
 
   @Override

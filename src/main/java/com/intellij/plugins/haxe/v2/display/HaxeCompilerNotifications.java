@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import consulo.project.ui.notification.Notification;
-import consulo.project.ui.notification.NotificationAction;
+import consulo.localize.LocalizeValue;
 import consulo.project.ui.notification.NotificationGroup;
-import consulo.project.ui.notification.NotificationType;
+import consulo.project.ui.notification.NotificationService;
 import consulo.ide.setting.ShowSettingsUtil;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -13,7 +12,6 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
-import consulo.project.ui.notification.NotificationAction;
 import consulo.haxe.HaxeNotificationGroups;
 
 /**
@@ -44,7 +42,10 @@ public final class HaxeCompilerNotifications {
 
   /** A warning balloon. */
   public void warn(String title, String content) {
-    group().createNotification(title, content, NotificationType.WARNING).notify(project);
+    NotificationService.getInstance().newWarn(group())
+      .title(LocalizeValue.of(title))
+      .content(LocalizeValue.of(content))
+      .notify(project);
   }
 
   /**
@@ -60,13 +61,14 @@ public final class HaxeCompilerNotifications {
                                     Runnable useIde) {
     if (unavailabilityNotified) return;
     unavailabilityNotified = true;
-    Notification notification =
-      group().createNotification(HaxeBundle.message(titleKey), HaxeBundle.message(contentKey), NotificationType.WARNING);
-    notification.addAction(NotificationAction.createSimpleExpiring(
-      HaxeBundle.message(configureKey),
-      () -> ShowSettingsUtil.getInstance().showSettingsDialog(project, HaxeBuildToolsConfigurable.class)));
-    notification.addAction(NotificationAction.createSimpleExpiring(HaxeBundle.message(useIdeKey), useIde));
-    notification.notify(project);
+    NotificationService.getInstance().newWarn(group())
+      .title(HaxeBundle.messageValue(titleKey))
+      .content(HaxeBundle.messageValue(contentKey))
+      .addClosingAction(
+        HaxeBundle.messageValue(configureKey),
+        () -> ShowSettingsUtil.getInstance().showSettingsDialog(project, HaxeBuildToolsConfigurable.class))
+      .addClosingAction(HaxeBundle.messageValue(useIdeKey), useIde)
+      .notify(project);
   }
 
   public boolean unavailabilityNotifiedForTests() {

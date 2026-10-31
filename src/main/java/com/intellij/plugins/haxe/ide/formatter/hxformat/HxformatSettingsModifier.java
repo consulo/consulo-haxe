@@ -59,7 +59,7 @@ public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
 
   /** Backs the note's Disable link; the platform applies it to the scheme and to the settings page's model. */
   @Override
-  public @Nullable Consumer<CodeStyleSettings> getDisablingFunction(Project project) {
+  public @Nullable Consumer<CodeStyleSettings> getDisablingFunction() {
     return settings -> settings.getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT = false;
   }
 

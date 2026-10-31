@@ -127,7 +127,7 @@ public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
           result.add(manager.createProblemDescriptor(
             nameIdentifier,
             TextRange.from(0, nameIdentifier.getTextLength()),
-            getDisplayName(),
+            getDisplayName().get(),
             ProblemHighlightType.ERROR,
             isOnTheFly
           ));
@@ -169,7 +169,7 @@ public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
         result.add(manager.createProblemDescriptor(
           nameIdentifier,
           nameIdentifier,
-          getDisplayName(),
+          getDisplayName().get(),
           ProblemHighlightType.LIKE_UNKNOWN_SYMBOL,
           isOnTheFly,
           localQuickFixes

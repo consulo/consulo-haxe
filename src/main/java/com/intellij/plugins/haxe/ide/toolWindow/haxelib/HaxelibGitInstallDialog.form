@@ -17,7 +17,7 @@
           <text resource-bundle="messages/HaxeBundle" key="haxelib.explorer.git.dialog.url"/>
         </properties>
       </component>
-      <component id="g1002" class="com.intellij.ui.components.JBTextField" binding="urlField">
+      <component id="g1002" class="consulo.ui.ex.awt.JBTextField" binding="urlField">
         <constraints>
           <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -32,7 +32,7 @@
           <text resource-bundle="messages/HaxeBundle" key="haxelib.explorer.git.dialog.ref"/>
         </properties>
       </component>
-      <component id="g1004" class="com.intellij.ui.components.JBTextField" binding="refField">
+      <component id="g1004" class="consulo.ui.ex.awt.JBTextField" binding="refField">
         <constraints>
           <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>

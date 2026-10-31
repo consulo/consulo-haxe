@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.v2.compiler.settings;
 
+import jakarta.inject.Inject;
 import consulo.component.persist.PersistentStateComponent;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
@@ -52,6 +53,7 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   private State state = new State();
 
   /** Null project (tests): "use compiler level" cannot resolve an SDK and falls back to the latest level. */
+  @Inject
   public HaxeCompilerProjectSettings(@Nullable Project project) {
     this.project = project;
   }

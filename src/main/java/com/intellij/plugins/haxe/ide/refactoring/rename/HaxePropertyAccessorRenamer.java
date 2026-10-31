@@ -27,7 +27,7 @@ class HaxePropertyAccessorRenamer extends AutomaticRenamer {
     return true;
   }
 
-  @Override
+  // Consulo: AutomaticRenamer has no allowChangeSuggestedName() hook; the dialog lets the user edit the names
   public boolean allowChangeSuggestedName() {
     return false;
   }

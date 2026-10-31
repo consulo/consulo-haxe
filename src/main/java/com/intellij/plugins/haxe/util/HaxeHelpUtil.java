@@ -17,16 +17,17 @@
  */
 package com.intellij.plugins.haxe.util;
 
+import consulo.haxe.module.extension.HaxeModuleExtension;
+import consulo.language.util.ModuleUtilCore;
 import consulo.module.Module;
 import consulo.content.bundle.Sdk;
-import consulo.module.content.ModuleRootManager;
 
 
 public class HaxeHelpUtil {
 
   /** The compiler for the module: its SDK's haxe (in the home or its bin), else the bare name for a PATH lookup. */
   public static String getHaxePath(Module module) {
-    Sdk sdk = module != null ? ModuleRootManager.getInstance(module).getSdk() : null;
+    Sdk sdk = module != null ? ModuleUtilCore.getSdk(module, HaxeModuleExtension.class) : null;
     String home = sdk != null ? sdk.getHomePath() : null;
     String compiler = home != null ? HaxeSdkUtilBase.getCompilerPathByFolderPath(home) : null;
     return compiler != null ? compiler : HaxeSdkUtilBase.getExecutableName("haxe");

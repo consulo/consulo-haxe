@@ -56,7 +56,7 @@ final class HaxeTestReporterFiles {
       if (stream == null) {
         throw new IOException("missing resource " + resourceRoot + relativePath);
       }
-      return StreamUtil.readBytes(stream);
+      return StreamUtil.loadFromStream(stream);
     }
   }
 }

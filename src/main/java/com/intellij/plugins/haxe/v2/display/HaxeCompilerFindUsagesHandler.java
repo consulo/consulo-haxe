@@ -14,7 +14,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.content.scope.SearchScope;
 import consulo.usage.UsageInfo;
-import consulo.application.util.function.Processor;
+import java.util.function.Predicate;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -39,7 +39,7 @@ public final class HaxeCompilerFindUsagesHandler extends FindUsagesHandler {
 
   @Override
   public boolean processElementUsages(PsiElement element,
-                                      Processor<? super UsageInfo> processor,
+                                      Predicate<UsageInfo> processor,
                                       FindUsagesOptions options) {
     if (!options.isUsages) return true;
     // the search runs on a progress thread; every PSI touch takes the read lock
@@ -50,7 +50,7 @@ public final class HaxeCompilerFindUsagesHandler extends FindUsagesHandler {
     List<Location> locations = HaxeCompilerNavigationService.getInstance(project).references(query.file(), query.offset(), query.kind());
     for (Location location : locations) {
       UsageInfo usage = HaxeReadActions.compute(() -> usageFor(project, location, query.name(), options.searchScope));
-      if (usage != null && !processor.process(usage)) return false;
+      if (usage != null && !processor.test(usage)) return false;
     }
     return true;
   }

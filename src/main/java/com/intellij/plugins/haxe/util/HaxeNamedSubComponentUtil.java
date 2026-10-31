@@ -244,7 +244,7 @@ public class HaxeNamedSubComponentUtil {
             StubElement<?> stub = classStub.getGreenStub();
             if(stub != null) {
                 usingStubData = true;
-                List<StubElement<?>> stubs = stub.getChildrenStubs();
+                List<? extends StubElement> stubs = stub.getChildrenStubs();
                 for (StubElement<?> element : stubs) {
                     if(!(element instanceof HaxeEmptyContainerStub)) {
                         if (element.getPsi() instanceof HaxeNamedComponent component) {

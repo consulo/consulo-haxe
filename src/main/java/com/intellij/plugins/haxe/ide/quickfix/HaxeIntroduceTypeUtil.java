@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.quickfix;
 
 import consulo.undoRedo.CommandProcessor;
-import consulo.language.editor.WriteCommandAction;
 import consulo.document.Document;
 import consulo.module.Module;
 import consulo.project.Project;
@@ -53,9 +52,11 @@ public class HaxeIntroduceTypeUtil {
         TextRange range = orgElement.getTextRange();
         if (!orgElement.textMatches(typeName)) {
             CommandProcessor.getInstance().runUndoTransparentAction(() -> {
-                WriteCommandAction.writeCommandAction(containingFile)
-                        .withName(HaxeBundle.message("haxe.quickfix.create.type.rename.identifier"))
-                        .withGlobalUndo()
+                CommandProcessor.getInstance().newCommand()
+                        .project(containingFile.getProject())
+                        .name(HaxeBundle.messageValue("haxe.quickfix.create.type.rename.identifier"))
+                        .inGlobalUndoAction()
+                        .inWriteAction()
                         .run(() -> {
                             Document fileDocument = containingFile.getFileDocument();
                             fileDocument.replaceString(range.getStartOffset(), range.getEndOffset(), typeName);
@@ -66,9 +67,11 @@ public class HaxeIntroduceTypeUtil {
 
         if (requireImport(orgElement, packageName) && containingFile instanceof HaxeFile haxeFile) {
             CommandProcessor.getInstance().runUndoTransparentAction(() -> {
-                WriteCommandAction.writeCommandAction(containingFile)
-                        .withName(HaxeBundle.message("haxe.quickfix.create.type.add.import"))
-                        .withGlobalUndo()
+                CommandProcessor.getInstance().newCommand()
+                        .project(containingFile.getProject())
+                        .name(HaxeBundle.messageValue("haxe.quickfix.create.type.add.import"))
+                        .inGlobalUndoAction()
+                        .inWriteAction()
                         .run(() -> haxeFile.getModel().addImport(qname));
             });
         }
