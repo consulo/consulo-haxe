@@ -93,7 +93,7 @@ public final class DapSourceResolver {
       return null;
     }
     Collection<VirtualFile> candidates =
-      FilenameIndex.getVirtualFilesByName(fileName, GlobalSearchScope.allScope(project));
+      FilenameIndex.getVirtualFilesByName(project, fileName, GlobalSearchScope.allScope(project));
     VirtualFile suffixMatch = null;
     VirtualFile byName = null;
     boolean byNameUnderRoots = false;

@@ -1,9 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
+import consulo.haxe.module.extension.HaxeModuleExtension;
+import consulo.language.util.ModuleUtilCore;
 import consulo.module.Module;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import consulo.module.content.ModuleRootManager;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeRuntimeTool.Environment;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeRuntimeTool;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
@@ -46,7 +47,7 @@ public final class HlExecutableResolver {
   @Nullable
   private static String sdkHlBinPath(@Nullable Module module) {
     if (module == null) return null;
-    Sdk sdk = ModuleRootManager.getInstance(module).getSdk();
+    Sdk sdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
     return HaxeRuntimeTool.HASHLINK.sdkConfiguredPath(sdk);
   }
 }

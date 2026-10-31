@@ -7,10 +7,8 @@ import consulo.execution.configuration.RunConfigurationModule;
 import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.project.Project;
-import consulo.project.util.ProjectUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchScopes;
 import consulo.language.psi.scope.GlobalSearchScope;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
@@ -25,17 +23,13 @@ import org.jspecify.annotations.Nullable;
  * configuration defaults to the first one) plus the small shared helpers.
  * Subclasses add their own fields, editor, validation and state.
  */
-public abstract class DapRunConfigurationBase extends ModuleBasedConfiguration<RunConfigurationModule, Element> {
+public abstract class DapRunConfigurationBase extends ModuleBasedConfiguration<RunConfigurationModule> {
 
   protected DapRunConfigurationBase(String name, Project project, ConfigurationFactory factory) {
     super(name, new RunConfigurationModule(project), factory);
   }
 
-  /** Console links resolve inside the build step's classpaths before the project at large. */
-  @Override
-  public GlobalSearchScope getSearchScope() {
-    return HaxeLaunchScopes.forConfiguration(this);
-  }
+  // Consulo: TODO upstream scopes console links to the build step's classpaths (HaxeLaunchScopes, still in legacy/)
 
   @Override
   public Collection<Module> getValidModules() {
@@ -102,7 +96,7 @@ public abstract class DapRunConfigurationBase extends ModuleBasedConfiguration<R
   }
 
   public static @Nullable Path baseDirectory(@Nullable Module module, Project project) {
-    VirtualFile moduleDir = module != null ? ProjectUtil.guessModuleDir(module) : null;
+    VirtualFile moduleDir = module != null ? module.getModuleDir() : null;
     if (moduleDir != null) {
       return Path.of(moduleDir.getPath());
     }

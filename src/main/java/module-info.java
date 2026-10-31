@@ -18,6 +18,7 @@ open module com.intellij.plugins.haxe {
   requires consulo.document.api;
   requires consulo.execution.api;
   requires consulo.execution.debug.api;
+  requires consulo.execution.debugger.dap;
   requires consulo.file.chooser.api;
   requires consulo.file.editor.api;
   requires consulo.file.template.api;
@@ -212,9 +213,15 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.model.type.resolver;
   exports com.intellij.plugins.haxe.module;
   exports com.intellij.plugins.haxe.module.impl;
+  exports com.intellij.plugins.haxe.runner;
+  exports com.intellij.plugins.haxe.runner.debugger;
+  exports com.intellij.plugins.haxe.runner.debugger.dap;
+  exports com.intellij.plugins.haxe.runner.debugger.dap.ide;
+  exports com.intellij.plugins.haxe.runner.debugger.hashlink;
   exports com.intellij.plugins.haxe.spellchecker;
   exports com.intellij.plugins.haxe.util;
   exports com.intellij.plugins.haxe.util.ui;
+  exports com.intellij.plugins.haxe.v2;
   exports com.intellij.plugins.haxe.v2.buildsystem;
   exports com.intellij.plugins.haxe.v2.buildtools;
   exports com.intellij.plugins.haxe.v2.buildtools.classpaths;
@@ -240,6 +247,7 @@ open module com.intellij.plugins.haxe {
   exports consulo.haxe.localize;
   exports consulo.haxe.module.extension;
   exports consulo.haxe.module.extension.packageSupport;
+  exports consulo.haxe.navigation;
   exports consulo.haxe.psi.impl;
   exports consulo.haxe.psi.stub;
   exports consulo.haxe.template;

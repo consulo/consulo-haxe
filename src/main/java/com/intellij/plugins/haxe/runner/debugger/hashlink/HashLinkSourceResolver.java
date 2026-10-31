@@ -7,14 +7,10 @@ import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapSourceResolver;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapSourceScopes;
-import com.intellij.plugins.haxe.runner.debugger.dap.protocol.StackFrame;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
-import consulo.execution.debug.XDebuggerUtil;
-import consulo.execution.debug.XSourcePosition;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
-import consulo.execution.debugger.dap.protocol.StackFrame;
 
 /**
  * Maps a source path reported by the HashLink debug adapter (taken from the
@@ -31,25 +27,23 @@ final class HashLinkSourceResolver {
   }
 
   /**
-   * Resolves to a position, or null when the file cannot be found. 1-based
-   * line. {@code sourceDirectories} — the build's classpath roots — break
-   * name ties in their favor: the debug tables' relative names are ambiguous
-   * whenever a sibling project in the same IDE project has a same-named file.
+   * Resolves to the file, or null when it cannot be found. {@code sourceDirectories}
+   * — the build's classpath roots — break name ties in their favor: the debug
+   * tables' relative names are ambiguous whenever a sibling project in the same
+   * IDE project has a same-named file.
+   * <p>
+   * Consulo: answers the file rather than a position - the DAP layer builds the
+   * position from the frame's line once the path is absolute.
    */
-  static @Nullable XSourcePosition resolve(Project project,
-                                           @Nullable String path,
-                                           StackFrame frame,
-                                           List<String> sourceDirectories) {
+  static @Nullable VirtualFile resolve(Project project,
+                                       @Nullable String path,
+                                       @Nullable String frameName,
+                                       List<String> sourceDirectories) {
     if (path == null || path.isBlank()) {
       return null;
     }
-    int line = frame.getLine();
-    String frameName = frame.getName();
     String normalized = FileUtil.toSystemIndependentName(path);
-    return ReadAction.nonBlocking(() -> {
-      VirtualFile file = findFile(project, normalized, frameName, sourceDirectories);
-      return file != null ? XDebuggerUtil.getInstance().createPosition(file, Math.max(0, line - 1)) : null;
-    }).executeSynchronously();
+    return ReadAction.compute(() -> findFile(project, normalized, frameName, sourceDirectories));
   }
 
   private static @Nullable VirtualFile findFile(Project project,
