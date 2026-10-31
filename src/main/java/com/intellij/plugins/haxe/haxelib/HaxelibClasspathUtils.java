@@ -53,6 +53,8 @@ import java.io.File;
 import java.util.*;
 
 import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.HAXE_STD_PATH;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.base.BinariesOrderRootType;
 
 /**
  * Static interface to haxelib class path functionality.
@@ -84,7 +86,7 @@ public class HaxelibClasspathUtils {
       // libs that aren't haxelibs.
       //
       if (!HaxelibNameUtil.isManagedLibrary(library.getName())) {
-        OrderRootType interestingRootTypes[] = {OrderRootType.SOURCES, OrderRootType.CLASSES};
+        OrderRootType interestingRootTypes[] = {SourcesOrderRootType.getInstance(), BinariesOrderRootType.getInstance()};
         for (OrderRootType rootType : interestingRootTypes) {
           for (String url : library.getUrls(rootType)) {
             if (!classpath.containsUrl(url)) {  // The if just keeps us from churning.
@@ -142,7 +144,7 @@ public class HaxelibClasspathUtils {
   private static HaxeClasspath loadClasspathFrom(LibraryTable libraryTable) {
     HaxeClasspath classpath = new HaxeClasspath();
     Library[] libraries = libraryTable.getLibraries();
-    OrderRootType interestingRootTypes[] = {OrderRootType.SOURCES, OrderRootType.CLASSES};
+    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.getInstance(), BinariesOrderRootType.getInstance()};
     for (Library library : libraries) {
       for (OrderRootType rootType : interestingRootTypes) {
         for (String url : library.getUrls(rootType)) {
@@ -179,7 +181,7 @@ public class HaxelibClasspathUtils {
   public static HaxeClasspath getSdkClasspath(Sdk sdk) {
     HaxeClasspath classpath = new HaxeClasspath();
     RootProvider rootProvider = sdk.getRootProvider();
-    OrderRootType interestingRootTypes[] = {OrderRootType.SOURCES, OrderRootType.CLASSES};
+    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.getInstance(), BinariesOrderRootType.getInstance()};
     for (OrderRootType rootType : interestingRootTypes) {
       for (VirtualFile file : rootProvider.getFiles(rootType)) {
         if (!classpath.containsUrl(file.getUrl())) {

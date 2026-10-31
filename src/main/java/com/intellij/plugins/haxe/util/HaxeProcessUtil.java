@@ -17,7 +17,7 @@ package com.intellij.plugins.haxe.util;
 
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.local.ProcessOutput;
+import consulo.process.util.ProcessOutput;
 import consulo.process.local.ExecUtil;
 import consulo.application.progress.ProgressManager;
 import consulo.virtualFileSystem.VirtualFile;

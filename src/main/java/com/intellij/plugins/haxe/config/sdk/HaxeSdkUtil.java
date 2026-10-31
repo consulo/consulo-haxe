@@ -45,6 +45,8 @@ import java.util.List;
 import java.util.Set;
 
 import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.*;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.base.BinariesOrderRootType;
 
 @CustomLog
 public class HaxeSdkUtil extends HaxeSdkUtilBase {
@@ -100,8 +102,8 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
       return;
     }
     for (VirtualFile stdRoot : findStdRoots(sdkRoot)) {
-      modificator.addRoot(stdRoot, OrderRootType.SOURCES);
-      modificator.addRoot(stdRoot, OrderRootType.CLASSES);
+      modificator.addRoot(stdRoot, SourcesOrderRootType.getInstance());
+      modificator.addRoot(stdRoot, BinariesOrderRootType.getInstance());
     }
   }
 

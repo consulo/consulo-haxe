@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.local.CapturingProcessHandler;
-import consulo.process.local.ProcessOutput;
+import consulo.process.util.ProcessOutput;
 import consulo.project.Project;
 import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.haxelib.HaxelibGitSpec;
@@ -15,8 +14,8 @@ import org.jspecify.annotations.Nullable;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import consulo.process.internal.CapturingProcessHandler;
 import consulo.process.util.ProcessOutput;
+import consulo.process.util.CapturingProcessUtil;
 
 /**
  * Installs haxelib libraries without touching haxelib's selected version.
@@ -116,7 +115,7 @@ public final class HaxelibInstaller {
   private static String run(Project project, List<String> parameters) {
     GeneralCommandLine commandLine = haxelibCommand(project, parameters);
     try {
-      ProcessOutput output = new CapturingProcessHandler(commandLine).runProcess(INSTALL_TIMEOUT_MS);
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(commandLine, INSTALL_TIMEOUT_MS);
       if (output.getExitCode() != 0 || output.isTimeout()) {
         String detail = StringUtil.trimTrailing(output.getStdout() + "\n" + output.getStderr());
         String commandText = commandLine.getCommandLineString();

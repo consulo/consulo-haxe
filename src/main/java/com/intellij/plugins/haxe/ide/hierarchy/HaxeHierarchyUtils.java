@@ -138,7 +138,7 @@ public class HaxeHierarchyUtils {
       log.debug("getContainingClass " + context);
     }
 
-    final Project project = CommonDataKeys.PROJECT.getData(context);
+    final Project project = context.getData(Project.KEY);
     if (project == null) {
       if (log.isDebugEnabled()) {
         log.debug("No project");
@@ -146,7 +146,7 @@ public class HaxeHierarchyUtils {
       return null;
     }
 
-    final Editor editor = CommonDataKeys.EDITOR.getData(context);
+    final Editor editor = context.getData(Editor.KEY);
     if (log.isDebugEnabled()) {
       log.debug("editor " + editor);
     }
@@ -193,7 +193,7 @@ public class HaxeHierarchyUtils {
       return null;
     }
     else {
-      final PsiElement element = CommonDataKeys.PSI_ELEMENT.getData(context);
+      final PsiElement element = context.getData(PsiElement.KEY);
       return element instanceof AbstractHaxePsiClass ? (AbstractHaxePsiClass)element : null;
     }
   }
@@ -239,7 +239,7 @@ public class HaxeHierarchyUtils {
 
     PsiElement element = null;
 
-    final Project project = CommonDataKeys.PROJECT.getData(context);
+    final Project project = context.getData(Project.KEY);
     if (project == null) {
       if (log.isDebugEnabled()) {
         log.debug("No project");
@@ -247,7 +247,7 @@ public class HaxeHierarchyUtils {
       return null;
     }
 
-    final Editor editor = CommonDataKeys.EDITOR.getData(context);
+    final Editor editor = context.getData(Editor.KEY);
     if (log.isDebugEnabled()) {
       log.debug("editor " + editor);
     }
@@ -264,7 +264,7 @@ public class HaxeHierarchyUtils {
       element = file.findElementAt(offset);
     }
     else {
-      element = CommonDataKeys.PSI_ELEMENT.getData(context);
+      element = context.getData(PsiElement.KEY);
     }
     return element;
   }
@@ -273,7 +273,7 @@ public class HaxeHierarchyUtils {
   public static PsiElement getReferencedElement(DataContext context) {
     PsiElement element = null;
 
-    final Editor editor = CommonDataKeys.EDITOR.getData(context);
+    final Editor editor = context.getData(Editor.KEY);
     if (editor != null) {
       element = TargetElementUtil.findTargetElement(editor,
                                     TargetElementUtil.REFERENCED_ELEMENT_ACCEPTED |
@@ -298,7 +298,7 @@ public class HaxeHierarchyUtils {
       log.debug("getTargetMethod " + context);
     }
 
-    final Project project = CommonDataKeys.PROJECT.getData(context);
+    final Project project = context.getData(Project.KEY);
     if (null == project) {
       if (log.isDebugEnabled()) {
         log.debug("No project");
@@ -306,14 +306,14 @@ public class HaxeHierarchyUtils {
       return null;
     }
 
-    final Editor editor = CommonDataKeys.EDITOR.getData(context);
+    final Editor editor = context.getData(Editor.KEY);
 
     if (null == editor) {
       if (log.isDebugEnabled()) {
         log.debug("No editor");
       }
 
-      final PsiElement element = CommonDataKeys.PSI_ELEMENT.getData(context);
+      final PsiElement element = context.getData(PsiElement.KEY);
       return element instanceof HaxeMethod ? (HaxeMethod) element : null;
     }
 

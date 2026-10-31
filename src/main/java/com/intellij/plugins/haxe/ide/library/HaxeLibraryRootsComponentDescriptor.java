@@ -37,6 +37,8 @@ import java.util.Arrays;
 import java.util.List;
 import consulo.content.library.ui.DefaultLibraryRootsComponentDescriptor;
 import consulo.diff.old.Util;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.base.BinariesOrderRootType;
 
 /**
  * @author: Fedor.Korotkov
@@ -50,8 +52,8 @@ public class HaxeLibraryRootsComponentDescriptor extends LibraryRootsComponentDe
   @Override
   public List<? extends RootDetector> getRootDetectors() {
     return Arrays.asList(
-      new HaxeLibRootDetector(OrderRootType.SOURCES, HaxeBundle.message("sources.root.detector.sources.name")),
-      new HaxeLibRootDetector(OrderRootType.CLASSES, HaxeBundle.message("sources.root.detector.classes.name"))
+      new HaxeLibRootDetector(SourcesOrderRootType.getInstance(), HaxeBundle.message("sources.root.detector.sources.name")),
+      new HaxeLibRootDetector(BinariesOrderRootType.getInstance(), HaxeBundle.message("sources.root.detector.classes.name"))
     );
   }
 

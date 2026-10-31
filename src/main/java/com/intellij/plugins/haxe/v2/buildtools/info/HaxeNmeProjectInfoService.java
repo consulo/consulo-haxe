@@ -6,8 +6,7 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import com.intellij.plugins.haxe.v2.buildtools.NmeProjects;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.local.CapturingProcessHandler;
-import consulo.process.local.ProcessOutput;
+import consulo.process.util.ProcessOutput;
 import consulo.disposer.Disposable;
 import consulo.project.Project;
 import consulo.util.io.FileUtil;
@@ -34,8 +33,8 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
-import consulo.process.internal.CapturingProcessHandler;
 import consulo.process.util.ProcessOutput;
+import consulo.process.util.CapturingProcessUtil;
 
 /**
  * Resolves the effective compiler configuration of NME project files (nmml).
@@ -199,7 +198,7 @@ public final class HaxeNmeProjectInfoService implements Disposable {
       List<String> command = List.of(key.haxelibPath(), "run", "nme", "prepare",
                                      fileName, key.targetFlag(), "-bin", tempBin.toString());
       GeneralCommandLine commandLine = new GeneralCommandLine(command).withWorkDirectory(workDirectory);
-      ProcessOutput output = new CapturingProcessHandler(commandLine).runProcess(PREPARE_TIMEOUT_MS);
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(commandLine, PREPARE_TIMEOUT_MS);
       if (output.isTimeout() || output.getExitCode() != 0) {
         log.warn("nme prepare failed for " + fileName + " (" + key.targetFlag() + "): " + firstErrorLine(output));
         failures.record(key.filePath(), HaxeBuildToolFailures.failureOf(PREPARE_TOOL, output));

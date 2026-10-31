@@ -58,7 +58,7 @@ public class CreateClassAction extends CreateTemplateInPackageAction<PsiFile> {
 
   @Override
   protected boolean isAvailable(DataContext dataContext) {
-    final Module module = LangDataKeys.MODULE.getData(dataContext);
+    final Module module = dataContext.getData(Module.KEY);
     return super.isAvailable(dataContext) && module != null && HaxeModuleDetection.isHaxeModule(module);
   }
 

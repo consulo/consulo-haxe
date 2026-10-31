@@ -18,13 +18,13 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.projectRoots.ProjectJdkTable;
 import consulo.content.bundle.Sdk;
 import com.intellij.openapi.roots.impl.SdkFinder;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.content.bundle.SdkTable;
 
 @CustomLog
 @ExtensionImpl
@@ -33,7 +33,7 @@ public class HaxeSdkFinder extends SdkFinder {
   @Override
   public @Nullable Sdk findSdk(String name, String sdkType) {
     if (HaxeSdkType.getInstance().getName().equals(sdkType)) {
-      return ProjectJdkTable.getInstance().findJdk(name, sdkType);
+      return SdkTable.getInstance().findSdk(name, sdkType);
     }
 
     return null;

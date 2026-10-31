@@ -36,7 +36,7 @@ public final class HaxeToolConfigs {
    */
   @Nullable
   public static VirtualFile findConfigDirectory(Project project, VirtualFile file, String configName) {
-    VirtualFile projectDir = ProjectUtil.guessProjectDir(project);
+    VirtualFile projectDir = project.getBaseDir();
     VirtualFile directory = file.isDirectory() ? file : file.getParent();
     while (directory != null) {
       VirtualFile config = directory.findChild(configName);

@@ -17,6 +17,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import java.util.ArrayList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
+import consulo.content.base.SourcesOrderRootType;
 
 /**
  * The directories a build's sources come from: its declared classpaths,
@@ -120,7 +121,7 @@ public final class HaxeBuildClasspaths {
       if (name == null || !name.startsWith(HaxeLibrarySync.MANAGED_PREFIX)) {
         return true;
       }
-      for (VirtualFile root : library.getFiles(OrderRootType.SOURCES)) {
+      for (VirtualFile root : library.getFiles(SourcesOrderRootType.getInstance())) {
         if (root.isDirectory()) {
           directories.add(root.getPath());
         }

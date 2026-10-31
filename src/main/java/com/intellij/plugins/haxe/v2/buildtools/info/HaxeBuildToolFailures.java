@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.info;
 
-import consulo.process.local.ProcessOutput;
+import consulo.process.util.ProcessOutput;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeLastFailures;

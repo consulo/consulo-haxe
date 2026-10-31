@@ -50,7 +50,7 @@ public final class HaxeContainers {
       VirtualFile[] contentRoots = ModuleRootManager.getInstance(module).getContentRoots();
       if (contentRoots.length > 0) return contentRoots[0];
     }
-    return ProjectUtil.guessProjectDir(project);
+    return project.getBaseDir();
   }
 
   /** {@link #containerRootDir} as a path. */
@@ -63,7 +63,7 @@ public final class HaxeContainers {
   /** The project base directory's path. */
   @Nullable
   public static String projectRootPath(Project project) {
-    VirtualFile baseDir = ProjectUtil.guessProjectDir(project);
+    VirtualFile baseDir = project.getBaseDir();
     return baseDir == null ? null : baseDir.getPath();
   }
 
@@ -105,7 +105,7 @@ public final class HaxeContainers {
    */
   @Nullable
   public static Module projectRootModule(Project project) {
-    VirtualFile baseDir = ProjectUtil.guessProjectDir(project);
+    VirtualFile baseDir = project.getBaseDir();
     return baseDir == null ? null : ProjectFileIndex.getInstance(project).getModuleForFile(baseDir);
   }
 }

@@ -17,7 +17,6 @@ package com.intellij.plugins.haxe.ide.refactoring.rename;
 
 import consulo.application.ApplicationManager;
 import consulo.codeEditor.Editor;
-import com.intellij.openapi.ui.MessageConstants;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -40,6 +39,7 @@ import java.util.Map;
 
 import static consulo.ui.ex.awt.Messages.*;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.ui.ex.awt.Messages;
 
 /**
  * Handle renaming of elements.  This class accomplishes two things: it ensures that the default
@@ -52,7 +52,7 @@ import consulo.annotation.component.ExtensionImpl;
  */
 @ExtensionImpl
 public class HaxeRenameProcessor extends RenamePsiElementProcessor {
-  public static int alsoRenameAnswer = MessageConstants.YES;
+  public static int alsoRenameAnswer = Messages.YES;
   /**
    * Specifies whether a specific instance of an element can be
    * renamed.
@@ -160,9 +160,9 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
       HaxeClass mainClass = findMainClass(haxeModule);
       if(mainClass != null) {
         int response = askRenameMain(mainClass, "module");
-        if(response == MessageConstants.YES) {
+        if(response == Messages.YES) {
            addRenameMain(allRenames, mainClass, newName);
-        }else if(response == MessageConstants.CANCEL) {
+        }else if(response == Messages.CANCEL) {
           allRenames.clear();
           return;
         }
@@ -175,9 +175,9 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
         HaxeClass mainClass = findMainClass(module);
         if (mainClass != null) {
           int response = askRenameMain(mainClass, "file");
-          if (response == MessageConstants.YES) {
+          if (response == Messages.YES) {
             addRenameMain(allRenames, mainClass, dropFileExtension(newName));
-          } else if (response == MessageConstants.CANCEL) {
+          } else if (response == Messages.CANCEL) {
             allRenames.clear();
             return;
           }
@@ -189,11 +189,11 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
         boolean gotMembers = hasModuleMembers(module);
         if (gotMembers) {
           int response = askRenameModule(module);
-          if (response == MessageConstants.YES) {
+          if (response == Messages.YES) {
             addRenameFile(allRenames, module, newName);
             addRenameModule(allRenames, module, newName);
             //TODO if answer is NO, then references might have to add module name to be correctly resolved
-          } else if (response == MessageConstants.CANCEL) {
+          } else if (response == Messages.CANCEL) {
             allRenames.clear();
             return;
           }

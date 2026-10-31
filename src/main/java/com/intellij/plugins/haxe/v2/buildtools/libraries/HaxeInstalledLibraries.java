@@ -140,7 +140,7 @@ public final class HaxeInstalledLibraries {
   @Nullable
   private static Map<String, InstalledLibrary> fetchFromHaxelib(Project project) {
     Sdk sdk = HaxeToolPathResolver.findConfiguredSdk(project);
-    VirtualFile workDir = ProjectUtil.guessProjectDir(project);
+    VirtualFile workDir = project.getBaseDir();
     if (sdk == null || workDir == null) return null;
 
     // the project-wide picture: the project node's haxelib, run from the project directory

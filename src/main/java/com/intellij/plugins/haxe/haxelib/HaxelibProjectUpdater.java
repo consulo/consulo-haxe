@@ -70,6 +70,8 @@ import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import consulo.disposer.Disposer;
 import consulo.execution.internal.LocalFileFinder;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.base.BinariesOrderRootType;
 
 
 /**
@@ -385,8 +387,8 @@ public class HaxelibProjectUpdater {
                       timeLog.stamp("Skipping classpath for " + newLibrary.getName() + ", no directory entry for " + url);
                     }
                     else {
-                      libraryModifiableModel.addRoot(directory, OrderRootType.CLASSES);
-                      libraryModifiableModel.addRoot(directory, OrderRootType.SOURCES);
+                      libraryModifiableModel.addRoot(directory, BinariesOrderRootType.getInstance());
+                      libraryModifiableModel.addRoot(directory, SourcesOrderRootType.getInstance());
                     }
                     return true;
                   }
@@ -1049,8 +1051,8 @@ public class HaxelibProjectUpdater {
               assert newItem.isAvailable(); // Should have been removed if unavailable.
               libraryByName = projectModifiableModel.createLibrary(newItem.getName());  // TODO: Presentable Name??
               Library.ModifiableModel libraryModifiableModel = libraryByName.getModifiableModel();
-              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), OrderRootType.CLASSES);
-              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), OrderRootType.SOURCES);
+              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), BinariesOrderRootType.getInstance());
+              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), SourcesOrderRootType.getInstance());
               libraryModifiableModel.commit();
 
               timeLog.stamp("Added library " + libraryByName.getName());

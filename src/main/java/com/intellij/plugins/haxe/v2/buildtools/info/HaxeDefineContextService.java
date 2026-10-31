@@ -49,6 +49,7 @@ import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
 import consulo.util.lang.SemVer;
+import consulo.content.base.SourcesOrderRootType;
 
 /**
  * The define sets conditional compilation is evaluated with, one per build
@@ -595,7 +596,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   private String readStdHlVersion(String containerId) {
     Sdk sdk = HaxeToolPathResolver.resolveSdk(project, containerId);
     if (sdk == null) return null;
-    for (VirtualFile root : sdk.getRootProvider().getFiles(OrderRootType.SOURCES)) {
+    for (VirtualFile root : sdk.getRootProvider().getFiles(SourcesOrderRootType.getInstance())) {
       VirtualFile versionFile = root.findFileByRelativePath("hl/hl_version");
       if (versionFile == null) continue;
       try {

@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.process.PathEnvironmentVariableUtil;
 import consulo.project.Project;
-import com.intellij.openapi.projectRoots.ProjectJdkTable;
 import consulo.content.bundle.Sdk;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkData;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
@@ -18,6 +17,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.AIR_SDK;
+import consulo.content.bundle.SdkTable;
 
 /**
  * Resolves tool executables for a project from the v2 build tool settings,
@@ -164,9 +164,9 @@ public final class HaxeToolPathResolver {
    * may not be applied yet.
    */
   public static InheritedRuntimeDefaults inheritedRuntimeDefaults(@Nullable String sdkName) {
-    Sdk sdk = sdkName != null ? ProjectJdkTable.getInstance().findJdk(sdkName) : null;
+    Sdk sdk = sdkName != null ? SdkTable.getInstance().findSdk(sdkName) : null;
     if (sdk == null) {
-      List<Sdk> haxeSdks = ProjectJdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance());
+      List<Sdk> haxeSdks = SdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance());
       sdk = haxeSdks.isEmpty() ? null : haxeSdks.getFirst();
     }
     HaxeSdkData data = sdk != null && sdk.getSdkAdditionalData() instanceof HaxeSdkData sdkData ? sdkData : null;
@@ -198,7 +198,7 @@ public final class HaxeToolPathResolver {
   @Nullable
   public static String resolveAdlExecutable(Project project) {
     String flexSdkName = resolveFlexSdkName(project, null);
-    Sdk sdk = flexSdkName == null ? null : ProjectJdkTable.getInstance().findJdk(flexSdkName);
+    Sdk sdk = flexSdkName == null ? null : SdkTable.getInstance().findSdk(flexSdkName);
     if (sdk != null && sdk.getHomePath() != null) {
       Path adl = adlInSdk(sdk.getHomePath());
       if (Files.isRegularFile(adl)) {
@@ -224,7 +224,7 @@ public final class HaxeToolPathResolver {
   @Nullable
   public static Sdk findSdk(Project project, @Nullable String preferredSdkName) {
     if (preferredSdkName != null) {
-      Sdk preferred = ProjectJdkTable.getInstance().findJdk(preferredSdkName);
+      Sdk preferred = SdkTable.getInstance().findSdk(preferredSdkName);
       if (preferred != null) {
         return preferred;
       }
@@ -255,11 +255,11 @@ public final class HaxeToolPathResolver {
   @Nullable
   public static String effectiveSdkName(Project project, String containerId) {
     String environmentSdk = HaxeEnvironmentStore.getInstance(project).getSdkName(containerId);
-    if (environmentSdk != null && ProjectJdkTable.getInstance().findJdk(environmentSdk) != null) {
+    if (environmentSdk != null && SdkTable.getInstance().findSdk(environmentSdk) != null) {
       return environmentSdk;
     }
     String settingsSdk = HaxeBuildToolSettings.getInstance(project).getSdkName();
-    return settingsSdk != null && ProjectJdkTable.getInstance().findJdk(settingsSdk) != null ? settingsSdk : null;
+    return settingsSdk != null && SdkTable.getInstance().findSdk(settingsSdk) != null ? settingsSdk : null;
   }
 
   /** The SDK selected in Build Tools | Haxe, or the first registered Haxe SDK, or null. */
@@ -267,12 +267,12 @@ public final class HaxeToolPathResolver {
   public static Sdk findConfiguredSdk(Project project) {
     String sdkName = HaxeBuildToolSettings.getInstance(project).getSdkName();
     if (sdkName != null) {
-      Sdk sdk = ProjectJdkTable.getInstance().findJdk(sdkName);
+      Sdk sdk = SdkTable.getInstance().findSdk(sdkName);
       if (sdk != null) {
         return sdk;
       }
     }
-    List<Sdk> haxeSdks = ProjectJdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance());
+    List<Sdk> haxeSdks = SdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance());
     return haxeSdks.isEmpty() ? null : haxeSdks.getFirst();
   }
 }

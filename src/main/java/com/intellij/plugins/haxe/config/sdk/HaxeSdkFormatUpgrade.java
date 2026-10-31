@@ -4,7 +4,6 @@ import consulo.application.ApplicationManager;
 import consulo.ui.ModalityState;
 import consulo.application.WriteAction;
 import consulo.project.Project;
-import com.intellij.openapi.projectRoots.ProjectJdkTable;
 import consulo.content.bundle.Sdk;
 import com.intellij.openapi.startup.ProjectActivity;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
@@ -16,6 +15,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import consulo.util.concurrent.coroutine.Continuation;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.content.bundle.SdkTable;
 
 /**
  * Rewrites Haxe SDK entries stored by an older plugin version in the current
@@ -40,7 +40,7 @@ public class HaxeSdkFormatUpgrade implements ProjectActivity {
   }
 
   private static List<Sdk> sdksInOldFormat() {
-    List<Sdk> sdks = ProjectJdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance());
+    List<Sdk> sdks = SdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance());
     return ContainerUtil.filter(sdks, HaxeSdkFormatUpgrade::isStoredInOldFormat);
   }
 

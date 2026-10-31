@@ -19,7 +19,6 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.local.CapturingProcessHandler;
 import consulo.application.Application;
 import consulo.application.ApplicationManager;
 import consulo.module.Module;
@@ -41,7 +40,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
-import consulo.process.internal.CapturingProcessHandler;
+import consulo.process.util.CapturingProcessUtil;
 
 /**
  * Utilities to run the haxelib command and capture its output.
@@ -216,7 +215,7 @@ public class HaxelibCommandUtils {
       commandLine.withEnvironment(HaxeSdkUtilBase.patchEnvironment(environment, haxeSdkData));
     }
     try {
-      return new CapturingProcessHandler(commandLine).runProcess(PROBE_TIMEOUT_MS).getStdoutLines();
+      return CapturingProcessUtil.execAndGetOutput(commandLine, PROBE_TIMEOUT_MS).getStdoutLines();
     }
     catch (consulo.process.ExecutionException e) {
       log.info("cannot run " + commandLineArguments.getFirst() + ": " + e.getMessage());

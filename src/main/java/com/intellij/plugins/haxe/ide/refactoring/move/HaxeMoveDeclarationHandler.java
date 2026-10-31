@@ -149,7 +149,7 @@ public class HaxeMoveDeclarationHandler extends HaxeLineMover {
         if (element == component) return range;
         LogicalPosition logicalPositionStart = editor.offsetToLogicalPosition(element.getTextOffset());
         int endLine = editor.getDocument().getLineNumber(component.getTextOffset() + component.getTextLength()) + 1;
-        return new LineRange(logicalPositionStart.getLine(), endLine);
+        return new LineRange(logicalPositionStart.line, endLine);
     }
 
     private static PsiElement findPreviousSiblingIncludingFromParent(PsiElement element) {

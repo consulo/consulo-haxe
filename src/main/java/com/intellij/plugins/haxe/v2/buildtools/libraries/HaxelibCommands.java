@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.local.CapturingProcessHandler;
-import consulo.process.local.ProcessOutput;
+import consulo.process.util.ProcessOutput;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolEnvironment;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
@@ -14,8 +13,8 @@ import org.jspecify.annotations.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
-import consulo.process.internal.CapturingProcessHandler;
 import consulo.process.util.ProcessOutput;
+import consulo.process.util.CapturingProcessUtil;
 
 /**
  * Runs haxelib for a container: the executable the Build Tools settings and
@@ -53,7 +52,7 @@ public final class HaxelibCommands {
                                     List<String> arguments) {
     GeneralCommandLine commandLine = commandLine(project, containerId, workDirectory, arguments).withRedirectErrorStream(true);
     try {
-      ProcessOutput output = new CapturingProcessHandler(commandLine).runProcess(COMMAND_TIMEOUT_MS);
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(commandLine, COMMAND_TIMEOUT_MS);
       if (output.getExitCode() != 0 || output.isTimeout()) {
         String outcome = output.isTimeout() ? "timed out" : "returned " + output.getExitCode();
         log.warn("haxelib " + outcome + ": " + commandLine.getCommandLineString());

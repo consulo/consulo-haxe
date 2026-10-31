@@ -27,6 +27,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.security.InvalidParameterException;
 import java.util.*;
+import consulo.content.base.SourcesOrderRootType;
 
 @CustomLog
 public class HaxeLibrary {
@@ -240,7 +241,7 @@ public class HaxeLibrary {
     }
 
     HaxeClasspath cp = getClasspathEntries();
-    VirtualFile[] sources = lib.getFiles(OrderRootType.SOURCES);
+    VirtualFile[] sources = lib.getFiles(SourcesOrderRootType.getInstance());
     for (VirtualFile file : sources) {
       if (!cp.containsUrl(file.getUrl())) {
         return false;

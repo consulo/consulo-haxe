@@ -110,7 +110,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
    */
   @Nullable
   public static VirtualFile findConfig(Project project, VirtualFile file) {
-    VirtualFile projectDir = ProjectUtil.guessProjectDir(project);
+    VirtualFile projectDir = project.getBaseDir();
     for (VirtualFile dir = file.getParent(); dir != null; dir = dir.getParent()) {
       VirtualFile config = dir.findChild(HaxeToolConfigs.FORMATTER_CONFIG_NAME);
       if (config != null && !config.isDirectory()) {

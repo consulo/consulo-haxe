@@ -41,6 +41,9 @@ import javax.swing.*;
 import consulo.ui.image.Image;
 import consulo.localize.LocalizeValue;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.content.bundle.SdkTable;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.base.BinariesOrderRootType;
 
 @ExtensionImpl
 public class HaxeSdkType extends SdkType {
@@ -92,7 +95,7 @@ public class HaxeSdkType extends SdkType {
 
   @Override
   public boolean isRootTypeApplicable(OrderRootType type) {
-    return type == OrderRootType.SOURCES || type == OrderRootType.CLASSES || type == JavadocOrderRootType.getInstance();
+    return type == SourcesOrderRootType.getInstance() || type == BinariesOrderRootType.getInstance() || type == JavadocOrderRootType.getInstance();
   }
 
   @Override
@@ -155,13 +158,13 @@ public class HaxeSdkType extends SdkType {
    * Try to automatically setup Haxe SDK if it's not configured yet.
    */
   public void ensureSdk() {
-    ProjectJdkTable sdkTable = ProjectJdkTable.getInstance();
+    SdkTable sdkTable = SdkTable.getInstance();
     if(sdkTable.getSdksOfType(this).isEmpty()) {
       String homePath = HaxeSdkUtil.suggestHomePath();
       if(homePath != null) {
         Sdk sdk = new ProjectJdkImpl(getName(), this, homePath, getVersionString(homePath));
         setupSdkPaths(sdk);
-        ApplicationManager.getApplication().runWriteAction(() -> sdkTable.addJdk(sdk));
+        ApplicationManager.getApplication().runWriteAction(() -> sdkTable.addSdk(sdk));
       }
     }
   }

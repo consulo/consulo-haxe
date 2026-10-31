@@ -52,7 +52,7 @@ public class HaxeStringFilePathReference extends PsiReferenceBase<HaxeStringLite
     }
 
     Project project = context.getProject();
-    VirtualFile projectDir = ProjectUtil.guessProjectDir(project);
+    VirtualFile projectDir = project.getBaseDir();
     if (projectDir != null) {
       VirtualFile fromProjectRoot = projectDir.findFileByRelativePath(normalized);
       if (fromProjectRoot != null) return fromProjectRoot;

@@ -70,7 +70,7 @@ public abstract class HxmlFileReferenceMixin extends HxmlReference implements Ps
 
     private @Nullable String getProjectRootCanonicalPath(VirtualFile currentFile) {
         String fileName = getText();
-        VirtualFile baseDir = ProjectUtil.guessProjectDir(getProject());
+        VirtualFile baseDir = getProject(.getBaseDir());
         if(baseDir != null) {
             return baseDir.getCanonicalPath() + "/" + fileName;
         }

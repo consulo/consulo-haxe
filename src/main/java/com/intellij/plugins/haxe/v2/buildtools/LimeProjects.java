@@ -2,12 +2,10 @@ package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.local.CapturingProcessHandler;
-import consulo.process.local.ProcessOutput;
+import consulo.process.util.ProcessOutput;
 import consulo.ide.impl.idea.openapi.application.PathManager;
 import consulo.logging.Logger;
 import consulo.project.Project;
-import com.intellij.openapi.projectRoots.ProjectJdkTable;
 import consulo.content.bundle.Sdk;
 import consulo.application.util.SystemInfo;
 import consulo.util.lang.StringUtil;
@@ -31,8 +29,9 @@ import java.util.Map;
 import java.util.Set;
 
 import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.AIR_SDK;
-import consulo.process.internal.CapturingProcessHandler;
 import consulo.process.util.ProcessOutput;
+import consulo.process.util.CapturingProcessUtil;
+import consulo.content.bundle.SdkTable;
 
 /**
  * Facts about lime-family projects (lime/openfl xml and lime HXP scripts):
@@ -170,7 +169,7 @@ public final class LimeProjects {
   private static List<String> airSdkDefine(Project project, List<String> targetFlags) {
     if (!targetFlags.contains("air")) return List.of();
     String flexSdkName = HaxeToolPathResolver.resolveFlexSdkName(project, null);
-    Sdk sdk = flexSdkName == null ? null : ProjectJdkTable.getInstance().findJdk(flexSdkName);
+    Sdk sdk = flexSdkName == null ? null : SdkTable.getInstance().findSdk(flexSdkName);
     if (sdk == null || sdk.getHomePath() == null) return List.of();
     return List.of(AIR_SDK_DEFINE_PREFIX + sdk.getHomePath());
   }
@@ -193,7 +192,7 @@ public final class LimeProjects {
                                               int timeoutMs) {
     GeneralCommandLine commandLine = displayCommandLine(haxelibExecutable, tool, directory, fileName, targetFlag);
     try {
-      ProcessOutput output = new CapturingProcessHandler(commandLine).runProcess(timeoutMs);
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(commandLine, timeoutMs);
       if (output.isTimeout()) {
         LOG.warn(tool + " display timed out after " + timeoutMs + "ms for " + fileName + " " + targetFlag);
         return null;

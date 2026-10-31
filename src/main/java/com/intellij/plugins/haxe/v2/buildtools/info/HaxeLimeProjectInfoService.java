@@ -6,8 +6,7 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.local.CapturingProcessHandler;
-import consulo.process.local.ProcessOutput;
+import consulo.process.util.ProcessOutput;
 import consulo.disposer.Disposable;
 import consulo.project.Project;
 import consulo.util.lang.StringUtil;
@@ -42,8 +41,8 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
-import consulo.process.internal.CapturingProcessHandler;
 import consulo.process.util.ProcessOutput;
+import consulo.process.util.CapturingProcessUtil;
 
 /**
  * Resolves the effective compiler configuration of Lime/OpenFL/HXP project files.
@@ -233,7 +232,7 @@ public final class HaxeLimeProjectInfoService implements Disposable {
     GeneralCommandLine commandLine = new GeneralCommandLine(command).withWorkDirectory(workDirectory);
 
     try {
-      ProcessOutput output = new CapturingProcessHandler(commandLine).runProcess(DISPLAY_TIMEOUT_MS);
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(commandLine, DISPLAY_TIMEOUT_MS);
       if (output.isTimeout() || output.getExitCode() != 0) {
         log.warn("LimeProjectParser failed for " + key.filePath() + " (" + key.targetFlag() + "): " + firstErrorLine(output));
         failures.record(key.filePath(), HaxeBuildToolFailures.failureOf(PARSER_TOOL_NAME, output));
@@ -294,7 +293,7 @@ public final class HaxeLimeProjectInfoService implements Disposable {
                                        boolean recordFailure) {
     GeneralCommandLine commandLine = LimeProjects.displayCommandLine(key.haxelibPath(), tool, workDirectory, fileName, key.targetFlag());
     try {
-      ProcessOutput output = new CapturingProcessHandler(commandLine).runProcess(DISPLAY_TIMEOUT_MS);
+      ProcessOutput output = CapturingProcessUtil.execAndGetOutput(commandLine, DISPLAY_TIMEOUT_MS);
       if (output.isTimeout() || output.getExitCode() != 0) {
         log.warn(tool + " display failed for " + fileName + " (" + key.targetFlag() + "): " + firstErrorLine(output));
         if (recordFailure) failures.record(key.filePath(), HaxeBuildToolFailures.failureOf(tool + " display", output));

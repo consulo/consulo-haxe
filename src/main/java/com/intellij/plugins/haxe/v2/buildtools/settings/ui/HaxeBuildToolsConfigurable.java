@@ -7,7 +7,6 @@ import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.configurable.SearchableConfigurable;
 import consulo.project.Project;
-import com.intellij.openapi.projectRoots.ProjectJdkTable;
 import consulo.content.bundle.Sdk;
 import consulo.disposer.Disposer;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -33,6 +32,7 @@ import java.util.Set;
 import consulo.disposer.Disposer;
 import consulo.localize.LocalizeValue;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.content.bundle.SdkTable;
 
 /**
  * Settings page under Build, Execution, Deployment | Build Tools | Haxe.
@@ -222,7 +222,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
 
   private static Set<String> getHaxeSdkNames() {
     Set<String> names = new LinkedHashSet<>();
-    for (Sdk sdk : ProjectJdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance())) {
+    for (Sdk sdk : SdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance())) {
       names.add(sdk.getName());
     }
     return names;

@@ -76,7 +76,7 @@ public final class HaxeBuildFileScanner {
    * are outside every content root, so the module scan cannot see them).
    */
   public static List<HaxeBuildFile> scanProjectRoot(Project project) {
-    VirtualFile baseDir = ProjectUtil.guessProjectDir(project);
+    VirtualFile baseDir = project.getBaseDir();
     if (baseDir == null) return List.of();
 
     List<HaxeBuildFile> result = new ArrayList<>();

@@ -99,14 +99,14 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
     private LineRange moveFromOneScopeToAnother(HaxePsiCompositeElement targetScope, Editor editor, LineRange lineRange, boolean down) {
         if (targetScope instanceof HaxeCodeBlock codeBlock) {
             if (down) {
-                int line = editor.offsetToLogicalPosition(codeBlock.getTextOffset()).getLine();
+                int line = editor.offsetToLogicalPosition(codeBlock.getTextOffset()).line;
                 if (targetScope instanceof HaxeSwitchCaseBlock caseBlock) {
                     return new LineRange(lineRange.endLine - 1, line);
                 } else {
                     return new LineRange(lineRange.endLine - 1, line + 1);
                 }
             } else {
-                int line = editor.offsetToLogicalPosition(codeBlock.getTextOffset() + codeBlock.getTextLength()).getLine();
+                int line = editor.offsetToLogicalPosition(codeBlock.getTextOffset() + codeBlock.getTextLength()).line;
                 return new LineRange(line, lineRange.startLine + 1);
             }
         }
@@ -139,16 +139,16 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
                         break;
                 }
             }
-            int startLine = editor.offsetToLogicalPosition(textOffset).getLine();
+            int startLine = editor.offsetToLogicalPosition(textOffset).line;
 
             PsiElement elementInScope = targetScope.getFirstChild();
-            int endLine = editor.offsetToLogicalPosition(elementInScope.getTextOffset()).getLine();
+            int endLine = editor.offsetToLogicalPosition(elementInScope.getTextOffset()).line;
             return new LineRange(startLine, endLine+1);
 
         }else {
             int offset = targetScope.getTextOffset() + targetScope.getTextLength();
             if(targetScope instanceof HaxeSwitchCase) offset +=1;
-            int start = editor.offsetToLogicalPosition(offset).getLine();
+            int start = editor.offsetToLogicalPosition(offset).line;
             int endLine = lineRange.startLine + 1;
             start = Math.min(start, endLine);
             return new LineRange(start, endLine);
@@ -175,7 +175,7 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
                 if (PsiTreeUtil.isAncestor(child, sourceScope, false)) {
                     PsiElement psiElement = child.getNextSibling();
                     if(psiElement != null) {
-                        int lineafterScope = editor.offsetToLogicalPosition(psiElement.getTextOffset()).getLine();
+                        int lineafterScope = editor.offsetToLogicalPosition(psiElement.getTextOffset()).line;
                         return new LineRange(fromRange.endLine - 1, lineafterScope + 1);
                     }
                 }
@@ -189,7 +189,7 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
         }else {
             for (PsiElement child : children) {
                 if (PsiTreeUtil.isAncestor(child, sourceScope, false)) {
-                    int lineBeforeScope = editor.offsetToLogicalPosition(child.getTextOffset()).getLine();
+                    int lineBeforeScope = editor.offsetToLogicalPosition(child.getTextOffset()).line;
                     return new LineRange(lineBeforeScope, fromRange.startLine+1);
                 }
             }
