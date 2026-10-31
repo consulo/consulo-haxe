@@ -1,25 +1,40 @@
+/*
+ * Copyright 2013-2026 consulo.io
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.intellij.plugins.haxe.ide.conditional.settings;
 
+import com.intellij.plugins.haxe.HaxeBundle;
+import consulo.annotation.component.ExtensionImpl;
+import consulo.configurable.ApplicationConfigurable;
+import consulo.configurable.SimpleConfigurableByProperties;
+import consulo.disposer.Disposable;
 import consulo.language.editor.DaemonCodeAnalyzer;
-import consulo.configurable.Configurable;
+import consulo.localize.LocalizeValue;
 import consulo.project.Project;
 import consulo.project.ProjectManager;
-import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.ui.JBIntSpinner;
-import consulo.ui.ex.awt.FormBuilder;
-import org.jspecify.annotations.Nullable;
-
-import javax.swing.*;
-import consulo.localize.LocalizeValue;
-import consulo.annotation.component.ExtensionImpl;
+import consulo.ui.Component;
+import consulo.ui.IntBox;
+import consulo.ui.annotation.RequiredUIAccess;
+import consulo.ui.layout.LabeledLayout;
+import consulo.ui.layout.VerticalLayout;
 
 /**
- * Settings | Languages & Frameworks | Haxe | Conditional Compilation:
- * display of inactive branches.
+ * Consulo: Consulo UI port of upstream's Swing settings page.
  */
 @ExtensionImpl
-public class HaxeConditionalCompilationSettingsConfigurable implements Configurable {
-  // Consulo: registration metadata from upstream plugin.xml
+public class HaxeConditionalCompilationSettingsConfigurable extends SimpleConfigurableByProperties implements ApplicationConfigurable {
   @Override
   public String getId() {
     return "settings.haxe.cc";
@@ -30,43 +45,33 @@ public class HaxeConditionalCompilationSettingsConfigurable implements Configura
     return "settings.haxe";
   }
 
-
-  private final JBIntSpinner dimIntensity =
-    new JBIntSpinner(new HaxeConditionalCompilationSettings.State().dimIntensityPercent, 0, 100);
-
   @Override
   public LocalizeValue getDisplayName() {
     return HaxeBundle.messageValue("haxe.settings.cc.name");
   }
 
+  @RequiredUIAccess
   @Override
-  public @Nullable JComponent createComponent() {
-    return FormBuilder.createFormBuilder()
-      .addLabeledComponent(HaxeBundle.message("haxe.settings.cc.dim.intensity"), dimIntensity)
-      .addComponentFillVertically(new JPanel(), 0)
-      .getPanel();
+  protected Component createLayout(PropertyBuilder propertyBuilder, Disposable uiDisposable) {
+    HaxeConditionalCompilationSettings.State state = HaxeConditionalCompilationSettings.getInstance().getState();
+    IntBox dimIntensity = IntBox.create(state.dimIntensityPercent);
+    dimIntensity.setRange(0, 100);
+    propertyBuilder.add(dimIntensity, () -> state.dimIntensityPercent, value -> state.dimIntensityPercent = value);
+
+    VerticalLayout root = VerticalLayout.create();
+    root.add(LabeledLayout.create(HaxeBundle.messageValue("haxe.settings.cc.dim.intensity"), dimIntensity));
+    return root;
   }
 
   @Override
-  public boolean isModified() {
-    return HaxeConditionalCompilationSettings.getInstance().getState().dimIntensityPercent != dimIntensity.getNumber();
-  }
-
-  @Override
-  public void apply() {
-    HaxeConditionalCompilationSettings.getInstance().getState().dimIntensityPercent = dimIntensity.getNumber();
+  protected void afterApply() {
     rehighlightOpenProjects();
   }
 
   /** Dim colors are computed at annotation time - re-analyze to repaint. */
   private static void rehighlightOpenProjects() {
     for (Project project : ProjectManager.getInstance().getOpenProjects()) {
-      DaemonCodeAnalyzer.getInstance(project).restart("haxe: conditional compilation settings changed");
+      DaemonCodeAnalyzer.getInstance(project).restart();
     }
-  }
-
-  @Override
-  public void reset() {
-    dimIntensity.setNumber(HaxeConditionalCompilationSettings.getInstance().getState().dimIntensityPercent);
   }
 }

@@ -14,11 +14,12 @@ import consulo.language.psi.SmartPsiElementPointer;
 import consulo.language.impl.psi.LeafPsiElement;
 import org.jspecify.annotations.Nullable;
 
-import java.awt.Color;
 import java.util.regex.Pattern;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.LITHEX;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.ui.color.ColorValue;
+import consulo.ui.color.RGBColor;
 
 /** Colour swatches for six-digit hex literals; the marker sits on the literal token, as line markers must. */
 @ExtensionImpl
@@ -33,13 +34,14 @@ public class HaxeColorProvider implements ElementColorProvider {
   private static final Key<SmartPsiElementPointer<PsiElement>> LIVE_LITERAL = Key.create("haxe.color.live.literal");
 
   @Override
-  public @Nullable Color getColorFrom(PsiElement element) {
+  public @Nullable ColorValue getColorFrom(PsiElement element) {
     if (!isColorLiteral(element)) return null;
-    return new Color(Integer.parseInt(element.getText().substring(2), 16));
+    return RGBColor.fromRGBValue(Integer.parseInt(element.getText().substring(2), 16));
   }
 
   @Override
-  public void setColorTo(PsiElement element, Color color) {
+  public void setColorTo(PsiElement element, ColorValue colorValue) {
+    RGBColor color = colorValue.toRGB();
     PsiElement literal = liveLiteral(element);
     if (!(literal instanceof LeafPsiElement leaf)) return;
     Project project = leaf.getProject();
