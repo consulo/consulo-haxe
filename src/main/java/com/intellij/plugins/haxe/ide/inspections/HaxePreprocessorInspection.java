@@ -37,18 +37,19 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
+import consulo.localize.LocalizeValue;
 
 /**
  * Created by ebishton on 2/19/15.
  */
 public class HaxePreprocessorInspection extends LocalInspectionTool {
-  public String getGroupDisplayName() {
-    return HaxeBundle.message("inspections.group.name");
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.name");
   }
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.inspection.preprocessor.symbol.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspection.preprocessor.symbol.name");
   }
 
   @Override

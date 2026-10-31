@@ -34,20 +34,17 @@ import consulo.language.util.IncorrectOperationException;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import consulo.localize.LocalizeValue;
 
 /**
  * Created by as3boyan on 04.10.14.
  */
 public class ReplaceImportStatementWithWildcardWithSingleClassImports implements IntentionAction {
   @Override
-  public String getText() {
-    return "Replace with single class imports";
+  public LocalizeValue getText() {
+    return LocalizeValue.of("Replace with single class imports");
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
   public boolean isAvailable(Project project, Editor editor, PsiFile file) {

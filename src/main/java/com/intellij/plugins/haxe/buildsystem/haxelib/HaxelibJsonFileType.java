@@ -6,6 +6,7 @@ import com.intellij.plugins.haxe.HaxeBundle;
 
 import javax.swing.*;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 public class HaxelibJsonFileType extends JsonFileType {
 
@@ -17,13 +18,13 @@ public class HaxelibJsonFileType extends JsonFileType {
   }
 
   @Override
-  public String getName() {
-    return HaxeBundle.message("haxelib.project.file.name");
+  public LocalizeValue getName() {
+    return HaxeBundle.messageValue("haxelib.project.file.name");
   }
 
   @Override
-  public String getDescription() {
-    return HaxeBundle.message("haxelib.project.file.description");
+  public LocalizeValue getDescription() {
+    return HaxeBundle.messageValue("haxelib.project.file.description");
   }
 
   @Override

@@ -28,6 +28,7 @@ import com.intellij.plugins.haxe.model.HaxeModifiersModel;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import org.jspecify.annotations.Nullable;
+import consulo.localize.LocalizeValue;
 
 public class HaxeSwitchMutabilityModifier extends HaxeFixAndIntentionAction {
   public HaxeSwitchMutabilityModifier(@Nullable HaxeFieldDeclaration element) {
@@ -69,7 +70,7 @@ public class HaxeSwitchMutabilityModifier extends HaxeFixAndIntentionAction {
   }
 
   @Override
-  public String getText() {
+  public LocalizeValue getText() {
     PsiElement element = getStartElement();
     String memberType;
     final HaxeMemberModel model = (HaxeMemberModel)((HaxeModelTarget)element).getModel();
@@ -82,9 +83,9 @@ public class HaxeSwitchMutabilityModifier extends HaxeFixAndIntentionAction {
     }
 
     if (model.isFinal()) {
-      return HaxeBundle.message("haxe.quickfix.make.mutable", memberType, model.getName());
+      return HaxeBundle.messageValue("haxe.quickfix.make.mutable", memberType, model.getName());
     } else {
-      return HaxeBundle.message("haxe.quickfix.make.immutable", memberType, model.getName());
+      return HaxeBundle.messageValue("haxe.quickfix.make.immutable", memberType, model.getName());
     }
   }
 }

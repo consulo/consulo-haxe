@@ -23,6 +23,7 @@ import com.intellij.plugins.haxe.HaxeBundle;
 
 import javax.swing.*;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -36,13 +37,13 @@ public class NMMLFileType extends XmlLikeFileType {
   }
 
   @Override
-  public String getName() {
-    return HaxeBundle.message("nme.nmml");
+  public LocalizeValue getName() {
+    return HaxeBundle.messageValue("nme.nmml");
   }
 
   @Override
-  public String getDescription() {
-    return HaxeBundle.message("nme.nmml.description");
+  public LocalizeValue getDescription() {
+    return HaxeBundle.messageValue("nme.nmml.description");
   }
 
   @Override

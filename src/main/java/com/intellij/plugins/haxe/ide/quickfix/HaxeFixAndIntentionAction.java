@@ -18,6 +18,7 @@ package com.intellij.plugins.haxe.ide.quickfix;
 import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
 import consulo.language.psi.PsiElement;
 import org.jspecify.annotations.Nullable;
+import consulo.localize.LocalizeValue;
 
 abstract public class HaxeFixAndIntentionAction extends LocalQuickFixAndIntentionActionOnPsiElement {
   protected HaxeFixAndIntentionAction(@Nullable PsiElement element) {
@@ -29,7 +30,7 @@ abstract public class HaxeFixAndIntentionAction extends LocalQuickFixAndIntentio
   }
 
   @Override
-  public String getFamilyName() {
-    return "semantic";
+  public LocalizeValue getName() {
+    return LocalizeValue.of("semantic");
   }
 }

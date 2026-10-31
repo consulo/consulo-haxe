@@ -12,6 +12,7 @@ import javax.swing.JPanel;
 import java.util.List;
 import java.util.function.ObjIntConsumer;
 import java.util.function.ToIntFunction;
+import consulo.localize.LocalizeValue;
 
 /**
  * The Wrap Rules tab of the Haxe code style: the numeric thresholds of the
@@ -112,8 +113,8 @@ public class HaxeWrapRulesCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  protected String getTabTitle() {
-    return HaxeCodeStyleBundle.message("haxe.codestyle.wraprules.tab.title");
+  public LocalizeValue getTabTitle() {
+    return HaxeCodeStyleBundle.messageValue("haxe.codestyle.wraprules.tab.title");
   }
 
   @Override

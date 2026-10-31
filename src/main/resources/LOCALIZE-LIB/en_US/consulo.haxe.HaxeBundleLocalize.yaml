@@ -1,0 +1,2038 @@
+haxe.title:
+    text: "Haxe"
+haxe.module.type.name:
+    text: "Haxe Module"
+haxe.module.type.description:
+    text: "Encapsulates core functionality for building <b>Haxe</b> applications. Support running Haxe application in <b>Neko</b> virtual machine."
+haxe.sdk.name.presentable:
+    text: "Haxe toolkit"
+haxe.runner.group.name:
+    text: "Haxe"
+haxe.runner.group.description:
+    text: "Run or debug Haxe programs: Haxe Application (legacy), HashLink, or HXCPP (vshaxe)"
+haxe.sdk.name.suggest:
+    text: "Haxe {0}"
+haxe.language.id:
+    text: "Haxe"
+haxe.file.type.name:
+    text: "Haxe"
+haxe.file.type.description:
+    text: "Haxe Files"
+no.sdk.for.module:
+    text: "No SDK for module: {0}"
+no.module.for.run.configuration:
+    text: "No module for Run Configuration {0}"
+action.create.new.type:
+    text: "New Haxe Type"
+action.create.new.class:
+    text: "New Haxe Class"
+progress.creating.class:
+    text: "Creating Class {0}"
+neko.executable:
+    text: "Neko executable:"
+hl.executable:
+    text: "HashLink executable:"
+node.executable:
+    text: "NodeJS executable:"
+flash.player.executable:
+    text: "Flash player executable:"
+flex.sdk:
+    text: "Flex/AIR SDK:"
+flex.sdk.none:
+    text: "No Flex/AIR SDKs found - add one under Project Structure | SDKs (requires the Flash/Flex plugin)"
+sdk.runtimes.section:
+    text: "Runtimes"
+sdk.completion.section:
+    text: "Completion"
+sdk.completion.remove.duplicates:
+    text: "Remove duplicates"
+sdk.completion.remove.duplicates.comment:
+    text: "Remove duplicate completion entries when provided by more than one contributor"
+haxe.color.settings.description.unparseable.data:
+    text: "Unparseable data"
+haxe.color.settings.description.bad.character:
+    text: "Bad character"
+haxe.color.settings.description.metadata:
+    text: "Metadata"
+haxe.color.settings.description.string.file.link:
+    text: "String//File link"
+haxe.color.settings.description.string.code.link:
+    text: "String//Code link"
+haxe.color.settings.description.keyword:
+    text: "Keyword"
+haxe.color.settings.description.number:
+    text: "Number"
+haxe.color.settings.description.line.comment:
+    text: "Comments//Line comment"
+haxe.color.settings.description.block.comment:
+    text: "Comments//Block comment"
+haxe.color.settings.description.doc.comment:
+    text: "Comments//Documentation comment"
+haxe.color.settings.description.doc.code:
+    text: "Comments//Documentation inline code"
+haxe.color.settings.description.doc.tag:
+    text: "Comments//Documentation tag"
+haxe.color.settings.description.string:
+    text: "String//String text"
+haxe.color.settings.description.string.escape:
+    text: "String//Escape sequence//Valid"
+haxe.color.settings.description.string.invalid.escape:
+    text: "String//Escape sequence//Invalid"
+haxe.color.settings.description.operator:
+    text: "Braces and Operators//Operator"
+haxe.color.settings.description.parenths:
+    text: "Braces and Operators//Parenths"
+haxe.color.settings.description.brackets:
+    text: "Braces and Operators//Brackets"
+haxe.color.settings.description.braces:
+    text: "Braces and Operators//Braces"
+haxe.color.settings.description.comma:
+    text: "Braces and Operators//Comma"
+haxe.color.settings.description.dot:
+    text: "Braces and Operators//Dot"
+haxe.color.settings.description.semicolon:
+    text: "Braces and Operators//Semicolon"
+haxe.color.settings.description.class:
+    text: "Classes and Modules//Class name"
+haxe.color.settings.description.interface:
+    text: "Classes and Modules//Interface name"
+haxe.color.settings.description.instance.member.variable:
+    text: "Classes and Modules//Instance variable"
+haxe.color.settings.description.instance.member.method:
+    text: "Classes and Modules//Instance method"
+haxe.color.settings.description.static.member.method:
+    text: "Classes and Modules//Static method"
+haxe.color.settings.description.static.member.variable:
+    text: "Classes and Modules//Static variable"
+haxe.color.settings.description.parameter:
+    text: "Parameters//Parameter"
+haxe.color.settings.description.type_parameter:
+    text: "Parameters//Type parameter"
+haxe.color.settings.description.reification:
+    text: "Reification expressions"
+haxe.color.settings.description.local.variable:
+    text: "Local variable"
+haxe.color.settings.description.injected:
+    text: "Injected language"
+haxe.color.settings.description.markup.content:
+    text: "Xml Markup//content"
+haxe.color.settings.description.markup.tag:
+    text: "Xml/Markup literal//Tags"
+haxe.color.settings.description.markup.attribute.name:
+    text: "Xml/Markup literal//Attribute name"
+haxe.color.settings.description.conditional.compilation.defined.flag:
+    text: "Conditional compilation//Defined flag"
+haxe.color.settings.description.conditional.compilation.undefined.flag:
+    text: "Conditional compilation//Undefined Flag"
+haxe.color.settings.description.conditional.compilation:
+    text: "Conditional compilation//Conditional code"
+haxe.color.settings.description.conditional.compilation.error:
+    text: "Conditional compilation//Error directive"
+cannot.resolve.reference:
+    text: "Can''t resolve reference"
+flex.sdk.not.found:
+    text: "Flex SDK ''{0}'' not found. Please configure Flex SDK in Project Structure dialog."
+haxe.break.point.title:
+    text: "Haxe Breakpoints"
+nme.nmml:
+    text: "NMML"
+nme.nmml.description:
+    text: "NMML project file"
+haxelib.project.file.name:
+    text: "Haxelib.json"
+haxelib.project.file.description:
+    text: "Haxelib package"
+overrides.method.in:
+    text: "Overrides method ''{0}'' in ''{1}''"
+implements.method.in:
+    text: "Implements method ''{0}'' in ''{1}''"
+haxe.override.method:
+    text: "Choose method to override"
+haxe.implement.method:
+    text: "Choose method to implement"
+fields.to.generate.constructor:
+    text: "Constructor"
+fields.to.generate.getters:
+    text: "Select Fields to Generate Getters"
+fields.to.generate.setters:
+    text: "Select Fields to Generate Setters"
+fields.to.generate.getters.setters:
+    text: "Select Fields to Generate Getters and Setters"
+haxelib.executable:
+    text: "Haxelib executable:"
+sources.root.detector.sources.name:
+    text: "Library sources"
+sources.root.detector.classes.name:
+    text: "Library classes"
+create.nmml.file.action:
+    text: "NMML File"
+create.nmml.file.action.description:
+    text: "Create NMML File"
+haxe.unresolved.type:
+    text: "Unresolved type"
+choose.class.to.import.title:
+    text: "Choose Class To Import"
+add.import.multiple.candidates:
+    text: "{0} ? (multiple choices...) Alt+Enter"
+macro.haxe.array.variable:
+    text: "haxeArrayVariable()"
+macro.haxe.variable.name:
+    text: "haxeSuggestVariableName()"
+macro.haxe.index.name:
+    text: "haxeSuggestIndexName()"
+livetemplate.description.iter:
+    text: "Iterate (for..in)"
+livetemplate.description.itar:
+    text: "Iterate elements of array"
+livetemplate.description.ritar:
+    text: "Iterate elements of array in reverse order"
+haxe.surrounder.if:
+    text: "if"
+haxe.surrounder.if.else:
+    text: "if / else"
+haxe.surrounder.while:
+    text: "while"
+haxe.surrounder.do.while:
+    text: "do / while"
+haxe.surrounder.try.catch:
+    text: "try / catch"
+haxe.editor.change.color.command:
+    text: "Change color"
+haxe.intention.undefine:
+    text: "Undefine flag ''{0}''"
+haxe.intention.define:
+    text: "Define flag ''{0}''"
+haxe.intention.undefine.for.build:
+    text: "Undefine flag ''{0}'' for {1}"
+haxe.intention.define.for.build:
+    text: "Define flag ''{0}'' for {1}"
+haxe.intention.convert.quotes.family:
+    text: "Convert quotes"
+haxe.intention.create.method:
+    text: "Create method ''{0}''"
+haxe.intention.create.local.function:
+    text: "Create local function ''{0}''"
+haxe.intention.create.constructor:
+    text: "Create constructor for ''{0}''"
+haxe.intention.create.field:
+    text: "Create field ''{0}'' in {1}"
+haxe.intention.create.enum.value:
+    text: "Create enum value ''{0}'' in {1}"
+haxe.intention.create.parameter:
+    text: "Create parameter ''{0}'' in {1}"
+haxe.intention.create.local.variable:
+    text: "Create local variable ''{0}''"
+haxe.intention.convert.quotes.command:
+    text: "Change quotation marks"
+quick.fixes.family:
+    text: "Haxe Quick Fixes"
+haxe.project.reparsing:
+    text: "Applying new compiler macros..."
+refactoring.introduce.selection.error:
+    text: "Cannot perform refactoring using selected element(s)"
+refactoring.introduce.variable.dialog.title:
+    text: "Introduce Variable"
+refactoring.introduce.parameter.dialog.title:
+    text: "Introduce Parameter"
+install.flex.plugin:
+    text: "Please install Flex plugin to debug Flash target!"
+enable.flex.plugin:
+    text: "Please enable Flex plugin to debug Flash target!"
+haxe.inspections.group.name:
+    text: "Haxe"
+inspections.group.type.compatibility:
+    text: "Type compatibility"
+inspections.group.validity.issues:
+    text: "Validity issues"
+inspections.group.naming.conventions:
+    text: "Naming conventions"
+inspections.group.probable.bugs:
+    text: "Probable bugs"
+inspections.group.declaration.redundancy:
+    text: "Declaration redundancy"
+inspections.group.compiler.diagnostics:
+    text: "Compiler diagnostics"
+inspections.group.code.maturity:
+    text: "Code maturity"
+inspections.group.build.files:
+    text: "Build files"
+haxe.inspections.nme.build.directory:
+    text: "NMML Build Directory Inspection"
+haxe.inspections.nme.build.directory.descriptor:
+    text: "You need to provide separate build directories for release and debug builds"
+haxe.inspections.nme.build.directory.fix.name:
+    text: "Create debug tag"
+inspections.group.name:
+    text: "Haxe"
+haxe.inspections.incompatible.type.checks.inspection.name:
+    text: "Incompatible Type Check"
+haxe.inspections.incompatible.initialization.inspection.name:
+    text: "Local Variable Initialization"
+haxe.inspection.unused.import.name:
+    text: "Unused import statement"
+haxe.inspections.unused.var.name:
+    text: "Unused variable"
+haxe.inspections.unused.field.name:
+    text: "Unused field"
+haxe.inspections.unused.method.name:
+    text: "Unused method"
+haxe.inspections.unused.function.name:
+    text: "Unused function"
+haxe.inspections.unused.var.description:
+    text: "Variable ''{0}'' is never used"
+haxe.inspections.unused.field.description:
+    text: "Field ''{0}'' is never used"
+haxe.inspections.unused.method.description:
+    text: "Method ''{0}'' is never used"
+haxe.inspections.unused.function.description:
+    text: "Function ''{0}'' is never used"
+haxe.inspections.unused.field.remove:
+    text: "Remove field ''{0}''"
+haxe.inspections.unused.method.remove:
+    text: "Remove method ''{0}''"
+haxe.inspections.unused.function.remove:
+    text: "Remove Function ''{0}''"
+haxe.inspections.unused.field.keep.meta:
+    text: "Add @:keep metadata to ''{0}''"
+haxe.inspections.unused.var.remove:
+    text: "Remove local variable ''{0}''"
+haxe.inspections.remove.super:
+    text: "Remove super call"
+haxe.inspections.insert.super:
+    text: "Insert super();"
+haxe.inspections.final.field.is.initialized.inspection.name:
+    text: "Final Field is Initialized"
+haxe.inspections.field.redefinition.inspection.name:
+    text: "Field Redefinition"
+haxe.inspections.property.accessor.valid.name:
+    text: "Property Accessor Validity"
+haxe.inspections.property.cannot.be.final.name:
+    text: "Property Cannot Be Final"
+haxe.inspections.property.is.not.a.real.variable.name:
+    text: "Property is Not a Real Variable"
+haxe.inspections.property.accessor.existence.name:
+    text: "Property Accessor Existence"
+haxe.inspections.type.name.casing.name:
+    text: "Type Name Correctness"
+haxe.inspections.duplicate.class.modifier.name:
+    text: "Duplicate Class Modifiers"
+haxe.inspections.duplicated.field.name:
+    text: "Duplicate Class Members"
+haxe.inspections.superclass.type.compatibility.name:
+    text: "Superclass Type Compatibility"
+haxe.inspections.superinterface.type.compatibility.name:
+    text: "Superinterface Type Compatibility"
+haxe.inspections.missing.interface.methods.name:
+    text: "Interface Method Existence"
+haxe.inspections.binary.operator.applicability.name:
+    text: "Binary Operator Applicability"
+haxe.inspections.unary.operator.applicability.name:
+    text: "Unary Operator Applicability"
+haxe.inspections.unresolved.type.name:
+    text: "Unresolved type"
+haxe.inspections.interface.methods.signature.name:
+    text: "Interface Method Signature Compatibility"
+haxe.inspections.inherited.interface.method.signature.name:
+    text: "Inherited Interface Method Signature Compatibility"
+haxe.inspections.missing.type.tag.on.extern.or.interface.name:
+    text: "Missing Type Specifier"
+haxe.inspections.is.type.expression.inspection.name:
+    text: "''Is'' Operator Type Correctness"
+haxe.inspections.is.type.expression.inspection.4dot1.compatible.name:
+    text: "''Is'' Operator compatibility for Haxe 4.1.x"
+haxe.inspections.parameter.initializer.type.name:
+    text: "Parameter Default Initializer Compatibility"
+haxe.inspections.parameter.name.duplicated.name:
+    text: "Duplicate Parameter Name"
+haxe.inspections.parameter.count.mismatch.description:
+    text: "Invalid number of type parameters for {0} (expected: {1} got: {2})"
+haxe.inspections.method.override.name:
+    text: "Method Overrides"
+haxe.inspections.method.signature.compatibility.name:
+    text: "Overridden Method Signature Compatibility"
+haxe.inspections.package.name.name:
+    text: "Package Name Correctness"
+haxe.inspections.string.interpolation.quote.name:
+    text: "Interpolated String Quotes"
+haxe.inspections.string.escape.illegal:
+    text: "Illegal escape character in string literal"
+haxe.inspections.assignment.type.compatibility.name:
+    text: "Assignment Type Compatibility"
+haxe.inspections.assignment.type.compatibility.unable.description:
+    text: "Unable to evaluate types to determine type compatibility"
+haxe.fix.optimize.imports:
+    text: "Optimize imports"
+haxe.inspection.unresolved.symbol:
+    text: "Unresolved symbol"
+haxe.inspection.deprecated.symbol:
+    text: "Deprecated symbol"
+haxe.inspection.preprocessor.symbol.name:
+    text: "Conditional Compilation (Preprocessing)"
+haxe.inspections.dashed.define.name:
+    text: "Define name with a dash"
+haxe.inspections.dashed.define.message:
+    text: "For conditional compilation, ''{0}'' is mapped to ''{1}''"
+haxe.inspections.dashed.define.fix:
+    text: "Replace with ''{0}''"
+haxe.inspections.dashed.define.fix.family:
+    text: "Replace dashes with underscores"
+haxe.inspections.missing.library.name:
+    text: "Library not installed"
+haxe.inspections.missing.library.message:
+    text: "Library ''{0}'' is not installed"
+haxe.inspections.missing.library.version.message:
+    text: "Version {1} of ''{0}'' is not installed"
+haxe.inspections.missing.library.fix:
+    text: "Install ''{0}'' Using Haxelib"
+haxe.inspections.missing.library.fix.family:
+    text: "Install using haxelib"
+haxe.inspections.missing.include.name:
+    text: "Include file not found"
+haxe.inspections.missing.include.message:
+    text: "Include file not found: {0}"
+haxe.lookup.alias:
+    text: "alias for {0}"
+hxml.language.id:
+    text: "HXML"
+hxml.file.type.name:
+    text: "HXML"
+hxml.file.type.description:
+    text: "Haxe Build Files"
+sdk.roots.no.valid.root:
+    text: "Haxe SDK has no valid root. Set up or change SDK."
+sdk.roots.no.valid.root.std.path:
+    text: "Haxe SDK has no valid root: no folder in HAXE_STD_PATH ({0}) contains the standard library"
+haxe.semantic.invalid.modifier.overload.constructor:
+    text: "Invalid modifier: overload on constructor"
+haxe.semantic.type.required:
+    text: "Type required for extern classes and interfaces"
+haxe.semantic.overwritten.method.parameter.optional:
+    text: "Expected: ''{0}''. Parameter is declared as optional by superclass method ''{1}''."
+haxe.semantic.overwritten.method.parameter.required:
+    text: "Expected: ''{0}''. Parameter is declared as required by superclass method ''{1}''."
+haxe.semantic.implemented.method.parameter.optional:
+    text: "Expected: ''{0}''. Parameter is declared as optional by interface method ''{1}''."
+haxe.semantic.implemented.method.parameter.required:
+    text: "Expected: ''{0}''. Parameter is declared as required by interface method ''{1}''."
+haxe.semantic.method.parameter.optional.add:
+    text: "Declare parameter as optional"
+haxe.semantic.method.parameter.optional.remove:
+    text: "Remove \"optional\" mark from parameter declaration"
+haxe.semantic.method.parameter.too.many:
+    text: "Too many arguments (expected {0} but got {1})\""
+haxe.semantic.method.parameter.missing:
+    text: "Not enough arguments (expected {0} but got {1})\""
+haxe.semantic.method.parameter.mismatch.missing.members:
+    text: "Type mismatch, missing member(s) ({0})"
+haxe.semantic.method.parameter.mismatch.wrong.type.members:
+    text: "Type mismatch, Incompatible member type(s) ({0})"
+haxe.semantic.method.parameter.mismatch:
+    text: "Type mismatch (Expected: ''{0}'' got: ''{1}'')"
+haxe.semantic.method.parameter.no.match:
+    text: "Could not find parameter accepting ''{0}'' "
+haxe.semantic.method.parameter.type.not.found:
+    text: "Unable to check compatibility (type ''{0}'' not found)"
+haxe.semantic.method.parameter.unable.to.compare:
+    text: "Unable to check type compatibility ({0})"
+haxe.semantic.implemented.super.method.signature.differs:
+    text: "Signature of inherited method ''{0}'' declared by class ''{1}'' differs from declared by interface. Expected ''{2}'', got ''{3}''"
+haxe.semantic.static.field.override:
+    text: "Field ''{0}'' overrides a static field of a superclass."
+haxe.semantic.variable.redefinition.possibly:
+    text: "Possibly redefinition problem for variable ''{0}''. Previously declared at ''{1}''."
+haxe.semantic.variable.redefinition:
+    text: "Redefinition of variable ''{0}'' in subclass is not allowed. Previously declared at ''{1}''."
+haxe.semantic.macro.generated:
+    text: "(compile-time macros used)"
+haxe.semantic.property.cant.be.final:
+    text: "Property can not be final"
+haxe.semantic.final.static.var.init:
+    text: "Static final variable ''{0}'' must be initialized"
+haxe.semantic.var.init.or.type.hint:
+    text: "Variable ''{0}'' requires type-hint or initialization"
+haxe.semantic.final.static.var.init.interface:
+    text: "Default values on interfaces are not allowed"
+haxe.semantic.statement.does.not.unify.with.asserted.type:
+    text: "Statement of type ''{0}'' does not unify with asserted type ''{1}.''"
+haxe.semantic.interface.error.message:
+    text: "Not an interface"
+haxe.semantic.parameter.default.type.should.be.constant:
+    text: "Parameter default type should be constant but was {0}"
+haxe.semantic.trying.to.change.an.immutable.value:
+    text: "Trying to change an immutable value."
+haxe.semantic.incompatible.return.void:
+    text: "Cannot return ''{0}'' from Void-function"
+haxe.semantic.incompatible.type.null.warning:
+    text: "On static platforms, null can''t be used as basic type {0}"
+haxe.semantic.incompatible.type.null.wrap:
+    text: "Return type can be changed to ''Null<{0}>'' to show nullability"
+haxe.semantic.incompatible.type.0.should.be.1:
+    text: "Incompatible type: {0} should be {1}"
+haxe.semantic.incompatible.type.missing.members.0:
+    text: "Incompatible type: missing member(s) {0}"
+haxe.semantic.incompatible.type.wrong.member.types.0:
+    text: "Incompatible type: Incompatible member type(s) ({0})"
+haxe.semantic.incompatible.return.type.0.should.be.1:
+    text: "Incompatible return type: {0} should be {1}"
+haxe.semantic.incompatible.type.shadowing:
+    text: "Type shadowing ( ''{0}'' and ''{1}'' resolves to different type definitions)"
+haxe.semantic.change.type:
+    text: "Change type"
+haxe.semantic.key.must.not.be.repeated.for.class.declaration:
+    text: "{0} must not be repeated for class declaration"
+haxe.semantic.final.var.init:
+    text: "Final field ''{0}'' must be initialized immediately or in the constructor"
+haxe.semantic.cannot.assign.value.to.final.variable:
+    text: "Cannot assign value to ''final'' variable."
+haxe.semantic.class.does.not.allow.array.access:
+    text: "{0} does not allow array access."
+haxe.semantic.is.operator.type.not.supported:
+    text: "Unsupported type for ''''is'''' operator."
+haxe.semantic.is.operator.rhs.must.be.type:
+    text: "Right-hand side of ''''is'''' operator must be a Type name."
+haxe.semantic.is.operator.rhs.cannot.be.abstract:
+    text: "Right-hand side of ''''is'''' operator cannot be Abstract."
+haxe.semantic.is.operator.type.cannot.have.parameters:
+    text: "Type parameters are not supported for the ''''is'''' operator."
+haxe.semantic.is.operator.lhs.cannot.be.complex.expression:
+    text: "Left-hand side of ''''is'''' operator cannot be a binary or ternary expression."
+haxe.semantic.is.operator.4_1.lhs.cannot.be.assignment:
+    text: "Expression on left-hand side of ''''is'''' operator cannot be an assignment expression. (pre-4.2 semantics)"
+haxe.semantic.is.operator.4_1.lhs.cannot.be.var.init:
+    text: "Unparenthesized ''''is'''' expression cannot be used for variable initialization. (pre-4.2 semantics)"
+haxe.semantic.unparenthesized.is.expression.cannot.be.used.here.pre.4.2.semantics:
+    text: "Unparenthesized \"is\" expression cannot be used here. (pre-4.2 semantics)"
+haxe.semantic.is.expression.requires.double.parenthesis.when.used.as.a.guard.expression.pre.4.2.semantics:
+    text: "\"is\" expression requires double parenthesis when used as a guard expression. (pre-4.2 semantics)"
+haxe.semantic.unparenthesized.is.expression.cannot.be.used.here:
+    text: "Unparenthesized \"is\" expression cannot be used here."
+haxe.semantic.inspection.message.expression.that.contains.string.interpolation.should.be.wrapped.with.single.quotes:
+    text: "An expression that contains string interpolation should be wrapped with single-quotes."
+haxe.semantic.field.different.access:
+    text: "\"Field {0} has different property access than in {1}"
+haxe.semantic.field.different.mutability:
+    text: "\"Field {0} has different mutability than in {1}"
+haxe.semantic.cannot.assign.method.cannot.rebind.method:
+    text: "Cannot rebind this method : please use ''dynamic'' before method declaration"
+haxe.semantic.abstract.method.wrong.type:
+    text: "Incompatible return type, expected  ''{0}'' got  ''{1}''."
+haxe.semantic.extension.method.wrong.type:
+    text: "Cannot use extension method, expected ''{0}'' got ''{1}''"
+haxe.semantic.incompatible.type.have.wants:
+    text: "Incompatible type:  have ''{0}'' wants ''{1}''"
+haxe.semantic.not.anonymous.type:
+    text: "Not an anonymous type"
+haxe.semantic.cannot.extend.not.interface:
+    text: "Can''t extend {0}, it is not a interface"
+haxe.semantic.cannot.extend.not.class:
+    text: "Can''t extend {0}, it is not a class"
+haxe.semantic.cannot.extend.self:
+    text: "Cannot extend self"
+haxe.semantic.methods.not.implemented:
+    text: "Not implemented methods: {0}"
+haxe.semantic.methods.might.not.be.implemented:
+    text: "Method implementations might be missing: {0}"
+haxe.semantic.fields.not.implemented:
+    text: "Not implemented fields: {0}"
+haxe.semantic.not.callable.type:
+    text: "{0} is not a callable type"
+haxe.semantic.static.access.to.instance.field:
+    text: "Static access to instance field {0} is not allowed "
+haxe.semantic.instance.access.to.static.field:
+    text: "Cannot access static field {0} from a class instance"
+haxe.semantic.cannot.access.field:
+    text: "Cannot access field {0}"
+haxe.semantic.cannot.access.private.field:
+    text: "Cannot access private field {0}"
+haxe.semantic.abstract.class.cannot.be.final:
+    text: "An abstract class may not be final"
+haxe.semantic.class.contains.abstract.members:
+    text: "Class contains abstract members"
+haxe.semantic.type.required.for.abstract.functions:
+    text: "Type required for abstract functions"
+haxe.semantic.abstract.method.cannot.have.expression:
+    text: "Abstract methods may not have an expression"
+haxe.semantic.package.name.must.start.with.lower.case:
+    text: "Package name ''{0}'' must start with a lower case character"
+haxe.semantic.repeated.argument.name:
+    text: "Repeated argument name ''{0}''"
+haxe.semantic.constructor.cannot.be.static:
+    text: "Constructor can''t be static"
+haxe.semantic.void.variables.not.allowed:
+    text: "Variables of type Void are not allowed"
+haxe.semantic.default.type.parameters.only.on.types:
+    text: "Default type parameters are only supported on types"
+haxe.semantic.convert.to.string.interpolation:
+    text: "Convert to String interpolation"
+haxe.semantic.merge.concatenated.strings:
+    text: "Merge concatenated strings"
+haxe.semantic.duplicate.class.field.declaration:
+    text: "Duplicate class field declaration : {0}"
+haxe.semantic.property.not.real.variable.cannot.initialize:
+    text: "This field cannot be initialized because it is not a real variable"
+haxe.semantic.property.not.real.variable.cannot.access:
+    text: "This field cannot be accessed because it is not a real variable"
+haxe.semantic.invalid.getter.accessor:
+    text: "Invalid getter accessor"
+haxe.semantic.invalid.setter.accessor:
+    text: "Invalid setter accessor"
+haxe.semantic.cannot.find.getter.method:
+    text: "Can''t find getter method"
+haxe.semantic.cannot.find.setter.method:
+    text: "Can''t find setter method"
+haxe.semantic.invalid.assign:
+    text: "Invalid assign"
+haxe.semantic.expression.not.writable:
+    text: "This expression cannot be accessed for writing"
+haxe.semantic.cannot.assign.immutable.reference:
+    text: "Cannot assign to immutable reference"
+haxe.semantic.no.unary.overload.found:
+    text: "No overload for {0} found"
+haxe.semantic.unary.type.should.be.int:
+    text: "{0} should be Int"
+haxe.semantic.default.argument.value.should.be.constant:
+    text: "Default argument value should be constant"
+haxe.semantic.method.shadows.static:
+    text: "Method ''{0}'' shadows a static method of a superclass"
+haxe.semantic.cannot.override.static.inline.final:
+    text: "Can''t override static, inline or final methods"
+haxe.semantic.overriding.nothing:
+    text: "Overriding nothing"
+haxe.semantic.must.override:
+    text: "Must override"
+haxe.semantic.positionally.missing.override:
+    text: "Positionally missing override"
+haxe.semantic.method.visibility.lower.than.parent:
+    text: "Field {0} has less visibility (public/private) than superclass one."
+haxe.semantic.method.visibility.missing.overrides.parent:
+    text: "Field {0} has no visibility modifier but overrides parent with ''{1}''"
+haxe.semantic.interfaces.cannot.implement.interface:
+    text: "Interfaces cannot implement another interface (use extends instead)"
+haxe.semantic.type.name.must.start.upper.case:
+    text: "Type name must start by upper case"
+haxe.semantic.invalid.package.name:
+    text: "Invalid package name! ''{0}'' should be ''{1}''"
+haxe.semantic.module.must.start.upper.case:
+    text: "Module must start by upper case"
+haxe.semantic.cannot.use.void.as.value:
+    text: "Cannot use Void as value"
+haxe.semantic.binary.operator.on.dynamic:
+    text: "Applying {0} operator to a Dynamic value may cause Runtime exceptions on static targets if the value does not support the operation"
+haxe.semantic.binary.operator.not.applicable:
+    text: "Unable to apply operator {0} for types {1} and {2}"
+haxe.quickfix.make.mutable:
+    text: "Make {0} ''{1}'' mutable"
+haxe.quickfix.make.immutable:
+    text: "Make {0} ''{1}'' immutable"
+haxe.quickfix.remove.type.check:
+    text: "Remove type check"
+haxe.quickfix.change.type.check.to.0:
+    text: "Change type check to {0}"
+haxe.quickfix.change.variable.type:
+    text: "Change variable type"
+haxe.quickfix.change.parameter.type:
+    text: "Change Parameter type"
+haxe.quickfix.remove.initializer:
+    text: "Remove initializer"
+haxe.quickfix.remove.duplicate:
+    text: "Remove duplicate ''{0}''"
+haxe.quickfix.surround.with.single.quotation.marks:
+    text: "Surround with single quotation marks"
+haxe.quickfix.surround.with.double.quotation.marks:
+    text: "Surround with double quotation marks"
+haxe.quickfix.convert.to.single.quotes.interpolating:
+    text: "Convert to single quotes, interpolating $…"
+haxe.quickfix.convert.to.single.quotes.keep.text:
+    text: "Convert to single quotes, keeping $… as text"
+haxe.quickfix.convert.to.double.quotes.plain.text:
+    text: "Convert to double quotes, $… becomes plain text"
+haxe.quickfix.surround.with.curly.braces:
+    text: "Surround with curly braces"
+haxe.quickfix.surround.with.brackets:
+    text: "Surround with brackets"
+haxe.quickfix.surround.with.parenthesis:
+    text: "Surround with parenthesis"
+haxe.quickfix.wrap.assignment.with.parenthesis:
+    text: "Wrap assignment with parenthesis"
+haxe.quickfix.wrap.is.expression.with.parenthesis:
+    text: "Wrap \"is\" expression with parenthesis"
+haxe.quickfix.wrap.expression.with.parenthesis:
+    text: "Wrap expression with parenthesis."
+haxe.quickfix.wrap.left.hand.side.with.parenthesis:
+    text: "Wrap left-hand side with parenthesis."
+haxe.quickfix.missing.semi.colon:
+    text: "Add missing semicolon."
+haxe.quickfix.create.loop.key.value:
+    text: "Introduce for-loop for expression (key-value)"
+haxe.quickfix.create.loop:
+    text: "Introduce for-loop for expression"
+haxe.quickfix.create.type.in.module:
+    text: "Create Haxe Type (in module)"
+haxe.quickfix.create.type.in.new.file:
+    text: "Create Haxe Type (in new file)"
+haxe.quickfix.create.type.failed:
+    text: "Unable to create Haxe type"
+haxe.quickfix.create.type.missing.package.title:
+    text: "Create missing package(s)"
+haxe.quickfix.create.type.missing.package.message:
+    text: "Create package ''{0}''?"
+haxe.quickfix.create.type.rename.identifier:
+    text: "Rename Identifier"
+haxe.quickfix.create.type.add.import:
+    text: "Add Import"
+haxe.quickfix.create.type.create.packages:
+    text: "Create package(s)"
+haxe.quickfix.add.type.tag:
+    text: "Add explicit field type to declaration"
+haxe.quickfix.remove.type.tag:
+    text: "Remove explicit field type from declaration"
+haxe.quickfix.add.return.type:
+    text: "Add explicit return type to declaration"
+haxe.quickfix.remove.return.type:
+    text: "Remove explicit return type from declaration"
+haxe.quickfix.replace.type.with:
+    text: "Replace type with {0}"
+haxe.quickfix.replace.return.type.with:
+    text: "Replace return type with {0}"
+haxe.quickfix.var.to.property:
+    text: "Convert variable to property"
+haxe.quickfix.property.to.var:
+    text: "Convert  property to variable"
+haxe.quickfix.var.to.property.default:
+    text: "Convert variable to property (default)"
+haxe.quickfix.var.to.property.getset:
+    text: "Convert variable to property (get/set)"
+haxe.quickfix.var.to.property.read.only:
+    text: "Convert variable to property (read only)"
+haxe.quickfix.change.to.implements:
+    text: "Change to implements"
+haxe.quickfix.implement.methods:
+    text: "Implement methods"
+haxe.quickfix.implement.fields:
+    text: "Implement fields"
+haxe.quickfix.remove.default.type:
+    text: "Remove default type"
+haxe.quickfix.make.setter.null:
+    text: "Make setter null"
+haxe.quickfix.add.isvar.meta:
+    text: "Add @:isVar"
+haxe.quickfix.remove.init:
+    text: "Remove init"
+haxe.quickfix.change.to.extends:
+    text: "Change to extends"
+haxe.quickfix.change.name:
+    text: "Change name"
+haxe.quickfix.fix.package:
+    text: "Fix package"
+haxe.quickfix.remove.modifier.from:
+    text: "Remove {0} from {1}"
+haxe.quickfix.change.method.visibility.current:
+    text: "Change current method visibility to ''{0}''"
+haxe.quickfix.change.method.visibility.parent:
+    text: "Change parent method visibility ''{0}''"
+haxe.quickfix.add.method.visibility.current:
+    text: "Add current method visibility to ''{0}''"
+haxe.quickfix.add.method.visibility.parent:
+    text: "Add parent method visibility ''{0}''"
+haxe.parameter.info.helper.no.parameters:
+    text: "No parameters"
+haxelib.dependency.list.prefix:
+    text: "Dependency of "
+haxelib.dependency.list.separator:
+    text: ", "
+parsing.error.missing.semi.colon:
+    text: "Missing semicolon."
+parsing.error.missing.identifier:
+    text: "Missing identifier."
+invalid.value.detected.at.runtime:
+    text: "Invalid value detected at runtime: {0}"
+invalid.case.value.unadorned:
+    text: "Unexpected case encountered in switch statement."
+invalid.case.value:
+    text: "Unexpected case encountered in switch statement: {0}"
+exportable.HaxeFoldingSettings.presentable.name:
+    text: "Code Folding Settings"
+haxelib.synchronization.title:
+    text: "Haxelib Synchronization"
+library.source.root.was.not.found.0:
+    text: "Library source root was not found: {0}"
+could.not.determine.library.source.root.0:
+    text: "Could not determine library source root: {0} (version: {1})"
+haxe.idea.style.regions:
+    text: "Haxe: IDEA style regions: /* region title */ ... /* end region */"
+haxe.flashdevelop.style.regions:
+    text: "Haxe: FlashDevelop style regions:  /*'{' region title */ ... /*'}' end region */"
+haxe.c.as3.style.regions:
+    text: "Haxe: C#/AS3 style regions: /*# region title */ ... /*# end region */"
+haxe.unused.conditionally.compiled.code:
+    text: "Haxe: Unused conditionally compiled code: #if/#else/#elseif/#end"
+dialog.import.on.paste.title:
+    text: "Select Classes to Import"
+dialog.paste.on.import.text:
+    text: "<html>The code fragment which you have pasted uses classes that are not accessible by imports in the new context.<br/>Select classes that you want to import to the new file.</html>"
+action.structureview.show.fields:
+    text: "Show Fields"
+haxe.haxelib.libraries.missing.install:
+    text: "Install All Using Haxelib"
+haxe.haxelib.libraries.missing.with.version:
+    text: "Could not find  the following libraries: {0}"
+haxe.haxelib.library.missing.install:
+    text: "Install {0} Using Haxelib"
+haxe.haxelib.library.missing.without.version:
+    text: "Could not find library named {0}"
+haxe.haxelib.library.missing.with.version:
+    text: "Could not find library named {0} version {1}"
+haxe.haxelib.library.missing.install.failed.with.version:
+    text: "Could not install {0} {1}"
+haxe.haxelib.library.missing.install.failed.without.version:
+    text: "Could not install {0}"
+haxe.haxelib.library.dependencies:
+    text: "Haxe project dependencies"
+haxe.trust.notification.title:
+    text: "Haxe: Project Is Not Trusted"
+haxe.trust.notification.content:
+    text: "Compiler-backed features (build-file evaluation, compilation server, compiler code insight) are disabled because this project is not trusted."
+haxe.trust.notification.action:
+    text: "Trust Project…"
+haxe.trust.dialog.title:
+    text: "Trust Project?"
+haxe.trust.dialog.message:
+    text: "{0} executes code from this project (build scripts, compiler macros). Trust this project to continue?"
+haxe.trust.dialog.trust:
+    text: "Trust Project"
+haxe.trust.dialog.cancel:
+    text: "Cancel"
+haxe.trust.action.project.evaluation:
+    text: "Project evaluation"
+haxe.trust.action.execute.command:
+    text: "Running a project command"
+haxe.trust.action.build:
+    text: "Building the project"
+haxe.trust.action.server.start:
+    text: "Starting the compilation server"
+haxe.trust.action.generated.preview:
+    text: "Generated-code navigation"
+haxe.trust.action.run.configuration:
+    text: "Running a Haxe run configuration"
+haxe.trust.run.refused:
+    text: "The project is not trusted. Trust the project to run Haxe code."
+haxe.trust.toolwindow.hint:
+    text: "project not trusted — compiler evaluation disabled"
+haxelib.explorer.tab.title:
+    text: "Explorer"
+haxelib.explorer.filter.installed:
+    text: "Show installed"
+haxelib.explorer.filter.not.installed:
+    text: "Show not installed"
+haxelib.explorer.filter.dev:
+    text: "Show dev"
+haxelib.explorer.filter.git:
+    text: "Show git"
+haxelib.explorer.filter.only.updates:
+    text: "Only with updates"
+haxelib.explorer.filter.behind.latest:
+    text: "Only behind latest"
+haxelib.explorer.refresh:
+    text: "Refresh the catalog and installed state"
+haxelib.explorer.loading:
+    text: "Loading libraries…"
+haxelib.explorer.loading.versions:
+    text: "Loading versions…"
+haxelib.explorer.loading.details:
+    text: "Loading library details…"
+haxelib.explorer.no.sdk:
+    text: "No Haxe SDK configured - the explorer browses through the SDK''s haxelib"
+haxelib.explorer.no.selection:
+    text: "Select a library to see its details"
+haxelib.explorer.no.info:
+    text: "No online information available (offline, or the library is unknown to lib.haxe.org)"
+haxelib.explorer.installed.versions:
+    text: "Installed versions"
+haxelib.explorer.releases:
+    text: "Releases"
+haxelib.explorer.older.releases:
+    text: "{0} older releases not shown"
+haxelib.explorer.latest:
+    text: "Latest version"
+haxelib.explorer.dev.path:
+    text: "Dev path"
+haxelib.explorer.git.checkout:
+    text: "Git checkout"
+haxelib.explorer.license:
+    text: "License"
+haxelib.explorer.owner:
+    text: "Owner"
+haxelib.explorer.website:
+    text: "Website"
+haxelib.explorer.tab.overview:
+    text: "Overview"
+haxelib.explorer.action.install.set.current:
+    text: "Install and Set as Current"
+haxelib.explorer.action.install.version:
+    text: "Install This Version"
+haxelib.explorer.action.install.version.named:
+    text: "Install {0} {1}"
+haxelib.explorer.action.install.progress:
+    text: "Installing {0} {1}"
+haxelib.explorer.action.install.latest:
+    text: "Install Latest Version"
+haxelib.explorer.action.install.latest.progress:
+    text: "Installing {0}"
+haxelib.explorer.action.set.current:
+    text: "Set as Current Version"
+haxelib.explorer.action.set.current.progress:
+    text: "Setting {0} to {1}"
+haxelib.explorer.action.remove.version:
+    text: "Remove This Version"
+haxelib.explorer.action.remove.version.last.release:
+    text: "haxelib cannot remove the only installed release of {0} (it always keeps a current version). Use Remove Library to drop the library entirely, including any dev pointer."
+haxelib.explorer.action.remove.library:
+    text: "Remove Library"
+haxelib.explorer.action.remove.progress:
+    text: "Removing {0}"
+haxelib.explorer.action.remove.confirm:
+    text: "Remove {0} from the haxelib repository?"
+haxelib.explorer.action.show.in.files.missing:
+    text: "No directory on disk for {0} {1}"
+haxelib.explorer.action.remove.title:
+    text: "Remove Library"
+haxelib.explorer.action.set.dev:
+    text: "Set Development Directory…"
+haxelib.explorer.action.set.dev.chooser.title:
+    text: "Select Development Directory for {0}"
+haxelib.explorer.action.set.dev.progress:
+    text: "Setting {0} development directory"
+haxelib.explorer.action.remove.dev:
+    text: "Remove Development Directory"
+haxelib.explorer.action.remove.dev.progress:
+    text: "Removing {0} development directory"
+haxelib.explorer.action.install.git:
+    text: "Install from Git Repository…"
+haxelib.explorer.action.install.git.progress:
+    text: "Installing {0} from git"
+haxelib.explorer.git.dialog.title:
+    text: "Install {0} from Git Repository"
+haxelib.explorer.git.dialog.url:
+    text: "Repository URL:"
+haxelib.explorer.git.dialog.ref:
+    text: "Branch, tag or commit (optional):"
+haxelib.explorer.git.dialog.url.required:
+    text: "Repository URL must not be empty"
+haxelib.explorer.action.add.library:
+    text: "Add Library…"
+haxelib.explorer.add.dialog.title:
+    text: "Add Library"
+haxelib.explorer.add.dialog.name:
+    text: "Library name:"
+haxelib.explorer.add.dialog.dev:
+    text: "Development directory:"
+haxelib.explorer.add.dialog.git:
+    text: "Git repository URL:"
+haxelib.explorer.add.dialog.dev.chooser.title:
+    text: "Select Development Directory"
+haxelib.explorer.add.dialog.name.required:
+    text: "Library name must not be empty"
+haxelib.explorer.add.dialog.name.invalid:
+    text: "Library names may only contain letters, digits, dot, dash and underscore"
+haxelib.explorer.add.dialog.dev.required:
+    text: "Select an existing directory"
+haxe.haxelib.module.missing.sdk.title:
+    text: "Unable to resolve dependencies"
+haxe.haxelib.module.missing.sdk.message:
+    text: "Module ''{0}'' is missing Haxe SDK"
+haxe.haxelib.synchronizing.libraries:
+    text: "Synchronizing with haxelib libraries..."
+haxe.haxelib.invalid.sdk.for.module:
+    text: "Invalid (or no) SDK specified for module {0}"
+haxe.haxelib.invalid.sdk.for.project:
+    text: "Invalid (or no) SDK specified for project {0}"
+haxe.hierarchy.node.invalid.prefix:
+    text: "[Invalid]"
+haxe.hierarchy.timeout.dialog.title:
+    text: "Call Hierarchy Search Timed Out"
+haxe.hierarchy.timeout.dialog.message:
+    text: "Search took too long (>{0} seconds).  Results may be incomplete."
+haxe.hierarchy.searching.for.callers:
+    text: "Searching for callers of {0}"
+haxe.defaults.popup.title:
+    text: "Title"
+haxe.defaults.incorrect.name:
+    text: "Incorrect name"
+haxe.gutter.typedef:
+    text: "Has Typedefs"
+haxe.gutter.typedef.implementation:
+    text: "Has Implementation"
+haxe.compiler.configurable.name:
+    text: "Haxe Compiler"
+haxe.compiler.default.language.level:
+    text: "Default language level:"
+haxe.compiler.module.column:
+    text: "Module"
+haxe.compiler.language.level.column:
+    text: "Language level"
+haxe.compiler.project.default.level:
+    text: "Project default ({0})"
+haxe.compiler.sdk.level:
+    text: "From SDK ({0})"
+haxe.compiler.no.sdk.level:
+    text: "No SDK ({0})"
+haxe.compiler.use.sdk.level:
+    text: "Use the SDK level of each module"
+haxe.compiler.completion.mode:
+    text: "Completion sources:"
+haxe.compiler.completion.mode.tooltip:
+    text: "Where completion and resolve get their symbols. \"IDE + compiler\" adds macro-generated types and members from the compilation server; \"Compiler only\" lets the server answer every completion and silences the IDE''s own suggestions. Both require the server to be enabled for the container."
+haxe.compiler.completion.mode.ide:
+    text: "IDE only (statically resolved)"
+haxe.compiler.completion.mode.ide.and.compiler:
+    text: "IDE + compiler (adds generated symbols)"
+haxe.compiler.completion.mode.compiler:
+    text: "Compiler only (the compilation server answers every completion)"
+haxe.compiler.notification.group:
+    text: "Haxe compiler"
+haxe.compiler.completion.unavailable.title:
+    text: "No completion source"
+haxe.compiler.completion.unavailable.content:
+    text: "Completion is set to use the compiler only, but the compilation server is not enabled for this file''s build, or no build file covers the file. Enable the compilation server, or switch to IDE completion."
+haxe.compiler.completion.unavailable.configure:
+    text: "Configure compilation server"
+haxe.compiler.completion.unavailable.use.ide:
+    text: "Use IDE completion"
+haxe.compiler.ide.features.checkbox:
+    text: "Use compiler for IDE features (beta)"
+haxe.compiler.ide.features.tooltip:
+    text: "The features below ask the compilation server instead of the IDE''s own analysis, and references the IDE cannot resolve are looked up among the members that exist only after macros. Rename and Safe Delete still use the IDE''s analysis. Requires the compilation server to be enabled for the container."
+haxe.compiler.ide.features.inlays.checkbox:
+    text: "Type inlays"
+haxe.compiler.ide.features.inlays.tooltip:
+    text: "Type hints for variables, parameters, fields and return types come from the compilation server only; the IDE''s own type hints stay off, and a declaration the compiler has not answered for shows no hint."
+haxe.compiler.ide.features.find.usages.checkbox:
+    text: "Find usages"
+haxe.compiler.ide.features.find.usages.tooltip:
+    text: "Find Usages asks the compilation server; identifier highlighting in the editor stays static."
+haxe.compiler.ide.features.navigation.checkbox:
+    text: "Navigation"
+haxe.compiler.ide.features.navigation.tooltip:
+    text: "Go to declaration and implementation ask the compilation server."
+haxe.compiler.ide.features.navigation.preview.checkbox:
+    text: "Open generated members in the post-macro preview"
+haxe.compiler.ide.features.navigation.preview.tooltip:
+    text: "Go to declaration on a macro-generated member opens the code after macros, where the member exists. It takes one compile after each edit. Off, it goes to the source position the macro gave the member."
+haxe.compiler.ide.features.completion.checkbox:
+    text: "Completion"
+haxe.compiler.ide.features.completion.tooltip:
+    text: "Completion uses the compiler as the completion sources above say, generated types and members included. Off, completion is IDE only."
+haxe.compiler.ide.features.unavailable.title:
+    text: "No compiler for IDE features"
+haxe.compiler.ide.features.unavailable.content:
+    text: "Find Usages and navigation are set to use the compiler, but the compilation server is not enabled for this file''s build, or no build file covers the file. Enable the compilation server, or switch the option off."
+haxe.compiler.ide.features.unavailable.configure:
+    text: "Configure compilation server"
+haxe.compiler.ide.features.unavailable.use.ide:
+    text: "Use IDE features"
+haxe.compiler.connection.mode.haxe4:
+    text: "Connection mode (Haxe 4 and later):"
+haxe.compiler.connection.mode.haxe3:
+    text: "Connection mode (Haxe 3):"
+haxe.compiler.connection.mode.tooltip:
+    text: "How the IDE reaches the compiler for completion, diagnostics, navigation and types. Listening on host:port uses the build''s compilation server: IDE requests share its module cache, wait behind a running build and pay about 50 ms each for a fresh connection. --server-connect (Haxe 4 and later) and --wait stdio (Haxe 3) start a separate server per SDK that keeps one channel open and answers without that delay, with a module cache of its own."
+haxe.compiler.connection.server.listen:
+    text: "--server-listen (host:port)"
+haxe.compiler.connection.server.connect:
+    text: "--server-connect (host:port)"
+haxe.compiler.connection.wait.port:
+    text: "--wait host:port"
+haxe.compiler.connection.wait.stdio:
+    text: "--wait stdio"
+haxe.compiler.server.generation.haxe3:
+    text: "Haxe 3"
+haxe.compiler.server.generation.haxe4:
+    text: "Haxe 4 and later"
+haxe.completion.lambda.tail:
+    text: "expected function"
+haxe.semantic.feature.requires.language.level:
+    text: "{0} require Haxe {1} or higher (module language level is {2})"
+haxe.semantic.feature.removed.language.level:
+    text: "{0} were removed in Haxe {1} (module language level is {2})"
+haxe.quickfix.set.language.level:
+    text: "Set language level to {0}"
+haxe.feature.null.coalescing:
+    text: "Null coalescing operators"
+haxe.feature.default.type.parameters:
+    text: "Default type parameters"
+haxe.feature.abstract.class:
+    text: "Abstract classes and methods"
+haxe.feature.safe.navigation:
+    text: "Safe navigation operators"
+haxe.feature.local.static.variables:
+    text: "Local static variables"
+haxe.feature.rest.arguments:
+    text: "Rest arguments"
+haxe.feature.module.fields:
+    text: "Module-level fields and functions"
+haxe.feature.key.value.iterators:
+    text: "Key-value iterators"
+haxe.feature.enum.abstract:
+    text: "enum abstract declarations"
+haxe.feature.arrow.functions:
+    text: "Arrow functions"
+haxe.feature.private.accessors:
+    text: "Private property accessors"
+haxe.feature.custom.accessor.names:
+    text: "Custom property accessor names"
+haxe.feature.final.keyword:
+    text: "final modifiers"
+haxe.feature.extern.field.modifier:
+    text: "extern field modifiers"
+haxe.feature.intersection.types:
+    text: "Intersection types"
+haxe.feature.case.var.patterns:
+    text: "case var patterns"
+haxe.feature.untyped.catch:
+    text: "Untyped catch parameters"
+haxe.feature.reserved.identifiers:
+    text: "Identifiers named ''operator'' or ''overload''"
+haxe.feature.binary.literals:
+    text: "Binary literals"
+haxe.semantic.deprecated.since.language.level:
+    text: "{0} is deprecated since Haxe {1}; use {2}"
+haxe.semantic.api.requires.language.level:
+    text: "{0} is not available before Haxe {1} (module language level is {2})"
+haxe.quickfix.replace.with:
+    text: "Replace with {0}"
+haxe.inspections.compiler.diagnostics.name:
+    text: "Compiler errors and warnings"
+haxe.inspections.compiler.unused.import.name:
+    text: "Compiler unused imports"
+haxe.inspections.compiler.removable.code.name:
+    text: "Compiler unused code"
+haxe.compiler.conditionals.language.level.checkbox:
+    text: "Use language level for conditional compilation (haxe_ver)"
+haxe.compiler.conditionals.language.level.tooltip:
+    text: "Evaluate #if (haxe_ver ...) blocks against the selected language level. When unchecked, the container''s actual compiler version is used; the compilation server always uses its own version regardless."
+haxe.compiler.diagnostics.checkbox:
+    text: "Use compiler diagnostics (beta)"
+haxe.compiler.diagnostics.errors.checkbox:
+    text: "Errors and warnings"
+haxe.compiler.diagnostics.errors.tooltip:
+    text: "Compiler and parser errors, deprecation warnings, unresolved identifiers and missing interface fields, as the compiler reports them."
+haxe.compiler.diagnostics.unused.imports.checkbox:
+    text: "Unused imports"
+haxe.compiler.diagnostics.unused.imports.tooltip:
+    text: "Unused imports as the compiler sees them after macros. While enabled this replaces the plugin''s own unused-import inspection."
+haxe.compiler.diagnostics.removable.code.checkbox:
+    text: "Unused code"
+haxe.compiler.diagnostics.removable.code.tooltip:
+    text: "Unused local variables and functions as the compiler reports them. While enabled this replaces the plugin''s unused local-variable and local-function inspections; the compiler reports no unused fields or methods."
+haxe.compiler.diagnostics.only.checkbox:
+    text: "Compiler diagnostics only"
+haxe.compiler.diagnostics.only.tooltip:
+    text: "Turns off the plugin''s own static analysis (semantic annotators and inspections) so the compiler is the only source of problems. Syntax coloring and parser errors stay."
+haxe.compiler.diagnostics.tooltip:
+    text: "Errors and warnings come from the compilation server. Needs the compilation server and Haxe 4.3.5 or later, or Haxe 3.4.7. Works with hxml and OpenFL/Lime/HXP build files; each file is checked with the compiler arguments of the build it belongs to."
+hxp.file.type.description:
+    text: "HXP project script (Haxe source evaluated by the hxp build tool)"
+hxp.file.type.display.name:
+    text: "HXP"
+haxe.diagnostics.unused.import:
+    text: "Unused import"
+haxe.diagnostics.unresolved.identifier:
+    text: "Unresolved identifier"
+haxe.diagnostics.missing.fields:
+    text: "Missing field implementations"
+haxe.diagnostics.generic:
+    text: "Compiler diagnostic"
+haxe.diagnostics.fix.family:
+    text: "Compiler diagnostics"
+haxe.diagnostics.fix.remove.import:
+    text: "Remove unused import"
+haxe.diagnostics.fix.remove.code:
+    text: "Remove unused code"
+haxe.diagnostics.fix.replace.code:
+    text: "Replace with compiler suggestion"
+haxe.diagnostics.fix.import:
+    text: "Import ''{0}''"
+haxe.diagnostics.fix.change.to:
+    text: "Change to ''{0}''"
+haxe.diagnostics.fix.implement.members:
+    text: "Implement missing members"
+haxe.diagnostics.fix.create.constructor:
+    text: "Create constructor initializing final fields"
+haxe.diagnostics.fix.create.function:
+    text: "Create function ''{0}''"
+haxe.diagnostics.fix.create.field:
+    text: "Create field ''{0}''"
+haxe.build.tools.configurable.name:
+    text: "Haxe"
+haxe.build.tools.sdk:
+    text: "Haxe SDK:"
+haxe.build.tools.no.sdk:
+    text: "<No SDK>"
+haxe.build.tools.haxelib.path:
+    text: "Haxelib executable:"
+haxe.build.tools.neko.path:
+    text: "Neko executable:"
+haxe.build.tools.hashlink.path:
+    text: "HashLink executable:"
+haxe.build.tools.path.hint:
+    text: "Leave a path empty to auto-detect the tool from the Haxe SDK or the system PATH."
+haxe.build.tools.haxelib.chooser.title:
+    text: "Select Haxelib Executable"
+haxe.build.tools.neko.chooser.title:
+    text: "Select Neko Executable"
+haxe.build.tools.hashlink.chooser.title:
+    text: "Select HashLink Executable"
+haxe.build.tools.node.path:
+    text: "NodeJS executable:"
+haxe.build.tools.node.chooser.title:
+    text: "Select NodeJS Executable"
+haxe.build.tools.flash.player.path:
+    text: "Flash player executable:"
+haxe.build.tools.flash.player.chooser.title:
+    text: "Select Flash Player Executable"
+haxe.build.tools.flex.sdk:
+    text: "Flex/AIR SDK:"
+haxe.build.tools.flex.sdk.auto:
+    text: "Use the Haxe SDK''s Flex/AIR SDK"
+haxe.build.tools.flex.sdk.inherited:
+    text: "{0} (from Haxe SDK)"
+haxe.build.tools.runtime.overrides:
+    text: "Runtime Overrides"
+haxe.build.tools.runtime.overrides.hint:
+    text: "Overrides for this project only; leave empty to use the Haxe SDK''s runtimes (paths also fall back to the system PATH)."
+haxe.build.tools.server.section:
+    text: "Compilation Server"
+haxe.build.tools.tests.section:
+    text: "Tests"
+haxe.build.tools.live.test.reporting:
+    text: "Live test reporting"
+haxe.build.tools.live.test.reporting.hint:
+    text: "Injects a reporter into test compiles (--macro on utest''s Runner) so results stream per test; incompatible setups fall back to utest''s end-of-run report automatically"
+haxe.runtime.path.not.found:
+    text: "Not found: {0}"
+haxe.runtime.path.no.executable:
+    text: "{0} does not contain {1}"
+haxe.runtime.path.not.file:
+    text: "Not a file: {0}"
+haxe.toolwindow.sync.text:
+    text: "Reload Haxe Project"
+haxe.toolwindow.filter:
+    text: "Filter"
+haxe.toolwindow.hide.empty.modules:
+    text: "Hide Empty Modules"
+haxe.toolwindow.hide.empty.nodes:
+    text: "Hide Empty Nodes"
+haxe.toolwindow.sync.description:
+    text: "Reload the project build configuration and library list"
+haxe.toolwindow.purge.caches.text:
+    text: "Purge Caches"
+haxe.toolwindow.purge.caches.description:
+    text: "Clear cached library and compiler data"
+haxe.toolwindow.execute.text:
+    text: "Execute Haxe Command"
+haxe.toolwindow.execute.description:
+    text: "Run a haxe compiler command"
+haxe.toolwindow.execute.title:
+    text: "Execute Haxe Command"
+haxe.toolwindow.execute.prompt:
+    text: "Arguments passed to the haxe compiler:"
+haxe.toolwindow.settings.group:
+    text: "Haxe Settings"
+haxe.toolwindow.settings.build.tools:
+    text: "Build Tool Settings…"
+haxe.toolwindow.settings.compiler:
+    text: "Compiler Settings…"
+haxe.command.notification.group:
+    text: "Haxe commands"
+haxe.line.marker.implementations.of:
+    text: "Implementations of {0}"
+haxe.line.marker.subclasses.of:
+    text: "Subclasses of {0}"
+haxe.documentation.table.header.argument:
+    text: "Argument"
+haxe.documentation.table.header.description:
+    text: "Description"
+haxe.documentation.table.header.event:
+    text: "Event"
+haxe.documentation.table.header.exception:
+    text: "Exception"
+haxe.resolve.context.widget.name:
+    text: "Haxe Resolve Context"
+haxe.resolve.context.widget.text:
+    text: "Context: {0}"
+haxe.resolve.context.widget.tooltip.auto:
+    text: "The build file this file is analysed under, {0,choice,1#the only build that contains it|2#chosen from the {0} builds that contain it. Click to pick another}."
+haxe.resolve.context.widget.tooltip.pinned:
+    text: "The build file this file is analysed under, pinned. Click to change it or to select automatically."
+haxe.resolve.context.widget.tooltip.followed:
+    text: "The build file this file is analysed under, taken from the file it was opened from. Click to change it or to select automatically."
+haxe.resolve.context.popup.title:
+    text: "Resolve Context"
+haxe.resolve.context.popup.auto:
+    text: "Select automatically"
+haxe.resolve.context.label.variant:
+    text: "{0} [{1}]"
+haxe.toolwindow.node.target:
+    text: "Target"
+haxe.toolwindow.node.target.unspecified:
+    text: "(not specified)"
+haxe.toolwindow.node.target.custom:
+    text: "Custom ({0})"
+haxe.toolwindow.node.section:
+    text: "Section"
+haxe.toolwindow.select.section.title:
+    text: "Select Compilation Section"
+haxe.toolwindow.node.defines:
+    text: "Defines"
+haxe.toolwindow.node.libraries:
+    text: "Libraries"
+haxe.toolwindow.node.library.missing:
+    text: "(missing)"
+haxe.toolwindow.node.library.version.missing:
+    text: "(version not installed)"
+haxe.toolwindow.select.target.title:
+    text: "Select Target"
+haxe.toolwindow.install.library:
+    text: "Install ''{0}'' Using Haxelib"
+haxe.toolwindow.install.library.progress:
+    text: "Installing haxelib ''{0}''"
+haxe.toolwindow.show.in.haxelib.explorer:
+    text: "Show in Haxelib Explorer"
+haxe.toolwindow.show.project.diagram:
+    text: "Show Project Diagram"
+haxe.toolwindow.install.library.success:
+    text: "Installed haxelib ''{0}''"
+haxe.toolwindow.install.library.failed:
+    text: "Failed to install haxelib ''{0}''"
+haxe.toolwindow.server.context.failing:
+    text: "(compiler requests failing)"
+haxe.display.context.compile.failed:
+    text: "Build context does not compile — fix these errors:\n{0}"
+haxe.server.console.status.ok:
+    text: "No failing compiler requests"
+haxe.server.console.status.failing:
+    text: "{0} build {0,choice,1#context|2#contexts} failing compiler requests"
+haxe.server.console.stats.requests:
+    text: "Requests: {0} ({1} failed) · last {2} ms · avg {3} ms · pending {4}"
+haxe.server.console.stats.memory:
+    text: "Server cache: {0} across {1} {1,choice,1#context|2#contexts}"
+haxe.server.console.stats.refresh:
+    text: "Refresh Server Stats"
+haxe.server.console.stats.unavailable:
+    text: "Server not running."
+haxe.server.console.stats.failed:
+    text: "Could not query server stats: {0}"
+haxe.server.console.stats.printed:
+    text: "Server stats printed to the console."
+haxe.toolwindow.tooltip.server.context.failing:
+    text: "Compiler requests fail for this container — compiler-backed diagnostics and completion are unavailable until resolved: {0}"
+haxe.settings.root.name:
+    text: "Haxe"
+haxe.settings.docs.name:
+    text: "Documentation"
+haxe.settings.docs.inject.code.fences:
+    text: "Highlight code blocks as their language (```haxe fences)"
+haxe.settings.docs.highlight.markup:
+    text: "Highlight tags and inline code (@param, `code`)"
+haxe.settings.docs.complete.tags:
+    text: "Complete documentation tags"
+haxe.settings.docs.enter.keeps.indentation:
+    text: "Enter continues at the previous line''s indentation"
+haxe.settings.cc.name:
+    text: "Conditional Compilation"
+haxe.settings.cc.dim.intensity:
+    text: "Dim inactive code toward the background (%):"
+haxe.cc.diagnostic.version.needs.three.parts:
+    text: "Invalid version \"{0}\": a version comparison needs all three major.minor.patch parts - did you mean \"{1}\"?"
+haxe.cc.diagnostic.version.compare.kind:
+    text: "Cannot compare version and {0}."
+haxe.cc.diagnostic.invalid.version:
+    text: "Invalid version string \"{0}\". Should follow SemVer."
+haxe.cc.diagnostic.invalid.condition:
+    text: "Invalid condition expression"
+haxe.cc.diagnostic.invalid.comparison:
+    text: "Invalid value comparison between ''{0}'' and ''{1}''."
+haxe.cc.diagnostic.unsupported.operation:
+    text: "Unsupported operation: ''{0}'' is not allowed in a condition"
+haxe.cc.diagnostic.unmatched.left.paren:
+    text: "Mismatched left parenthesis."
+haxe.cc.diagnostic.unmatched.right.paren:
+    text: "Mismatched right parenthesis."
+haxe.settings.frameworks.name:
+    text: "Frameworks"
+haxe.frameworks.targets.lime:
+    text: "Lime"
+haxe.frameworks.targets.openfl:
+    text: "OpenFL"
+haxe.frameworks.targets.nme:
+    text: "NME"
+haxe.frameworks.targets.column.name:
+    text: "Name"
+haxe.frameworks.targets.column.target:
+    text: "Haxe target"
+haxe.frameworks.targets.column.flags:
+    text: "Flags"
+haxe.frameworks.targets.hint:
+    text: "The first flag is the tool''s target word; extra flags ride along (e.g. -64). Row order is the selector order."
+haxe.frameworks.targets.restore.defaults:
+    text: "Restore Defaults"
+haxe.toolwindow.install.all.missing:
+    text: "Install All Missing Libraries"
+haxe.toolwindow.install.all.missing.progress:
+    text: "Installing missing haxelibs"
+haxe.toolwindow.install.all.missing.success:
+    text: "Installed {0} missing {0,choice,1#library|2#libraries}"
+haxe.toolwindow.install.all.missing.failed:
+    text: "Failed to install: {0}"
+haxe.toolwindow.node.build.file.active:
+    text: "(Active)"
+haxe.toolwindow.set.active.build.file:
+    text: "Set as Active Build File"
+haxe.toolwindow.node.build.file.tests:
+    text: "(Tests)"
+haxe.toolwindow.node.build.file.tool.failed:
+    text: "(build tool failed)"
+haxe.toolwindow.build.file.tool.failed:
+    text: "{0} failed: {1}"
+haxe.toolwindow.build.file.tool.timeout:
+    text: "timed out"
+haxe.toolwindow.mark.tests.build.file:
+    text: "Mark as Tests Build File"
+haxe.toolwindow.unmark.tests.build.file:
+    text: "Unmark as Tests Build File"
+haxe.toolwindow.node.run.unit.tests:
+    text: "Run Unit Tests"
+haxe.toolwindow.node.debug.unit.tests:
+    text: "Debug Unit Tests"
+haxe.toolwindow.tooltip.action.runs.first:
+    text: "Runs first: {0}"
+haxe.toolwindow.tooltip.action.starts:
+    text: "Starts: {0}"
+haxe.toolwindow.tooltip.run.unit.tests:
+    text: "Compiles the tests build file with the test reporter enabled and runs it in the test console"
+haxe.toolwindow.run.unit.tests.no.tests.file:
+    text: "Mark a tests build file first (context menu of a build file)"
+haxe.toolwindow.node.environment:
+    text: "IDE environment"
+haxe.toolwindow.node.environment.sdk:
+    text: "SDK"
+haxe.toolwindow.node.environment.sdk.default:
+    text: "Project default ({0})"
+haxe.toolwindow.node.environment.sdk.none:
+    text: "none"
+haxe.toolwindow.environment.sdk.default.choice:
+    text: "Project default"
+haxe.toolwindow.node.environment.language.level:
+    text: "Language level"
+haxe.toolwindow.select.language.level.title:
+    text: "Select Language Level"
+haxe.toolwindow.select.connection.mode.title:
+    text: "Connection Mode for {0}"
+haxe.toolwindow.select.server.instance.title:
+    text: "Server Instance"
+haxe.toolwindow.select.sdk.title:
+    text: "Select Haxe SDK"
+haxe.toolwindow.add.define:
+    text: "Add Define…"
+haxe.toolwindow.add.undefine:
+    text: "Add Undefine…"
+haxe.toolwindow.edit.define:
+    text: "Edit Define…"
+haxe.toolwindow.remove.define:
+    text: "Remove Define"
+haxe.toolwindow.remove.define.description:
+    text: "Remove the selected define override"
+haxe.toolwindow.define.prompt:
+    text: "Define name, or name=value:"
+haxe.toolwindow.define.title:
+    text: "Haxe Define"
+haxe.toolwindow.add.undefine.title:
+    text: "Haxe Undefine"
+haxe.toolwindow.add.undefine.message:
+    text: "Define name to remove:"
+haxe.toolwindow.add.undefine.invalid:
+    text: "Enter a define name without spaces or an = sign"
+haxe.toolwindow.define.name.invalid:
+    text: "Enter a define name without spaces"
+haxe.toolwindow.define.name.identity:
+    text: "{0} identifies the compiler and cannot be overridden"
+haxe.toolwindow.node.ide.overrides:
+    text: "IDE Overrides"
+haxe.toolwindow.node.define.overriding:
+    text: "(overrides build file)"
+haxe.toolwindow.node.ide.custom.target:
+    text: "Custom target"
+haxe.toolwindow.node.ide.custom.target.build.wins:
+    text: "(build sets {0})"
+haxe.toolwindow.node.ide.custom.target.build.own:
+    text: "its own target"
+haxe.toolwindow.custom.target.title:
+    text: "Custom Target"
+haxe.toolwindow.custom.target.prompt:
+    text: "The --custom-target name (empty to clear):"
+haxe.toolwindow.configure.ide.overrides:
+    text: "Manage IDE Overrides…"
+haxe.ide.overrides.dialog.title:
+    text: "IDE Overrides: {0}"
+haxe.ide.overrides.dialog.custom.target:
+    text: "Custom target:"
+haxe.ide.overrides.dialog.custom.target.tooltip:
+    text: "The --custom-target name; activates matching <Module>.<name>.hx files and defines custom_target and target.name."
+haxe.ide.overrides.dialog.custom.target.invalid:
+    text: "Must start with a lowercase letter or _ and contain only ASCII letters, digits and _"
+haxe.ide.overrides.dialog.custom.target.reserved:
+    text: "{0} is a built-in target name"
+haxe.ide.overrides.dialog.custom.target.too.long:
+    text: "At most {0} characters"
+haxe.ide.overrides.column.name:
+    text: "Name"
+haxe.ide.overrides.column.value:
+    text: "Value"
+haxe.ide.overrides.column.action:
+    text: "Action"
+haxe.ide.overrides.effect.add:
+    text: "Add"
+haxe.ide.overrides.effect.override:
+    text: "Override"
+haxe.ide.overrides.effect.remove:
+    text: "Remove"
+haxe.toolwindow.node.build:
+    text: "Build files"
+haxe.toolwindow.node.actions:
+    text: "Actions"
+haxe.toolwindow.node.tests.group:
+    text: "Tests"
+haxe.toolwindow.run.action:
+    text: "Run"
+haxe.toolwindow.profile.action:
+    text: "Profile"
+haxe.toolwindow.profile.action.with:
+    text: "Profile with ''{0}''"
+haxe.toolwindow.profile.indexing:
+    text: "Profiling is not available until indexing finishes"
+haxe.toolwindow.profile.edit.title:
+    text: "Complete the Configuration for Profiling"
+haxe.toolwindow.profile.edit.title.js:
+    text: "Profiling Needs a Chromium Browser"
+haxe.toolwindow.profile.edit.title.hxcpp:
+    text: "Profiling Needs the Compiled Executable"
+haxe.toolwindow.profile.edit.title.flash:
+    text: "Profiling Needs the Application Descriptor"
+haxe.toolwindow.add.action:
+    text: "Add Action…"
+haxe.toolwindow.edit.action:
+    text: "Edit Action…"
+haxe.toolwindow.remove.action:
+    text: "Remove Action"
+haxe.toolwindow.duplicate.action:
+    text: "Duplicate Action…"
+haxe.toolwindow.duplicate.action.name:
+    text: "{0} (copy)"
+haxe.toolwindow.duplicate.action.name.numbered:
+    text: "{0} (copy {1})"
+haxe.custom.action.dialog.add.title:
+    text: "Add Action"
+haxe.custom.action.dialog.edit.title:
+    text: "Edit Action"
+haxe.custom.action.dialog.name:
+    text: "Name:"
+haxe.custom.action.dialog.command:
+    text: "Command:"
+haxe.custom.action.dialog.work.directory:
+    text: "Work directory:"
+haxe.custom.action.dialog.hint:
+    text: "Blank work directory = the build file''s directory. $'{'target'}' expands to the file''s selected target; $'{'serverPort'}' to the compilation server''s port when the action runs (starting the server when needed); $'{'moduleRoot'}' and $'{'projectRoot'}' to the module''s and project''s root directories; $'{'haxe'}' and $'{'haxelib'}' to the selected SDK''s executables."
+haxe.custom.action.dialog.name.required:
+    text: "Action name must not be empty"
+haxe.custom.action.dialog.name.taken:
+    text: "This build file already has an action named ''{0}''"
+haxe.custom.action.dialog.command.required:
+    text: "Command must not be empty"
+haxe.custom.action.dialog.command.or.run.before.required:
+    text: "Enter a command, or add an action to run first"
+haxe.custom.action.dialog.launch.section:
+    text: "Create run configuration"
+haxe.custom.action.dialog.launch.type:
+    text: "Type:"
+haxe.custom.action.dialog.launch.none:
+    text: "None (run the command only)"
+haxe.custom.action.dialog.launch.debug.arguments:
+    text: "Add debug arguments when launched with Debug"
+haxe.custom.action.dialog.launch.browse.file:
+    text: "Select a file, or a folder to keep the current file name"
+haxe.custom.action.dialog.existing.section:
+    text: "Run existing configuration"
+haxe.custom.action.dialog.run.before.section:
+    text: "Run before"
+haxe.custom.action.dialog.run.before.add:
+    text: "Run Before"
+haxe.custom.action.dialog.run.before.empty:
+    text: "No actions run first"
+haxe.custom.action.dialog.run.before.hint:
+    text: "These actions run first, in order; a failure stops the rest and this action. Without a command, this action only runs them."
+haxe.custom.action.dialog.run.before.refused.runs.first:
+    text: "Cannot add {0}: circular reference, it already runs {1} first."
+haxe.custom.action.dialog.run.before.refused.loops:
+    text: "Cannot add {0}: circular reference in its run-before actions."
+haxe.custom.action.dialog.existing.configuration:
+    text: "Configuration:"
+haxe.custom.action.dialog.existing.none:
+    text: "None"
+haxe.custom.action.dialog.existing.missing:
+    text: "{0} (not found)"
+haxe.custom.action.dialog.existing.hint:
+    text: "Starts an existing run configuration of any type. With a command, the command becomes that configuration''s \"Run Haxe action\" build step; without one, the action only starts it."
+haxe.custom.action.dialog.launch.hint:
+    text: "Runs the build''s output through a configuration of the chosen type, created for this action, with the command as its \"Run Haxe action\" build step. A blank field follows the build file''s current target and output."
+haxe.toolwindow.node.tools:
+    text: "Tools"
+haxe.toolwindow.tool.checkstyle:
+    text: "Run checkstyle"
+haxe.toolwindow.tool.format:
+    text: "Format sources"
+haxe.toolwindow.tool.format.check:
+    text: "Check formatting"
+haxe.toolwindow.add.tool:
+    text: "Add Tool…"
+haxe.toolwindow.edit.tool:
+    text: "Edit Tool…"
+haxe.toolwindow.remove.tool:
+    text: "Remove Tool"
+haxe.custom.tool.dialog.add.title:
+    text: "Add Tool"
+haxe.custom.tool.dialog.edit.title:
+    text: "Edit Tool"
+haxe.custom.tool.dialog.hint:
+    text: "Blank work directory = the module directory. $'{'moduleRoot'}' and $'{'projectRoot'}' expand to the module''s and project''s root directories; $'{'haxe'}' and $'{'haxelib'}' to the selected SDK''s executables."
+haxe.custom.tool.dialog.name.required:
+    text: "Tool name must not be empty"
+haxe.custom.tool.dialog.name.taken:
+    text: "A tool named ''{0}'' already exists"
+haxe.tools.format.diff.title:
+    text: "Formatting diff for {0}"
+haxe.tools.format.diff.progress:
+    text: "Formatting preview of {0}…"
+haxe.tools.format.diff.current:
+    text: "Current"
+haxe.tools.format.diff.formatted:
+    text: "Formatted"
+haxe.tools.format.diff.clean:
+    text: "{0} is already formatted"
+haxe.tools.format.diff.disabled:
+    text: "Formatting is disabled for {0}"
+haxe.tools.format.diff.timeout:
+    text: "The formatter did not answer in time"
+haxe.command.runner.failed:
+    text: "Failed to run: {0}"
+haxe.toolwindow.set.work.directory:
+    text: "Set Working Directory…"
+haxe.work.directory.dialog.title:
+    text: "Working Directory"
+haxe.work.directory.dialog.chooser.title:
+    text: "Select Working Directory"
+haxe.work.directory.dialog.label:
+    text: "Working directory:"
+haxe.work.directory.dialog.hint:
+    text: "The directory build commands run in and the file's relative paths resolve against. Leave empty for the default: {0}"
+haxe.toolwindow.add.build.file:
+    text: "Add Build File…"
+haxe.toolwindow.remove.build.file:
+    text: "Remove Build File"
+haxe.toolwindow.remove.build.file.description:
+    text: "Remove the selected build file from the tool window (auto-detected files are hidden instead)"
+haxe.toolwindow.hide.build.file:
+    text: "Hide Build File"
+haxe.toolwindow.remove.build.file.confirm:
+    text: "Remove build file ''{0}'' from the tool window?"
+haxe.toolwindow.hide.build.file.confirm:
+    text: "Hide auto-detected build file ''{0}''? (Add Build File brings it back.)"
+haxe.toolwindow.remove.define.confirm:
+    text: "Remove define override ''{0}''?"
+haxe.toolwindow.remove.action.confirm:
+    text: "Remove action ''{0}''?"
+haxe.toolwindow.remove.action.references:
+    text: "''{0}'' runs first in {1}."
+haxe.toolwindow.remove.action.references.remove:
+    text: "Remove There Too"
+haxe.toolwindow.remove.action.references.keep:
+    text: "Keep as Missing"
+haxe.toolwindow.add.build.file.chooser.title:
+    text: "Select Haxe Build File"
+haxe.toolwindow.add.build.file.invalid:
+    text: "{0} is not recognized as a Haxe build file (.hxml, .hxp, .nmml, or a Lime/OpenFL project .xml or .lime)"
+haxe.toolwindow.add.module:
+    text: "Add Module from Folder"
+haxe.toolwindow.add.module.description:
+    text: "Turn a project subfolder containing a Haxe project into a module"
+haxe.toolwindow.add.module.chooser:
+    text: "Select Module Folder"
+haxe.toolwindow.add.module.exists:
+    text: "A module named ''{0}'' already exists."
+haxe.toolwindow.add.module.already.root:
+    text: "The selected folder is already the content root of module ''{0}''."
+haxe.toolwindow.remove.module:
+    text: "Remove Module"
+haxe.toolwindow.remove.module.description:
+    text: "Remove the selected module from the project (files on disk are kept)"
+haxe.toolwindow.remove.module.confirm:
+    text: "Remove module ''{0}'' from the project?\nFiles on disk are not deleted."
+haxe.library.sync.progress:
+    text: "Syncing Haxe libraries…"
+haxe.library.external.classpath:
+    text: "Classpath {0}"
+haxe.toolwindow.set.as.compile.command:
+    text: "Set as Build Command"
+haxe.toolwindow.node.compile.command:
+    text: "Build command"
+haxe.toolwindow.compile.command.not.set:
+    text: "(not set)"
+haxe.toolwindow.compile.command.unsupported:
+    text: "(no compile support for {0})"
+haxe.toolwindow.compile.command.default:
+    text: "{0} (default)"
+haxe.toolwindow.compile.command.skipped:
+    text: "(skipped on project build)"
+haxe.toolwindow.configure.compile.command:
+    text: "Configure Build Command…"
+haxe.toolwindow.run.compile.command:
+    text: "Run Build Command"
+haxe.compile.command.dialog.title:
+    text: "Build Command"
+haxe.compile.command.dialog.command:
+    text: "Command:"
+haxe.compile.command.dialog.default.command:
+    text: "(default)"
+haxe.compile.command.dialog.file:
+    text: "Build file:"
+haxe.compile.command.dialog.none:
+    text: "None (skip on project build)"
+haxe.compile.command.dialog.default:
+    text: "Default ({0})"
+haxe.compile.command.dialog.default.none:
+    text: "Default (none)"
+haxe.compile.command.dialog.arguments:
+    text: "Additional arguments:"
+haxe.compile.command.dialog.hint:
+    text: "Default builds the active build file when the module has it, else the module''s only build file that is not a tests build. hxml runs \"haxe <file>\", OpenFL/Lime runs \"build\" with the file''s selected target; picking a command overrides the default; arguments (e.g. -clean -debug) are appended."
+haxe.toolwindow.node.compilation:
+    text: "Compilation"
+haxe.toolwindow.node.server:
+    text: "Compilation server"
+haxe.toolwindow.server.disabled.project:
+    text: "disabled (enable in Build Tools settings)"
+haxe.toolwindow.server.off:
+    text: "off"
+haxe.toolwindow.server.running:
+    text: "on (port {0})"
+haxe.toolwindow.server.on.idle:
+    text: "on (idle)"
+haxe.toolwindow.node.connection.mode:
+    text: "Connection mode"
+haxe.toolwindow.connection.mode.off:
+    text: "off"
+haxe.toolwindow.node.server.instance:
+    text: "Server instance"
+haxe.toolwindow.server.instance.shared:
+    text: "shared"
+haxe.toolwindow.server.instance.dedicated:
+    text: "dedicated"
+haxe.server.console.dedicated.name:
+    text: "{0} – {1}"
+haxe.compilation.server.start.failed:
+    text: "Failed to start the Haxe compilation server"
+haxe.build.tools.server.enabled:
+    text: "Enable compilation server"
+haxe.build.tools.server.port:
+    text: "Server port:"
+haxe.build.tools.server.arguments:
+    text: "Server arguments:"
+haxe.build.tools.server.hint:
+    text: "Leave the port empty to pick a free one automatically. Compiles connect via --connect for much faster rebuilds."
+haxe.compilation.server.terminated:
+    text: "Compilation server terminated with exit code {0}"
+haxe.server.console.request.failed:
+    text: "Request {0} failed after {1} ms: {2}"
+haxe.server.console.start:
+    text: "Start Compilation Server"
+haxe.server.console.restart:
+    text: "Restart Compilation Server"
+haxe.server.console.stop:
+    text: "Stop Compilation Server"
+haxe.display.process.terminated:
+    text: "Display process terminated with exit code {0}"
+haxe.server.console.display.tab:
+    text: "{0} (display)"
+haxe.server.console.display.start:
+    text: "Start Display Process"
+haxe.server.console.display.restart:
+    text: "Restart Display Process"
+haxe.server.console.display.stop:
+    text: "Stop Display Process"
+haxe.toolwindow.server.not.applicable:
+    text: "on (not connectable)"
+haxe.server.console.hint.disabled:
+    text: "Compilation server is disabled. Enable it in Settings | Build Tools | Haxe, then press Start."
+haxe.server.console.hint.stopped:
+    text: "Compilation server is not running. Press Start, or run a hxml build command to start it automatically."
+haxe.generated.preview.progress.title:
+    text: "Generating compiler dump files…"
+haxe.generated.preview.target.name:
+    text: "{0} (generated)"
+haxe.generated.preview.failed.title:
+    text: "Post-macro preview not available"
+haxe.generated.preview.failed.no.server:
+    text: "The compilation server is not running for this build"
+haxe.generated.preview.failed.arguments:
+    text: "This build''s arguments cannot be turned into a dump build"
+haxe.generated.preview.failed.directories:
+    text: "The dump directory could not be created"
+haxe.generated.preview.failed.compile:
+    text: "The dump build reported compiler errors"
+haxe.generated.preview.failed.no.dump.dir:
+    text: "The dump build wrote no dump files"
+haxe.generated.preview.failed.request:
+    text: "The dump build failed: {0}"
+haxe.generated.preview.failed.no.module:
+    text: "No dump file for module {0}"
+haxe.generated.preview.failed.unreadable:
+    text: "The dump file of module {0} could not be read"
+haxe.generated.preview.header.content:
+    text: "Compiler-generated preview (post-macro typed AST, -D dump=pretty)."
+haxe.generated.preview.header.snapshot:
+    text: "Read-only snapshot; when the Haxe sources change, a banner offers Regenerate."
+haxe.generated.preview.stale:
+    text: "The Haxe sources changed since this preview was generated."
+haxe.generated.preview.regenerate:
+    text: "Regenerate"
+haxe.generated.completion.tail:
+    text: "(generated)"
+haxe.toolwindow.tooltip.compilation:
+    text: "How the IDE builds this container: its build command, compilation server use, connection mode and server instance."
+haxe.toolwindow.tooltip.compile.command:
+    text: "The command Build Project / Build Module runs for this container. Click the value to configure, or use \"Set as Build Command\" on an action."
+haxe.toolwindow.tooltip.server:
+    text: "A background haxe process that caches compilation state for much faster rebuilds. Click the value to toggle it for this container; idle means it starts with the next build."
+haxe.toolwindow.tooltip.server.not.connectable:
+    text: "The build command is neither a direct haxe compile nor a lime/openfl build, so it cannot compile through the compilation server."
+haxe.toolwindow.tooltip.server.instance:
+    text: "Which compilation server serves this module: the shared server of its SDK, or a dedicated one with a cache of its own. Choose dedicated when a build of another module with the same target and defines leaks into this one."
+haxe.toolwindow.tooltip.connection.mode:
+    text: "How the IDE reaches the compiler of the SDK of this module for completion, diagnostics, navigation and types. Click the value to choose it for every {0} SDK."
+haxe.toolwindow.tooltip.environment:
+    text: "The Haxe SDK and language level of this container."
+haxe.toolwindow.tooltip.environment.sdk:
+    text: "The Haxe SDK used for this container''s commands and code analysis. Click the value to change; the default comes from Build Tools | Haxe."
+haxe.toolwindow.tooltip.environment.language.level:
+    text: "The Haxe language level editor features assume for this module. Click the value to change; without a level of its own the module takes the project default from Settings | Build, Execution, Deployment | Compiler | Haxe Compiler, or the level of its SDK."
+haxe.toolwindow.tooltip.build.files:
+    text: "This container''s build files. The bold file is Active: its defines and libraries drive code analysis."
+haxe.toolwindow.tooltip.build.file.tool.failed:
+    text: "The build tool could not evaluate this file; its defines, libraries and class paths come from the raw parse: {0}"
+haxe.toolwindow.tooltip.target:
+    text: "The compilation target this build file produces."
+haxe.toolwindow.tooltip.target.selectable:
+    text: "The target to build. Click the value to change; the choice is remembered per file."
+haxe.toolwindow.tooltip.defines:
+    text: "Conditional-compilation defines this build file sets."
+haxe.toolwindow.tooltip.ide.overrides:
+    text: "Used only by code analysis; builds and runs do not get them."
+haxe.toolwindow.tooltip.ide.defines:
+    text: "Defines code analysis adds to or removes from this build file''s own."
+haxe.toolwindow.tooltip.ide.custom.target.build.wins:
+    text: "This build selects its own target, so the custom target does not apply."
+haxe.toolwindow.tooltip.libraries:
+    text: "Haxelib libraries this build file depends on. Red means not installed - right-click to install."
+haxe.toolwindow.tooltip.library.git:
+    text: "Pinned to git repository {0}"
+haxe.toolwindow.tooltip.library.transitive:
+    text: "Pulled in by {0}"
+haxe.library.diagram.name:
+    text: "Haxe Project Diagram"
+haxe.library.diagram.editor.title:
+    text: "Project diagram: {0}"
+haxe.library.diagram.category.defines:
+    text: "Defines"
+haxe.library.diagram.tooltip.unresolved:
+    text: "{0} (not resolved by the last library sync)"
+haxe.toolwindow.tooltip.actions:
+    text: "Runnable commands for this build file. Double-click an action to run it."
+haxe.toolwindow.tooltip.tests.group:
+    text: "Test runs for this tests build file."
+haxe.toolwindow.tooltip.section:
+    text: "This hxml chains several compilations with --next. Click the value to pick the section the tree, library sync and test runs follow."
+haxe.toolwindow.tooltip.program:
+    text: "Builds the file as a before-launch step of a {0} run configuration, then runs the output. Right-click to debug."
+haxe.toolwindow.tooltip.program.run:
+    text: "Runs the file through a {0} run configuration, without a separate build. Right-click to debug."
+haxe.build.console.title:
+    text: "Haxe Build"
+haxe.build.console.failed:
+    text: "[{0}] build failed with exit code {1}"
+haxe.build.console.start.failed:
+    text: "[{0}] could not start build: {1}"
+haxe.build.console.done:
+    text: "Haxe build finished"
+haxe.build.console.stopped:
+    text: "Haxe build stopped"
+haxe.action.configuration.name:
+    text: "Haxe Action"
+haxe.action.editor.build.file:
+    text: "Build file:"
+haxe.action.editor.action:
+    text: "Action:"
+haxe.action.editor.arguments:
+    text: "Additional arguments:"
+haxe.action.config.no.build.file:
+    text: "No build file selected"
+haxe.action.config.no.action:
+    text: "No action selected"
+haxe.action.config.unresolvable:
+    text: "Action ''{0}'' cannot be resolved for {1}"
+haxe.action.config.nothing.to.run:
+    text: "{0}: no command and nothing to run first"
+haxe.action.editor.module:
+    text: "Module:"
+haxe.test.configuration.name:
+    text: "Haxe Unit Tests"
+haxe.test.configuration.description:
+    text: "Compiles a tests build file with the test reporter enabled and runs it in the test console"
+haxe.test.config.suggested.name:
+    text: "Unit Tests ({0})"
+haxe.test.config.suggested.suites.name:
+    text: "{0} suites ({1})"
+haxe.test.run.tests.in:
+    text: "Tests in ''{0}''"
+haxe.test.editor.build.file:
+    text: "Tests build file:"
+haxe.test.editor.pattern:
+    text: "Test filter pattern:"
+haxe.test.editor.pattern.unused:
+    text: "Not used for a single-test run"
+haxe.test.editor.runs:
+    text: "Runs:"
+haxe.test.config.no.build.file:
+    text: "No tests build file selected; mark one in the Haxe tool window"
+haxe.test.config.unresolvable:
+    text: "Tests build file {0} cannot be resolved to a compile command"
+haxe.test.config.unsupported.type:
+    text: "Unit test runs need an hxml, Lime, OpenFL or NME tests build file; {0} is none of these"
+haxe.test.config.unrunnable.target:
+    text: "Target ''{0}'' does not produce a host-runnable test artifact; supported: interp, HashLink, Neko, JVM (--jvm), desktop C++, JavaScript under node and Flash/AIR under adl"
+haxe.test.config.no.adl:
+    text: "Flash/AIR tests run through the AIR SDK''s adl - select a Flex/AIR SDK under the Haxe SDK''s runtimes or Build Tools | Haxe (or set the AIR_SDK environment variable)"
+haxe.test.config.air.descriptor.failed:
+    text: "Could not write the AIR application descriptor for the test run: {0}"
+haxe.test.config.framework.no.interp:
+    text: "{0} tests cannot run on the interpreter - give the tests build a real target (e.g. -neko)"
+haxe.test.config.framework.no.flash:
+    text: "{0} tests cannot run on the flash target - its reporter cannot end the hosting adl process"
+haxe.test.config.no.output:
+    text: "The tests build file {0} declares no target output to run"
+haxe.test.config.no.main:
+    text: "The tests build file {0} declares no --main class, so the C++ executable name cannot be derived"
+haxe.test.config.no.node:
+    text: "Running JavaScript tests requires node on the PATH"
+haxe.test.config.hxnodejs.hint:
+    text: "The tests build targets JavaScript without hxnodejs; the run uses node anyway, but adding -lib hxnodejs gives proper reporting and exit codes"
+haxe.test.debug.unsupported.target:
+    text: "Debugging tests supports HashLink, interpreter, desktop C++, flash-family and JavaScript builds (hxml -hl/--interp/-cpp/-swf/-js and the lime HL/desktop/flash/air/html5 targets); run other targets without the debugger"
+haxe.test.debug.no.module:
+    text: "The tests build file does not belong to any module"
+haxe.test.browser.chromium.required:
+    text: "Browser-hosted tests need a Chromium-family browser - make one the first browser under Settings | Tools | Web Browsers"
+haxe.test.browser.no.executable:
+    text: "The browser ''{0}'' has no executable path - set it under Settings | Tools | Web Browsers"
+haxe.test.config.no.app.file:
+    text: "The project file {0} declares no app file - the packaged binary cannot be located"
+haxe.test.browser.no.output:
+    text: "No packaged html5 output at {0} - the tests build must compile first"
+haxe.test.debug.no.hl:
+    text: "Debugging HashLink tests requires a HashLink runtime: set its path under Build Tools | Haxe or in the Haxe SDK settings, or make ''hl'' available on the PATH"
+haxe.test.config.suggested.single.name:
+    text: "{0} ({1})"
+haxe.test.single.unsupported:
+    text: "Single-test runs are not supported for {0} yet"
+haxe.test.single.unsupported.type:
+    text: "Running a single test needs an hxml, Lime or OpenFL tests build; {0} is not one"
+haxe.test.single.unresolvable:
+    text: "Cannot prepare the single-test compile for {0}"
+haxe.test.gutter.run:
+    text: "Run ''{0}''"
+haxe.test.gutter.debug:
+    text: "Debug ''{0}''"
+haxe.test.gutter.tooltip:
+    text: "Run ''{0}''"
+haxe.main.gutter.run:
+    text: "Run ''{0}''"
+haxe.main.gutter.debug:
+    text: "Debug ''{0}''"
+haxe.main.gutter.tooltip:
+    text: "Build and run {0}"
+haxe.toolwindow.node.program:
+    text: "Build \\& run"
+haxe.toolwindow.node.program.run:
+    text: "Run"
+haxe.toolwindow.reload.build.file:
+    text: "Reload"
+haxe.toolwindow.debug.action:
+    text: "Debug"
+haxe.toolwindow.program.unsupported:
+    text: "{0} does not produce an output that can be launched from here"
+haxe.toolwindow.program.no.module:
+    text: "{0} does not belong to a module, so a run configuration cannot be created for it"
+haxe.toolwindow.action.launch.unknown.kind:
+    text: "{0}: unknown run configuration kind ''{1}''"
+haxe.toolwindow.action.launch.missing.configuration:
+    text: "{0}: run configuration ''{1}'' does not exist"
+haxe.action.chain.cycle:
+    text: "{0}: its run-before actions run it again"
+haxe.action.chain.missing:
+    text: "{0}: runs ''{1}'' first, which is missing"
+haxe.action.chain.step:
+    text: "> {0}: {1}"
+haxe.action.reference:
+    text: "{0} › {1}"
+haxe.action.reference.file:
+    text: "{0} › {1}"
+haxe.action.reference.missing:
+    text: "{0} (missing)"
+haxe.toolwindow.program.configuration.name.hashlink:
+    text: "{0} (HashLink)"
+haxe.toolwindow.program.configuration.name.browser:
+    text: "{0} (Browser)"
+haxe.toolwindow.program.configuration.name.node:
+    text: "{0} (Node.js)"
+haxe.toolwindow.program.configuration.name.flash:
+    text: "{0} (Flash)"
+haxe.toolwindow.program.configuration.name.air:
+    text: "{0} (AIR)"
+haxe.toolwindow.program.configuration.name.hxcpp:
+    text: "{0} (HXCPP)"
+haxe.toolwindow.program.configuration.name.neko:
+    text: "{0} (Neko)"
+haxe.toolwindow.program.configuration.name.interp:
+    text: "{0} (Interpreter)"
+haxe.launch.parameter.hl.file:
+    text: "HashLink file:"
+haxe.launch.parameter.hl.binary:
+    text: "HashLink runtime:"
+haxe.launch.parameter.content.root:
+    text: "Content root:"
+haxe.launch.parameter.swf:
+    text: "SWF file:"
+haxe.launch.parameter.descriptor:
+    text: "Application descriptor:"
+haxe.launch.parameter.executable:
+    text: "Executable:"
+haxe.launch.parameter.program.arguments:
+    text: "Program arguments:"
+haxe.launch.parameter.working.directory:
+    text: "Working directory:"
+haxe.launch.parameter.compiler.arguments:
+    text: "Compiler arguments:"
+haxe.register.build.file.module.chooser.title:
+    text: "Add Build File to Module"
+haxe.roots.offer.title:
+    text: "Configure Folders from Build File"
+haxe.roots.offer.message:
+    text: "Mark folders based on {0}? Its classpath directories become source roots and its output locations are excluded."

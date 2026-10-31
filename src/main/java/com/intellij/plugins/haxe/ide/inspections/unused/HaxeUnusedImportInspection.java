@@ -41,6 +41,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
+import consulo.localize.LocalizeValue;
 
 /**
  * Created by fedorkorotkov.
@@ -49,8 +50,8 @@ public class HaxeUnusedImportInspection extends LocalInspectionTool {
 
   /** Doubles as the problem message on the descriptors below. */
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.inspection.unused.import.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspection.unused.import.name");
   }
 
   @Nullable
@@ -84,12 +85,8 @@ public class HaxeUnusedImportInspection extends LocalInspectionTool {
 
   private static final LocalQuickFix OPTIMIZE_IMPORTS_FIX = new LocalQuickFix() {
     @Override
-    public String getName() {
-      return HaxeBundle.message("haxe.fix.optimize.imports");
-    }
-
-    public String getFamilyName() {
-      return getName();
+    public LocalizeValue getName() {
+      return HaxeBundle.messageValue("haxe.fix.optimize.imports");
     }
 
     @Override

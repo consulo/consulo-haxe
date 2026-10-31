@@ -35,19 +35,20 @@ import consulo.util.collection.ContainerUtil;
 import java.util.List;
 import java.util.Set;
 import consulo.language.editor.template.PsiElementResult;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeArrayVariableMacro extends Macro {
   @Override
-  public String getName() {
-    return "haxeArrayVariable";
+  public LocalizeValue getName() {
+    return LocalizeValue.of("haxeArrayVariable");
   }
 
   @Override
-  public String getPresentableName() {
-    return HaxeBundle.message("macro.haxe.array.variable");
+  public LocalizeValue getPresentableName() {
+    return HaxeBundle.messageValue("macro.haxe.array.variable");
   }
 
   @Override

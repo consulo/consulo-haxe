@@ -20,6 +20,7 @@ import consulo.language.codeStyle.CodeStyleManager;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
 import org.jspecify.annotations.Nullable;
+import consulo.localize.LocalizeValue;
 
 /**
  * Adds the members a MISSING_FIELDS entry lists to the end of the class the
@@ -51,16 +52,16 @@ final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, Local
   }
 
   @Override
-  public String getText() {
-    return text;
+  public LocalizeValue getText() {
+    return LocalizeValue.of(text);
   }
 
   @Override
-  public String getName() {
-    return text;
+  public LocalizeValue getName() {
+    return LocalizeValue.of(text);
   }
 
-  @Override
+
   public String getFamilyName() {
     return HaxeBundle.message("haxe.diagnostics.fix.family");
   }

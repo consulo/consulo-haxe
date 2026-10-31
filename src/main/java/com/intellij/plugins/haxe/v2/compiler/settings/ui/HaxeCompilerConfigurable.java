@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import consulo.localize.LocalizeValue;
 
 /**
  * Settings page under Build, Execution, Deployment | Compiler | Haxe Compiler.
@@ -40,8 +41,8 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
   }
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.compiler.configurable.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.compiler.configurable.name");
   }
 
   @Override

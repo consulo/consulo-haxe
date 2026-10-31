@@ -38,6 +38,7 @@ import consulo.util.collection.ContainerUtil;
 import java.util.ArrayList;
 import java.util.List;
 import consulo.util.nodep.io.FileUtilRt;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -45,13 +46,13 @@ import consulo.util.nodep.io.FileUtilRt;
 public class NMEBuildDirectoryInspection extends LocalInspectionTool {
 
   @Override
-  public String getGroupDisplayName() {
-    return HaxeBundle.message("haxe.inspections.group.name");
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.group.name");
   }
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.inspections.nme.build.directory");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.nme.build.directory");
   }
 
   @Override
@@ -112,14 +113,10 @@ public class NMEBuildDirectoryInspection extends LocalInspectionTool {
 
   private static class AddTagFix implements LocalQuickFix {
     @Override
-    public String getName() {
-      return HaxeBundle.message("haxe.inspections.nme.build.directory.fix.name");
+    public LocalizeValue getName() {
+      return HaxeBundle.messageValue("haxe.inspections.nme.build.directory.fix.name");
     }
 
-    @Override
-    public String getFamilyName() {
-      return getName();
-    }
 
     @Override
     public void applyFix(Project project, ProblemDescriptor descriptor) {

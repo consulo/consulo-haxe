@@ -6,6 +6,7 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeFrameworkTargetSetti
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
+import consulo.localize.LocalizeValue;
 
 /**
  * The Settings | Haxe tree: an empty "Haxe" root and "Frameworks" group whose
@@ -32,8 +33,8 @@ public final class HaxeFrameworkConfigurables {
     }
 
     @Override
-    public String getDisplayName() {
-      return displayName;
+    public LocalizeValue getDisplayName() {
+      return LocalizeValue.of(displayName);
     }
 
     @Override

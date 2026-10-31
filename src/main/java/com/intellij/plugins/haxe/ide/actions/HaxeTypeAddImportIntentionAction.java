@@ -43,6 +43,7 @@ import consulo.language.psi.PsiUtilCore;
 import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -66,27 +67,23 @@ public class HaxeTypeAddImportIntentionAction implements HintAction, QuestionAct
   }
 
   @Override
-  public String getText() {
+  public LocalizeValue getText() {
     if (candidates.size() > 1) {
       final HaxeClass haxeClass = (HaxeClass)candidates.iterator().next();
-      return HaxeBundle.message("add.import.multiple.candidates", haxeClass.getQualifiedName());
+      return HaxeBundle.messageValue("add.import.multiple.candidates", haxeClass.getQualifiedName());
     }
     else if (candidates.size() == 1) {
       final HaxeClass haxeClass = (HaxeClass)candidates.iterator().next();
-      return haxeClass.getQualifiedName() + " ?";
+      return LocalizeValue.of(haxeClass.getQualifiedName() + " ?");
     }
-    return "";
+    return LocalizeValue.of("");
   }
 
   @Override
-  public String getName() {
-    return getText();
+  public LocalizeValue getName() {
+    return LocalizeValue.of(getText());
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
   public void applyFix(Project project, ProblemDescriptor descriptor) {

@@ -1,0 +1,212 @@
+haxe.codestyle.spacing.arrow:
+    text: "Arrow functions (x -> x)"
+haxe.codestyle.spacing.function.type.arrow:
+    text: "Function types ((Int) -> Int)"
+haxe.codestyle.spacing.old.function.type.arrow:
+    text: "Legacy function types (Int->Int)"
+haxe.codestyle.spacing.before.type.colon:
+    text: "Before colon, after declaration name"
+haxe.codestyle.spacing.after.type.colon:
+    text: "After colon, before declaration type"
+haxe.codestyle.spacing.type.parameters:
+    text: "Angle brackets"
+haxe.codestyle.spacing.string.interpolation:
+    text: "String interpolation ''$'{''' braces"
+haxe.codestyle.spacing.type.check.colon:
+    text: "Around type check colon ''(value : Type)''"
+haxe.codestyle.spacing.metadata.parentheses:
+    text: "Metadata parentheses"
+haxe.codestyle.spacing.before.object.field.colon:
+    text: "Before object field colon"
+haxe.codestyle.spacing.after.object.field.colon:
+    text: "After object field colon"
+haxe.codestyle.spacing.line.comment:
+    text: "After ''//'' in line comments"
+haxe.codestyle.blank.lines.after.using:
+    text: "After using:"
+haxe.codestyle.blank.lines.after.file.header:
+    text: "After file header comment:"
+haxe.codestyle.blank.lines.keep.between.types:
+    text: "Between type declarations:"
+haxe.codestyle.blank.lines.between.single.line.types:
+    text: "Between single-line types:"
+haxe.codestyle.blank.lines.keep.after.lbrace:
+    text: "After block '''{''':"
+haxe.codestyle.blank.lines.keep.after.case.colon:
+    text: "After case '':'':"
+haxe.codestyle.blank.lines.keep.between.multiline.comments:
+    text: "Between stacked block comments:"
+haxe.codestyle.blank.lines.between.field.groups:
+    text: "Between static/visibility field groups:"
+haxe.codestyle.blank.lines.before.field.doc:
+    text: "Before a field''s doc comment:"
+haxe.codestyle.blank.lines.after.documented.field:
+    text: "After a documented field:"
+haxe.codestyle.wrapping.extends.list:
+    text: "Extends/implements list"
+haxe.codestyle.wrapping.bodies.group:
+    text: "Statement bodies (non-block)"
+haxe.codestyle.wrapping.body.default:
+    text: "Default"
+haxe.codestyle.wrapping.body.next.line:
+    text: "Next line"
+haxe.codestyle.wrapping.body.same.line:
+    text: "Same line"
+haxe.codestyle.wrapping.body.keep:
+    text: "Keep as written"
+haxe.codestyle.wrapping.body.if:
+    text: "''if'' body"
+haxe.codestyle.wrapping.body.else:
+    text: "''else'' body"
+haxe.codestyle.wrapping.body.for:
+    text: "''for'' body"
+haxe.codestyle.wrapping.body.while:
+    text: "''while'' body"
+haxe.codestyle.wrapping.body.do_while:
+    text: "''do'' body"
+haxe.codestyle.wrapping.body.try:
+    text: "''try'' body"
+haxe.codestyle.wrapping.body.catch:
+    text: "''catch'' body"
+haxe.codestyle.wrapping.body.case:
+    text: "''case'' body"
+haxe.codestyle.wrapping.body.value_if:
+    text: "''if'' used as a value"
+haxe.codestyle.wrapping.body.value_try:
+    text: "''try'' used as a value"
+haxe.codestyle.wrapping.body.value_case:
+    text: "''case'' in a switch used as a value"
+haxe.codestyle.wrapping.chains.group:
+    text: "Operator chains"
+haxe.codestyle.wrapping.chains.indent:
+    text: "Indent wrapped chain one step (no alignment)"
+haxe.codestyle.wrapping.arguments.group:
+    text: "Call arguments"
+haxe.codestyle.wrapping.arguments.fill.joined:
+    text: "Fill as if written on one line (hxformat style)"
+haxe.codestyle.wrapping.expression.body.group:
+    text: "Expression body functions"
+haxe.codestyle.wrapping.expression.body.on.next.line:
+    text: "Place body on next line"
+haxe.codestyle.wrapping.structure.extension.group:
+    text: "Anonymous structures"
+haxe.codestyle.wrapping.structure.extension.own.line:
+    text: "Structure extension ''> Base'' on own line"
+haxe.codestyle.wrapping.return.group:
+    text: "''return'' statement"
+haxe.codestyle.wrapping.return.value.same.line:
+    text: "Value on same line as ''return''"
+haxe.codestyle.wrapping.comments.group:
+    text: "Comments"
+haxe.codestyle.wrapping.format.doc.comments:
+    text: "Indent documentation comment lines"
+haxe.codestyle.wrapping.reindent.multiline.comments:
+    text: "Reindent multi-line comment content (hxformat style)"
+haxe.codestyle.wraprules.tab.title:
+    text: "Wrap Rules"
+haxe.codestyle.wraprules.bool.title:
+    text: "Boolean Operator Chains"
+haxe.codestyle.wraprules.add.title:
+    text: "Additive Operator Chains"
+haxe.codestyle.wraprules.chain.line.length:
+    text: "Split when the line reaches:"
+haxe.codestyle.wraprules.chain.item.length:
+    text: "... one operand per line when an operand reaches:"
+haxe.codestyle.wraprules.chain.item.count:
+    text: "One operand per line from this many operands:"
+haxe.codestyle.wraprules.chain.total.length:
+    text: "... unless they total at most:"
+haxe.codestyle.wraprules.multi.var.title:
+    text: "Multiple Variables in One ''var''"
+haxe.codestyle.wraprules.multi.var.split.width:
+    text: "One per line when the line reaches:"
+haxe.codestyle.wraprules.multi.var.fill.item:
+    text: "... unless a declarator is at most:"
+haxe.codestyle.wraprules.array.title:
+    text: "Array Literals"
+haxe.codestyle.wraprules.array.keep.total:
+    text: "Keep on one line when the items total at most:"
+haxe.codestyle.wraprules.array.chop.item.length:
+    text: "One item per line when an item reaches:"
+haxe.codestyle.wraprules.array.chop.item.count:
+    text: "One item per line from this many items:"
+haxe.codestyle.wraprules.array.fill.equal.item.length:
+    text: "Fill the line after a leading break when all items share one length of at most:"
+haxe.codestyle.wraprules.array.fill.equal.item.count:
+    text: "... and there are at least this many items:"
+haxe.codestyle.wraprules.array.fill.item.length:
+    text: "Fill the line after a leading break when every item is at most:"
+haxe.codestyle.wraprules.array.fill.item.count:
+    text: "... and there are at least this many items:"
+haxe.codestyle.wraprules.map.title:
+    text: "Map Literals"
+haxe.codestyle.wraprules.object.title:
+    text: "Object Literals"
+haxe.codestyle.wraprules.object.keep.item.count:
+    text: "Keep on one line up to this many fields when the line fits:"
+haxe.codestyle.wraprules.object.chop.item.length:
+    text: "One field per line when a field reaches:"
+haxe.codestyle.wraprules.object.chop.total.length:
+    text: "One field per line when the fields total at least:"
+haxe.codestyle.wraprules.object.chop.item.count:
+    text: "One field per line from this many fields:"
+haxe.codestyle.imports.tab.title:
+    text: "Imports"
+haxe.codestyle.imports.grouping.title:
+    text: "Import Grouping"
+haxe.codestyle.imports.grouping.blanks:
+    text: "Blank lines between import groups (0 = no grouping):"
+haxe.codestyle.imports.grouping.depth:
+    text: "Group by first package segments:"
+haxe.codestyle.imports.keep.title:
+    text: "Keep Maximum Blank Lines"
+haxe.codestyle.imports.keep.between:
+    text: "Between imports:"
+haxe.codestyle.cc.tab.title:
+    text: "Conditional Compilation"
+haxe.codestyle.cc.inactive.title:
+    text: "Inactive Branches"
+haxe.codestyle.cc.format.inactive:
+    text: "Format inactive branches"
+haxe.codestyle.cc.align.inactive:
+    text: "Align unformatted branches to their directives"
+hxformat.modifier.name:
+    text: "hxformat.json"
+hxformat.panel.tab.title:
+    text: "hxformat"
+hxformat.panel.use.project.config:
+    text: "Use the project''s hxformat.json when present"
+hxformat.panel.description:
+    text: "<html>A file with an hxformat.json (haxe-formatter / vshaxe config) in its folder or above<br>is formatted by that config instead of this scheme''s Haxe settings. As with the<br>command-line formatter, the nearest config wins. No scheme is created or changed;<br>turn this off to always use the scheme''s own settings.</html>"
+hxformat.schema.name:
+    text: "hxformat.json (haxe-formatter)"
+hxformat.status.bar.text:
+    text: "hxformat"
+hxformat.status.bar.tooltip:
+    text: "Formatting rules from {0}"
+hxformat.status.bar.open.config:
+    text: "Open hxformat.json"
+hxformat.status.bar.disable:
+    text: "Disable hxformat.json overrides"
+hxformat.import.complete:
+    text: "All hxformat.json settings were imported."
+hxformat.import.partial:
+    text: "{0} setting(s) could not be imported: {1}"
+hxformat.import.parse.error:
+    text: "Cannot read hxformat.json: {0}"
+hxformat.unsupported.no.wrap.target:
+    text: "{0} (no matching wrap setting)"
+hxformat.unsupported.multi.var:
+    text: "wrapping.multiVar (only the line-length split is reproduced)"
+hxformat.unsupported.rules:
+    text: "{0}.rules (rule engine approximated by one policy)"
+hxformat.unsupported.array.rules:
+    text: "{0}.rules (a rule shape without a threshold is not reproduced)"
+hxformat.unsupported.string.interpolation:
+    text: "whitespace.formatStringInterpolation=false (interpolations always format)"
+hxformat.unsupported.sharp.parens:
+    text: "{0} (#if condition spacing is not configurable)"
+hxformat.unsupported.member.blanks:
+    text: "{0} (all type kinds share one set of member blank lines)"
+hxformat.unsupported.indent.character:
+    text: "indentation.character=\"{0}\" (only \"tab\" or a run of spaces is reproduced)"

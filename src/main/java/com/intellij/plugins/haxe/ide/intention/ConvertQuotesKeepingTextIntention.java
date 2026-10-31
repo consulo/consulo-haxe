@@ -9,6 +9,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.fixer.HaxeSurroundFixer;
 import consulo.language.psi.PsiFile;
 import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
 
 /**
  * The second choice on a double-quoted string holding a {@code $}: single quotes
@@ -17,14 +18,14 @@ import consulo.language.util.IncorrectOperationException;
  */
 public class ConvertQuotesKeepingTextIntention extends BaseIntentionAction {
 
-  @Override
+
   public String getFamilyName() {
     return HaxeBundle.message("haxe.intention.convert.quotes.family");
   }
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.quickfix.convert.to.single.quotes.keep.text");
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.quickfix.convert.to.single.quotes.keep.text");
   }
 
   @Override

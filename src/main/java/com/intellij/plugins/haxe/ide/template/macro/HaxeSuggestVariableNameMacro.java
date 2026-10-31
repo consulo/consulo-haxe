@@ -22,19 +22,20 @@ import consulo.language.editor.template.ExpressionContext;
 import consulo.language.editor.template.macro.Macro;
 import consulo.language.editor.template.Result;
 import com.intellij.plugins.haxe.HaxeBundle;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeSuggestVariableNameMacro extends Macro {
   @Override
-  public String getName() {
-    return "haxeSuggestVariableName";
+  public LocalizeValue getName() {
+    return LocalizeValue.of("haxeSuggestVariableName");
   }
 
   @Override
-  public String getPresentableName() {
-    return HaxeBundle.message("macro.haxe.variable.name");
+  public LocalizeValue getPresentableName() {
+    return HaxeBundle.messageValue("macro.haxe.variable.name");
   }
 
   @Override

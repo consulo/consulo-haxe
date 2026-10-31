@@ -1,0 +1,62 @@
+interface.has.been.successfully.created:
+    text: "Interface {0} has been successfully created"
+class.has.been.successfully.created:
+    text: "Class {0} has been successfully created"
+use.super.references.prompt:
+    text: "At this stage {0} can analyze usages of {1} \nand replace them with usages of {2} where possible.\nDo you want to proceed?"
+analyze.and.replace.usages:
+    text: "Analyze and Replace Usages"
+0.already.contains.field.1:
+    text: "{0} already contains field {1}"
+0.already.contains.inner.class.named.1:
+    text: "{0} already contains inner class named {1}"
+extractSuperInterface.doc:
+    text: "Doc"
+extract.subclass.command:
+    text: "Extract Subclass"
+extractSuper.rename.original.class.to:
+    text: "&Rename original class to:"
+doc.for.abstracts:
+    text: "Doc for Abstracts"
+superclass.cannot.be.extracted.from.an.enum:
+    text: "Superclass cannot be extracted from enum"
+functional.interface.broken:
+    text: "Functional expression demands functional interface to have exact one method"
+0.is.not.static.it.cannot.be.moved.to.the.interface:
+    text: "{0} is not static. It cannot be moved to the interface"
+0.is.not.initialized.in.declaration.such.fields.are.not.allowed.in.interfaces:
+    text: "{0} is not initialized in declaration. Such fields are not allowed in interfaces."
+interface.0.does.not.have.inheritors:
+    text: "Interface {0} does not have inheritors"
+class.0.already.exists:
+    text: "Class {0} already exists"
+method.0.already.exists:
+    text: "Method {0} already exists"
+field.0.already.exists:
+    text: "Field {0} already exists"
+also.rename.module.title:
+    text: "Rename Module?"
+also.rename.module.message:
+    text: "\"This class has the same name as the module that contains it, do you want to also rename the module\","
+also.rename.class.title:
+    text: "Rename Class?"
+also.rename.class.message:
+    text: "\"This {0} has the same name as one of its classes, do you want to also rename the class\","
+rename.accessors.of.property.found:
+    text: "Accessors of {0} found"
+rename.property.of.accessor.found:
+    text: "Property {0} found"
+rename.property.only:
+    text: "Rename property only"
+rename.accessor.only:
+    text: "Rename method only"
+rename.property.and.accessors:
+    text: "Rename property and accessors"
+rename.property.accessors.option:
+    text: "Rename property accessors"
+rename.property.accessors.title:
+    text: "Rename Property Accessors"
+rename.property.accessors.description:
+    text: "Rename the property and its accessors to:"
+rename.property.accessors.entity:
+    text: "Member"

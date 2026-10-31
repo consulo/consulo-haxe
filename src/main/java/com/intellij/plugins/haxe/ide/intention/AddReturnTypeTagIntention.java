@@ -19,6 +19,7 @@ import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.util.HaxeElementGenerator.createTypeTag;
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.findParentOfTypeButStopIfTypeIs;
+import consulo.localize.LocalizeValue;
 
 public class AddReturnTypeTagIntention extends BaseIntentionAction {
 
@@ -26,14 +27,10 @@ public class AddReturnTypeTagIntention extends BaseIntentionAction {
   public AddReturnTypeTagIntention() {
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.quickfix.add.return.type");
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.quickfix.add.return.type");
   }
 
   @Override

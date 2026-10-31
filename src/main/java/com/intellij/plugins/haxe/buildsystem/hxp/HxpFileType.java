@@ -10,6 +10,7 @@ import org.jspecify.annotations.NonNull;
 import javax.swing.*;
 import java.nio.charset.StandardCharsets;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 /**
  * HXP project scripts (lime/hxp build files). The content IS Haxe source (a
@@ -28,20 +29,20 @@ public final class HxpFileType extends LanguageFileType {
   }
 
   @Override
-  public String getName() {
-    return "HXP";
+  public LocalizeValue getName() {
+    return LocalizeValue.of("HXP");
   }
 
   @Override
-  public String getDescription() {
-    return HaxeBundle.message("hxp.file.type.description");
+  public LocalizeValue getDescription() {
+    return HaxeBundle.messageValue("hxp.file.type.description");
   }
 
   // LanguageFileType defaults to the LANGUAGE's display name ("Haxe"), which
   // collides with HaxeFileType - the platform requires unique display names
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("hxp.file.type.display.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("hxp.file.type.display.name");
   }
 
   @Override

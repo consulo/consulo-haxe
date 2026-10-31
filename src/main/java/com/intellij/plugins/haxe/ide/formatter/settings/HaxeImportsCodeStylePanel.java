@@ -9,6 +9,7 @@ import org.intellij.lang.annotations.Language;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.JPanel;
+import consulo.localize.LocalizeValue;
 
 /**
  * The Imports tab of the Haxe code style: import grouping and the blank-line
@@ -37,8 +38,8 @@ public class HaxeImportsCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  protected String getTabTitle() {
-    return HaxeCodeStyleBundle.message("haxe.codestyle.imports.tab.title");
+  public LocalizeValue getTabTitle() {
+    return HaxeCodeStyleBundle.messageValue("haxe.codestyle.imports.tab.title");
   }
 
   @Override

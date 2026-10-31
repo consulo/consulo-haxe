@@ -32,6 +32,7 @@ import consulo.language.util.IncorrectOperationException;
 import java.util.ArrayList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
+import consulo.localize.LocalizeValue;
 
 /**
  * Toggles a conditional-compilation flag by editing the IDE overrides of the
@@ -54,15 +55,15 @@ public class HaxeDefineIntention implements IntentionAction {
   }
 
   @Override
-  public String getText() {
+  public LocalizeValue getText() {
     if (buildFileName == null) {
-      return HaxeBundle.message(isDefined ? "haxe.intention.undefine" : "haxe.intention.define", myWord);
+      return HaxeBundle.messageValue(isDefined ? "haxe.intention.undefine" : "haxe.intention.define", myWord);
     }
     String key = isDefined ? "haxe.intention.undefine.for.build" : "haxe.intention.define.for.build";
-    return HaxeBundle.message(key, myWord, buildFileName);
+    return HaxeBundle.messageValue(key, myWord, buildFileName);
   }
 
-  @Override
+
   public String getFamilyName() {
     return HaxeBundle.message("quick.fixes.family");
   }

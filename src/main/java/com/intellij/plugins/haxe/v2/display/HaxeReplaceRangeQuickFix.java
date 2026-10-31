@@ -12,6 +12,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.util.IncorrectOperationException;
 import org.jspecify.annotations.Nullable;
+import consulo.localize.LocalizeValue;
 
 /**
  * Replaces a range a compiler diagnostic points at with new text, or removes
@@ -41,16 +42,16 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
   }
 
   @Override
-  public String getText() {
-    return text;
+  public LocalizeValue getText() {
+    return LocalizeValue.of(text);
   }
 
   @Override
-  public String getName() {
-    return text;
+  public LocalizeValue getName() {
+    return LocalizeValue.of(text);
   }
 
-  @Override
+
   public String getFamilyName() {
     return HaxeBundle.message("haxe.diagnostics.fix.family");
   }

@@ -31,6 +31,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import consulo.localize.LocalizeValue;
 
 /// A define whose name carries a dash: the compiler registers `-D my-flag` (or
 /// `<haxedef name="my-flag"/>`) under `my_flag`, so only that spelling works in
@@ -106,11 +107,11 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
     }
 
     @Override
-    public String getName() {
-      return HaxeBundle.message("haxe.inspections.dashed.define.fix", compilerName);
+    public LocalizeValue getName() {
+      return HaxeBundle.messageValue("haxe.inspections.dashed.define.fix", compilerName);
     }
 
-    @Override
+
     public String getFamilyName() {
       return HaxeBundle.message("haxe.inspections.dashed.define.fix.family");
     }

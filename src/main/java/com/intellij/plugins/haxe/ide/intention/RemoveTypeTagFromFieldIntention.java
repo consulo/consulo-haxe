@@ -14,17 +14,14 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 public class RemoveTypeTagFromFieldIntention extends BaseIntentionAction {
 
 
   @Override
-  public String getFamilyName() {
-    return getText();
-  }
-  @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.quickfix.remove.type.tag");
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.quickfix.remove.type.tag");
   }
 
   @Override

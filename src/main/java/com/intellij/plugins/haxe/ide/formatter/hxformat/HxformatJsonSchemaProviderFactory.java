@@ -11,6 +11,7 @@ import com.jetbrains.jsonSchema.impl.JsonSchemaVersion;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 /**
  * Completion and validation for hxformat.json (the haxe-formatter /
@@ -33,8 +34,8 @@ public class HxformatJsonSchemaProviderFactory implements JsonSchemaProviderFact
     }
 
     @Override
-    public String getName() {
-      return HaxeCodeStyleBundle.message("hxformat.schema.name");
+    public LocalizeValue getName() {
+      return HaxeCodeStyleBundle.messageValue("hxformat.schema.name");
     }
 
     @Override

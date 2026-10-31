@@ -29,6 +29,7 @@ import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
 import org.jspecify.annotations.Nullable;
+import consulo.localize.LocalizeValue;
 
 /**
  * Switches a string literal between single and double quotes. One instance
@@ -44,8 +45,8 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
   }
 
   @Override
-  public String getFamilyName() {
-    return HaxeBundle.message("haxe.intention.convert.quotes.family");
+  public LocalizeValue getName() {
+    return HaxeBundle.messageValue("haxe.intention.convert.quotes.family");
   }
 
   @Override

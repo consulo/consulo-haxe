@@ -36,18 +36,19 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 /**
  * Created by Usievaład Čorny on 04.04.2016.
  **/
 public class HaxeDeprecatedInspection extends LocalInspectionTool {
-  public String getGroupDisplayName() {
-    return HaxeBundle.message("inspections.group.name");
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.name");
   }
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.inspection.deprecated.symbol");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspection.deprecated.symbol");
   }
 
   @Override

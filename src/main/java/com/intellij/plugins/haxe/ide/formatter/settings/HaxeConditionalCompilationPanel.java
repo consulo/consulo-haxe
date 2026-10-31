@@ -9,6 +9,7 @@ import org.intellij.lang.annotations.Language;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.JPanel;
+import consulo.localize.LocalizeValue;
 
 /**
  * The Conditional Compilation tab of the Haxe code style: how INACTIVE
@@ -36,8 +37,8 @@ public class HaxeConditionalCompilationPanel extends HaxeOptionsPreviewPanelBase
   }
 
   @Override
-  protected String getTabTitle() {
-    return HaxeCodeStyleBundle.message("haxe.codestyle.cc.tab.title");
+  public LocalizeValue getTabTitle() {
+    return HaxeCodeStyleBundle.messageValue("haxe.codestyle.cc.tab.title");
   }
 
   @Override

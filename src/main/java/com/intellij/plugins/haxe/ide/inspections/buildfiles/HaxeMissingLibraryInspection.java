@@ -29,6 +29,7 @@ import consulo.util.collection.ContainerUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
+import consulo.localize.LocalizeValue;
 
 /// A `-lib` line or `<haxelib name>` naming a library haxelib has not
 /// installed, or not in the pinned version. It reads the installed picture
@@ -130,11 +131,11 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
     }
 
     @Override
-    public String getName() {
-      return HaxeBundle.message("haxe.inspections.missing.library.fix", name);
+    public LocalizeValue getName() {
+      return HaxeBundle.messageValue("haxe.inspections.missing.library.fix", name);
     }
 
-    @Override
+
     public String getFamilyName() {
       return HaxeBundle.message("haxe.inspections.missing.library.fix.family");
     }

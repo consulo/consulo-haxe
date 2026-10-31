@@ -44,6 +44,7 @@ import java.util.Objects;
 
 import static com.intellij.plugins.haxe.ide.inspections.resolve.HaxeUnresolvedSymbolQuickFixes.*;
 import static com.intellij.plugins.haxe.ide.inspections.intentions.HaxeUnresolvedSymbolIntentionBase.guessElementType;
+import consulo.localize.LocalizeValue;
 
 /**
  * Created by fedorkorotkov.
@@ -52,8 +53,8 @@ public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
 
   /** Doubles as the problem message on the descriptors below. */
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.inspection.unresolved.symbol");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspection.unresolved.symbol");
   }
 
   @Nullable

@@ -10,6 +10,7 @@ import consulo.ui.util.FormBuilder;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.localize.LocalizeValue;
 
 /**
  * Settings | Languages & Frameworks | Haxe | Conditional Compilation:
@@ -21,8 +22,8 @@ public class HaxeConditionalCompilationSettingsConfigurable implements Configura
     new JBIntSpinner(new HaxeConditionalCompilationSettings.State().dimIntensityPercent, 0, 100);
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.settings.cc.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.settings.cc.name");
   }
 
   @Override

@@ -39,6 +39,7 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 public class HaxeSdkType extends SdkType {
 
@@ -56,8 +57,8 @@ public class HaxeSdkType extends SdkType {
   }
 
   @Override
-  public String getPresentableName() {
-    return HaxeBundle.message("haxe.sdk.name.presentable");
+  public LocalizeValue getPresentableName() {
+    return HaxeBundle.messageValue("haxe.sdk.name.presentable");
   }
 
   @Override

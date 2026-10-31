@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.*;
 import java.util.Map;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 public class HXMLColorSettingsPage implements ColorSettingsPage {
   private static final AttributesDescriptor[] DESCRIPTORS = new AttributesDescriptor[]{
@@ -83,7 +84,7 @@ public class HXMLColorSettingsPage implements ColorSettingsPage {
   }
 
   @Override
-  public String getDisplayName() {
-    return "HXML";
+  public LocalizeValue getDisplayName() {
+    return LocalizeValue.of("HXML");
   }
 }

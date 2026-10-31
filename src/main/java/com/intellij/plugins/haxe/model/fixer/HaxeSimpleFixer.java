@@ -4,6 +4,7 @@ import consulo.language.editor.intention.IntentionAction;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import consulo.language.psi.PsiFile;
+import consulo.localize.LocalizeValue;
 
 abstract public class HaxeSimpleFixer implements IntentionAction {
 
@@ -14,11 +15,11 @@ abstract public class HaxeSimpleFixer implements IntentionAction {
   }
 
   @Override
-  public String getText() {
-    return this.text;
+  public LocalizeValue getText() {
+    return LocalizeValue.of(this.text);
   }
 
-  @Override
+
   public String getFamilyName() {
     return "semantic";
   }

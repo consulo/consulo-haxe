@@ -12,6 +12,7 @@ import consulo.ui.util.FormBuilder;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.localize.LocalizeValue;
 
 /**
  * Settings | Languages & Frameworks | Haxe | Documentation: the doc comment
@@ -29,8 +30,8 @@ public class HaxeDocSettingsConfigurable implements Configurable {
     new JBCheckBox(HaxeBundle.message("haxe.settings.docs.enter.keeps.indentation"));
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.settings.docs.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.settings.docs.name");
   }
 
   @Override

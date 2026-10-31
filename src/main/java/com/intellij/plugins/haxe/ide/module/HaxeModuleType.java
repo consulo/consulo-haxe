@@ -24,6 +24,7 @@ import com.intellij.plugins.haxe.v2.wizard.HaxeModuleBuilder;
 
 import javax.swing.*;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 /**
  * The legacy HAXE_MODULE type, kept registered so old projects still open.
@@ -42,13 +43,13 @@ public class HaxeModuleType extends ModuleType<HaxeModuleBuilder> {
   }
 
   @Override
-  public String getName() {
-    return HaxeBundle.message("haxe.module.type.name");
+  public LocalizeValue getName() {
+    return HaxeBundle.messageValue("haxe.module.type.name");
   }
 
   @Override
-  public String getDescription() {
-    return HaxeBundle.message("haxe.module.type.description");
+  public LocalizeValue getDescription() {
+    return HaxeBundle.messageValue("haxe.module.type.description");
   }
 
   @Override

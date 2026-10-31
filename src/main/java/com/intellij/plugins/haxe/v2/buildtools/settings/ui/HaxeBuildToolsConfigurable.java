@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import consulo.disposer.Disposer;
+import consulo.localize.LocalizeValue;
 
 /**
  * Settings page under Build, Execution, Deployment | Build Tools | Haxe.
@@ -53,8 +54,8 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
   }
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.build.tools.configurable.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.build.tools.configurable.name");
   }
 
   @Override

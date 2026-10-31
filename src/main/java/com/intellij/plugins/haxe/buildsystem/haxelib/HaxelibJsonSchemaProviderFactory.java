@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.net.URL;
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 public class HaxelibJsonSchemaProviderFactory implements JsonSchemaProviderFactory {
 
@@ -28,8 +29,8 @@ public class HaxelibJsonSchemaProviderFactory implements JsonSchemaProviderFacto
     }
 
     @Override
-    public String getName() {
-      return HaxeBundle.message("haxelib.project.file.name");
+    public LocalizeValue getName() {
+      return HaxeBundle.messageValue("haxelib.project.file.name");
     }
 
     @Override

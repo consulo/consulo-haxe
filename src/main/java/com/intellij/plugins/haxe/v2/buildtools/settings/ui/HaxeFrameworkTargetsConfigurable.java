@@ -30,6 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
+import consulo.localize.LocalizeValue;
 
 /**
  * One framework's target table (Settings | Haxe | Frameworks | Lime/OpenFL/NME):
@@ -61,8 +62,8 @@ public abstract class HaxeFrameworkTargetsConfigurable implements SearchableConf
   }
 
   @Override
-  public String getDisplayName() {
-    return displayName;
+  public LocalizeValue getDisplayName() {
+    return LocalizeValue.of(displayName);
   }
 
   @Override

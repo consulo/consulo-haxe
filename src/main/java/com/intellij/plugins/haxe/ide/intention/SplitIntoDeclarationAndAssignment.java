@@ -32,20 +32,17 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 /**
  * Created by as3boyan on 13.11.14.
  */
 public class SplitIntoDeclarationAndAssignment implements IntentionAction {
   @Override
-  public String getText() {
-    return "Split into declaration and assignment";
+  public LocalizeValue getText() {
+    return LocalizeValue.of("Split into declaration and assignment");
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
   public boolean isAvailable(Project project, Editor editor, PsiFile file) {

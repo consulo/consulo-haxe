@@ -15,6 +15,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
 
 import java.util.regex.Pattern;
+import consulo.localize.LocalizeValue;
 
 /**
  * Imports the type the compiler suggested for an unresolved identifier,
@@ -30,16 +31,16 @@ final class HaxeCompilerImportQuickFix implements IntentionAction, LocalQuickFix
   }
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.diagnostics.fix.import", qualifiedName);
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.diagnostics.fix.import", qualifiedName);
   }
 
   @Override
-  public String getName() {
-    return getText();
+  public LocalizeValue getName() {
+    return LocalizeValue.of(getText());
   }
 
-  @Override
+
   public String getFamilyName() {
     return HaxeBundle.message("haxe.diagnostics.fix.family");
   }

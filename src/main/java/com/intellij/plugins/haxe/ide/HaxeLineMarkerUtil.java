@@ -18,6 +18,7 @@ import javax.swing.*;
 import java.util.List;
 import java.util.function.Supplier;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 
 public class HaxeLineMarkerUtil {
@@ -64,8 +65,8 @@ public class HaxeLineMarkerUtil {
             HaxeLineMarkerMemberNavigator haxeLineMarkerMemberNavigator = new HaxeLineMarkerMemberNavigator(HaxeComponentType.METHOD, methodName, true, false, !overrides && !fromAbstract) {
 
                 @Override
-                protected String getTabTitle() {
-                    return DaemonBundle.message("navigation.findUsages.title.super.method", componentName);
+                public LocalizeValue getTabTitle() {
+                    return LocalizeValue.of(DaemonBundle.message("navigation.findUsages.title.super.method", componentName));
                 }
 
                 @Override
@@ -124,8 +125,8 @@ public class HaxeLineMarkerUtil {
             HaxeLineMarkerMemberNavigator haxeLineMarkerMemberNavigator = new HaxeLineMarkerMemberNavigator(HaxeComponentType.METHOD, methodName, false, true, isInterface) {
 
                 @Override
-                protected String getTabTitle() {
-                    return HaxeBundle.message("haxe.line.marker.implementations.of", componentName);
+                public LocalizeValue getTabTitle() {
+                    return HaxeBundle.messageValue("haxe.line.marker.implementations.of", componentName);
                 }
 
                 @Override
@@ -168,8 +169,8 @@ public class HaxeLineMarkerUtil {
         HaxeLineMarkerTypeNavigator lineMarkerTypeNavigator = new HaxeLineMarkerTypeNavigator(HaxeComponentType.CLASS, declarationName, true, false, false) {
 
             @Override
-            protected String getTabTitle() {
-                return HaxeBundle.message("haxe.line.marker.subclasses.of", componentName);
+            public LocalizeValue getTabTitle() {
+                return HaxeBundle.messageValue("haxe.line.marker.subclasses.of", componentName);
             }
 
             @Override
@@ -209,8 +210,8 @@ public class HaxeLineMarkerUtil {
         HaxeLineMarkerTypeNavigator lineMarkerTypeNavigator = new HaxeLineMarkerTypeNavigator(HaxeComponentType.CLASS, declarationName, searchSuper, !searchSuper, true) {
 
             @Override
-            protected String getTabTitle() {
-                return HaxeBundle.message("haxe.line.marker.subclasses.of", componentName);
+            public LocalizeValue getTabTitle() {
+                return HaxeBundle.messageValue("haxe.line.marker.subclasses.of", componentName);
             }
 
             @Override

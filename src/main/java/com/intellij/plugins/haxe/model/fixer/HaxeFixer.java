@@ -26,6 +26,7 @@ import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import consulo.language.psi.PsiFile;
 import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
 
 /**
  * Both an intention (annotator path) and a local quick fix (inspection path):
@@ -60,11 +61,11 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
   }
 
   @Override
-  public String getText() {
-    return this.text;
+  public LocalizeValue getText() {
+    return LocalizeValue.of(this.text);
   }
 
-  @Override
+
   public String getFamilyName() {
     return "semantic";
   }
@@ -85,8 +86,8 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
   }
 
   @Override
-  public String getName() {
-    return getText();
+  public LocalizeValue getName() {
+    return LocalizeValue.of(getText());
   }
 
   @Override

@@ -1,35 +1,39 @@
+/*
+ * Copyright 2013-2026 consulo.io
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.intellij.plugins.haxe;
 
-import consulo.component.util.localize.AbstractBundle;
-import com.intellij.DynamicBundle;
+import consulo.localize.LocalizeKey;
+import consulo.localize.LocalizeValue;
 
-import java.lang.ref.Reference;
-import java.lang.ref.SoftReference;
-import java.util.ResourceBundle;
+/**
+ * Consulo: messages live in LOCALIZE-LIB ({@code consulo.haxe.HaxeCodeStyleBundleLocalize.yaml}, converted from
+ * upstream's {@code messages/HaxeCodeStyleBundle.properties}); keys are looked up dynamically so upstream call sites stay as they are.
+ */
+public final class HaxeCodeStyleBundle {
+  public static final String ID = "consulo.haxe.HaxeCodeStyleBundleLocalize";
 
-/** Code style and formatting settings UI: tab titles, option labels, hxformat.json integration. */
-public class HaxeCodeStyleBundle extends DynamicBundle {
-  private static Reference<ResourceBundle> ourBundle;
-
-  private static final String BUNDLE = "messages.HaxeCodeStyleBundle";
-
-  public HaxeCodeStyleBundle() {
-    super(BUNDLE);
+  private HaxeCodeStyleBundle() {
   }
 
   public static String message(String key, Object... params) {
-    return AbstractBundle.message(getBundle(), key, params);
+    return messageValue(key, params).get();
   }
 
-  private static ResourceBundle getBundle() {
-    ResourceBundle bundle = null;
-
-    if (ourBundle != null) bundle = ourBundle.get();
-
-    if (bundle == null) {
-      bundle = ResourceBundle.getBundle(BUNDLE);
-      ourBundle = new SoftReference<>(bundle);
-    }
-    return bundle;
+  public static LocalizeValue messageValue(String key, Object... params) {
+    // Consulo: localize keys must be valid identifiers - "-" is stored as "_"
+    return LocalizeKey.of(ID, key.replace('-', '_')).getValue(params);
   }
 }

@@ -10,6 +10,7 @@ import consulo.ui.ex.awt.UIUtil;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.JPanel;
+import consulo.localize.LocalizeValue;
 
 /**
  * The hxformat tab: whether a project's own hxformat.json overrides the
@@ -34,8 +35,8 @@ public class HxformatCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  protected String getTabTitle() {
-    return HaxeCodeStyleBundle.message("hxformat.panel.tab.title");
+  public LocalizeValue getTabTitle() {
+    return HaxeCodeStyleBundle.messageValue("hxformat.panel.tab.title");
   }
 
   @Override

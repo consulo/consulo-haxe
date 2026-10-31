@@ -32,6 +32,7 @@ import java.util.Map;
 
 import static com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors.*;
 import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 
 /**
  * Color Settings page for Haxe: Settings->Editor->Color Scheme->Haxe
@@ -115,8 +116,8 @@ public class HaxeColorSettingsPage implements ColorSettingsPage {
   }
 
   @Override
-  public String getDisplayName() {
-    return HaxeBundle.message("haxe.title");
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.title");
   }
 
   @Override

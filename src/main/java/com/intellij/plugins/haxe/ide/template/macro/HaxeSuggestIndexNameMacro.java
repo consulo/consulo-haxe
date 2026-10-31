@@ -31,19 +31,20 @@ import consulo.util.collection.ContainerUtil;
 
 import java.util.HashSet;
 import java.util.Set;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeSuggestIndexNameMacro extends Macro {
   @Override
-  public String getName() {
-    return "haxeSuggestIndexName";
+  public LocalizeValue getName() {
+    return LocalizeValue.of("haxeSuggestIndexName");
   }
 
   @Override
-  public String getPresentableName() {
-    return HaxeBundle.message("macro.haxe.index.name");
+  public LocalizeValue getPresentableName() {
+    return HaxeBundle.messageValue("macro.haxe.index.name");
   }
 
   @Override

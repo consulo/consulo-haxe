@@ -30,6 +30,7 @@ import consulo.language.psi.PsiParserFacade;
 import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 public class CreateGetterSetterQuickfix extends BaseIntentionAction {
   private final HaxeModuleModel moduleModel;
@@ -52,14 +53,10 @@ public class CreateGetterSetterQuickfix extends BaseIntentionAction {
   }
 
   @Override
-  public String getText() {
-    return generateGetter ? "Generate getter" : "Generate setter";
+  public LocalizeValue getText() {
+    return LocalizeValue.of(generateGetter ? "Generate getter" : "Generate setter");
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
   public boolean isAvailable(Project project, Editor editor, PsiFile file) {

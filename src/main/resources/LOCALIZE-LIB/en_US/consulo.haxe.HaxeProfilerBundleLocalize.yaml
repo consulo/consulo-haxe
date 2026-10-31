@@ -1,0 +1,202 @@
+haxe.profiler.hl.snapshot.name:
+    text: "HashLink Profiler Snapshot"
+haxe.profiler.hxcpp.snapshot.name:
+    text: "hxcpp Profiler Report"
+haxe.profiler.hxt.snapshot.name:
+    text: "Haxe Telemetry Session"
+haxe.profiler.js.snapshot.name:
+    text: "V8 CPU Profile"
+haxe.profiler.parse.failed:
+    text: "Could not read the profiler snapshot: {0}"
+haxe.profiler.notification.group:
+    text: "Haxe Profiler"
+haxe.profiler.hl.configuration.name:
+    text: "HashLink Profiler"
+haxe.profiler.hxcpp.configuration.name:
+    text: "hxcpp Profiler"
+haxe.profiler.settings.group:
+    text: "Haxe"
+haxe.profiler.configurable.name:
+    text: "Haxe Profiler"
+haxe.profiler.samples.label:
+    text: "Samples per second:"
+haxe.profiler.hxcpp.settings.fixed.rate:
+    text: "The hxcpp sampler ticks at a fixed 1 ms; the report is written when the program exits."
+haxe.profiler.attach.unsupported:
+    text: "The profiler starts with the process; attaching to a running one is not supported."
+haxe.profiler.hxcpp.dump.missing:
+    text: "No profiler report was written (exit code {0}). The injected profiler writes it when the program returns from main - stopping the process from the IDE discards the data."
+haxe.profiler.telemetry.none:
+    text: "No telemetry arrived from the profiled process - it may have crashed before connecting, or the build lacks HXCPP_TELEMETRY."
+haxe.profiler.flash.configuration.name:
+    text: "Flash Profiler"
+haxe.profiler.flash.settings.note:
+    text: "The runtime streams its own telemetry (frames, render time, ~1 ms call stacks, memory, GC) to the IDE while the program runs."
+haxe.profiler.flash.none:
+    text: "No profiling data arrived - telemetry needs swf-version 17+ and a runtime with telemetry support (Flash Player / AIR 3.4+)."
+haxe.profiler.js.configuration.name:
+    text: "JavaScript Profiler"
+haxe.profiler.js.interval.label:
+    text: "Sampling interval (µs):"
+haxe.profiler.js.settings.note:
+    text: "V8''''s sampling profiler over the DevTools protocol; the profile is collected while the program runs. Chromium-family browsers only."
+haxe.profiler.js.none:
+    text: "No profiling data arrived - the profiler could not attach to the browser before the run ended."
+haxe.profiler.hxcpp.tracy.configuration.name:
+    text: "hxcpp Tracy"
+haxe.profiler.hxcpp.tracy.settings.note:
+    text: "Tracy instrumentation records exact enter/exit times for every haxe call (haxe 5 / hxcpp with HXCPP_TRACY). The capture shows while the program runs and is finalised when it exits."
+haxe.profiler.compression.label:
+    text: "Compression level (0-9):"
+haxe.profiler.compression.note:
+    text: "How tightly the session file is packed after the capture ends. 6 balances size and speed; 0 stores uncompressed; 9 packs slightly tighter but takes far longer."
+haxe.profiler.tracy.captured:
+    text: "Tracy session captured: {0} ({1} zones, protocol {2})"
+haxe.profiler.tracy.none:
+    text: "No Tracy connection was established - the build may lack HXCPP_TRACY, or the process ended before the profiler attached."
+haxe.profiler.tracy.capture.failed:
+    text: "The Tracy capture failed: {0}"
+haxe.profiler.tracy.capture.memory:
+    text: "Capture memory allocations (adds runtime overhead)"
+haxe.profiler.tracy.capture.memory.note:
+    text: "Not compatible with builds that define HXCPP_GC_GENERATIONAL or HXCPP_GC_MOVING; turn it off for those."
+haxe.profiler.tracy.collect.process.cpu:
+    text: "Collect process CPU (starts the program elevated; Windows and Linux)"
+haxe.profiler.tracy.elevation.unavailable:
+    text: "Elevated launch is not available in this IDE. Disable \"Collect process CPU\" in the hxcpp Tracy profiler settings."
+haxe.profiler.tracy.protocol.label:
+    text: "Tracy protocol:"
+haxe.profiler.tracy.protocol.auto:
+    text: "Detect (the client''''s broadcast, then probing)"
+haxe.profiler.tracy.protocol.version:
+    text: "{0} (Tracy {1})"
+haxe.profiler.tracy.protocol.note:
+    text: "hxcpp bundles one Tracy client per checkout; the receiver must speak its exact protocol version."
+haxe.profiler.tracy.protocol.unsupported:
+    text: "The program''s Tracy client refused every protocol version this plugin speaks ({0}). Its hxcpp bundles a Tracy release the plugin does not support yet."
+haxe.profiler.hints.hide:
+    text: "Hide Performance Hints"
+haxe.profiler.hints.show:
+    text: "Show Performance Hints"
+haxe.profiler.tree.name:
+    text: "CPU Time"
+haxe.profiler.tree.invocations:
+    text: "Invocations"
+haxe.profiler.tree.samples:
+    text: "Samples"
+haxe.profiler.metric.time.name:
+    text: "CPU Time"
+haxe.profiler.metric.time.column:
+    text: "Time"
+haxe.profiler.metric.invocations.name:
+    text: "Invocations"
+haxe.profiler.hints.tooltip.title:
+    text: "Total time spent at the line"
+haxe.profiler.hints.tooltip.detail:
+    text: "<b>{0}%</b> of all • total <b>{1}</b> • self <b>{2}</b>"
+haxe.profiler.hints.tooltip.of.method:
+    text: "<b>{0}%</b> of all • <b>{1}%</b> of {2}"
+haxe.profiler.callchart.tab:
+    text: "Haxe Profiler"
+haxe.profiler.callchart.samples:
+    text: "{0,choice,1#1 sample|1<{0} samples}"
+haxe.profiler.callchart.invocations:
+    text: "{0,choice,1#1 invocation|1<{0} invocations}"
+haxe.profiler.callchart.details.hint:
+    text: "Click a run to see its time range and call stack"
+haxe.profiler.callchart.range.count:
+    text: "Count: {0}"
+haxe.profiler.callchart.range.rate:
+    text: "Rate: {0}/s"
+haxe.profiler.callchart.range.fastest:
+    text: "Fastest: {0}"
+haxe.profiler.callchart.range.slowest:
+    text: "Slowest: {0}"
+haxe.profiler.callchart.range.min:
+    text: "Min: {0}"
+haxe.profiler.callchart.range.average:
+    text: "Average: {0}"
+haxe.profiler.callchart.range.max:
+    text: "Max: {0}"
+haxe.profiler.callchart.lane.gc:
+    text: "GC"
+haxe.profiler.callchart.lane.events:
+    text: "Events"
+haxe.profiler.callchart.lane.frames:
+    text: "Frames"
+haxe.profiler.callchart.lane.calls:
+    text: "Call chart"
+haxe.profiler.callchart.lane.memory:
+    text: "Memory"
+haxe.profiler.callchart.lane.cpu:
+    text: "CPU load"
+haxe.profiler.callchart.lane.gpu.memory:
+    text: "GPU memory"
+haxe.profiler.callchart.lane.gpu.load:
+    text: "GPU load"
+haxe.profiler.callchart.lane.peak:
+    text: "{0} — peak {1}"
+haxe.profiler.callchart.no.data:
+    text: "No data available"
+haxe.profiler.callchart.reset.layout:
+    text: "Reset to Default Layout"
+haxe.profiler.callchart.expand.all:
+    text: "Expand All Lanes"
+haxe.profiler.callchart.collapse.all:
+    text: "Collapse All Lanes"
+haxe.profiler.callchart.configure.view:
+    text: "Configure View"
+haxe.profiler.callchart.view.default:
+    text: "Default"
+haxe.profiler.callchart.open.settings:
+    text: "Profiler Settings"
+haxe.profiler.callchart.details.collapse:
+    text: "Collapse"
+haxe.profiler.callchart.details.expand:
+    text: "Expand"
+haxe.profiler.callchart.frame.other:
+    text: "other"
+haxe.profiler.callchart.category.script:
+    text: "Scripting"
+haxe.profiler.callchart.category.render:
+    text: "Rendering"
+haxe.profiler.callchart.category.gc:
+    text: "GC"
+haxe.profiler.callchart.category.idle:
+    text: "Idle"
+haxe.profiler.callchart.series.heap.used:
+    text: "Heap used"
+haxe.profiler.callchart.series.heap.reserved:
+    text: "Heap reserved"
+haxe.profiler.callchart.series.allocated:
+    text: "Allocated / frame"
+haxe.profiler.callchart.series.thread.activity:
+    text: "Thread activity"
+haxe.profiler.callchart.series.process.cpu:
+    text: "Process CPU"
+haxe.profiler.callchart.series.system.cpu:
+    text: "System CPU (all cores)"
+haxe.profiler.callchart.event.code:
+    text: "Event {0}"
+haxe.profiler.callchart.span.gc:
+    text: "Major GC collection (stop-the-world; the runtime does not record minor collections)"
+haxe.profiler.callchart.span.gc.frame:
+    text: "GC time within one frame (exact duration; the position is only frame-accurate)"
+haxe.profiler.callchart.span.gc.sweep:
+    text: "GC collection (window = the collector''''s free burst, not the whole pause)"
+haxe.profiler.callchart.gc.freed:
+    text: "Freed {0} in {1} objects"
+haxe.profiler.callchart.memory.since:
+    text: "Unchanged since {0}"
+haxe.profiler.callchart.span.frame:
+    text: "Frame {0}"
+haxe.profiler.callchart.zoom.in:
+    text: "Zoom In"
+haxe.profiler.callchart.zoom.out:
+    text: "Zoom Out"
+haxe.profiler.dump.written:
+    text: "Profiler snapshot written to {0}"
+haxe.profiler.dump.open:
+    text: "Open in Profiler"
+haxe.profiler.dump.missing:
+    text: "No profiler snapshot was written (exit code {0}). HashLink only dumps when the process exits cleanly or the application calls hl.Profile.event(Dump) — stopping the run from the IDE discards the data."

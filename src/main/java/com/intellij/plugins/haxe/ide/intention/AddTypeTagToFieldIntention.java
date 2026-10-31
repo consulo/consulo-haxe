@@ -24,20 +24,17 @@ import consulo.language.util.IncorrectOperationException;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.util.HaxeElementGenerator.createTypeTag;
+import consulo.localize.LocalizeValue;
 
 public class AddTypeTagToFieldIntention extends BaseIntentionAction {
 
   public AddTypeTagToFieldIntention() {
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.quickfix.add.type.tag");
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.quickfix.add.type.tag");
   }
 
   @Override

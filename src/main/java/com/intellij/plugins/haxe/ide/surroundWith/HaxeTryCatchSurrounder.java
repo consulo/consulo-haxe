@@ -28,6 +28,7 @@ import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import consulo.language.psi.PsiElement;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -50,7 +51,7 @@ public class HaxeTryCatchSurrounder extends HaxeManyStatementsSurrounder {
   }
 
   @Override
-  public String getTemplateDescription() {
-    return HaxeBundle.message("haxe.surrounder.try.catch");
+  public LocalizeValue getTemplateDescription() {
+    return HaxeBundle.messageValue("haxe.surrounder.try.catch");
   }
 }

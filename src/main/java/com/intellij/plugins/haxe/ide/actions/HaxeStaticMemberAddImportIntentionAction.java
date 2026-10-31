@@ -28,6 +28,7 @@ import consulo.language.psi.PsiUtilCore;
 import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 
 public class HaxeStaticMemberAddImportIntentionAction implements HintAction, QuestionAction, LocalQuickFix {
@@ -49,27 +50,23 @@ public class HaxeStaticMemberAddImportIntentionAction implements HintAction, Que
   }
 
   @Override
-  public String getText() {
+  public LocalizeValue getText() {
     if (candidates.size() > 1) {
       final HaxeMemberModel model = candidates.getFirst();
-      return HaxeBundle.message("add.import.multiple.candidates", model.getQualifiedInfo().toShortendImportReferenceString());
+      return HaxeBundle.messageValue("add.import.multiple.candidates", model.getQualifiedInfo().toShortendImportReferenceString());
     }
     else if (candidates.size() == 1) {
       final HaxeMemberModel model = candidates.getFirst();
-      return model.getQualifiedInfo().toShortendImportReferenceString() + " ?";
+      return LocalizeValue.of(model.getQualifiedInfo().toShortendImportReferenceString() + " ?");
     }
-    return "";
+    return LocalizeValue.of("");
   }
 
   @Override
-  public String getName() {
-    return getText();
+  public LocalizeValue getName() {
+    return LocalizeValue.of(getText());
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
   public void applyFix(Project project, ProblemDescriptor descriptor) {

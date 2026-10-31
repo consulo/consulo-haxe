@@ -13,6 +13,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import java.util.Collection;
 
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.KEEP;
+import consulo.localize.LocalizeValue;
 
 public class HaxeUnusedDeclarationsFixes  {
 
@@ -20,12 +21,8 @@ public class HaxeUnusedDeclarationsFixes  {
   public static LocalQuickFix createRemoveVarFix(String text) {
     return new LocalQuickFix() {
       @Override
-      public String getName() {
-        return HaxeBundle.message("haxe.inspections.unused.var.remove", text);
-      }
-
-      public String getFamilyName() {
-        return getName();
+      public LocalizeValue getName() {
+        return HaxeBundle.messageValue("haxe.inspections.unused.var.remove", text);
       }
 
       @Override
@@ -80,12 +77,8 @@ public class HaxeUnusedDeclarationsFixes  {
   public static LocalQuickFix createRemoveFieldFix(String text) {
     return new LocalQuickFix() {
       @Override
-      public String getName() {
-        return HaxeBundle.message("haxe.inspections.unused.field.remove", text);
-      }
-
-      public String getFamilyName() {
-        return getName();
+      public LocalizeValue getName() {
+        return HaxeBundle.messageValue("haxe.inspections.unused.field.remove", text);
       }
 
       @Override
@@ -100,12 +93,8 @@ public class HaxeUnusedDeclarationsFixes  {
   public static LocalQuickFix createAddKeepMetaFix(String text) {
     return new LocalQuickFix() {
     @Override
-    public String getName() {
-      return HaxeBundle.message("haxe.inspections.unused.field.keep.meta", text);
-    }
-
-    public String getFamilyName() {
-      return getName();
+    public LocalizeValue getName() {
+      return HaxeBundle.messageValue("haxe.inspections.unused.field.keep.meta", text);
     }
 
       @Override
@@ -130,12 +119,8 @@ public class HaxeUnusedDeclarationsFixes  {
   public static LocalQuickFix createRemoveMethodFix(String text) {
     return new LocalQuickFix() {
       @Override
-      public String getName() {
-        return HaxeBundle.message("haxe.inspections.unused.method.remove", text);
-      }
-
-      public String getFamilyName() {
-        return getName();
+      public LocalizeValue getName() {
+        return HaxeBundle.messageValue("haxe.inspections.unused.method.remove", text);
       }
 
       @Override
@@ -153,12 +138,8 @@ public class HaxeUnusedDeclarationsFixes  {
   public static LocalQuickFix createRemoveFunctionFix(String text) {
     return new LocalQuickFix() {
       @Override
-      public String getName() {
-        return HaxeBundle.message("haxe.inspections.unused.function.remove", text);
-      }
-
-      public String getFamilyName() {
-        return getName();
+      public LocalizeValue getName() {
+        return HaxeBundle.messageValue("haxe.inspections.unused.function.remove", text);
       }
 
       @Override

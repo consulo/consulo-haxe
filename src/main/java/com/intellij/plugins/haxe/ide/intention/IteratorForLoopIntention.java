@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 public class IteratorForLoopIntention extends BaseIntentionAction {
 
@@ -30,14 +31,10 @@ public class IteratorForLoopIntention extends BaseIntentionAction {
   public IteratorForLoopIntention() {
   }
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.quickfix.create.loop");
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.quickfix.create.loop");
   }
 
   @Override

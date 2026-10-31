@@ -10,19 +10,16 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
 
 
 public class ConvertPropertyToVariableIntention extends BaseIntentionAction {
 
 
-  @Override
-  public String getFamilyName() {
-    return getText();
-  }
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.quickfix.property.to.var");
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.quickfix.property.to.var");
   }
 
 

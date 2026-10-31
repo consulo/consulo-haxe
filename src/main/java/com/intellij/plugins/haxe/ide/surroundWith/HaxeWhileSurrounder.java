@@ -29,6 +29,7 @@ import consulo.language.psi.PsiElement;
 
 import java.util.Collections;
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -50,7 +51,7 @@ public class HaxeWhileSurrounder extends HaxeManyStatementsSurrounder {
   }
 
   @Override
-  public String getTemplateDescription() {
-    return HaxeBundle.message("haxe.surrounder.while");
+  public LocalizeValue getTemplateDescription() {
+    return HaxeBundle.messageValue("haxe.surrounder.while");
   }
 }

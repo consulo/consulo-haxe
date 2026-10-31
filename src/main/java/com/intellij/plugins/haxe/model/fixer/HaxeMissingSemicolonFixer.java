@@ -25,6 +25,7 @@ import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import org.jspecify.annotations.Nullable;
+import consulo.localize.LocalizeValue;
 
 public class HaxeMissingSemicolonFixer extends HaxeFixAndIntentionAction {
 
@@ -49,7 +50,7 @@ public class HaxeMissingSemicolonFixer extends HaxeFixAndIntentionAction {
   }
 
   @Override
-  public String getText() {
-    return HaxeBundle.message("haxe.quickfix.missing.semi.colon");
+  public LocalizeValue getText() {
+    return HaxeBundle.messageValue("haxe.quickfix.missing.semi.colon");
   }
 }
