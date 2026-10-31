@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
 import com.intellij.plugins.haxe.lang.lexer.HaxeInactiveBodyElementType;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.impl.source.tree.LazyParseablePsiElement;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiComment;
+import consulo.language.impl.psi.LazyParseablePsiElement;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * An inactive conditional-compilation branch: still a PsiComment to every
@@ -16,12 +15,12 @@ import org.jetbrains.annotations.Nullable;
  */
 public class HaxeInactiveBody extends LazyParseablePsiElement implements PsiComment {
 
-  public HaxeInactiveBody(@NotNull IElementType type, @Nullable CharSequence text) {
+  public HaxeInactiveBody(IElementType type, @Nullable CharSequence text) {
     super(type, text);
   }
 
   @Override
-  public @NotNull IElementType getTokenType() {
+  public IElementType getTokenType() {
     return getElementType();
   }
 

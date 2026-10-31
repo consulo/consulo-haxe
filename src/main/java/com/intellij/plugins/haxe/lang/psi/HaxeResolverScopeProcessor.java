@@ -2,12 +2,11 @@ package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.ResolveState;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.resolve.ResolveState;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import com.intellij.plugins.haxe.HaxeLanguage;
@@ -27,7 +26,7 @@ class HaxeResolverScopeProcessor implements PsiScopeProcessor {
     }
 
     @Override
-    public boolean execute(@NotNull PsiElement element, ResolveState state) {
+    public boolean execute(PsiElement element, ResolveState state) {
         // the tree walk can cross into foreign-language PSI (e.g. a debugger
         // fragment resolving near a JavaScript context makes the JS plugin's
         // functions feed their implicit `arguments` light element, whose
@@ -137,7 +136,7 @@ class HaxeResolverScopeProcessor implements PsiScopeProcessor {
     }
 
     @Override
-    public <T> T getHint(@NotNull Key<T> hintKey) {
+    public <T> T getHint(Key<T> hintKey) {
         return null;
     }
 

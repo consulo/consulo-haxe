@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -24,13 +23,12 @@ public final class AdlLaunches {
    * debug-launch mode swallows trace output; a debug launch must NOT pass it,
    * or the swf never connects to fdb.
    */
-  @NotNull
-  public static GeneralCommandLine command(@NotNull Path adl,
-                                           @NotNull List<String> options,
-                                           @NotNull Path descriptor,
-                                           @NotNull Path contentRoot,
+  public static GeneralCommandLine command(Path adl,
+                                           List<String> options,
+                                           Path descriptor,
+                                           Path contentRoot,
                                            boolean debugLaunch,
-                                           @NotNull List<String> programArguments) {
+                                           List<String> programArguments) {
     GeneralCommandLine commandLine = new GeneralCommandLine()
       .withExePath(adl.toString())
       .withWorkDirectory(contentRoot.toString());
@@ -55,8 +53,7 @@ public final class AdlLaunches {
    * points at the original content; the suffixed id also gives the instance
    * its own application storage.
    */
-  @NotNull
-  public static Path uniqueIdDescriptor(@NotNull Path descriptor) throws ExecutionException {
+  public static Path uniqueIdDescriptor(Path descriptor) throws ExecutionException {
     try {
       String content = Files.readString(descriptor);
       String suffix = ".ij" + UUID.randomUUID().toString().substring(0, 8);

@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.runner.debugger;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.ToggleAction;
-import com.intellij.openapi.project.DumbAware;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.ToggleAction;
+import consulo.application.dumb.DumbAware;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import com.intellij.xdebugger.XDebugSession;
+import consulo.execution.debug.XDebugSession;
 import java.util.function.Consumer;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The Variables-view settings (gear) toggle "Render Objects with
@@ -23,7 +22,7 @@ public final class HaxeToStringRenderToggleAction extends ToggleAction implement
   private final XDebugSession session;
   private final Consumer<Boolean> push;
 
-  public HaxeToStringRenderToggleAction(@NotNull XDebugSession session, @NotNull Consumer<Boolean> push) {
+  public HaxeToStringRenderToggleAction(XDebugSession session, Consumer<Boolean> push) {
     super(HaxeDebuggerBundle.message("haxe.debugger.render.tostring"),
           HaxeDebuggerBundle.message("haxe.debugger.render.tostring.description"), null);
     this.session = session;
@@ -31,18 +30,18 @@ public final class HaxeToStringRenderToggleAction extends ToggleAction implement
   }
 
   @Override
-  public boolean isSelected(@NotNull AnActionEvent e) {
+  public boolean isSelected(AnActionEvent e) {
     return HaxeDebuggerSettings.getInstance(session.getProject()).isRenderObjectsWithToString();
   }
 
   @Override
-  public void setSelected(@NotNull AnActionEvent e, boolean selected) {
+  public void setSelected(AnActionEvent e, boolean selected) {
     HaxeDebuggerSettings.getInstance(session.getProject()).setRenderObjectsWithToString(selected);
     push.accept(selected);
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.BGT;
   }
 }

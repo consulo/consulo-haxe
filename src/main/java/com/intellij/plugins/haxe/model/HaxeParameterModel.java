@@ -20,7 +20,7 @@
 package com.intellij.plugins.haxe.model;
 
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeParameterStub;
@@ -31,12 +31,11 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeUntypedParameterInference;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMember;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.EqualsAndHashCode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -114,7 +113,6 @@ public class HaxeParameterModel extends HaxeBaseMemberModel implements HaxeModel
   private ResultHolder typeReplacement;// allow us to replace ExprOf<T> with T
 
   // TODO mlo find a new way to cache type
-  @NotNull
   public ResultHolder getType() {
     if (typeReplacement != null) {
       return typeReplacement.duplicate();
@@ -142,7 +140,6 @@ public class HaxeParameterModel extends HaxeBaseMemberModel implements HaxeModel
     return type;
   }
 
-  @NotNull
   public ResultHolder getType(@Nullable HaxeGenericResolver resolver) {
     ResultHolder typeResult = getType();
     if (resolver != null) {
@@ -228,7 +225,6 @@ public class HaxeParameterModel extends HaxeBaseMemberModel implements HaxeModel
   }
 
   @Override
-  @NotNull
   public HaxeDocumentModel getDocument() {
     return getMemberModel().getDocument();
   }

@@ -12,11 +12,10 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeNameKind;
 import com.intellij.plugins.haxe.util.HaxeNameSuggesterUtil;
 import com.intellij.plugins.haxe.util.HaxeSuggestedNames;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.codeStyle.SuggestedNameInfo;
-import com.intellij.refactoring.rename.NameSuggestionProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.editor.refactoring.rename.SuggestedNameInfo;
+import consulo.language.editor.refactoring.rename.NameSuggestionProvider;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -41,9 +40,9 @@ public class HaxeNameSuggestionProvider implements NameSuggestionProvider {
   private static final String SETTER_VALUE_NAME = "value";
 
   @Override
-  public @Nullable SuggestedNameInfo getSuggestedNames(@NotNull PsiElement element,
+  public @Nullable SuggestedNameInfo getSuggestedNames(PsiElement element,
                                                        @Nullable PsiElement nameSuggestionContext,
-                                                       @NotNull Set<String> result) {
+                                                       Set<String> result) {
     HaxeNamedComponent declaration = declarationOf(element);
     if (declaration == null || declaration.getName() == null) return null;
     HaxeNameKind kind = kindOf(declaration);
@@ -66,16 +65,15 @@ public class HaxeNameSuggestionProvider implements NameSuggestionProvider {
    * the reference resolves to.
    */
   @Nullable
-  private static HaxeNamedComponent declarationOf(@NotNull PsiElement element) {
+  private static HaxeNamedComponent declarationOf(PsiElement element) {
     if (element instanceof HaxeComponentName name && name.getParent() instanceof HaxeNamedComponent component) return component;
     return element instanceof HaxeNamedComponent component ? component : null;
   }
 
   /** Names from the initializer and declared type of a local, field or parameter; other declarations get none. */
-  @NotNull
-  private static HaxeSuggestedNames namesFromValue(@NotNull HaxeNamedComponent declaration,
-                                                    @NotNull HaxeNameKind kind,
-                                                    @NotNull Set<String> used) {
+  private static HaxeSuggestedNames namesFromValue(HaxeNamedComponent declaration,
+                                                    HaxeNameKind kind,
+                                                    Set<String> used) {
     HaxeVarInit initializer;
     HaxeTypeTag typeTag;
     if (declaration instanceof HaxePsiField field) {
@@ -99,8 +97,7 @@ public class HaxeNameSuggestionProvider implements NameSuggestionProvider {
    * and {@code value} for a property setter, since the property's own name
    * would shadow the field the setter assigns.
    */
-  @NotNull
-  private static List<String> namesFromMethodContract(@NotNull HaxeParameter parameter, @NotNull Set<String> used) {
+  private static List<String> namesFromMethodContract(HaxeParameter parameter, Set<String> used) {
     if (!(parameter.getParent() instanceof HaxeParameterList parameters) || !(parameters.getParent() instanceof HaxeMethod method)) {
       return List.of();
     }
@@ -116,8 +113,7 @@ public class HaxeNameSuggestionProvider implements NameSuggestionProvider {
   }
 
   /** The methods this one overrides or implements, nearest first. */
-  @NotNull
-  private static List<HaxeMethodModel> contractsOf(@NotNull HaxeMethodModel method) {
+  private static List<HaxeMethodModel> contractsOf(HaxeMethodModel method) {
     List<HaxeMethodModel> contracts = new ArrayList<>();
     for (HaxeMethodModel parent = method.getParentMethod(null); parent != null; parent = parent.getParentMethod(null)) {
       if (contracts.contains(parent)) break;
@@ -137,21 +133,19 @@ public class HaxeNameSuggestionProvider implements NameSuggestionProvider {
   }
 
   /** Whether the method is a property setter: {@code set_width} bound by a property {@code width}. */
-  private static boolean isPropertySetter(@NotNull HaxeMethod method) {
+  private static boolean isPropertySetter(HaxeMethod method) {
     String name = method.getName();
     return name != null && name.startsWith(HaxePropertyFamily.SETTER_PREFIX) && HaxePropertyFamily.propertyOfAccessor(method) != null;
   }
 
   /** The current name in each casing the kind uses; the caller drops the unchanged name. */
-  @NotNull
-  private static List<String> recasedCurrentName(@NotNull HaxeNamedComponent declaration,
-                                                 @NotNull HaxeNameKind kind,
-                                                 @NotNull Set<String> used) {
+  private static List<String> recasedCurrentName(HaxeNamedComponent declaration,
+                                                 HaxeNameKind kind,
+                                                 Set<String> used) {
     return HaxeNameSuggesterUtil.recased(declaration.getName(), kind, used);
   }
 
-  @NotNull
-  private static HaxeNameKind kindOf(@NotNull HaxeNamedComponent declaration) {
+  private static HaxeNameKind kindOf(HaxeNamedComponent declaration) {
     return switch (declaration) {
       case HaxeClass ignored -> HaxeNameKind.TYPE;
       case HaxeEnumValueDeclaration ignored -> HaxeNameKind.ENUM_VALUE;
@@ -162,14 +156,13 @@ public class HaxeNameSuggestionProvider implements NameSuggestionProvider {
   }
 
   /** Whether the field holds a constant: a static field that is final or inline. */
-  private static boolean isConstant(@NotNull HaxeFieldDeclaration field) {
+  private static boolean isConstant(HaxeFieldDeclaration field) {
     if (!field.isStatic()) return false;
     HaxeMutabilityModifier mutability = field.getMutabilityModifier();
     return field.isInline() || mutability != null && mutability.textMatches("final");
   }
 
-  @NotNull
-  private static Set<String> usedNamesExcept(@NotNull HaxeNamedComponent declaration) {
+  private static Set<String> usedNamesExcept(HaxeNamedComponent declaration) {
     Set<String> used = HaxeRefactoringUtil.collectUsedNames(declaration);
     String ownName = declaration.getName();
     if (ownName != null) used.remove(ownName);

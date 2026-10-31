@@ -2,17 +2,16 @@ package com.intellij.plugins.haxe.lang.parser;
 
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeDocumentationUtil;
-import com.intellij.psi.ElementManipulators;
-import com.intellij.psi.LiteralTextEscaper;
-import com.intellij.psi.PsiDocCommentBase;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiLanguageInjectionHost;
-import com.intellij.psi.impl.source.tree.LazyParseablePsiElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.ElementManipulators;
+import consulo.language.psi.LiteralTextEscaper;
+import consulo.language.psi.PsiDocCommentBase;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiLanguageInjectionHost;
+import consulo.language.impl.psi.LazyParseablePsiElement;
+import consulo.language.ast.IElementType;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 
 /**
@@ -26,12 +25,12 @@ public class HaxePsiDocCommentImpl extends LazyParseablePsiElement
 
     private String extractedDocs;
 
-    public HaxePsiDocCommentImpl(@NotNull IElementType type, @Nullable CharSequence text) {
+    public HaxePsiDocCommentImpl(IElementType type, @Nullable CharSequence text) {
         super(type, text);
     }
 
     @Override
-    public @NotNull IElementType getTokenType() {
+    public IElementType getTokenType() {
         return getElementType();
     }
 
@@ -47,12 +46,12 @@ public class HaxePsiDocCommentImpl extends LazyParseablePsiElement
     }
 
     @Override
-    public PsiLanguageInjectionHost updateText(@NotNull String text) {
+    public PsiLanguageInjectionHost updateText(String text) {
         return ElementManipulators.handleContentChange(this, text);
     }
 
     @Override
-    public @NotNull LiteralTextEscaper<? extends PsiLanguageInjectionHost> createLiteralTextEscaper() {
+    public LiteralTextEscaper<? extends PsiLanguageInjectionHost> createLiteralTextEscaper() {
         return LiteralTextEscaper.createSimple(this);
     }
 
@@ -74,7 +73,7 @@ public class HaxePsiDocCommentImpl extends LazyParseablePsiElement
         return null;
     }
 
-    public @NotNull String getDocsWithoutIndents() {
+    public String getDocsWithoutIndents() {
         if(extractedDocs == null) {
             String rawText = this.getText();
             String unwrapped = HaxeDocumentationUtil.unwrapCommentDelimiters(rawText);

@@ -18,11 +18,11 @@
  */
 package com.intellij.plugins.haxe.ide.module;
 
-import com.intellij.openapi.components.PersistentStateComponent;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleServiceManager;
+import consulo.component.persist.PersistentStateComponent;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleServiceManager;
 import com.intellij.plugins.haxe.config.HaxeConfiguration;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.config.NMETarget;
@@ -32,10 +32,9 @@ import com.intellij.plugins.haxe.module.impl.HaxeModuleSettingsBaseImpl;
 
 import com.intellij.plugins.haxe.util.HaxeModificationTracker;
 import com.intellij.plugins.haxe.util.HaxeTrackedModifiable;
-import com.intellij.util.xmlb.XmlSerializerUtil;
+import consulo.util.xml.serializer.XmlSerializerUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
@@ -138,7 +137,7 @@ public class HaxeModuleSettings extends HaxeModuleSettingsBaseImpl
   }
 
 
-  public static HaxeModuleSettings getInstance(@NotNull Module module) {
+  public static HaxeModuleSettings getInstance(Module module) {
     return  module.getService(HaxeModuleSettings.class);
   }
 

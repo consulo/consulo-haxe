@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.testing;
 
 import com.intellij.plugins.haxe.model.HaxeClassModel;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMethod;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
@@ -41,7 +40,7 @@ public final class TinkFramework implements HaxeTestFramework {
     Set.of("setup", "startup", "teardown", "shutdown", "before", "after", "exclude");
 
   @Override
-  public @NotNull String libraryName() {
+  public String libraryName() {
     return "tink_unittest";
   }
 
@@ -51,14 +50,14 @@ public final class TinkFramework implements HaxeTestFramework {
   }
 
   @Override
-  public boolean isTestClass(@NotNull HaxeClass haxeClass) {
+  public boolean isTestClass(HaxeClass haxeClass) {
     return haxeClass.getModel().isClass()
            && haxeClass.getMetadataList(HaxeMeta.COMPILE_TIME).stream()
              .anyMatch(meta -> meta.isType("asserts"));
   }
 
   @Override
-  public boolean isTestMethod(@NotNull HaxeMethod method) {
+  public boolean isTestMethod(HaxeMethod method) {
     HaxeMethodModel model = method.getModel();
     if (model.isConstructor() || model.isStatic() || !model.isPublic()) return false;
     if (hasNonCaseMeta(method)) return false;
@@ -66,11 +65,11 @@ public final class TinkFramework implements HaxeTestFramework {
     return declaringClass != null && isTestClass(declaringClass.haxeClass);
   }
 
-  private static boolean hasNonCaseMeta(@NotNull HaxeMethod method) {
+  private static boolean hasNonCaseMeta(HaxeMethod method) {
     return method.getMetadataList(HaxeMeta.COMPILE_TIME).stream().anyMatch(TinkFramework::isNonCaseMeta);
   }
 
-  private static boolean isNonCaseMeta(@NotNull HaxeMeta meta) {
+  private static boolean isNonCaseMeta(HaxeMeta meta) {
     return NON_CASE_META.stream().anyMatch(meta::isType);
   }
 
@@ -83,7 +82,7 @@ public final class TinkFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> reportingArgs(@Nullable String suiteName,
+  public List<String> reportingArgs(@Nullable String suiteName,
                                              @Nullable String reporterClasspath,
                                              boolean liveReporting) {
     // the injected reporter is tink's only result channel - liveReporting cannot opt out
@@ -91,7 +90,7 @@ public final class TinkFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> filterArgs(@Nullable String pattern) {
+  public List<String> filterArgs(@Nullable String pattern) {
     // whole-build filtering has no tink mechanism (include/exclude are
     // per-case runtime flags); single runs go through the templates instead
     return List.of();
@@ -112,10 +111,10 @@ public final class TinkFramework implements HaxeTestFramework {
    * pins the class down otherwise.
    */
   @Override
-  public @Nullable PsiElement resolveTestLocation(@NotNull Project project,
-                                                  @NotNull GlobalSearchScope scope,
-                                                  @NotNull String protocol,
-                                                  @NotNull String path) {
+  public @Nullable PsiElement resolveTestLocation(Project project,
+                                                  GlobalSearchScope scope,
+                                                  String protocol,
+                                                  String path) {
     if (!"haxe:tink".equals(protocol)) {
       return HaxeTestFramework.super.resolveTestLocation(project, scope, protocol, path);
     }
@@ -130,10 +129,10 @@ public final class TinkFramework implements HaxeTestFramework {
   }
 
   @Nullable
-  private static PsiElement resolveThroughFile(@NotNull Project project,
-                                               @NotNull GlobalSearchScope scope,
-                                               @NotNull String fileName,
-                                               @NotNull String classAndMethod) {
+  private static PsiElement resolveThroughFile(Project project,
+                                               GlobalSearchScope scope,
+                                               String fileName,
+                                               String classAndMethod) {
     if (!(HaxeTestFileLocation.find(project, scope, fileName) instanceof HaxeFile haxeFile)) return null;
     String className = StringUtil.getPackageName(classAndMethod);
     String methodName = StringUtil.getShortName(classAndMethod);

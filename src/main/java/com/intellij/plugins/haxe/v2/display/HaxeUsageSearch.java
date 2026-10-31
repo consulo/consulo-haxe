@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataType;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.search.searches.ReferencesSearch;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.search.ReferencesSearch;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Answers "is this declaration used?" from static reference search and the
@@ -45,14 +44,12 @@ public final class HaxeUsageSearch {
   }
 
   /** Call in a read action; never blocks on the network. */
-  @NotNull
-  public static UsageState usageState(@NotNull HaxeNamedComponent declaration) {
+  public static UsageState usageState(HaxeNamedComponent declaration) {
     return usageState(declaration, GlobalSearchScope.projectScope(declaration.getProject()));
   }
 
   /** As above with a caller-chosen static search scope (locals search their enclosing scope only). */
-  @NotNull
-  public static UsageState usageState(@NotNull HaxeNamedComponent declaration, @NotNull SearchScope scope) {
+  public static UsageState usageState(HaxeNamedComponent declaration, SearchScope scope) {
     if (ReferencesSearch.search(declaration, scope, false).findFirst() != null) {
       return UsageState.USED;
     }
@@ -65,12 +62,12 @@ public final class HaxeUsageSearch {
    * code. UNKNOWN does NOT count as used, so the caller's static conclusion
    * stands until the compiler's verdict arrives.
    */
-  public static boolean isConsideredUsed(@NotNull HaxeNamedComponent declaration) {
+  public static boolean isConsideredUsed(HaxeNamedComponent declaration) {
     return usageState(declaration) == UsageState.USED;
   }
 
   /** As above with a caller-chosen static search scope. */
-  public static boolean isConsideredUsed(@NotNull HaxeNamedComponent declaration, @NotNull SearchScope scope) {
+  public static boolean isConsideredUsed(HaxeNamedComponent declaration, SearchScope scope) {
     return usageState(declaration, scope) == UsageState.USED;
   }
 
@@ -83,7 +80,7 @@ public final class HaxeUsageSearch {
    * user whose custom metadata is misjudged adds {@code @:keep}. While the
    * registry has not loaded, any metadata counts.
    */
-  public static boolean metadataKeepsAlive(@NotNull HaxeNamedComponent declaration) {
+  public static boolean metadataKeepsAlive(HaxeNamedComponent declaration) {
     List<String> names = new ArrayList<>();
     for (HaxeMeta meta : declaration.getMetadataList(HaxeMetadataCompileTimeMeta.class)) {
       HaxeMetadataType type = meta.getType();

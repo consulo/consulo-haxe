@@ -17,15 +17,14 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.method;
 
-import com.intellij.ide.hierarchy.HierarchyNodeDescriptor;
-import com.intellij.ide.hierarchy.HierarchyTreeStructure;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyTreeStructure;
 import com.intellij.ide.hierarchy.method.MethodHierarchyBrowser;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMethod;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Created by ebishton on 11/1/14.
@@ -39,7 +38,7 @@ public class HaxeMethodHierarchyBrowser extends MethodHierarchyBrowser {
   }
 
   @Override
-  protected HierarchyTreeStructure createHierarchyTreeStructure(@NotNull String typeName, @NotNull PsiElement psiElement) {
+  protected HierarchyTreeStructure createHierarchyTreeStructure(String typeName, PsiElement psiElement) {
     if (!getMethodType().equals(typeName)) {
       log.error("unexpected type: " + typeName);
       return null;
@@ -51,7 +50,7 @@ public class HaxeMethodHierarchyBrowser extends MethodHierarchyBrowser {
   // this is essential for auto-scrolling to source
   //
   @Override
-  protected PsiElement getElementFromDescriptor(@NotNull final HierarchyNodeDescriptor descriptor) {
+  protected PsiElement getElementFromDescriptor(final HierarchyNodeDescriptor descriptor) {
     if (descriptor instanceof HaxeMethodHierarchyNodeDescriptor) {
       return ((HaxeMethodHierarchyNodeDescriptor) descriptor).getTargetElement();
     }

@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.application.ApplicationManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.ApplicationManager;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -40,7 +39,7 @@ public final class HaxeLiveCaptures {
     }
 
     /** Runs on the EDT when the capture completes; immediately when it already has. */
-    public void onCompletion(@NotNull Runnable listener) {
+    public void onCompletion(Runnable listener) {
       synchronized (completionListeners) {
         if (live) {
           completionListeners.add(listener);
@@ -67,8 +66,7 @@ public final class HaxeLiveCaptures {
   }
 
   /** Registers a capture whose session file starts growing now. */
-  @NotNull
-  public static Entry register(@NotNull Path sessionFile) {
+  public static Entry register(Path sessionFile) {
     Entry entry = new Entry(normalize(sessionFile));
     LIVE.put(entry.file, entry);
     return entry;
@@ -76,7 +74,7 @@ public final class HaxeLiveCaptures {
 
   /** The live entry writing this file, or null for a finished (or foreign) capture. */
   @Nullable
-  public static Entry find(@NotNull Path sessionFile) {
+  public static Entry find(Path sessionFile) {
     return LIVE.get(normalize(sessionFile));
   }
 

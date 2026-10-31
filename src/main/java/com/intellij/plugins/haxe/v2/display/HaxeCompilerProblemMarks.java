@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.v2.display;
 
 import java.util.HashSet;
 import java.util.Set;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Which files carry a compiler problem mark, decided from two kinds of
@@ -22,7 +21,7 @@ final class HaxeCompilerProblemMarks {
    * marked afterwards (reporting a file that is already marked is harmless),
    * {@code clear} the files that lost their mark.
    */
-  record Update(@NotNull Set<String> report, @NotNull Set<String> clear) {
+  record Update(Set<String> report, Set<String> clear) {
   }
 
   private final Set<String> markedByOwnPass = new HashSet<>();
@@ -33,8 +32,7 @@ final class HaxeCompilerProblemMarks {
    * broken files of the sweep when it answered (null leaves the sweep marks
    * as they are).
    */
-  @NotNull
-  synchronized Update apply(@NotNull String editedPath, boolean editedBroken, @Nullable Set<String> sweepBroken) {
+  synchronized Update apply(String editedPath, boolean editedBroken, @Nullable Set<String> sweepBroken) {
     Set<String> before = marked();
     if (editedBroken) {
       markedByOwnPass.add(editedPath);
@@ -52,7 +50,6 @@ final class HaxeCompilerProblemMarks {
     return new Update(after, clear);
   }
 
-  @NotNull
   private Set<String> marked() {
     Set<String> all = new HashSet<>(markedByOwnPass);
     all.addAll(markedBySweep);

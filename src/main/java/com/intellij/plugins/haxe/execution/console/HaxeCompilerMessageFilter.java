@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.execution.console;
 
 import com.intellij.execution.filters.Filter;
-import com.intellij.execution.filters.HyperlinkInfo;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.ui.console.HyperlinkInfo;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -33,13 +32,13 @@ public final class HaxeCompilerMessageFilter implements Filter {
   private final Project project;
   private final GlobalSearchScope scope;
 
-  public HaxeCompilerMessageFilter(@NotNull Project project, @NotNull GlobalSearchScope scope) {
+  public HaxeCompilerMessageFilter(Project project, GlobalSearchScope scope) {
     this.project = project;
     this.scope = scope;
   }
 
   @Override
-  public @Nullable Result applyFilter(@NotNull String text, int entireLength) {
+  public @Nullable Result applyFilter(String text, int entireLength) {
     // find() not matches(): console lines arrive with their trailing newline, which `.` never matches
     Matcher matcher = COMPILER_MESSAGE.matcher(text);
     if (!matcher.find()) return null;

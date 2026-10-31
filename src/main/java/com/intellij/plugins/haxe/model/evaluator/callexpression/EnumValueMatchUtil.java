@@ -3,9 +3,8 @@ package com.intellij.plugins.haxe.model.evaluator.callexpression;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeEnumValueFieldModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.Objects;
 
@@ -15,12 +14,12 @@ public class EnumValueMatchUtil {
 
     private static final String MATCH_METHOD_NAME = "match";
 
-    public static @NotNull HaxeCallExpressionEvaluation evaluateMatchCall(HaxeCallExpressionContext context, HaxeCallExpressionEvaluation evaluation, boolean trackErrors) {
+    public static HaxeCallExpressionEvaluation evaluateMatchCall(HaxeCallExpressionContext context, HaxeCallExpressionEvaluation evaluation, boolean trackErrors) {
         checkPatternArguments(context, evaluation, trackErrors);
         return evaluation;
     }
 
-    public static @NotNull HaxeCallExpressionEvaluation evaluatePatterns(HaxeCallExpressionContext context, HaxeCallExpressionEvaluation evaluation, boolean trackErrors) {
+    public static HaxeCallExpressionEvaluation evaluatePatterns(HaxeCallExpressionContext context, HaxeCallExpressionEvaluation evaluation, boolean trackErrors) {
         checkPatterMatchingArgumentCount(context, evaluation, trackErrors);
         return evaluation;
     }
@@ -57,7 +56,7 @@ public class EnumValueMatchUtil {
         }
     }
 
-    public static boolean isInsidePatternMatcher(@NotNull PsiElement reference) {
+    public static boolean isInsidePatternMatcher(PsiElement reference) {
         HaxeCallExpression parentCall = PsiTreeUtil.getParentOfType(reference.getParent(), HaxeCallExpression.class);
         return parentCall != null && isPatternMatcherCall(parentCall);
     }
@@ -67,7 +66,7 @@ public class EnumValueMatchUtil {
      * that callee's own resolve whenever this call is its receiver ({@code a.f().g()}: resolving
      * {@code g} evaluates {@code a.f()}), so only a callee named {@code match} is resolved.
      */
-    public static boolean isPatternMatcherCall(@NotNull HaxeCallExpression callExpression) {
+    public static boolean isPatternMatcherCall(HaxeCallExpression callExpression) {
         if (!(callExpression.getExpression() instanceof HaxeReferenceExpression callee)) return false;
         if (!MATCH_METHOD_NAME.equals(callee.getReferenceName())) return false;
         return callee.resolve() instanceof HaxeMethod method && isPatternMatcher(method);

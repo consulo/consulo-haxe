@@ -19,11 +19,11 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.patterns.PsiElementPattern;
-import com.intellij.patterns.StandardPatterns;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.document.util.TextRange;
+import consulo.language.pattern.PsiElementPattern;
+import consulo.language.pattern.StandardPatterns;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -34,17 +34,16 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.tree.TreeUtil;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ProcessingContext;
+import consulo.language.impl.ast.TreeUtil;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.ProcessingContext;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.*;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isPreviousTextHash;
 import static com.intellij.plugins.haxe.ide.completion.HaxeKeywordCompletionPatterns.*;
@@ -81,16 +80,16 @@ public class HaxeKeywordCompletionContributor extends CompletionContributor {
              .andNot(idInExpression.and(inComplexExpression)),
            new CompletionProvider<>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
+             protected void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+                                           CompletionResultSet result) {
                suggestKeywords(parameters.getPosition(), result, context);
              }
            });
   }
 
 
-  private static void suggestKeywords(PsiElement position, @NotNull CompletionResultSet result, ProcessingContext context) {
+  private static void suggestKeywords(PsiElement position, CompletionResultSet result, ProcessingContext context) {
     final HaxeFile cloneFile = createCopyWithFakeIdentifierAsComment(position);
     PsiElement completionElementAsComment = cloneFile.findElementAt(position.getTextOffset());
 

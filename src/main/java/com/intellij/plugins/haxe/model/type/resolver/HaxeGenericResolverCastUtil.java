@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.model.type.resolver;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeAbstractTypeDeclarationImpl;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,14 +22,12 @@ public class HaxeGenericResolverCastUtil {
     private static final RecursionGuard<Object> transformRecursionGuard = RecursionManager.createGuard("transformRecursionGuard");
     private record RecursionKey(@Nullable HaxeClass source, @Nullable HaxeClass target){}
 
-    @NotNull
-    public static HaxeGenericResolver translateFromTo(@NotNull HaxeGenericResolver resolver, @Nullable HaxeClass source, @Nullable HaxeClass target) {
+    public static HaxeGenericResolver translateFromTo(HaxeGenericResolver resolver, @Nullable HaxeClass source, @Nullable HaxeClass target) {
         HaxeGenericResolver newResolver = HaxeEvaluationTaint.computeOrTaint(transformRecursionGuard, new RecursionKey(source, target), true, () -> _translateFromTo(resolver, source, target));
         if (newResolver == null) return resolver;
         return newResolver;
     }
-    @NotNull
-    private static HaxeGenericResolver _translateFromTo(@NotNull HaxeGenericResolver resolver, @Nullable HaxeClass source, @Nullable HaxeClass target) {
+    private static HaxeGenericResolver _translateFromTo(HaxeGenericResolver resolver, @Nullable HaxeClass source, @Nullable HaxeClass target) {
         if (source == null) return resolver;
         if (target == null) return resolver;
         if (target == source) return resolver;
@@ -354,8 +351,8 @@ public class HaxeGenericResolverCastUtil {
     }
 
     public static HaxeGenericResolver createInheritedClassResolver(@Nullable HaxeGenericResolver localResolver,
-                                                                   @NotNull HaxeClass targetClass,
-                                                                   @NotNull HaxeClass sourceClass, List<SpecificHaxeClassReference> path) {
+                                                                   HaxeClass targetClass,
+                                                                   HaxeClass sourceClass, List<SpecificHaxeClassReference> path) {
 
         if(targetClass == sourceClass) return localResolver;
         Collections.reverse(path);
@@ -386,9 +383,9 @@ public class HaxeGenericResolverCastUtil {
 
 
     @Nullable
-    public static HaxeGenericResolver createExtendingClassResolver(@NotNull HaxeGenericResolver resolver,
-                                                                   @NotNull HaxeClass from,
-                                                                   @NotNull HaxeClass to, List<SpecificHaxeClassReference> path) {
+    public static HaxeGenericResolver createExtendingClassResolver(HaxeGenericResolver resolver,
+                                                                   HaxeClass from,
+                                                                   HaxeClass to, List<SpecificHaxeClassReference> path) {
         if (from == to) return  resolver;
 
         HaxeClassModel toModel = to.getModel();
@@ -434,7 +431,7 @@ public class HaxeGenericResolverCastUtil {
     }
 
 
-    private static @NotNull HaxeClass tryGetConstraintFromTypeParameter(@NotNull HaxeClass source) {
+    private static HaxeClass tryGetConstraintFromTypeParameter(HaxeClass source) {
         if (source instanceof HaxeGenericListPart genericListPart) {
             HaxeGenericConstraintPart genericConstraintPart = genericListPart.getGenericConstraintPart();
             if (genericConstraintPart != null) {
@@ -459,7 +456,7 @@ public class HaxeGenericResolverCastUtil {
         return null;
     }
 
-    private static HaxeGenericResolver translateAbstractToUnderlying(@NotNull HaxeGenericResolver resolver, @NotNull HaxeClass source) {
+    private static HaxeGenericResolver translateAbstractToUnderlying(HaxeGenericResolver resolver, HaxeClass source) {
         HaxeGenericResolver newResolver = resolver.withoutClassTypeParameters();
         //TODO mlo: move to its own method and add support for recursion, (underlying type might be another abstract with underlying type)
         // mapping abstract to underlying type
@@ -471,7 +468,7 @@ public class HaxeGenericResolverCastUtil {
                 if(classType != null) {
                     HaxeGenericResolver genericResolver = classType.getGenericResolver();
 
-                    for (@NotNull ResolverEntry entry : genericResolver.entries()) {
+                    for (ResolverEntry entry : genericResolver.entries()) {
                         String lookupName = entry.typeParameter().getName();
                         for (ResolverEntry resolverEntry : resolver.getResolvers()) {
                             if(Objects.equals(resolverEntry.typeParameter().getName(), lookupName)) {
@@ -479,7 +476,7 @@ public class HaxeGenericResolverCastUtil {
                             }
                         }
                     }
-                    for (@NotNull ResolverEntry entry : genericResolver.getConstraints()) {
+                    for (ResolverEntry entry : genericResolver.getConstraints()) {
                         String lookupName = entry.typeParameter().getName();
                         for (ResolverEntry constraintEntry : resolver.getConstraints()) {
                             if(Objects.equals(constraintEntry.typeParameter().getName(), lookupName)) {

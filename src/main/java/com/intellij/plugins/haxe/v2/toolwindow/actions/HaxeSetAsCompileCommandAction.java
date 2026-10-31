@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore.CompileCommand;
@@ -12,7 +12,6 @@ import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowEditors;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.BuildFileRow;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Tree context menu on an action row: makes it the container's compile command
@@ -22,13 +21,13 @@ public final class HaxeSetAsCompileCommandAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeSetAsCompileCommandAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeSetAsCompileCommandAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.set.as.compile.command"));
     this.panel = panel;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     BuildFileRow fileRow = panel.getSelectedBuildFileRowAncestor();
     if (project == null || fileRow == null
@@ -44,14 +43,14 @@ public final class HaxeSetAsCompileCommandAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     boolean applicable = panel.getSelectedUserObject() instanceof ActionNode
                          && panel.getSelectedBuildFileRowAncestor() != null;
     e.getPresentation().setEnabledAndVisible(applicable);
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

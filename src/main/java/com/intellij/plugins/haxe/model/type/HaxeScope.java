@@ -17,9 +17,8 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -40,12 +39,12 @@ public class HaxeScope<T> {
     this(null);
   }
 
-  public HaxeScope<T> set(@NotNull PsiElement key, T value) {
+  public HaxeScope<T> set(PsiElement key, T value) {
     this.items.put(key, value);
     return this;
   }
 
-  public HaxeScope<T> setWhereDefined(@NotNull PsiElement key, T value) {
+  public HaxeScope<T> setWhereDefined(PsiElement key, T value) {
     if (items.containsKey(key)) {
       this.items.put(key, value);
     } else if (parent != null) {
@@ -55,12 +54,12 @@ public class HaxeScope<T> {
   }
 
   @Nullable
-  public boolean has(@NotNull PsiElement name) {
+  public boolean has(PsiElement name) {
     return get(name) != null;
   }
 
   @Nullable
-  public T get(@NotNull PsiElement name) {
+  public T get(PsiElement name) {
     if (items.containsKey(name)) {
       return items.get(name);
     } else if (parent != null) {

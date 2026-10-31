@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.ColoredProcessHandler;
-import com.intellij.util.io.BaseOutputReader;
-import org.jetbrains.annotations.NotNull;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.ide.impl.idea.execution.process.ColoredProcessHandler;
+import consulo.process.io.BaseOutputReader;
 
 /**
  * {@link ColoredProcessHandler} for the launched app/debuggee: such a
@@ -13,12 +12,12 @@ import org.jetbrains.annotations.NotNull;
  */
 public class MostlySilentColoredProcessHandler extends ColoredProcessHandler {
 
-  public MostlySilentColoredProcessHandler(@NotNull GeneralCommandLine commandLine) throws ExecutionException {
+  public MostlySilentColoredProcessHandler(GeneralCommandLine commandLine) throws ExecutionException {
     super(commandLine.createProcess(), commandLine.getCommandLineString());
   }
 
   @Override
-  protected @NotNull BaseOutputReader.Options readerOptions() {
+  protected BaseOutputReader.Options readerOptions() {
     return BaseOutputReader.Options.forMostlySilentProcess();
   }
 }

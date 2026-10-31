@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.completion.InsertionContext;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
-import com.intellij.navigation.ItemPresentation;
+import consulo.language.editor.completion.lookup.InsertionContext;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
+import consulo.navigation.ItemPresentation;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
@@ -11,12 +11,11 @@ import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
 import icons.HaxeIcons;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -40,7 +39,6 @@ public class HaxeClassLookupElement extends LookupElement implements HaxePsiLook
   private boolean presentationCalculated = false;
   private Icon icon = null;
 
-  @NotNull
   public static Collection<HaxeClassLookupElement> convert(PsiClass[] classes) {
     final List<HaxeClassLookupElement> result = new ArrayList<>();
     for (PsiClass aClass : classes) {
@@ -57,7 +55,6 @@ public class HaxeClassLookupElement extends LookupElement implements HaxePsiLook
     this.type = haxeClass.getComponentType();
   }
 
-  @NotNull
   @Override
   public String getLookupString() {
     return haxeClass.getName();
@@ -111,13 +108,11 @@ public class HaxeClassLookupElement extends LookupElement implements HaxePsiLook
     return PsiTreeUtil.getParentOfType(element, HaxeReferenceExpression.class) != null;
   }
 
-  @NotNull
   @Override
   public String deduplicateKey() {
     return haxeClass.getQualifiedName();
   }
 
-  @NotNull
   @Override
   public Object getObject() {
     return myComponentName;

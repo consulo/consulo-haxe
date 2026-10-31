@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.hint.parameters;
 
-import com.intellij.codeInsight.hints.InlayInfo;
-import com.intellij.codeInsight.hints.InlayParameterHintsProvider;
+import consulo.ide.impl.idea.codeInsight.hints.InlayInfo;
+import consulo.ide.impl.idea.codeInsight.hints.InlayParameterHintsProvider;
 import com.intellij.codeInsight.hints.Option;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.HaxeHintBundle;
@@ -13,9 +13,8 @@ import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressi
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionContextContainer;
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionEvaluation;
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +31,7 @@ public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvi
   Option showHintsForAnyParameterExpressions = new Option("haxe.parameter.hint.parameter.all", ()-> HaxeHintBundle.message("haxe.parameter.hint.parameter.all.description"), false);
 
   @Override
-  public @NotNull List<Option> getSupportedOptions() {
+  public List<Option> getSupportedOptions() {
    return  List.of(showHintsForConstructors,
                    showHintsForMethodCalls,
                    showHintsForEnumConstructors,
@@ -40,7 +39,7 @@ public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvi
   }
 
   @Override
-  public @NotNull Set<String> getDefaultBlackList() {
+  public Set<String> getDefaultBlackList() {
     return Set.of(
       "add(*)",
       "put(*)",
@@ -61,7 +60,7 @@ public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvi
 
 
   @Override
-  public @NotNull List<InlayInfo> getParameterHints(@NotNull PsiElement element) {
+  public List<InlayInfo> getParameterHints(PsiElement element) {
     List<InlayInfo> infoList = new ArrayList<>();
 
     if (showHintsForConstructors.isEnabled()) {
@@ -152,7 +151,6 @@ public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvi
     return getMethodModel(newExpression);
   }
 
-  @NotNull
   private static List<HaxeParameterModel> MapParametersToModel(HaxeParameterList parameterList) {
     return parameterList.getParameterList().stream()
       .map(HaxeModelTarget::getModel)

@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeCustomToolsStore;
@@ -15,8 +15,7 @@ import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ModuleNo
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ProjectNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ToolNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ToolsGroupNode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Tree context menu on a container (or its Tools rows): adds a custom tool.
@@ -25,13 +24,13 @@ public final class HaxeAddToolAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeAddToolAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeAddToolAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.add.tool"));
     this.panel = panel;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     String containerId = selectedContainerId(e.getProject());
     if (project == null || containerId == null) return;
@@ -45,7 +44,7 @@ public final class HaxeAddToolAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     e.getPresentation().setEnabledAndVisible(selectedContainerId(e.getProject()) != null);
   }
 
@@ -69,7 +68,7 @@ public final class HaxeAddToolAction extends DumbAwareAction {
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

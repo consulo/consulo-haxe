@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
-import com.intellij.openapi.options.SearchableConfigurable;
+import consulo.configurable.SearchableConfigurable;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeFrameworkTargetSettings.Framework;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 
@@ -22,13 +21,13 @@ public final class HaxeFrameworkConfigurables {
     private final String id;
     private final String displayName;
 
-    GroupPage(@NotNull String id, @NotNull String displayName) {
+    GroupPage(String id, String displayName) {
       this.id = id;
       this.displayName = displayName;
     }
 
     @Override
-    public @NotNull String getId() {
+    public String getId() {
       return id;
     }
 

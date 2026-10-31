@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger;
 
-import com.intellij.codeInsight.completion.CompletionConfidence;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.ThreeState;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.completion.CompletionConfidence;
+import consulo.codeEditor.Editor;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.util.lang.ThreeState;
 
 /**
  * Keeps completion from auto-popping in the debugger's Set Value editor (a
@@ -15,10 +14,9 @@ import org.jetbrains.annotations.NotNull;
  * as are the evaluate/watches editors.
  */
 public class HaxeSetValueCompletionConfidence extends CompletionConfidence {
-  @NotNull
   @Override
-  public ThreeState shouldSkipAutopopup(@NotNull Editor editor, @NotNull PsiElement contextElement,
-                                        @NotNull PsiFile psiFile, int offset) {
+  public ThreeState shouldSkipAutopopup(Editor editor, PsiElement contextElement,
+                                        PsiFile psiFile, int offset) {
     return Boolean.TRUE.equals(psiFile.getUserData(HaxeDebuggerEditorsProvider.LITERAL_VALUE_INPUT))
            ? ThreeState.YES : ThreeState.UNSURE;
   }

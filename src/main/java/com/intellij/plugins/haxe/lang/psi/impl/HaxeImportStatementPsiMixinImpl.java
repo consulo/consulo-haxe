@@ -16,16 +16,15 @@
 
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.util.Computable;
+import consulo.language.ast.ASTNode;
+import consulo.application.ApplicationManager;
+import consulo.application.util.function.Computable;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeImportStub;
 import com.intellij.plugins.haxe.model.HaxeImportModel;
-import com.intellij.psi.PsiElementVisitor;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
 
 import java.util.Objects;
 
@@ -42,7 +41,6 @@ public abstract class HaxeImportStatementPsiMixinImpl extends HaxeStubBasedPsiEl
     super(stub, nodeType);
   }
 
-  @NotNull
   @Override
   public HaxeImportModel getModel() {
     if (myImportModel == null || !myImportModel.isValid()) {
@@ -51,7 +49,7 @@ public abstract class HaxeImportStatementPsiMixinImpl extends HaxeStubBasedPsiEl
     return myImportModel;
   }
 
-  public void accept(@NotNull PsiElementVisitor visitor) {
+  public void accept(PsiElementVisitor visitor) {
     if (visitor instanceof HaxeVisitor) {
       ((HaxeVisitor)visitor).visitImportStatement(this);
     } else {

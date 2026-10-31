@@ -25,12 +25,11 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeGenericParamModel;
 import com.intellij.plugins.haxe.model.type.resolver.HaxeGenericResolverCastUtil;
 import com.intellij.plugins.haxe.model.type.resolver.ResolverEntry;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 import lombok.Getter;
 import lombok.Setter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -52,12 +51,12 @@ public class HaxeGenericResolver {
     this.arguments = new ArrayList<>();
   }
 
-  public void add(@NotNull HaxeTypeParameterDeclaration typeParameter, @NotNull ResultHolder specificType) {
+  public void add(HaxeTypeParameterDeclaration typeParameter, ResultHolder specificType) {
       add(typeParameter, specificType, -1);
   }
 
   //NOTE: restIndex is only used to handle special cases like genericBuild macro with Rest typeParameter
-  public void add(@NotNull HaxeTypeParameterDeclaration typeParameter, @NotNull ResultHolder specificType, int restIndex) {
+  public void add(HaxeTypeParameterDeclaration typeParameter, ResultHolder specificType, int restIndex) {
     String name = typeParameter.getQualifiedName();
     specificType = replaceAnyEnumValueWithEnumClass(specificType);
     HaxeTypeParameterScope scope = typeParameter.getTypeParameterScope();
@@ -65,32 +64,32 @@ public class HaxeGenericResolver {
     resolvers.add(new ResolverEntry(name, typeParameter, specificType, scope, restIndex));
   }
 
-    public void addConstraint(@NotNull HaxeTypeParameterDeclaration typeParameter, @NotNull ResultHolder specificType) {
+    public void addConstraint(HaxeTypeParameterDeclaration typeParameter, ResultHolder specificType) {
         addConstraint(typeParameter, specificType, -1);
     }
     //NOTE: index is only used to handle special cases like genericBuild macro with Rest typeParameter
-    public void addConstraint(@NotNull HaxeTypeParameterDeclaration typeParameter, @NotNull ResultHolder specificType, int index) {
+    public void addConstraint(HaxeTypeParameterDeclaration typeParameter, ResultHolder specificType, int index) {
     String name = typeParameter.getQualifiedName();
     specificType = replaceAnyEnumValueWithEnumClass(specificType);
     HaxeTypeParameterScope scope = typeParameter.getTypeParameterScope();
     constraints.removeIf(entry -> isSameTypeParameter(typeParameter, entry, index));
     constraints.add(new ResolverEntry(name, typeParameter, specificType, scope, index));
   }
-    private static boolean isSameTypeParameter(@NotNull HaxeTypeParameterDeclaration typeParameter, ResolverEntry entry, int index) {
+    private static boolean isSameTypeParameter(HaxeTypeParameterDeclaration typeParameter, ResolverEntry entry, int index) {
         HaxeTypeParameterScope typeParameterScope = typeParameter.getTypeParameterScope();
         return entry.typeParameter().equals(typeParameter)
                 && entry.scope() == typeParameterScope
                 && entry.index() == index;
     }
 
-  public void addArgument(@NotNull HaxeTypeParameterDeclaration typeParameter, @NotNull ResultHolder specificType) {
+  public void addArgument(HaxeTypeParameterDeclaration typeParameter, ResultHolder specificType) {
     String name = typeParameter.getQualifiedName();
     specificType = replaceAnyEnumValueWithEnumClass(specificType);
     arguments.removeIf(entry -> entry.typeParameter().equals(typeParameter));
     arguments.add(new ResolverEntry(name,typeParameter,  specificType, null));
   }
 
-  public void addArguments(@NotNull HaxeGenericResolver otherResolver) {
+  public void addArguments(HaxeGenericResolver otherResolver) {
     for (ResolverEntry argument : otherResolver.arguments) {
       addArgument(argument);
     }
@@ -98,13 +97,13 @@ public class HaxeGenericResolver {
 
 
 
-  public void add(@NotNull ResolverEntry entry) {
+  public void add(ResolverEntry entry) {
     add(entry.typeParameter(), entry.type());
   }
-  public void addConstraint(@NotNull ResolverEntry entry) {
+  public void addConstraint(ResolverEntry entry) {
     addConstraint(entry.typeParameter(), entry.type());
   }
-  public void addArgument(@NotNull ResolverEntry entry) {
+  public void addArgument(ResolverEntry entry) {
     addArgument(entry.typeParameter(), entry.type());
   }
 
@@ -130,7 +129,7 @@ public class HaxeGenericResolver {
     return this;
   }
 
-  public void addOnly(@Nullable HaxeGenericResolver parentResolver, @NotNull HaxeTypeParameterScope scope) {
+  public void addOnly(@Nullable HaxeGenericResolver parentResolver, HaxeTypeParameterScope scope) {
     if (null != parentResolver && parentResolver != this) {
       // not using "collection.addAll" because there is extra logic in add() that we need to execute
       for (ResolverEntry resolver : parentResolver.resolvers) {
@@ -147,42 +146,42 @@ public class HaxeGenericResolver {
 
 
   // same as normal "add"/"addConstraint" but reuses the entry's calculated name and type for faster copy
-  private static void addInternal(@NotNull List<ResolverEntry> target, @NotNull ResolverEntry resolverEntry) {
+  private static void addInternal(List<ResolverEntry> target, ResolverEntry resolverEntry) {
     target.removeIf(entry -> isSameTypeParameter(resolverEntry.typeParameter(), entry, resolverEntry.index()));
     target.add(resolverEntry);
   }
 
   // same as normal "addArgument" (matching on the type parameter alone) but reuses the entry's
   // calculated name and type for faster copy
-  private void addArgumentInternal(@NotNull ResolverEntry resolverEntry) {
+  private void addArgumentInternal(ResolverEntry resolverEntry) {
     arguments.removeIf(entry -> entry.typeParameter().equals(resolverEntry.typeParameter()));
     arguments.add(resolverEntry);
   }
 
   @Nullable
-  public ResultHolder resolveArgument(@NotNull HaxeTypeParameterDeclaration typeParameter) {
+  public ResultHolder resolveArgument(HaxeTypeParameterDeclaration typeParameter) {
     return listSearch(arguments, typeParameter, -1);
   }
 
   @Nullable
-  public ResultHolder resolveConstraint(@NotNull HaxeTypeParameterDeclaration typeParameter) {
+  public ResultHolder resolveConstraint(HaxeTypeParameterDeclaration typeParameter) {
     return listSearch(constraints, typeParameter, -1);
   }
 
   @Nullable
-  public ResultHolder resolveTypeParameter(@NotNull HaxeTypeParameterDeclaration typeParameter) {
+  public ResultHolder resolveTypeParameter(HaxeTypeParameterDeclaration typeParameter) {
     return  resolveTypeParameter(typeParameter, false);
   }
   @Nullable
-  public ResultHolder resolveTypeParameter(@NotNull HaxeTypeParameterDeclaration typeParameter, int restIndex) {
+  public ResultHolder resolveTypeParameter(HaxeTypeParameterDeclaration typeParameter, int restIndex) {
     return  resolveTypeParameter(typeParameter, false, restIndex);
   }
 
   @Nullable
-  public ResultHolder resolveTypeParameter(@NotNull HaxeTypeParameterDeclaration typeParameter, boolean useAssignHint) {
+  public ResultHolder resolveTypeParameter(HaxeTypeParameterDeclaration typeParameter, boolean useAssignHint) {
       return resolveTypeParameter(typeParameter, useAssignHint, -1);
   }
-  public ResultHolder resolveTypeParameter(@NotNull HaxeTypeParameterDeclaration typeParameter, boolean useAssignHint, int restIndex) {
+  public ResultHolder resolveTypeParameter(HaxeTypeParameterDeclaration typeParameter, boolean useAssignHint, int restIndex) {
     // arguments has higher precedence than normal resolver values, normal resolver values have higher precedence than constraints
     ResultHolder holder = listSearch(arguments, typeParameter, restIndex);
     if (holder == null) holder = listSearch(resolvers, typeParameter, restIndex);
@@ -202,7 +201,7 @@ public class HaxeGenericResolver {
    * unknown : typeParameter found but type is unknown
    */
   @Nullable
-  public ResultHolder resolve(@NotNull HaxeClass haxeClass) {
+  public ResultHolder resolve(HaxeClass haxeClass) {
     if(haxeClass instanceof  HaxeTypeParameterDeclaration typeParameter) {
       return resolveTypeParameter(typeParameter);
     }
@@ -227,7 +226,7 @@ public class HaxeGenericResolver {
    * unknown : typeParameter found but type is unknown
    */
   @Nullable
-  public ResultHolder resolve(@NotNull ResultHolder resultHolder,  boolean useAssignHint) {
+  public ResultHolder resolve(ResultHolder resultHolder,  boolean useAssignHint) {
     //TODO useAssignHint ?
      return resolve(resultHolder.getType());
   }
@@ -238,10 +237,10 @@ public class HaxeGenericResolver {
    * unknown : typeParameter found but type is unknown
    */
   @Nullable
-  public ResultHolder resolve(@NotNull SpecificTypeReference type) {
+  public ResultHolder resolve(SpecificTypeReference type) {
       return resolve(type, -1);
   }
-  public ResultHolder resolve(@NotNull SpecificTypeReference type, int index) {
+  public ResultHolder resolve(SpecificTypeReference type, int index) {
     if (type instanceof SpecificHaxeClassReference classReference) {
       if (classReference.getHaxeClass() instanceof HaxeTypeParameterDeclaration typeParameter) {
         return resolveTypeParameter(typeParameter, index);
@@ -299,7 +298,7 @@ public class HaxeGenericResolver {
       boolean isGenericRest = classModel != null && classModel.isGenericBuild();
 
     List<ResultHolder> resolvedSpecifics = new ArrayList<>();
-    @NotNull ResultHolder[] specifics = reference.getSpecifics();
+    ResultHolder[] specifics = reference.getSpecifics();
 
       for (ResultHolder holder : specifics) {
           ResultHolder resolve = resolve(holder.getType());
@@ -428,7 +427,7 @@ public class HaxeGenericResolver {
 
   }
 
-  private ResultHolder replaceAnyEnumValueWithEnumClass(@NotNull ResultHolder specificType) {
+  private ResultHolder replaceAnyEnumValueWithEnumClass(ResultHolder specificType) {
     // EnumValues cant be typeParameters, replacing with declaring EnumClass
     if (specificType.isEnumValueType()){
       specificType = specificType.getEnumValueType().getEnumClass().createHolder();
@@ -439,15 +438,12 @@ public class HaxeGenericResolver {
   /**
    * @return The names of all generics in this resolver in order of their adding.
    */
-  @NotNull
   public String[] names() {
     return resolvers.stream().map(ResolverEntry::name).toArray(String[]::new);
   }
-  @NotNull
   public ResolverEntry[] entries() {
     return resolvers.toArray(ResolverEntry[]::new);
   }
-  @NotNull
   public ResolverEntry[] constraints() {
     return constraints.toArray(ResolverEntry[]::new);
   }
@@ -456,7 +452,6 @@ public class HaxeGenericResolver {
   /**
    * @return All specific generic types in this resolver in the order of their adding.
    */
-  @NotNull
   public ResultHolder[] getSpecifics() {
     if (resolvers.isEmpty()) return ResultHolder.EMPTY;
     ResultHolder[] results = new ResultHolder[resolvers.size()];
@@ -467,12 +462,10 @@ public class HaxeGenericResolver {
     return results;
   }
 
-  @NotNull
   public ResultHolder[] getSpecificsFor(@Nullable HaxeClassReference clazz) {
     return getSpecificsFor(clazz != null ? clazz.getHaxeClass() : null);
   }
 
-  @NotNull
   public ResultHolder[] getSpecificsFor(@Nullable HaxeClass hc) {
     if (null == hc) return ResultHolder.EMPTY;
 
@@ -486,7 +479,6 @@ public class HaxeGenericResolver {
     return resolvers.isEmpty() && constraints.isEmpty();
   }
 
-  @NotNull
   public HaxeGenericSpecialization getSpecialization(@Nullable PsiElement element) {
     return HaxeGenericSpecialization.fromGenericResolver(element, this);
   }
@@ -629,7 +621,7 @@ public class HaxeGenericResolver {
      when resolving types inside a method with generic parameters we want to show the generic types and not unknown
       this method creates a new resolver and replaces its unknowns with  GenericParams from generic params models
    */
-  public HaxeGenericResolver withTypeParametersAsType(@NotNull List<HaxeGenericParamModel> params) {
+  public HaxeGenericResolver withTypeParametersAsType(List<HaxeGenericParamModel> params) {
     HaxeGenericResolver resolver = new HaxeGenericResolver();
     resolver.resolvers.addAll(resolvers);
 
@@ -651,7 +643,6 @@ public class HaxeGenericResolver {
   }
 
 
-  @NotNull
   public HaxeGenericResolver translateFromTo(@Nullable HaxeClass source, @Nullable HaxeClass target) {
     return HaxeGenericResolverCastUtil.translateFromTo(this, source, target);
   }
@@ -679,7 +670,7 @@ public class HaxeGenericResolver {
   }
 
 
-  private static @Nullable ResultHolder listSearch(List<ResolverEntry> resolvers, @NotNull HaxeTypeParameterDeclaration typeParameter, int restIndex) {
+  private static @Nullable ResultHolder listSearch(List<ResolverEntry> resolvers, HaxeTypeParameterDeclaration typeParameter, int restIndex) {
     for (ResolverEntry entry : resolvers) {
       if (entry.typeParameter() == typeParameter) {
         if (restIndex == -1 || entry.index() == restIndex) {
@@ -689,7 +680,7 @@ public class HaxeGenericResolver {
     }
     return null;
   }
-  private static @Nullable ResolverEntry listSearchForEntry(List<ResolverEntry> resolvers, @NotNull HaxeTypeParameterDeclaration typeParameter, int restIndex) {
+  private static @Nullable ResolverEntry listSearchForEntry(List<ResolverEntry> resolvers, HaxeTypeParameterDeclaration typeParameter, int restIndex) {
     for (ResolverEntry entry : resolvers) {
       if (entry.typeParameter() == typeParameter) {
         if (restIndex == -1 || entry.index() == restIndex) {

@@ -3,12 +3,11 @@ package com.intellij.plugins.haxe.lang.psi.impl.helper;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceUtil;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.ResolveState;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.resolve.ResolveState;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -19,11 +18,11 @@ public final class HaxeProcessDeclarationsHelper {
 
   private HaxeProcessDeclarationsHelper() {}
 
-  public static boolean processDeclarations(@NotNull PsiElement self,
-                                             @NotNull PsiScopeProcessor processor,
-                                             @NotNull ResolveState state,
+  public static boolean processDeclarations(PsiElement self,
+                                             PsiScopeProcessor processor,
+                                             ResolveState state,
                                              PsiElement lastParent,
-                                             @NotNull PsiElement place) {
+                                             PsiElement place) {
 
     // makes sure we resolve the local function if referenced from inside
     if (lastParent instanceof HaxeLocalFunctionDeclaration) {
@@ -40,7 +39,7 @@ public final class HaxeProcessDeclarationsHelper {
     return true;
   }
 
-  private static Set<PsiElement> getDeclarationElementToProcess(@NotNull PsiElement self, PsiElement lastParent) {
+  private static Set<PsiElement> getDeclarationElementToProcess(PsiElement self, PsiElement lastParent) {
     final boolean isBlock = self instanceof HaxeBlockStatement || self instanceof HaxeSwitchCaseBlock;
     final PsiElement stopper = isBlock ? lastParent : null;
     // note using linkedHashSet because order is important here
@@ -180,7 +179,7 @@ public final class HaxeProcessDeclarationsHelper {
     addDeclarations(result, captureVars);
   }
 
-  private static @NotNull Collection<PsiElement> getObjectLiteralReferences(HaxeSwitchCaseExpr expr) {
+  private static Collection<PsiElement> getObjectLiteralReferences(HaxeSwitchCaseExpr expr) {
     Collection<HaxeEnumObjectLiteralElement> objectLiterals = PsiTreeUtil.findChildrenOfType(expr, HaxeEnumObjectLiteralElement.class);
     return objectLiterals.stream()
       .map(HaxeEnumObjectLiteralElement::getExpression)
@@ -192,7 +191,7 @@ public final class HaxeProcessDeclarationsHelper {
       .toList();
   }
 
-  private static @NotNull Collection<PsiElement> getArrayLiteralReferences(HaxeSwitchCaseExpr expr) {
+  private static Collection<PsiElement> getArrayLiteralReferences(HaxeSwitchCaseExpr expr) {
     Collection<HaxeEnumExtractArrayLiteral> arrayLiterals = PsiTreeUtil.findChildrenOfType(expr, HaxeEnumExtractArrayLiteral.class);
     return arrayLiterals.stream()
       .flatMap(literal -> literal.getExpressionList().stream())
@@ -203,7 +202,7 @@ public final class HaxeProcessDeclarationsHelper {
       .toList();
   }
 
-  private static void addLocalVarDeclarations(@NotNull Set<PsiElement> result,
+  private static void addLocalVarDeclarations(Set<PsiElement> result,
                                                @Nullable HaxeLocalVarDeclarationList[] items) {
     if (items == null) return;
     List<HaxeLocalVarDeclarationList> declarationLists = Arrays.asList(items);
@@ -211,18 +210,18 @@ public final class HaxeProcessDeclarationsHelper {
     declarationLists.forEach(list -> result.addAll(list.getLocalVarDeclarationList()));
   }
 
-  private static void addVarDeclarations(@NotNull Set<PsiElement> result, @Nullable HaxeFieldDeclaration[] items) {
+  private static void addVarDeclarations(Set<PsiElement> result, @Nullable HaxeFieldDeclaration[] items) {
     if (items == null) return;
     result.addAll(Arrays.asList(items));
   }
 
-  private static void addDeclarations(@NotNull Set<PsiElement> result, @Nullable PsiElement[] items) {
+  private static void addDeclarations(Set<PsiElement> result, @Nullable PsiElement[] items) {
     if (items != null) {
       result.addAll(Arrays.asList(items));
     }
   }
 
-  private static void addDeclarations(@NotNull Set<PsiElement> result, @Nullable Collection<PsiElement> items) {
+  private static void addDeclarations(Set<PsiElement> result, @Nullable Collection<PsiElement> items) {
     if (items != null) {
       result.addAll(items);
     }

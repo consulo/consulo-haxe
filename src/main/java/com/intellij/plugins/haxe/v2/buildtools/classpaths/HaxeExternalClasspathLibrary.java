@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools.classpaths;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.navigation.ItemPresentation;
+import consulo.application.AllIcons;
+import consulo.navigation.ItemPresentation;
 import com.intellij.openapi.roots.JavaSyntheticLibrary;
 import com.intellij.openapi.roots.SyntheticLibrary;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.Icon;
 import java.util.List;
@@ -24,18 +23,18 @@ final class HaxeExternalClasspathLibrary extends JavaSyntheticLibrary implements
 
   private final VirtualFile directory;
 
-  HaxeExternalClasspathLibrary(@NotNull VirtualFile directory) {
+  HaxeExternalClasspathLibrary(VirtualFile directory) {
     super("haxe-classpath:" + directory.getPath(), List.of(directory), List.of(), Set.of());
     this.directory = directory;
   }
 
   @Override
-  public @NotNull String getPresentableText() {
+  public String getPresentableText() {
     return HaxeBundle.message("haxe.library.external.classpath", directory.getPresentableUrl());
   }
 
   @Override
-  public @NotNull Icon getIcon(boolean unused) {
+  public Icon getIcon(boolean unused) {
     return AllIcons.Nodes.PpLibFolder;
   }
 }

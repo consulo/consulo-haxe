@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerFormats;
-import com.intellij.ui.ColorUtil;
-import com.intellij.ui.JBColor;
-import com.intellij.util.ui.JBFont;
-import com.intellij.util.ui.JBUI;
-import com.intellij.util.ui.UIUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.ui.ex.awt.util.ColorUtil;
+import consulo.ui.ex.JBColor;
+import consulo.ui.ex.awt.JBFont;
+import consulo.ui.ex.awt.JBUI;
+import consulo.ui.ex.awt.UIUtil;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -26,14 +25,14 @@ import javax.swing.JComponent;
 final class HaxeFrameBreakdownView extends JComponent {
 
   /** One share of the frame; {@code emphasized} marks the summary group's rows. */
-  record Row(@NotNull String name, long totalUs, long frameUs, @NotNull Color color, boolean emphasized) {
+  record Row(String name, long totalUs, long frameUs, Color color, boolean emphasized) {
     int percent() {
       return frameUs > 0 ? (int)(totalUs * 100 / frameUs) : 0;
     }
   }
 
   /** The summary categories above the individual parts; either list may be empty. */
-  record Rows(@NotNull List<Row> summary, @NotNull List<Row> parts) {
+  record Rows(List<Row> summary, List<Row> parts) {
     boolean isEmpty() {
       return summary.isEmpty() && parts.isEmpty();
     }
@@ -48,7 +47,7 @@ final class HaxeFrameBreakdownView extends JComponent {
 
   private Rows rows = new Rows(List.of(), List.of());
 
-  void show(@NotNull Rows content) {
+  void show(Rows content) {
     rows = content;
     revalidate();
     repaint();

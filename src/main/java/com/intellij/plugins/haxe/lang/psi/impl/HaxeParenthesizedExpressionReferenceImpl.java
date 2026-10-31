@@ -15,13 +15,12 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 import java.util.Collections;
 import java.util.List;
@@ -34,11 +33,9 @@ public class HaxeParenthesizedExpressionReferenceImpl extends HaxeReferenceImpl 
     expression = element;
   }
 
-  @NotNull
   @Override
   public HaxeIdentifier getIdentifier() {
     return new HaxeIdentifierImpl(new HaxeDummyASTNode("Parenthesized Expression", HaxeParenthesizedExpressionReferenceImpl.this.getProject())) {
-      @NotNull
       @Override
       public Project getProject() {
         return ((HaxeDummyASTNode)getNode()).getProject();
@@ -47,7 +44,7 @@ public class HaxeParenthesizedExpressionReferenceImpl extends HaxeReferenceImpl 
   }
 
   @Override
-  protected List<? extends PsiElement> doResolve(@NotNull HaxeReference reference, boolean incompleteCode) {
+  protected List<? extends PsiElement> doResolve(HaxeReference reference, boolean incompleteCode) {
     HaxeResolveResult resolved = getResolvedType();
     if (null != resolved.getHaxeClass()) {
       return Collections.singletonList(resolved.getHaxeClass());
@@ -55,7 +52,6 @@ public class HaxeParenthesizedExpressionReferenceImpl extends HaxeReferenceImpl 
     return Collections.emptyList();
   }
 
-  @NotNull
   public HaxeResolveResult getResolvedType() {
     HaxeExpressionEvaluatorContext context =
       HaxeExpressionEvaluator.evaluate(expression, new HaxeExpressionEvaluatorContext(expression),

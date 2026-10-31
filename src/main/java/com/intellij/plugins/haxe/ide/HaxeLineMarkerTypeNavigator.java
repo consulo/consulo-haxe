@@ -1,11 +1,11 @@
 
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.daemon.GutterIconNavigationHandler;
+import consulo.language.editor.gutter.GutterIconNavigationHandler;
 import com.intellij.codeInsight.navigation.PsiTargetNavigator;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.project.Project;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeInheritanceDefinitionsUtil;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -13,13 +13,11 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.NavigatablePsiElement;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.NavigatablePsiElement;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.event.MouseEvent;
 import java.util.*;
@@ -66,14 +64,10 @@ abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandle
     }
 
 
-    @NotNull
     protected abstract String getTabTitle();
 
-    @Nls
-    @NotNull
     protected abstract String getPopupTitle(int itemCount);
 
-    @NotNull
     private List<HaxeNamedComponent> findRelatedComponents(HaxeClass haxeClass) {
         List<HaxeNamedComponent> relatedComponents = new ArrayList<>();
         if (!typeDefs) {
@@ -87,12 +81,10 @@ abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandle
         return relatedComponents;
     }
 
-    @NotNull
     private static NavigatablePsiElement[] mapToNavigablePsiArray(List<HaxeNamedComponent> relatedComponents) {
         return HaxeResolveUtil.getComponentNames(relatedComponents).toArray(NavigatablePsiElement[]::new);
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> findRelatedSubTypes(HaxeClass haxeClass) {
         return HaxeResolveUtil.tryResolveClassesByQName(haxeClass.getHaxeExtendsList())
                 .stream()
@@ -100,7 +92,6 @@ abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandle
                 .toList();
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> findRelatedSuperTypes(HaxeClass haxeClass) {
         Collection<HaxeClass> classCollection = HaxeInheritanceDefinitionsUtil.getItemsByQNameFirstLevelChildrenOnly(haxeClass);
         Set<HaxeClass> classSet = new HashSet<>();
@@ -117,7 +108,6 @@ abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandle
 
     private static final RecursionGuard<HaxeClass> collectSupersRecursionGuard = RecursionManager.createGuard("collectSupersRecursionGuard");
 
-    @NotNull
     private static Collection<? extends HaxeClass> collectSupers(HaxeClass hx) {
         List<HaxeClass> result = collectSupersRecursionGuard.doPreventingRecursion(hx, true, () -> {
             List<HaxeClass> hierarchyList = new ArrayList<>();
@@ -131,13 +121,11 @@ abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandle
         return result != null ? result : List.of();
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> findTypedefTarget(HaxeClass haxeClass) {
         HaxeClass underlyingType = resolveTypedefTargetClass(haxeClass);
         if(underlyingType == null) return List.of();
         return List.of(underlyingType);
     }
-    @NotNull
     private static List<HaxeNamedComponent> findTypedefSource(HaxeClass haxeClass) {
         return HaxeInheritanceDefinitionsUtil.getItemsByQNameFirstLevelChildrenOnly(haxeClass)
                 .stream()

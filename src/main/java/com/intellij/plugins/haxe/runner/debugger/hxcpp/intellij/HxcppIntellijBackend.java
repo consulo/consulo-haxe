@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
 
-import com.intellij.execution.configurations.GeneralCommandLine;
+import consulo.process.cmd.GeneralCommandLine;
 import com.intellij.plugins.haxe.runner.debugger.dap.client.DapClient;
 import com.intellij.plugins.haxe.runner.debugger.dap.transport.DapConnection;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapBackend;
@@ -8,10 +8,9 @@ import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapSourceResolver;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapSourceScopes;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.StackFrame;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions;
-import com.intellij.openapi.project.Project;
-import com.intellij.xdebugger.XSourcePosition;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.project.Project;
+import consulo.execution.debug.XSourcePosition;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -75,8 +74,7 @@ public class HxcppIntellijBackend implements DapBackend {
   }
 
   /** Adds this backend's host and port to the debuggee's environment; its embedded server reads them and connects out during startup. */
-  @NotNull
-  public GeneralCommandLine withDebuggeeEnvironment(@NotNull GeneralCommandLine commandLine) {
+  public GeneralCommandLine withDebuggeeEnvironment(GeneralCommandLine commandLine) {
     return commandLine
       .withEnvironment(ENV_DEBUG_HOST, getHost())
       .withEnvironment(ENV_DEBUG_PORT, Integer.toString(getPort()));

@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.util.messages.Topic;
-import org.jetbrains.annotations.Nullable;
+import consulo.project.Project;
+import consulo.component.messagebus.Topic;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Fired on the project bus when a file's resolve-context choice changes (a

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.hxcpp;
 
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.project.Project;
+import consulo.logging.Logger;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerProcessUi;
@@ -13,8 +13,7 @@ import com.intellij.plugins.haxe.profiler.bridge.HaxeCaptureFiles;
 import com.intellij.plugins.haxe.profiler.flash.FlashTelemetryTranscoder;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeIuProfilerProcessUi;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeLiveCaptures;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.FilterOutputStream;
 import java.io.IOException;
@@ -51,8 +50,8 @@ public class HaxeIuTelemetryCapture implements HaxeTelemetryCapture {
   private static final long DRAIN_TIMEOUT_SECONDS = 3;
 
   @Override
-  public @Nullable Handle start(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
-                                HaxeProfilableRunConfiguration.@NotNull Lane lane) {
+  public @Nullable Handle start(Project project, String displayName, Path sessionFile,
+                                HaxeProfilableRunConfiguration.Lane lane) {
     try {
       return new Capture(project, displayName, sessionFile, lane);
     }

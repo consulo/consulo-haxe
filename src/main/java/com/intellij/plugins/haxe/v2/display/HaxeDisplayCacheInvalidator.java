@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerListener;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Clears every compiler-derived cache when the compilation server's state
@@ -16,7 +15,7 @@ public class HaxeDisplayCacheInvalidator implements HaxeCompilationServerListene
 
   private final Project project;
 
-  public HaxeDisplayCacheInvalidator(@NotNull Project project) {
+  public HaxeDisplayCacheInvalidator(Project project) {
     this.project = project;
   }
 

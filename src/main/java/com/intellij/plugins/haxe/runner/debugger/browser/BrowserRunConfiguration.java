@@ -1,22 +1,22 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.ConfigurationPerRunnerSettings;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RunnerSettings;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationWarning;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.execution.runners.ProgramRunner;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.ConfigurationPerRunnerSettings;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RunnerSettings;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationWarning;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.runner.ProgramRunner;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport;
@@ -27,8 +27,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import lombok.Getter;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
 import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterStores;
 import com.intellij.plugins.haxe.runner.debugger.javascript.JsDebugAdapters;
@@ -94,7 +93,6 @@ public class BrowserRunConfiguration extends DapRunConfigurationBase implements 
   }
 
   /** The node the adapter runs on: this configuration's override, else the Haxe SDK's runtimes entry; empty leaves the PATH lookup to the locator. */
-  @NotNull
   public String effectiveNodePath() {
     if (!nodePath.isBlank()) {
       return nodePath;
@@ -172,7 +170,7 @@ public class BrowserRunConfiguration extends DapRunConfigurationBase implements 
   // decision (the editor's Download link) - a session never downloads, so a
   // missing adapter is an incorrect configuration, not a launch-time surprise.
   @Override
-  public void checkRunnerSettings(@NotNull ProgramRunner runner,
+  public void checkRunnerSettings(ProgramRunner runner,
                                   @Nullable RunnerSettings runnerSettings,
                                   @Nullable ConfigurationPerRunnerSettings configurationPerRunnerSettings)
     throws RuntimeConfigurationException {
@@ -198,7 +196,7 @@ public class BrowserRunConfiguration extends DapRunConfigurationBase implements 
   }
 
   @Override
-  public @NotNull Lane profilingLane() {
+  public Lane profilingLane() {
     return Lane.JS;
   }
 
@@ -215,7 +213,7 @@ public class BrowserRunConfiguration extends DapRunConfigurationBase implements 
   // runner ignores it and builds the DAP session itself; the profiler
   // executor gets the CDP-driven state.
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) throws ExecutionException {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
     // non-null exactly when the IU "Run with Profiler" executor launched us
     // with the JavaScript Profiler entry selected
@@ -227,14 +225,14 @@ public class BrowserRunConfiguration extends DapRunConfigurationBase implements 
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends BrowserRunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends BrowserRunConfiguration> getConfigurationEditor() {
     return new BrowserRunConfigurationEditor(getProject());
   }
 
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     readModule(element);
     url = orEmpty(JDOMExternalizerUtil.readField(element, URL));
@@ -250,7 +248,7 @@ public class BrowserRunConfiguration extends DapRunConfigurationBase implements 
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element); // also serializes the module
     JDOMExternalizerUtil.writeField(element, URL, url);
     JDOMExternalizerUtil.writeField(element, SERVE_CONTENT, Boolean.toString(serveContent));

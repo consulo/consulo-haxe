@@ -19,10 +19,10 @@
  */
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.formatting.Block;
-import com.intellij.formatting.Spacing;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.codeStyle.Block;
+import consulo.language.codeStyle.Spacing;
+import consulo.language.ast.ASTNode;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes.RegionEnd;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.*;
@@ -33,16 +33,15 @@ import com.intellij.plugins.haxe.lang.psi.HaxeTypeTag;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataTokenTypes;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.formatter.FormatterUtil;
-import com.intellij.psi.formatter.common.AbstractBlock;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.codeStyle.FormatterUtil;
+import consulo.language.codeStyle.AbstractBlock;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
@@ -1083,7 +1082,7 @@ public class HaxeSpacingProcessor {
   }
 
   /** Whether the directive continues the import section: a #if whose region holds imports, or any #else, #elseif or #end. */
-  private static boolean continuesImportSection(@NotNull ASTNode node, @NotNull IElementType type) {
+  private static boolean continuesImportSection(ASTNode node, IElementType type) {
     // a #else, #elseif or #end belongs to the enclosing region either way
     return type != PPIF || conditionalWrapsImports(node);
   }
@@ -1227,7 +1226,7 @@ public class HaxeSpacingProcessor {
    * new group. Zero within a group, for nodes that are not named
    * declarations, and while the setting is off.
    */
-  private int fieldGroupGap(@NotNull ASTNode first, @NotNull ASTNode second) {
+  private int fieldGroupGap(ASTNode first, ASTNode second) {
     int gap = haxe.BLANK_LINES_BETWEEN_FIELD_GROUPS;
     if (gap <= 0) return 0;
     if (!(first.getPsi() instanceof HaxeNamedComponent left)
@@ -1243,7 +1242,7 @@ public class HaxeSpacingProcessor {
    * the larger of the field-group gap and the gap after a field with a doc
    * comment (afterFieldsWithDocComments).
    */
-  private int fieldExtraGap(@NotNull ASTNode first, @NotNull ASTNode second) {
+  private int fieldExtraGap(ASTNode first, ASTNode second) {
     int gap = fieldGroupGap(first, second);
     if (hasDocComment(first)) {
       gap = Math.max(gap, haxe.BLANK_LINES_AFTER_DOCUMENTED_FIELD);
@@ -1252,12 +1251,12 @@ public class HaxeSpacingProcessor {
   }
 
   /** The blank lines between a field and the doc comment of the next field: the larger of the pair's extra gap and the before-doc-comment count. */
-  private int fieldDocGap(@NotNull ASTNode previousField, @NotNull ASTNode documentedField) {
+  private int fieldDocGap(ASTNode previousField, ASTNode documentedField) {
     return Math.max(fieldExtraGap(previousField, documentedField), haxe.BLANK_LINES_BEFORE_FIELD_DOC_COMMENT);
   }
 
   /** Whether a doc comment directly precedes the declaration. Metadata between them is skipped, since a doc comment sits above the metadata. */
-  private static boolean hasDocComment(@NotNull ASTNode declaration) {
+  private static boolean hasDocComment(ASTNode declaration) {
     ASTNode prev = UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpaces(declaration);
     while (prev != null && prev.getElementType() == EMBEDDED_META) {
       prev = UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpaces(prev);

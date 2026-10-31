@@ -3,8 +3,7 @@ package com.intellij.plugins.haxe.v2.buildtools.libraries;
 import com.intellij.plugins.haxe.haxelib.HaxelibRepositoryLayout;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibraryGraph.Requirement;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -33,7 +32,7 @@ final class HaxelibManifest {
 
   /** The manifest governing the classpath roots, or null when none sits at or within a few levels above them. */
   @Nullable
-  static Path find(@NotNull List<String> classpaths) {
+  static Path find(List<String> classpaths) {
     for (String classpath : classpaths) {
       Path directory = Path.of(classpath);
       for (int level = 0; level <= ROOT_SEARCH_DEPTH && directory != null; level++) {
@@ -46,8 +45,7 @@ final class HaxelibManifest {
   }
 
   /** The dependencies the manifest declares, in file order; empty for an unreadable manifest or one without any. */
-  @NotNull
-  static List<Requirement> requirements(@NotNull Path manifest) {
+  static List<Requirement> requirements(Path manifest) {
     try {
       JsonNode dependencies = MAPPER.readTree(Files.readAllBytes(manifest)).path("dependencies");
       List<Requirement> requirements = new ArrayList<>();

@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.openapi.util.Computable;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
-import com.intellij.openapi.util.Ref;
+import consulo.application.util.function.Computable;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
+import consulo.util.lang.ref.Ref;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -70,12 +69,12 @@ final class HaxeResolveFrames {
   }
 
   /** A full-pipeline resolve of this reference is already running on this thread. */
-  boolean fullResolveInProgress(@NotNull HaxeReference reference) {
+  boolean fullResolveInProgress(HaxeReference reference) {
     return fullInProgress.get().contains(reference);
   }
 
   /** A restricted resolve of this reference is already running on this thread. */
-  boolean restrictedResolveInProgress(@NotNull HaxeReference reference) {
+  boolean restrictedResolveInProgress(HaxeReference reference) {
     return restrictedInProgress.get().contains(reference);
   }
 
@@ -85,8 +84,8 @@ final class HaxeResolveFrames {
    * accounting needs every resolve computed fresh.
    */
   @Nullable
-  List<? extends PsiElement> runFullPipeline(@NotNull HaxeReference reference,
-                                             @NotNull Computable<List<? extends PsiElement>> pipeline) {
+  List<? extends PsiElement> runFullPipeline(HaxeReference reference,
+                                             Computable<List<? extends PsiElement>> pipeline) {
     Set<HaxeReference> inProgress = fullInProgress.get();
     inProgress.add(reference);
     try {
@@ -104,8 +103,8 @@ final class HaxeResolveFrames {
    * that found nothing.
    */
   @Nullable
-  List<? extends PsiElement> runRestrictedPipeline(@NotNull HaxeReference reference,
-                                                   @NotNull Computable<List<? extends PsiElement>> pipeline) {
+  List<? extends PsiElement> runRestrictedPipeline(HaxeReference reference,
+                                                   Computable<List<? extends PsiElement>> pipeline) {
     Set<HaxeReference> inProgress = restrictedInProgress.get();
     inProgress.add(reference);
     try {
@@ -123,8 +122,8 @@ final class HaxeResolveFrames {
    * is diverted before this frame is pushed.
    */
   @Nullable
-  List<? extends PsiElement> runCacheGated(@NotNull HaxeReference reference,
-                                           @NotNull Computable<List<? extends PsiElement>> cachedResolve) {
+  List<? extends PsiElement> runCacheGated(HaxeReference reference,
+                                           Computable<List<? extends PsiElement>> cachedResolve) {
     Ref<List<? extends PsiElement>> gated = cacheGateGuard.doPreventingRecursion(reference, false, () -> Ref.create(cachedResolve.get()));
     return gated == null ? null : gated.get();
   }
@@ -138,7 +137,7 @@ final class HaxeResolveFrames {
    * CachingPreventedException naming the gate — that is the assertion
    * observing this INTENDED suppression; the test bases opt out.
    */
-  void suppressCacheWrite(@NotNull HaxeReference reference) {
+  void suppressCacheWrite(HaxeReference reference) {
     cacheGateGuard.prohibitResultCaching(reference);
   }
 }

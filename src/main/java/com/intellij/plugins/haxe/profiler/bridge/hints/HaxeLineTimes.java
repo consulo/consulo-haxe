@@ -1,20 +1,19 @@
 package com.intellij.plugins.haxe.profiler.bridge.hints;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.ReadAction;
+import consulo.document.Document;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeCallStackElement;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.hxt.HxtZoneStore;
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.model.StackSample;
-import com.intellij.psi.NavigatablePsiElement;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.NavigatablePsiElement;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -62,7 +61,7 @@ final class HaxeLineTimes {
 
   /** The line table for an editor's file, or null when the capture never touched it. */
   @Nullable
-  synchronized Map<Integer, LineTime> forEditorPath(@NotNull String path) {
+  synchronized Map<Integer, LineTime> forEditorPath(String path) {
     String normalized = path.replace('\\', '/');
     if (byEditorPath.containsKey(normalized)) return byEditorPath.get(normalized);
     Map<Integer, LineTime> match = null;
@@ -77,8 +76,7 @@ final class HaxeLineTimes {
   }
 
   /** Tracy captures: exact per-function times from one close-ordered scan of the store. */
-  @NotNull
-  static HaxeLineTimes fromStore(@NotNull HxtZoneStore store) throws IOException {
+  static HaxeLineTimes fromStore(HxtZoneStore store) throws IOException {
     Map<String, Map<Integer, Accumulator>> byFile = new HashMap<>();
     Map<Integer, List<long[]>> pendingByThread = new HashMap<>();
     store.scanZones(-1, 0, Long.MAX_VALUE, 0, (threadId, depth, startNs, endNs, location) -> {
@@ -116,8 +114,7 @@ final class HaxeLineTimes {
    * translator and merge by (symbol, file) in ProfilerTimeline.commonPrefix
    * and the HaxeSamplingProfilerData intern key instead.
    */
-  @NotNull
-  static HaxeLineTimes fromSnapshot(@NotNull ProfilerSnapshot snapshot) {
+  static HaxeLineTimes fromSnapshot(ProfilerSnapshot snapshot) {
     long periodNs = HaxeSamplingProfilerData.samplePeriodUs(snapshot) * 1000;
     Map<String, Map<Integer, Accumulator>> byFile = new HashMap<>();
     Map<String, Long> methodTotalsNs = new HashMap<>();
@@ -154,7 +151,7 @@ final class HaxeLineTimes {
   }
 
   /** Whether any frame carries a source position — without one the declaration fallback is the only attribution. */
-  static boolean carriesPositions(@NotNull ProfilerSnapshot snapshot) {
+  static boolean carriesPositions(ProfilerSnapshot snapshot) {
     for (StackSample sample : snapshot.samples()) {
       for (StackFrame frame : sample.frames()) {
         if (frame.file() != null && frame.line() > 0) return true;
@@ -170,8 +167,7 @@ final class HaxeLineTimes {
    * FUNCTION on the declaration line, like the tracy hints. Symbols the
    * project cannot name (player builtins, "(unknown)") get no chip.
    */
-  @NotNull
-  static HaxeLineTimes fromDeclarations(@NotNull Project project, @NotNull ProfilerSnapshot snapshot, @Nullable Path capture) {
+  static HaxeLineTimes fromDeclarations(Project project, ProfilerSnapshot snapshot, @Nullable Path capture) {
     long periodNs = HaxeSamplingProfilerData.samplePeriodUs(snapshot) * 1000;
     Map<String, Accumulator> bySymbol = new HashMap<>();
     long sessionNs = 0;

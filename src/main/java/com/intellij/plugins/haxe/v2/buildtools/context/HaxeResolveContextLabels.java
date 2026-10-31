@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.context;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInspector;
@@ -10,8 +10,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildSections;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeTargetOptions;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeTargetSelectionStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -25,8 +24,7 @@ public final class HaxeResolveContextLabels {
   private HaxeResolveContextLabels() {
   }
 
-  @NotNull
-  public static String label(@NotNull Project project, @NotNull HaxeResolveContext context) {
+  public static String label(Project project, HaxeResolveContext context) {
     HaxeBuildFile buildFile = context.buildFile();
     String name = buildFile.file().getName();
     String variant = variant(project, buildFile);
@@ -35,7 +33,7 @@ public final class HaxeResolveContextLabels {
 
   /** The selected target of a lime-family file, the selected section of a multi-section hxml; null otherwise. */
   @Nullable
-  private static String variant(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  private static String variant(Project project, HaxeBuildFile buildFile) {
     HaxeBuildFileType type = buildFile.type();
     VirtualFile file = buildFile.file();
     if (HaxeTargetOptions.isTargetSelectable(type)) {

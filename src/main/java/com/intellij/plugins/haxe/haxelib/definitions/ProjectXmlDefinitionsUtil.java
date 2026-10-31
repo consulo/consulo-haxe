@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.haxelib.definitions;
 
-import com.intellij.openapi.application.Application;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.util.Computable;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
-import com.intellij.openapi.vfs.VirtualFileSystem;
+import consulo.application.Application;
+import consulo.application.ApplicationManager;
+import consulo.module.Module;
+import consulo.application.progress.ProgressManager;
+import consulo.application.util.function.Computable;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
+import consulo.virtualFileSystem.VirtualFileSystem;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlDefineValue;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlHaxedefValue;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlHaxelibValue;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlUndefineValue;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
 import com.intellij.psi.xml.XmlDocument;
 import com.intellij.psi.xml.XmlFile;
 import com.intellij.psi.xml.XmlTag;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,8 +50,7 @@ public class ProjectXmlDefinitionsUtil {
   }
 
   // TODO merge definition classes to avoid duplicated code like this
-  @NotNull
-  public static List<ProjectXmlDefineValue> getDefinesFromProjectXmlFile(@NotNull XmlFile xmlFile) {
+  public static List<ProjectXmlDefineValue> getDefinesFromProjectXmlFile(XmlFile xmlFile) {
     List<ProjectXmlDefineValue> defines = new ArrayList<>();
     XmlDocument document = xmlFile.getDocument();
 
@@ -70,8 +68,7 @@ public class ProjectXmlDefinitionsUtil {
     }
     return defines;
   }
-  @NotNull
-  public static List<ProjectXmlHaxedefValue> getHaxeDefFromProjectXmlFile(@NotNull XmlFile xmlFile) {
+  public static List<ProjectXmlHaxedefValue> getHaxeDefFromProjectXmlFile(XmlFile xmlFile) {
     List<ProjectXmlHaxedefValue> defines = new ArrayList<>();
     XmlDocument document = xmlFile.getDocument();
 
@@ -89,8 +86,7 @@ public class ProjectXmlDefinitionsUtil {
     }
     return defines;
   }
-  @NotNull
-  public static List<ProjectXmlUndefineValue> getUndefinesFromProjectXmlFile(@NotNull XmlFile xmlFile) {
+  public static List<ProjectXmlUndefineValue> getUndefinesFromProjectXmlFile(XmlFile xmlFile) {
     List<ProjectXmlUndefineValue> defines = new ArrayList<>();
     XmlDocument document = xmlFile.getDocument();
 
@@ -111,8 +107,7 @@ public class ProjectXmlDefinitionsUtil {
 
 
 
-  @NotNull
-  public static List<ProjectXmlHaxelibValue> getLibsFromProjectXmlFile(@NotNull XmlFile xmlFile) {
+  public static List<ProjectXmlHaxelibValue> getLibsFromProjectXmlFile(XmlFile xmlFile) {
     List<ProjectXmlHaxelibValue> haxeLibData = new ArrayList<>();
     XmlDocument document = xmlFile.getDocument();
 

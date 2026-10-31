@@ -19,12 +19,12 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Condition;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.ast.ASTNode;
+import consulo.document.Document;
+import consulo.project.Project;
+import consulo.util.lang.function.Condition;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -32,12 +32,11 @@ import com.intellij.plugins.haxe.lang.util.HaxeAstUtil;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.psi.*;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ArrayUtil;
-import com.intellij.util.SmartList;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ArrayUtil;
+import consulo.util.collection.SmartList;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -202,7 +201,7 @@ public class UsefulPsiTreeUtil {
   }
 
   @Nullable
-  public static <T> T getParentOfType(@Nullable PsiElement element, @NotNull Class<? extends T> aClass) {
+  public static <T> T getParentOfType(@Nullable PsiElement element, Class<? extends T> aClass) {
     if (element == null || element instanceof PsiFile) {
       return null;
     }
@@ -220,7 +219,7 @@ public class UsefulPsiTreeUtil {
   }
 
   @Nullable
-  public static PsiElement getParent(@Nullable PsiElement element, @NotNull IElementType elementType) {
+  public static PsiElement getParent(@Nullable PsiElement element, IElementType elementType) {
     if (element == null || element instanceof PsiFile) {
       return null;
     }
@@ -236,7 +235,7 @@ public class UsefulPsiTreeUtil {
   }
 
   @Nullable
-  public static <T extends PsiElement, K extends PsiElement> T  findParentOfTypeButStopIfTypeIs(PsiElement element,  @NotNull Class<T> toFind, @NotNull Class<K> toStop) {
+  public static <T extends PsiElement, K extends PsiElement> T  findParentOfTypeButStopIfTypeIs(PsiElement element,  Class<T> toFind, Class<K> toStop) {
     PsiElement parent = element.getParent();
     while (parent != null) {
       if (toFind.isInstance(parent)) {
@@ -252,7 +251,7 @@ public class UsefulPsiTreeUtil {
 
   @Nullable
   public static List<PsiElement> getPathToParentOfType(@Nullable PsiElement element,
-                                                       @NotNull Class<? extends PsiElement> aClass) {
+                                                       Class<? extends PsiElement> aClass) {
     if (element == null) return null;
     final List<PsiElement> result = new ArrayList<PsiElement>();
     while (element != null) {
@@ -280,7 +279,7 @@ public class UsefulPsiTreeUtil {
 
   @Nullable
   public static <T extends PsiElement> T[] getChildrenOfType(@Nullable PsiElement element,
-                                                             @NotNull Class<T> aClass,
+                                                             Class<T> aClass,
                                                              @Nullable PsiElement lastParent) {
     if (element == null) return null;
 

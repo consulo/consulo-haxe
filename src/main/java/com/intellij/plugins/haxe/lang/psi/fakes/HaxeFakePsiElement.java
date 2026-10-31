@@ -2,10 +2,10 @@ package com.intellij.plugins.haxe.lang.psi.fakes;
 
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.psi.SyntheticElement;
-import com.intellij.psi.impl.FakePsiElement;
-import com.intellij.psi.meta.PsiMetaOwner;
-import com.intellij.psi.meta.PsiPresentableMetaData;
+import consulo.language.psi.SyntheticElement;
+import consulo.language.impl.psi.FakePsiElement;
+import consulo.language.psi.meta.PsiMetaOwner;
+import consulo.language.psi.meta.PsiPresentableMetaData;
 
 public abstract class HaxeFakePsiElement extends FakePsiElement implements SyntheticElement //, PsiPresentableMetaData, PsiMetaOwner {
 {

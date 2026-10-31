@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.spellchecker;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeStringTemplateUtils;
 import com.intellij.spellchecker.inspections.PlainTextSplitter;
-import com.intellij.util.Consumer;
+import consulo.ide.impl.idea.util.Consumer;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.regex.MatchResult;
@@ -23,7 +22,7 @@ public class HaxeStringTextSplitter extends PlainTextSplitter {
 
 
     @Override
-    public void split(@Nullable String text, @NotNull TextRange range, @NotNull Consumer<TextRange> consumer) {
+    public void split(@Nullable String text, TextRange range, Consumer<TextRange> consumer) {
         String TextWithoutTemplate = getTextWithoutTemplate(text, HaxeStringTemplateUtils.longTemplate);
         TextWithoutTemplate = getTextWithoutTemplate(TextWithoutTemplate, HaxeStringTemplateUtils.shortTemplate);
         super.split(TextWithoutTemplate, range, consumer);

@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.ide.inspections.operators;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeUnaryExpression;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
@@ -15,8 +14,8 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import java.util.List;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 
@@ -24,12 +23,12 @@ import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 public class HaxeUnaryOperatorApplicabilityInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeUnaryExpression.class, HaxeUnaryOperatorApplicabilityInspection::check);
   }
 
 
-  public static void check(@NotNull HaxeUnaryExpression unaryExpression, @NotNull HaxeProblemReporter reporter) {
+  public static void check(HaxeUnaryExpression unaryExpression, HaxeProblemReporter reporter) {
     // ignore if  inside meta, ex @:op(A++)
     if (unaryExpression.getParent() instanceof HaxeCompiletimeMetaArg) return;
 
@@ -85,7 +84,7 @@ public class HaxeUnaryOperatorApplicabilityInspection extends HaxeInspection {
     }
   }
 
-  private static void checkIfPostOrPrefixIsValid(@NotNull HaxeUnaryExpression unaryExpression, @NotNull HaxeProblemReporter reporter, @NotNull ResultHolder result) {
+  private static void checkIfPostOrPrefixIsValid(HaxeUnaryExpression unaryExpression, HaxeProblemReporter reporter, ResultHolder result) {
       if (result.isUnknown()) return;
 
       SpecificTypeReference type = result.getType();

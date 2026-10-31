@@ -1,27 +1,26 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.executors.DefaultRunExecutor;
-import com.intellij.execution.filters.TextConsoleBuilderFactory;
-import com.intellij.execution.process.KillableColoredProcessHandler;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.process.ProcessTerminatedListener;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.execution.ui.RunContentDescriptor;
-import com.intellij.execution.ui.RunContentManager;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.executor.DefaultRunExecutor;
+import consulo.execution.ui.console.TextConsoleBuilderFactory;
+import consulo.ide.impl.idea.execution.process.KillableColoredProcessHandler;
+import consulo.process.event.ProcessEvent;
+import consulo.process.event.ProcessListener;
+import consulo.execution.process.ProcessTerminatedListener;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.execution.ui.RunContentDescriptor;
+import consulo.execution.ui.RunContentManager;
+import consulo.ui.NotificationType;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeCommandNotifications;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolCommandLines;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeUnsavedDocuments;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -38,19 +37,19 @@ public final class HaxeConsoleCommandRunner {
   private HaxeConsoleCommandRunner() {
   }
 
-  public static void run(@NotNull Project project,
-                         @NotNull String containerId,
-                         @NotNull String presentableName,
-                         @NotNull List<String> command,
+  public static void run(Project project,
+                         String containerId,
+                         String presentableName,
+                         List<String> command,
                          @Nullable String workDirectory) {
     run(project, containerId, presentableName, command, workDirectory, null);
   }
 
   /** Like {@link #run(Project, String, String, List, String)}; {@code onTerminated} runs after process exit (any thread). */
-  public static void run(@NotNull Project project,
-                         @NotNull String containerId,
-                         @NotNull String presentableName,
-                         @NotNull List<String> command,
+  public static void run(Project project,
+                         String containerId,
+                         String presentableName,
+                         List<String> command,
                          @Nullable String workDirectory,
                          @Nullable Runnable onTerminated) {
     // the command comes from the project's build configuration - project code
@@ -66,7 +65,7 @@ public final class HaxeConsoleCommandRunner {
       if (onTerminated != null) {
         processHandler.addProcessListener(new ProcessListener() {
           @Override
-          public void processTerminated(@NotNull ProcessEvent event) {
+          public void processTerminated(ProcessEvent event) {
             onTerminated.run();
           }
         });

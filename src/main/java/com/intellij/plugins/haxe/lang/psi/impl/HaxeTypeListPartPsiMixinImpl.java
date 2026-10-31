@@ -17,9 +17,9 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.util.Pair;
+import consulo.util.lang.Pair;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
@@ -28,14 +28,12 @@ import com.intellij.psi.*;
 import com.intellij.psi.impl.PsiSuperMethodImplUtil;
 import com.intellij.psi.impl.source.tree.java.PsiTypeParameterImpl;
 import com.intellij.psi.javadoc.PsiDocComment;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -79,7 +77,6 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
     super(stub, type);
   }
 
-  @NotNull
   private PsiClass getDelegate() {
     // We're going to try to cache our child.  If the code changes, then this reference
     // may refer to the wrong class.  In that case, it would be  better to do the
@@ -181,13 +178,11 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  @NotNull
   public PsiField[] getFields() {
     return getDelegate().getFields();
   }
 
   @Override
-  @NotNull
   public PsiMethod[] getMethods() {
     return getDelegate().getMethods();
   }
@@ -198,7 +193,6 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  @NotNull
   public PsiMethod[] findMethodsBySignature(PsiMethod patternMethod, boolean checkBases) {
     return getDelegate().findMethodsBySignature(patternMethod, checkBases);
   }
@@ -209,19 +203,16 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  @NotNull
   public PsiMethod[] findMethodsByName(String name, boolean checkBases) {
     return getDelegate().findMethodsByName(name, checkBases);
   }
 
   @Override
-  @NotNull
   public List<Pair<PsiMethod, PsiSubstitutor>> findMethodsAndTheirSubstitutorsByName(String name, boolean checkBases) {
     return getDelegate().findMethodsAndTheirSubstitutorsByName(name, checkBases);
   }
 
   @Override
-  @NotNull
   public List<Pair<PsiMethod, PsiSubstitutor>> getAllMethodsAndTheirSubstitutors() {
     return getDelegate().getAllMethodsAndTheirSubstitutors();
   }
@@ -252,7 +243,7 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  public boolean isInheritor(@NotNull PsiClass baseClass, boolean checkDeep) {
+  public boolean isInheritor(PsiClass baseClass, boolean checkDeep) {
     return getDelegate().isInheritor(baseClass, checkDeep);
   }
 
@@ -263,12 +254,11 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  public PsiElement setName(@NotNull String name) throws IncorrectOperationException {
+  public PsiElement setName(String name) throws IncorrectOperationException {
     return getDelegate().setName(name);
   }
 
   @Override
-  @NotNull
   public PsiMethod[] getConstructors() {
     return getDelegate().getConstructors();
   }
@@ -284,7 +274,6 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  @NotNull
   public PsiReferenceList getExtendsList() {
     return getDelegate().getExtendsList();
   }
@@ -295,49 +284,41 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  @NotNull
   public PsiClassType[] getExtendsListTypes() {
     return getDelegate().getExtendsListTypes();
   }
 
   @Override
-  @NotNull
   public PsiClassType[] getImplementsListTypes() {
     return getDelegate().getImplementsListTypes();
   }
 
   @Override
-  @NotNull
   public PsiClass[] getInnerClasses() {
     return getDelegate().getInnerClasses();
   }
 
   @Override
-  @NotNull
   public PsiField[] getAllFields() {
     return getDelegate().getAllFields();
   }
 
   @Override
-  @NotNull
   public PsiMethod[] getAllMethods() {
     return getDelegate().getAllMethods();
   }
 
   @Override
-  @NotNull
   public PsiClass[] getAllInnerClasses() {
     return getDelegate().getAllInnerClasses();
   }
 
   @Override
-  @NotNull
   public PsiClassInitializer[] getInitializers() {
     return getDelegate().getInitializers();
   }
 
   @Override
-  @NotNull
   public PsiTypeParameter[] getTypeParameters() {
     return getDelegate().getTypeParameters();
   }
@@ -353,13 +334,11 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  @NotNull
   public PsiClass[] getSupers() {
     return getDelegate().getSupers();
   }
 
   @Override
-  @NotNull
   public PsiClassType[] getSuperTypes() {
     return getDelegate().getSuperTypes();
   }
@@ -370,7 +349,6 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  @NotNull
   public Collection<HierarchicalMethodSignature> getVisibleSignatures() {
     return getDelegate().getVisibleSignatures();
   }
@@ -381,7 +359,7 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   }
 
   @Override
-  public boolean hasModifierProperty(@NotNull String name) {
+  public boolean hasModifierProperty(String name) {
     return getDelegate().hasModifierProperty(name);
   }
 
@@ -402,26 +380,23 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   //
 
   @Override
-  @NotNull
   public PsiAnnotation[] getAnnotations() {
     // Type parameters don't get modifiers.
     return PsiAnnotation.EMPTY_ARRAY;
   }
 
   @Override
-  public PsiAnnotation findAnnotation(@NotNull @NonNls String qualifiedName) {
+  public PsiAnnotation findAnnotation(String qualifiedName) {
     // Type parameters don't get modifiers.
     return null;
   }
 
   @Override
-  @NotNull
-  public PsiAnnotation addAnnotation(@NotNull @NonNls String qualifiedName) {
+  public PsiAnnotation addAnnotation(String qualifiedName) {
     throw new IncorrectOperationException();
   }
 
   @Override
-  @NotNull
   public PsiAnnotation[] getApplicableAnnotations() {
     return getAnnotations();
   }
@@ -444,12 +419,11 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
 
     private HaxeType myChildType = null;
 
-    public HaxeClassDelegateForTypeChild(@NotNull HaxeType childType) {
+    public HaxeClassDelegateForTypeChild(HaxeType childType) {
       super(childType.getNode());
       myChildType = childType;
     }
 
-    @NotNull
     protected HaxeReference getDelegate() {
       return myChildType.getReferenceExpression();
     }
@@ -478,7 +452,6 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
     }
 
     @Override
-    @NotNull
     public PsiMethod[] findMethodsBySignature(PsiMethod patternMethod, boolean checkBases) {
       log.warn("Unexpected call to findMethodsBySignature()");
       return PsiMethod.EMPTY_ARRAY;
@@ -491,21 +464,18 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
     }
 
     @Override
-    @NotNull
     public PsiMethod[] findMethodsByName(String name, boolean checkBases) {
       log.warn("Unexpected call to findMethodsByName()");
       return PsiMethod.EMPTY_ARRAY;
     }
 
     @Override
-    @NotNull
     public List<Pair<PsiMethod, PsiSubstitutor>> findMethodsAndTheirSubstitutorsByName(String name, boolean checkBases) {
       log.warn("Unexpected call to findMethodsAndTheirSubstitutorsByName()");
       return new ArrayList<Pair<PsiMethod,PsiSubstitutor>>();
     }
 
     @Override
-    @NotNull
     public List<Pair<PsiMethod, PsiSubstitutor>> getAllMethodsAndTheirSubstitutors() {
       log.warn("Unexpected call to getAllMethodsAndTheirSubstitutors");
       return new ArrayList<Pair<PsiMethod,PsiSubstitutor>>();
@@ -541,7 +511,6 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
       return parent;
     }
 
-    @NotNull
     @Override
     public PsiIdentifier getNameIdentifier() {
       // For a HaxeType, the identifier is two children below.  The first is
@@ -561,19 +530,17 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
     }
 
     @Override
-    public boolean isInheritor(@NotNull PsiClass baseClass, boolean checkDeep) {
+    public boolean isInheritor(PsiClass baseClass, boolean checkDeep) {
       HaxeClass resolved = getResolvedDelegate();
       return null != resolved && resolved.isInheritor(baseClass, checkDeep);
     }
 
     @Override
-    @NotNull
     public PsiClassType[] getExtendsListTypes() {
       return PsiClassType.EMPTY_ARRAY;
     }
 
     @Override
-    @NotNull
     public PsiClassType[] getImplementsListTypes() {
       return PsiClassType.EMPTY_ARRAY;
     }
@@ -591,21 +558,18 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
     }
 
     @Override
-    @NotNull
     public PsiClass[] getSupers() {
       HaxeClass resolved = getResolvedDelegate();
       return null == resolved ? PsiClass.EMPTY_ARRAY : resolved.getSupers();
     }
 
     @Override
-    @NotNull
     public PsiClassType[] getSuperTypes() {
       HaxeClass resolved = getResolvedDelegate();
       return null == resolved ? PsiClassType.EMPTY_ARRAY : resolved.getSuperTypes();
     }
 
     @Override
-    @NotNull
     public Collection<HierarchicalMethodSignature> getVisibleSignatures() {
       HaxeClass resolved = getResolvedDelegate();
       return PsiSuperMethodImplUtil.getVisibleSignatures(resolved);

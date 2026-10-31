@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.fileChooser.FileChooserDescriptor;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.fileChooser.FileChooserDescriptor;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.config.sdk.ui.FlexSdkSelector;
-import com.intellij.util.ui.FormBuilder;
+import consulo.ui.util.FormBuilder;
 import javax.swing.JComponent;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Editor for {@link FlashRunConfiguration}: module, the swf to launch, the
@@ -24,7 +23,7 @@ public final class FlashRunConfigurationEditor extends SettingsEditor<FlashRunCo
   private final FlexSdkSelector flexSdkSelector = new FlexSdkSelector();
   private final TextFieldWithBrowseButton playerField = new TextFieldWithBrowseButton();
 
-  public FlashRunConfigurationEditor(@NotNull Project project) {
+  public FlashRunConfigurationEditor(Project project) {
     FileChooserDescriptor swfDescriptor = FileChooserDescriptorFactory.singleFile()
       .withTitle(HaxeDebuggerBundle.message("flash.runner.editor.swf.chooser"))
       .withFileFilter(file -> "swf".equalsIgnoreCase(StringUtil.notNullize(file.getExtension())));
@@ -34,7 +33,7 @@ public final class FlashRunConfigurationEditor extends SettingsEditor<FlashRunCo
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull FlashRunConfiguration configuration) {
+  protected void resetEditorFrom(FlashRunConfiguration configuration) {
     moduleCombo.fillModules(configuration.getProject());
     moduleCombo.setSelectedModule(configuration.getConfigurationModule().getModule());
     swfField.setText(configuration.getSwfFilePath());
@@ -43,7 +42,7 @@ public final class FlashRunConfigurationEditor extends SettingsEditor<FlashRunCo
   }
 
   @Override
-  protected void applyEditorTo(@NotNull FlashRunConfiguration configuration) {
+  protected void applyEditorTo(FlashRunConfiguration configuration) {
     configuration.setModule(moduleCombo.getSelectedModule());
     configuration.setSwfFilePath(swfField.getText().trim());
     configuration.setFlexSdkName(flexSdkSelector.getSelectedName());
@@ -51,7 +50,7 @@ public final class FlashRunConfigurationEditor extends SettingsEditor<FlashRunCo
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return FormBuilder.createFormBuilder()
       .addLabeledComponent(HaxeDebuggerBundle.message("flash.runner.editor.module"), moduleCombo)
       .addLabeledComponent(HaxeDebuggerBundle.message("flash.runner.editor.swf"), swfField)

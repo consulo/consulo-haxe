@@ -22,21 +22,20 @@ import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFieldStub;
 import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class HaxeAbstractEnumModel extends HaxeAbstractClassModel implements HaxeEnumModel {
-  public HaxeAbstractEnumModel(@NotNull HaxeAbstractTypeDeclaration haxeClass) {
+  public HaxeAbstractEnumModel(HaxeAbstractTypeDeclaration haxeClass) {
     super(haxeClass);
   }
 
   @Override
-  public HaxeEnumValueModel getValue(@NotNull String name) {
+  public HaxeEnumValueModel getValue(String name) {
     HaxeFieldDeclaration value = getValueDeclarationsStream()
       .filter(declaration -> name.equals(declaration.getName()))
       .filter(HaxeAbstractEnumUtil::couldBeAbstractEnumField)

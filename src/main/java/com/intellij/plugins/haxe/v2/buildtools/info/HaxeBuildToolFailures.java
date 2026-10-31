@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.v2.buildtools.info;
 
-import com.intellij.execution.process.ProcessOutput;
+import consulo.process.local.ProcessOutput;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeLastFailures;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The last failed build-tool evaluation per build file path. An
@@ -17,18 +16,16 @@ import org.jetbrains.annotations.NotNull;
 @Service(Service.Level.PROJECT)
 public final class HaxeBuildToolFailures extends HaxeLastFailures {
 
-  public HaxeBuildToolFailures(@NotNull Project project) {
+  public HaxeBuildToolFailures(Project project) {
     super(project);
   }
 
-  @NotNull
-  public static HaxeBuildToolFailures getInstance(@NotNull Project project) {
+  public static HaxeBuildToolFailures getInstance(Project project) {
     return project.getService(HaxeBuildToolFailures.class);
   }
 
   /** The failure text for a tool run that timed out or exited with an error: the tool's first stderr line. */
-  @NotNull
-  static String failureOf(@NotNull String tool, @NotNull ProcessOutput output) {
+  static String failureOf(String tool, ProcessOutput output) {
     String detail = output.isTimeout()
                     ? HaxeBundle.message("haxe.toolwindow.build.file.tool.timeout")
                     : HaxeProjectInfoCache.firstErrorLine(output);
@@ -36,8 +33,7 @@ public final class HaxeBuildToolFailures extends HaxeLastFailures {
   }
 
   /** The failure text for a tool that could not be started. */
-  @NotNull
-  static String failureOf(@NotNull String tool, @NotNull Exception e) {
+  static String failureOf(String tool, Exception e) {
     return HaxeBundle.message("haxe.toolwindow.build.file.tool.failed", tool, e.getMessage());
   }
 }

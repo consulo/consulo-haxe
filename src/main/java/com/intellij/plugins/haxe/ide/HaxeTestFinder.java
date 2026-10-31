@@ -17,16 +17,15 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.openapi.util.Pair;
+import consulo.util.lang.Pair;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeClassNameUnifiedIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.index.HaxeClassNameStubIndex;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.testIntegration.TestFinder;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.editor.testIntegration.TestFinder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -37,13 +36,12 @@ import java.util.HashSet;
  */
 public class HaxeTestFinder implements TestFinder {
   @Override
-  public HaxeClass findSourceElement(@NotNull PsiElement from) {
+  public HaxeClass findSourceElement(PsiElement from) {
     return PsiTreeUtil.getStubOrPsiParentOfType(from, HaxeClass.class);
   }
 
-  @NotNull
   @Override
-  public Collection<PsiElement> findTestsForClass(@NotNull PsiElement element) {
+  public Collection<PsiElement> findTestsForClass(PsiElement element) {
     final HaxeClass haxeClass = findSourceElement(element);
     if (haxeClass == null) {
       return Collections.emptyList();
@@ -59,9 +57,8 @@ public class HaxeTestFinder implements TestFinder {
     return result;
   }
 
-  @NotNull
   @Override
-  public Collection<PsiElement> findClassesForTest(@NotNull PsiElement element) {
+  public Collection<PsiElement> findClassesForTest(PsiElement element) {
     final HaxeClass haxeClass = findSourceElement(element);
     if (haxeClass == null) {
       return Collections.emptyList();
@@ -85,7 +82,7 @@ public class HaxeTestFinder implements TestFinder {
   }
 
   @Override
-  public boolean isTest(@NotNull PsiElement element) {
+  public boolean isTest(PsiElement element) {
     final HaxeClass haxeClass = findSourceElement(element);
     if (haxeClass == null) {
       return false;

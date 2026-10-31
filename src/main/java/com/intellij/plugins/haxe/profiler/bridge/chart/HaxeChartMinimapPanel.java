@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
-import com.intellij.ui.JBColor;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
+import consulo.ui.ex.JBColor;
+import consulo.ui.ex.awt.JBUI;
 
 import javax.swing.JComponent;
 import java.awt.Color;
@@ -51,7 +50,7 @@ final class HaxeChartMinimapPanel extends JComponent {
     RIGHT_EDGE
   }
 
-  HaxeChartMinimapPanel(@NotNull BiConsumer<Long, Long> windowConsumer) {
+  HaxeChartMinimapPanel(BiConsumer<Long, Long> windowConsumer) {
     this.windowConsumer = windowConsumer;
     setOpaque(false);
     MouseAdapter mouse = new MouseAdapter() {
@@ -80,7 +79,7 @@ final class HaxeChartMinimapPanel extends JComponent {
   }
 
   /** The strip's session-wide content; frame bars win when the capture has frames. */
-  void setContent(long durationUs, @NotNull List<UsSpan> frameSpans, @NotNull List<UsSpan> activitySpans) {
+  void setContent(long durationUs, List<UsSpan> frameSpans, List<UsSpan> activitySpans) {
     this.durationUs = Math.max(durationUs, 1);
     this.frameSpans = frameSpans;
     this.activitySpans = activitySpans;

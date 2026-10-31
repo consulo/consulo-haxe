@@ -19,25 +19,23 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.language.ast.ASTNode;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileWithId;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.CachedValuesManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileWithId;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.application.util.CachedValuesManager;
+import org.jspecify.annotations.Nullable;
 
 // TODO mlo: consider creating different reference types for  class, abstract, enum, typeParameter?, anonymous, etc
 // and then move to new package for References, functions/ functionTypes might need something too.
 
 public class HaxeClassReference {
   public final String name;
-  @NotNull
   public final PsiElement elementContext;
   public final HaxeClassModel classModel;
   public HaxeClass clazz;
@@ -45,14 +43,14 @@ public class HaxeClassReference {
   /** The key {@link HaxeGenericResolver#toCacheString()} uses for this class; computed once. */
   private String cacheKey;
 
-  public HaxeClassReference(@NotNull HaxeClassModel classModel, @NotNull PsiElement elementContext) {
+  public HaxeClassReference(HaxeClassModel classModel, PsiElement elementContext) {
     this.name = getClassName(classModel);
     this.elementContext = elementContext;
     this.classModel = classModel;
     this.isTypeParameter =  classModel.isTypeParameter();
   }
 
-  public HaxeClassReference(@NotNull HaxeClassModel classModel, @NotNull PsiElement elementContext, boolean isTypeParameter) {
+  public HaxeClassReference(HaxeClassModel classModel, PsiElement elementContext, boolean isTypeParameter) {
     this.name = getClassName(classModel);
     this.elementContext = elementContext;
     this.classModel = null;
@@ -60,21 +58,21 @@ public class HaxeClassReference {
   }
 
 
-  public static HaxeClassReference createNoModelClassReference(String name, @NotNull PsiElement elementContext, boolean isTypeParameter) {
+  public static HaxeClassReference createNoModelClassReference(String name, PsiElement elementContext, boolean isTypeParameter) {
     return new HaxeClassReference(name, elementContext, isTypeParameter);
   }
-  public static HaxeClassReference createNoModelClassReference(String name, @NotNull PsiElement elementContext) {
+  public static HaxeClassReference createNoModelClassReference(String name, PsiElement elementContext) {
     return new HaxeClassReference(name, elementContext, false);
   }
 
-  private HaxeClassReference(@NotNull String name, @NotNull PsiElement elementContext, boolean isTypeParameter) {
+  private HaxeClassReference(String name, PsiElement elementContext, boolean isTypeParameter) {
     this.name = name;
     this.elementContext = elementContext;
     this.classModel = null;
     this.isTypeParameter = isTypeParameter;
   }
 
-  protected HaxeClassReference(String name, @NotNull HaxeClassModel classModel, @NotNull PsiElement elementContext) {
+  protected HaxeClassReference(String name, HaxeClassModel classModel, PsiElement elementContext) {
     this.name = name;
     this.elementContext = elementContext;
     this.classModel = classModel;

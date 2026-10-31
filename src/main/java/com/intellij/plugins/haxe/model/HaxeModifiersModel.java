@@ -7,10 +7,9 @@ import com.intellij.plugins.haxe.metadata.HaxeMetadataList;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataListOwner;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.StubBasedPsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.StubBasedPsiElement;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeModifiersModel {
   private PsiElement baseElement;
@@ -103,7 +102,6 @@ public class HaxeModifiersModel {
 
   private HaxeDocumentModel _document = null;
 
-  @NotNull
   public HaxeDocumentModel getDocument() {
     if (_document == null) _document = new HaxeDocumentModel(baseElement);
     return _document;

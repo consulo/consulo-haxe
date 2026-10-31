@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.profiler.bridge.tracy;
 
-import com.intellij.openapi.options.UnnamedConfigurable;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.configurable.UnnamedConfigurable;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.ui.components.JBTextField;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.ex.awt.JBTextField;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
@@ -21,7 +20,6 @@ final class HaxeHxcppTracyProfilerConfigurable implements UnnamedConfigurable {
 
   /** One protocol dropdown entry: a version, or null for detection. */
   private record ProtocolChoice(@Nullable TracyProtocolVersion version) {
-    @NotNull
     String label() {
       if (version == null) return HaxeProfilerBundle.message("haxe.profiler.tracy.protocol.auto");
       return HaxeHxcppTracyProfilerConfigurationType.protocolLabel(version);
@@ -35,7 +33,7 @@ final class HaxeHxcppTracyProfilerConfigurable implements UnnamedConfigurable {
   private JBCheckBox collectProcessCpuCheckbox;
   private JComboBox<ProtocolChoice> protocolCombo;
 
-  HaxeHxcppTracyProfilerConfigurable(@NotNull HaxeHxcppTracyProfilerConfigurationState state) {
+  HaxeHxcppTracyProfilerConfigurable(HaxeHxcppTracyProfilerConfigurationState state) {
     this.state = state;
   }
 

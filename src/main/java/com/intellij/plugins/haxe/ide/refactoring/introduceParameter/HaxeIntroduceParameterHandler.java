@@ -17,8 +17,8 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.introduceParameter;
 
-import com.intellij.codeInsight.CodeInsightUtilCore;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.CodeInsightUtilCore;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceHandler;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceOperation;
@@ -27,12 +27,11 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiParserFacade;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.psi.util.PsiUtilCore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiParserFacade;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiUtilCore;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -46,7 +45,7 @@ public class HaxeIntroduceParameterHandler extends HaxeIntroduceHandler {
     super(HaxeBundle.message("refactoring.introduce.parameter.dialog.title"));
   }
 
-  protected   @NotNull String getActionName() {
+  protected   String getActionName() {
     return "Introduce Parameter";
   }
 
@@ -110,7 +109,7 @@ public class HaxeIntroduceParameterHandler extends HaxeIntroduceHandler {
     return HaxeExpressionEvaluator.evaluate(initializer, null).result;
   }
 
-  private @NotNull String getConstantString(PsiElement expression) {
+  private String getConstantString(PsiElement expression) {
      if (isLiteral(expression)) {
       return " = " + expression.getText();
     }
@@ -135,7 +134,7 @@ public class HaxeIntroduceParameterHandler extends HaxeIntroduceHandler {
     return HaxeElementGenerator.createParameter(project, text);
   }
 
-  protected void modifyDeclaration(@NotNull PsiElement declaration, HaxeIntroduceOperation operation) {
+  protected void modifyDeclaration(PsiElement declaration, HaxeIntroduceOperation operation) {
     PsiElement expression = operation.getInitializer();
     if (declaration instanceof  HaxeParameter parameter) {
       if (isLiteral(expression)) {
@@ -170,7 +169,7 @@ public class HaxeIntroduceParameterHandler extends HaxeIntroduceHandler {
     }
   }
 
-  private static void insertParameterAssignStatement(@NotNull HaxeParameter parameter, PsiElement expression) {
+  private static void insertParameterAssignStatement(HaxeParameter parameter, PsiElement expression) {
     Project project = expression.getProject();
 
     String paramName = parameter.getComponentName().getText();
@@ -186,7 +185,7 @@ public class HaxeIntroduceParameterHandler extends HaxeIntroduceHandler {
     CodeInsightUtilCore.forcePsiPostprocessAndRestoreElement(expression.getContainingFile());
   }
 
-  private static @NotNull PsiElement findInsertBeforeElement(@NotNull PsiElement startElement, HaxeBlockStatement block) {
+  private static PsiElement findInsertBeforeElement(PsiElement startElement, HaxeBlockStatement block) {
     PsiElement insertBeforeElement = startElement;
     PsiElement parent = startElement.getParent();
 
@@ -199,9 +198,9 @@ public class HaxeIntroduceParameterHandler extends HaxeIntroduceHandler {
 
 
   @Override
-  protected PsiElement addDeclaration(@NotNull final PsiElement expression,
-                                      @NotNull final PsiElement declaration,
-                                      @NotNull HaxeIntroduceOperation operation) {
+  protected PsiElement addDeclaration(final PsiElement expression,
+                                      final PsiElement declaration,
+                                      HaxeIntroduceOperation operation) {
     return doIntroduceParameter(expression, declaration, operation.getOccurrences(), operation.isReplaceAll());
   }
 

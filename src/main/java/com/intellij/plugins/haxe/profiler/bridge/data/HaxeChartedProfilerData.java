@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.profiler.bridge.data;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.project.Project;
+import consulo.disposer.Disposable;
+import consulo.application.ApplicationManager;
+import consulo.logging.Logger;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeLiveCaptures;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerTabContent;
@@ -14,9 +14,8 @@ import com.intellij.profiler.api.CallTreeBuildingData;
 import com.intellij.profiler.api.MultipleCallTreesProfilerData;
 import com.intellij.profiler.api.ProfilerData;
 import com.intellij.profiler.ui.MainCallTreeDataComponent;
-import com.intellij.ui.tabs.TabInfo;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ide.impl.idea.ui.tabs.TabInfo;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 import java.io.IOException;
@@ -40,7 +39,7 @@ abstract class HaxeChartedProfilerData implements ProfilerData {
 
   private final MultipleCallTreesProfilerData trees;
 
-  protected HaxeChartedProfilerData(@NotNull MultipleCallTreesProfilerData trees) {
+  protected HaxeChartedProfilerData(MultipleCallTreesProfilerData trees) {
     this.trees = trees;
   }
 
@@ -52,24 +51,21 @@ abstract class HaxeChartedProfilerData implements ProfilerData {
   protected abstract boolean hasChartData();
 
   /** The Call Chart: self-refreshing while {@code live} is non-null. */
-  @NotNull
-  protected abstract JComponent createCallChart(@NotNull Project project, HaxeLiveCaptures.@Nullable Entry live,
-                                                @NotNull Disposable parent);
+  protected abstract JComponent createCallChart(Project project, HaxeLiveCaptures.@Nullable Entry live,
+                                                Disposable parent);
 
   /** The data parsed again from the completed session file. */
-  @NotNull
-  protected abstract HaxeChartedProfilerData reparse(@NotNull Path completedFile) throws IOException;
+  protected abstract HaxeChartedProfilerData reparse(Path completedFile) throws IOException;
 
   /** One call-tree state over the builder's stacks. */
-  @NotNull
-  static CallTreeBuildingData callTree(@NotNull String nameKey, @NotNull DummyCallTreeBuilder<BaseCallStackElement> builder,
-                                       @NotNull String id) {
+  static CallTreeBuildingData callTree(String nameKey, DummyCallTreeBuilder<BaseCallStackElement> builder,
+                                       String id) {
     return new CallTreeBuildingData(HaxeProfilerBundle.message(nameKey), new HaxeCallStackElementRenderer(), builder, id);
   }
 
   /** The standard tabs plus the Call Chart (non-closable, not auto-selected, no event-state controller). */
   @Override
-  public final @NotNull JComponent doCreateTopLevelComponent(@NotNull Project project, @NotNull Disposable parent) {
+  public final JComponent doCreateTopLevelComponent(Project project, Disposable parent) {
     Path file = sessionFile();
     HaxeLiveCaptures.Entry live = file == null ? null : HaxeLiveCaptures.find(file);
     if (live != null && live.isLive()) {

@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.profiler.bridge.js;
 
-import com.intellij.openapi.options.UnnamedConfigurable;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.ui.components.JBTextField;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.configurable.UnnamedConfigurable;
+import consulo.util.lang.StringUtil;
+import consulo.ui.ex.awt.JBTextField;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 import javax.swing.JPanel;
@@ -16,7 +15,7 @@ final class HaxeJsProfilerConfigurable implements UnnamedConfigurable {
   private JPanel panel;
   private JBTextField intervalField;
 
-  HaxeJsProfilerConfigurable(@NotNull HaxeJsProfilerConfigurationState state) {
+  HaxeJsProfilerConfigurable(HaxeJsProfilerConfigurationState state) {
     this.state = state;
   }
 

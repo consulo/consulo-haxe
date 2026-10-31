@@ -18,13 +18,11 @@
 package com.intellij.plugins.haxe.buildsystem.hxml.psi;
 
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 
 public class HXMLTokenType extends IElementType {
 
-  public HXMLTokenType(@NotNull @NonNls String debugName) {
+  public HXMLTokenType(String debugName) {
     super(debugName, HXMLLanguage.INSTANCE);
   }
 

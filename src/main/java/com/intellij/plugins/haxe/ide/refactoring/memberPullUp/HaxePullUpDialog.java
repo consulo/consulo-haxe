@@ -17,35 +17,34 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.memberPullUp;
 
-import com.intellij.openapi.help.HelpManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Comparing;
+import consulo.application.HelpManager;
+import consulo.project.Project;
+import consulo.util.lang.Comparing;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.psi.*;
-import com.intellij.psi.statistics.StatisticsInfo;
-import com.intellij.psi.statistics.StatisticsManager;
+import consulo.ide.impl.psi.statistics.StatisticsInfo;
+import consulo.ide.impl.psi.statistics.StatisticsManager;
 import com.intellij.psi.util.MethodSignature;
 import com.intellij.psi.util.MethodSignatureUtil;
 import com.intellij.psi.util.PsiUtil;
 import com.intellij.psi.util.TypeConversionUtil;
 import com.intellij.refactoring.HelpID;
 import com.intellij.refactoring.JavaRefactoringSettings;
-import com.intellij.refactoring.RefactoringBundle;
-import com.intellij.refactoring.classMembers.MemberInfoModel;
+import consulo.language.editor.refactoring.RefactoringBundle;
+import consulo.language.editor.refactoring.classMember.MemberInfoModel;
 import com.intellij.refactoring.memberPullUp.JavaPullUpHandler;
-import com.intellij.refactoring.memberPullUp.PullUpDialogBase;
-import com.intellij.refactoring.ui.AbstractMemberSelectionTable;
+import consulo.ide.impl.idea.refactoring.memberPullUp.PullUpDialogBase;
+import consulo.ide.impl.idea.refactoring.ui.AbstractMemberSelectionTable;
 import com.intellij.refactoring.ui.ClassCellRenderer;
-import com.intellij.refactoring.ui.DocCommentPanel;
+import consulo.ide.impl.idea.refactoring.ui.DocCommentPanel;
 import com.intellij.refactoring.ui.MemberSelectionTable;
-import com.intellij.refactoring.util.DocCommentPolicy;
+import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
 import com.intellij.refactoring.util.RefactoringHierarchyUtil;
 import com.intellij.refactoring.util.classMembers.InterfaceContainmentVerifier;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
 import com.intellij.refactoring.util.classMembers.MemberInfoStorage;
 import com.intellij.refactoring.util.classMembers.UsesAndInterfacesDependencyMemberInfoModel;
-import com.intellij.util.ui.UIUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.ui.ex.awt.UIUtil;
 
 import javax.swing.*;
 import java.awt.*;
@@ -219,7 +218,7 @@ public class HaxePullUpDialog extends PullUpDialogBase<MemberInfoStorage, Member
       return false;
     }
     @Override
-    public int checkForProblems(@NotNull MemberInfo member) {
+    public int checkForProblems(MemberInfo member) {
       if (member.isChecked()) return OK;
       PsiClass currentSuperClass = getSuperClass();
       if (currentSuperClass != null && currentSuperClass.isInterface()) {

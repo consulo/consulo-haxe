@@ -18,16 +18,15 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
 
-import com.intellij.ide.hierarchy.HierarchyNodeDescriptor;
-import com.intellij.ide.hierarchy.HierarchyTreeStructure;
-import com.intellij.ide.util.treeView.NodeDescriptor;
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.project.Project;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyTreeStructure;
+import consulo.ui.ex.tree.NodeDescriptor;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.hierarchy.type.HaxeTypeHierarchyNodeDescriptor;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.psi.PsiClass;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.util.collection.ArrayUtil;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -49,8 +48,7 @@ public class HaxeSubtypesHierarchyTreeStructure extends HierarchyTreeStructure {
     this(project, scopeType, new HaxeTypeHierarchyNodeDescriptor(project, null, psiClass, true));
   }
 
-  @NotNull
-  protected final Object @NotNull [] buildChildren(@NotNull final HierarchyNodeDescriptor descriptor) {
+  protected final Object [] buildChildren(final HierarchyNodeDescriptor descriptor) {
 
     final HaxeClass theHaxeClass = ((HaxeTypeHierarchyNodeDescriptor) descriptor).getHaxeClass();
     if (null == theHaxeClass) return ArrayUtil.EMPTY_OBJECT_ARRAY;
@@ -84,8 +82,7 @@ public class HaxeSubtypesHierarchyTreeStructure extends HierarchyTreeStructure {
     }
   }
 
-  @NotNull
-  private Object[] typeListToObjArray(@NotNull final HaxeTypeHierarchyNodeDescriptor descriptor, @NotNull final List<PsiClass> classes) {
+  private Object[] typeListToObjArray(final HaxeTypeHierarchyNodeDescriptor descriptor, final List<PsiClass> classes) {
     final int size = classes.size();
     if (size > 0) {
       final List<HaxeTypeHierarchyNodeDescriptor> descriptors = new ArrayList<HaxeTypeHierarchyNodeDescriptor>(size);

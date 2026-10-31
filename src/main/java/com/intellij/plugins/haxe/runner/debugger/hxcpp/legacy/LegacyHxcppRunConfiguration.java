@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.legacy;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
 
 /// The legacy HXCPP debugger configuration: launches a hxcpp-compiled
 /// executable whose program was built with the old `debugger` haxelib
@@ -61,7 +60,7 @@ public class LegacyHxcppRunConfiguration extends DapExecutableRunConfigurationBa
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new LegacyHxcppRunConfigurationEditor(getProject());
   }
 
@@ -85,7 +84,7 @@ public class LegacyHxcppRunConfiguration extends DapExecutableRunConfigurationBa
   // remote debug the returned state is never executed (the debug runner only
   // listens).
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) throws ExecutionException {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
     boolean debug = DefaultDebugExecutor.EXECUTOR_ID.equals(executor.getId());
     return new DapCommandLineRunningState(env, () -> createCommandLine(debug));
@@ -103,7 +102,7 @@ public class LegacyHxcppRunConfiguration extends DapExecutableRunConfigurationBa
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     try {
       port = Integer.parseInt(JDOMExternalizerUtil.readField(element, PORT, String.valueOf(DEFAULT_PORT)));
@@ -114,7 +113,7 @@ public class LegacyHxcppRunConfiguration extends DapExecutableRunConfigurationBa
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element);
     JDOMExternalizerUtil.writeField(element, PORT, String.valueOf(port));
     JDOMExternalizerUtil.writeField(element, REMOTE, String.valueOf(remoteDebugging));

@@ -2,11 +2,10 @@ package com.intellij.plugins.haxe.v2.diagram;
 
 import com.intellij.diagram.*;
 import com.intellij.diagram.extras.DiagramExtras;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The Diagrams-plugin provider for a build file's project diagram: the build
@@ -27,57 +26,57 @@ public final class HaxeLibraryDiagramProvider extends DiagramProvider<HaxeLibrar
   }
 
   @Override
-  public @NotNull String getID() {
+  public String getID() {
     return ID;
   }
 
   @Override
-  public @NotNull String getPresentableName() {
+  public String getPresentableName() {
     return HaxeBundle.message("haxe.library.diagram.name");
   }
 
   @Override
-  public @NotNull DiagramDataModel<HaxeLibraryDiagramElement> createDataModel(@NotNull Project project,
+  public DiagramDataModel<HaxeLibraryDiagramElement> createDataModel(Project project,
                                                                             @Nullable HaxeLibraryDiagramElement element,
                                                                             @Nullable VirtualFile file,
-                                                                            @NotNull DiagramPresentationModel presentationModel) {
+                                                                            DiagramPresentationModel presentationModel) {
     return new HaxeLibraryDiagramDataModel(project, this, element);
   }
 
   @Override
-  public @NotNull DiagramVisibilityManager createVisibilityManager() {
+  public DiagramVisibilityManager createVisibilityManager() {
     return EmptyDiagramVisibilityManager.INSTANCE;
   }
 
   @Override
-  public @NotNull DiagramNodeContentManager createNodeContentManager() {
+  public DiagramNodeContentManager createNodeContentManager() {
     return new HaxeLibraryDiagramContentManager();
   }
 
   @Override
-  public DiagramCategory @NotNull [] getAllContentCategories() {
+  public DiagramCategory [] getAllContentCategories() {
     return HaxeLibraryDiagramContentManager.CATEGORIES;
   }
 
   @Override
-  public @NotNull DiagramElementManager<HaxeLibraryDiagramElement> getElementManager() {
+  public DiagramElementManager<HaxeLibraryDiagramElement> getElementManager() {
     return elementManager;
   }
 
   @Override
-  public @NotNull DiagramVfsResolver<HaxeLibraryDiagramElement> getVfsResolver() {
+  public DiagramVfsResolver<HaxeLibraryDiagramElement> getVfsResolver() {
     return vfsResolver;
   }
 
   @Override
-  public @NotNull DiagramExtras<HaxeLibraryDiagramElement> getExtras() {
+  public DiagramExtras<HaxeLibraryDiagramElement> getExtras() {
     return extras;
   }
 
   /** The edges carry their own relationship; nothing is derived between arbitrary node pairs. */
   @SuppressWarnings("unchecked")
   @Override
-  public @NotNull DiagramRelationshipManager<HaxeLibraryDiagramElement> getRelationshipManager() {
+  public DiagramRelationshipManager<HaxeLibraryDiagramElement> getRelationshipManager() {
     return (DiagramRelationshipManager<HaxeLibraryDiagramElement>)DiagramRelationshipManager.NO_RELATIONSHIP_MANAGER;
   }
 }

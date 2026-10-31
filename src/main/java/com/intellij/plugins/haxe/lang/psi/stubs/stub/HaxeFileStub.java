@@ -2,11 +2,10 @@ package com.intellij.plugins.haxe.lang.psi.stubs.stub;
 
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.stubs.PsiFileStubImpl;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.psi.stub.PsiFileStubImpl;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
 
 public class HaxeFileStub extends PsiFileStubImpl<HaxeFile> {
 
@@ -21,7 +20,7 @@ public class HaxeFileStub extends PsiFileStubImpl<HaxeFile> {
   }
 
   @Override
-  public @NotNull IElementType getFileElementType() {
+  public IElementType getFileElementType() {
     return HaxeTokenTypeSets.HAXE_FILE;
   }
 
@@ -29,7 +28,6 @@ public class HaxeFileStub extends PsiFileStubImpl<HaxeFile> {
    * Returns the package name by finding the child {@link HaxePackageStub}.
    * This avoids storing a redundant copy of the package name on the file stub itself.
    */
-  @NotNull
   public String getPackageName() {
     for (StubElement<?> child : getChildrenStubs()) {
       if (child instanceof HaxePackageStub packageStub) {

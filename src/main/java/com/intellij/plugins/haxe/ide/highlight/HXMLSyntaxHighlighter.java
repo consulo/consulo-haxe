@@ -18,21 +18,20 @@
  */
 package com.intellij.plugins.haxe.ide.highlight;
 
-import com.intellij.lexer.FlexAdapter;
-import com.intellij.lexer.Lexer;
-import com.intellij.openapi.editor.DefaultLanguageHighlighterColors;
-import com.intellij.openapi.editor.HighlighterColors;
-import com.intellij.openapi.editor.colors.TextAttributesKey;
-import com.intellij.openapi.fileTypes.SyntaxHighlighterBase;
+import consulo.language.lexer.FlexAdapter;
+import consulo.language.lexer.Lexer;
+import consulo.codeEditor.DefaultLanguageHighlighterColors;
+import consulo.codeEditor.HighlighterColors;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.language.editor.highlight.SyntaxHighlighterBase;
 import com.intellij.plugins.haxe.hxml.lexer.HXMLLexer;
 import com.intellij.plugins.haxe.hxml.psi.HXMLTypes;
-import com.intellij.psi.TokenType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.TokenType;
+import consulo.language.ast.IElementType;
 
 import java.io.Reader;
 
-import static com.intellij.openapi.editor.colors.TextAttributesKey.createTextAttributesKey;
+import static consulo.colorScheme.TextAttributesKey.createTextAttributesKey;
 
 public class HXMLSyntaxHighlighter extends SyntaxHighlighterBase {
   public static final TextAttributesKey KEY = createTextAttributesKey("SIMPLE_KEY", DefaultLanguageHighlighterColors.KEYWORD);
@@ -51,13 +50,11 @@ public class HXMLSyntaxHighlighter extends SyntaxHighlighterBase {
   private static final TextAttributesKey[] CLASS_NAME_KEYS = new TextAttributesKey[]{CLASS_NAME};
   private static final TextAttributesKey[] EMPTY_KEYS = new TextAttributesKey[0];
 
-  @NotNull
   @Override
   public Lexer getHighlightingLexer() {
     return new FlexAdapter(new HXMLLexer((Reader)null));
   }
 
-  @NotNull
   @Override
   public TextAttributesKey[] getTokenHighlights(IElementType tokenType) {
     if (tokenType.equals(HXMLTypes.KEY_TOKEN)) {

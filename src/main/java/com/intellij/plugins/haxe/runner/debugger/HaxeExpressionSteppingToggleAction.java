@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.runner.debugger;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.ToggleAction;
-import com.intellij.openapi.project.DumbAware;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.ToggleAction;
+import consulo.application.dumb.DumbAware;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The Variables-view settings (gear) toggle "Expression stepping", shown for
@@ -21,7 +20,7 @@ public final class HaxeExpressionSteppingToggleAction extends ToggleAction imple
   private final Supplier<Boolean> state;
   private final Consumer<Boolean> push;
 
-  public HaxeExpressionSteppingToggleAction(@NotNull Supplier<Boolean> state, @NotNull Consumer<Boolean> push) {
+  public HaxeExpressionSteppingToggleAction(Supplier<Boolean> state, Consumer<Boolean> push) {
     super(HaxeDebuggerBundle.message("haxe.debugger.expression.stepping"),
           HaxeDebuggerBundle.message("haxe.debugger.expression.stepping.description"), null);
     this.state = state;
@@ -29,17 +28,17 @@ public final class HaxeExpressionSteppingToggleAction extends ToggleAction imple
   }
 
   @Override
-  public boolean isSelected(@NotNull AnActionEvent e) {
+  public boolean isSelected(AnActionEvent e) {
     return state.get();
   }
 
   @Override
-  public void setSelected(@NotNull AnActionEvent e, boolean selected) {
+  public void setSelected(AnActionEvent e, boolean selected) {
     push.accept(selected);
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.BGT;
   }
 }

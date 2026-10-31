@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.application.Application;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
+import consulo.application.Application;
+import consulo.application.ApplicationManager;
+import consulo.document.FileDocumentManager;
 
 /**
  * Flushes unsaved editor buffers to disk before a build tool runs — the

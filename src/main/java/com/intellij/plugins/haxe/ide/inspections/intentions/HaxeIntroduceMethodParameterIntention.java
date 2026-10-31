@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import com.intellij.codeInspection.util.IntentionName;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.psi.util.PsiUtilCore;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiUtilCore;
 
 import java.util.List;
 
@@ -23,21 +22,21 @@ public class HaxeIntroduceMethodParameterIntention extends HaxeUnresolvedSymbolI
 
   public HaxeIntroduceMethodParameterIntention(HaxeReferenceExpression expression, HaxeMethodDeclaration declaration) {
     super(expression);
-    @NotNull PsiElement[] children = expression.getChildren();
+    PsiElement[] children = expression.getChildren();
     expressionText = children[children.length-1].getText();
     myDeclarationName = declaration.getName();
   }
 
 
   @Override
-  public @IntentionName @NotNull String getText() {
+  public @IntentionName String getText() {
     return HaxeBundle.message("haxe.intention.create.parameter", expressionText, myDeclarationName);
   }
 
 
 
   @Override
-  protected PsiFile perform(@NotNull Project project, @NotNull PsiElement element, @NotNull Editor editor, boolean preview) {
+  protected PsiFile perform(Project project, PsiElement element, Editor editor, boolean preview) {
     HaxeMethodDeclaration methodDeclaration = PsiTreeUtil.getParentOfType(element, HaxeMethodDeclaration.class);
 
     if (methodDeclaration != null) {
@@ -59,10 +58,10 @@ public class HaxeIntroduceMethodParameterIntention extends HaxeUnresolvedSymbolI
   }
 
 
-  private HaxeParameter generateParameter(@NotNull Project project) {
+  private HaxeParameter generateParameter(Project project) {
     return HaxeElementGenerator.createParameter(project, expressionText + ":" + guessElementTypeText() );
   }
-  private PsiElement generateComma(@NotNull Project project) {
+  private PsiElement generateComma(Project project) {
     return HaxeElementGenerator.createComma(project);
   }
 

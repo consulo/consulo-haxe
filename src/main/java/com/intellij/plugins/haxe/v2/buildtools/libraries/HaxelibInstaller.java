@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.CapturingProcessHandler;
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.CapturingProcessHandler;
+import consulo.process.local.ProcessOutput;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.haxelib.HaxelibGitSpec;
 import com.intellij.plugins.haxe.haxelib.HaxelibSemVer;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -39,7 +38,7 @@ public final class HaxelibInstaller {
    * git selection that install makes current (it is what the pin asks for).
    */
   @Nullable
-  public static String install(@NotNull Project project, @NotNull String name,
+  public static String install(Project project, String name,
                                @Nullable String version, @Nullable String resolvedVersion) {
     HaxelibGitSpec gitSpec = HaxelibGitSpec.parse(version);
     if (gitSpec != null) {
@@ -59,8 +58,8 @@ public final class HaxelibInstaller {
    * version as current.
    */
   @Nullable
-  public static String installGit(@NotNull Project project, @NotNull String name,
-                                  @NotNull String url, @Nullable String ref) {
+  public static String installGit(Project project, String name,
+                                  String url, @Nullable String ref) {
     var parameters = new ArrayList<>(List.of("git", name, url));
     if (ref != null && !ref.isBlank()) {
       parameters.add(ref);
@@ -70,13 +69,13 @@ public final class HaxelibInstaller {
   }
 
   /** Whether haxelib resolves the library (installed, dev or git) — runs {@code haxelib path}. */
-  public static boolean isInstalled(@NotNull Project project, @NotNull String name) {
+  public static boolean isInstalled(Project project, String name) {
     return run(project, List.of("path", name)) == null;
   }
 
   /** Runs {@code haxelib remove <name> [version]}; null on success, else the failure detail. */
   @Nullable
-  public static String remove(@NotNull Project project, @NotNull String name, @Nullable String version) {
+  public static String remove(Project project, String name, @Nullable String version) {
     var parameters = new ArrayList<>(List.of("remove", name));
     if (version != null && !version.isBlank()) {
       parameters.add(version);
@@ -86,7 +85,7 @@ public final class HaxelibInstaller {
 
   /** Runs {@code haxelib set <name> <version> --always}; null on success, else the failure detail. */
   @Nullable
-  public static String setCurrent(@NotNull Project project, @NotNull String name, @NotNull String version) {
+  public static String setCurrent(Project project, String name, String version) {
     return run(project, List.of("set", name, version, "--always"));
   }
 
@@ -96,7 +95,7 @@ public final class HaxelibInstaller {
    * installed release too - dev registration creates the repository entry.
    */
   @Nullable
-  public static String setDev(@NotNull Project project, @NotNull String name, @NotNull String directory) {
+  public static String setDev(Project project, String name, String directory) {
     return run(project, List.of("dev", name, directory));
   }
 
@@ -107,12 +106,12 @@ public final class HaxelibInstaller {
    * release needs this on top of {@link #setCurrent}.
    */
   @Nullable
-  public static String clearDev(@NotNull Project project, @NotNull String name) {
+  public static String clearDev(Project project, String name) {
     return run(project, List.of("dev", name));
   }
 
   @Nullable
-  private static String run(@NotNull Project project, @NotNull List<String> parameters) {
+  private static String run(Project project, List<String> parameters) {
     GeneralCommandLine commandLine = haxelibCommand(project, parameters);
     try {
       ProcessOutput output = new CapturingProcessHandler(commandLine).runProcess(INSTALL_TIMEOUT_MS);
@@ -131,16 +130,14 @@ public final class HaxelibInstaller {
   }
 
   /** Installs are project-wide: the project node's haxelib, run from the project directory. */
-  @NotNull
-  private static GeneralCommandLine haxelibCommand(@NotNull Project project, @NotNull List<String> parameters) {
+  private static GeneralCommandLine haxelibCommand(Project project, List<String> parameters) {
     String basePath = project.getBasePath();
     Path workDirectory = basePath == null ? null : Path.of(basePath);
     return HaxelibCommands.commandLine(project, HaxeContainers.projectNodeContainerId(project), workDirectory, parameters);
   }
 
   // "haxelib install name [version] --always"; git/path pseudo-versions cannot be passed to install
-  @NotNull
-  private static List<String> installParameters(@NotNull String name, @Nullable String version) {
+  private static List<String> installParameters(String name, @Nullable String version) {
     var parameters = new ArrayList<>(List.of("install", name));
     if (HaxelibSemVer.isReleaseVersion(version)) {
       parameters.add(version);
@@ -154,7 +151,7 @@ public final class HaxelibInstaller {
    * effect, silently switching every unpinned project. Restore the previous
    * selection ("dev"/"git" pseudo-versions cannot be re-set and stay put).
    */
-  private static void restoreSelectedVersion(@NotNull Project project, @NotNull String name,
+  private static void restoreSelectedVersion(Project project, String name,
                                              @Nullable String version, @Nullable String previous) {
     boolean selectionHijacked = HaxelibSemVer.isReleaseVersion(version)
                                 && HaxelibSemVer.isReleaseVersion(previous)

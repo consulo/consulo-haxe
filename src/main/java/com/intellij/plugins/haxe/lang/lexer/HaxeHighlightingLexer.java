@@ -15,12 +15,12 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lexer.LayeredLexer;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.lexer.LayeredLexer;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataLexer;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataTokenTypes;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeHighlightingLexer extends LayeredLexer {
 

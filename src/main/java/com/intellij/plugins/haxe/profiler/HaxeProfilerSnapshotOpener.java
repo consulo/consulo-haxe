@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.profiler;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -21,5 +20,5 @@ public interface HaxeProfilerSnapshotOpener {
   }
 
   /** Parses and shows the snapshot in the Profiler tool window. */
-  void open(@NotNull Project project, @NotNull Path snapshot);
+  void open(Project project, Path snapshot);
 }

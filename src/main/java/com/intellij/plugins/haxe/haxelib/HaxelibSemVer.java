@@ -15,8 +15,7 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -42,7 +41,6 @@ public class HaxelibSemVer implements Comparable<HaxelibSemVer> {
     }
     @Override public String toString() { return name; }
     // Don't override equals or hashcode.
-    @NotNull
     public String toDirString() {
       return name;
     }
@@ -120,7 +118,6 @@ public class HaxelibSemVer implements Comparable<HaxelibSemVer> {
    *         Strings that do not match the semantic versioning pattern will return ZERO_VERSION
    *         if they are non-empty, and ANY_VERSION if semver is empty or null.
    */
-  @NotNull
   public static HaxelibSemVer create(@Nullable String semver) {
     if (null == semver || semver.isEmpty()) {
       return ANY_VERSION;
@@ -177,7 +174,7 @@ public class HaxelibSemVer implements Comparable<HaxelibSemVer> {
    * them; callers map null to an unevaluable condition).
    */
   @Nullable
-  public static HaxelibSemVer parseCompilerVersion(@NotNull String version) {
+  public static HaxelibSemVer parseCompilerVersion(String version) {
     Matcher matcher = SEMVER_PATTERN.matcher(version);
     if (!matcher.matches() || matcher.group("buildmetadata") != null) {
       return null;
@@ -196,7 +193,7 @@ public class HaxelibSemVer implements Comparable<HaxelibSemVer> {
    * list winning a shared prefix. Build metadata never counts.
    */
   @Override
-  public int compareTo(@NotNull HaxelibSemVer other) {
+  public int compareTo(HaxelibSemVer other) {
     if (major != other.major) return Integer.compare(major, other.major);
     if (minor != other.minor) return Integer.compare(minor, other.minor);
     if (patch != other.patch) return Integer.compare(patch, other.patch);
@@ -226,7 +223,6 @@ public class HaxelibSemVer implements Comparable<HaxelibSemVer> {
   }
 
   /** The repository folder this version installs into (see {@link HaxelibRepositoryLayout#versionDirName}). */
-  @NotNull
   public String toDirString() {
     return HaxelibRepositoryLayout.versionDirName(toString());
   }

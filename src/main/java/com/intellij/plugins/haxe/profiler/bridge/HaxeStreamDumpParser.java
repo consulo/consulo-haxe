@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.progress.ProgressIndicator;
+import consulo.application.progress.ProgressIndicator;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.profiler.api.Failure;
 import com.intellij.profiler.api.ProfilerData;
 import com.intellij.profiler.api.ProfilerDumpFileParser;
 import com.intellij.profiler.api.ProfilerDumpFileParsingResult;
 import com.intellij.profiler.api.Success;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.io.BufferedInputStream;
@@ -29,18 +28,17 @@ public final class HaxeStreamDumpParser implements ProfilerDumpFileParser {
    * frame navigation uses it to pick the sources of the build the dump came from.
    */
   public interface Reader {
-    @NotNull
-    ProfilerData read(@NotNull InputStream in, @NotNull Path file) throws IOException;
+    ProfilerData read(InputStream in, Path file) throws IOException;
   }
 
   private final Reader reader;
 
-  public HaxeStreamDumpParser(@NotNull Reader reader) {
+  public HaxeStreamDumpParser(Reader reader) {
     this.reader = reader;
   }
 
   @Override
-  public @NotNull ProfilerDumpFileParsingResult parse(@NotNull File file, @NotNull ProgressIndicator indicator) {
+  public ProfilerDumpFileParsingResult parse(File file, ProgressIndicator indicator) {
     try (InputStream in = new CancellableStream(new BufferedInputStream(Files.newInputStream(file.toPath())), indicator)) {
       return new Success(reader.read(in, file.toPath()));
     }

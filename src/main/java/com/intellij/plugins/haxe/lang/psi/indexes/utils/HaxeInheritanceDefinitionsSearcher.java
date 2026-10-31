@@ -18,20 +18,19 @@
  */
 package com.intellij.plugins.haxe.lang.psi.indexes.utils;
 
-import com.intellij.openapi.application.QueryExecutorBase;
-import com.intellij.openapi.project.Project;
+import consulo.project.util.query.QueryExecutorBase;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.specialized.HaxeClassInheritanceUnifiedIndex;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.specialized.HaxeTypedefInheritanceUnifiedIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeReferenceExpressionStub;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.search.searches.DefinitionsScopedSearch;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.Processor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.search.DefinitionsScopedSearch;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.application.util.function.Processor;
 
 import java.util.*;
 
@@ -48,7 +47,7 @@ public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiEle
 
   /** Package access.  This should only be called from HaxeInheritanceDefinitionsSearchExecutor. */
   @Override
-  public void processQuery(@NotNull DefinitionsScopedSearch.SearchParameters queryParameters, @NotNull Processor<? super PsiElement> consumer) {
+  public void processQuery(DefinitionsScopedSearch.SearchParameters queryParameters, Processor<? super PsiElement> consumer) {
     final PsiElement queryParameterElement = queryParameters.getElement();
     final PsiElement queryParametersParentElement = queryParameterElement.getParent();
 
@@ -120,7 +119,7 @@ public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiEle
   }
 
 
-  private static boolean directlyInheritsFrom(@NotNull HaxeClass subClass, @NotNull String targetQName, String targetSimpleName) {
+  private static boolean directlyInheritsFrom(HaxeClass subClass, String targetQName, String targetSimpleName) {
 
     for (HaxeType type : subClass.getHaxeExtendsList()) {
       HaxeReferenceExpression referenceExpression = type.getReferenceExpression();

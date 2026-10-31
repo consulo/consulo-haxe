@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.openapi.util.Computable;
-import com.intellij.openapi.util.Ref;
-import com.intellij.openapi.util.RecursionGuard;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.function.Computable;
+import consulo.util.lang.ref.Ref;
+import consulo.application.util.RecursionGuard;
+import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -85,10 +84,10 @@ public final class HaxeEvaluationTaint {
    * decision, and counting them in the guard depth would only block failure
    * caching in contexts that cannot shape evaluation results.
    */
-  public static <Key, T> @Nullable T computeOrTaint(@NotNull RecursionGuard<Key> guard,
-                                                    @NotNull Key key,
+  public static <Key, T> @Nullable T computeOrTaint(RecursionGuard<Key> guard,
+                                                    Key key,
                                                     boolean memoize,
-                                                    @NotNull Computable<T> computation) {
+                                                    Computable<T> computation) {
     AtomicBoolean ran = new AtomicBoolean(false);
     Ref<T> result = guard.doPreventingRecursion(key, memoize, () -> {
       ran.set(true);

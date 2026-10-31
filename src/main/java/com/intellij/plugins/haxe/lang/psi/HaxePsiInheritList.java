@@ -19,7 +19,6 @@ package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.psi.PsiClassType;
 import com.intellij.psi.PsiReferenceList;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -28,12 +27,11 @@ import java.util.List;
  */
 public interface HaxePsiInheritList extends HaxePsiCompositeElement, PsiReferenceList{
 
-  @NotNull
   List<HaxeType> getTypeList();
 
-  PsiClassType @NotNull [] getReferencedImplements();
+  PsiClassType [] getReferencedImplements();
 
-  PsiClassType @NotNull [] getReferencedExtends();
+  PsiClassType [] getReferencedExtends();
 
 
 }

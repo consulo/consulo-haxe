@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildsystem;
 
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -21,24 +20,21 @@ import java.util.Set;
  * resolve is left out. The whole file counts, {@code --next} sections
  * included.
  */
-public record HxmlIncludeTree(@NotNull VirtualFile file, @NotNull HaxeBuildFileInfo own, @NotNull List<HxmlIncludeTree> includes) {
+public record HxmlIncludeTree(VirtualFile file, HaxeBuildFileInfo own, List<HxmlIncludeTree> includes) {
 
   /** The tree under an hxml root. */
-  @NotNull
-  public static HxmlIncludeTree of(@NotNull VirtualFile root) {
+  public static HxmlIncludeTree of(VirtualFile root) {
     Set<String> visited = new HashSet<>();
     visited.add(root.getPath());
     return read(root, root, visited);
   }
 
   /** A build file shown without includes (a project.xml, an unreadable file): one entry with the given declarations. */
-  @NotNull
-  public static HxmlIncludeTree leaf(@NotNull VirtualFile file, @NotNull HaxeBuildFileInfo own) {
+  public static HxmlIncludeTree leaf(VirtualFile file, HaxeBuildFileInfo own) {
     return new HxmlIncludeTree(file, own, List.of());
   }
 
-  @NotNull
-  private static HxmlIncludeTree read(@NotNull VirtualFile root, @NotNull VirtualFile file, @NotNull Set<String> visited) {
+  private static HxmlIncludeTree read(VirtualFile root, VirtualFile file, Set<String> visited) {
     String content = HaxeBuildFileInspector.loadText(file);
     if (content == null) return leaf(file, HaxeBuildFileInfo.EMPTY);
     List<String> ownLines = new ArrayList<>();
@@ -58,20 +54,19 @@ public record HxmlIncludeTree(@NotNull VirtualFile file, @NotNull HaxeBuildFileI
   }
 
   @Nullable
-  private static VirtualFile resolveNextToRoot(@NotNull VirtualFile root, @NotNull String reference) {
+  private static VirtualFile resolveNextToRoot(VirtualFile root, String reference) {
     VirtualFile parent = root.getParent();
     return parent == null ? null : parent.findFileByRelativePath(reference);
   }
 
   /** Every file of the tree, this one first, depth first. */
-  @NotNull
   public List<HxmlIncludeTree> files() {
     List<HxmlIncludeTree> files = new ArrayList<>();
     collect(files);
     return files;
   }
 
-  private void collect(@NotNull List<HxmlIncludeTree> into) {
+  private void collect(List<HxmlIncludeTree> into) {
     into.add(this);
     for (HxmlIncludeTree include : includes) {
       include.collect(into);
@@ -79,7 +74,6 @@ public record HxmlIncludeTree(@NotNull VirtualFile file, @NotNull HaxeBuildFileI
   }
 
   /** Every library any file of the tree declares, in tree order, the first declaration of a name winning. */
-  @NotNull
   public List<HaxeLibDependency> declaredLibraries() {
     Map<String, HaxeLibDependency> byName = new LinkedHashMap<>();
     for (HxmlIncludeTree entry : files()) {

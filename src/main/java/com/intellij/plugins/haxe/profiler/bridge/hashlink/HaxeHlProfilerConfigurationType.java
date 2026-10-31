@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.profiler.bridge.hashlink;
 
-import com.intellij.openapi.options.UnnamedConfigurable;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.configurable.UnnamedConfigurable;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationTypeBase;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The "HashLink Profiler" entry of the IU Run-with-Profiler executor: the VM
@@ -19,47 +18,47 @@ public class HaxeHlProfilerConfigurationType extends HaxeProfilerConfigurationTy
   private static final String SAMPLES_ATTRIBUTE = "samplesPerSecond";
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return ID;
   }
 
   @Override
-  public @NotNull String getDisplayName() {
+  public String getDisplayName() {
     return HaxeProfilerBundle.message("haxe.profiler.hl.configuration.name");
   }
 
   @Override
-  protected @NotNull HaxeProfilableRunConfiguration.Lane lane() {
+  protected HaxeProfilableRunConfiguration.Lane lane() {
     return HaxeProfilableRunConfiguration.Lane.HASHLINK;
   }
 
   @Override
-  protected @NotNull String stateElementName() {
+  protected String stateElementName() {
     return "haxeHashlinkProfiler";
   }
 
   @Override
-  public @NotNull HaxeHlProfilerConfigurationState getTemplateState() {
+  public HaxeHlProfilerConfigurationState getTemplateState() {
     return new HaxeHlProfilerConfigurationState(getDisplayName(), HaxeHlProfilerConfigurationState.DEFAULT_SAMPLES_PER_SECOND);
   }
 
   @Override
-  public @NotNull HaxeHlProfilerConfigurationState copyState(@NotNull HaxeHlProfilerConfigurationState state) {
+  public HaxeHlProfilerConfigurationState copyState(HaxeHlProfilerConfigurationState state) {
     return new HaxeHlProfilerConfigurationState(state.getDisplayName(), state.getSamplesPerSecond());
   }
 
   @Override
-  protected void readSettings(@NotNull HaxeHlProfilerConfigurationState state, @NotNull Element element) {
+  protected void readSettings(HaxeHlProfilerConfigurationState state, Element element) {
     state.setSamplesPerSecond(StringUtil.parseInt(element.getAttributeValue(SAMPLES_ATTRIBUTE), state.getSamplesPerSecond()));
   }
 
   @Override
-  protected void writeSettings(@NotNull HaxeHlProfilerConfigurationState state, @NotNull Element element) {
+  protected void writeSettings(HaxeHlProfilerConfigurationState state, Element element) {
     element.setAttribute(SAMPLES_ATTRIBUTE, String.valueOf(state.getSamplesPerSecond()));
   }
 
   @Override
-  public @NotNull UnnamedConfigurable createConfigurable(@NotNull HaxeHlProfilerConfigurationState state) {
+  public UnnamedConfigurable createConfigurable(HaxeHlProfilerConfigurationState state) {
     return new HaxeHlProfilerConfigurable(state);
   }
 }

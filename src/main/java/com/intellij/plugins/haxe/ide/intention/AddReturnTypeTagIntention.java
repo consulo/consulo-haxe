@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -10,14 +10,12 @@ import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.PsiParameterList;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.util.HaxeElementGenerator.createTypeTag;
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.findParentOfTypeButStopIfTypeIs;
@@ -28,21 +26,18 @@ public class AddReturnTypeTagIntention extends BaseIntentionAction {
   public AddReturnTypeTagIntention() {
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return getText();
   }
 
-  @NotNull
   @Override
   public String getText() {
     return HaxeBundle.message("haxe.quickfix.add.return.type");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
 
     HaxeMethod method = attemptToFindMethod(editor, file);
@@ -60,7 +55,7 @@ public class AddReturnTypeTagIntention extends BaseIntentionAction {
 
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     HaxeMethod method = attemptToFindMethod(editor, file);
     if (method != null) {
       ResultHolder returnType = getReturnType(method);

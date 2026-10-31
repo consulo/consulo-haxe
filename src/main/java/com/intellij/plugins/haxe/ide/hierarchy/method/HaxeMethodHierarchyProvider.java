@@ -18,19 +18,18 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.method;
 
-import com.intellij.ide.hierarchy.HierarchyBrowser;
-import com.intellij.ide.hierarchy.HierarchyProvider;
-import com.intellij.ide.hierarchy.MethodHierarchyBrowserBase;
+import consulo.language.editor.hierarchy.HierarchyBrowser;
+import consulo.language.editor.hierarchy.HierarchyProvider;
+import consulo.ide.impl.idea.ide.hierarchy.MethodHierarchyBrowserBase;
 import com.intellij.ide.hierarchy.method.MethodHierarchyBrowser;
-import com.intellij.openapi.actionSystem.DataContext;
+import consulo.dataContext.DataContext;
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMethod;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by ebishton on 9/3/14.
@@ -45,7 +44,7 @@ public class HaxeMethodHierarchyProvider implements HierarchyProvider {
 
   @Nullable
   @Override
-  public PsiElement getTarget(@NotNull DataContext context) {
+  public PsiElement getTarget(DataContext context) {
     if ( log.isDebugEnabled() ) {
       log.debug( "getTarget " + context );
     }
@@ -53,7 +52,6 @@ public class HaxeMethodHierarchyProvider implements HierarchyProvider {
     return foundMethod;
   }
 
-  @NotNull
   @Override
   public HierarchyBrowser createHierarchyBrowser(PsiElement element) {
     if ( log.isDebugEnabled() ) {
@@ -63,7 +61,7 @@ public class HaxeMethodHierarchyProvider implements HierarchyProvider {
   }
 
   @Override
-  public void browserActivated(@NotNull HierarchyBrowser browser) {
+  public void browserActivated(HierarchyBrowser browser) {
     if ( log.isDebugEnabled() ) {
       log.debug( "browserActivated " + browser );
     }

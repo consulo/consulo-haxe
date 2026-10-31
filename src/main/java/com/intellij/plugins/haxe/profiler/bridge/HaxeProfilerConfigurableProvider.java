@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.options.Configurable;
-import com.intellij.openapi.options.ConfigurableProvider;
+import consulo.configurable.Configurable;
+import consulo.configurable.ConfigurableProvider;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.profiler.configurations.ui.EditProfilerConfigurationsComponent;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The "Haxe Profiler" page under Settings | Build, Execution, Deployment |

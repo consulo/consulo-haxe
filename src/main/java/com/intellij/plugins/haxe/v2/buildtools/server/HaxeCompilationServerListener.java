@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.util.messages.Topic;
+import consulo.component.messagebus.Topic;
 
 /**
  * Project message bus topic for compilation-server state changes: a server

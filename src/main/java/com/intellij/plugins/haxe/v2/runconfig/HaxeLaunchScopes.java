@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.project.Project;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.execution.console.HaxeLaunchSearchScope;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildClasspaths;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildWorkDirectories;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,8 +24,7 @@ public final class HaxeLaunchScopes {
    * The scope of a launch with a Haxe build step: that build's directories
    * first, the project after; the project alone without a build step.
    */
-  @NotNull
-  public static GlobalSearchScope forConfiguration(@NotNull RunConfiguration configuration) {
+  public static GlobalSearchScope forConfiguration(RunConfiguration configuration) {
     Project project = configuration.getProject();
     String buildFilePath = HaxeActionBeforeRunTaskProvider.buildStepFilePath(configuration);
     return buildFilePath == null ? GlobalSearchScope.allScope(project) : forBuildFile(project, buildFilePath);
@@ -38,8 +36,7 @@ public final class HaxeLaunchScopes {
    * ({@code src/Main.hx:21:} for a lime build run from the project folder),
    * so that directory is a lookup root as much as the classpaths are.
    */
-  @NotNull
-  public static GlobalSearchScope forBuildFile(@NotNull Project project, @NotNull String buildFilePath) {
+  public static GlobalSearchScope forBuildFile(Project project, String buildFilePath) {
     List<String> directories = new ArrayList<>();
     VirtualFile buildFile = LocalFileSystem.getInstance().findFileByPath(buildFilePath);
     if (buildFile != null) directories.add(HaxeBuildWorkDirectories.workDirectory(project, buildFile));
@@ -48,8 +45,7 @@ public final class HaxeLaunchScopes {
   }
 
   /** The given directories first, the project after; the project alone when none of them exists. */
-  @NotNull
-  public static GlobalSearchScope forDirectories(@NotNull Project project, @NotNull List<String> directories) {
+  public static GlobalSearchScope forDirectories(Project project, List<String> directories) {
     LocalFileSystem fileSystem = LocalFileSystem.getInstance();
     List<VirtualFile> preferred = directories.stream()
       .distinct()

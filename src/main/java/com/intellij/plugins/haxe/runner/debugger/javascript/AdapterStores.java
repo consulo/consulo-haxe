@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.runner.debugger.javascript;
 
-import com.intellij.openapi.application.PathManager;
+import consulo.ide.impl.idea.openapi.application.PathManager;
 import com.intellij.util.net.JdkProxyProvider;
-import com.intellij.util.net.ssl.CertificateManager;
+import consulo.http.CertificateManager;
 import java.net.http.HttpClient;
 import java.nio.file.Path;
 import java.time.Duration;

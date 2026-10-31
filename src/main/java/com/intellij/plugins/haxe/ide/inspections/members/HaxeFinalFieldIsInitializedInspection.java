@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.ide.inspections.members;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 
 /** final fields must be initialized in place or in every constructor. */
 public class HaxeFinalFieldIsInitializedInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeFieldDeclaration.class, HaxeFinalFieldIsInitializedInspection::checkFinalFieldInitialized);
   }
   public static void checkFinalFieldInitialized(final HaxeFieldDeclaration var, final HaxeProblemReporter reporter) {
@@ -96,7 +95,7 @@ public class HaxeFinalFieldIsInitializedInspection extends HaxeInspection {
     }
 
     @Override
-    public void visitAssignExpression(@NotNull HaxeAssignExpression o) {
+    public void visitAssignExpression(HaxeAssignExpression o) {
       HaxeExpression expression = o.getExpressionList().getFirst();
       if (expression instanceof HaxeReferenceExpression reference) {
         final HaxeIdentifier identifier = reference.getIdentifier();

@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -17,12 +16,12 @@ final class HaxeServerUnsavedFiles {
   private final Set<String> files = ConcurrentHashMap.newKeySet();
 
   /** Whether a request about the file must invalidate it first: it sends unsaved text, or the server holds some. */
-  boolean needsInvalidate(int port, @NotNull String filePath, boolean sendsText) {
+  boolean needsInvalidate(int port, String filePath, boolean sendsText) {
     return sendsText || files.contains(key(port, filePath));
   }
 
   /** Records what the server holds after a request about the file: its unsaved text, or the saved file. */
-  void requestSent(int port, @NotNull String filePath, boolean sentText) {
+  void requestSent(int port, String filePath, boolean sentText) {
     if (sentText) {
       files.add(key(port, filePath));
     }
@@ -36,8 +35,7 @@ final class HaxeServerUnsavedFiles {
     files.clear();
   }
 
-  @NotNull
-  private static String key(int port, @NotNull String filePath) {
+  private static String key(int port, String filePath) {
     return port + ":" + filePath;
   }
 }

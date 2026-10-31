@@ -18,10 +18,10 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.method;
 
-import com.intellij.ide.hierarchy.HierarchyBrowserManager;
-import com.intellij.ide.hierarchy.HierarchyNodeDescriptor;
-import com.intellij.ide.hierarchy.HierarchyTreeStructure;
-import com.intellij.openapi.project.Project;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyBrowserManager;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyTreeStructure;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeInheritanceDefinitionsUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeAnonymousType;
@@ -29,9 +29,8 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
 import com.intellij.psi.*;
 import com.intellij.psi.search.searches.FunctionalExpressionSearch;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -44,7 +43,7 @@ public class HaxeMethodHierarchyTreeStructure extends HierarchyTreeStructure {
 
   SmartPsiElementPointer<PsiMethod> myMethod;
 
-  public HaxeMethodHierarchyTreeStructure(@NotNull Project project, @NotNull PsiMethod method) {
+  public HaxeMethodHierarchyTreeStructure(Project project, PsiMethod method) {
     super(project, new HaxeMethodHierarchyNodeDescriptor(project, null, method.getContainingClass(), true /*is_base*/, null));
     ((HaxeMethodHierarchyNodeDescriptor)getBaseDescriptor()).setTreeStructure(this);
     myMethod = SmartPointerManager.getInstance(myProject).createSmartPsiElementPointer(method);
@@ -69,9 +68,8 @@ public class HaxeMethodHierarchyTreeStructure extends HierarchyTreeStructure {
     return element instanceof PsiMethod ? (PsiMethod)element : null;
   }
 
-  @NotNull
   @Override
-  protected Object[] buildChildren(@NotNull final HierarchyNodeDescriptor descriptor) {
+  protected Object[] buildChildren(final HierarchyNodeDescriptor descriptor) {
 
     final HaxeClass theHaxeClass = ((HaxeMethodHierarchyNodeDescriptor) descriptor).getHaxeClass();
     if (null == theHaxeClass) return ArrayUtil.EMPTY_OBJECT_ARRAY;

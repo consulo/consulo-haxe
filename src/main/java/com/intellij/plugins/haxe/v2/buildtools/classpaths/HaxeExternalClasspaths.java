@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools.classpaths;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.roots.ProjectRootManager;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.ProjectFileIndex;
+import consulo.module.content.ProjectRootManager;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildClasspaths;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -30,15 +29,14 @@ import java.util.Map;
 public final class HaxeExternalClasspaths {
 
   /** A classpath folder outside the module's sources; {@code outsideModules} when no module's content holds it. */
-  public record ExternalClasspath(@NotNull VirtualFile directory, boolean outsideModules) {
+  public record ExternalClasspath(VirtualFile directory, boolean outsideModules) {
   }
 
   private HaxeExternalClasspaths() {
   }
 
   /** The build files' declared classpaths that lie outside the module's own sources. Call in a read action. */
-  @NotNull
-  public static List<ExternalClasspath> of(@NotNull Project project, @NotNull Module module, @NotNull List<HaxeBuildFile> buildFiles) {
+  public static List<ExternalClasspath> of(Project project, Module module, List<HaxeBuildFile> buildFiles) {
     ProjectFileIndex fileIndex = ProjectFileIndex.getInstance(project);
     VirtualFile[] contentRoots = ProjectRootManager.getInstance(project).getContentRoots();
     Map<VirtualFile, ExternalClasspath> external = new LinkedHashMap<>();
@@ -61,7 +59,7 @@ public final class HaxeExternalClasspaths {
    * re-marking a nested module's sources); the platform hands its files to
    * one of them, and the other still owns the folder.
    */
-  private static boolean isModulesOwn(@NotNull VirtualFile directory, @NotNull Module module, @Nullable Module owner) {
+  private static boolean isModulesOwn(VirtualFile directory, Module module, @Nullable Module owner) {
     if (owner == module) return true;
     VirtualFile[] ownerContentRoots = owner == null ? VirtualFile.EMPTY_ARRAY : ModuleRootManager.getInstance(owner).getContentRoots();
     for (VirtualFile sourceRoot : ModuleRootManager.getInstance(module).getSourceRoots()) {
@@ -77,7 +75,7 @@ public final class HaxeExternalClasspaths {
    * as a classpath it would re-root that module's packages, and as a library
    * turn its files into library code.
    */
-  private static boolean holdsContent(@NotNull VirtualFile directory, @NotNull VirtualFile[] contentRoots) {
+  private static boolean holdsContent(VirtualFile directory, VirtualFile[] contentRoots) {
     for (VirtualFile contentRoot : contentRoots) {
       if (VfsUtilCore.isAncestor(directory, contentRoot, true)) return true;
     }

@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.ide.refactoring.HaxeNamesValidator;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.text.NameUtilCore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.application.util.matcher.NameUtilCore;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +37,6 @@ public final class HaxeExpressionNames {
    * string literal. Parentheses, type checks and casts are looked through
    * to their operand.
    */
-  @NotNull
   public static List<String> ofExpression(@Nullable PsiElement expression) {
     return switch (expression) {
       case null -> List.of();
@@ -62,7 +60,6 @@ public final class HaxeExpressionNames {
    * ({@code setColor(0xff0000)} gives {@code color}), or the variable it is
    * assigned to.
    */
-  @NotNull
   public static List<String> ofPlace(@Nullable PsiElement expression) {
     if (expression == null) return List.of();
     PsiElement parent = expression.getParent();
@@ -81,14 +78,13 @@ public final class HaxeExpressionNames {
   }
 
   @Nullable
-  private static PsiElement insideOf(@NotNull HaxeParenthesizedExpression parenthesized) {
+  private static PsiElement insideOf(HaxeParenthesizedExpression parenthesized) {
     HaxeExpression expression = parenthesized.getExpression();
     return expression != null ? expression : parenthesized.getTypeCheckExpr();
   }
 
   /** The operand's names, then the type cast to. */
-  @NotNull
-  private static List<String> ofCast(@NotNull HaxeSafeCastExpression cast) {
+  private static List<String> ofCast(HaxeSafeCastExpression cast) {
     List<String> names = new ArrayList<>(ofExpression(cast.getExpression()));
     HaxeTypeOrAnonymous target = cast.getTypeOrAnonymous();
     HaxeType targetType = target != null ? target.getType() : null;
@@ -96,8 +92,7 @@ public final class HaxeExpressionNames {
     return names;
   }
 
-  @NotNull
-  private static List<String> ofCall(@NotNull HaxeCallExpression call) {
+  private static List<String> ofCall(HaxeCallExpression call) {
     if (!(call.getExpression() instanceof HaxeReferenceExpression callee)) return List.of();
     String method = referenceName(callee);
     if (method == null) return List.of();
@@ -111,8 +106,7 @@ public final class HaxeExpressionNames {
   }
 
   /** The singular of the array's names: {@code items[i]} gives {@code item}. A name without a distinct singular gives nothing. */
-  @NotNull
-  private static List<String> ofArrayAccess(@NotNull HaxeArrayAccessExpression access) {
+  private static List<String> ofArrayAccess(HaxeArrayAccessExpression access) {
     List<HaxeExpression> operands = access.getExpressionList();
     if (operands.isEmpty()) return List.of();
     List<String> singulars = new ArrayList<>();
@@ -123,8 +117,7 @@ public final class HaxeExpressionNames {
     return singulars;
   }
 
-  @NotNull
-  private static List<String> ofNew(@NotNull HaxeNewExpression construction) {
+  private static List<String> ofNew(HaxeNewExpression construction) {
     HaxeType type = construction.getType();
     return type == null ? List.of() : List.of(StringUtil.decapitalize(type.getReferenceExpression().getText()));
   }
@@ -134,8 +127,7 @@ public final class HaxeExpressionNames {
    * {@code derKommisar}; text with anything but words a Haxe name can hold
    * (punctuation, interpolation, letters beyond ASCII) gives nothing.
    */
-  @NotNull
-  private static List<String> ofStringLiteral(@NotNull HaxeStringLiteralExpression literal) {
+  private static List<String> ofStringLiteral(HaxeStringLiteralExpression literal) {
     String value = StringUtil.unquoteString(literal.getText());
     // whitespace-separated words
     String[] words = value.trim().split("\\s+");
@@ -159,7 +151,7 @@ public final class HaxeExpressionNames {
 
   /** The receiver's name when the receiver is a variable ({@code user} in {@code user.getName()}), not a type. */
   @Nullable
-  private static String receiverVariableName(@NotNull HaxeReferenceExpression callee) {
+  private static String receiverVariableName(HaxeReferenceExpression callee) {
     HaxeReferenceExpression receiver = PsiTreeUtil.getChildOfType(callee, HaxeReferenceExpression.class);
     if (receiver == null) return null;
     PsiElement target = receiver.resolve();
@@ -169,13 +161,12 @@ public final class HaxeExpressionNames {
 
   /** The name a possibly qualified reference ends in: {@code name} for {@code user.name}. */
   @Nullable
-  private static String referenceName(@NotNull HaxeReferenceExpression reference) {
+  private static String referenceName(HaxeReferenceExpression reference) {
     HaxeIdentifier identifier = reference.getIdentifier();
     String name = identifier != null ? identifier.getText() : null;
     return name == null || name.isEmpty() ? null : name;
   }
 
-  @NotNull
   private static List<String> listOfNullable(@Nullable String name) {
     return name == null ? List.of() : List.of(name);
   }

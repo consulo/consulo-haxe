@@ -15,18 +15,17 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeStatementPsiMixin;
 import com.intellij.plugins.haxe.lang.psi.HaxeUsingStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeVisitor;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeUsingStub;
 import com.intellij.plugins.haxe.model.HaxeUsingModel;
-import com.intellij.psi.PsiElementVisitor;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -44,7 +43,6 @@ public class HaxeUsingStatementPsiMixinImpl extends HaxeStubBasedPsiElementBase<
     super(stub, nodeType);
   }
 
-  @NotNull
   @Override
   public HaxeUsingModel getModel() {
     HaxeUsingModel model = haxeUsingModel.get();
@@ -59,7 +57,7 @@ public class HaxeUsingStatementPsiMixinImpl extends HaxeStubBasedPsiElementBase<
     }
   }
 
-  public void accept(@NotNull PsiElementVisitor visitor) {
+  public void accept(PsiElementVisitor visitor) {
     if (visitor instanceof HaxeVisitor) {
       ((HaxeVisitor)visitor).visitUsingStatement(this);
     }

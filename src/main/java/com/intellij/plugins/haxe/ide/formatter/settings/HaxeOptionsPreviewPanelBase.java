@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
-import com.intellij.application.options.CodeStyleAbstractPanel;
-import com.intellij.openapi.editor.colors.EditorColorsScheme;
-import com.intellij.openapi.editor.highlighter.EditorHighlighter;
-import com.intellij.openapi.editor.highlighter.EditorHighlighterFactory;
-import com.intellij.openapi.fileTypes.FileType;
-import com.intellij.openapi.options.ConfigurationException;
+import consulo.language.codeStyle.ui.setting.CodeStyleAbstractPanel;
+import consulo.colorScheme.EditorColorsScheme;
+import consulo.codeEditor.EditorHighlighter;
+import consulo.language.editor.highlight.EditorHighlighterFactory;
+import consulo.virtualFileSystem.fileType.FileType;
+import consulo.configurable.ConfigurationException;
 import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.ui.DocumentAdapter;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.ui.ex.awt.event.DocumentAdapter;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.AbstractButton;
 import javax.swing.JComponent;
@@ -61,7 +60,7 @@ public abstract class HaxeOptionsPreviewPanelBase extends CodeStyleAbstractPanel
   protected final void watch(JTextComponent field) {
     field.getDocument().addDocumentListener(new DocumentAdapter() {
       @Override
-      protected void textChanged(@NotNull DocumentEvent event) {
+      protected void textChanged(DocumentEvent event) {
         previewChanged();
       }
     });
@@ -89,12 +88,12 @@ public abstract class HaxeOptionsPreviewPanelBase extends CodeStyleAbstractPanel
   }
 
   @Override
-  protected @Nullable EditorHighlighter createHighlighter(@NotNull EditorColorsScheme scheme) {
+  protected @Nullable EditorHighlighter createHighlighter(EditorColorsScheme scheme) {
     return EditorHighlighterFactory.getInstance().createEditorHighlighter(getFileType(), scheme, null);
   }
 
   @Override
-  protected @NotNull FileType getFileType() {
+  protected FileType getFileType() {
     return HaxeFileType.INSTANCE;
   }
 }

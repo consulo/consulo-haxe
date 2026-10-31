@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.factories;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeMutabilityModifier;
@@ -10,11 +10,10 @@ import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFieldStub;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
-import com.intellij.psi.stubs.StubElement;
+import consulo.language.psi.stub.StubElement;
 import com.intellij.psi.stubs.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.BiFunction;
@@ -25,21 +24,20 @@ public class HaxeFieldStubFactory implements StubElementFactory<HaxeFieldStub, H
   private final HaxeElementType myElementType;
   private final BiFunction<HaxeFieldStub, HaxeElementType, ? extends HaxePsiField> myPsiCreator;
 
-  public HaxeFieldStubFactory(@NotNull HaxeElementType elementType,
-                              @NotNull BiFunction<HaxeFieldStub, HaxeElementType, ? extends HaxePsiField> psiCreator) {
+  public HaxeFieldStubFactory(HaxeElementType elementType,
+                              BiFunction<HaxeFieldStub, HaxeElementType, ? extends HaxePsiField> psiCreator) {
     myElementType = elementType;
     myPsiCreator = psiCreator;
   }
 
 
   @Override
-  public HaxePsiField createPsi(@NotNull HaxeFieldStub stub) {
+  public HaxePsiField createPsi(HaxeFieldStub stub) {
     return myPsiCreator.apply(stub, myElementType);
   }
 
-  @NotNull
   @Override
-  public HaxeFieldStub createStub(@NotNull HaxePsiField psi, StubElement parentStub) {
+  public HaxeFieldStub createStub(HaxePsiField psi, StubElement parentStub) {
     boolean isFinal = false;
     String getter = null;
     String setter = null;
@@ -72,7 +70,7 @@ public class HaxeFieldStubFactory implements StubElementFactory<HaxeFieldStub, H
   }
 
   /** Walks preceding sibling metadata and packs the result into a metaFlags bitmask. */
-  private static int buildMetaFlags(@NotNull HaxePsiField psi) {
+  private static int buildMetaFlags(HaxePsiField psi) {
     var metas = HaxeMetadataUtils.getMetadataList(psi, HaxeMeta.COMPILE_TIME);
     int flags = 0;
     for (HaxeMeta meta : metas) {

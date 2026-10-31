@@ -1,27 +1,27 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.ide.actions.RevealFileAction;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.actionSystem.ActionManager;
+import consulo.application.AllIcons;
+import consulo.ide.impl.idea.ide.actions.RevealFileAction;
+import consulo.ui.NotificationType;
+import consulo.ui.ex.action.ActionManager;
 import com.intellij.openapi.actionSystem.ActionUiKind;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.actionSystem.ex.ActionUtil;
-import com.intellij.openapi.actionSystem.impl.SimpleDataContext;
-import com.intellij.openapi.fileChooser.FileChooser;
-import com.intellij.openapi.fileChooser.FileChooserDescriptor;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.Messages;
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DefaultActionGroup;
+import consulo.language.editor.CommonDataKeys;
+import consulo.dataContext.DataContext;
+import consulo.ui.ex.action.util.ActionUtil;
+import consulo.ide.impl.idea.openapi.actionSystem.impl.SimpleDataContext;
+import consulo.ui.fileChooser.FileChooser;
+import consulo.fileChooser.FileChooserDescriptor;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import consulo.ui.ex.awt.Messages;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.haxelib.HaxelibLocalDocs;
 import com.intellij.plugins.haxe.haxelib.HaxelibSemVer;
@@ -35,8 +35,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibMutations;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The explorer tree's context menu: install/remove/set-current on a VERSION
@@ -50,8 +49,7 @@ final class HaxelibExplorerActions {
   private HaxelibExplorerActions() {
   }
 
-  @NotNull
-  static DefaultActionGroup createGroup(@NotNull HaxelibExplorerPanel panel) {
+  static DefaultActionGroup createGroup(HaxelibExplorerPanel panel) {
     DefaultActionGroup group = new DefaultActionGroup();
     group.add(new InstallAndSetCurrent(panel));
     group.add(new InstallVersion(panel));
@@ -72,8 +70,7 @@ final class HaxelibExplorerActions {
   }
 
   /** The tree toolbar's plus button — the same add flow the context menu offers (icon-less there). */
-  @NotNull
-  static AnAction createAddLibraryAction(@NotNull HaxelibExplorerPanel panel) {
+  static AnAction createAddLibraryAction(HaxelibExplorerPanel panel) {
     AnAction action = new AddLibrary(panel);
     action.getTemplatePresentation().setIcon(AllIcons.General.Add);
     return action;
@@ -82,7 +79,7 @@ final class HaxelibExplorerActions {
   private abstract static class ExplorerAction extends DumbAwareAction {
     final HaxelibExplorerPanel panel;
 
-    ExplorerAction(@NotNull HaxelibExplorerPanel panel, @NotNull Supplier<String> text) {
+    ExplorerAction(HaxelibExplorerPanel panel, Supplier<String> text) {
       super(text);
       this.panel = panel;
     }
@@ -98,11 +95,11 @@ final class HaxelibExplorerActions {
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.EDT;
     }
 
-    boolean confirmRemoval(@NotNull String target) {
+    boolean confirmRemoval(String target) {
       return Messages.showYesNoDialog(panel.getProject(),
                                       HaxeBundle.message("haxelib.explorer.action.remove.confirm", target),
                                       HaxeBundle.message("haxelib.explorer.action.remove.title"),
@@ -111,36 +108,36 @@ final class HaxelibExplorerActions {
 
     /** The selected version's install directory, or null when it is not on disk (a stale dev pointer, say). */
     @Nullable
-    Path versionDirectory(@NotNull VersionEntry entry) {
+    Path versionDirectory(VersionEntry entry) {
       Path repoRoot = panel.repositoryRoot();
       return repoRoot == null ? null : HaxelibLocalDocs.versionDirectory(repoRoot, entry.library(), entry.version());
     }
 
-    void notifyMissingDirectory(@NotNull String title, @NotNull VersionEntry entry) {
+    void notifyMissingDirectory(String title, VersionEntry entry) {
       String message = HaxeBundle.message("haxelib.explorer.action.show.in.files.missing", entry.library(), entry.version());
       HaxeCommandNotifications.notify(panel.getProject(), title, message, NotificationType.WARNING);
     }
 
     /** Runs the mutation in the background; a success syncs the v2 libraries and then reloads the explorer (dropping the library's stale info). */
-    void mutate(@NotNull String progressTitle, @NotNull String libraryName, @NotNull Supplier<@Nullable String> mutation) {
+    void mutate(String progressTitle, String libraryName, Supplier<@Nullable String> mutation) {
       Runnable reload = () -> panel.reloadAfterMutation(libraryName);
       HaxelibMutations.queue(panel.getProject(), progressTitle, progressTitle, indicator -> mutation.get(), reload);
     }
   }
 
   private static final class InstallAndSetCurrent extends ExplorerAction {
-    private InstallAndSetCurrent(@NotNull HaxelibExplorerPanel panel) {
+    private InstallAndSetCurrent(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.set.current"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       e.getPresentation().setEnabledAndVisible(entry != null && !entry.installed());
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       if (entry == null) return;
       // haxelib install SELECTS the installed version as a side effect;
@@ -152,12 +149,12 @@ final class HaxelibExplorerActions {
   }
 
   private static final class InstallVersion extends ExplorerAction {
-    private InstallVersion(@NotNull HaxelibExplorerPanel panel) {
+    private InstallVersion(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.version"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       boolean applicable = entry != null && !entry.installed();
       e.getPresentation().setEnabledAndVisible(applicable);
@@ -168,7 +165,7 @@ final class HaxelibExplorerActions {
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       LibraryRow row = panel.selectedLibraryRow();
       if (entry == null) return;
@@ -180,18 +177,18 @@ final class HaxelibExplorerActions {
   }
 
   private static final class SetCurrent extends ExplorerAction {
-    private SetCurrent(@NotNull HaxelibExplorerPanel panel) {
+    private SetCurrent(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.set.current"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       e.getPresentation().setEnabledAndVisible(entry != null && entry.installed() && !entry.current());
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       LibraryRow row = panel.selectedLibraryRow();
       if (entry == null) return;
@@ -204,7 +201,7 @@ final class HaxelibExplorerActions {
     }
 
     @Nullable
-    private String setCurrentClearingDev(@NotNull VersionEntry entry, boolean devOverride) {
+    private String setCurrentClearingDev(VersionEntry entry, boolean devOverride) {
       String failure = HaxelibInstaller.setCurrent(panel.getProject(), entry.library(), entry.version());
       if (failure != null || !devOverride) return failure;
       return HaxelibInstaller.clearDev(panel.getProject(), entry.library());
@@ -212,12 +209,12 @@ final class HaxelibExplorerActions {
   }
 
   private static final class RemoveVersion extends ExplorerAction {
-    private RemoveVersion(@NotNull HaxelibExplorerPanel panel) {
+    private RemoveVersion(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.remove.version"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       // the dev pseudo-version is a pointer, not an installed directory -
       // Remove Development Directory handles it
@@ -226,7 +223,7 @@ final class HaxelibExplorerActions {
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       LibraryRow row = panel.selectedLibraryRow();
       if (entry == null) return;
@@ -247,7 +244,7 @@ final class HaxelibExplorerActions {
      * (or a changed refusal wording in a future haxelib) surfaces as-is.
      */
     @Nullable
-    private String removeSteppingOffCurrent(@NotNull VersionEntry entry, @Nullable String fallback) {
+    private String removeSteppingOffCurrent(VersionEntry entry, @Nullable String fallback) {
       Project project = panel.getProject();
       String failure = HaxelibInstaller.remove(project, entry.library(), entry.version());
       boolean currentRefusal = failure != null && failure.contains("Can't remove current version");
@@ -262,7 +259,7 @@ final class HaxelibExplorerActions {
 
     /** The newest OTHER installed release - what becomes current when the current version itself is removed. */
     @Nullable
-    private static String newestOtherRelease(@Nullable LibraryRow row, @NotNull String removedVersion) {
+    private static String newestOtherRelease(@Nullable LibraryRow row, String removedVersion) {
       if (row == null) return null;
       return row.installedVersions().stream()
         .filter(version -> !HaxelibSemVer.isPseudoVersion(version) && !version.equals(removedVersion))
@@ -272,18 +269,18 @@ final class HaxelibExplorerActions {
   }
 
   private static final class InstallLatest extends ExplorerAction {
-    private InstallLatest(@NotNull HaxelibExplorerPanel panel) {
+    private InstallLatest(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.latest"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       LibraryRow row = selectedLibrary();
       e.getPresentation().setEnabledAndVisible(row != null && !row.installed());
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       LibraryRow row = selectedLibrary();
       if (row == null) return;
       mutate(HaxeBundle.message("haxelib.explorer.action.install.latest.progress", row.name()),
@@ -293,19 +290,19 @@ final class HaxelibExplorerActions {
   }
 
   private static final class SetDevDirectory extends ExplorerAction {
-    private SetDevDirectory(@NotNull HaxelibExplorerPanel panel) {
+    private SetDevDirectory(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.set.dev"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       // registering a dev directory needs no installed release - haxelib
       // creates the repository entry, exactly how unpublished libs are used
       e.getPresentation().setEnabledAndVisible(selectedLibrary() != null);
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       LibraryRow row = selectedLibrary();
       if (row == null) return;
       FileChooserDescriptor descriptor = FileChooserDescriptorFactory.singleDir()
@@ -320,19 +317,19 @@ final class HaxelibExplorerActions {
 
     /** The chooser's starting point: the registered dev directory when one exists. */
     @Nullable
-    private VirtualFile currentDevDirectory(@NotNull LibraryRow row) {
+    private VirtualFile currentDevDirectory(LibraryRow row) {
       String devPath = panel.devDirectoryOf(row);
       return devPath == null ? null : LocalFileSystem.getInstance().findFileByPath(devPath);
     }
   }
 
   private static final class AddLibrary extends ExplorerAction {
-    private AddLibrary(@NotNull HaxelibExplorerPanel panel) {
+    private AddLibrary(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.add.library"));
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       HaxelibAddLibraryDialog dialog = new HaxelibAddLibraryDialog(panel.getProject());
       if (!dialog.showAndGet()) return;
       String name = dialog.getLibraryName();
@@ -354,19 +351,19 @@ final class HaxelibExplorerActions {
   }
 
   private static final class InstallFromGitRepository extends ExplorerAction {
-    private InstallFromGitRepository(@NotNull HaxelibExplorerPanel panel) {
+    private InstallFromGitRepository(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.install.git"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       // like a dev directory, a git install needs no installed release -
       // haxelib registers the library when unknown
       e.getPresentation().setEnabledAndVisible(selectedLibrary() != null);
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       LibraryRow row = selectedLibrary();
       if (row == null) return;
       HaxelibLocalDocs.GitCheckout existing = panel.gitCheckoutOf(row);
@@ -383,17 +380,17 @@ final class HaxelibExplorerActions {
   }
 
   private static final class RemoveDevDirectory extends ExplorerAction {
-    private RemoveDevDirectory(@NotNull HaxelibExplorerPanel panel) {
+    private RemoveDevDirectory(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.remove.dev"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       e.getPresentation().setEnabledAndVisible(devLibraryName() != null);
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       String library = devLibraryName();
       if (library == null) return;
       mutate(HaxeBundle.message("haxelib.explorer.action.remove.dev.progress", library),
@@ -410,18 +407,18 @@ final class HaxelibExplorerActions {
   }
 
   private static final class RemoveLibrary extends ExplorerAction {
-    private RemoveLibrary(@NotNull HaxelibExplorerPanel panel) {
+    private RemoveLibrary(HaxelibExplorerPanel panel) {
       super(panel, () -> HaxeBundle.message("haxelib.explorer.action.remove.library"));
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       LibraryRow row = selectedLibrary();
       e.getPresentation().setEnabledAndVisible(row != null && row.installed());
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       LibraryRow row = selectedLibrary();
       if (row == null) return;
       if (!confirmRemoval(row.name())) return;
@@ -433,12 +430,12 @@ final class HaxelibExplorerActions {
 
   /** Reveals the selected version's install directory in the system file manager, named for that manager. */
   private static final class ShowVersionInFileManager extends ExplorerAction {
-    private ShowVersionInFileManager(@NotNull HaxelibExplorerPanel panel) {
+    private ShowVersionInFileManager(HaxelibExplorerPanel panel) {
       super(panel, RevealFileAction::getActionName);
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       // directory resolution reads the disk - the perform side handles a missing one
       boolean applicable = entry != null && entry.installed() && RevealFileAction.isDirectoryOpenSupported();
@@ -446,7 +443,7 @@ final class HaxelibExplorerActions {
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       if (entry == null) return;
       Path directory = versionDirectory(entry);
@@ -465,12 +462,12 @@ final class HaxelibExplorerActions {
     private static final List<String> TERMINAL_ACTION_IDS =
       List.of("Terminal.OpenInTerminal", "Terminal.OpenInReworkedTerminal");
 
-    private OpenVersionInTerminal(@NotNull HaxelibExplorerPanel panel) {
+    private OpenVersionInTerminal(HaxelibExplorerPanel panel) {
       super(panel, OpenVersionInTerminal::terminalActionText);
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       // directory resolution reads the disk - the perform side handles a missing one
       boolean applicable = entry != null && entry.installed() && registeredTerminalAction() != null;
@@ -478,7 +475,7 @@ final class HaxelibExplorerActions {
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       VersionEntry entry = selectedVersion();
       if (entry == null) return;
       Path directory = versionDirectory(entry);
@@ -506,7 +503,6 @@ final class HaxelibExplorerActions {
     }
 
     /** The terminal plugin's own menu text, so this entry matches the platform's Open In menu. */
-    @NotNull
     private static String terminalActionText() {
       AnAction action = registeredTerminalAction();
       String text = action != null ? action.getTemplatePresentation().getText() : null;

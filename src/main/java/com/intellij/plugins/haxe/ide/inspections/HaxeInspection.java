@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.inspections;
 
-import com.intellij.codeHighlighting.HighlightDisplayLevel;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
 import com.intellij.codeInspection.LocalInspectionEP;
-import com.intellij.codeInspection.LocalInspectionTool;
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.LocalInspectionTool;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiElementVisitor;
 
 import java.util.function.BiConsumer;
 
@@ -33,7 +32,7 @@ public abstract class HaxeInspection extends LocalInspectionTool {
    * instantiated without a registration keeps the platform default.
    */
   @Override
-  public @NotNull HighlightDisplayLevel getDefaultLevel() {
+  public HighlightDisplayLevel getDefaultLevel() {
     HighlightDisplayLevel level = registeredLevel;
     if (level == null) {
       String className = getClass().getName();
@@ -53,13 +52,13 @@ public abstract class HaxeInspection extends LocalInspectionTool {
    * of {@link #getDefaultLevel()} — the registered default — follows the
    * profile's severity choice; other severities render verbatim.
    */
-  protected final <T extends PsiElement> PsiElementVisitor checkVisitor(@NotNull ProblemsHolder holder,
-                                                                        @NotNull Class<T> elementType,
-                                                                        @NotNull BiConsumer<T, HaxeProblemReporter> check) {
+  protected final <T extends PsiElement> PsiElementVisitor checkVisitor(ProblemsHolder holder,
+                                                                        Class<T> elementType,
+                                                                        BiConsumer<T, HaxeProblemReporter> check) {
     HaxeProblemReporter reporter = HaxeProblemReporter.of(holder, getDefaultLevel().getSeverity());
     return new PsiElementVisitor() {
       @Override
-      public void visitElement(@NotNull PsiElement element) {
+      public void visitElement(PsiElement element) {
         if (AnnotatorUtil.shouldSkip(element)) return;
         if (elementType.isInstance(element)) {
           check.accept(elementType.cast(element), reporter);

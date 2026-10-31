@@ -19,18 +19,17 @@
 package com.intellij.plugins.haxe.ide;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.patterns.PsiElementPattern;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.language.pattern.PsiElementPattern;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolverUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.ProcessingContext;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 
 /**
  * @author: Fedor.Korotkov
@@ -43,15 +42,15 @@ public class HaxeSmartCompletionContributor extends CompletionContributor {
            idInExpression.and(psiElement().withSuperParent(3, HaxeVarInit.class)),
            new CompletionProvider<CompletionParameters>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
+             protected void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+                                           CompletionResultSet result) {
                tryAddVariantsForEnums(result, parameters.getPosition());
              }
            });
   }
 
-  private static void tryAddVariantsForEnums(CompletionResultSet result, @NotNull PsiElement element) {
+  private static void tryAddVariantsForEnums(CompletionResultSet result, PsiElement element) {
     final HaxeVarInit varInit = PsiTreeUtil.getParentOfType(element, HaxeVarInit.class);
     assert varInit != null;
     final HaxeResolveResult resolveResult =

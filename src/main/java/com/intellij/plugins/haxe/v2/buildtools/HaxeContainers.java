@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.module.ModuleUtilCore;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.content.ModuleRootManager;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,14 +28,13 @@ public final class HaxeContainers {
   }
 
   /** The container a build file belongs to: its module's name, or the project-root container. */
-  @NotNull
-  public static String containerIdFor(@NotNull Project project, @NotNull VirtualFile file) {
+  public static String containerIdFor(Project project, VirtualFile file) {
     Module module = ModuleUtilCore.findModuleForFile(file, project);
     return module != null ? module.getName() : PROJECT_ROOT_CONTAINER;
   }
 
   /** True for the project-root container (which has no backing module). */
-  public static boolean isProjectRoot(@NotNull String containerId) {
+  public static boolean isProjectRoot(String containerId) {
     return PROJECT_ROOT_CONTAINER.equals(containerId);
   }
 
@@ -46,7 +44,7 @@ public final class HaxeContainers {
    * module).
    */
   @Nullable
-  public static VirtualFile containerRootDir(@NotNull Project project, @NotNull String containerId) {
+  public static VirtualFile containerRootDir(Project project, String containerId) {
     Module module = ModuleManager.getInstance(project).findModuleByName(containerId);
     if (module != null) {
       VirtualFile[] contentRoots = ModuleRootManager.getInstance(module).getContentRoots();
@@ -57,14 +55,14 @@ public final class HaxeContainers {
 
   /** {@link #containerRootDir} as a path. */
   @Nullable
-  public static String containerRootPath(@NotNull Project project, @NotNull String containerId) {
+  public static String containerRootPath(Project project, String containerId) {
     VirtualFile root = containerRootDir(project, containerId);
     return root == null ? null : root.getPath();
   }
 
   /** The project base directory's path. */
   @Nullable
-  public static String projectRootPath(@NotNull Project project) {
+  public static String projectRootPath(Project project) {
     VirtualFile baseDir = ProjectUtil.guessProjectDir(project);
     return baseDir == null ? null : baseDir.getPath();
   }
@@ -73,8 +71,7 @@ public final class HaxeContainers {
    * The ids of the containers the tool window can show: the project node's
    * container first, then every other module.
    */
-  @NotNull
-  public static List<String> containerIds(@NotNull Project project) {
+  public static List<String> containerIds(Project project) {
     String projectNode = projectNodeContainerId(project);
     List<String> ids = new ArrayList<>();
     ids.add(projectNode);
@@ -91,15 +88,13 @@ public final class HaxeContainers {
    * they follow that container's environment SDK. Takes the read lock when
    * the caller holds none.
    */
-  @NotNull
-  public static String projectNodeContainerId(@NotNull Project project) {
+  public static String projectNodeContainerId(Project project) {
     Module rootModule = HaxeReadActions.compute(() -> projectRootModule(project));
     return rootModule != null ? rootModule.getName() : PROJECT_ROOT_CONTAINER;
   }
 
   /** The container's name as the tool window shows it: the project's name for the project node, the module name otherwise. */
-  @NotNull
-  public static String displayName(@NotNull Project project, @NotNull String containerId) {
+  public static String displayName(Project project, String containerId) {
     return containerId.equals(projectNodeContainerId(project)) ? project.getName() : containerId;
   }
 
@@ -109,7 +104,7 @@ public final class HaxeContainers {
    * gets no module row of its own.
    */
   @Nullable
-  public static Module projectRootModule(@NotNull Project project) {
+  public static Module projectRootModule(Project project) {
     VirtualFile baseDir = ProjectUtil.guessProjectDir(project);
     return baseDir == null ? null : ProjectFileIndex.getInstance(project).getModuleForFile(baseDir);
   }

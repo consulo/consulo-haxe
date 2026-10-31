@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.find.findUsages.FindUsagesHandler;
-import com.intellij.find.findUsages.FindUsagesHandlerFactory;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.find.FindUsagesHandler;
+import consulo.find.FindUsagesHandlerFactory;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerFindUsagesHandler;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerNavigationService;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 /**
  * The registered Find Usages factory: it hands out the compiler-backed
@@ -23,18 +22,18 @@ public final class HaxeFindUsagesFactoryProxy extends FindUsagesHandlerFactory {
   private final Project project;
   private final HaxeFindUsagesHandlerFactory staticFactory;
 
-  public HaxeFindUsagesFactoryProxy(@NotNull Project project) {
+  public HaxeFindUsagesFactoryProxy(Project project) {
     this.project = project;
     this.staticFactory = new HaxeFindUsagesHandlerFactory(project);
   }
 
   @Override
-  public boolean canFindUsages(@NotNull PsiElement element) {
+  public boolean canFindUsages(PsiElement element) {
     return staticFactory.canFindUsages(element);
   }
 
   @Override
-  public FindUsagesHandler createFindUsagesHandler(@NotNull PsiElement element, boolean forHighlightUsages) {
+  public FindUsagesHandler createFindUsagesHandler(PsiElement element, boolean forHighlightUsages) {
     boolean useCompiler = !forHighlightUsages && HaxeCompilerSettings.getInstance(project).usesCompilerFindUsages();
     if (!useCompiler) return staticFactory.createFindUsagesHandler(element, forHighlightUsages);
     if (!canFindUsages(element)) return FindUsagesHandler.NULL_HANDLER;

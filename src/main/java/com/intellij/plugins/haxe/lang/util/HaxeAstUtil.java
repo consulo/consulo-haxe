@@ -15,11 +15,11 @@
  */
 package com.intellij.plugins.haxe.lang.util;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.regex.Pattern;
 

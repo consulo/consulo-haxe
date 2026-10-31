@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.RuntimeConfigurationException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.browser.BrowserRunConfiguration.BrowserFamily;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugRunnerBase;
 import java.nio.file.Path;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug runner for the browser configuration (experimental). Keys on
@@ -20,7 +19,6 @@ import org.jetbrains.annotations.NotNull;
 public class BrowserDebugRunner extends DapDebugRunnerBase<BrowserRunConfiguration, BrowserDebugBackend> {
   public static final String RUNNER_ID = "HaxeBrowserDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;

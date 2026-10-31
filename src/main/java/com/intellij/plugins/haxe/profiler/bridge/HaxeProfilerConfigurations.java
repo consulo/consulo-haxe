@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.execution.Executor;
+import consulo.execution.executor.Executor;
 import com.intellij.execution.executors.RunExecutorSettings;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.profiler.DefaultProfilerExecutorGroup;
 import com.intellij.profiler.api.configurations.ProfilerConfigurationState;
 import com.intellij.profiler.api.configurations.ProfilerConfigurationType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -25,13 +24,13 @@ public final class HaxeProfilerConfigurations {
 
   /** The state the launching profiler executor carries, or null when the executor is not a profiler entry. */
   @Nullable
-  public static ProfilerConfigurationState stateFor(@NotNull Executor executor) {
+  public static ProfilerConfigurationState stateFor(Executor executor) {
     return stateForExecutor(executor.getId());
   }
 
   /** The id-keyed form of {@link #stateFor(Executor)} for callers holding only the executor id. */
   @Nullable
-  public static ProfilerConfigurationState stateForExecutor(@NotNull String executorId) {
+  public static ProfilerConfigurationState stateForExecutor(String executorId) {
     DefaultProfilerExecutorGroup group = DefaultProfilerExecutorGroup.Companion.getInstance();
     RunExecutorSettings settings = group == null ? null : group.getRegisteredSettings(executorId);
     return settings instanceof DefaultProfilerExecutorGroup.ProfilerExecutorSettings profilerSettings
@@ -40,8 +39,7 @@ public final class HaxeProfilerConfigurations {
   }
 
   /** The ids of the registered Haxe profiler configuration types serving the lane. */
-  @NotNull
-  public static Set<String> typeIdsFor(HaxeProfilableRunConfiguration.@NotNull Lane lane) {
+  public static Set<String> typeIdsFor(HaxeProfilableRunConfiguration.Lane lane) {
     Set<String> ids = new HashSet<>();
     for (ProfilerConfigurationType<?> type : ProfilerConfigurationType.Companion.getEP_NAME().getExtensionList()) {
       if (type instanceof HaxeProfilerConfigurationTypeBase<?> haxeType && haxeType.lane() == lane) {
@@ -52,8 +50,7 @@ public final class HaxeProfilerConfigurations {
   }
 
   /** The type's FIRST registered state, or its template when none is registered yet. */
-  @NotNull
-  public static ProfilerConfigurationState stateFor(@NotNull String configurationTypeId) {
+  public static ProfilerConfigurationState stateFor(String configurationTypeId) {
     DefaultProfilerExecutorGroup group = DefaultProfilerExecutorGroup.Companion.getInstance();
     if (group != null) {
       for (Executor child : group.childExecutors()) {

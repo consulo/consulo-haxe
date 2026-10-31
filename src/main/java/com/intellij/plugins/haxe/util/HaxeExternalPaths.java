@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.util;
 
 import com.intellij.openapi.util.io.OSAgnosticPathUtil;
 import com.intellij.util.PathUtilRt;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;

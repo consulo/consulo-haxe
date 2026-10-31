@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.module.Module;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.application.ReadAction;
+import consulo.module.Module;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
@@ -24,7 +24,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug executor for Haxe unit-test configurations, dispatching on the launch
@@ -50,7 +49,6 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeTestDebugRunner extends DapDebugRunnerBase<HaxeTestRunConfiguration, DapBackend> {
   public static final String RUNNER_ID = "HaxeTestDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;
@@ -110,23 +108,20 @@ public class HaxeTestDebugRunner extends DapDebugRunnerBase<HaxeTestRunConfigura
     };
   }
 
-  @NotNull
-  private static DapBackend hashLinkBackend(HaxeTestRunConfiguration configuration, @NotNull Plan plan)
+  private static DapBackend hashLinkBackend(HaxeTestRunConfiguration configuration, Plan plan)
     throws ExecutionException, IOException {
     List<String> sourceDirectories = HaxeTestRunConfigurations.sourceDirectories(configuration);
     return new HashLinkBackend(hlRuntime(configuration, plan), hlProgram(plan),
                                findFreePort(), sourceDirectories);
   }
 
-  @NotNull
   private static DapBackend hxcppBackend(HaxeTestRunConfiguration configuration) throws IOException {
     List<String> sourceDirectories = HaxeTestRunConfigurations.sourceDirectories(configuration);
     return new HxcppIntellijBackend(HxcppIntellijBackend.DEFAULT_CONNECT_TIMEOUT_MILLIS, sourceDirectories);
   }
 
   /** Browser-hosted html5 packages debug through the shared browser lane; node-hosted artifacts attach at --inspect-brk. */
-  @NotNull
-  private static DapBackend jsBackend(HaxeTestRunConfiguration configuration, @NotNull Plan plan)
+  private static DapBackend jsBackend(HaxeTestRunConfiguration configuration, Plan plan)
     throws ExecutionException, IOException {
     if (plan.browserHosted()) {
       // TODO: browser-hosted test output - the browser adapters route program output through the
@@ -138,14 +133,12 @@ public class HaxeTestDebugRunner extends DapDebugRunnerBase<HaxeTestRunConfigura
   }
 
   /** The binary's embedded debug server (compiled in by the debug additions) connects out to the backend's listener during startup. */
-  @NotNull
-  private static GeneralCommandLine hxcppCommandLine(@NotNull Plan plan, @NotNull HxcppIntellijBackend backend) {
+  private static GeneralCommandLine hxcppCommandLine(Plan plan, HxcppIntellijBackend backend) {
     return backend.withDebuggeeEnvironment(new GeneralCommandLine(plan.command()).withWorkDirectory(plan.workDirectory()));
   }
 
   /** The plan's [node, artifact] with the inspector hold inserted; the adapter attaches to the port and releases the hold once configured. */
-  @NotNull
-  private static GeneralCommandLine nodeCommandLine(@NotNull Plan plan, @NotNull NodeDebugBackend backend) {
+  private static GeneralCommandLine nodeCommandLine(Plan plan, NodeDebugBackend backend) {
     return new GeneralCommandLine()
       .withExePath(plan.command().getFirst())
       .withParameters(backend.inspectorArgument(), plan.command().get(1))
@@ -153,15 +146,13 @@ public class HaxeTestDebugRunner extends DapDebugRunnerBase<HaxeTestRunConfigura
   }
 
   /** The plan's compile command (framework defines included) IS the debuggee - the eval VM inside it connects out to the adapter's port. */
-  @NotNull
-  private static GeneralCommandLine interpCommandLine(@NotNull Plan plan, @NotNull InterpDapBackend backend) {
+  private static GeneralCommandLine interpCommandLine(Plan plan, InterpDapBackend backend) {
     List<String> command = new ArrayList<>(plan.command());
     command.addAll(backend.debuggeeArguments());
     return new GeneralCommandLine(command).withWorkDirectory(plan.workDirectory());
   }
 
   /** This launch's plan from validate's run; recomputed only if the entry was collected in between. */
-  @NotNull
   private Plan plannedLaunch(HaxeTestRunConfiguration configuration) throws ExecutionException {
     Plan plan = plannedLaunches.get(configuration);
     return plan != null ? plan : debuggablePlan(configuration);
@@ -172,7 +163,6 @@ public class HaxeTestDebugRunner extends DapDebugRunnerBase<HaxeTestRunConfigura
    * HL package, a desktop C++ binary, a js artifact (node-hosted, or a
    * browser-hosted Lime html5 package), or a single-stage interp build.
    */
-  @NotNull
   private static Plan debuggablePlan(HaxeTestRunConfiguration configuration) throws ExecutionException {
     Plan plan = ReadAction.computeBlocking(() -> HaxeTestLaunchPlanner.planForDebug(configuration));
     // a js plan debugs under node or, browser-hosted, through the browser lane (jsBackend)
@@ -193,16 +183,14 @@ public class HaxeTestDebugRunner extends DapDebugRunnerBase<HaxeTestRunConfigura
    * runtime beside the bytecode - it carries the app's .hdll libraries, which
    * the SDK's plain hl lacks.
    */
-  @NotNull
-  private static Path hlRuntime(HaxeTestRunConfiguration configuration, @NotNull Plan plan) throws ExecutionException {
+  private static Path hlRuntime(HaxeTestRunConfiguration configuration, Plan plan) throws ExecutionException {
     return HaxeTestLaunchPlanner.packagedHlBoot(plan) != null
            ? Path.of(plan.command().getFirst())
            : resolveHlExecutable(configuration);
   }
 
   /** The HL bytecode to debug: the plain artifact, or the lime package's hlboot.dat. */
-  @NotNull
-  private static Path hlProgram(@NotNull Plan plan) throws ExecutionException {
+  private static Path hlProgram(Plan plan) throws ExecutionException {
     Path artifact = HaxeTestLaunchPlanner.hlArtifact(plan);
     if (artifact != null) return artifact;
     Path boot = HaxeTestLaunchPlanner.packagedHlBoot(plan);
@@ -211,7 +199,6 @@ public class HaxeTestDebugRunner extends DapDebugRunnerBase<HaxeTestRunConfigura
   }
 
   /** Same precedence as the plain run's launch command: the Build Tools override, else the SDK-configured HashLink, then env, then PATH. */
-  @NotNull
   private static Path resolveHlExecutable(HaxeTestRunConfiguration configuration) throws ExecutionException {
     Module module = HaxeTestRunConfigurations.buildFileModule(configuration);
     return HlExecutableResolver.resolve(configuration.getProject(), module)

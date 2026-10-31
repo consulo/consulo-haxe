@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.specialized;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeSdkInputFilter;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.Processor;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.application.util.function.Processor;
 import com.intellij.util.indexing.*;
-import com.intellij.util.io.DataExternalizer;
-import com.intellij.util.io.EnumeratorStringDescriptor;
-import com.intellij.util.io.KeyDescriptor;
-import com.intellij.util.io.VoidDataExternalizer;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.index.io.data.DataExternalizer;
+import consulo.index.io.EnumeratorStringDescriptor;
+import consulo.index.io.KeyDescriptor;
+import consulo.index.io.VoidDataExternalizer;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
@@ -28,7 +27,7 @@ public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void>
 
 
     @Override
-    public @NotNull ID<String, Void> getName() {
+    public ID<String, Void> getName() {
         return INDEX;
     }
 
@@ -38,25 +37,25 @@ public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void>
     }
 
     @Override
-    public @NotNull KeyDescriptor<String> getKeyDescriptor() {
+    public KeyDescriptor<String> getKeyDescriptor() {
         return EnumeratorStringDescriptor.INSTANCE;
     }
 
     @Override
-    public @NotNull DataExternalizer<Void> getValueExternalizer() {
+    public DataExternalizer<Void> getValueExternalizer() {
         return VoidDataExternalizer.INSTANCE;
     }
 
     @Override
-    public FileBasedIndex.@NotNull InputFilter getInputFilter() {
+    public FileBasedIndex.InputFilter getInputFilter() {
         return HaxeSdkInputFilter.INSTANCE;
     }
 
     @Override
-    public @NotNull DataIndexer<String, Void, FileContent> getIndexer() {
+    public DataIndexer<String, Void, FileContent> getIndexer() {
         return new DataIndexer<String, Void, FileContent>() {
             @Override
-            public @NotNull Map<String, Void> map(@NonNull FileContent inputData) {
+            public Map<String, Void> map(@NonNull FileContent inputData) {
                 if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
                     if (HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {
                         return Map.of();
@@ -83,7 +82,7 @@ public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void>
         return true;
     }
 
-    public static List<HaxeFile> getImportHxForPackage(@NotNull String name, @NotNull Project project, @NotNull GlobalSearchScope scope) {
+    public static List<HaxeFile> getImportHxForPackage(String name, Project project, GlobalSearchScope scope) {
         List<HaxeFile> haxeImportFiles = new ArrayList<>();
 
         FileBasedIndex.getInstance().getFilesWithKey(INDEX, Set.of(name),

@@ -18,36 +18,35 @@
  */
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.OSProcessHandler;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.execution.ui.ConsoleViewContentType;
-import com.intellij.execution.ui.ExecutionConsole;
-import com.intellij.execution.ui.RunContentDescriptor;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.internal.OSProcessHandler;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.execution.ui.console.ConsoleViewContentType;
+import consulo.execution.ui.ExecutionConsole;
+import consulo.execution.ui.RunContentDescriptor;
 import com.intellij.lang.javascript.flex.projectStructure.model.FlexBuildConfiguration;
 import com.intellij.lang.javascript.flex.run.BCBasedRunnerParameters;
 import com.intellij.lang.javascript.flex.run.FlashRunnerParameters;
 import com.intellij.lang.javascript.flex.run.LauncherParameters;
 import com.intellij.lang.javascript.flex.sdk.FlexSdkUtils;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.module.Module;
+import consulo.content.bundle.Sdk;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebugProcess;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import com.intellij.xdebugger.XDebugProcess;
-import com.intellij.xdebugger.XDebugProcessStarter;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XDebugSessionListener;
-import com.intellij.xdebugger.XDebuggerManager;
+import consulo.execution.debug.XDebugProcess;
+import consulo.xdebugger.XDebugProcessStarter;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.event.XDebugSessionListener;
+import consulo.execution.debug.XDebuggerManager;
 import com.intellij.xdebugger.XSessionStartedResult;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.List;
@@ -69,12 +68,11 @@ public class HaxeFlashDebuggingUtil {
                                                    String urlToLaunch,
                                                    String flexSdkName,
                                                    @Nullable String flashPlayerPath,
-                                                   @NotNull List<String> sourceDirectories) throws ExecutionException {
+                                                   List<String> sourceDirectories) throws ExecutionException {
     final FlexBuildConfiguration bc = fakeBuildConfiguration(flexSdkName, urlToLaunch);
 
     XDebugProcessStarter starter = new XDebugProcessStarter() {
-      @NotNull
-      public XDebugProcess start(@NotNull final XDebugSession session) throws ExecutionException {
+      public XDebugProcess start(final XDebugSession session) throws ExecutionException {
         try {
           final FlashRunnerParameters params = new FlashRunnerParameters();
           params.setModuleName(module.getName());
@@ -97,10 +95,9 @@ public class HaxeFlashDebuggingUtil {
   }
 
   /** The split-debugger-safe session start (XDebugSession's own getRunContentDescriptor is deprecated and logs an error). */
-  @NotNull
-  private static XSessionStartedResult startSession(@NotNull Module module,
-                                                    @NotNull ExecutionEnvironment env,
-                                                    @NotNull XDebugProcessStarter starter) throws ExecutionException {
+  private static XSessionStartedResult startSession(Module module,
+                                                    ExecutionEnvironment env,
+                                                    XDebugProcessStarter starter) throws ExecutionException {
     return XDebuggerManager.getInstance(module.getProject())
       .newSessionBuilder(starter)
       .environment(env)
@@ -118,8 +115,8 @@ public class HaxeFlashDebuggingUtil {
   public static RunContentDescriptor getAirDescriptor(final Module module,
                                                       ExecutionEnvironment env,
                                                       String flexSdkName,
-                                                      @NotNull GeneralCommandLine adlCommandLine,
-                                                      @NotNull List<String> sourceDirectories) throws ExecutionException {
+                                                      GeneralCommandLine adlCommandLine,
+                                                      List<String> sourceDirectories) throws ExecutionException {
     return airDescriptor(module, env, flexSdkName, adlCommandLine, sourceDirectories, null);
   }
 
@@ -135,10 +132,10 @@ public class HaxeFlashDebuggingUtil {
   public static RunContentDescriptor getAirTestDescriptor(final Module module,
                                                           ExecutionEnvironment env,
                                                           String flexSdkName,
-                                                          @NotNull GeneralCommandLine adlCommandLine,
-                                                          @NotNull List<String> sourceDirectories,
-                                                          @NotNull ConsoleView testConsole,
-                                                          @NotNull ProcessHandler testOutputSink) throws ExecutionException {
+                                                          GeneralCommandLine adlCommandLine,
+                                                          List<String> sourceDirectories,
+                                                          ConsoleView testConsole,
+                                                          ProcessHandler testOutputSink) throws ExecutionException {
     FdbTestConsoleBridge bridge = new FdbTestConsoleBridge(testConsole, testOutputSink);
     return airDescriptor(module, env, flexSdkName, adlCommandLine, sourceDirectories, bridge);
   }
@@ -147,14 +144,13 @@ public class HaxeFlashDebuggingUtil {
   private static RunContentDescriptor airDescriptor(final Module module,
                                                     ExecutionEnvironment env,
                                                     String flexSdkName,
-                                                    @NotNull GeneralCommandLine adlCommandLine,
-                                                    @NotNull List<String> sourceDirectories,
+                                                    GeneralCommandLine adlCommandLine,
+                                                    List<String> sourceDirectories,
                                                     @Nullable FdbTestConsoleBridge bridge) throws ExecutionException {
     final FlexBuildConfiguration bc = fakeBuildConfiguration(flexSdkName, adlCommandLine.getExePath());
 
     XDebugProcessStarter starter = new XDebugProcessStarter() {
-      @NotNull
-      public XDebugProcess start(@NotNull final XDebugSession session) throws ExecutionException {
+      public XDebugProcess start(final XDebugSession session) throws ExecutionException {
         try {
           BCBasedRunnerParameters params = new BCBasedRunnerParameters();
           params.setModuleName(module.getName());
@@ -163,7 +159,6 @@ public class HaxeFlashDebuggingUtil {
           }
           return new HaxeDebugProcess(session, bc, params, sourceDirectories) {
             @Override
-            @NotNull
             public ExecutionConsole createConsole() {
               return bridge;
             }
@@ -194,7 +189,6 @@ public class HaxeFlashDebuggingUtil {
   }
 
   /** The resolved Flex SDK table entry wrapped as the stub build configuration fdb-driven sessions run against. */
-  @NotNull
   private static FlexBuildConfiguration fakeBuildConfiguration(String flexSdkName, String launchTarget) throws ExecutionException {
     Sdk flexSdk = FlexSdkUtils.findFlexOrFlexmojosSdk(flexSdkName);
     if (flexSdk == null) {
@@ -209,7 +203,7 @@ public class HaxeFlashDebuggingUtil {
    * adl exit (e.g. AIR's "invocation forwarded to primary instance" when a
    * stray same-id instance survives) silently ends the session with no clue.
    */
-  private static void tieTogether(@NotNull XDebugSession debugSession, @NotNull OSProcessHandler adlHandler) {
+  private static void tieTogether(XDebugSession debugSession, OSProcessHandler adlHandler) {
     adlHandler.addProcessListener(new ProcessListener() {
       // AIR forwards a same-app-id launch to the running instance and exits;
       // an IDE-owned instance triggers the platform's stop-and-rerun dialog
@@ -217,7 +211,7 @@ public class HaxeFlashDebuggingUtil {
       private boolean forwardedToRunningInstance;
 
       @Override
-      public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
+      public void onTextAvailable(ProcessEvent event, Key outputType) {
         if (event.getText().contains("invocation forwarded")) {
           forwardedToRunningInstance = true;
         }
@@ -225,7 +219,7 @@ public class HaxeFlashDebuggingUtil {
       }
 
       @Override
-      public void processTerminated(@NotNull ProcessEvent event) {
+      public void processTerminated(ProcessEvent event) {
         printToSessionConsole(debugSession, HaxeDebuggerBundle.message("air.runner.adl.exit.code", event.getExitCode()) + "\n");
         if (forwardedToRunningInstance) {
           printToSessionConsole(debugSession, HaxeDebuggerBundle.message("air.runner.instance.hint") + "\n");
@@ -243,7 +237,7 @@ public class HaxeFlashDebuggingUtil {
     });
   }
 
-  private static void printToSessionConsole(@NotNull XDebugSession debugSession, @NotNull String text) {
+  private static void printToSessionConsole(XDebugSession debugSession, String text) {
     ConsoleView console = debugSession.getConsoleView();
     if (console != null) {
       console.print(text, ConsoleViewContentType.NORMAL_OUTPUT);

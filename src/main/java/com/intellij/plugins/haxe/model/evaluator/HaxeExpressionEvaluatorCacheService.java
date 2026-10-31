@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.openapi.util.LowMemoryWatcher;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.LowMemoryWatcher;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -44,8 +43,8 @@ public class HaxeExpressionEvaluatorCacheService  {
     });
   }
 
-  public @NotNull ResultHolder handleWithResultCaching(@NotNull final PsiElement element,
-                                                       @NotNull final HaxeExpressionEvaluatorContext context,
+  public ResultHolder handleWithResultCaching(final PsiElement element,
+                                                       final HaxeExpressionEvaluatorContext context,
                                                        @Nullable final HaxeGenericResolver resolver) {
 
     if(skipCaching){
@@ -111,7 +110,7 @@ public class HaxeExpressionEvaluatorCacheService  {
    * the return-type inlay, while a type that can never compute cleanly is
    * not rebuilt for every consumer.
    */
-  public @NotNull ResultHolder methodReturnType(@NotNull PsiElement method, @NotNull Supplier<ResultHolder> compute) {
+  public ResultHolder methodReturnType(PsiElement method, Supplier<ResultHolder> compute) {
     ResultHolder cached = methodReturnTypes.get(method);
     if (cached != null) return cached;
     ResultHolder dirty = dirtyMethodReturnTypes.get(method);
@@ -146,7 +145,7 @@ public class HaxeExpressionEvaluatorCacheService  {
   }
 
   /** Whether the dirty entry may be recomputed now; records the attempt, so this holds at most once per settled-information stamp. */
-  private boolean dirtyRefreshArmed(@NotNull PsiElement method) {
+  private boolean dirtyRefreshArmed(PsiElement method) {
     long stamp = HaxeCallExpressionEvaluatorCacheService.settledInfoStamp();
     Long lastAttempt = dirtyRefreshAttempts.get(method);
     if (lastAttempt != null && lastAttempt == stamp) return false;

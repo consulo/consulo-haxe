@@ -15,17 +15,16 @@
  */
 package com.intellij.plugins.haxe.ide.annotator;
 
-import com.intellij.lang.annotation.AnnotationBuilder;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.model.evaluator.assign.AssignExplanation;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 import java.util.Map;
 
@@ -38,39 +37,39 @@ public class HaxeStandardAnnotation {
   private HaxeStandardAnnotation() {
   }
 
-  public static void typeModelMissing(@NotNull HaxeProblemReporter reporter,
-                                      @NotNull PsiElement incompatibleElement,
+  public static void typeModelMissing(HaxeProblemReporter reporter,
+                                      PsiElement incompatibleElement,
                                       String missingType) {
     String message = HaxeBundle.message("haxe.semantic.method.parameter.type.not.found", missingType);
     reporter.problem(HighlightSeverity.WEAK_WARNING, message).range(incompatibleElement).create();
   }
 
-  public static @NotNull HaxeProblemReporter.Problem typeMismatch(@NotNull HaxeProblemReporter reporter,
-                                                                  @NotNull PsiElement incompatibleElement,
+  public static HaxeProblemReporter.Problem typeMismatch(HaxeProblemReporter reporter,
+                                                                  PsiElement incompatibleElement,
                                                                   String incompatibleType,
                                                                   String correctType) {
     String message = HaxeBundle.message("haxe.semantic.incompatible.type.0.should.be.1", incompatibleType, correctType);
     return reporter.problem(HighlightSeverity.ERROR, message).range(incompatibleElement);
   }
 
-  public static @NotNull HaxeProblemReporter.Problem typeMismatchShadowing(@NotNull HaxeProblemReporter reporter,
-                                                                           @NotNull PsiElement incompatibleElement,
+  public static HaxeProblemReporter.Problem typeMismatchShadowing(HaxeProblemReporter reporter,
+                                                                           PsiElement incompatibleElement,
                                                                            String incompatibleType,
                                                                            String correctType) {
     String message = HaxeBundle.message("haxe.semantic.incompatible.type.shadowing", incompatibleType, correctType);
     return reporter.problem(HighlightSeverity.WEAK_WARNING, message).range(incompatibleElement);
   }
 
-  public static @NotNull HaxeProblemReporter.Problem typeMismatchMissingMembers(@NotNull HaxeProblemReporter reporter,
-                                                                                @NotNull PsiElement incompatibleElement,
+  public static HaxeProblemReporter.Problem typeMismatchMissingMembers(HaxeProblemReporter reporter,
+                                                                                PsiElement incompatibleElement,
                                                                                 AssignExplanation context) {
     String message = HaxeBundle.message("haxe.semantic.incompatible.type.missing.members.0",
                                         context.createMissingMembersMessage());
     return reporter.problem(HighlightSeverity.ERROR, message).range(incompatibleElement);
   }
 
-  public static void addTypeMismatchWrongTypeMembersAnnotations(@NotNull HaxeProblemReporter reporter,
-                                                                @NotNull PsiElement incompatibleElement,
+  public static void addTypeMismatchWrongTypeMembersAnnotations(HaxeProblemReporter reporter,
+                                                                PsiElement incompatibleElement,
                                                                 AssignExplanation context) {
     TextRange expectedRange = incompatibleElement.getTextRange();
     Map<PsiElement, String> wrongTypeMap = context.getWrongTypeMap();
@@ -90,18 +89,18 @@ public class HaxeStandardAnnotation {
    * language level, carrying the "set language level" quickfix. Callers may
    * append their own fixes (removing the construct) and must {@code create()}.
    */
-  public static @NotNull AnnotationBuilder requiresLanguageLevel(@NotNull AnnotationHolder holder,
-                                                                 @NotNull PsiElement element,
-                                                                 @NotNull HaxeLanguageLevel required,
-                                                                 @NotNull String featureName) {
+  public static AnnotationBuilder requiresLanguageLevel(AnnotationHolder holder,
+                                                                 PsiElement element,
+                                                                 HaxeLanguageLevel required,
+                                                                 String featureName) {
     return requiresLanguageLevel(holder, element, required, featureName, HighlightSeverity.ERROR);
   }
 
-  public static @NotNull AnnotationBuilder requiresLanguageLevel(@NotNull AnnotationHolder holder,
-                                                                 @NotNull PsiElement element,
-                                                                 @NotNull HaxeLanguageLevel required,
-                                                                 @NotNull String featureName,
-                                                                 @NotNull HighlightSeverity severity) {
+  public static AnnotationBuilder requiresLanguageLevel(AnnotationHolder holder,
+                                                                 PsiElement element,
+                                                                 HaxeLanguageLevel required,
+                                                                 String featureName,
+                                                                 HighlightSeverity severity) {
     HaxeLanguageLevel current = HaxeLanguageLevelUtil.getLanguageLevel(element);
     String message = HaxeBundle.message("haxe.semantic.feature.requires.language.level",
                                         featureName, required.getPresentableText(), current.getPresentableText());
@@ -116,10 +115,10 @@ public class HaxeStandardAnnotation {
    * below the module's language level. The quickfix lowers the level to the
    * last one still supporting the construct. Callers must {@code create()}.
    */
-  public static @NotNull AnnotationBuilder removedAtLanguageLevel(@NotNull AnnotationHolder holder,
-                                                                  @NotNull PsiElement element,
-                                                                  @NotNull HaxeLanguageLevel removedIn,
-                                                                  @NotNull String featureName) {
+  public static AnnotationBuilder removedAtLanguageLevel(AnnotationHolder holder,
+                                                                  PsiElement element,
+                                                                  HaxeLanguageLevel removedIn,
+                                                                  String featureName) {
     HaxeLanguageLevel current = HaxeLanguageLevelUtil.getLanguageLevel(element);
     HaxeLanguageLevel lastSupported = removedIn.previous();
     String message = HaxeBundle.message("haxe.semantic.feature.removed.language.level",
@@ -130,24 +129,24 @@ public class HaxeStandardAnnotation {
       .withFix(HaxeFixer.create(fixText, () -> HaxeLanguageLevelUtil.setLanguageLevel(element, lastSupported)));
   }
 
-  public static @NotNull AnnotationBuilder typeMismatch(@NotNull AnnotationHolder holder,
-                                                        @NotNull PsiElement incompatibleElement,
+  public static AnnotationBuilder typeMismatch(AnnotationHolder holder,
+                                                        PsiElement incompatibleElement,
                                                         String incompatibleType,
                                                         String correctType) {
 
     String message = HaxeBundle.message("haxe.semantic.incompatible.type.0.should.be.1", incompatibleType, correctType);
     return holder.newAnnotation(HighlightSeverity.ERROR, message).range(incompatibleElement);
   }
-  public static @NotNull AnnotationBuilder typeMismatchMissingMembers(@NotNull AnnotationHolder holder,
-                                                                      @NotNull PsiElement incompatibleElement,
+  public static AnnotationBuilder typeMismatchMissingMembers(AnnotationHolder holder,
+                                                                      PsiElement incompatibleElement,
                                                                       AssignExplanation context) {
 
     String message = HaxeBundle.message("haxe.semantic.incompatible.type.missing.members.0",
                                         context.createMissingMembersMessage());
     return holder.newAnnotation(HighlightSeverity.ERROR, message).range(incompatibleElement);
   }
-  public static @NotNull void addTypeMismatchWrongTypeMembersAnnotations(@NotNull AnnotationHolder holder,
-                                                                         @NotNull PsiElement incompatibleElement,
+  public static void addTypeMismatchWrongTypeMembersAnnotations(AnnotationHolder holder,
+                                                                         PsiElement incompatibleElement,
                                                                          AssignExplanation context) {
 
     TextRange expectedRange = incompatibleElement.getTextRange();

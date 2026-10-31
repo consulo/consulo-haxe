@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import com.intellij.plugins.haxe.config.HaxeTarget;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -63,7 +62,7 @@ public final class HaxeDebugAdditions {
 
   /** Extra haxe compiler arguments for a debuggable build, or null when there is nothing to add. */
   @Nullable
-  public static List<String> forTarget(@NotNull HaxeTarget target, @NotNull Debugger debugger) {
+  public static List<String> forTarget(HaxeTarget target, Debugger debugger) {
     return switch (target) {
       // HL: debug info in the bytecode; JS: -debug emits the .js.map the browser adapters need
       case HL, JAVA_SCRIPT -> List.of("-debug");
@@ -75,14 +74,12 @@ public final class HaxeDebugAdditions {
   }
 
   /** -debug embeds the line tables; the player debugger additionally needs the swf tagged. */
-  @NotNull
-  private static List<String> flashAdditions(@NotNull Debugger debugger) {
+  private static List<String> flashAdditions(Debugger debugger) {
     return debugger.flashDebuggerTag() ? List.of("-debug", "-D", "fdb") : List.of("-debug");
   }
 
   /** Line tables plus the debugger's in-debuggee server - it connects out at startup guided by the HXCPP_DEBUG_HOST/PORT env vars. */
-  @NotNull
-  private static List<String> cppAdditions(@NotNull Debugger debugger) {
+  private static List<String> cppAdditions(Debugger debugger) {
     String serverLib = debugger.hxcppServerLib();
     return serverLib == null ? List.of("-debug") : List.of("-debug", "-lib", serverLib);
   }

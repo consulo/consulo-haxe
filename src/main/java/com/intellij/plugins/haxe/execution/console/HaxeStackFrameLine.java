@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.execution.console;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -14,7 +13,7 @@ import java.util.regex.Pattern;
  * and {@code haxe.CallStack}'s ({@code Called from Main.main (Main.hx line 12)},
  * HashLink spells it {@code Called from Main.main(Main.hx:12)}).
  */
-record HaxeStackFrameLine(@NotNull String path, int line, int pathStart, int lineEnd) {
+record HaxeStackFrameLine(String path, int line, int pathStart, int lineEnd) {
 
   // haxe.CallStack: optional qualified name (Haxe's closure spellings Class.~method.1
   // and fun$3 included), then "(path line N)" or "(path:N)"; path = up to the ".hx"
@@ -28,7 +27,7 @@ record HaxeStackFrameLine(@NotNull String path, int line, int pathStart, int lin
     Pattern.compile("Called from (?<path>[^()\\s][^()]*?\\.hx) line (?<line>\\d+)", Pattern.CASE_INSENSITIVE);
 
   @Nullable
-  static HaxeStackFrameLine parse(@NotNull String text) {
+  static HaxeStackFrameLine parse(String text) {
     Matcher matcher = CALL_STACK_FRAME.matcher(text);
     if (!matcher.find()) {
       matcher = NEKO_FRAME.matcher(text);

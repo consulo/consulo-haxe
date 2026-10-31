@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.compiler;
 
-import com.intellij.codeInsight.daemon.DaemonCodeAnalyzer;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.editor.DaemonCodeAnalyzer;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ProjectFileIndex;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
@@ -13,11 +13,10 @@ import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContext;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContexts;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.text.SemVer;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.ide.impl.idea.util.text.SemVer;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 
@@ -45,7 +44,7 @@ public final class HaxeLanguageLevelUtil {
    * containerId for the project-wide SDK.
    */
   @Nullable
-  public static HaxeLanguageLevel fromCompiler(@NotNull Project project, @Nullable String containerId) {
+  public static HaxeLanguageLevel fromCompiler(Project project, @Nullable String containerId) {
     Sdk sdk = sdkFor(project, containerId);
     return sdk == null ? null : HaxeLanguageLevel.fromVersionString(sdk.getVersionString());
   }
@@ -56,14 +55,14 @@ public final class HaxeLanguageLevelUtil {
    * registered or its version is unparsable.
    */
   @Nullable
-  public static HaxeLanguageLevel fromSdkName(@NotNull Project project, @Nullable String sdkName) {
+  public static HaxeLanguageLevel fromSdkName(Project project, @Nullable String sdkName) {
     Sdk sdk = HaxeToolPathResolver.findSdk(project, sdkName);
     return sdk == null ? null : HaxeLanguageLevel.fromVersionString(sdk.getVersionString());
   }
 
   /** The container's SDK, or the project-wide one for a null container. */
   @Nullable
-  private static Sdk sdkFor(@NotNull Project project, @Nullable String containerId) {
+  private static Sdk sdkFor(Project project, @Nullable String containerId) {
     return containerId != null ? HaxeToolPathResolver.resolveSdk(project, containerId)
                                : HaxeToolPathResolver.findConfiguredSdk(project);
   }
@@ -75,8 +74,7 @@ public final class HaxeLanguageLevelUtil {
    * level is also the fallback when no SDK is registered. A null containerId
    * means the project default.
    */
-  @NotNull
-  public static String getHaxeVersion(@NotNull Project project, @Nullable String containerId) {
+  public static String getHaxeVersion(Project project, @Nullable String containerId) {
     HaxeCompilerSettings settings = HaxeCompilerSettings.getInstance(project);
     if (!settings.isUseLanguageLevelForConditionals()) {
       Sdk sdk = sdkFor(project, containerId);
@@ -94,8 +92,7 @@ public final class HaxeLanguageLevelUtil {
    * reads 4.307 and 4.0.2 reads 4.002. {@code haxe} keeps the dotted form. A
    * version that does not parse is returned as it is.
    */
-  @NotNull
-  public static String haxeVerDefineValue(@NotNull String version) {
+  public static String haxeVerDefineValue(String version) {
     SemVer semVer = SemVer.parseFromText(version);
     if (semVer == null) return version;
     int number = semVer.getMajor() * 1000 + semVer.getMinor() * 100 + semVer.getPatch();
@@ -107,7 +104,6 @@ public final class HaxeLanguageLevelUtil {
    * the project's explicit default, else its SDK's level, else the newest
    * level while no SDK is registered.
    */
-  @NotNull
   public static String defaultLevelLabel(@Nullable HaxeLanguageLevel explicitDefault, @Nullable HaxeLanguageLevel sdkLevel) {
     if (explicitDefault != null) return HaxeBundle.message("haxe.compiler.project.default.level", explicitDefault.getPresentableText());
     if (sdkLevel != null) return HaxeBundle.message("haxe.compiler.sdk.level", sdkLevel.getPresentableText());
@@ -115,14 +111,12 @@ public final class HaxeLanguageLevelUtil {
   }
 
   /** {@link #defaultLevelLabel(HaxeLanguageLevel, HaxeLanguageLevel)} for a container under the project's settings. */
-  @NotNull
-  public static String defaultLevelLabel(@NotNull Project project, @NotNull String containerId) {
+  public static String defaultLevelLabel(Project project, String containerId) {
     HaxeLanguageLevel explicitDefault = HaxeCompilerSettings.getInstance(project).getExplicitDefaultLanguageLevel();
     return defaultLevelLabel(explicitDefault, fromCompiler(project, containerId));
   }
 
-  @NotNull
-  public static HaxeLanguageLevel getLanguageLevel(@NotNull PsiElement element) {
+  public static HaxeLanguageLevel getLanguageLevel(PsiElement element) {
     HaxeCompilerSettings settings = HaxeCompilerSettings.getInstance(element.getProject());
     String containerId = containerIdOf(element);
     return containerId != null ? settings.getEffectiveLanguageLevel(containerId)
@@ -138,7 +132,7 @@ public final class HaxeLanguageLevelUtil {
    * with. Null only for non-physical elements.
    */
   @Nullable
-  private static String containerIdOf(@NotNull PsiElement element) {
+  private static String containerIdOf(PsiElement element) {
     PsiFile psiFile = element.getContainingFile();
     if (psiFile == null) return null;
     VirtualFile file = psiFile.getOriginalFile().getVirtualFile();
@@ -153,7 +147,7 @@ public final class HaxeLanguageLevelUtil {
     return HaxeContainers.containerIdFor(project, file);
   }
 
-  public static boolean isAtLeast(@NotNull PsiElement element, @NotNull HaxeLanguageLevel level) {
+  public static boolean isAtLeast(PsiElement element, HaxeLanguageLevel level) {
     return getLanguageLevel(element).isAtLeast(level);
   }
 
@@ -163,7 +157,7 @@ public final class HaxeLanguageLevelUtil {
    * plus the tool window's Language level row. Backs the "set language
    * level" quickfix.
    */
-  public static void setLanguageLevel(@NotNull PsiElement context, @NotNull HaxeLanguageLevel level) {
+  public static void setLanguageLevel(PsiElement context, HaxeLanguageLevel level) {
     Project project = context.getProject();
     HaxeCompilerSettings settings = HaxeCompilerSettings.getInstance(project);
     String containerId = containerIdOf(context);
@@ -181,7 +175,7 @@ public final class HaxeLanguageLevelUtil {
    * Language level rows and the define context read the settings again, and
    * highlighting restarts. Every path that changes a level setting calls this.
    */
-  public static void notifyLanguageLevelChanged(@NotNull Project project) {
+  public static void notifyLanguageLevelChanged(Project project) {
     HaxeBuildSettingsListener.publisher(project).compilerSettingsChanged();
     DaemonCodeAnalyzer.getInstance(project).restart("haxe: language level changed");
   }

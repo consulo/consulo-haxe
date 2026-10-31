@@ -17,16 +17,14 @@
  */
 package com.intellij.plugins.haxe.buildsystem.nmml;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.util.io.FileUtilRt;
-import com.intellij.openapi.vfs.VfsUtil;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiFile;
+import consulo.module.Module;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.xml.XmlFile;
 import com.intellij.xml.XmlSchemaProvider;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.net.URL;
 
@@ -35,7 +33,7 @@ import java.net.URL;
  */
 public class NMMLSchemaProvider extends XmlSchemaProvider {
   @Override
-  public XmlFile getSchema(@NotNull @NonNls String url, @Nullable Module module, @NotNull PsiFile baseFile) {
+  public XmlFile getSchema(String url, @Nullable Module module, PsiFile baseFile) {
     final URL resource = NMMLSchemaProvider.class.getResource("/schema/nmml/nmml.xsd");
     final VirtualFile fileByURL = VfsUtil.findFileByURL(resource);
     PsiFile result = baseFile.getManager().findFile(fileByURL);
@@ -46,7 +44,7 @@ public class NMMLSchemaProvider extends XmlSchemaProvider {
   }
 
   @Override
-  public boolean isAvailable(final @NotNull XmlFile file) {
+  public boolean isAvailable(final XmlFile file) {
     return FileUtilRt.extensionEquals(file.getName(), NMMLFileType.INSTANCE.getDefaultExtension());
   }
 }

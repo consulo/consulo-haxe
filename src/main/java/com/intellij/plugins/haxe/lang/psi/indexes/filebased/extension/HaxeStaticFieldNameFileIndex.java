@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
@@ -11,13 +11,12 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeStaticFi
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
 import com.intellij.plugins.haxe.model.HaxeModuleModel;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.Processor;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.application.util.function.Processor;
 import com.intellij.util.indexing.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -30,7 +29,7 @@ public class HaxeStaticFieldNameFileIndex extends HaxeComponentBaseIndex {
 
 
     @Override
-    public @NotNull ID<String, HaxeComponentIndexData> getName() {
+    public ID<String, HaxeComponentIndexData> getName() {
         return INDEX;
     }
 
@@ -41,17 +40,17 @@ public class HaxeStaticFieldNameFileIndex extends HaxeComponentBaseIndex {
 
 
     @Override
-    public @NotNull DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
+    public DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
         return new HaxeStaticFieldNameIndexer();
     }
 
-    public static Collection<HaxeComponentIndexData> getValues(@NotNull String name,
-                                                               @NotNull Project project,
+    public static Collection<HaxeComponentIndexData> getValues(String name,
+                                                               Project project,
                                                                @Nullable GlobalSearchScope scope) {
         return FileBasedIndex.getInstance().getValues(INDEX, name, scope);
     }
 
-    public static Collection<HaxePsiField> getByName(@NotNull String name, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static Collection<HaxePsiField> getByName(String name, Project project, @Nullable GlobalSearchScope scope) {
 
         List<HaxePsiField> elements = new ArrayList<>();
         FileBasedIndex.getInstance().getFilesWithKey(INDEX, Set.of(name),

@@ -17,15 +17,14 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.lang.BracePair;
-import com.intellij.lang.PairedBraceMatcher;
+import consulo.language.BracePair;
+import consulo.language.PairedBraceMatcher;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
@@ -44,7 +43,7 @@ public class HaxeBraceMatcher implements PairedBraceMatcher {
   }
 
   @Override
-  public boolean isPairedBracesAllowedBeforeType(@NotNull IElementType lbraceType, @Nullable IElementType contextType) {
+  public boolean isPairedBracesAllowedBeforeType(IElementType lbraceType, @Nullable IElementType contextType) {
     if (contextType instanceof HaxeElementType) return isPairedBracesAllowedBeforeTypeInHaxe(contextType);
     return true;
   }

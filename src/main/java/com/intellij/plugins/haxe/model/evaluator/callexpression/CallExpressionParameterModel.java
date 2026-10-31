@@ -6,24 +6,23 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.model.type.HaxeMacroTypeUtil.getTypeFromMacroVarArgOrRestType;
 
 @Getter
 @AllArgsConstructor
 public class CallExpressionParameterModel {
-  @NotNull PsiElement psiElement;
+  PsiElement psiElement;
   boolean rest;// vararg
   boolean optional;
 
   @Nullable SpecificTypeReference initValue;
   @Nullable SpecificTypeReference restType;
-  @NotNull SpecificTypeReference type;
+  SpecificTypeReference type;
 
   @Nullable String name;
 
@@ -33,7 +32,6 @@ public class CallExpressionParameterModel {
     return initValue != null;
   }
 
-  @NotNull
   public static CallExpressionParameterModel fromParameter(HaxeParameterModel model) {
     HaxeParameter psi = model.getParameterPsi();
     boolean rest = model.isRest() || model.isMacroVarArg();
@@ -58,7 +56,6 @@ public class CallExpressionParameterModel {
     return new CallExpressionParameterModel(psi, rest, optional, init, restType, type,  model.getName(), model);
   }
 
-  @NotNull
   public static CallExpressionParameterModel fromFunctionArgument(HaxeArgument argument) {
     PsiElement psi = argument.getElement();
     boolean rest = argument.isRest();

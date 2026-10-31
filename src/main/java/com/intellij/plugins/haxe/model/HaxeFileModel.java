@@ -21,14 +21,13 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxePackageStub;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.stub.StubElement;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -38,7 +37,7 @@ public class HaxeFileModel implements HaxeExposableModel {
 
   private final HaxeFile file;
 
-  public HaxeFileModel(@NotNull HaxeFile file) {
+  public HaxeFileModel(HaxeFile file) {
     this.file = file;
   }
 
@@ -74,7 +73,6 @@ public class HaxeFileModel implements HaxeExposableModel {
     return file.isValid();
   }
 
-  @NotNull
   @Override
   public List<HaxeModel> getExposedMembers() {
     List<HaxeModel> publicModels = new ArrayList<>();
@@ -92,7 +90,6 @@ public class HaxeFileModel implements HaxeExposableModel {
 
     return  publicModels;
   }
-  @NotNull
   public List<HaxeModel> getModuleMembers() {
     List<HaxeModel> publicModels = new ArrayList<>();
 
@@ -128,12 +125,10 @@ public class HaxeFileModel implements HaxeExposableModel {
     return file.getModule();
   }
 
-  @NotNull
   private  List<PsiElement> getChildren() {
     return getChildren(file);
   }
 
-  @NotNull
   private List<PsiElement> getChildren(HaxeFile file) {
     return getChildrenCached(file);
   }
@@ -145,25 +140,21 @@ public class HaxeFileModel implements HaxeExposableModel {
     });
   }
 
-  @NotNull
   public PsiElement[] getModuleBodyChildren() {
     HaxeModule body = getModuleBody();
     if (body == null) return PsiElement.EMPTY_ARRAY;
     return body.getChildren();
   }
 
-  @NotNull
   public HaxeFile getFile() {
     return file;
   }
 
   /** The module name: the file name without target variant or extension. */
-  @NotNull
   public String getName() {
     return HaxeModuleVariants.moduleNameOf(file);
   }
 
-  @NotNull
   public String getFileName() {
     return file.getName();
   }
@@ -260,7 +251,6 @@ public class HaxeFileModel implements HaxeExposableModel {
     }
     return result;
   }
-  @NotNull
   public List<HaxeImportableModel> getOrderedImportAndUsingModels() {
     List<HaxeImportableModel> result = new ArrayList<>();
     List<PsiElement> children = getChildrenFromStubOrPsi();
@@ -288,7 +278,6 @@ public class HaxeFileModel implements HaxeExposableModel {
   /// synthesizing an `import <fqn>;` statement, so it resolves through the
   /// same machinery as a written import — but the statement lives outside the
   /// fragment's text and thus never reaches the evaluated expression.
-  @NotNull
   private List<HaxeImportModel> getFragmentStoredImportModels() {
     if (!(file instanceof HaxeExpressionCodeFragment fragment)) {
       return Collections.emptyList();
@@ -327,7 +316,7 @@ public class HaxeFileModel implements HaxeExposableModel {
     return contextModel == this ? null : contextModel;
   }
 
-  private @NotNull List<PsiElement> getChildrenFromStubOrPsi() {
+  private List<PsiElement> getChildrenFromStubOrPsi() {
     StubElement<?> stub = file.getStub();
     if(stub != null) {
       List<PsiElement> list = new ArrayList<>();
@@ -430,7 +419,7 @@ public class HaxeFileModel implements HaxeExposableModel {
     return "";
   }
 
-  public void replaceOrCreatePackageStatement(@NotNull HaxePackageStatement statement) {
+  public void replaceOrCreatePackageStatement(HaxePackageStatement statement) {
     HaxePackageStatement currentPsi = getPackagePsi();
     if (currentPsi != null) {
       currentPsi.replace(statement);

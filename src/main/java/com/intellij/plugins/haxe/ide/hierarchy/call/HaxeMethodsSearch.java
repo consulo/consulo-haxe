@@ -17,21 +17,20 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.call;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.extensions.ExtensionPointName;
-import com.intellij.openapi.util.Computable;
+import consulo.application.ApplicationManager;
+import consulo.component.extension.ExtensionPointName;
+import consulo.application.util.function.Computable;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyTimeoutHandler;
 import com.intellij.psi.PsiAnonymousClass;
 import com.intellij.psi.PsiClass;
 import com.intellij.psi.PsiMethod;
 import com.intellij.psi.PsiModifier;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.search.searches.ExtensibleQueryFactory;
+import consulo.content.scope.SearchScope;
+import consulo.application.util.query.ExtensibleQueryFactory;
 import com.intellij.psi.search.searches.OverridingMethodsSearch;
-import com.intellij.util.EmptyQuery;
-import com.intellij.util.Query;
-import com.intellij.util.QueryExecutor;
-import org.jetbrains.annotations.NonNls;
+import consulo.application.util.query.EmptyQuery;
+import consulo.application.util.query.Query;
+import consulo.application.util.query.QueryExecutor;
 
 /*
  * Created by ebishton on 1/21/15.  Lifted from OverridingMethodsSearch and hacked

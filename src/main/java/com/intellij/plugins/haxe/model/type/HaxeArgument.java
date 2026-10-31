@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.model.type;
 
 import com.intellij.plugins.haxe.model.evaluator.assign.HaxeTypeCompatible;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.model.type.HaxeMacroTypeUtil.isMacroVarArgOrRestType;
 import static com.intellij.plugins.haxe.model.type.HaxeMacroTypeUtil.isRestClassType;
@@ -17,7 +16,7 @@ public class HaxeArgument {
   @Getter final private String name;
   @Getter final private ResultHolder type;
 
-  public HaxeArgument(PsiElement element, int index, boolean optional, boolean rest, @NotNull ResultHolder type, @Nullable String name) {
+  public HaxeArgument(PsiElement element, int index, boolean optional, boolean rest, ResultHolder type, @Nullable String name) {
     this.element = element;
     this.index = index;
     this.optional = optional;
@@ -42,7 +41,6 @@ public class HaxeArgument {
     return buildStringRepresentation(false);
   }
 
-  @NotNull
   private String buildStringRepresentation(final boolean withConstantValue) {
     StringBuilder builder = new StringBuilder();
     if (isOptional()) builder.append('?');

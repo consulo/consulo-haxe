@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.fakes.impl.HaxeFakeComponentBindMethod;
@@ -11,8 +11,7 @@ import com.intellij.plugins.haxe.model.HaxeAbstractClassModel;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.evaluator.callexpression.*;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 
 import java.util.ArrayList;
@@ -23,7 +22,7 @@ import static com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallE
 
 public class HaxeCallExpressionAnnotator implements Annotator {
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkip(element)) return;
     if (element instanceof HaxeCallExpression callExpression) {
       if (callExpression.getExpression() instanceof HaxeReference reference) {
@@ -120,7 +119,7 @@ public class HaxeCallExpressionAnnotator implements Annotator {
     }
   }
 
-  private void createAnnotations(@NotNull AnnotationHolder holder, HaxeCallExpressionEvaluation validation) {
+  private void createAnnotations(AnnotationHolder holder, HaxeCallExpressionEvaluation validation) {
     List<EvaluationAnnotationData> errors = validation.getErrors();
     List<EvaluationAnnotationData> warnings = validation.getWarnings();
     if (!errors.isEmpty())createErrorAnnotations(errors, holder);
@@ -136,12 +135,12 @@ public class HaxeCallExpressionAnnotator implements Annotator {
            && "trace".equals(info.memberName);
   }
 
-  private void createErrorAnnotations(List<EvaluationAnnotationData> annotationData, @NotNull AnnotationHolder holder) {
+  private void createErrorAnnotations(List<EvaluationAnnotationData> annotationData, AnnotationHolder holder) {
     annotationData.forEach(record -> holder.newAnnotation(HighlightSeverity.ERROR, record.message())
       .range(record.range())
       .create());
   }
-  private void createWarningAnnotations(List<EvaluationAnnotationData> annotationData, @NotNull AnnotationHolder holder) {
+  private void createWarningAnnotations(List<EvaluationAnnotationData> annotationData, AnnotationHolder holder) {
     annotationData.forEach(record -> holder.newAnnotation(HighlightSeverity.WEAK_WARNING, record.message())
       .range(record.range())
       .create());

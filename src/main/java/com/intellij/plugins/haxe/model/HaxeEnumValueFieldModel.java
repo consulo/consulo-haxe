@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 
 
@@ -11,7 +10,7 @@ public class HaxeEnumValueFieldModel extends HaxeFieldModel implements HaxeEnumV
   private final boolean isAbstractType;
 
 
-  public HaxeEnumValueFieldModel(@NotNull HaxePsiField declaration) {
+  public HaxeEnumValueFieldModel(HaxePsiField declaration) {
     super(declaration);
     HaxeClassModel declaringEnum = getDeclaringEnum();
     isAbstractType = declaringEnum != null && declaringEnum.isAbstractType();

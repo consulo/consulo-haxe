@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeCallStackElement;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBList;
-import com.intellij.ui.components.JBScrollPane;
-import com.intellij.util.ui.JBFont;
-import com.intellij.util.ui.JBUI;
-import com.intellij.util.ui.components.BorderLayoutPanel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBList;
+import consulo.ui.ex.awt.JBScrollPane;
+import consulo.ui.ex.awt.JBFont;
+import consulo.ui.ex.awt.JBUI;
+import consulo.ui.ex.awt.BorderLayoutPanel;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Image;
 import java.awt.event.MouseAdapter;
@@ -38,7 +37,7 @@ final class HaxeChartDetailsPanel extends BorderLayoutPanel {
   private List<StackFrame> leafFirstFrames = List.of();
   private int revision;
 
-  HaxeChartDetailsPanel(@NotNull Project project, @Nullable Path captureFile) {
+  HaxeChartDetailsPanel(Project project, @Nullable Path captureFile) {
     this.project = project;
     this.captureFile = captureFile;
     header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
@@ -63,17 +62,17 @@ final class HaxeChartDetailsPanel extends BorderLayoutPanel {
     });
   }
 
-  void showText(@NotNull String text) {
+  void showText(String text) {
     showStack(List.of(text), List.of());
   }
 
   /** Header lines above the frame's share bars; replaces any stack rows. */
-  void showBreakdown(@NotNull List<String> headerLines, @NotNull HaxeFrameBreakdownView.Rows content) {
+  void showBreakdown(List<String> headerLines, HaxeFrameBreakdownView.Rows content) {
     showStack(headerLines, List.of());
     breakdown.show(content);
   }
 
-  void showStack(@NotNull List<String> headerLines, @NotNull List<StackFrame> rootFirstStack) {
+  void showStack(List<String> headerLines, List<StackFrame> rootFirstStack) {
     revision++;
     header.removeAll();
     for (String line : headerLines) {

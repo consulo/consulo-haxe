@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
-import com.intellij.util.messages.Topic;
-import org.jetbrains.annotations.NotNull;
+import consulo.component.messagebus.Topic;
 
 import java.util.EventListener;
 
@@ -24,17 +23,17 @@ public interface HaxeBuildEventListener extends EventListener {
    * this, so no consumer starts a process on it: the "Load changes" banner
    * is the user's trigger for that.
    */
-  default void buildFileContentChanged(@NotNull String path) {
+  default void buildFileContentChanged(String path) {
     anyBuildEvent();
   }
 
   /** A file with a build-file extension appeared in the project: created, copied, or moved or renamed to this path. */
-  default void buildFileAdded(@NotNull String path) {
+  default void buildFileAdded(String path) {
     anyBuildEvent();
   }
 
   /** A build file left the path: deleted, or moved or renamed away. */
-  default void buildFileDeleted(@NotNull String path) {
+  default void buildFileDeleted(String path) {
     anyBuildEvent();
   }
 
@@ -44,7 +43,7 @@ public interface HaxeBuildEventListener extends EventListener {
   }
 
   /** A lime, openfl or nme tool run for the build file finished and its result is cached. */
-  default void evaluationLanded(@NotNull String buildFilePath) {
+  default void evaluationLanded(String buildFilePath) {
     anyBuildEvent();
   }
 
@@ -57,7 +56,7 @@ public interface HaxeBuildEventListener extends EventListener {
    * A build-tool or compiler-context failure appeared, changed or cleared;
    * {@code key} is the build file or container it belongs to.
    */
-  default void failureRecorded(@NotNull String key) {
+  default void failureRecorded(String key) {
     anyBuildEvent();
   }
 
@@ -71,8 +70,7 @@ public interface HaxeBuildEventListener extends EventListener {
   }
 
   /** A listener reacting the same way to every event. */
-  @NotNull
-  static HaxeBuildEventListener onAny(@NotNull Runnable reaction) {
+  static HaxeBuildEventListener onAny(Runnable reaction) {
     return new HaxeBuildEventListener() {
       @Override
       public void anyBuildEvent() {
@@ -81,8 +79,7 @@ public interface HaxeBuildEventListener extends EventListener {
     };
   }
 
-  @NotNull
-  static HaxeBuildEventListener publisher(@NotNull Project project) {
+  static HaxeBuildEventListener publisher(Project project) {
     return project.getMessageBus().syncPublisher(TOPIC);
   }
 }

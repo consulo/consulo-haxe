@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.toolwindow.tree;
 
-import com.intellij.icons.AllIcons;
-import org.jetbrains.annotations.NotNull;
+import consulo.application.AllIcons;
 
 import javax.swing.*;
 
@@ -12,8 +11,7 @@ public final class HaxeActionIcons {
   }
 
   /** Actions that only produce output get the build hammer; ones that run something keep the play icon. */
-  @NotNull
-  public static Icon forAction(@NotNull String actionName) {
+  public static Icon forAction(String actionName) {
     boolean buildAction = actionName.equalsIgnoreCase("build")
                           || actionName.equalsIgnoreCase("compile")
                           || actionName.equalsIgnoreCase("clean");

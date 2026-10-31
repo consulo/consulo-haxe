@@ -22,18 +22,17 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.daemon.LineMarkerInfo;
-import com.intellij.codeInsight.daemon.LineMarkerProvider;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.editor.markup.GutterIconRenderer;
+import consulo.language.editor.gutter.LineMarkerInfo;
+import consulo.language.editor.gutter.LineMarkerProvider;
+import consulo.application.AllIcons;
+import consulo.codeEditor.markup.GutterIconRenderer;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeInheritanceDefinitionsUtil;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -49,11 +48,11 @@ import java.util.List;
  */
 public abstract class HaxeLineMarkerProviderNS implements LineMarkerProvider {
   @Override
-  public LineMarkerInfo<PsiElement> getLineMarkerInfo(@NotNull PsiElement element) {
+  public LineMarkerInfo<PsiElement> getLineMarkerInfo(PsiElement element) {
     return null;
   }
 
-  protected void collectSlowLineMarkersWorker(@NotNull List<? extends PsiElement> elements, @NotNull Collection<? super LineMarkerInfo<?>> result) {
+  protected void collectSlowLineMarkersWorker(List<? extends PsiElement> elements, Collection<? super LineMarkerInfo<?>> result) {
     for (PsiElement element : elements) {
       if (element instanceof HaxeClass haxeClass) {
         if (haxeClass.isObjectLiteralType()) continue;// ignore object literals as they do not inherit)
@@ -87,7 +86,7 @@ public abstract class HaxeLineMarkerProviderNS implements LineMarkerProvider {
         }
     }
 
-    private static void collectClassMarkers(@NotNull Collection<? super LineMarkerInfo<?>> result, @NotNull HaxeClass haxeClass) {
+    private static void collectClassMarkers(Collection<? super LineMarkerInfo<?>> result, HaxeClass haxeClass) {
     final List<HaxeClass> supers = HaxeResolveUtil.tryResolveClassesByQName(haxeClass.getHaxeExtendsList());
     supers.addAll(HaxeResolveUtil.tryResolveClassesByQName(haxeClass.getHaxeImplementsList()));
     final List<HaxeNamedComponent> superItems =  HaxeNamedSubComponentUtil.uniqueNamedSubComponents(HaxeNamedSubComponentUtil.getAllNamedSubComponentsFromClassTypes(supers));

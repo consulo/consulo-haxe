@@ -1,14 +1,14 @@
 package com.intellij.plugins.haxe.v2.buildsystem;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtilCore;
-import com.intellij.openapi.project.Project;
+import consulo.module.Module;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.util.io.FileUtilRt;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.LocalFileSystem;
+import consulo.module.content.ModuleRootManager;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.LocalFileSystem;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.buildsystem.hxp.HxpFileType;
@@ -18,9 +18,8 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeType;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.psi.PsiManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiManager;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -55,16 +54,15 @@ public final class HaxeBuildFileScanner {
   }
 
   /** Whether the path's extension is one a build file can carry; the content decides the rest ({@link #detectType}). */
-  public static boolean hasBuildFileExtension(@NotNull String path) {
+  public static boolean hasBuildFileExtension(String path) {
     return BUILD_FILE_EXTENSIONS.contains(extensionOf(path));
   }
 
-  private static String extensionOf(@NotNull String path) {
+  private static String extensionOf(String path) {
     return FileUtilRt.getExtension(path).toLowerCase(Locale.ROOT);
   }
 
-  @NotNull
-  public static List<HaxeBuildFile> scan(@NotNull Module module) {
+  public static List<HaxeBuildFile> scan(Module module) {
     List<HaxeBuildFile> result = new ArrayList<>();
     for (VirtualFile contentRoot : ModuleRootManager.getInstance(module).getContentRoots()) {
       scanDirectory(module.getProject(), contentRoot, result);
@@ -77,8 +75,7 @@ public final class HaxeBuildFileScanner {
    * Build files directly in the project base dir that belong to no module (such files
    * are outside every content root, so the module scan cannot see them).
    */
-  @NotNull
-  public static List<HaxeBuildFile> scanProjectRoot(@NotNull Project project) {
+  public static List<HaxeBuildFile> scanProjectRoot(Project project) {
     VirtualFile baseDir = ProjectUtil.guessProjectDir(project);
     if (baseDir == null) return List.of();
 
@@ -91,7 +88,7 @@ public final class HaxeBuildFileScanner {
     return result;
   }
 
-  private static void scanDirectory(@NotNull Project project, @NotNull VirtualFile directory, @NotNull List<HaxeBuildFile> result) {
+  private static void scanDirectory(Project project, VirtualFile directory, List<HaxeBuildFile> result) {
     for (VirtualFile child : directory.getChildren()) {
       if (!child.isDirectory()) {
         addIfBuildFile(project, child, result);
@@ -99,7 +96,7 @@ public final class HaxeBuildFileScanner {
     }
   }
 
-  private static void addIfBuildFile(@NotNull Project project, @NotNull VirtualFile file, @NotNull List<HaxeBuildFile> result) {
+  private static void addIfBuildFile(Project project, VirtualFile file, List<HaxeBuildFile> result) {
     HaxeBuildFileType type = detectType(project, file);
     if (type != null) {
       result.add(new HaxeBuildFile(file, type));
@@ -119,7 +116,7 @@ public final class HaxeBuildFileScanner {
 
   /** The typed build file at the path, or null when the path names no valid build file. */
   @Nullable
-  public static HaxeBuildFile findBuildFile(@NotNull Project project, @NotNull String path) {
+  public static HaxeBuildFile findBuildFile(Project project, String path) {
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
     if (file == null || !file.isValid()) return null;
     HaxeBuildFileType type = detectType(project, file);
@@ -128,7 +125,7 @@ public final class HaxeBuildFileScanner {
 
   /** Detects the build file type of an arbitrary file (any xml name is accepted). */
   @Nullable
-  public static HaxeBuildFileType detectType(@NotNull Project project, @NotNull VirtualFile file) {
+  public static HaxeBuildFileType detectType(Project project, VirtualFile file) {
     String path = file.getPath();
     long stamp = file.getModificationStamp();
     DetectedType cached = detectionCache.get(path);
@@ -140,7 +137,7 @@ public final class HaxeBuildFileScanner {
     return type;
   }
 
-  private static HaxeBuildFileType doDetectType(@NotNull Project project, @NotNull VirtualFile file) {
+  private static HaxeBuildFileType doDetectType(Project project, VirtualFile file) {
     String extension = extensionOf(file.getName());
     return switch (extension) {
       case HXMLFileType.DEFAULT_EXTENSION -> HaxeBuildFileType.HXML;
@@ -152,7 +149,7 @@ public final class HaxeBuildFileScanner {
 
   /** A lime project script or a plain hxp build script; lime's include.hxp is a library's include file and no build of its own. */
   @Nullable
-  private static HaxeBuildFileType hxpType(@NotNull Project project, @NotNull VirtualFile file) {
+  private static HaxeBuildFileType hxpType(Project project, VirtualFile file) {
     if (ProjectXmlVocabulary.isLibraryIncludeFileName(file.getName())) return null;
     return isLimeHxpProject(project, file) ? HaxeBuildFileType.HXP_PROJECT : HaxeBuildFileType.HXP_SCRIPT;
   }
@@ -163,7 +160,7 @@ public final class HaxeBuildFileScanner {
    * folder), and a project declaring the openfl lib is still built by NME.
    */
   @Nullable
-  private static HaxeBuildFileType nmmlType(@NotNull VirtualFile file) {
+  private static HaxeBuildFileType nmmlType(VirtualFile file) {
     return shapeOf(file).projectRoot() ? HaxeBuildFileType.NMML : null;
   }
 
@@ -173,7 +170,7 @@ public final class HaxeBuildFileScanner {
    * openfl; anything else (a maven pom, a library's include file) is no build file.
    */
   @Nullable
-  private static HaxeBuildFileType limeFamilyType(@NotNull VirtualFile file) {
+  private static HaxeBuildFileType limeFamilyType(VirtualFile file) {
     // lime merges a library's include file into the build naming the library and skips it when looking for a project
     if (ProjectXmlVocabulary.isLibraryIncludeFileName(file.getName())) return null;
     LimeProjectShape shape = shapeOf(file);
@@ -182,8 +179,7 @@ public final class HaxeBuildFileScanner {
   }
 
   /** The file's project-file shape as on disk, which the detection cache's VFS stamp tracks; {@link LimeProjectShape#NONE} when it cannot be read. */
-  @NotNull
-  private static LimeProjectShape shapeOf(@NotNull VirtualFile file) {
+  private static LimeProjectShape shapeOf(VirtualFile file) {
     try {
       return ProjectXmlParser.parseShape(VfsUtilCore.loadText(file));
     }
@@ -202,7 +198,7 @@ public final class HaxeBuildFileScanner {
    * build script: arbitrary Haxe that lime cannot load - offering lime
    * actions or targets for it would run `lime build` against a non-project.
    */
-  private static boolean isLimeHxpProject(@NotNull Project project, @NotNull VirtualFile file) {
+  private static boolean isLimeHxpProject(Project project, VirtualFile file) {
     return HaxeReadActions.compute(() -> {
       if (!(PsiManager.getInstance(project).findFile(file) instanceof HaxeFile haxeFile)) return false;
       for (HaxeClass haxeClass : haxeFile.getClassList()) {
@@ -215,7 +211,7 @@ public final class HaxeBuildFileScanner {
     });
   }
 
-  private static void sortByName(@NotNull List<HaxeBuildFile> files) {
+  private static void sortByName(List<HaxeBuildFile> files) {
     files.sort(Comparator.comparing(buildFile -> buildFile.file().getName(), String.CASE_INSENSITIVE_ORDER));
   }
 }

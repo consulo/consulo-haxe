@@ -18,11 +18,10 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.daemon.LineMarkerInfo;
-import com.intellij.openapi.progress.ProcessCanceledException;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.gutter.LineMarkerInfo;
+import consulo.component.ProcessCanceledException;
+import consulo.project.DumbService;
+import consulo.language.psi.PsiElement;
 
 import java.util.Collection;
 import java.util.List;
@@ -33,7 +32,7 @@ import java.util.List;
 public class HaxeLineMarkerProvider extends HaxeLineMarkerProviderNS {
 
     @Override
-    public void collectSlowLineMarkers(@NotNull List<? extends PsiElement> elements, @NotNull Collection<? super LineMarkerInfo<?>> result) {
+    public void collectSlowLineMarkers(List<? extends PsiElement> elements, Collection<? super LineMarkerInfo<?>> result) {
         if(elements.isEmpty()) return;
 
         DumbService dumbService = DumbService.getInstance(elements.getFirst().getProject());

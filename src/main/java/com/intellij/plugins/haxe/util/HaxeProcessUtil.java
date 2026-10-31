@@ -15,13 +15,13 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.execution.util.ExecUtil;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.ProcessOutput;
+import consulo.ide.impl.idea.execution.util.ExecUtil;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.progress.ProgressManager;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
 import lombok.CustomLog;
 

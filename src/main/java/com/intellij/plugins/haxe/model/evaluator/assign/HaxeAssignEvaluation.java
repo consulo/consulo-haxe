@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.model.evaluator.assign;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterScope;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -46,7 +45,7 @@ public class HaxeAssignEvaluation {
 
   private List<HaxeAssignEvaluation> subEvaluations = new ArrayList<>();
 
-  public HaxeAssignEvaluation(@NotNull ResultHolder to, @NotNull ResultHolder from, @NotNull AssignEvaluationSettings config) {
+  public HaxeAssignEvaluation(ResultHolder to, ResultHolder from, AssignEvaluationSettings config) {
     this.config = config;
     if(config.contravariance()) {
       this.to = from.getType();
@@ -77,7 +76,6 @@ public class HaxeAssignEvaluation {
     return false;
   }
 
-  @NotNull
   private static SpecificTypeReference fullyResolve(SpecificTypeReference typeReference, boolean macroScope) {
     if (typeReference instanceof SpecificHaxeClassReference classReference) {
       return classReference.fullyResolveTypeDefAndUnwrapNullTypeReference(macroScope);
@@ -132,13 +130,13 @@ public class HaxeAssignEvaluation {
       }
     }
       if(to.isExprOf() && to instanceof SpecificHaxeClassReference toClass) {
-          @NotNull ResultHolder[] specifics = toClass.getSpecifics();
+          ResultHolder[] specifics = toClass.getSpecifics();
           if (specifics.length>0) {
               return specifics[0].canAssign(from.createHolder());
           }
       }
       if(from.isExprOf() && to instanceof SpecificHaxeClassReference fromClass) {
-          @NotNull ResultHolder[] specifics = fromClass.getSpecifics();
+          ResultHolder[] specifics = fromClass.getSpecifics();
           if (specifics.length>0) {
               return specifics[0].canAssign(to.createHolder());
           }
@@ -304,8 +302,8 @@ public class HaxeAssignEvaluation {
   }
 
   static private boolean canAssignToFromFunction(
-    @NotNull SpecificFunctionReference to,
-    @NotNull SpecificFunctionReference from
+    SpecificFunctionReference to,
+    SpecificFunctionReference from
   ) {
 
     List<HaxeArgument> toArguments = getArgumentsWithoutVoid(to);
@@ -351,15 +349,15 @@ public class HaxeAssignEvaluation {
     return to.returnValue == null || (to.returnValue.isVoid() || to.returnValue.canAssign(from.returnValue));
   }
 
-  private static @NotNull ResultHolder tryExtractRestType(ResultHolder fromArgType) {
+  private static ResultHolder tryExtractRestType(ResultHolder fromArgType) {
     SpecificHaxeClassReference classType = fromArgType.getClassType();
     if(classType == null) return fromArgType;
-    @NotNull ResultHolder[] specifics = classType.getSpecifics();
+    ResultHolder[] specifics = classType.getSpecifics();
     if(specifics.length != 1) return fromArgType;
     return specifics[0];
   }
 
-  private static @NotNull List<HaxeArgument> getArgumentsWithoutVoid(@NotNull SpecificFunctionReference to) {
+  private static List<HaxeArgument> getArgumentsWithoutVoid(SpecificFunctionReference to) {
       List<HaxeArgument> list = new ArrayList<>();
       for (HaxeArgument argument : to.arguments) {
           if (!argument.isVoid()) {
@@ -400,7 +398,7 @@ public class HaxeAssignEvaluation {
       if(toClassReference.fullyResolveTypeDefReference() instanceof SpecificHaxeClassReference expr) {
         if(containsAllMembers(toClassReference, fromClassReference, this)) {
           if(fromClassReference.isObjectLiteral()) {
-            @NotNull ResultHolder[] specifics = toClassReference.getSpecifics();
+            ResultHolder[] specifics = toClassReference.getSpecifics();
             if(specifics.length == 1) {
               if(checkExprType(fromClassReference, specifics[0])) {
                 return;
@@ -414,7 +412,7 @@ public class HaxeAssignEvaluation {
 
     }
 
-  private boolean checkExprType(SpecificHaxeClassReference fromClassReference, @NotNull ResultHolder specific) {
+  private boolean checkExprType(SpecificHaxeClassReference fromClassReference, ResultHolder specific) {
     HaxeBaseMemberModel exprModel = fromClassReference.getHaxeClassModel().getMember("expr", null);
     if (exprModel instanceof HaxeObjectLiteralMemberModel memberModel) {
       ResultHolder exprFieldType = memberModel.getResultType();
@@ -425,7 +423,7 @@ public class HaxeAssignEvaluation {
           PsiElement valuePsi = memberModel.getValuePsi();
           if(valuePsi instanceof HaxeCallExpression callExpression) {
             HaxeCallExpressionList expressionList = callExpression.getExpressionList();
-            @NotNull PsiElement[] children = expressionList.getChildren();
+            PsiElement[] children = expressionList.getChildren();
             if(children.length  == 1) {
               if(children[0] instanceof HaxeCallExpression constEnumConstructorCall) {
                 if(constEnumConstructorCall.getExpression() instanceof HaxeReferenceExpression referenceExpression) {
@@ -725,10 +723,10 @@ public class HaxeAssignEvaluation {
   }
 
 
-  static boolean canAssignTypeParameters(HaxeAssignEvaluation context, @NotNull ResultHolder[] toSpecifics, @NotNull ResultHolder[] fromSpecifics) {
+  static boolean canAssignTypeParameters(HaxeAssignEvaluation context, ResultHolder[] toSpecifics, ResultHolder[] fromSpecifics) {
    return canAssignTypeParameters(context,toSpecifics,fromSpecifics, false, false);
   }
-  static boolean canAssignTypeParameters(HaxeAssignEvaluation context, @NotNull ResultHolder[] toSpecifics, @NotNull ResultHolder[] fromSpecifics, boolean ignoreFromConstraints, boolean implicitTypeMustMatchUnderlying) {
+  static boolean canAssignTypeParameters(HaxeAssignEvaluation context, ResultHolder[] toSpecifics, ResultHolder[] fromSpecifics, boolean ignoreFromConstraints, boolean implicitTypeMustMatchUnderlying) {
     if (toSpecifics.length != fromSpecifics.length) return false;
     for (int i = 0, length = toSpecifics.length; i < length; i++) {
       ResultHolder toSpecific = toSpecifics[i];

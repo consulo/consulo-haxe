@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.util.io.StreamUtil;
+import consulo.util.io.StreamUtil;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeSystemPaths;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -33,9 +32,9 @@ final class HaxeTestReporterFiles {
 
   /** The reporter sources' extracted classpath root, or null when extraction fails (the run then reports without them). */
   @Nullable
-  static String classpath(@NotNull String resourceRoot,
-                          @NotNull String directoryName,
-                          @NotNull List<String> sourceFiles) {
+  static String classpath(String resourceRoot,
+                          String directoryName,
+                          List<String> sourceFiles) {
     try {
       Map<String, byte[]> sources = new LinkedHashMap<>();
       for (String file : sourceFiles) {
@@ -52,8 +51,7 @@ final class HaxeTestReporterFiles {
     }
   }
 
-  @NotNull
-  private static byte[] readResource(@NotNull String resourceRoot, @NotNull String relativePath) throws IOException {
+  private static byte[] readResource(String resourceRoot, String relativePath) throws IOException {
     try (InputStream stream = HaxeTestReporterFiles.class.getResourceAsStream(resourceRoot + relativePath)) {
       if (stream == null) {
         throw new IOException("missing resource " + resourceRoot + relativePath);

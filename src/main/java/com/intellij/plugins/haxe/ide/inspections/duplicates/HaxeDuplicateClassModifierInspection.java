@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.inspections.duplicates;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 import java.util.*;
 import static java.util.stream.Collectors.toList;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
@@ -21,7 +20,7 @@ import com.intellij.plugins.haxe.ide.inspections.hierarchy.HaxeClassInspectionUt
 public class HaxeDuplicateClassModifierInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeClass.class, HaxeDuplicateClassModifierInspection::checkDuplicateModifiers);
   }
 
@@ -50,8 +49,8 @@ public class HaxeDuplicateClassModifierInspection extends HaxeInspection {
     }
   }
 
-  private static void checkForDuplicateModifier(@NotNull HaxeProblemReporter reporter,
-                                                @NotNull String modifier,
+  private static void checkForDuplicateModifier(HaxeProblemReporter reporter,
+                                                String modifier,
                                                 @Nullable List<? extends PsiElement> elements) {
     if (null != elements && elements.size() > 1) {
       for (int i = 1; i < elements.size(); ++i) {

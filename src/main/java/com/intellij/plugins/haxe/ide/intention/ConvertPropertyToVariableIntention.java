@@ -1,30 +1,25 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 
 public class ConvertPropertyToVariableIntention extends BaseIntentionAction {
 
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return getText();
   }
 
-  @NotNull
   @Override
   public String getText() {
     return HaxeBundle.message("haxe.quickfix.property.to.var");
@@ -32,7 +27,7 @@ public class ConvertPropertyToVariableIntention extends BaseIntentionAction {
 
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
     HaxeFieldDeclaration field = attemptToFindField(editor, file);
 
@@ -45,7 +40,7 @@ public class ConvertPropertyToVariableIntention extends BaseIntentionAction {
 
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     HaxeFieldDeclaration field = attemptToFindField(editor, file);
     if (field != null && field.getPropertyDeclaration() != null) {
       field.getPropertyDeclaration().delete();

@@ -17,22 +17,21 @@
  */
 package com.intellij.plugins.haxe.ide.actions;
 
-import com.intellij.ide.actions.CreateFileFromTemplateDialog;
-import com.intellij.ide.actions.CreateTemplateInPackageAction;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.actionSystem.LangDataKeys;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
+import consulo.ide.action.CreateFileFromTemplateDialog;
+import consulo.ide.impl.idea.ide.actions.CreateTemplateInPackageAction;
+import consulo.dataContext.DataContext;
+import consulo.language.editor.LangDataKeys;
+import consulo.module.Module;
+import consulo.project.Project;
 import com.intellij.openapi.roots.PackageIndex;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.util.HaxeModuleDetection;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.IncorrectOperationException;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.IncorrectOperationException;
+import consulo.util.collection.ContainerUtil;
 import org.jetbrains.jps.model.java.JavaSourceRootType;
 
 import javax.swing.*;
@@ -59,7 +58,7 @@ public class CreateClassAction extends CreateTemplateInPackageAction<PsiFile> {
   }
 
   @Override
-  protected PsiElement getNavigationElement(@NotNull PsiFile createdElement) {
+  protected PsiElement getNavigationElement(PsiFile createdElement) {
     return createdElement.getNavigationElement();
   }
 
@@ -80,7 +79,7 @@ public class CreateClassAction extends CreateTemplateInPackageAction<PsiFile> {
   }
 
   @Override
-  protected PsiFile doCreate(@NotNull PsiDirectory dir, String className, String templateName) throws IncorrectOperationException {
+  protected PsiFile doCreate(PsiDirectory dir, String className, String templateName) throws IncorrectOperationException {
     String packageName = PackageIndex.getInstance(dir.getProject()).getPackageNameByDirectory(dir.getVirtualFile());
     try {
       return createClass(className, packageName, dir, templateName).getContainingFile();
@@ -90,7 +89,7 @@ public class CreateClassAction extends CreateTemplateInPackageAction<PsiFile> {
     }
   }
 
-  private static PsiElement createClass(String className, String packageName, @NotNull PsiDirectory directory, final String templateName)
+  private static PsiElement createClass(String className, String packageName, PsiDirectory directory, final String templateName)
     throws Exception {
     return HaxeFileTemplateUtil.createType(className, "", packageName, directory, templateName, CreateClassAction.class.getClassLoader());
   }

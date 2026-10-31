@@ -19,16 +19,15 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -36,11 +35,11 @@ import java.util.List;
  * @author: Fedor.Korotkov
  */
 public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass implements HaxeTypedefDeclaration {
-  public AbstractHaxeTypeDefImpl(@NotNull ASTNode node) {
+  public AbstractHaxeTypeDefImpl(ASTNode node) {
     super(node);
   }
 
-  public AbstractHaxeTypeDefImpl(@NotNull HaxeClassStub stub, @NotNull IElementType nodeType) {
+  public AbstractHaxeTypeDefImpl(HaxeClassStub stub, IElementType nodeType) {
     super(stub, nodeType);
   }
 
@@ -87,7 +86,6 @@ public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass imple
     return HaxeResolveUtil.getHaxeClassResolveResult(haxeTypeOrAnonymous.getType(), specialization);
   }
 
-  @NotNull
   @Override
   public List<HaxeType> getHaxeExtendsList() {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
@@ -97,7 +95,6 @@ public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass imple
     return super.getHaxeExtendsList();
   }
 
-  @NotNull
   @Override
   public List<HaxeType> getHaxeImplementsList() {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
@@ -128,7 +125,6 @@ public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass imple
     return new HaxeGenericResolver();
   }
 
-  @NotNull
   @Override
   public List<HaxeMethod> getHaxeMethodsSelf(@Nullable HaxeGenericResolver resolver) {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
@@ -138,7 +134,6 @@ public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass imple
     return super.getHaxeMethodsSelf(resolver);
   }
 
-  @NotNull
   @Override
   public List<HaxeNamedComponent> getHaxeFieldsSelf(@Nullable HaxeGenericResolver resolver) {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
@@ -149,7 +144,7 @@ public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass imple
   }
 
   @Override
-  public HaxeNamedComponent findHaxeFieldByName(@NotNull String name, @Nullable HaxeGenericResolver resolver) {
+  public HaxeNamedComponent findHaxeFieldByName(String name, @Nullable HaxeGenericResolver resolver) {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
     if (targetHaxeClass != null) {
       return targetHaxeClass.findHaxeFieldByName(name, resolver);
@@ -158,7 +153,7 @@ public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass imple
   }
 
   @Override
-  public List<HaxeNamedComponent> findHaxeMethodByName(@NotNull String name, @Nullable HaxeGenericResolver resolver) {
+  public List<HaxeNamedComponent> findHaxeMethodByName(String name, @Nullable HaxeGenericResolver resolver) {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
     if (targetHaxeClass != null) {
       return targetHaxeClass.findHaxeMethodByName(name, resolver);

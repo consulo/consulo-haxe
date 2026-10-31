@@ -18,9 +18,9 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.editorActions.SimpleTokenSetQuoteHandler;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.highlighter.HighlighterIterator;
+import consulo.language.editor.action.SimpleTokenSetQuoteHandler;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.HighlighterIterator;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 
 /**

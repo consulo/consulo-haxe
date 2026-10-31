@@ -17,18 +17,18 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.Messages;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.ProgressManager;
+import consulo.project.Project;
+import consulo.ui.ex.awt.Messages;
 import com.intellij.plugins.haxe.HaxeBundle;
 
 import com.intellij.plugins.haxe.util.HaxeDebugTimeLog;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Timer;
 import java.util.TimerTask;

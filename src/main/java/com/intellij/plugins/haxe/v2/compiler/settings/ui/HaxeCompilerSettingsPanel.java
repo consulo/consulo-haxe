@@ -1,20 +1,18 @@
 package com.intellij.plugins.haxe.v2.compiler.settings.ui;
 
-import com.intellij.openapi.ui.ComboBox;
+import consulo.ui.ex.awt.ComboBox;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompletionMode;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeDisplayConnectionMode;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
-import com.intellij.ui.components.JBScrollPane;
+import consulo.ui.ex.awt.JBScrollPane;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import com.intellij.ui.table.TableView;
-import com.intellij.util.ui.ColumnInfo;
-import com.intellij.util.ui.ListTableModel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.TestOnly;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.table.TableView;
+import consulo.ui.ex.awt.ColumnInfo;
+import consulo.ui.ex.awt.table.ListTableModel;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -39,7 +37,7 @@ import java.util.function.Function;
 public final class HaxeCompilerSettingsPanel {
 
   /** What the page shows about a module's SDK: its language level, null without an SDK. */
-  public record ModuleSdk(@NotNull String moduleName, @Nullable HaxeLanguageLevel level) {
+  public record ModuleSdk(String moduleName, @Nullable HaxeLanguageLevel level) {
   }
 
   /** One table row: a module's SDK and the module's (optional) language level override. */
@@ -47,7 +45,7 @@ public final class HaxeCompilerSettingsPanel {
     final ModuleSdk sdk;
     @Nullable HaxeLanguageLevel override;
 
-    ModuleLevelRow(@NotNull ModuleSdk sdk, @Nullable HaxeLanguageLevel override) {
+    ModuleLevelRow(ModuleSdk sdk, @Nullable HaxeLanguageLevel override) {
       this.sdk = sdk;
       this.override = override;
     }
@@ -189,28 +187,25 @@ public final class HaxeCompilerSettingsPanel {
     completionModeCombo.setEnabled(features && featureCompletionCheckBox.isSelected());
   }
 
-  @NotNull
   public HaxeCompletionMode getCompletionMode() {
     HaxeCompletionMode selected = completionModeCombo.getItem();
     return selected != null ? selected : HaxeCompletionMode.IDE_AND_COMPILER;
   }
 
-  public void setCompletionMode(@NotNull HaxeCompletionMode mode) {
+  public void setCompletionMode(HaxeCompletionMode mode) {
     completionModeCombo.setSelectedItem(mode);
   }
 
-  @NotNull
-  public HaxeDisplayConnectionMode getDisplayConnectionMode(@NotNull HaxeServerGeneration generation) {
+  public HaxeDisplayConnectionMode getDisplayConnectionMode(HaxeServerGeneration generation) {
     HaxeDisplayConnectionMode selected = connectionModeComboFor(generation).getItem();
     return selected != null ? selected : HaxeDisplayConnectionMode.DEFAULT;
   }
 
-  public void setDisplayConnectionMode(@NotNull HaxeServerGeneration generation, @NotNull HaxeDisplayConnectionMode mode) {
+  public void setDisplayConnectionMode(HaxeServerGeneration generation, HaxeDisplayConnectionMode mode) {
     connectionModeComboFor(generation).setSelectedItem(mode);
   }
 
-  @NotNull
-  private ComboBox<HaxeDisplayConnectionMode> connectionModeComboFor(@NotNull HaxeServerGeneration generation) {
+  private ComboBox<HaxeDisplayConnectionMode> connectionModeComboFor(HaxeServerGeneration generation) {
     return generation == HaxeServerGeneration.HAXE_3 ? haxe3ConnectionModeCombo : connectionModeCombo;
   }
 
@@ -263,26 +258,23 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   /** Whether the completion source combo takes input: only while completion is a compiler feature. */
-  @TestOnly
   boolean isCompletionModeChoiceEnabled() {
     return completionModeCombo.isEnabled();
   }
 
   /** Whether the generated-member preview toggle takes input: only while navigation is a compiler feature. */
-  @TestOnly
   boolean isGeneratedMemberPreviewChoiceEnabled() {
     return featureGeneratedMemberPreviewCheckBox.isEnabled();
   }
 
-  @NotNull
   public JComponent getComponent() {
     return mainPanel;
   }
 
   /** A null {@code explicitDefault} selects "use each module's SDK level". */
   public void reset(@Nullable HaxeLanguageLevel explicitDefault,
-                    @NotNull Map<String, HaxeLanguageLevel> overrides,
-                    @NotNull List<ModuleSdk> modules) {
+                    Map<String, HaxeLanguageLevel> overrides,
+                    List<ModuleSdk> modules) {
     defaultLevelCombo.setSelectedItem(LevelChoice.of(explicitDefault));
     List<ModuleLevelRow> rows = modules.stream()
       .map(module -> new ModuleLevelRow(module, overrides.get(module.moduleName())))
@@ -298,7 +290,6 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   /** Only modules with an explicit override are returned. */
-  @NotNull
   public Map<String, HaxeLanguageLevel> getModuleOverrides() {
     stopTableEditing();
     Map<String, HaxeLanguageLevel> result = new LinkedHashMap<>();
@@ -311,15 +302,12 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   /** The level cell's text in the module's row. */
-  @TestOnly
-  @NotNull
-  String moduleLevelText(@NotNull String moduleName) {
+  String moduleLevelText(String moduleName) {
     ModuleLevelRow row = rowOf(moduleName);
     return levelText(row, row.override);
   }
 
-  @NotNull
-  private ModuleLevelRow rowOf(@NotNull String moduleName) {
+  private ModuleLevelRow rowOf(String moduleName) {
     return tableModel.getItems().stream()
       .filter(row -> row.sdk.moduleName().equals(moduleName))
       .findFirst()
@@ -381,7 +369,7 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   private final class LevelCellEditor extends DefaultCellEditor {
-    LevelCellEditor(@NotNull ModuleLevelRow row) {
+    LevelCellEditor(ModuleLevelRow row) {
       super(createLevelChoiceCombo(choice -> levelText(row, choice.level())));
     }
 
@@ -401,15 +389,13 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   /** The connection modes, named by the flags a server of the generation starts with. */
-  @NotNull
-  private static ComboBox<HaxeDisplayConnectionMode> createConnectionModeCombo(@NotNull HaxeServerGeneration generation) {
+  private static ComboBox<HaxeDisplayConnectionMode> createConnectionModeCombo(HaxeServerGeneration generation) {
     ComboBox<HaxeDisplayConnectionMode> combo = new ComboBox<>(HaxeDisplayConnectionMode.values());
     combo.setRenderer(BuilderKt.textListCellRenderer("", (HaxeDisplayConnectionMode mode) -> mode.getPresentableText(generation)));
     return combo;
   }
 
-  @NotNull
-  private static ComboBox<LevelChoice> createLevelChoiceCombo(@NotNull Function<LevelChoice, String> choiceText) {
+  private static ComboBox<LevelChoice> createLevelChoiceCombo(Function<LevelChoice, String> choiceText) {
     DefaultComboBoxModel<LevelChoice> model = new DefaultComboBoxModel<>();
     model.addElement(LevelChoice.NO_EXPLICIT_LEVEL);
     for (HaxeLanguageLevel level : HaxeLanguageLevel.values()) {
@@ -420,8 +406,7 @@ public final class HaxeCompilerSettingsPanel {
     return combo;
   }
 
-  @NotNull
-  private String defaultChoiceText(@NotNull LevelChoice choice) {
+  private String defaultChoiceText(LevelChoice choice) {
     if (choice.level() != null) {
       return choice.level().getPresentableText();
     }
@@ -429,8 +414,7 @@ public final class HaxeCompilerSettingsPanel {
   }
 
   /** The row's level as shown: the override, else the default the row's module takes. */
-  @NotNull
-  private String levelText(@NotNull ModuleLevelRow row, @Nullable HaxeLanguageLevel level) {
+  private String levelText(ModuleLevelRow row, @Nullable HaxeLanguageLevel level) {
     if (level != null) {
       return level.getPresentableText();
     }

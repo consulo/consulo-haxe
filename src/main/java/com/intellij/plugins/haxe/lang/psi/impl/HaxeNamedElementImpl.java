@@ -17,26 +17,23 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.navigation.ItemPresentation;
-import com.intellij.navigation.NavigationItem;
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.util.io.FileUtilRt;
+import consulo.language.ast.ASTNode;
+import consulo.navigation.ItemPresentation;
+import consulo.navigation.NavigationItem;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeComponentNameStub;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.LocalSearchScope;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.LocalSearchScope;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -46,16 +43,16 @@ import javax.swing.*;
 @CustomLog
 public abstract class HaxeNamedElementImpl extends HaxeStubBasedPsiElementBase<HaxeComponentNameStub> implements HaxeComponentName {
 
-  public HaxeNamedElementImpl(@NotNull ASTNode node) {
+  public HaxeNamedElementImpl(ASTNode node) {
     super(node);
   }
 
-  public HaxeNamedElementImpl(@NotNull HaxeComponentNameStub stub, @NotNull IElementType stubType) {
+  public HaxeNamedElementImpl(HaxeComponentNameStub stub, IElementType stubType) {
     super(stub, stubType);
   }
 
   @Override
-  public PsiElement setName(@NonNls @NotNull String newElementName) throws IncorrectOperationException {
+  public PsiElement setName(String newElementName) throws IncorrectOperationException {
     final HaxeIdentifier identifier = getIdentifier();
     final HaxeIdentifier identifierNew = HaxeElementGenerator.createIdentifierFromText(getProject(), newElementName);
 
@@ -102,7 +99,6 @@ public abstract class HaxeNamedElementImpl extends HaxeStubBasedPsiElementBase<H
    * functions) get a local scope. The owning component reports the same
    * scope, so the target of a reference and the name being renamed agree.
    */
-  @NotNull
   @Override
   public SearchScope getUseScope() {
     final HaxeComponentType type = HaxeComponentType.typeOf(getParent());

@@ -17,22 +17,21 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectTracker;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.progress.Task;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ContentIterator;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.ProgressManager;
+import consulo.application.progress.Task;
+import consulo.project.Project;
+import consulo.content.ContentIterator;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.ide.projectStructure.autoimport.HaxelibAutoImport;
-import com.intellij.util.FileContentUtil;
-import com.intellij.util.indexing.FileBasedIndex;
+import consulo.ide.impl.idea.util.FileContentUtil;
+import consulo.language.psi.stub.FileBasedIndex;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -42,7 +41,7 @@ import java.util.Collection;
  */
 @CustomLog
 public class HaxeUtil {
-  public static void reparseProjectFiles(@NotNull final Project project, boolean invalidateBuildConfig) {
+  public static void reparseProjectFiles(final Project project, boolean invalidateBuildConfig) {
     if(project.isDisposed()) {
       log.warn("not going to reparse files - project Disposed");
       return;
@@ -52,7 +51,7 @@ public class HaxeUtil {
       ExternalSystemProjectTracker.getInstance(project).markDirty(HaxelibAutoImport.mySystemProjectId);
     }
     Task.Backgroundable task = new Task.Backgroundable(project, HaxeBundle.message("haxe.project.reparsing"), false) {
-      public void run(@NotNull ProgressIndicator indicator) {
+      public void run(ProgressIndicator indicator) {
         final Collection<VirtualFile> haxeFiles = new ArrayList<VirtualFile>();
         if (project.getBasePath() != null) {
           FileBasedIndex.getInstance().iterateIndexableFiles(new ContentIterator() {

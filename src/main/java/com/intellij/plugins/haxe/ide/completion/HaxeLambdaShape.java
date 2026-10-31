@@ -6,8 +6,7 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificFunctionReference;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +20,7 @@ import java.util.List;
  * give the same suggestions. Parameter names are not chosen here; the name
  * suggester derives them from what each parameter records.
  */
-public record HaxeLambdaShape(@NotNull List<Parameter> parameters, boolean returnsVoid) {
+public record HaxeLambdaShape(List<Parameter> parameters, boolean returnsVoid) {
 
   /** One expected parameter: the name its signature declares, if any, the simple name of its type, and whether that type is a function. */
   public record Parameter(@Nullable String declaredName, @Nullable String typeName, boolean isFunction) {
@@ -58,7 +57,7 @@ public record HaxeLambdaShape(@NotNull List<Parameter> parameters, boolean retur
   }
 
   @Nullable
-  private static SpecificFunctionReference functionTypeOf(@NotNull ResultHolder expected) {
+  private static SpecificFunctionReference functionTypeOf(ResultHolder expected) {
     SpecificFunctionReference direct = expected.getFunctionType();
     if (direct != null) return direct;
     SpecificHaxeClassReference classType = expected.getClassType();

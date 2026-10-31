@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibrarySync;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The v2 sync pipeline, shared by the tool window's sync button and the build file
@@ -19,7 +18,7 @@ public final class HaxeProjectSync {
   }
 
   /** Runs the pipeline; {@code onFinished} runs on the EDT after everything (including library sync) completed. */
-  public static void sync(@NotNull Project project, @Nullable Runnable onFinished) {
+  public static void sync(Project project, @Nullable Runnable onFinished) {
     ApplicationManager.getApplication().invokeLater(() -> {
       if (project.isDisposed()) return;
       HaxeUnsavedDocuments.saveAll();

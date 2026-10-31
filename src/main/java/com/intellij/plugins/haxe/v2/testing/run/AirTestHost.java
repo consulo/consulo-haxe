@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.ExecutionException;
+import consulo.process.ExecutionException;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.runner.debugger.flash.AdlLaunches;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeSystemPaths;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -35,10 +34,9 @@ final class AirTestHost {
   }
 
   /** {@code adl [-nodebug] <descriptor> <content root>} ({@link AdlLaunches#command}) — the content root is the swf's own directory (see class doc for the modes). */
-  @NotNull
-  static List<String> command(@NotNull String adlExecutable,
-                              @NotNull Path descriptor,
-                              @NotNull Path contentRoot,
+  static List<String> command(String adlExecutable,
+                              Path descriptor,
+                              Path contentRoot,
                               boolean debugLaunch) {
     return AdlLaunches.command(Path.of(adlExecutable), List.of(), descriptor, contentRoot, debugLaunch, List.of())
       .getCommandLineList(null);
@@ -50,8 +48,7 @@ final class AirTestHost {
    * descriptor's {@code <content>} is the bare swf name, resolved against
    * the content root the command passes.
    */
-  @NotNull
-  static Path descriptorFor(@NotNull Path swfArtifact, @NotNull String namespaceVersion) throws ExecutionException {
+  static Path descriptorFor(Path swfArtifact, String namespaceVersion) throws ExecutionException {
     String artifactHash = HaxeSystemPaths.shortHash(swfArtifact.toString().getBytes(StandardCharsets.UTF_8));
     Path directory = HaxeSystemPaths.cacheDirectory("air-tests", artifactHash);
     Path descriptor = directory.resolve("application.xml");
@@ -87,8 +84,7 @@ final class AirTestHost {
    * The descriptor namespace version from the SDK's air-sdk-description.xml
    * (major.minor; the namespace must not exceed the runtime's version).
    */
-  @NotNull
-  static String namespaceVersion(@NotNull Path adlExecutable) {
+  static String namespaceVersion(Path adlExecutable) {
     Path binDirectory = adlExecutable.getParent();
     Path sdkRoot = binDirectory == null ? null : binDirectory.getParent();
     if (sdkRoot != null) {

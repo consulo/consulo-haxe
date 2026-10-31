@@ -18,7 +18,7 @@
 package com.intellij.plugins.haxe.ide.inspections.resolve;
 
 import com.intellij.codeInspection.*;
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeAnnotatingVisitor;
 import com.intellij.plugins.haxe.ide.inspections.intentions.HaxeIntroduceFieldIntention;
@@ -27,15 +27,13 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugProcess;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XDebuggerManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.XDebuggerManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,8 +48,6 @@ import static com.intellij.plugins.haxe.ide.inspections.intentions.HaxeUnresolve
 public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
 
   /** Doubles as the problem message on the descriptors below. */
-  @Nls
-  @NotNull
   @Override
   public String getDisplayName() {
     return HaxeBundle.message("haxe.inspection.unresolved.symbol");
@@ -59,7 +55,7 @@ public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
 
   @Nullable
   @Override
-  public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull final InspectionManager manager, final boolean isOnTheFly) {
+  public ProblemDescriptor[] checkFile(PsiFile file, final InspectionManager manager, final boolean isOnTheFly) {
     if (!(file instanceof HaxeFile)) return null;
     // Debugger evaluate/watch fragments: when the running session's adapter
     // evaluates against the LIVE runtime (js-debug), the runtime legitimately
@@ -172,7 +168,7 @@ public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
         }
       }
     }else {
-      @NotNull PsiElement[] children = reference.getChildren();
+      PsiElement[] children = reference.getChildren();
         if (!isTypeReference) {
           if (children.length == 1) { // references is "local"
             list.add(createLocalVarQuickfix(reference));

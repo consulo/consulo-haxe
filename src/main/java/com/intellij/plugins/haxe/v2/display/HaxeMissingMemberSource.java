@@ -4,8 +4,7 @@ import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
 import com.intellij.plugins.haxe.display.protocol.MissingFields;
 import com.intellij.plugins.haxe.ide.generation.HaxeMemberStubs;
 import com.intellij.plugins.haxe.model.HaxeAccessorType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -27,8 +26,7 @@ final class HaxeMissingMemberSource {
   }
 
   /** One declaration per member, in the entry's order. */
-  @NotNull
-  static List<String> declarationsOf(@NotNull MissingFields.Entry entry) {
+  static List<String> declarationsOf(MissingFields.Entry entry) {
     if (entry.isFinalFields()) return List.of(constructorText(entry.causeFields()));
     List<String> declarations = new ArrayList<>();
     for (MissingFields.MissingField field : entry.fields()) {
@@ -37,8 +35,7 @@ final class HaxeMissingMemberSource {
     return declarations;
   }
 
-  @NotNull
-  private static String methodText(@NotNull MissingFields.MissingField field) {
+  private static String methodText(MissingFields.MissingField field) {
     String returnType = HaxeTypeSyntax.returnTypeText(field.type());
     JsonTypeRef wireReturnType = field.type() == null ? null : field.type().returnType();
     String body = HaxeMemberStubs.body(wireReturnType == null || !wireReturnType.isVoid());
@@ -46,14 +43,12 @@ final class HaxeMissingMemberSource {
     return modifiers(field) + "function " + field.name() + "(" + parameters + "):" + returnType + " " + body;
   }
 
-  @NotNull
-  private static String variableText(@NotNull MissingFields.MissingField field) {
+  private static String variableText(MissingFields.MissingField field) {
     String access = accessPair(field);
     return modifiers(field) + "var " + field.name() + access + ":" + HaxeTypeSyntax.safeTypeText(field.type()) + ";";
   }
 
-  @NotNull
-  private static String constructorText(@NotNull List<MissingFields.MissingField> finalFields) {
+  private static String constructorText(List<MissingFields.MissingField> finalFields) {
     List<MissingFields.MissingField> ordered = new ArrayList<>(finalFields);
     ordered.sort(Comparator.comparingInt(MissingFields.MissingField::declarationOffset));
     List<String> parameters = new ArrayList<>();
@@ -65,14 +60,12 @@ final class HaxeMissingMemberSource {
     return "public function new(" + String.join(", ", parameters) + ") {\n" + assignments + "}";
   }
 
-  @NotNull
-  private static String modifiers(@NotNull MissingFields.MissingField field) {
+  private static String modifiers(MissingFields.MissingField field) {
     return (field.isPublic() ? "public " : "") + (field.isStatic() ? "static " : "");
   }
 
   /** {@code (get, never)} for a property; nothing for a plain variable. */
-  @NotNull
-  private static String accessPair(@NotNull MissingFields.MissingField field) {
+  private static String accessPair(MissingFields.MissingField field) {
     String read = accessText(field.readAccess(), HaxeAccessorType.GET);
     String write = accessText(field.writeAccess(), HaxeAccessorType.SET);
     if (read == null && write == null) return "";
@@ -82,7 +75,7 @@ final class HaxeMissingMemberSource {
 
   /** The source spelling of an access kind the compiler reported; null for the plain access that needs no pair. */
   @Nullable
-  private static String accessText(@NotNull String wireKind, @NotNull HaxeAccessorType accessor) {
+  private static String accessText(String wireKind, HaxeAccessorType accessor) {
     return switch (wireKind) {
       case "AccCall" -> accessor.text;
       case "AccNever" -> HaxeAccessorType.NEVER.text;

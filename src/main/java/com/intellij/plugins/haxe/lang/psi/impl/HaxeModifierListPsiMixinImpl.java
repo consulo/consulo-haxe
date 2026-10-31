@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeModifierListPsiMixin;
 import com.intellij.plugins.haxe.metadata.HaxeMetadataList;
@@ -28,11 +28,9 @@ import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.psi.PsiAnnotation;
 import com.intellij.psi.PsiModifier;
 import com.intellij.psi.impl.source.PsiModifierListImpl;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.IElementType;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 
@@ -43,41 +41,39 @@ public class HaxeModifierListPsiMixinImpl extends PsiModifierListImpl implements
 
   private final HashMap<String, String> mModifierStatusMap;
 
-  public HaxeModifierListPsiMixinImpl(@NotNull ASTNode node) {
+  public HaxeModifierListPsiMixinImpl(ASTNode node) {
     super(node);
     mModifierStatusMap = new HashMap<String, String>();
   }
 
   @Override
-  public boolean hasModifierProperty(@PsiModifier.ModifierConstant @NotNull @NonNls String name) {
+  public boolean hasModifierProperty(@PsiModifier.ModifierConstant String name) {
     return mModifierStatusMap.containsKey(name);
   }
 
   @Override
-  public boolean hasExplicitModifier(@PsiModifier.ModifierConstant @NotNull @NonNls String name) {
+  public boolean hasExplicitModifier(@PsiModifier.ModifierConstant String name) {
     return mModifierStatusMap.containsKey(name);
   }
 
   @Override
-  public void setModifierProperty(@PsiModifier.ModifierConstant @NotNull @NonNls String name, boolean value)
+  public void setModifierProperty(@PsiModifier.ModifierConstant String name, boolean value)
     throws IncorrectOperationException {
     mModifierStatusMap.put(name, Boolean.toString(value));
   }
 
   @Override
-  public void checkSetModifierProperty(@PsiModifier.ModifierConstant @NotNull @NonNls String name, boolean value)
+  public void checkSetModifierProperty(@PsiModifier.ModifierConstant String name, boolean value)
     throws IncorrectOperationException {
     // XXX: implement when needed
   }
 
-  @NotNull
   @Override
   public PsiAnnotation[] getAnnotations() {
     // XXX: implement when needed
     return new PsiAnnotation[0];
   }
 
-  @NotNull
   @Override
   public PsiAnnotation[] getApplicableAnnotations() {
     // XXX: implement when needed
@@ -86,7 +82,7 @@ public class HaxeModifierListPsiMixinImpl extends PsiModifierListImpl implements
 
   @Nullable
   @Override
-  public PsiAnnotation findAnnotation(@NotNull @NonNls String qualifiedName) {
+  public PsiAnnotation findAnnotation(String qualifiedName) {
     if (hasModifierProperty(qualifiedName)) {
       String value = mModifierStatusMap.get(qualifiedName);
       // XXX: implement when needed
@@ -98,7 +94,7 @@ public class HaxeModifierListPsiMixinImpl extends PsiModifierListImpl implements
 
   @Nullable
   @Override
-  public PsiAnnotation addAnnotation(@NotNull @NonNls String qualifiedName) {
+  public PsiAnnotation addAnnotation(String qualifiedName) {
     mModifierStatusMap.put(qualifiedName, Boolean.TRUE.toString());
     // XXX: implement when needed
     // translate String to PsiAnnotation
@@ -111,7 +107,6 @@ public class HaxeModifierListPsiMixinImpl extends PsiModifierListImpl implements
     return HaxeTokenTypes.CLASS_MODIFIER_LIST;
   }
 
-  @NotNull
   @Override
   public HaxeMetadataList getMetadataList(@Nullable Class<? extends HaxeMeta> metadataType) {
     return HaxeMetadataUtils.getMetadataList(this, metadataType);

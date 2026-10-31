@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.toolwindow.ui;
 
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.project.Project;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.ui.HaxeDialogHints;
 import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -27,7 +26,7 @@ public final class HaxeWorkDirectoryDialog extends DialogWrapper {
   private TextFieldWithBrowseButton directoryField;
   private JTextPane hintArea;
 
-  public HaxeWorkDirectoryDialog(@NotNull Project project, @Nullable String currentOverride, @Nullable String defaultDirectory) {
+  public HaxeWorkDirectoryDialog(Project project, @Nullable String currentOverride, @Nullable String defaultDirectory) {
     super(project);
     setTitle(HaxeBundle.message("haxe.work.directory.dialog.title"));
 
@@ -42,7 +41,7 @@ public final class HaxeWorkDirectoryDialog extends DialogWrapper {
   }
 
   @Override
-  protected @NotNull JComponent createCenterPanel() {
+  protected JComponent createCenterPanel() {
     panel.setPreferredSize(JBUI.size(520, -1));
     return panel;
   }

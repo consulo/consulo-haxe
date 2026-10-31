@@ -16,10 +16,9 @@
  */
 package com.intellij.plugins.haxe.ide.folding;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.*;
-import com.intellij.util.xmlb.XmlSerializerUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.util.xml.serializer.XmlSerializerUtil;
 
 @State(name = "HaxeFoldingSettings", storages = @Storage("editor.codeinsight.xml"))
 public class HaxeFoldingSettings implements PersistentStateComponent<HaxeFoldingSettings> {
@@ -54,7 +53,7 @@ public class HaxeFoldingSettings implements PersistentStateComponent<HaxeFolding
   }
 
   @Override
-  public void loadState(@NotNull final HaxeFoldingSettings state) {
+  public void loadState(final HaxeFoldingSettings state) {
     XmlSerializerUtil.copyBean(state, this);
   }
 

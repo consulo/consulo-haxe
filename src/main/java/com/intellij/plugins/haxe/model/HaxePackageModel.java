@@ -21,20 +21,19 @@ import com.intellij.plugins.haxe.util.HaxeFileUtil;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
 import com.intellij.plugins.haxe.util.HaxeNameUtils;
 import com.intellij.psi.JavaPsiFacade;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiModificationTracker;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiModificationTracker;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import com.intellij.openapi.project.IndexNotReadyException;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiManager;
+import consulo.application.dumb.IndexNotReadyException;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.PsiManager;
 
 public class HaxePackageModel implements HaxeExposableModel {
   private final HaxeProjectModel project;
@@ -45,8 +44,8 @@ public class HaxePackageModel implements HaxeExposableModel {
   private final FullyQualifiedInfo qualifiedInfo;
 
 
-  public HaxePackageModel(@NotNull HaxeSourceRootModel root,
-                          @NotNull String name,
+  public HaxePackageModel(HaxeSourceRootModel root,
+                          String name,
                           @Nullable HaxePackageModel parent) {
     this.project = root.project;
     this.name = name;
@@ -92,7 +91,7 @@ public class HaxePackageModel implements HaxeExposableModel {
   }
 
   @Nullable
-  public HaxePackageModel getChild(@NotNull String name) {
+  public HaxePackageModel getChild(String name) {
     if (name.isEmpty()) {
       return this;
     }
@@ -111,7 +110,6 @@ public class HaxePackageModel implements HaxeExposableModel {
   }
 
 
-  @NotNull
   public List<HaxePackageModel> getChildren() {
     PsiDirectory directory = root.access(path);
     if (directory != null) {
@@ -203,7 +201,7 @@ public class HaxePackageModel implements HaxeExposableModel {
     return file != null && candidates.contains(file) ? file : null;
   }
 
-  private static @NotNull String relativeFilePath(String fname, String accessPath) {
+  private static String relativeFilePath(String fname, String accessPath) {
     // package paths mix '.' and '/' separators depending on the caller
     return accessPath == null || accessPath.isEmpty()
            ? fname + ".hx"
@@ -240,7 +238,7 @@ public class HaxePackageModel implements HaxeExposableModel {
   }
 
   @Nullable
-  public HaxeClassModel getClassModel(@NotNull String className) {
+  public HaxeClassModel getClassModel(String className) {
     String fileName = HaxeNameUtils.classNameToFileName(className);
     HaxeFileModel file = getFileModel(fileName);
     if (file != null) {
@@ -249,7 +247,6 @@ public class HaxePackageModel implements HaxeExposableModel {
     return null;
   }
 
-  @NotNull
   @Override
   public List<HaxeModel> getExposedMembers() {
     PsiDirectory directory = root.access(path);
@@ -276,7 +273,6 @@ public class HaxePackageModel implements HaxeExposableModel {
    * timestamp, so finer dependencies cannot exist; the global count also
    * covers files added to or removed from the directory.
    */
-  @NotNull
   public List<HaxeModel> getModulesMainClass() {
     PsiDirectory directory = root.access(path);
     if (directory == null) return Collections.emptyList();
@@ -314,7 +310,7 @@ public class HaxePackageModel implements HaxeExposableModel {
    * file ("Net.js.hx" while js compiles) shadows the plain "Net.hx"; an
    * inactive one only stands in when no other file declares the module.
    */
-  private static int variantRank(@NotNull HaxeFile file) {
+  private static int variantRank(HaxeFile file) {
     String variant = HaxeModuleVariants.variantOf(file);
     if (variant == null) return 1;
     return HaxeModuleVariants.isActive(variant, file.getProject()) ? 2 : 0;

@@ -9,14 +9,12 @@ import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.resolver.ResolverEntry;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
 
 public class TypeParameterUtil {
 
-  @NotNull
   public static HashMap<HaxeTypeParameterDeclaration, ResultHolder> createTypeParameterConstraintTable(HaxeMethod method, HaxeGenericResolver resolver,
                                                                       boolean prohibitClassTypeParameters) {
     HashMap<HaxeTypeParameterDeclaration, ResultHolder> typeParamTable = new HashMap<>();
@@ -70,7 +68,7 @@ public class TypeParameterUtil {
   }
 
 
-  static boolean containsTypeParameter(@NotNull ResultHolder parameterType, @NotNull HashMap<HaxeTypeParameterDeclaration, ResultHolder> typeParamTable) {
+  static boolean containsTypeParameter(ResultHolder parameterType, HashMap<HaxeTypeParameterDeclaration, ResultHolder> typeParamTable) {
     SpecificHaxeClassReference classType = parameterType.getClassType();
     if (classType != null) {
       if (classType.isTypeParameter()) return true;
@@ -104,7 +102,7 @@ public class TypeParameterUtil {
 
     return false;
   }
-  static Optional<ResultHolder> findConstraintForTypeParameter(HaxeParameterModel parameter, @NotNull ResultHolder parameterType, @NotNull HashMap<HaxeTypeParameterDeclaration, ResultHolder>  typeParamTable) {
+  static Optional<ResultHolder> findConstraintForTypeParameter(HaxeParameterModel parameter, ResultHolder parameterType, HashMap<HaxeTypeParameterDeclaration, ResultHolder>  typeParamTable) {
     if (!parameterType.isClassType()) return Optional.empty();
 
     SpecificHaxeClassReference classReference = parameterType.getClassType();
@@ -152,8 +150,8 @@ public class TypeParameterUtil {
 
   }
 
-  private static List<ResultHolder> getSpecificsIfClass(@NotNull ResultHolder holder, List<ResultHolder> recursionGuard) {
-    @NotNull ResultHolder[] specifics = holder.getClassType().getSpecifics();
+  private static List<ResultHolder> getSpecificsIfClass(ResultHolder holder, List<ResultHolder> recursionGuard) {
+    ResultHolder[] specifics = holder.getClassType().getSpecifics();
     if (specifics.length == 0) return List.of(holder);
     List<ResultHolder> result = new ArrayList<>();
     for (ResultHolder specific : specifics) {

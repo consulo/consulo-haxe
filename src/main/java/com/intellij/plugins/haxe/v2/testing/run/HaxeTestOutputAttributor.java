@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.document.util.TextRange;
+import consulo.util.io.FileUtil;
 import com.intellij.openapi.util.io.OSAgnosticPathUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestNameLocation;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiManager;
 import com.intellij.psi.PsiMethod;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,17 +44,17 @@ final class HaxeTestOutputAttributor {
   private final Map<String, List<MethodSpan>> spansByPath = new HashMap<>();
 
   /** A method's 1-based line range and the TeamCity-shaped test name of `Class.method`. */
-  private record MethodSpan(int firstLine, int lastLine, @NotNull String testName) {
+  private record MethodSpan(int firstLine, int lastLine, String testName) {
   }
 
-  HaxeTestOutputAttributor(@NotNull Project project, @Nullable String workDirectory) {
+  HaxeTestOutputAttributor(Project project, @Nullable String workDirectory) {
     this.project = project;
     this.workDirectory = workDirectory;
   }
 
   /** The TeamCity test name the line's position prefix points into, or null when it maps to none. */
   @Nullable
-  String testNameFor(@NotNull String line) {
+  String testNameFor(String line) {
     Matcher matcher = TRACE_POSITION.matcher(line);
     if (!matcher.find()) return null;
     int lineNumber = Integer.parseInt(matcher.group(2));
@@ -73,13 +72,11 @@ final class HaxeTestOutputAttributor {
   }
 
   /** Output processing runs on a pooled thread without read access. */
-  @NotNull
-  private List<MethodSpan> methodSpans(@NotNull String path) {
+  private List<MethodSpan> methodSpans(String path) {
     return HaxeReadActions.compute(() -> computeMethodSpans(path));
   }
 
-  @NotNull
-  private List<MethodSpan> computeMethodSpans(@NotNull String path) {
+  private List<MethodSpan> computeMethodSpans(String path) {
     VirtualFile file = resolveFile(path);
     if (file == null || !(PsiManager.getInstance(project).findFile(file) instanceof HaxeFile haxeFile)) {
       return List.of();
@@ -111,7 +108,7 @@ final class HaxeTestOutputAttributor {
    * relative classpath escaping the project cannot attach output either.
    */
   @Nullable
-  private VirtualFile resolveFile(@NotNull String path) {
+  private VirtualFile resolveFile(String path) {
     if (workDirectory == null || OSAgnosticPathUtil.isAbsolute(path)) return null;
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(workDirectory + "/" + path);
     return file != null && ProjectFileIndex.getInstance(project).isInContent(file) ? file : null;

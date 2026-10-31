@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.application.util.SystemInfo;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.FrameworkTarget;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.config.NMETarget;
@@ -10,8 +10,7 @@ import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeTargetOptions;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeTargetSelectionStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,15 +43,13 @@ public final class NmeProjects {
   }
 
   /** The file's currently selected NME target as the tool's target argument (e.g. "html5", "windows"). */
-  @NotNull
-  public static String selectedTargetFlag(@NotNull Project project, @NotNull VirtualFile file) {
+  public static String selectedTargetFlag(Project project, VirtualFile file) {
     String targetId = HaxeTargetSelectionStore.getInstance(project).getSelectedTargetId(file);
     return HaxeTargetOptions.targetFlagFor(HaxeBuildFileType.NMML, targetId);
   }
 
   /** The selected target's full flag list — the target word plus configured extras (e.g. "-64"). */
-  @NotNull
-  public static List<String> selectedTargetFlags(@NotNull Project project, @NotNull VirtualFile file) {
+  public static List<String> selectedTargetFlags(Project project, VirtualFile file) {
     String targetId = HaxeTargetSelectionStore.getInstance(project).getSelectedTargetId(file);
     return HaxeTargetOptions.targetFlagsFor(HaxeBuildFileType.NMML, targetId);
   }
@@ -61,7 +58,7 @@ public final class NmeProjects {
   /// server, but only as a single `"--connect <port>"` token - the tool's
   /// two-token forwarding is broken (see
   /// [HaxeCompileCommands#connectIfEnabled]).
-  public static boolean isToolCommand(@NotNull List<String> command) {
+  public static boolean isToolCommand(List<String> command) {
     return command.size() >= 3 && "run".equals(command.get(1)) && "nme".equals(command.get(2));
   }
 
@@ -71,11 +68,10 @@ public final class NmeProjects {
    * the argument list and treats the remaining first word as the project file,
    * so the action-file-target order matches the lime commands.
    */
-  @NotNull
-  public static List<String> actionCommand(@NotNull Project project,
+  public static List<String> actionCommand(Project project,
                                            @Nullable String environmentSdk,
-                                           @NotNull VirtualFile file,
-                                           @NotNull String actionName) {
+                                           VirtualFile file,
+                                           String actionName) {
     String haxelib = HaxeToolPathResolver.resolveHaxelibExecutable(project, environmentSdk);
     List<String> command = new ArrayList<>(List.of(haxelib, "run", "nme", actionName, file.getName()));
     command.addAll(selectedTargetFlags(project, file));
@@ -83,17 +79,16 @@ public final class NmeProjects {
   }
 
   /** The haxe target compiled and the artifact packaged for a selected nme target. */
-  public record TargetArtifact(@NotNull HaxeTarget target, @NotNull String relativeOutput) {
+  public record TargetArtifact(HaxeTarget target, String relativeOutput) {
   }
 
   /// The raw nmml info completed with the selected target's haxe target and
   /// artifact path - the xml declares neither. The target alone when the
   /// target's artifact is not mapped or the nmml has no `<app file>`.
   /// Call in a read action.
-  @NotNull
-  public static HaxeBuildFileInfo withTargetArtifact(@NotNull Project project,
-                                                     @NotNull VirtualFile file,
-                                                     @NotNull HaxeBuildFileInfo raw) {
+  public static HaxeBuildFileInfo withTargetArtifact(Project project,
+                                                     VirtualFile file,
+                                                     HaxeBuildFileInfo raw) {
     String targetFlag = selectedTargetFlag(project, file);
     String content = HaxeBuildFileInspector.loadText(file);
     TargetArtifact artifact = content == null ? null : selectedArtifact(content, targetFlag);
@@ -107,7 +102,7 @@ public final class NmeProjects {
    * app file or for an unmapped target.
    */
   @Nullable
-  public static TargetArtifact selectedArtifact(@NotNull String content, @NotNull String targetFlag) {
+  public static TargetArtifact selectedArtifact(String content, String targetFlag) {
     String appFile = ProjectXmlParser.parseAppFile(content);
     if (appFile == null) return null;
     String appPath = ProjectXmlParser.parseAppPath(content);
@@ -121,7 +116,7 @@ public final class NmeProjects {
    * not list. Null for an unknown id.
    */
   @Nullable
-  public static HaxeTarget targetFor(@NotNull String targetFlag) {
+  public static HaxeTarget targetFor(String targetFlag) {
     HaxeTarget listed = FrameworkTarget.outputTargetFor(NMETarget.values(), targetFlag);
     if (listed != null) return listed;
     return switch (targetFlag) {
@@ -141,7 +136,7 @@ public final class NmeProjects {
   /// for the host desktop. Target flags without a launchable artifact mapping
   /// (android, ios, user-configured console targets...) return null.
   @Nullable
-  public static TargetArtifact targetArtifact(@NotNull String targetFlag, @NotNull String appFile, @NotNull String outputRoot) {
+  public static TargetArtifact targetArtifact(String targetFlag, String appFile, String outputRoot) {
     return switch (targetFlag) {
       case "cpp" -> hostDesktopArtifact(appFile, outputRoot);
       case "windows" -> windowsArtifact(appFile, outputRoot);
@@ -153,8 +148,7 @@ public final class NmeProjects {
     };
   }
 
-  @NotNull
-  private static TargetArtifact nekoArtifact(@NotNull String appFile, @NotNull String outputRoot) {
+  private static TargetArtifact nekoArtifact(String appFile, String outputRoot) {
     String platformDir = nekoPlatformDirectory();
     String launcher = HaxeSdkUtilBase.getExecutableName(appFile);
     return new TargetArtifact(HaxeTarget.NEKO, outputRoot + "/" + platformDir + "/" + appFile + "/" + launcher);
@@ -166,25 +160,21 @@ public final class NmeProjects {
     return "linux64-neko";
   }
 
-  @NotNull
-  private static TargetArtifact hostDesktopArtifact(@NotNull String appFile, @NotNull String outputRoot) {
+  private static TargetArtifact hostDesktopArtifact(String appFile, String outputRoot) {
     if (SystemInfo.isWindows) return windowsArtifact(appFile, outputRoot);
     if (SystemInfo.isMac) return macArtifact(appFile, outputRoot);
     return linuxArtifact(appFile, outputRoot);
   }
 
-  @NotNull
-  private static TargetArtifact windowsArtifact(@NotNull String appFile, @NotNull String outputRoot) {
+  private static TargetArtifact windowsArtifact(String appFile, String outputRoot) {
     return new TargetArtifact(HaxeTarget.CPP, outputRoot + "/windows/" + appFile + "/" + appFile + ".exe");
   }
 
-  @NotNull
-  private static TargetArtifact linuxArtifact(@NotNull String appFile, @NotNull String outputRoot) {
+  private static TargetArtifact linuxArtifact(String appFile, String outputRoot) {
     return new TargetArtifact(HaxeTarget.CPP, outputRoot + "/linux64/" + appFile + "/" + appFile);
   }
 
-  @NotNull
-  private static TargetArtifact macArtifact(@NotNull String appFile, @NotNull String outputRoot) {
+  private static TargetArtifact macArtifact(String appFile, String outputRoot) {
     return new TargetArtifact(HaxeTarget.CPP, outputRoot + "/mac64/" + appFile + ".app/Contents/MacOS/" + appFile);
   }
 }

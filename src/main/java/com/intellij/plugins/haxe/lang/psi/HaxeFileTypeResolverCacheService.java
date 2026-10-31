@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.openapi.Disposable;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.LowMemoryWatcher;
-import com.intellij.openapi.util.SimpleModificationTracker;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.CachedValue;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.LowMemoryWatcher;
+import consulo.component.util.SimpleModificationTracker;
+import consulo.language.psi.PsiFile;
+import consulo.application.util.CachedValue;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-import static com.intellij.psi.util.PsiModificationTracker.MODIFICATION_COUNT;
+import static consulo.language.psi.PsiModificationTracker.MODIFICATION_COUNT;
 
 /**
  * Experimental resolve caching for Type psi elements
@@ -29,7 +28,7 @@ public final class HaxeFileTypeResolverCacheService implements Disposable {
 
     private static final Key<CachedValue<ConcurrentMap<String, HaxeClass>>> RESOLVE_CACHE_KEY = Key.create("HAXE_TYPE_RESOLVE_CACHE");
 
-    public static @NotNull HaxeFileTypeResolverCacheService getInstance(@NotNull Project project) {
+    public static HaxeFileTypeResolverCacheService getInstance(Project project) {
         return project.getService(HaxeFileTypeResolverCacheService.class);
     }
 
@@ -50,7 +49,7 @@ public final class HaxeFileTypeResolverCacheService implements Disposable {
     }
 
     @Nullable
-    public HaxeClass getCachedResolvedType(@NotNull HaxeType type) {
+    public HaxeClass getCachedResolvedType(HaxeType type) {
         if(!ENABLE_CACHING) return null;
         PsiFile containingFile = type.getContainingFile();
         if(containingFile.isPhysical()) {
@@ -61,7 +60,7 @@ public final class HaxeFileTypeResolverCacheService implements Disposable {
         }
     }
 
-    public void putResolvedType(@NotNull HaxeType type, @NotNull HaxeClass resolved) {
+    public void putResolvedType(HaxeType type, HaxeClass resolved) {
         if(!ENABLE_CACHING) return;
         // we can not cache typeParameters as these can be different between methods and classes
         if(resolved.isTypeParameter()) return;
@@ -74,8 +73,7 @@ public final class HaxeFileTypeResolverCacheService implements Disposable {
     }
 
 
-    @NotNull
-    private ConcurrentMap<String, HaxeClass> getFileTypeResolveCacheMap(@NotNull PsiFile file) {
+    private ConcurrentMap<String, HaxeClass> getFileTypeResolveCacheMap(PsiFile file) {
         CachedValuesManager manager = CachedValuesManager.getManager(file.getProject());
         return manager.getCachedValue(file, RESOLVE_CACHE_KEY, new CacheProvider(invalidationTracker));
     }
@@ -95,11 +93,11 @@ public final class HaxeFileTypeResolverCacheService implements Disposable {
     private static final class CacheProvider implements CachedValueProvider<ConcurrentMap<String, HaxeClass>> {
         private final SimpleModificationTracker invalidationTracker;
 
-        CacheProvider(@NotNull SimpleModificationTracker invalidationTracker) {
+        CacheProvider(SimpleModificationTracker invalidationTracker) {
             this.invalidationTracker = invalidationTracker;
         }
         @Override
-        public @NotNull Result<ConcurrentMap<String, HaxeClass>> compute() {
+        public Result<ConcurrentMap<String, HaxeClass>> compute() {
             // we clear the cache on any PSI change the be sure we  avoid issues when import.hx or other parts if the resolve chain changes
             return Result.create(new ConcurrentHashMap<>(), MODIFICATION_COUNT, invalidationTracker);
         }

@@ -1,24 +1,23 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 
 public abstract class ConvertVariableToPropertyIntentionBase extends BaseIntentionAction {
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
     HaxePsiField field = attemptToFindFieldDeclaration(editor, file);
 
@@ -38,7 +37,7 @@ public abstract class ConvertVariableToPropertyIntentionBase extends BaseIntenti
 
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     HaxePsiField field = attemptToFindFieldDeclaration(editor, file);
     if (field!= null) {
       HaxePsiField element = getTempProperty(project, field);
@@ -48,8 +47,7 @@ public abstract class ConvertVariableToPropertyIntentionBase extends BaseIntenti
 
   }
 
-  @NotNull
-  private HaxePsiField getTempProperty(@NotNull Project project,  HaxePsiField field) {
+  private HaxePsiField getTempProperty(Project project,  HaxePsiField field) {
     HaxePsiField element = (HaxePsiField)field.copy();
     HaxePropertyDeclaration declaration = generateTmpDeclaration(project);
     HaxeComponentName name = element.getComponentName();
@@ -59,12 +57,11 @@ public abstract class ConvertVariableToPropertyIntentionBase extends BaseIntenti
     return element;
   }
 
-  private HaxePropertyDeclaration generateTmpDeclaration(@NotNull Project project) {
+  private HaxePropertyDeclaration generateTmpDeclaration(Project project) {
     return (HaxePropertyDeclaration)HaxeElementGenerator.createVarDeclaration(project, getPropertyElementString())
       .getPropertyDeclaration().copy();
   }
 
-  @NotNull
   protected abstract String getPropertyElementString();
 
 

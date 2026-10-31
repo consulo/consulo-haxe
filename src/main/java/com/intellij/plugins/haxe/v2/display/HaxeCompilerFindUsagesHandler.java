@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.find.findUsages.FindUsagesHandler;
-import com.intellij.find.findUsages.FindUsagesOptions;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.find.FindUsagesHandler;
+import consulo.find.FindUsagesOptions;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.FindReferencesKind;
 import com.intellij.plugins.haxe.display.protocol.Location;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.usageView.UsageInfo;
-import com.intellij.util.Processor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.content.scope.SearchScope;
+import consulo.usage.UsageInfo;
+import consulo.application.util.function.Processor;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -31,17 +30,17 @@ import java.util.List;
 public final class HaxeCompilerFindUsagesHandler extends FindUsagesHandler {
 
   /** What to ask the compiler: the file, the position of the searched name, and the name itself (null when the element has none). */
-  private record Query(@NotNull VirtualFile file, int offset, @NotNull FindReferencesKind kind, @Nullable String name) {
+  private record Query(VirtualFile file, int offset, FindReferencesKind kind, @Nullable String name) {
   }
 
-  public HaxeCompilerFindUsagesHandler(@NotNull PsiElement element) {
+  public HaxeCompilerFindUsagesHandler(PsiElement element) {
     super(element);
   }
 
   @Override
-  public boolean processElementUsages(@NotNull PsiElement element,
-                                      @NotNull Processor<? super UsageInfo> processor,
-                                      @NotNull FindUsagesOptions options) {
+  public boolean processElementUsages(PsiElement element,
+                                      Processor<? super UsageInfo> processor,
+                                      FindUsagesOptions options) {
     if (!options.isUsages) return true;
     // the search runs on a progress thread; every PSI touch takes the read lock
     Project project = HaxeReadActions.compute(element::getProject);
@@ -57,7 +56,7 @@ public final class HaxeCompilerFindUsagesHandler extends FindUsagesHandler {
   }
 
   @Nullable
-  private static Query queryFor(@NotNull PsiElement element) {
+  private static Query queryFor(PsiElement element) {
     VirtualFile file = HaxeCompilerDisplayService.physicalFileOf(element);
     if (file == null) return null;
     HaxeNamedComponent named = element instanceof HaxeNamedComponent component ? component : null;
@@ -67,14 +66,14 @@ public final class HaxeCompilerFindUsagesHandler extends FindUsagesHandler {
   }
 
   @Nullable
-  private static String nameOf(@NotNull PsiElement element, @Nullable HaxeComponentName name) {
+  private static String nameOf(PsiElement element, @Nullable HaxeComponentName name) {
     if (name != null) return name.getText();
     return element instanceof HaxeReference reference ? reference.getReferenceName() : null;
   }
 
   /** The usage at the location, or null when the location lies outside the search scope. The compiler never lists the declaration itself. */
   @Nullable
-  private static UsageInfo usageFor(@NotNull Project project, @NotNull Location location, @Nullable String name, @NotNull SearchScope scope) {
+  private static UsageInfo usageFor(Project project, Location location, @Nullable String name, SearchScope scope) {
     VirtualFile file = HaxeCompilerLocations.fileOf(location);
     if (file == null || !scope.contains(file)) return null;
     PsiFile psiFile = HaxeCompilerLocations.psiFileOf(project, location);

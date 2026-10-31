@@ -1,20 +1,20 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugProcess;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapStackFrame;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Scope;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Variable;
-import com.intellij.ui.components.JBScrollPane;
-import com.intellij.ui.table.TableView;
-import com.intellij.util.ui.ColumnInfo;
-import com.intellij.util.ui.ListTableModel;
-import com.intellij.xdebugger.XDebugSessionListener;
-import com.intellij.xdebugger.frame.XStackFrame;
+import consulo.ui.ex.awt.JBScrollPane;
+import consulo.ui.ex.awt.table.TableView;
+import consulo.ui.ex.awt.ColumnInfo;
+import consulo.ui.ex.awt.table.ListTableModel;
+import consulo.execution.debug.event.XDebugSessionListener;
+import consulo.execution.debug.frame.XStackFrame;
 import java.awt.BorderLayout;
 import java.util.List;
 import javax.swing.JPanel;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The "Registers" tab of the Debug tool window: a flat name/value/type table

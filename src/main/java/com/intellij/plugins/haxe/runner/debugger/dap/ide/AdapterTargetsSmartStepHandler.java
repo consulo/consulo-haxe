@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.application.ReadAction;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeCallExpression;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerSupportUtils;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.StepInTarget;
-import com.intellij.psi.PsiElement;
-import com.intellij.xdebugger.XSourcePosition;
+import consulo.language.psi.PsiElement;
+import consulo.execution.debug.XSourcePosition;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * One of two smart-step flavours: smart step into for adapters that answer
@@ -55,7 +54,7 @@ public class AdapterTargetsSmartStepHandler extends DapSmartStepHandlerBase<Adap
   // The single implementation, reached only through the async entry points
   // of the base (on the request thread, where the blocking DAP round-trip belongs).
   @Override
-  public @NotNull List<Variant> computeSmartStepVariants(@NotNull XSourcePosition position) {
+  public List<Variant> computeSmartStepVariants(XSourcePosition position) {
     List<StepInTarget> targets = process.requestStepInTargets();
     if (targets.isEmpty()) {
       return List.of();
@@ -126,7 +125,7 @@ public class AdapterTargetsSmartStepHandler extends DapSmartStepHandlerBase<Adap
   }
 
   @Override
-  public void startStepInto(@NotNull Variant variant) {
+  public void startStepInto(Variant variant) {
     process.stepIntoTarget(variant.target.getId());
   }
 

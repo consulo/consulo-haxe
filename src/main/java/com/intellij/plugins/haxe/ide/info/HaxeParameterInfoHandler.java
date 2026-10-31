@@ -20,17 +20,16 @@
 package com.intellij.plugins.haxe.ide.info;
 
 import com.intellij.lang.parameterInfo.*;
-import com.intellij.openapi.util.Condition;
+import consulo.util.lang.function.Condition;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolverUtil;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
@@ -43,7 +42,7 @@ import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.isWhitespaceOrCom
 public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement, HaxeFunctionDescription> {
 
   @Override
-  public PsiElement findElementForParameterInfo(@NotNull CreateParameterInfoContext context) {
+  public PsiElement findElementForParameterInfo(CreateParameterInfoContext context) {
     final PsiElement selectedElement = context.getFile().findElementAt(context.getEditor().getCaretModel().getOffset());
     final HaxeReference method = PsiTreeUtil.getParentOfType(selectedElement, HaxeCallExpression.class, HaxeNewExpression.class);
     if (selectedElement != null && method != null) {
@@ -54,7 +53,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
   }
 
   @Override
-  public PsiElement findElementForUpdatingParameterInfo(@NotNull UpdateParameterInfoContext context) {
+  public PsiElement findElementForUpdatingParameterInfo(UpdateParameterInfoContext context) {
     final PsiElement selectedElement = findArgumentClosestToCaret(context);
     final HaxeReference method = PsiTreeUtil.getParentOfType(selectedElement, HaxeCallExpression.class, HaxeNewExpression.class);
     if (selectedElement != null && method != null) {
@@ -86,7 +85,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
   }
 
   @Override
-  public void showParameterInfo(@NotNull PsiElement element, @NotNull CreateParameterInfoContext context) {
+  public void showParameterInfo(PsiElement element, CreateParameterInfoContext context) {
     Object[] show = context.getItemsToShow();
 
     final HaxeFunctionDescription functionDescription = show == null  || show.length == 0 ? null :  (HaxeFunctionDescription)show[0];
@@ -110,7 +109,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
   }
 
   @Override
-  public void updateParameterInfo(@NotNull PsiElement place, @NotNull UpdateParameterInfoContext context) {
+  public void updateParameterInfo(PsiElement place, UpdateParameterInfoContext context) {
     PsiElement owner = context.getParameterOwner();
 
     if (place instanceof HaxeCallExpression || place instanceof HaxeNewExpression) {
@@ -122,7 +121,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     }
   }
 
-  private int getArgumentIndex(@NotNull PsiElement owner, @NotNull PsiElement place) {
+  private int getArgumentIndex(PsiElement owner, PsiElement place) {
     int argumentIndex = -1;
 
     final HaxeFunctionDescription functionDescription = getParametersDescriptions(owner);
@@ -150,7 +149,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     return interpolateArgumentIndexToParameterIndex(argumentsList, functionParameters, argumentIndex);
   }
 
-  private int getArgumentIndexUnderCaret(@NotNull PsiElement place, List<HaxeExpression> expressionList) {
+  private int getArgumentIndexUnderCaret(PsiElement place, List<HaxeExpression> expressionList) {
     HaxeExpression expression = getExpressionAtPlace(place, expressionList);
 
     if (expression != null) {
@@ -173,7 +172,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     return -1;
   }
 
-  private HaxeExpression getExpressionAtPlace(@NotNull PsiElement place, final List<HaxeExpression> expressionList) {
+  private HaxeExpression getExpressionAtPlace(PsiElement place, final List<HaxeExpression> expressionList) {
     return (HaxeExpression)PsiTreeUtil.findFirstParent(place, getContainsCondition(expressionList));
   }
 
@@ -254,7 +253,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     return recoverParameterIndex;
   }
 
-  private List<HaxeExpression> getArgumentsList(@NotNull PsiElement element) {
+  private List<HaxeExpression> getArgumentsList(PsiElement element) {
     if (element instanceof HaxeNewExpression newExpression) {
       return newExpression.getExpressionList();
     }
@@ -269,7 +268,7 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
   }
 
   @Override
-  public void updateUI(@Nullable HaxeFunctionDescription description, @NotNull ParameterInfoUIContext context) {
+  public void updateUI(@Nullable HaxeFunctionDescription description, ParameterInfoUIContext context) {
     if (description == null) {
       context.setUIComponentEnabled(false);
       return;
@@ -289,11 +288,9 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
   }
 
 
-  @NotNull
   private static Condition<PsiElement> getContainsCondition(List<HaxeExpression> expressionList) {
     return element -> element instanceof HaxeExpression && expressionList.contains(element);
   }
-  @NotNull
   private static Condition<PsiElement> getNotCommaCondition() {
     return element -> !(element instanceof HaxePsiToken && element.getText().equals(HaxeTokenTypes.OCOMMA.toString()));
   }

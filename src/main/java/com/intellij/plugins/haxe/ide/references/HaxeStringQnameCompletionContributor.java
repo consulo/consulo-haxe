@@ -1,23 +1,22 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.codeInsight.completion.CompletionContributor;
-import com.intellij.codeInsight.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
 import com.intellij.codeInsight.completion.CompletionProvider;
-import com.intellij.codeInsight.completion.CompletionResultSet;
-import com.intellij.codeInsight.completion.CompletionType;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.project.Project;
-import com.intellij.patterns.PlatformPatterns;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionType;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.application.AllIcons;
+import consulo.project.Project;
+import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.fqn.HaxeFullyQualifiedClassNameUnifiedIndex;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.ProcessingContext;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -47,9 +46,9 @@ public class HaxeStringQnameCompletionContributor extends CompletionContributor 
     private static final Pattern QNAME_IN_PROGRESS = Pattern.compile("[A-Za-z_]\\w*(?:\\.\\w*)*");
 
     @Override
-    protected void addCompletions(@NotNull CompletionParameters parameters,
-                                  @NotNull ProcessingContext context,
-                                  @NotNull CompletionResultSet result) {
+    protected void addCompletions(CompletionParameters parameters,
+                                  ProcessingContext context,
+                                  CompletionResultSet result) {
       PsiFile file = parameters.getOriginalFile();
       int offset = parameters.getOffset();
       HaxeStringLiteralExpression literal = HaxeStringLiterals.literalAtCaret(file, offset);
@@ -101,8 +100,7 @@ public class HaxeStringQnameCompletionContributor extends CompletionContributor 
     }
 
     /** A package or class segment of a qualified name: the last segment of an FQN is its class. */
-    @NotNull
-    private static LookupElementBuilder segmentElement(@NotNull String segment, boolean classSegment) {
+    private static LookupElementBuilder segmentElement(String segment, boolean classSegment) {
       return LookupElementBuilder.create(segment).withIcon(classSegment ? AllIcons.Nodes.Class : AllIcons.Nodes.Package);
     }
   }

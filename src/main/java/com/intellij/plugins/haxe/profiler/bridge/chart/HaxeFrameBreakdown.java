@@ -4,7 +4,7 @@ import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeChartData.FrameSlice;
 import com.intellij.plugins.haxe.profiler.model.PseudoFrames;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
-import com.intellij.ui.JBColor;
+import consulo.ui.ex.JBColor;
 
 import java.awt.Color;
 import java.util.ArrayList;

@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.profiler.model.ProfilerThread;
-import com.intellij.ui.DocumentAdapter;
-import com.intellij.ui.SearchTextField;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.util.ui.JBUI;
-import com.intellij.util.ui.components.BorderLayoutPanel;
-import org.jetbrains.annotations.NotNull;
+import consulo.ui.ex.awt.event.DocumentAdapter;
+import consulo.ui.ex.awt.SearchTextField;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBUI;
+import consulo.ui.ex.awt.BorderLayoutPanel;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -51,7 +50,7 @@ final class HaxeChartSearch implements HaxeCallChartPanel.SearchUi {
     bar.setVisible(false);
     field.addDocumentListener(new DocumentAdapter() {
       @Override
-      protected void textChanged(@NotNull DocumentEvent event) {
+      protected void textChanged(DocumentEvent event) {
         chart.setSearchQuery(field.getText());
         counter.setText("");
         debounce.restart();
@@ -70,7 +69,7 @@ final class HaxeChartSearch implements HaxeCallChartPanel.SearchUi {
   }
 
   @Override
-  public void open(@NotNull String seedText) {
+  public void open(String seedText) {
     bar.setVisible(true);
     if (!seedText.isEmpty()) {
       field.setText(seedText);

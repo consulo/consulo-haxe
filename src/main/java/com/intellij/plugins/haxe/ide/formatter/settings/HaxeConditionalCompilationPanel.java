@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.ui.TitledSeparator;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.util.ui.FormBuilder;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.ui.ex.awt.TitledSeparator;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.util.FormBuilder;
 import org.intellij.lang.annotations.Language;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JPanel;
 
@@ -42,7 +41,7 @@ public class HaxeConditionalCompilationPanel extends HaxeOptionsPreviewPanelBase
   }
 
   @Override
-  public void apply(@NotNull CodeStyleSettings settings) {
+  public void apply(CodeStyleSettings settings) {
     HaxeCodeStyleSettings haxe = haxeSettings(settings);
     haxe.FORMAT_INACTIVE_BRANCHES = formatInactive.isSelected();
     haxe.ALIGN_INACTIVE_CONDITIONAL_BRANCHES = alignInactive.isSelected();
@@ -56,7 +55,7 @@ public class HaxeConditionalCompilationPanel extends HaxeOptionsPreviewPanelBase
   }
 
   @Override
-  protected void resetImpl(@NotNull CodeStyleSettings settings) {
+  protected void resetImpl(CodeStyleSettings settings) {
     HaxeCodeStyleSettings haxe = haxeSettings(settings);
     formatInactive.setSelected(haxe.FORMAT_INACTIVE_BRANCHES);
     alignInactive.setSelected(haxe.ALIGN_INACTIVE_CONDITIONAL_BRANCHES);

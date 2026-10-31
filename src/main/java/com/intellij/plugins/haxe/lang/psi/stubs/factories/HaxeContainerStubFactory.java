@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.factories;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.stubs.StubElement;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.stub.StubElement;
 import com.intellij.psi.stubs.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.BiFunction;
@@ -18,20 +17,19 @@ public class HaxeContainerStubFactory<P extends PsiElement> implements StubEleme
   private final HaxeElementType myElementType;
   private final BiFunction<HaxeEmptyContainerStub<P>, HaxeElementType, P> myPsiCreator;
 
-  public HaxeContainerStubFactory(@NotNull HaxeElementType elementType,
-                                  @NotNull BiFunction<HaxeEmptyContainerStub<P>, HaxeElementType, P> psiCreator) {
+  public HaxeContainerStubFactory(HaxeElementType elementType,
+                                  BiFunction<HaxeEmptyContainerStub<P>, HaxeElementType, P> psiCreator) {
     myElementType = elementType;
     myPsiCreator = psiCreator;
   }
 
   @Override
-  public P createPsi(@NotNull HaxeEmptyContainerStub<P> stub) {
+  public P createPsi(HaxeEmptyContainerStub<P> stub) {
     return myPsiCreator.apply(stub, myElementType);
   }
 
-  @NotNull
   @Override
-  public HaxeEmptyContainerStub<P> createStub(@NotNull P psi, StubElement<?> parentStub) {
+  public HaxeEmptyContainerStub<P> createStub(P psi, StubElement<?> parentStub) {
     return new HaxeEmptyContainerStub<>(parentStub, myElementType);
   }
 }

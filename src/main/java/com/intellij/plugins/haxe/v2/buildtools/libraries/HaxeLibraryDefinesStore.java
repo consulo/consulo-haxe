@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
+import consulo.project.Project;
 
 import java.util.Map;
 
@@ -20,8 +19,7 @@ public final class HaxeLibraryDefinesStore {
   /** container id -> dependency name -> (define name -> value: the version, or {@code 1} when haxelib printed none). */
   private volatile Map<String, Map<String, Map<String, String>>> byContainer = Map.of();
 
-  @NotNull
-  public static HaxeLibraryDefinesStore getInstance(@NotNull Project project) {
+  public static HaxeLibraryDefinesStore getInstance(Project project) {
     return project.getService(HaxeLibraryDefinesStore.class);
   }
 
@@ -31,13 +29,12 @@ public final class HaxeLibraryDefinesStore {
    * container level is copied: the returned maps are the sync's own and must
    * stay unmodified, since define contexts hold them as part of a cache key.
    */
-  @NotNull
-  public Map<String, Map<String, String>> definesByDependency(@NotNull String containerId) {
+  public Map<String, Map<String, String>> definesByDependency(String containerId) {
     return byContainer.getOrDefault(containerId, Map.of());
   }
 
   /** Replaces every container's recorded defines with a sync's result; the sync's end is announced by the sync, not here. */
-  public void replaceAll(@NotNull Map<String, Map<String, Map<String, String>>> resolvedByContainer) {
+  public void replaceAll(Map<String, Map<String, Map<String, String>>> resolvedByContainer) {
     if (byContainer.equals(resolvedByContainer)) return;
     byContainer = Map.copyOf(resolvedByContainer);
   }

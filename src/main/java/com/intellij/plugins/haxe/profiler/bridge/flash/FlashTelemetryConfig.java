@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.flash;
 
-import com.intellij.openapi.diagnostic.Logger;
-import org.jetbrains.annotations.NotNull;
+import consulo.logging.Logger;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -68,7 +67,7 @@ public final class FlashTelemetryConfig {
   }
 
   /** A session config written by this class (any port): overwritten or deleted, never backed up. */
-  private static boolean isOurs(@NotNull Path file) throws IOException {
+  private static boolean isOurs(Path file) throws IOException {
     String content = Files.readString(file);
     // the loopback telemetry address followed by the fixed key set above
     return content.matches("(?s)TelemetryAddress=127\\.0\\.0\\.1:\\d+\\s+SamplerEnabled=true\\s+CPUCapture=true\\s+DisplayObjectCapture=true\\s*");

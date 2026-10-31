@@ -21,12 +21,11 @@ package com.intellij.plugins.haxe.model;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -40,11 +39,11 @@ public class HaxeGenericParamModel  extends  HaxeClassModel{
   @Getter final private HaxeModel owner;
 
 
-  public HaxeGenericParamModel(@NotNull HaxeGenericListPart part) {
+  public HaxeGenericParamModel(HaxeGenericListPart part) {
     this(part, findIndex(part));
   }
 
-  private HaxeModel findOwner(@NotNull HaxeGenericListPart part) {
+  private HaxeModel findOwner(HaxeGenericListPart part) {
     HaxeMethod method = PsiTreeUtil.getParentOfType(part, HaxeMethod.class);
     if (method != null) {
       return method.getModel();
@@ -58,13 +57,13 @@ public class HaxeGenericParamModel  extends  HaxeClassModel{
     return null;
   }
 
-  private static int findIndex(@NotNull HaxeGenericListPart part) {
+  private static int findIndex(HaxeGenericListPart part) {
     HaxeGenericParam type = PsiTreeUtil.getParentOfType(part, HaxeGenericParam.class);
     if(type == null) return 0;
     return type.getGenericListPartList().indexOf(part);
   }
 
-  public HaxeGenericParamModel(@NotNull HaxeGenericListPart part, int index) {
+  public HaxeGenericParamModel(HaxeGenericListPart part, int index) {
     super(part);
     this.index = index;
     this.part = part;

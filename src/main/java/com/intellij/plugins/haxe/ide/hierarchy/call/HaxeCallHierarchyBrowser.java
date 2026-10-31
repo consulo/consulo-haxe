@@ -17,14 +17,13 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.call;
 
-import com.intellij.ide.hierarchy.HierarchyTreeStructure;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyTreeStructure;
 import com.intellij.ide.hierarchy.call.CallHierarchyBrowser;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMethod;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Created by ebishton on 1/6/15.
@@ -36,7 +35,7 @@ public class HaxeCallHierarchyBrowser extends CallHierarchyBrowser {
   HaxeCallHierarchyBrowser(Project project, PsiMethod method) { super(project, method); }
 
   @Override
-  protected HierarchyTreeStructure createHierarchyTreeStructure(@NotNull final String typeName, @NotNull final PsiElement psiElement) {
+  protected HierarchyTreeStructure createHierarchyTreeStructure(final String typeName, final PsiElement psiElement) {
     if (getCallerType().equals(typeName)) {
       return new HaxeCallerMethodsTreeStructure(myProject, (PsiMethod)psiElement, getCurrentScopeType());
     }

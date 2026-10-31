@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.v2.buildsystem;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.project.Project;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.hxml.psi.HXMLProperty;
 import com.intellij.plugins.haxe.hxml.psi.HXMLTypes;
 import com.intellij.plugins.haxe.hxml.psi.HXMLValue;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.CachedValue;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.ast.IElementType;
+import consulo.application.util.CachedValue;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -55,15 +54,13 @@ public final class HaxeBuildFileInspector {
    * define/library sets no single build ever has; section-aware consumers use
    * {@link #inspectSections} with a selection instead.
    */
-  @NotNull
-  public static HaxeBuildFileInfo inspect(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static HaxeBuildFileInfo inspect(Project project, HaxeBuildFile buildFile) {
     // inspectSections never answers an empty list (unreadable files come back as one EMPTY info)
     return inspectSections(project, buildFile).getFirst();
   }
 
   /** One info per {@code --next} compilation section (see {@link #sectionContents}); non-hxml files have one. */
-  @NotNull
-  public static List<HaxeBuildFileInfo> inspectSections(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static List<HaxeBuildFileInfo> inspectSections(Project project, HaxeBuildFile buildFile) {
     if (buildFile.type() == HaxeBuildFileType.HXML) {
       List<String> sections = sectionContents(project, buildFile.file());
       if (sections.isEmpty()) return List.of(HaxeBuildFileInfo.EMPTY);
@@ -80,8 +77,7 @@ public final class HaxeBuildFileInspector {
   }
 
   /** The xml project file's declared info, cached on its PSI; a file without PSI parses afresh. */
-  @NotNull
-  private static HaxeBuildFileInfo projectXmlInfo(@NotNull Project project, @NotNull VirtualFile file) {
+  private static HaxeBuildFileInfo projectXmlInfo(Project project, VirtualFile file) {
     PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
     if (psiFile == null) return parseProjectXml(file);
     return CachedValuesManager.getCachedValue(psiFile, PROJECT_XML_INFO, () -> {
@@ -91,8 +87,7 @@ public final class HaxeBuildFileInspector {
     });
   }
 
-  @NotNull
-  private static HaxeBuildFileInfo parseProjectXml(@NotNull VirtualFile file) {
+  private static HaxeBuildFileInfo parseProjectXml(VirtualFile file) {
     String content = loadText(file);
     return content == null ? HaxeBuildFileInfo.EMPTY : ProjectXmlParser.parse(content);
   }
@@ -111,8 +106,7 @@ public final class HaxeBuildFileInspector {
    * section, its chain unsplit. Cached on the PSI until the file or a file
    * it includes changes. Call inside a read action.
    */
-  @NotNull
-  public static List<String> sectionContents(@NotNull Project project, @NotNull VirtualFile buildFile) {
+  public static List<String> sectionContents(Project project, VirtualFile buildFile) {
     PsiFile psiFile = PsiManager.getInstance(project).findFile(buildFile);
     if (psiFile == null) {
       // without PSI the chain cannot be split, and nothing holds a cache
@@ -123,10 +117,9 @@ public final class HaxeBuildFileInspector {
     return CachedValuesManager.getCachedValue(psiFile, SECTION_CONTENTS, provider);
   }
 
-  @NotNull
-  private static CachedValueProvider.Result<List<String>> computeSectionContents(@NotNull Project project,
-                                                                                 @NotNull PsiFile psiFile,
-                                                                                 @NotNull VirtualFile buildFile) {
+  private static CachedValueProvider.Result<List<String>> computeSectionContents(Project project,
+                                                                                 PsiFile psiFile,
+                                                                                 VirtualFile buildFile) {
     IncludeTracker includes = new IncludeTracker(buildFile);
     List<String> sections = splitAndFlatten(psiFile, buildFile, includes);
     return CachedValueProvider.Result.create(sections, includes.dependencies(project));
@@ -140,9 +133,9 @@ public final class HaxeBuildFileInspector {
    * document until the commit, and a read in that window would cache the
    * old text.
    */
-  private static void addTextDependencies(@NotNull List<Object> dependencies,
-                                          @NotNull Project project,
-                                          @NotNull VirtualFile file) {
+  private static void addTextDependencies(List<Object> dependencies,
+                                          Project project,
+                                          VirtualFile file) {
     Document document = FileDocumentManager.getInstance().getCachedDocument(file);
     dependencies.add(document != null ? document : file);
     PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
@@ -150,21 +143,20 @@ public final class HaxeBuildFileInspector {
   }
 
   /** A top-level line of the root build file: its text and the element it came from. */
-  private record SectionLine(@NotNull String text, @NotNull PsiElement element) {
+  private record SectionLine(String text, PsiElement element) {
   }
 
   /** The root file's lines by compilation section: the shared {@code --each} block, then the non-empty sections. */
-  private record SectionSplit(@NotNull List<SectionLine> eachBlock, @NotNull List<List<SectionLine>> sections) {
+  private record SectionSplit(List<SectionLine> eachBlock, List<List<SectionLine>> sections) {
 
     boolean singleSection() {
       return sections.size() <= 1 && eachBlock.isEmpty();
     }
   }
 
-  @NotNull
-  private static List<String> splitAndFlatten(@NotNull PsiFile psiFile,
-                                              @NotNull VirtualFile buildFile,
-                                              @NotNull HxmlFileParser.IncludeReader reader) {
+  private static List<String> splitAndFlatten(PsiFile psiFile,
+                                              VirtualFile buildFile,
+                                              HxmlFileParser.IncludeReader reader) {
     SectionSplit split = split(psiFile);
     if (split.singleSection()) {
       String content = loadText(buildFile);
@@ -183,7 +175,7 @@ public final class HaxeBuildFileInspector {
    * single-section file, -1 for a line of the {@code --each} block, which
    * every section shares. Call inside a read action.
    */
-  public static int sectionIndexOf(@NotNull PsiFile psiFile, @NotNull PsiElement topLevelLine) {
+  public static int sectionIndexOf(PsiFile psiFile, PsiElement topLevelLine) {
     SectionSplit split = split(psiFile);
     if (split.singleSection()) return 0;
     if (holds(split.eachBlock(), topLevelLine)) return -1;
@@ -194,8 +186,7 @@ public final class HaxeBuildFileInspector {
     return 0;
   }
 
-  @NotNull
-  private static SectionSplit split(@NotNull PsiFile psiFile) {
+  private static SectionSplit split(PsiFile psiFile) {
     List<SectionLine> eachBlock = new ArrayList<>();
     List<SectionLine> currentSection = new ArrayList<>();
     List<List<SectionLine>> sections = new ArrayList<>();
@@ -224,7 +215,6 @@ public final class HaxeBuildFileInspector {
     return new SectionSplit(eachBlock, sections);
   }
 
-  @NotNull
   private static List<SectionLine> sectionStartingWith(@Nullable HXMLValue value) {
     List<SectionLine> lines = new ArrayList<>();
     if (value != null) {
@@ -233,19 +223,18 @@ public final class HaxeBuildFileInspector {
     return lines;
   }
 
-  @NotNull
-  private static String joinedText(@NotNull List<SectionLine> lines) {
+  private static String joinedText(List<SectionLine> lines) {
     return lines.stream()
       .map(SectionLine::text)
       .collect(Collectors.joining("\n"));
   }
 
-  private static boolean holds(@NotNull List<SectionLine> lines, @NotNull PsiElement element) {
+  private static boolean holds(List<SectionLine> lines, PsiElement element) {
     return lines.stream().anyMatch(line -> line.element() == element);
   }
 
   /** Line breaks and comments carry no compiler arguments. */
-  private static boolean isIgnorableInSection(@NotNull PsiElement element) {
+  private static boolean isIgnorableInSection(PsiElement element) {
     if (element instanceof PsiWhiteSpace) return true;
     IElementType type = element.getNode().getElementType();
     return type == HXMLTypes.CRLF || type == HXMLTypes.COMMENT;
@@ -257,7 +246,7 @@ public final class HaxeBuildFileInspector {
    * directory the compile runs in). Null when the file cannot be read.
    */
   @Nullable
-  public static String effectiveContent(@NotNull VirtualFile buildFile) {
+  public static String effectiveContent(VirtualFile buildFile) {
     String content = loadText(buildFile);
     return content == null ? null : HxmlFileParser.flatten(content, new IncludeTracker(buildFile));
   }
@@ -270,12 +259,12 @@ public final class HaxeBuildFileInspector {
     private final VirtualFile root;
     private final Set<VirtualFile> read = new LinkedHashSet<>();
 
-    private IncludeTracker(@NotNull VirtualFile root) {
+    private IncludeTracker(VirtualFile root) {
       this.root = root;
     }
 
     @Override
-    public @Nullable String read(@NotNull String relativePath) {
+    public @Nullable String read(String relativePath) {
       VirtualFile parent = root.getParent();
       VirtualFile included = parent == null ? null : parent.findFileByRelativePath(relativePath);
       if (included == null) return null;
@@ -284,7 +273,7 @@ public final class HaxeBuildFileInspector {
     }
 
     /** The root file's text dependencies and those of every include read. */
-    Object @NotNull [] dependencies(@NotNull Project project) {
+    Object [] dependencies(Project project) {
       List<Object> dependencies = new ArrayList<>();
       addTextDependencies(dependencies, project, root);
       for (VirtualFile include : read) {
@@ -295,7 +284,7 @@ public final class HaxeBuildFileInspector {
   }
 
   @Nullable
-  public static String loadText(@NotNull VirtualFile file) {
+  public static String loadText(VirtualFile file) {
     // An open editor's unsaved changes live in the Document, not the VFS - prefer it
     // so a tree refresh reflects what the user sees without requiring a save.
     Document document = FileDocumentManager.getInstance().getCachedDocument(file);

@@ -20,7 +20,7 @@ package com.intellij.plugins.haxe.ide.info;
 
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeParameterDescription {
   private final boolean isOptional;

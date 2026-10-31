@@ -6,9 +6,8 @@ import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.util.indexing.DataIndexer;
-import com.intellij.util.indexing.FileContent;
-import org.jetbrains.annotations.NotNull;
+import consulo.index.io.DataIndexer;
+import consulo.language.psi.stub.FileContent;
 import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
@@ -33,7 +32,7 @@ public class HaxeFullyQualifiedNameIndexer implements DataIndexer<String, HaxeCo
     }
 
     @Override
-    public @NotNull Map<String, HaxeComponentIndexData> map(@NonNull FileContent inputData) {
+    public Map<String, HaxeComponentIndexData> map(@NonNull FileContent inputData) {
         if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
 
             if(HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {

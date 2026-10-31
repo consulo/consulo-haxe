@@ -20,9 +20,9 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.language.editor.WriteCommandAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.lookup.indexed.HaxeIndexedClassLookupElement;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeClassLookupData;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -30,20 +30,19 @@ import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeClassNameUnifiedIn
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.ProcessingContext;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.*;
 
 /**
@@ -56,9 +55,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
            psiElement().and(inImportOrUsing),
            new CompletionProvider<CompletionParameters>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
+             protected void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+                                           CompletionResultSet result) {
                HaxeReference reference = PsiTreeUtil.getParentOfType(parameters.getPosition(), HaxeReference.class);
                String packagePrefix = reference != null && reference.isQualified() ? reference.getQualifier().getText() : null;
                addVariantsFromIndex(result, parameters.getOriginalFile(), packagePrefix, FULL_PATH_INSERT_HANDLER);
@@ -69,9 +68,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
             isSimpleIdentifier.andNot(inImportOrUsing),
             new CompletionProvider<CompletionParameters>() {
                 @Override
-                protected void addCompletions(@NotNull CompletionParameters parameters,
+                protected void addCompletions(CompletionParameters parameters,
                                               ProcessingContext context,
-                                              @NotNull CompletionResultSet result) {
+                                              CompletionResultSet result) {
                     final PsiFile file = parameters.getOriginalFile();
                     addVariantsFromIndex(result, file, null, null);
                     addVariantsFromImports(result, file);
@@ -82,9 +81,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
               inFunctionTypeTag,
               new CompletionProvider<CompletionParameters>() {
                   @Override
-                  protected void addCompletions(@NotNull CompletionParameters parameters,
+                  protected void addCompletions(CompletionParameters parameters,
                                                 ProcessingContext context,
-                                                @NotNull CompletionResultSet result) {
+                                                CompletionResultSet result) {
                       final PsiFile file = parameters.getOriginalFile();
                       addVariantsFromIndex(result, file, null, null);
                       addVariantsFromImports(result, file);
@@ -95,9 +94,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
            inComplexExpression.andNot(inImportOrUsing),
            new CompletionProvider<CompletionParameters>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
+             protected void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+                                           CompletionResultSet result) {
                HaxeReference leftReference =
                  HaxeResolveUtil.getLeftReference(PsiTreeUtil.getParentOfType(parameters.getPosition(), HaxeReference.class));
                PsiElement leftTarget = leftReference != null ? leftReference.resolve() : null;
@@ -142,7 +141,7 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
                                              final PsiFile targetFile) {
       targetFile.acceptChildren(new HaxeRecursiveVisitor() {
           @Override
-          public void visitImportStatement(@NotNull HaxeImportStatement importStatement) {
+          public void visitImportStatement(HaxeImportStatement importStatement) {
               final List<HaxeModel> exposedMembers = new ArrayList<>();
               // we want to skip HaxeClassModels here as we already got these from index.
               for (HaxeModel haxeModel : importStatement.getModel().getExposedMembers()) {

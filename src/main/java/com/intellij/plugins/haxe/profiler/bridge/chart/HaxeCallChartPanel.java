@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.actionSystem.ActionManager;
-import com.intellij.openapi.actionSystem.ActionPlaces;
-import com.intellij.openapi.actionSystem.ActionPopupMenu;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.project.DumbAwareAction;
+import consulo.application.AllIcons;
+import consulo.ui.ex.action.ActionManager;
+import consulo.ui.ex.action.ActionPlaces;
+import consulo.ui.ex.action.ActionPopupMenu;
+import consulo.ui.ex.action.DefaultActionGroup;
+import consulo.ui.ex.action.DumbAwareAction;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerFormats;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline;
-import com.intellij.ui.JBColor;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.JBColor;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Adjustable;
 import java.awt.Color;
@@ -89,8 +88,8 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
    * capture file). An empty span list still renders (label plus a no-data
    * placeholder) so an opened toggle never reads as broken.
    */
-  record MarkerLane(@NotNull String name, @NotNull Function<UsSpan, String> spanTitle, @NotNull List<UsSpan> spans,
-                    @NotNull Color evenColor, @NotNull Color oddColor,
+  record MarkerLane(String name, Function<UsSpan, String> spanTitle, List<UsSpan> spans,
+                    Color evenColor, Color oddColor,
                     @Nullable Function<UsSpan, String> spanInfo,
                     @Nullable Function<UsSpan, HaxeFrameBreakdownView.Rows> breakdown) {
   }
@@ -105,15 +104,15 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
 
   /** Told the arrangement to persist after a reorder drop, a divider-resize release or a collapse toggle. */
   interface ViewPreferencesListener {
-    void changed(@NotNull List<String> bandOrder, @NotNull Map<String, Integer> bandHeights,
-                 @NotNull List<String> collapsedBands);
+    void changed(List<String> bandOrder, Map<String, Integer> bandHeights,
+                 List<String> collapsedBands);
   }
 
   /**
    * A selected reading on a curve band: the clicked instant, and the sample
    * whose value holds there (the last change at or before it).
    */
-  record CurveSelection(@NotNull CurveLane lane, long instantUs, @NotNull CurvePoint lastChange) {
+  record CurveSelection(CurveLane lane, long instantUs, CurvePoint lastChange) {
   }
 
   /**
@@ -125,12 +124,12 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
   }
 
   /** One search hit in the session — enough to jump there and re-find its node once the window loads. */
-  record SearchMatch(long startUs, long endUs, int depth, @NotNull String symbol) {
+  record SearchMatch(long startUs, long endUs, int depth, String symbol) {
   }
 
   /** The tab's in-view search bar, driven from the chart's keys (type-to-search, Ctrl+F, F3, Escape). */
   interface SearchUi {
-    void open(@NotNull String seedText);
+    void open(String seedText);
 
     void nextMatch();
 
@@ -141,7 +140,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
   }
 
   /** One instant mark on the events row — a user-emitted message with an optional color. */
-  record TimeEvent(long timeUs, @NotNull String text, @Nullable Color color) {
+  record TimeEvent(long timeUs, String text, @Nullable Color color) {
   }
 
   /** One horizontal band between the ruler and the flame rows; the key names it for heights and ordering. */
@@ -190,10 +189,10 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
    * (label plus a no-data placeholder) so an opened toggle never reads as
    * broken.
    */
-  record CurveLane(@NotNull String name, @NotNull CurveUnit unit, @NotNull List<CurvePoint> points,
-                   @NotNull Color color, double peak) {
-    static CurveLane of(@NotNull String name, @NotNull CurveUnit unit,
-                        @NotNull List<CurvePoint> points, @NotNull Color color) {
+  record CurveLane(String name, CurveUnit unit, List<CurvePoint> points,
+                   Color color, double peak) {
+    static CurveLane of(String name, CurveUnit unit,
+                        List<CurvePoint> points, Color color) {
       double peak = points.stream().mapToDouble(CurvePoint::value).max().orElse(0);
       return new CurveLane(name, unit, points, color, peak);
     }
@@ -324,11 +323,11 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
    */
   private boolean followLive;
 
-  HaxeCallChartPanel(@NotNull Consumer<StackFrame> navigator,
-                     @NotNull Consumer<List<FlameNode>> selectionListener,
-                     @NotNull BiConsumer<MarkerLane, UsSpan> spanSelectionListener,
-                     @NotNull Consumer<CurveSelection> curveSelectionListener,
-                     @NotNull Consumer<TimeEvent> eventSelectionListener) {
+  HaxeCallChartPanel(Consumer<StackFrame> navigator,
+                     Consumer<List<FlameNode>> selectionListener,
+                     BiConsumer<MarkerLane, UsSpan> spanSelectionListener,
+                     Consumer<CurveSelection> curveSelectionListener,
+                     Consumer<TimeEvent> eventSelectionListener) {
     this.navigator = navigator;
     this.selectionListener = selectionListener;
     this.spanSelectionListener = spanSelectionListener;
@@ -457,7 +456,6 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
    * The scroller for the virtual horizontal axis, placed by the tab below
    * the chart's scroll pane (whose own horizontal bar stays off).
    */
-  @NotNull
   JScrollBar createHorizontalScrollBar() {
     JScrollBar scrollBar = new JScrollBar(Adjustable.HORIZONTAL);
     scrollBar.addAdjustmentListener(event -> {
@@ -470,7 +468,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
     return scrollBar;
   }
 
-  void setTree(@NotNull FlameNode tree) {
+  void setTree(FlameNode tree) {
     root = tree;
     rowCount = ProfilerTimeline.treeDepth(tree);
     usPerPixel = 0;
@@ -491,7 +489,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
    * session) WITHOUT touching the view; the selected run carries over when
    * the new tree still holds a node with the same bounds and symbol.
    */
-  void updateTree(@NotNull FlameNode tree) {
+  void updateTree(FlameNode tree) {
     FlameNode previousSelection = selected;
     root = tree;
     rowCount = ProfilerTimeline.treeDepth(tree);
@@ -600,7 +598,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
   }
 
   /** Replaces the marker lanes; a selected span carries over when the same-named lane still holds an equal span (live refreshes). */
-  void setLanes(@NotNull List<MarkerLane> lanes) {
+  void setLanes(List<MarkerLane> lanes) {
     MarkerLane previousLane = selectedSpanLane;
     UsSpan previousSpan = selectedSpan;
     this.lanes = lanes;
@@ -623,7 +621,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
   }
 
   /** Replaces the curve lanes; a selected reading rebinds to the same-named lane's data (live refreshes). */
-  void setCurveLanes(@NotNull List<CurveLane> lanes) {
+  void setCurveLanes(List<CurveLane> lanes) {
     CurveSelection previous = selectedCurve;
     curveLanes = lanes;
     clearCurveSelection();
@@ -645,7 +643,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
   }
 
   /** Time-ordered instant marks for the events row; {@code rowVisible} keeps the row (with a placeholder) even when empty. */
-  void setEvents(@NotNull List<TimeEvent> events, boolean rowVisible) {
+  void setEvents(List<TimeEvent> events, boolean rowVisible) {
     TimeEvent previous = selectedEvent;
     this.events = events;
     this.eventsRowVisible = rowVisible;
@@ -663,8 +661,8 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
    * and the listener told about changes; call once before the first lane
    * data.
    */
-  void setViewPreferences(@NotNull List<String> order, @NotNull Map<String, Integer> heights,
-                          @NotNull List<String> collapsed, @NotNull ViewPreferencesListener listener) {
+  void setViewPreferences(List<String> order, Map<String, Integer> heights,
+                          List<String> collapsed, ViewPreferencesListener listener) {
     bandOrder = new ArrayList<>(order);
     bandHeights.putAll(heights);
     collapsedBands.addAll(collapsed);
@@ -672,22 +670,22 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
   }
 
   /** Wires the context menu's Configure View entry to the tab's dialog. */
-  void setConfigureViewOpener(@NotNull Runnable opener) {
+  void setConfigureViewOpener(Runnable opener) {
     configureViewOpener = opener;
   }
 
   /** What a run's count means in the shown capture (samples vs invocations), for the hover tooltip. */
-  void setRunCountText(@NotNull IntFunction<String> formatter) {
+  void setRunCountText(IntFunction<String> formatter) {
     runCountText = formatter;
   }
 
   /** Told a completed lane-range drag (curve or marker lane); null when the range is cleared. */
-  void setRangeSelectionListener(@NotNull Consumer<@Nullable RangeSelection> listener) {
+  void setRangeSelectionListener(Consumer<@Nullable RangeSelection> listener) {
     rangeSelectionListener = listener;
   }
 
   /** Wires the tab's in-view search bar; the chart's keys drive it (type-to-search, Ctrl+F, F3, Escape). */
-  void setSearchUi(@NotNull SearchUi ui) {
+  void setSearchUi(SearchUi ui) {
     searchUi = ui;
   }
 
@@ -707,7 +705,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
    * centered. The selection lands once the node is in the loaded tree (a
    * windowed source loads it only after the jump).
    */
-  void showSearchMatch(@NotNull SearchMatch match) {
+  void showSearchMatch(SearchMatch match) {
     long durationUs = Math.max(match.endUs() - match.startUs(), 1);
     if (durationUs / scale() < JBUI.scale(120)) {
       followLive = false;
@@ -1194,7 +1192,7 @@ final class HaxeCallChartPanel extends JComponent implements Scrollable {
   }
 
   @Override
-  public @Nullable String getToolTipText(@NotNull MouseEvent event) {
+  public @Nullable String getToolTipText(MouseEvent event) {
     TimeEvent mark = eventAt(event.getPoint());
     if (mark != null) {
       return mark.text();

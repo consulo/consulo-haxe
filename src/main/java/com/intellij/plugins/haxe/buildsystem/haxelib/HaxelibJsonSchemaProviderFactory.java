@@ -1,15 +1,13 @@
 package com.intellij.plugins.haxe.buildsystem.haxelib;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VfsUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.jetbrains.jsonSchema.extension.JsonSchemaFileProvider;
 import com.jetbrains.jsonSchema.extension.JsonSchemaProviderFactory;
 import com.jetbrains.jsonSchema.extension.SchemaType;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.net.URL;
 import java.util.List;
@@ -18,19 +16,19 @@ public class HaxelibJsonSchemaProviderFactory implements JsonSchemaProviderFacto
 
 
   @Override
-  public @NotNull List<JsonSchemaFileProvider> getProviders(@NotNull Project project) {
+  public List<JsonSchemaFileProvider> getProviders(Project project) {
     return List.of(new haxelibSchemaProvider());
   }
 
   private static class haxelibSchemaProvider implements JsonSchemaFileProvider {
 
     @Override
-    public boolean isAvailable(@NotNull VirtualFile file) {
+    public boolean isAvailable(VirtualFile file) {
       return file.getName().equalsIgnoreCase("haxelib.json");
     }
 
     @Override
-    public @NotNull @Nls String getName() {
+    public String getName() {
       return HaxeBundle.message("haxelib.project.file.name");
     }
 
@@ -41,7 +39,7 @@ public class HaxelibJsonSchemaProviderFactory implements JsonSchemaProviderFacto
     }
 
     @Override
-    public @NotNull SchemaType getSchemaType() {
+    public SchemaType getSchemaType() {
       return SchemaType.embeddedSchema;
     }
   }

@@ -27,17 +27,15 @@ import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Extensions for resolving and analyzing Haxe @:enum abstract type
  */
 public class HaxeAbstractEnumUtil {
 
-  @Contract("null -> false")
   public static boolean isAbstractEnum(@Nullable PsiClass clazz) {
     return clazz instanceof HaxeClass haxeClass && haxeClass.isAbstractType() && clazz.isEnum();
   }
@@ -46,7 +44,6 @@ public class HaxeAbstractEnumUtil {
    * If this element suitable for processing by `@:enum abstract` logic
    * IMPORTANT: This method doesn't check if this field inside `@:enum abstract`!
    */
-  @Contract("null -> false")
   public static boolean couldBeAbstractEnumField(@Nullable PsiElement element) {
     if (element != null && element instanceof HaxeFieldDeclaration decl) {
       HaxeFieldStub stub = decl.getStub();
@@ -86,7 +83,6 @@ public class HaxeAbstractEnumUtil {
   }
 
   @Nullable
-  @Contract("null,null -> null")
   public static ResultHolder getStaticMemberExpression(@Nullable PsiElement expression, HaxeGenericResolver resolver) {
     if (expression != null) {
       final PsiElement containerElement = expression.getFirstChild();

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.injection.InjectedLanguageManager;
+import consulo.language.inject.InjectedLanguageManager;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
@@ -8,11 +8,10 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeClassReferenceModel;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedCodePreview;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +30,7 @@ public class AnnotatorUtil {
    * {@link #isInDocCodeFragment}). Validity is checked first — an
    * invalidated element cannot be asked for its containing file.
    */
-  public static boolean shouldSkip(@NotNull PsiElement element) {
+  public static boolean shouldSkip(PsiElement element) {
     return !element.isValid()
            || isStaticAnalysisSuppressed(element)
            || isInGeneratedPreview(element)
@@ -39,7 +38,7 @@ public class AnnotatorUtil {
   }
 
   /** The "compiler diagnostics only" setting: the plugin's own analysis stands down project-wide. */
-  public static boolean isStaticAnalysisSuppressed(@NotNull PsiElement element) {
+  public static boolean isStaticAnalysisSuppressed(PsiElement element) {
     return HaxeCompilerSettings.getInstance(element.getProject()).isStaticAnalysisSuppressed();
   }
 
@@ -50,7 +49,7 @@ public class AnnotatorUtil {
    * HaxeInactiveCodeDimAnnotator; full-strength colors would paint over the
    * dimming.
    */
-  public static boolean shouldSkipColorAnnotation(@NotNull PsiElement element) {
+  public static boolean shouldSkipColorAnnotation(PsiElement element) {
     return !element.isValid() || element instanceof PsiWhiteSpace || isInInactiveBranch(element);
   }
 
@@ -59,12 +58,12 @@ public class AnnotatorUtil {
    * and inactive conditional-compilation branches. Semantic analysis there
    * is noise by definition - the code does not participate in the build.
    */
-  public static boolean isInAnalysisExemptCode(@NotNull PsiElement element) {
+  public static boolean isInAnalysisExemptCode(PsiElement element) {
     return isInDocCodeFragment(element) || isInInactiveBranch(element);
   }
 
   /** Inside a lazily parsed inactive conditional branch (strict - the branch element itself is not "inside"). */
-  public static boolean isInInactiveBranch(@NotNull PsiElement element) {
+  public static boolean isInInactiveBranch(PsiElement element) {
     return PsiTreeUtil.getParentOfType(element, HaxeInactiveBody.class) != null;
   }
 
@@ -73,7 +72,7 @@ public class AnnotatorUtil {
    * KDoc-style highlighting only: sample snippets resolve nothing, so
    * semantic errors there would be pure noise.
    */
-  public static boolean isInDocCodeFragment(@NotNull PsiElement element) {
+  public static boolean isInDocCodeFragment(PsiElement element) {
     PsiFile file = element.getContainingFile();
     if (file == null) return false;
     InjectedLanguageManager manager = InjectedLanguageManager.getInstance(file.getProject());
@@ -87,7 +86,7 @@ public class AnnotatorUtil {
    * expected, so semantic analysis both wastes work and paints noise. The
    * color annotators do NOT consult this — the preview keeps highlighting.
    */
-  public static boolean isInGeneratedPreview(@NotNull PsiElement element) {
+  public static boolean isInGeneratedPreview(PsiElement element) {
     PsiFile file = element.getContainingFile();
     return file != null && HaxeGeneratedCodePreview.isPreview(file.getVirtualFile());
   }
@@ -97,7 +96,7 @@ public class AnnotatorUtil {
    * itself, or {@code @:autoBuild} on a class or interface it extends or
    * implements, at any distance.
    */
-  public static boolean hasMacroForCodeGeneration(@NotNull HaxeClassModel clazz) {
+  public static boolean hasMacroForCodeGeneration(HaxeClassModel clazz) {
     if (clazz.hasCompileTimeMeta(HaxeMeta.BUILD)) return true;
     List<HaxeClassModel> superTypes = superTypesOf(clazz);
     for (int i = 0; i < superTypes.size(); i++) {
@@ -111,8 +110,7 @@ public class AnnotatorUtil {
   }
 
   /** The resolved classes and interfaces the model extends or implements. */
-  @NotNull
-  private static List<HaxeClassModel> superTypesOf(@NotNull HaxeClassModel model) {
+  private static List<HaxeClassModel> superTypesOf(HaxeClassModel model) {
     List<HaxeClassReferenceModel> references = new ArrayList<>(model.getExtendingTypes());
     references.addAll(model.getImplementingInterfaces());
     return references.stream()

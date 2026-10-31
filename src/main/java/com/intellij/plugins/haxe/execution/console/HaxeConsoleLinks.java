@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.execution.console;
 
 import com.intellij.execution.filters.Filter;
-import com.intellij.execution.filters.HyperlinkInfo;
-import com.intellij.execution.filters.OpenFileHyperlinkInfo;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.execution.ui.console.HyperlinkInfo;
+import consulo.execution.ui.console.OpenFileHyperlinkInfo;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 
 /** The link a console filter answers with: a source position, and the span of one console line that opens it. */
 final class HaxeConsoleLinks {
@@ -14,8 +13,7 @@ final class HaxeConsoleLinks {
   }
 
   /** Opens {@code file} at the 0-based {@code documentLine} and {@code documentColumn}. */
-  @NotNull
-  static HyperlinkInfo target(@NotNull Project project, @NotNull VirtualFile file, int documentLine, int documentColumn) {
+  static HyperlinkInfo target(Project project, VirtualFile file, int documentLine, int documentColumn) {
     return new OpenFileHyperlinkInfo(project, file, documentLine, documentColumn);
   }
 
@@ -24,8 +22,7 @@ final class HaxeConsoleLinks {
    * {@code target}. Result offsets are document-absolute; the line starts
    * {@code entireLength} minus its own length back.
    */
-  @NotNull
-  static Filter.Result lineSpan(@NotNull String text, int entireLength, int spanStart, int spanEnd, @NotNull HyperlinkInfo target) {
+  static Filter.Result lineSpan(String text, int entireLength, int spanStart, int spanEnd, HyperlinkInfo target) {
     int lineStart = entireLength - text.length();
     return new Filter.Result(lineStart + spanStart, lineStart + spanEnd, target);
   }

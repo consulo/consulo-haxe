@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import com.intellij.ide.util.PropertiesComponent;
+import consulo.ide.impl.idea.ide.util.PropertiesComponent;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.model.HaxePropertyFamily;
-import com.intellij.psi.PsiElement;
-import com.intellij.refactoring.rename.naming.AutomaticRenamer;
-import com.intellij.refactoring.rename.naming.AutomaticRenamerFactory;
-import com.intellij.usageView.UsageInfo;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.editor.refactoring.rename.AutomaticRenamer;
+import consulo.language.editor.refactoring.rename.AutomaticRenamerFactory;
+import consulo.usage.UsageInfo;
 
 import java.util.Collection;
 
@@ -21,7 +20,7 @@ public class HaxePropertyAccessorRenamerFactory implements AutomaticRenamerFacto
   private static final String ENABLED_KEY = "haxe.rename.property.accessors";
 
   @Override
-  public boolean isApplicable(@NotNull PsiElement element) {
+  public boolean isApplicable(PsiElement element) {
     return HaxePropertyFamily.isPropertyOrAccessor(element);
   }
 
@@ -41,7 +40,7 @@ public class HaxePropertyAccessorRenamerFactory implements AutomaticRenamerFacto
   }
 
   @Override
-  public @NotNull AutomaticRenamer createRenamer(PsiElement element, String newName, Collection<UsageInfo> usages) {
+  public AutomaticRenamer createRenamer(PsiElement element, String newName, Collection<UsageInfo> usages) {
     return new HaxePropertyAccessorRenamer(element, newName);
   }
 }

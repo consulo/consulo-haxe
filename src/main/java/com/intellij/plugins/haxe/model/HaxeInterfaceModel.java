@@ -22,12 +22,11 @@ package com.intellij.plugins.haxe.model;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeInterfaceDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiCompositeElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeInterfaceModel extends HaxeClassModel {
 
-    public HaxeInterfaceModel(@NotNull HaxeClass haxeClass) {
+    public HaxeInterfaceModel(HaxeClass haxeClass) {
         super(haxeClass);
     }
 

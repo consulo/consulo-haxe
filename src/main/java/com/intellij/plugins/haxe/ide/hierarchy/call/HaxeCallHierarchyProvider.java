@@ -17,21 +17,20 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.call;
 
-import com.intellij.ide.hierarchy.CallHierarchyBrowserBase;
-import com.intellij.ide.hierarchy.HierarchyBrowser;
-import com.intellij.ide.hierarchy.HierarchyProvider;
+import consulo.ide.impl.idea.ide.hierarchy.CallHierarchyBrowserBase;
+import consulo.language.editor.hierarchy.HierarchyBrowser;
+import consulo.language.editor.hierarchy.HierarchyProvider;
 import com.intellij.ide.hierarchy.call.CallHierarchyBrowser;
-import com.intellij.openapi.actionSystem.DataContext;
+import consulo.dataContext.DataContext;
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMethod;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by ebishton on 9/3/14.
@@ -52,7 +51,7 @@ public class HaxeCallHierarchyProvider implements HierarchyProvider {
    */
   @Nullable
   @Override
-  public PsiElement getTarget(@NotNull DataContext context) {
+  public PsiElement getTarget(DataContext context) {
     if ( log.isDebugEnabled() ) {
       log.debug( "getTarget " + context );
     }
@@ -67,7 +66,6 @@ public class HaxeCallHierarchyProvider implements HierarchyProvider {
    * @param element the element to view the hierarchy for.
    * @return the browser instance.
    */
-  @NotNull
   @Override
   public HierarchyBrowser createHierarchyBrowser(PsiElement element) {
     if ( log.isDebugEnabled() ) {
@@ -79,10 +77,10 @@ public class HaxeCallHierarchyProvider implements HierarchyProvider {
   /**
    * Notifies that the toolwindow has been shown and the specified browser is currently being displayed.
    *
-   * @param hierarchyBrowser the browser instance created by {@link #createHierarchyBrowser(com.intellij.psi.PsiElement)}.
+   * @param hierarchyBrowser the browser instance created by {@link #createHierarchyBrowser(consulo.language.psi.PsiElement)}.
    */
   @Override
-  public void browserActivated(@NotNull HierarchyBrowser hierarchyBrowser) {
+  public void browserActivated(HierarchyBrowser hierarchyBrowser) {
     if ( log.isDebugEnabled() ) {
       log.debug( "browserActivated " + hierarchyBrowser );
     }

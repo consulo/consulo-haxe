@@ -15,7 +15,7 @@
  */
 package com.intellij.plugins.haxe.metadata.lexer;
 
-import com.intellij.lexer.LookAheadLexer;
+import consulo.language.lexer.LookAheadLexer;
 
 /**
  * This is the top-level lexer for metadata. It is called by the HaxeMetadataParserDefinition to parse

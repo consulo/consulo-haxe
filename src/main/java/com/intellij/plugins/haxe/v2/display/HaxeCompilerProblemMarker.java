@@ -1,23 +1,22 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.Diagnostic;
 import com.intellij.plugins.haxe.display.protocol.DiagnosticSeverity;
 import com.intellij.plugins.haxe.display.protocol.FileDiagnostics;
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerProblemMarks.Update;
-import com.intellij.problems.WolfTheProblemSolver;
+import consulo.language.editor.wolfAnalyzer.WolfTheProblemSolver;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Marks the files in which the compiler reported errors, through
@@ -41,12 +40,11 @@ public final class HaxeCompilerProblemMarker {
   private final Project project;
   private final HaxeCompilerProblemMarks marks = new HaxeCompilerProblemMarks();
 
-  public HaxeCompilerProblemMarker(@NotNull Project project) {
+  public HaxeCompilerProblemMarker(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeCompilerProblemMarker getInstance(@NotNull Project project) {
+  public static HaxeCompilerProblemMarker getInstance(Project project) {
     return project.getService(HaxeCompilerProblemMarker.class);
   }
 
@@ -55,8 +53,8 @@ public final class HaxeCompilerProblemMarker {
    * the sweep answered, the whole-project sweep (null when it did not). Call
    * on a background thread.
    */
-  public void updateFromDiagnostics(@NotNull String editedFilePath,
-                                    @NotNull List<FileDiagnostics> editedFileResults,
+  public void updateFromDiagnostics(String editedFilePath,
+                                    List<FileDiagnostics> editedFileResults,
                                     @Nullable List<FileDiagnostics> sweepResults) {
     String editedPath = FileUtil.toSystemIndependentName(editedFilePath);
     boolean editedBroken = brokenPaths(editedFileResults).contains(editedPath);
@@ -75,8 +73,7 @@ public final class HaxeCompilerProblemMarker {
   }
 
   /** The files with error-severity entries, as system-independent paths; an entry naming no usable path is left out. */
-  @NotNull
-  private static Set<String> brokenPaths(@NotNull List<FileDiagnostics> results) {
+  private static Set<String> brokenPaths(List<FileDiagnostics> results) {
     Set<String> broken = new HashSet<>();
     for (FileDiagnostics entry : results) {
       if (!hasErrorSeverity(entry) || HaxeExternalPaths.absolutePathOf(entry.file()) == null) continue;
@@ -85,8 +82,7 @@ public final class HaxeCompilerProblemMarker {
     return broken;
   }
 
-  @NotNull
-  private Set<String> projectFilesAmong(@NotNull Set<String> paths) {
+  private Set<String> projectFilesAmong(Set<String> paths) {
     Set<String> inProject = new HashSet<>();
     for (String path : paths) {
       VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
@@ -97,7 +93,7 @@ public final class HaxeCompilerProblemMarker {
     return inProject;
   }
 
-  private static boolean hasErrorSeverity(@NotNull FileDiagnostics entry) {
+  private static boolean hasErrorSeverity(FileDiagnostics entry) {
     for (Diagnostic diagnostic : entry.diagnostics()) {
       if (diagnostic.severity() == DiagnosticSeverity.ERROR) return true;
     }

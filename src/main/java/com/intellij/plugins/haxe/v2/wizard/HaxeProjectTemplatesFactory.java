@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.v2.wizard;
 
-import com.intellij.ide.fileTemplates.FileTemplateDescriptor;
-import com.intellij.ide.fileTemplates.FileTemplateGroupDescriptor;
-import com.intellij.ide.fileTemplates.FileTemplateGroupDescriptorFactory;
+import consulo.fileTemplate.FileTemplateDescriptor;
+import consulo.fileTemplate.FileTemplateGroupDescriptor;
+import consulo.fileTemplate.FileTemplateGroupDescriptorFactory;
 import com.intellij.plugins.haxe.HaxeWizardBundle;
 import icons.HaxeIcons;
 

@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -40,14 +39,12 @@ public final class HaxeTypeNames {
    * and value types combined ({@code stringIntMap}), and the type's own name.
    * Typedefs and {@code Null<T>} are looked through.
    */
-  @NotNull
   public static List<String> of(@Nullable ResultHolder holder) {
     if (holder == null || holder.isUnknown() || holder.isInvalid()) return List.of();
     return of(unwrapped(holder.getType()));
   }
 
   /** Names from a type known only by its simple name, as a compiler answer gives it. */
-  @NotNull
   public static List<String> ofTypeName(@Nullable String typeName, boolean isFunction) {
     if (isFunction) return List.of(FUNCTION_VALUE_NAME);
     if (typeName == null || typeName.isEmpty()) return List.of();
@@ -60,7 +57,7 @@ public final class HaxeTypeNames {
 
   /** The conventional short name of a value of the type, or null when the type gives no lead. */
   @Nullable
-  public static String conventionalName(@NotNull SpecificTypeReference type) {
+  public static String conventionalName(SpecificTypeReference type) {
     if (type.isDynamic()) return CONVENTIONAL_TYPE_NAMES.get("Dynamic");
     if (type.isVoid()) return CONVENTIONAL_TYPE_NAMES.get("Void");
     if (type.isInt()) return CONVENTIONAL_TYPE_NAMES.get("Int");
@@ -71,8 +68,7 @@ public final class HaxeTypeNames {
     return null;
   }
 
-  @NotNull
-  private static List<String> of(@NotNull SpecificTypeReference type) {
+  private static List<String> of(SpecificTypeReference type) {
     Set<String> names = new LinkedHashSet<>();
     String conventional = conventionalName(type);
     if (conventional != null) names.add(conventional);
@@ -96,8 +92,7 @@ public final class HaxeTypeNames {
   }
 
   /** {@code users} for {@code Array<User>}, {@code ints} for {@code Array<Int>}. */
-  @NotNull
-  private static List<String> pluralElementNames(@NotNull SpecificHaxeClassReference arrayType) {
+  private static List<String> pluralElementNames(SpecificHaxeClassReference arrayType) {
     ResultHolder[] specifics = arrayType.getSpecifics();
     if (specifics.length != 1) return List.of();
     String element = simpleNameOf(specifics[0]);
@@ -106,7 +101,7 @@ public final class HaxeTypeNames {
 
   /** {@code stringIntMap} for {@code Map<String, Int>}. */
   @Nullable
-  private static String keyValueMapName(@NotNull SpecificHaxeClassReference mapType) {
+  private static String keyValueMapName(SpecificHaxeClassReference mapType) {
     ResultHolder[] specifics = mapType.getSpecifics();
     if (specifics.length != 2) return null;
     String key = simpleNameOf(specifics[0]);
@@ -117,14 +112,14 @@ public final class HaxeTypeNames {
 
   /** The simple name of the type, typedefs and {@code Null<T>} looked through, {@code Impl} dropped. */
   @Nullable
-  private static String simpleNameOf(@NotNull ResultHolder holder) {
+  private static String simpleNameOf(ResultHolder holder) {
     if (holder.isUnknown() || holder.isInvalid()) return null;
     SpecificTypeReference type = unwrapped(holder.getType());
     return type instanceof SpecificHaxeClassReference classType ? simpleName(classType) : null;
   }
 
   @Nullable
-  private static String simpleName(@NotNull SpecificHaxeClassReference classType) {
+  private static String simpleName(SpecificHaxeClassReference classType) {
     HaxeClass haxeClass = classType.getHaxeClass();
     String name = haxeClass != null ? haxeClass.getName() : classType.getClassName();
     if (name == null || name.isEmpty()) return null;
@@ -132,8 +127,7 @@ public final class HaxeTypeNames {
     return withoutSuffix.isEmpty() ? name : withoutSuffix;
   }
 
-  @NotNull
-  private static SpecificTypeReference unwrapped(@NotNull SpecificTypeReference type) {
+  private static SpecificTypeReference unwrapped(SpecificTypeReference type) {
     if (type instanceof SpecificHaxeClassReference classType && (classType.isTypeDef() || classType.isNullType())) {
       return classType.fullyResolveTypeDefAndUnwrapNullTypeReference();
     }

@@ -20,8 +20,7 @@ package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -38,7 +37,6 @@ public class HaxeClassReferenceModel {
     return type;
   }
 
-  @NotNull
   public List<HaxeTypeParameterModel> getTypeParameters() {
     if (null == type) return HaxeTypeParameterModel.EMPTY_LIST;
     return HaxeTypeParameterModel.fromParameterSet(type.getTypeParam());

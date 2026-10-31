@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.specialized;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeComponentBaseIndex;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeModuleInPackageIndexer;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.psi.scope.GlobalSearchScope;
 import com.intellij.util.indexing.*;
-import com.intellij.util.io.EnumeratorStringDescriptor;
-import com.intellij.util.io.KeyDescriptor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.index.io.EnumeratorStringDescriptor;
+import consulo.index.io.KeyDescriptor;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 
@@ -26,25 +25,25 @@ public class HaxeModulesInPackageIndex extends HaxeComponentBaseIndex {
 
 
     @Override
-    public @NotNull ID<String, HaxeComponentIndexData> getName() {
+    public ID<String, HaxeComponentIndexData> getName() {
         return INDEX;
     }
 
 
     @Override
-    public @NotNull KeyDescriptor<String> getKeyDescriptor() {
+    public KeyDescriptor<String> getKeyDescriptor() {
         return EnumeratorStringDescriptor.INSTANCE;
     }
 
 
 
     @Override
-    public @NotNull DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
+    public DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
         return new HaxeModuleInPackageIndexer();
     }
 
 
-    public static Collection<HaxeComponentIndexData> getModulesInPackage(@NotNull String name, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static Collection<HaxeComponentIndexData> getModulesInPackage(String name, Project project, @Nullable GlobalSearchScope scope) {
         return FileBasedIndex.getInstance().getValues(INDEX, name, scope);
     }
 

@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.buildsystem;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.regex.Pattern;
@@ -15,7 +14,7 @@ import java.util.regex.Pattern;
 final class ProjectXmlEscaping {
 
   /** A stretch the escaping copies as it is, from its opening to its closing marker. */
-  private record Verbatim(@NotNull String open, @NotNull String close) {
+  private record Verbatim(String open, String close) {
   }
 
   // the comment and CDATA openers come before the declaration's: all three start with "<!"
@@ -32,8 +31,7 @@ final class ProjectXmlEscaping {
   }
 
   /** The text with every {@code <} and bare {@code &} inside an attribute value escaped; comments, CDATA and declarations stay as they are. */
-  @NotNull
-  static String escapeAttributeValues(@NotNull String xml) {
+  static String escapeAttributeValues(String xml) {
     StringBuilder escaped = new StringBuilder(xml.length() + 16);
     boolean inTag = false;
     char quote = 0;
@@ -66,7 +64,7 @@ final class ProjectXmlEscaping {
     return escaped.toString();
   }
 
-  private static void appendValueCharacter(@NotNull String xml, int index, @NotNull StringBuilder escaped) {
+  private static void appendValueCharacter(String xml, int index, StringBuilder escaped) {
     char c = xml.charAt(index);
     if (c == '<') {
       escaped.append("&lt;");
@@ -80,7 +78,7 @@ final class ProjectXmlEscaping {
   }
 
   /** Where a comment, CDATA section, processing instruction or declaration opening at {@code index} ends (an unterminated one runs to the end); {@code index} when none opens there. */
-  private static int verbatimEnd(@NotNull String xml, int index) {
+  private static int verbatimEnd(String xml, int index) {
     for (Verbatim verbatim : VERBATIM_SECTIONS) {
       if (!xml.startsWith(verbatim.open(), index)) continue;
       int close = xml.indexOf(verbatim.close(), index + verbatim.open().length());

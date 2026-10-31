@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -22,7 +21,6 @@ import java.util.List;
 public interface HaxeTestFramework {
 
   /** The haxelib whose presence in the tests build declares this framework. */
-  @NotNull
   String libraryName();
 
   /** Whether the framework runs on the eval interpreter — munit predates it and hangs there. */
@@ -39,10 +37,10 @@ public interface HaxeTestFramework {
   }
 
   /** Whether the class is a runnable test case of this framework. Detection only - may answer false in dumb mode. */
-  boolean isTestClass(@NotNull HaxeClass haxeClass);
+  boolean isTestClass(HaxeClass haxeClass);
 
   /** Whether the method is an individual test of this framework. Detection only - may answer false in dumb mode. */
-  boolean isTestMethod(@NotNull HaxeMethod method);
+  boolean isTestMethod(HaxeMethod method);
 
   /** The framework's extracted shipped-reporter classpath root (the value {@link #reportingArgs} takes), or null when extraction failed. */
   @Nullable
@@ -56,7 +54,6 @@ public interface HaxeTestFramework {
    * {@code liveReporting} is the Build Tools toggle — frameworks whose ONLY
    * result channel is the shipped reporter ignore it.
    */
-  @NotNull
   List<String> reportingArgs(@Nullable String suiteName, @Nullable String reporterClasspath, boolean liveReporting);
 
   /**
@@ -64,7 +61,6 @@ public interface HaxeTestFramework {
    * (utest: `-D UTEST_PATTERN=Class.method`); empty when the pattern is null
    * or the framework cannot filter.
    */
-  @NotNull
   List<String> filterArgs(@Nullable String pattern);
 
   /**
@@ -83,8 +79,7 @@ public interface HaxeTestFramework {
   }
 
   /** Extra compiler arguments a single-TEST run adds beyond its template (utest's UTEST_PATTERN); empty by default. */
-  @NotNull
-  default List<String> singleRunFilterArgs(@NotNull String methodName) {
+  default List<String> singleRunFilterArgs(String methodName) {
     return List.of();
   }
 
@@ -99,10 +94,10 @@ public interface HaxeTestFramework {
    * Call in a read action.
    */
   @Nullable
-  default PsiElement resolveTestLocation(@NotNull Project project,
-                                         @NotNull GlobalSearchScope scope,
-                                         @NotNull String protocol,
-                                         @NotNull String path) {
+  default PsiElement resolveTestLocation(Project project,
+                                         GlobalSearchScope scope,
+                                         String protocol,
+                                         String path) {
     if (!HaxeTestNameLocation.PROTOCOL.equals(protocol)) return null;
     return HaxeTestNameLocation.resolveHint(path, project, scope);
   }

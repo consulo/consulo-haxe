@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.runner.debugger;
 
-import com.intellij.openapi.components.PersistentStateComponent;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
+import consulo.component.persist.PersistentStateComponent;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
 
 /**
  * Project-level debugger preferences, persisted with the project
@@ -28,7 +27,7 @@ public final class HaxeDebuggerSettings implements PersistentStateComponent<Haxe
 
   private State state = new State();
 
-  public static HaxeDebuggerSettings getInstance(@NotNull Project project) {
+  public static HaxeDebuggerSettings getInstance(Project project) {
     return project.getService(HaxeDebuggerSettings.class);
   }
 
@@ -46,7 +45,7 @@ public final class HaxeDebuggerSettings implements PersistentStateComponent<Haxe
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     this.state = state;
   }
 }

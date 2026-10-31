@@ -1,26 +1,25 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.options.SearchableConfigurable;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.ui.ComboBox;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.configurable.SearchableConfigurable;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.ui.ex.awt.ComboBox;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeFrameworkTargetSettings;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeFrameworkTargetSettings.Framework;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeFrameworkTargetSettings.TargetRow;
-import com.intellij.ui.ToolbarDecorator;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.table.TableView;
-import com.intellij.util.ui.ColumnInfo;
-import com.intellij.util.ui.JBUI;
-import com.intellij.util.ui.ListTableModel;
-import com.intellij.util.ui.UIUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.ToolbarDecorator;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.table.TableView;
+import consulo.ui.ex.awt.ColumnInfo;
+import consulo.ui.ex.awt.JBUI;
+import consulo.ui.ex.awt.table.ListTableModel;
+import consulo.ui.ex.awt.UIUtil;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.DefaultCellEditor;
 import javax.swing.JComponent;
@@ -49,16 +48,16 @@ public abstract class HaxeFrameworkTargetsConfigurable implements SearchableConf
   private final ListTableModel<TargetRow> model =
     new ListTableModel<>(new NameColumn(), new TargetColumn(), new FlagsColumn());
 
-  protected HaxeFrameworkTargetsConfigurable(@NotNull Framework framework,
-                                             @NotNull String id,
-                                             @NotNull String displayName) {
+  protected HaxeFrameworkTargetsConfigurable(Framework framework,
+                                             String id,
+                                             String displayName) {
     this.framework = framework;
     this.id = id;
     this.displayName = displayName;
   }
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return id;
   }
 
@@ -104,23 +103,22 @@ public abstract class HaxeFrameworkTargetsConfigurable implements SearchableConf
   }
 
   /** Loads the built-in defaults into the TABLE — applied (or cancelled) like any other edit. */
-  @NotNull
   private AnAction restoreDefaultsAction() {
     return new DumbAwareAction(HaxeBundle.message("haxe.frameworks.targets.restore.defaults"),
                                null, AllIcons.General.Reset) {
       @Override
-      public void actionPerformed(@NotNull AnActionEvent e) {
+      public void actionPerformed(AnActionEvent e) {
         model.setItems(HaxeFrameworkTargetSettings.defaultRows(framework));
       }
 
       @Override
-      public @NotNull ActionUpdateThread getActionUpdateThread() {
+      public ActionUpdateThread getActionUpdateThread() {
         return ActionUpdateThread.EDT;
       }
     };
   }
 
-  private static boolean rowsEqual(@NotNull List<TargetRow> left, @NotNull List<TargetRow> right) {
+  private static boolean rowsEqual(List<TargetRow> left, List<TargetRow> right) {
     if (left.size() != right.size()) return false;
     for (int i = 0; i < left.size(); i++) {
       TargetRow a = left.get(i);

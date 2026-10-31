@@ -17,23 +17,22 @@
  */
 package com.intellij.plugins.haxe.buildsystem.hxml;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.Language;
-import com.intellij.lang.ParserDefinition;
-import com.intellij.lang.PsiParser;
-import com.intellij.lexer.Lexer;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.language.Language;
+import consulo.language.parser.ParserDefinition;
+import consulo.language.parser.PsiParser;
+import consulo.language.lexer.Lexer;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.buildsystem.hxml.lexer.HXMLLexerAdapter;
 import com.intellij.plugins.haxe.buildsystem.hxml.psi.HXMLFile;
 import com.intellij.plugins.haxe.hxml.HXMLParser;
 import com.intellij.plugins.haxe.hxml.psi.HXMLTypes;
-import com.intellij.psi.FileViewProvider;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.TokenType;
-import com.intellij.psi.tree.IFileElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.file.FileViewProvider;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.ast.TokenType;
+import consulo.language.ast.IFileElementType;
+import consulo.language.ast.TokenSet;
 
 
 /**
@@ -45,28 +44,23 @@ public class HXMLParserDefinition implements ParserDefinition {
 
   public static final IFileElementType FILE = new IFileElementType(Language.<HXMLLanguage>findInstance(HXMLLanguage.class));
 
-  @NotNull
   @Override
   public Lexer createLexer(Project project) {
     return new HXMLLexerAdapter();
   }
 
-  @NotNull
   public TokenSet getWhitespaceTokens() {
     return WHITE_SPACES;
   }
 
-  @NotNull
   public TokenSet getCommentTokens() {
     return COMMENTS;
   }
 
-  @NotNull
   public TokenSet getStringLiteralElements() {
     return TokenSet.EMPTY;
   }
 
-  @NotNull
   public PsiParser createParser(final Project project) {
     return new HXMLParser();
   }
@@ -80,7 +74,6 @@ public class HXMLParserDefinition implements ParserDefinition {
     return new HXMLFile(viewProvider);
   }
 
-  @NotNull
   public PsiElement createElement(ASTNode node) {
     return HXMLTypes.Factory.createElement(node);
   }

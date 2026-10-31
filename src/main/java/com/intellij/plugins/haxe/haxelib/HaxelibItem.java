@@ -20,7 +20,6 @@ package com.intellij.plugins.haxe.haxelib;
 
 
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,11 +36,11 @@ public class HaxelibItem extends HaxeClasspathEntry {
 
   public static final List<HaxelibItem> EMPTY_LIST = new ArrayList<HaxelibItem>(0);
 
-  public HaxelibItem(@NotNull String name, @NotNull String classpathUrl) {
+  public HaxelibItem(String name, String classpathUrl) {
     super(name, classpathUrl);
   }
 
-  public HaxelibItem(@NotNull String classpathUrl) {
+  public HaxelibItem(String classpathUrl) {
     super(null, classpathUrl);
 
     // XXX: Can we just steal the last part of the url path as the name?

@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions.Debugger;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /** Plain hxml builds: a build action, plus Clean for a C++ build; the target read from the selected section. */
 final class HxmlBuildSystem implements HaxeBuildSystem {
@@ -17,25 +16,25 @@ final class HxmlBuildSystem implements HaxeBuildSystem {
   }
 
   @Override
-  public @NotNull String defaultBuildActionName() {
+  public String defaultBuildActionName() {
     return HxmlProjects.BUILD_ACTION;
   }
 
   @Override
-  public @NotNull List<String> defaultActionNames() {
+  public List<String> defaultActionNames() {
     return List.of(HxmlProjects.BUILD_ACTION);
   }
 
   @Override
-  public @NotNull List<String> actionNames(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public List<String> actionNames(Project project, HaxeBuildFile buildFile) {
     return HxmlProjects.cppOutput(project, buildFile) != null
            ? List.of(HxmlProjects.BUILD_ACTION, HxmlProjects.CLEAN_ACTION)
            : defaultActionNames();
   }
 
   @Override
-  public @Nullable List<String> actionCommand(@NotNull Project project, @Nullable String environmentSdk,
-                                              @NotNull HaxeBuildFile buildFile, @NotNull String actionName) {
+  public @Nullable List<String> actionCommand(Project project, @Nullable String environmentSdk,
+                                              HaxeBuildFile buildFile, String actionName) {
     return switch (actionName) {
       case HxmlProjects.BUILD_ACTION -> HxmlProjects.buildCommand(project, environmentSdk, buildFile.file());
       case HxmlProjects.CLEAN_ACTION -> cleanCommand(project, environmentSdk, buildFile);
@@ -44,14 +43,14 @@ final class HxmlBuildSystem implements HaxeBuildSystem {
   }
 
   @Override
-  public @Nullable String actionWorkDirectory(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull String actionName) {
+  public @Nullable String actionWorkDirectory(Project project, HaxeBuildFile buildFile, String actionName) {
     if (!HxmlProjects.CLEAN_ACTION.equals(actionName)) return null;
     String cppOutput = HxmlProjects.cppOutput(project, buildFile);
     return cppOutput == null ? null : HaxeBuildWorkDirectories.resolve(project, buildFile.file(), cppOutput).toString();
   }
 
   @Override
-  public @NotNull String presentableCommand(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull String actionName) {
+  public String presentableCommand(Project project, HaxeBuildFile buildFile, String actionName) {
     if (HxmlProjects.CLEAN_ACTION.equals(actionName)) {
       return "hxcpp clean " + StringUtil.notNullize(HxmlProjects.cppOutput(project, buildFile));
     }
@@ -60,19 +59,19 @@ final class HxmlBuildSystem implements HaxeBuildSystem {
 
   /** hxcpp's clean, while the selected section still builds C++. */
   @Nullable
-  private static List<String> cleanCommand(@NotNull Project project, @Nullable String environmentSdk, @NotNull HaxeBuildFile buildFile) {
+  private static List<String> cleanCommand(Project project, @Nullable String environmentSdk, HaxeBuildFile buildFile) {
     if (HxmlProjects.cppOutput(project, buildFile) == null) return null;
     return HxmlProjects.cleanCommand(project, environmentSdk);
   }
 
   @Override
-  public @Nullable HaxeTarget launchTarget(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public @Nullable HaxeTarget launchTarget(Project project, HaxeBuildFile buildFile) {
     return HaxeBuildSections.inspectSelected(project, buildFile).target();
   }
 
   @Override
-  public @Nullable List<String> debugCompileAdditions(@NotNull Project project, @NotNull HaxeBuildFile buildFile,
-                                                      @NotNull Debugger debugger) {
+  public @Nullable List<String> debugCompileAdditions(Project project, HaxeBuildFile buildFile,
+                                                      Debugger debugger) {
     HaxeTarget target = launchTarget(project, buildFile);
     return target != null ? HaxeDebugAdditions.forTarget(target, debugger) : null;
   }

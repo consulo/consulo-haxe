@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.fqn;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeComponentBaseIndex;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeFullyQualifiedNameIndexer;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.indexing.DataIndexer;
-import com.intellij.util.indexing.FileBasedIndex;
-import com.intellij.util.indexing.FileContent;
-import com.intellij.util.indexing.ID;
-import com.intellij.util.io.EnumeratorStringDescriptor;
-import com.intellij.util.io.KeyDescriptor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.index.io.DataIndexer;
+import consulo.language.psi.stub.FileBasedIndex;
+import consulo.language.psi.stub.FileContent;
+import consulo.index.io.ID;
+import consulo.index.io.EnumeratorStringDescriptor;
+import consulo.index.io.KeyDescriptor;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -30,7 +29,7 @@ public class HaxeFullyQualifiedMemberNameIndex extends HaxeComponentBaseIndex {
 
 
     @Override
-    public @NotNull ID<String, HaxeComponentIndexData> getName() {
+    public ID<String, HaxeComponentIndexData> getName() {
         return INDEX;
     }
 
@@ -40,18 +39,18 @@ public class HaxeFullyQualifiedMemberNameIndex extends HaxeComponentBaseIndex {
     }
 
     @Override
-    public @NotNull KeyDescriptor<String> getKeyDescriptor() {
+    public KeyDescriptor<String> getKeyDescriptor() {
         return EnumeratorStringDescriptor.INSTANCE;
     }
 
 
     @Override
-    public @NotNull DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
+    public DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
         return new HaxeFullyQualifiedNameIndexer(HaxeFullyQualifiedNameIndexer.CollectType.MEMBERS);
     }
 
 
-    public static Collection<PsiElement> getByFqn(@NotNull String name, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static Collection<PsiElement> getByFqn(String name, Project project, @Nullable GlobalSearchScope scope) {
 
         List<PsiElement> results = new ArrayList<>();
 

@@ -19,7 +19,7 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeConstructorDeclaration;
@@ -33,9 +33,8 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -111,7 +110,7 @@ public class HaxeConstructorHandler extends BaseHaxeGenerateHandler {
 
       }
 
-      private static @NotNull String createClassConstrcutorString(List<ParamElement> params, boolean first, HaxeMethodModel parentConstructor, List<ParamElement> paramsSuper, List<ParamElement> paramsWrite) {
+      private static String createClassConstrcutorString(List<ParamElement> params, boolean first, HaxeMethodModel parentConstructor, List<ParamElement> paramsSuper, List<ParamElement> paramsWrite) {
         String out = "public function new(";
         for (ParamElement param : params) {
           if (!first) {

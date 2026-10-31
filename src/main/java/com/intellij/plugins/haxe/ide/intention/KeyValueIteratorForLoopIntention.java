@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.CodeInsightUtilCore;
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.CodeInsightUtilCore;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceHandler;
@@ -14,14 +14,12 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeIterationProtocol;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -34,21 +32,18 @@ public class KeyValueIteratorForLoopIntention extends BaseIntentionAction {
   public KeyValueIteratorForLoopIntention() {
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return getText();
   }
 
-  @NotNull
   @Override
   public String getText() {
     return HaxeBundle.message("haxe.quickfix.create.loop.key.value");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
 
     HaxeReference reference = attemptToFindIterableExpression(editor, file);
@@ -57,7 +52,7 @@ public class KeyValueIteratorForLoopIntention extends BaseIntentionAction {
 
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     HaxeReference reference = attemptToFindIterableExpression(editor, file);
     if (reference != null) {
       HaxeForStatement forLoop = HaxeElementGenerator.createForInLoop(project, "key", "value", reference.getText());

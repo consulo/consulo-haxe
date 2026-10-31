@@ -15,33 +15,30 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.editor.Editor;
+import consulo.application.ApplicationManager;
+import consulo.codeEditor.Editor;
 import com.intellij.openapi.ui.MessageConstants;
-import com.intellij.openapi.util.NlsContexts;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.refactoring.listeners.RefactoringElementListener;
-import com.intellij.refactoring.rename.RenamePsiElementProcessor;
-import com.intellij.usageView.UsageInfo;
-import com.intellij.util.IncorrectOperationException;
-import com.intellij.util.containers.MultiMap;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.editor.refactoring.event.RefactoringElementListener;
+import consulo.language.editor.refactoring.rename.RenamePsiElementProcessor;
+import consulo.usage.UsageInfo;
+import consulo.language.util.IncorrectOperationException;
+import consulo.util.collection.MultiMap;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
-import static com.intellij.openapi.ui.Messages.*;
+import static consulo.ui.ex.awt.Messages.*;
 
 /**
  * Handle renaming of elements.  This class accomplishes two things: it ensures that the default
@@ -53,7 +50,6 @@ import static com.intellij.openapi.ui.Messages.*;
  * dealing with it.
  */
 public class HaxeRenameProcessor extends RenamePsiElementProcessor {
-  @TestOnly
   public static int alsoRenameAnswer = MessageConstants.YES;
   /**
    * Specifies whether a specific instance of an element can be
@@ -81,7 +77,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
   }
 
   @Override
-  public boolean canProcessElement(@NotNull PsiElement element) {
+  public boolean canProcessElement(PsiElement element) {
     // NOTE: We should *NOT* use canBeRenamed() as part of this call.  Doing so
     //       will cause other (Java, Pom) renaming processors to be used instead.
     //       That causes renaming to appear to work, but with errors that get
@@ -92,10 +88,9 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
 
 
 
-  @NotNull
   @Override
-  public Collection<PsiReference> findReferences(@NotNull PsiElement element,
-                                                 @NotNull SearchScope searchScope,
+  public Collection<PsiReference> findReferences(PsiElement element,
+                                                 SearchScope searchScope,
                                                  boolean searchInCommentsAndStrings) {
     // To stop constructors from being renamed, this is the place where we would, ultimately, like to
     // prevent the inclusion of the constructor itself.  However, the RenameJavaClassProcessor *also*
@@ -107,7 +102,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
 
   @Nullable
   @Override
-  public PsiElement substituteElementToRename(@NotNull PsiElement element, @Nullable Editor editor) {
+  public PsiElement substituteElementToRename(PsiElement element, @Nullable Editor editor) {
 
     // If the element selected is a "new" statement, then we really want to rename the class, not the constructor.
     if (element instanceof HaxeMethodDeclaration methodDeclaration) {
@@ -135,9 +130,9 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
   }
 
   @Override
-  public void renameElement(@NotNull PsiElement element,
-                            @NotNull String newName,
-                            @NotNull UsageInfo[] usages,
+  public void renameElement(PsiElement element,
+                            String newName,
+                            UsageInfo[] usages,
                             @Nullable RefactoringElementListener listener) throws IncorrectOperationException {
     // Here, the element is actually being renamed.  If it shouldn't be renamed, then we'll just skip it.
     // We have to do so, because the element to be renamed is still on the list of elements due to
@@ -151,7 +146,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
 
 
   @Override
-  public void prepareRenaming(@NotNull PsiElement element, @NotNull String newName, @NotNull Map<PsiElement, String> allRenames) {
+  public void prepareRenaming(PsiElement element, String newName, Map<PsiElement, String> allRenames) {
     if(element instanceof HaxeComponentName componentName) {
       if(componentName.getParent() instanceof HaxeClass haxeClass) {
         element = haxeClass;
@@ -211,15 +206,15 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
   }
 
   @Override
-  public void findExistingNameConflicts(@NotNull PsiElement element,
-                                        @NotNull String newName,
-                                        @NotNull MultiMap<PsiElement, @NlsContexts.DialogMessage String> conflicts,
-                                        @NotNull Map<PsiElement, String> allRenames) {
+  public void findExistingNameConflicts(PsiElement element,
+                                        String newName,
+                                        MultiMap<PsiElement, String> conflicts,
+                                        Map<PsiElement, String> allRenames) {
     allRenames.forEach((psiElement, name) ->  findConflict(conflicts, psiElement, name));
   }
 
 
-  private void findConflict(@NotNull MultiMap<PsiElement, @NlsContexts.DialogMessage String> conflicts, PsiElement element, String newName) {
+  private void findConflict(MultiMap<PsiElement, String> conflicts, PsiElement element, String newName) {
     if (element instanceof HaxeComponentName componentName) {
       element = componentName.getParent();
     }
@@ -285,7 +280,7 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
             getQuestionIcon());
   }
 
-  private void addRenameFile(@NotNull Map<PsiElement, String> allRenames, HaxeModule haxeModule, @NotNull String newName) {
+  private void addRenameFile(Map<PsiElement, String> allRenames, HaxeModule haxeModule, String newName) {
     HaxeFile parentOfType = PsiTreeUtil.getStubOrPsiParentOfType(haxeModule, HaxeFile.class);
     String name = parentOfType.getName();
     int end = name.lastIndexOf(".");
@@ -293,15 +288,15 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
     allRenames.put(parentOfType, newName + fileExtension);
   }
 
-  private void addRenameMain(@NotNull Map<PsiElement, String> allRenames, PsiElement mainClass, @NotNull String newName) {
+  private void addRenameMain(Map<PsiElement, String> allRenames, PsiElement mainClass, String newName) {
     allRenames.put(mainClass, newName);
 
   }
-  private void addRenameModule(@NotNull Map<PsiElement, String> allRenames, HaxeModule module, @NotNull String newName) {
+  private void addRenameModule(Map<PsiElement, String> allRenames, HaxeModule module, String newName) {
     allRenames.put(module, newName);
   }
 
-  private @NotNull String dropFileExtension(@NotNull String newName) {
+  private String dropFileExtension(String newName) {
     int end = newName.lastIndexOf(".");
     return newName.substring(0, end);
   }

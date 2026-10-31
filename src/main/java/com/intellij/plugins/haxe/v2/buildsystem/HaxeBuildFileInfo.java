@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.v2.buildsystem;
 
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
@@ -17,19 +16,17 @@ import java.util.Objects;
 /// roots, as the tool emits `-cp` instead of `-lib`).
 public record HaxeBuildFileInfo(@Nullable HaxeTarget target,
                                 @Nullable String targetOutput,
-                                @NotNull List<HaxeDefine> defines,
-                                @NotNull List<HaxeLibDependency> libraries,
-                                @NotNull List<String> classpaths) {
+                                List<HaxeDefine> defines,
+                                List<HaxeLibDependency> libraries,
+                                List<String> classpaths) {
 
   public static final HaxeBuildFileInfo EMPTY = new HaxeBuildFileInfo(null, null, List.of(), List.of(), List.of());
 
-  @NotNull
   public HaxeBuildFileInfo withTarget(@Nullable HaxeTarget target, @Nullable String targetOutput) {
     return new HaxeBuildFileInfo(target, targetOutput, defines, libraries, classpaths);
   }
 
-  @NotNull
-  public HaxeBuildFileInfo withLibraries(@NotNull List<HaxeLibDependency> libraries) {
+  public HaxeBuildFileInfo withLibraries(List<HaxeLibDependency> libraries) {
     return new HaxeBuildFileInfo(target, targetOutput, defines, libraries, classpaths);
   }
 
@@ -61,36 +58,32 @@ public record HaxeBuildFileInfo(@Nullable HaxeTarget target,
   }
 
   /// A `-D name=value` compiler define, the name as the build file spells it.
-  public record HaxeDefine(@NotNull String name, @Nullable String value) {
+  public record HaxeDefine(String name, @Nullable String value) {
 
     /// The name `#if` finds a define under: the compiler turns every dash into an
     /// underscore (`-D my-flag` defines `my_flag`). Macros accept either spelling
     /// (`Context.defined("my-flag")`); only `#if` needs this one.
-    @NotNull
-    public static String compilerName(@NotNull String name) {
+    public static String compilerName(String name) {
       return name.replace('-', '_');
     }
   }
 
   /** A haxelib dependency, optionally pinned to a version (or git ref). */
-  public record HaxeLibDependency(@NotNull String name, @Nullable String version) {
+  public record HaxeLibDependency(String name, @Nullable String version) {
 
     /// The dependency an hxml `-lib` value names: `name`, `name:1.2.0` or `name:git:https://...`.
-    @NotNull
-    public static HaxeLibDependency parse(@NotNull String value) {
+    public static HaxeLibDependency parse(String value) {
       String[] parts = value.split(":", 2);
       return new HaxeLibDependency(parts[0], parts.length > 1 ? parts[1] : null);
     }
 
     /// The key two spellings of one library share: haxelib names are case-insensitive
     /// (`OpenFL` and `openfl` are one library), so every lookup keyed by a library name uses this.
-    @NotNull
-    public static String key(@NotNull String name) {
+    public static String key(String name) {
       return name.toLowerCase(Locale.ROOT);
     }
 
     /** {@link #key(String)} of this dependency's name. */
-    @NotNull
     public String key() {
       return key(name);
     }

@@ -1,20 +1,20 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
 import com.intellij.execution.process.ElevationService;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.application.ApplicationManager;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport;
@@ -24,8 +24,7 @@ import com.intellij.plugins.haxe.profiler.HaxeTelemetryCapture;
 import com.intellij.plugins.haxe.profiler.HaxeTracyCapture;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -51,12 +50,12 @@ public class HxcppIntellijRunConfiguration extends DapExecutableRunConfiguration
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new HxcppIntellijRunConfigurationEditor(getProject());
   }
 
   @Override
-  public @NotNull Lane profilingLane() {
+  public Lane profilingLane() {
     return Lane.HXCPP;
   }
 
@@ -79,7 +78,7 @@ public class HxcppIntellijRunConfiguration extends DapExecutableRunConfiguration
   }
 
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) throws ExecutionException {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
     Path dumpPath = expectedDumpPath();
     // non-null exactly when the IU "Run with Profiler" executor launched us
@@ -103,17 +102,17 @@ public class HxcppIntellijRunConfiguration extends DapExecutableRunConfiguration
     boolean elevated = tracy && HaxeProfilerExecutorSupport.hxcppTracyElevated(executor);
     return new DapCommandLineRunningState(env, () -> profiledCommandLine(capture, tracyCapture)) {
       @Override
-      protected @NotNull ProcessHandler createProcessHandler(@NotNull GeneralCommandLine commandLine) throws ExecutionException {
+      protected ProcessHandler createProcessHandler(GeneralCommandLine commandLine) throws ExecutionException {
         return elevated ? elevatedProcessHandler(commandLine) : super.createProcessHandler(commandLine);
       }
 
       @Override
-      protected @NotNull ProcessHandler startProcess() throws ExecutionException {
+      protected ProcessHandler startProcess() throws ExecutionException {
         ProcessHandler handler = super.startProcess();
         if (capture != null || tracyCapture != null) {
           handler.addProcessListener(new ProcessListener() {
             @Override
-            public void processTerminated(@NotNull ProcessEvent event) {
+            public void processTerminated(ProcessEvent event) {
               if (capture != null) capture.processExited();
               if (tracyCapture != null) tracyCapture.processExited();
             }
@@ -137,8 +136,7 @@ public class HxcppIntellijRunConfiguration extends DapExecutableRunConfiguration
    * Declining the prompt fails the launch the same way any start failure
    * does.
    */
-  @NotNull
-  private static ProcessHandler elevatedProcessHandler(@NotNull GeneralCommandLine commandLine) throws ExecutionException {
+  private static ProcessHandler elevatedProcessHandler(GeneralCommandLine commandLine) throws ExecutionException {
     ElevationService elevation = ApplicationManager.getApplication().getService(ElevationService.class);
     if (elevation == null || !elevation.isAvailable()) {
       throw new ExecutionException(HaxeProfilerBundle.message("haxe.profiler.tracy.elevation.unavailable"));

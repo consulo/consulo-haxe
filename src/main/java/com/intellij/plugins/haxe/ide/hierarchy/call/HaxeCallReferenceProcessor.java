@@ -20,8 +20,8 @@ package com.intellij.plugins.haxe.ide.hierarchy.call;
 import com.intellij.ide.hierarchy.call.CallHierarchyNodeDescriptor;
 import com.intellij.ide.hierarchy.call.CallReferenceProcessor;
 import com.intellij.ide.hierarchy.call.JavaCallHierarchyData;
-import com.intellij.ide.util.treeView.NodeDescriptor;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.tree.NodeDescriptor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyTimeoutHandler;
 import com.intellij.plugins.haxe.lang.psi.HaxeNewExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
@@ -31,7 +31,6 @@ import com.intellij.psi.*;
 import com.intellij.psi.util.PsiUtil;
 import com.intellij.psi.util.TypeConversionUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 import java.util.Set;
@@ -65,7 +64,7 @@ public class HaxeCallReferenceProcessor implements CallReferenceProcessor {
 
 
   @Override
-  public boolean process(@NotNull PsiReference reference, @NotNull JavaCallHierarchyData jchdata) {
+  public boolean process(PsiReference reference, JavaCallHierarchyData jchdata) {
     if (!(jchdata instanceof CallData)) {
       String msg = "Internal error, unexpected call data type passed in.";
       log.error(msg);

@@ -1,35 +1,32 @@
 package com.intellij.plugins.haxe.ide.quickfix.typedialog;
 
-import com.intellij.ide.actions.ElementCreator;
-import com.intellij.ide.actions.newclass.CreateWithTemplatesDialogPanel;
-import com.intellij.ide.ui.newItemPopup.NewItemPopupUtil;
-import com.intellij.openapi.vfs.VfsUtil;
+import consulo.ide.action.ElementCreator;
+import consulo.ide.action.ui.CreateWithTemplatesDialogPanel;
+import consulo.ide.action.ui.NewItemPopupUtil;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.command.CommandProcessor;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.InputValidator;
-import com.intellij.openapi.ui.InputValidatorEx;
-import com.intellij.openapi.ui.MessageDialogBuilder;
-import com.intellij.openapi.ui.popup.JBPopup;
-import com.intellij.openapi.util.Disposer;
-import com.intellij.openapi.util.NlsContexts;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.ReadAction;
+import consulo.undoRedo.CommandProcessor;
+import consulo.language.editor.WriteCommandAction;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.ui.ex.InputValidator;
+import consulo.ui.ex.InputValidatorEx;
+import consulo.ide.impl.idea.openapi.ui.MessageDialogBuilder;
+import consulo.ui.ex.popup.JBPopup;
+import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.io.IOException;
@@ -41,16 +38,15 @@ import java.util.function.BiFunction;
 
 public class HaxeCreateTypeDialogBuilder {
 
-    public static HaxeCreateTypeDialogBuilder createDialog(final @NotNull Module module, @NotNull VirtualFile sourceRoot) {
+    public static HaxeCreateTypeDialogBuilder createDialog(final Module module, VirtualFile sourceRoot) {
         return new HaxeCreateTypeDialogBuilder(module, sourceRoot);
     }
 
 
-   @NotNull private final Project myProject;
-   @NotNull private final Module myModule;
-   @NotNull private final VirtualFile mySourceRoot;
+   private final Project myProject;
+   private final Module myModule;
+   private final VirtualFile mySourceRoot;
 
-    @NlsContexts.PopupTitle
     private String myTitle = HaxeBundle.message("haxe.defaults.popup.title");
     private int numberOfGenerics = 0;
     private String myDefaultText = null;
@@ -60,13 +56,13 @@ public class HaxeCreateTypeDialogBuilder {
     @Nullable
     private  BiFunction<? super String, ? super CreateWithTemplatesDialogPanel.TemplatePresentation, Boolean> myKindSelector;
 
-    private HaxeCreateTypeDialogBuilder(@NotNull Module module, @NotNull VirtualFile sourceRoot) {
+    private HaxeCreateTypeDialogBuilder(Module module, VirtualFile sourceRoot) {
         mySourceRoot = sourceRoot;
         myProject = module.getProject();
         myModule = module;
     }
 
-    public HaxeCreateTypeDialogBuilder setTitle(@NlsContexts.PopupTitle String title) {
+    public HaxeCreateTypeDialogBuilder setTitle(String title) {
         myTitle = title;
         return this;
     }
@@ -76,16 +72,16 @@ public class HaxeCreateTypeDialogBuilder {
         return this;
     }
 
-    public HaxeCreateTypeDialogBuilder addKind(@Nls @NotNull String kind,
+    public HaxeCreateTypeDialogBuilder addKind(String kind,
                                                @Nullable Icon icon,
-                                               @NotNull String templateName) {
+                                               String templateName) {
 
         myTemplatesList.add(new CreateWithTemplatesDialogPanel.TemplatePresentation(kind, icon, templateName));
         return this;
     }
 
 
-    public <T extends PsiElement> void show(@NotNull String errorTitle,
+    public <T extends PsiElement> void show(String errorTitle,
                                             @Nullable String selectedItem,
                                             @Nullable BiConsumer<? super T,String> elementConsumer) {
 
@@ -130,13 +126,13 @@ public class HaxeCreateTypeDialogBuilder {
         popup.showCenteredInCurrentWindow(myProject);
     }
 
-    private static @NotNull ElementCreator createElementCreator(@NotNull Module module, @NotNull String errorTitle, CreateWithTemplatesDialogPanel contentPanel, int numberOfGenerics) {
+    private static ElementCreator createElementCreator(Module module, String errorTitle, CreateWithTemplatesDialogPanel contentPanel, int numberOfGenerics) {
         HaxeTypeCreator typeCreator = new HaxeTypeCreator();
         return new ElementCreator(module.getProject(), errorTitle) {
             final int generics = numberOfGenerics;
 
             @Override
-            protected PsiElement @NotNull [] create(@NotNull String newName) {
+            protected PsiElement [] create(String newName) {
                 HaxeFile appendToFile = fileToAppendTypeIn(newName, module);
                 String typeQname = contentPanel.getEnteredName();
                 String type = contentPanel.getSelectedTemplate();
@@ -146,11 +142,11 @@ public class HaxeCreateTypeDialogBuilder {
             }
 
             @Override
-            protected @NotNull String getActionName(@NotNull String newName) {
+            protected String getActionName(String newName) {
                 return typeCreator.getActionName(newName, contentPanel.getSelectedTemplate());
             }
 
-            private HaxeFile fileToAppendTypeIn(@NotNull String newName, @NotNull Module module) {
+            private HaxeFile fileToAppendTypeIn(String newName, Module module) {
                 String packageOrModuleName = HaxeResolveUtil.splitQName(newName).first;
                 PsiManager psiManager = PsiManager.getInstance(module.getProject());
                 GlobalSearchScope projectScope = GlobalSearchScope.moduleScope(module);

@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.annotator.color;
 
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.colors.TextAttributesKey;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.application.dumb.DumbAware;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 import org.jspecify.annotations.NonNull;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.XML_SUB_TAG_START;
@@ -20,7 +19,7 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.XML_SUB_TAG_ST
 public class HaxeXmlFastColorAnnotator implements Annotator, DumbAware {
 
     @Override
-    public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+    public void annotate(PsiElement element, AnnotationHolder holder) {
         if (AnnotatorUtil.shouldSkipColorAnnotation(element)) return;
 
         if (isEndOfTag(element)) {
@@ -53,7 +52,7 @@ public class HaxeXmlFastColorAnnotator implements Annotator, DumbAware {
     }
 
 
-    private static void colorizeXmlFragment(@NotNull HaxeXmlFragment fragment, @NotNull AnnotationHolder holder) {
+    private static void colorizeXmlFragment(HaxeXmlFragment fragment, AnnotationHolder holder) {
 
         if (fragment instanceof HaxeMarkupAttributeValueString) {
             colorize(holder, fragment, HaxeSyntaxHighlighterColors.STRING);

@@ -16,9 +16,9 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.refactoring.util.MoveRenameUsageInfo;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.usage.MoveRenameUsageInfo;
 
 /**
  * @author dsl

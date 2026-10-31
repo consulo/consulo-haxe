@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.execution.console;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.util.HaxeFileUtil;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.psi.search.FilenameIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.search.FilenameIndex;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Comparator;
@@ -34,7 +33,7 @@ final class HaxeStackFrameFiles {
   }
 
   @Nullable
-  static VirtualFile find(@NotNull Project project, @NotNull GlobalSearchScope scope, @NotNull String path) {
+  static VirtualFile find(Project project, GlobalSearchScope scope, String path) {
     String normalized = path.replace('\\', '/');
     List<VirtualFile> preferred = HaxeLaunchSearchScope.preferredDirectoriesOf(scope);
     VirtualFile underLaunch = underAny(preferred, normalized);
@@ -49,7 +48,7 @@ final class HaxeStackFrameFiles {
   }
 
   @Nullable
-  private static VirtualFile underAny(@NotNull List<VirtualFile> directories, @NotNull String relativePath) {
+  private static VirtualFile underAny(List<VirtualFile> directories, String relativePath) {
     for (VirtualFile directory : directories) {
       VirtualFile file = directory.findFileByRelativePath(relativePath);
       if (file != null && !file.isDirectory()) return file;
@@ -58,10 +57,10 @@ final class HaxeStackFrameFiles {
   }
 
   @Nullable
-  private static VirtualFile bySuffix(@NotNull Project project,
-                                      @NotNull GlobalSearchScope scope,
-                                      @NotNull List<VirtualFile> preferred,
-                                      @NotNull String path) {
+  private static VirtualFile bySuffix(Project project,
+                                      GlobalSearchScope scope,
+                                      List<VirtualFile> preferred,
+                                      String path) {
     String name = path.substring(path.lastIndexOf('/') + 1);
     Collection<VirtualFile> candidates = FilenameIndex.getVirtualFilesByName(name, scope);
     ProjectFileIndex fileIndex = ProjectFileIndex.getInstance(project);
@@ -72,11 +71,11 @@ final class HaxeStackFrameFiles {
     return candidates.stream().max(preferredThenLongestSuffixThenContent).orElse(null);
   }
 
-  private static boolean isUnderAny(@NotNull VirtualFile file, @NotNull List<VirtualFile> directories) {
+  private static boolean isUnderAny(VirtualFile file, List<VirtualFile> directories) {
     return directories.stream().anyMatch(directory -> VfsUtilCore.isAncestor(directory, file, false));
   }
 
-  private static int trailingSegmentsInCommon(@NotNull String filePath, @NotNull String tracePath) {
+  private static int trailingSegmentsInCommon(String filePath, String tracePath) {
     String[] fileSegments = filePath.split("/");
     String[] traceSegments = tracePath.split("/");
     int limit = Math.min(fileSegments.length, traceSegments.length);

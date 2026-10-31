@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.FilenameIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.search.FilenameIndex;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Finds the PSI file behind a COMPILE-RELATIVE source path from a test
@@ -21,9 +20,9 @@ public final class HaxeTestFileLocation {
   }
 
   @Nullable
-  public static PsiFile find(@NotNull Project project,
-                             @NotNull GlobalSearchScope scope,
-                             @NotNull String compileRelativePath) {
+  public static PsiFile find(Project project,
+                             GlobalSearchScope scope,
+                             String compileRelativePath) {
     String normalized = compileRelativePath.replace('\\', '/');
     String simpleName = normalized.substring(normalized.lastIndexOf('/') + 1);
     for (VirtualFile candidate : FilenameIndex.getVirtualFilesByName(simpleName, scope)) {

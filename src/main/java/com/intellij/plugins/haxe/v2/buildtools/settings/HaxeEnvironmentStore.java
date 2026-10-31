@@ -1,18 +1,16 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener.EnvironmentAspect;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.jetbrains.annotations.TestOnly;
 
 /**
  * Per-container (module / project root) environment: the Haxe SDK to use, the
@@ -55,35 +53,33 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
    * What compiling the container runs: a build file, an optional action override
    * (null = the type-derived default command) and extra arguments (e.g. "-clean -debug").
    */
-  public record CompileCommand(@NotNull String buildFilePath, @Nullable String actionName, @NotNull String arguments) {
+  public record CompileCommand(String buildFilePath, @Nullable String actionName, String arguments) {
   }
 
   private final @Nullable Project project;
   private State state = new State();
 
-  public HaxeEnvironmentStore(@NotNull Project project) {
+  public HaxeEnvironmentStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise load/get/set without a project; no events fire then. */
-  @TestOnly
   public HaxeEnvironmentStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeEnvironmentStore getInstance(@NotNull Project project) {
+  public static HaxeEnvironmentStore getInstance(Project project) {
     return project.getService(HaxeEnvironmentStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     state.version = STATE_VERSION;
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.environments == null) {
       state.environments = new ArrayList<>();
     }
@@ -92,7 +88,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
   }
 
   /** Whether the user overrode anything for the container: SDK, compile command, server opt-out or dedicated server. */
-  public boolean hasUserOverrides(@NotNull String containerId) {
+  public boolean hasUserOverrides(String containerId) {
     ContainerEnvironment environment = find(containerId);
     if (environment == null) return false;
     return StringUtil.isNotEmpty(environment.sdkName)
@@ -103,25 +99,25 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
   }
 
   /** Drops every stored setting of the container (a removed module leaves no stale state behind). */
-  public void clearContainer(@NotNull String containerId) {
+  public void clearContainer(String containerId) {
     state.environments.removeIf(environment -> containerId.equals(environment.containerId));
     HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.ALL);
   }
 
   /** SDK name chosen for the container, or null to use the Build Tools default. */
   @Nullable
-  public String getSdkName(@NotNull String containerId) {
+  public String getSdkName(String containerId) {
     ContainerEnvironment environment = find(containerId);
     return environment == null ? null : StringUtil.nullize(environment.sdkName);
   }
 
-  public void setSdkName(@NotNull String containerId, @Nullable String sdkName) {
+  public void setSdkName(String containerId, @Nullable String sdkName) {
     getOrCreate(containerId).sdkName = sdkName;
     HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.SDK);
   }
 
   /** A Build command keeps its build file when the file, or a folder above it, is moved or renamed; whether anything changed. */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     boolean changed = false;
     for (ContainerEnvironment environment : state.environments) {
       if (environment.compileFilePath == null) continue;
@@ -134,7 +130,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
 
   /** The build command set for the container; null when none is set, so it builds its default or skips building. */
   @Nullable
-  public CompileCommand getCompileCommand(@NotNull String containerId) {
+  public CompileCommand getCompileCommand(String containerId) {
     ContainerEnvironment environment = find(containerId);
     if (environment == null || StringUtil.isEmptyOrSpaces(environment.compileFilePath)) return null;
     return new CompileCommand(environment.compileFilePath,
@@ -143,7 +139,7 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
   }
 
   /** Sets the container's build command; null returns it to its default. Either way the container builds again. */
-  public void setCompileCommand(@NotNull String containerId, @Nullable CompileCommand compileCommand) {
+  public void setCompileCommand(String containerId, @Nullable CompileCommand compileCommand) {
     ContainerEnvironment environment = getOrCreate(containerId);
     environment.compileFilePath = compileCommand == null ? null : compileCommand.buildFilePath();
     environment.compileActionName = compileCommand == null ? null : compileCommand.actionName();
@@ -153,13 +149,13 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
   }
 
   /** Whether Build Project skips the container, whatever build files it has. */
-  public boolean isBuildSkipped(@NotNull String containerId) {
+  public boolean isBuildSkipped(String containerId) {
     ContainerEnvironment environment = find(containerId);
     return environment != null && environment.skipBuild;
   }
 
   /** Makes Build Project skip the container and clears its build command. */
-  public void skipBuild(@NotNull String containerId) {
+  public void skipBuild(String containerId) {
     ContainerEnvironment environment = getOrCreate(containerId);
     environment.compileFilePath = null;
     environment.compileActionName = null;
@@ -169,37 +165,36 @@ public final class HaxeEnvironmentStore implements PersistentStateComponent<Haxe
   }
 
   /** Whether the container's compile command connects to the project's compilation server (when enabled). */
-  public boolean isUsingCompilationServer(@NotNull String containerId) {
+  public boolean isUsingCompilationServer(String containerId) {
     ContainerEnvironment environment = find(containerId);
     return environment == null || environment.useCompilationServer;
   }
 
-  public void setUsingCompilationServer(@NotNull String containerId, boolean use) {
+  public void setUsingCompilationServer(String containerId, boolean use) {
     getOrCreate(containerId).useCompilationServer = use;
     HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILATION_SERVER);
   }
 
   /** Whether the container's builds and compiler requests use a compilation server of their own instead of its SDK's shared one. */
-  public boolean isUsingDedicatedServer(@NotNull String containerId) {
+  public boolean isUsingDedicatedServer(String containerId) {
     ContainerEnvironment environment = find(containerId);
     return environment != null && environment.dedicatedServer;
   }
 
-  public void setUsingDedicatedServer(@NotNull String containerId, boolean dedicated) {
+  public void setUsingDedicatedServer(String containerId, boolean dedicated) {
     getOrCreate(containerId).dedicatedServer = dedicated;
     HaxeBuildSettingsListener.publisher(project).environmentChanged(containerId, EnvironmentAspect.COMPILATION_SERVER);
   }
 
   @Nullable
-  private ContainerEnvironment find(@NotNull String containerId) {
+  private ContainerEnvironment find(String containerId) {
     return state.environments.stream()
       .filter(environment -> containerId.equals(environment.containerId))
       .findFirst()
       .orElse(null);
   }
 
-  @NotNull
-  private ContainerEnvironment getOrCreate(@NotNull String containerId) {
+  private ContainerEnvironment getOrCreate(String containerId) {
     ContainerEnvironment environment = find(containerId);
     if (environment == null) {
       environment = new ContainerEnvironment();

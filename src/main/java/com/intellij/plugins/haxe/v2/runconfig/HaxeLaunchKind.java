@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.RunConfiguration;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.RunConfiguration;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration.Lane;
@@ -19,8 +19,7 @@ import com.intellij.plugins.haxe.runner.neko.NekoConfigurationFactory;
 import com.intellij.plugins.haxe.runner.neko.NekoRunConfiguration;
 import com.intellij.plugins.haxe.runner.nodejs.NodeConfigurationFactory;
 import com.intellij.plugins.haxe.runner.nodejs.NodeRunConfiguration;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -85,18 +84,16 @@ public enum HaxeLaunchKind {
     private final String labelKey;
     private final Shape shape;
 
-    Parameter(@NotNull String key, @NotNull String labelKey, @NotNull Shape shape) {
+    Parameter(String key, String labelKey, Shape shape) {
       this.key = key;
       this.labelKey = labelKey;
       this.shape = shape;
     }
 
-    @NotNull
     public Shape shape() {
       return shape;
     }
 
-    @NotNull
     public String label() {
       return HaxeBundle.message(labelKey);
     }
@@ -110,8 +107,7 @@ public enum HaxeLaunchKind {
     }
 
     /** Stored key/value pairs as parameters; a key no parameter has (a newer plugin's) is dropped. */
-    @NotNull
-    public static Map<Parameter, String> fromKeys(@NotNull Map<String, String> stored) {
+    public static Map<Parameter, String> fromKeys(Map<String, String> stored) {
       Map<Parameter, String> parameters = new EnumMap<>(Parameter.class);
       stored.forEach((key, value) -> {
         Parameter parameter = byKey(key);
@@ -121,8 +117,7 @@ public enum HaxeLaunchKind {
     }
 
     /** Parameters as the key/value pairs the store keeps, in parameter order. */
-    @NotNull
-    public static Map<String, String> toKeys(@NotNull Map<Parameter, String> parameters) {
+    public static Map<String, String> toKeys(Map<Parameter, String> parameters) {
       Map<String, String> stored = new LinkedHashMap<>();
       parameters.forEach((parameter, value) -> stored.put(parameter.key, value));
       return stored;
@@ -136,12 +131,12 @@ public enum HaxeLaunchKind {
   private final Lane profilingLane;
   private final List<Parameter> parameters;
 
-  HaxeLaunchKind(@NotNull Class<? extends RunConfiguration> configurationClass,
-                 @NotNull Class<? extends ConfigurationFactory> factoryClass,
-                 @NotNull String nameKey,
-                 @NotNull HaxeTarget target,
+  HaxeLaunchKind(Class<? extends RunConfiguration> configurationClass,
+                 Class<? extends ConfigurationFactory> factoryClass,
+                 String nameKey,
+                 HaxeTarget target,
                  @Nullable Lane profilingLane,
-                 @NotNull Parameter... parameters) {
+                 Parameter... parameters) {
     this.configurationClass = configurationClass;
     this.factoryClass = factoryClass;
     this.nameKey = nameKey;
@@ -150,30 +145,25 @@ public enum HaxeLaunchKind {
     this.parameters = List.of(parameters);
   }
 
-  @NotNull
   public Class<? extends RunConfiguration> configurationClass() {
     return configurationClass;
   }
 
-  @NotNull
   public ConfigurationFactory factory() {
     return HaxeRunConfigurationType.getInstance().getFactory(factoryClass);
   }
 
   /** The factory's display name ("HashLink Application", ...). */
-  @NotNull
   public String displayName() {
     return factory().getName();
   }
 
   /** Names a created configuration after its build file: "{0} (HashLink)". */
-  @NotNull
-  public String configurationName(@NotNull String buildFileName) {
+  public String configurationName(String buildFileName) {
     return HaxeBundle.message(nameKey, buildFileName);
   }
 
   /** The compilation target whose output the kind launches; decides the debugger and the compile additions. */
-  @NotNull
   public HaxeTarget target() {
     return target;
   }
@@ -188,7 +178,6 @@ public enum HaxeLaunchKind {
     return profilingLane;
   }
 
-  @NotNull
   public List<Parameter> parameters() {
     return parameters;
   }
@@ -203,7 +192,6 @@ public enum HaxeLaunchKind {
   }
 
   /** The kinds a custom action may declare: every kind with a build step able to carry the action's command. */
-  @NotNull
   public static List<HaxeLaunchKind> customizable() {
     return Arrays.stream(values())
       .filter(HaxeLaunchKind::compilesBeforeLaunch)

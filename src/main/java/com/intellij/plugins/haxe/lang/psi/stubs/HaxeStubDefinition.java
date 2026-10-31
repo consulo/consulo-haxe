@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.lang.psi.stubs;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.ast.ASTNode;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFileStub;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.StubBuilder;
-import com.intellij.psi.stubs.DefaultStubBuilder;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.stub.StubBuilder;
+import consulo.language.psi.stub.DefaultStubBuilder;
 import com.intellij.psi.stubs.LanguageStubDefinition;
-import com.intellij.psi.stubs.PsiFileStub;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.PsiFileStub;
+import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;
 
 
@@ -43,9 +42,8 @@ public class HaxeStubDefinition  implements LanguageStubDefinition {
     @Override
     public @NonNull StubBuilder getBuilder() {
         return new DefaultStubBuilder() {
-            @NotNull
             @Override
-            protected PsiFileStub<?> createStubForFile(@NotNull PsiFile file) {
+            protected PsiFileStub<?> createStubForFile(PsiFile file) {
                 String name = file.getName();
 
                 if (file instanceof HaxeFile haxeFile) {
@@ -58,7 +56,7 @@ public class HaxeStubDefinition  implements LanguageStubDefinition {
              * attempt at reducing stub creation for anything inside a method/function body.
              */
             @Override
-            public boolean skipChildProcessingWhenBuildingStubs(@NotNull ASTNode parent, @NotNull ASTNode node) {
+            public boolean skipChildProcessingWhenBuildingStubs(ASTNode parent, ASTNode node) {
                 IElementType currentType = node.getElementType();
                 IElementType parentType = parent.getElementType();
 

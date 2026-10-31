@@ -1,21 +1,21 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.configurations.RuntimeConfigurationWarning;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.RuntimeConfigurationWarning;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
@@ -23,8 +23,7 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A Flash run/debug configuration: the compiled {@code .swf} plus the Flex SDK
@@ -72,13 +71,11 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   }
 
   /** The Flex SDK the debug session uses: this configuration's own selection, else the Haxe SDK's runtimes entry. */
-  @NotNull
   public String effectiveFlexSdkName() {
     return HaxeToolPathResolver.flexSdkNameOrEmpty(getProject(), flexSdkName);
   }
 
   /** The standalone player launching the swf: this configuration's own path, else the Build Tools/SDK runtimes chain. */
-  @NotNull
   public String effectiveFlashPlayerPath() {
     if (!flashPlayerPath.isBlank()) {
       return flashPlayerPath;
@@ -87,7 +84,7 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new FlashRunConfigurationEditor(getProject());
   }
 
@@ -112,7 +109,7 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   // runs before before-launch tasks, so the swf a build step produces may not
   // exist yet.
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) throws ExecutionException {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
     return new DapCommandLineRunningState(env, this::createRunCommandLine);
   }
@@ -132,7 +129,6 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   // --- resolution ---
 
   /** The .swf to launch/debug: the setting, module-relative when not absolute. */
-  @NotNull
   public Path resolveSwf() throws ExecutionException {
     Path swf = resolveSwfOrNull();
     if (swf == null) {
@@ -152,7 +148,7 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     readModule(element);
     swfFilePath = orEmpty(JDOMExternalizerUtil.readField(element, SWF_FILE));
@@ -161,7 +157,7 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element); // also serializes the module
     JDOMExternalizerUtil.writeField(element, SWF_FILE, swfFilePath);
     JDOMExternalizerUtil.writeField(element, FLEX_SDK, flexSdkName);

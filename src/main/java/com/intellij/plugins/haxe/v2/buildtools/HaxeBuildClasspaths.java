@@ -2,22 +2,21 @@ package com.intellij.plugins.haxe.v2.buildtools;
 
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibrarySync;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtilCore;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.OrderEnumerator;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.module.Module;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
+import consulo.module.content.layer.OrderEnumerator;
+import consulo.content.OrderRootType;
+import consulo.util.io.FileUtil;
 import com.intellij.openapi.util.io.OSAgnosticPathUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import java.util.ArrayList;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The directories a build's sources come from: its declared classpaths,
@@ -39,8 +38,7 @@ public final class HaxeBuildClasspaths {
   }
 
   /** An hxml classpath entry trimmed and normalized to VFS (forward-slash) separators. */
-  @NotNull
-  static String normalizeEntry(@NotNull String entry) {
+  static String normalizeEntry(String entry) {
     return FileUtil.toSystemIndependentName(entry.trim());
   }
 
@@ -50,7 +48,7 @@ public final class HaxeBuildClasspaths {
    * usable path.
    */
   @Nullable
-  static VirtualFile resolveClasspathEntry(@NotNull VirtualFile anchor, @NotNull String entry) {
+  static VirtualFile resolveClasspathEntry(VirtualFile anchor, String entry) {
     String normalized = normalizeEntry(entry);
     if (HaxeExternalPaths.pathOf(normalized) == null) return null;
     VirtualFile resolved = OSAgnosticPathUtil.isAbsolute(normalized)
@@ -60,8 +58,7 @@ public final class HaxeBuildClasspaths {
   }
 
   /** Absolute directory paths (VFS separators), or empty when the build file cannot be inspected. Call in a read action. */
-  @NotNull
-  public static List<String> sourceDirectories(@NotNull Project project, @NotNull String buildFilePath) {
+  public static List<String> sourceDirectories(Project project, String buildFilePath) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null) return List.of();
     List<String> classpaths = HaxeBuildSections.inspectSelected(project, buildFile).classpaths();
@@ -69,10 +66,9 @@ public final class HaxeBuildClasspaths {
   }
 
   /** Same, for a caller that already inspected the build file (no second parse of its selected section). Call in a read action. */
-  @NotNull
-  public static List<String> sourceDirectories(@NotNull Project project,
-                                               @NotNull HaxeBuildFile buildFile,
-                                               @NotNull List<String> classpaths) {
+  public static List<String> sourceDirectories(Project project,
+                                               HaxeBuildFile buildFile,
+                                               List<String> classpaths) {
     VirtualFile anchor = HaxeBuildWorkDirectories.anchor(project, buildFile.file());
     if (anchor == null) return List.of();
 
@@ -100,16 +96,14 @@ public final class HaxeBuildClasspaths {
    * directories: without the implicit work directory and the library roots
    * {@link #sourceDirectories} adds. Call in a read action.
    */
-  @NotNull
-  public static List<VirtualFile> declaredDirectories(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static List<VirtualFile> declaredDirectories(Project project, HaxeBuildFile buildFile) {
     VirtualFile anchor = HaxeBuildWorkDirectories.anchor(project, buildFile.file());
     if (anchor == null) return List.of();
     List<String> classpaths = HaxeBuildSections.inspectSelected(project, buildFile).classpaths();
     return resolvedDirectories(anchor, classpaths);
   }
 
-  @NotNull
-  static List<VirtualFile> resolvedDirectories(@NotNull VirtualFile anchor, @NotNull List<String> classpaths) {
+  static List<VirtualFile> resolvedDirectories(VirtualFile anchor, List<String> classpaths) {
     List<VirtualFile> directories = new ArrayList<>();
     for (String classpath : classpaths) {
       VirtualFile resolved = resolveClasspathEntry(anchor, classpath);
@@ -120,7 +114,7 @@ public final class HaxeBuildClasspaths {
     return directories;
   }
 
-  private static void collectManagedLibraryRoots(@NotNull Module module, @NotNull List<String> directories) {
+  private static void collectManagedLibraryRoots(Module module, List<String> directories) {
     OrderEnumerator.orderEntries(module).forEachLibrary(library -> {
       String name = library.getName();
       if (name == null || !name.startsWith(HaxeLibrarySync.MANAGED_PREFIX)) {

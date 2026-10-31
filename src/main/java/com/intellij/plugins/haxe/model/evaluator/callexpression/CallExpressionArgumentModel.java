@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.model.evaluator.callexpression;
 
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.Getter;
 
 @Getter

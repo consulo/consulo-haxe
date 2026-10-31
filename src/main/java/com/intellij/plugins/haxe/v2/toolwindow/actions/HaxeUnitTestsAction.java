@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfigurations;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ModuleNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ProjectNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.TestRunNode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Tree context menu: runs or debugs the selection's unit tests - directly on the
@@ -26,7 +25,7 @@ public final class HaxeUnitTestsAction extends DumbAwareAction {
   private final HaxeToolWindowPanel panel;
   private final boolean debug;
 
-  public HaxeUnitTestsAction(@NotNull HaxeToolWindowPanel panel, boolean debug) {
+  public HaxeUnitTestsAction(HaxeToolWindowPanel panel, boolean debug) {
     super(HaxeBundle.message(debug ? "haxe.toolwindow.node.debug.unit.tests" : "haxe.toolwindow.node.run.unit.tests"),
           null,
           debug ? AllIcons.Actions.StartDebugger : AllIcons.RunConfigurations.TestState.Run);
@@ -35,7 +34,7 @@ public final class HaxeUnitTestsAction extends DumbAwareAction {
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     if (project == null) return;
     String buildFilePath = panel.resolveTestsPath(panel.getSelectedUserObject());
@@ -49,7 +48,7 @@ public final class HaxeUnitTestsAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     Project project = e.getProject();
     Object selection = panel.getSelectedUserObject();
     boolean relevant = selection instanceof TestRunNode || selection instanceof ModuleNode || selection instanceof ProjectNode;
@@ -67,7 +66,7 @@ public final class HaxeUnitTestsAction extends DumbAwareAction {
 
   /** Why the action cannot run: no tests file, or (Debug) a target without a debug lane; null when it can. */
   @Nullable
-  private String disabledHint(@NotNull Project project, @Nullable String buildFilePath) {
+  private String disabledHint(Project project, @Nullable String buildFilePath) {
     if (buildFilePath == null) return HaxeBundle.message("haxe.toolwindow.run.unit.tests.no.tests.file");
     if (debug && !HaxeTestRunConfigurations.isDebugSupported(project, buildFilePath)) {
       return HaxeBundle.message("haxe.test.debug.unsupported.target");
@@ -76,7 +75,7 @@ public final class HaxeUnitTestsAction extends DumbAwareAction {
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.highlighting.HighlightErrorFilter;
-import com.intellij.psi.PsiErrorElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.HighlightErrorFilter;
+import consulo.language.psi.PsiErrorElement;
+import consulo.language.psi.PsiFile;
 
 /**
  * Generated-code previews show no parse errors: the compiler's dump printer
@@ -14,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 public final class HaxeGeneratedPreviewErrorFilter extends HighlightErrorFilter {
 
   @Override
-  public boolean shouldHighlightErrorElement(@NotNull PsiErrorElement element) {
+  public boolean shouldHighlightErrorElement(PsiErrorElement element) {
     PsiFile file = element.getContainingFile();
     return file == null || !HaxeGeneratedCodePreview.isPreview(file.getVirtualFile());
   }

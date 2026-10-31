@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.model.evaluator.callexpression;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
-import com.intellij.openapi.util.TextRange;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
@@ -11,10 +11,9 @@ import com.intellij.plugins.haxe.model.evaluator.assign.HaxeAssignEvaluation;
 import com.intellij.plugins.haxe.model.evaluator.assign.HaxeTypeCompatible;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.Setter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,14 +35,11 @@ public class HaxeCallExpressionContext {
 
     private record RecursionKey(PsiElement argumentContext, PsiElement parameterContext){}
 
-    @NotNull
     final List<CallExpressionArgumentModel> arguments;
-    @NotNull
     final List<CallExpressionParameterModel> parameters;
     @Nullable
     final ResultHolder returnType;
 
-    @NotNull
     final HaxeGenericResolver callExpressionScopeResolver;
     final HaxeGenericResolver methodResolver;
 
@@ -81,8 +77,8 @@ public class HaxeCallExpressionContext {
      * @param callExpressionScopeResolver should contain typeParameters from the callExpression surroundings
      * @param methodResolver should contain typeParameters for the method/function being called (if any)
      */
-    public HaxeCallExpressionContext(@NotNull List<CallExpressionArgumentModel> argumentList,
-                                     @NotNull List<CallExpressionParameterModel> parameterList,
+    public HaxeCallExpressionContext(List<CallExpressionArgumentModel> argumentList,
+                                     List<CallExpressionParameterModel> parameterList,
                                      @Nullable ResultHolder returnType,
                                      @Nullable HaxeGenericResolver callExpressionScopeResolver,
                                      @Nullable HaxeGenericResolver methodResolver
@@ -94,13 +90,11 @@ public class HaxeCallExpressionContext {
         this.callExpressionScopeResolver = callExpressionScopeResolver != null ? callExpressionScopeResolver : new HaxeGenericResolver();
     }
 
-    @NotNull
     public HaxeCallExpressionEvaluation evaluate() {
         return evaluate(false, null);
     }
 
-    @NotNull
-    public HaxeCallExpressionEvaluation evaluateWithAnnotationData(@NotNull PsiElement callExpression) {
+    public HaxeCallExpressionEvaluation evaluateWithAnnotationData(PsiElement callExpression) {
         return evaluate(true, callExpression);
     }
 
@@ -111,7 +105,6 @@ public class HaxeCallExpressionContext {
      *                         default is  false as its unnecessary overhead for most evaluations
      * @param sourceExpression the CallExpression or NewExpression  is required for correct error ranges
      */
-    @NotNull
     private HaxeCallExpressionEvaluation evaluate(boolean trackErrors, PsiElement sourceExpression) {
         HaxeCallExpressionEvaluation evaluation = new HaxeCallExpressionEvaluation();
         this.sourceExpression = sourceExpression;
@@ -400,7 +393,7 @@ public class HaxeCallExpressionContext {
         }
     }
 
-    private static @NotNull HaxeGenericResolver getCallieResolver(SpecificTypeReference resolvedCallie) {
+    private static HaxeGenericResolver getCallieResolver(SpecificTypeReference resolvedCallie) {
         return Optional.ofNullable(resolvedCallie)
                 .filter(s -> s instanceof SpecificHaxeClassReference)
                 .map(SpecificHaxeClassReference.class::cast)
@@ -446,8 +439,8 @@ public class HaxeCallExpressionContext {
                 if(argumentType instanceof  SpecificHaxeClassReference argumentClassReference) {
                     SpecificHaxeClassReference downCastedType = argumentClassReference.tryCastToClass(parameterClassReference, true);
                     if (downCastedType != null) {
-                        @NotNull ResultHolder[] parameterSpecifics = parameterClassReference.getSpecifics();
-                        @NotNull ResultHolder[] argumentSpecifics = downCastedType.getSpecifics();
+                        ResultHolder[] parameterSpecifics = parameterClassReference.getSpecifics();
+                        ResultHolder[] argumentSpecifics = downCastedType.getSpecifics();
                         int argumentsToCheck = Math.min(argumentSpecifics.length, parameterSpecifics.length);
                         for (int i = 0; i < argumentsToCheck; i++) {
                             ResultHolder parameterSpecific = tryUnwrapNull(parameterSpecifics[i]);
@@ -469,8 +462,8 @@ public class HaxeCallExpressionContext {
                         // we dont give it new generics here, we just make sure that it matches arguments type
                         SpecificHaxeClassReference upCastedType = parameterClassReference.tryCastToClass(argumentClassReference);
                         if (upCastedType != null) {
-                            @NotNull ResultHolder[] parameterSpecifics = upCastedType.getSpecifics();
-                            @NotNull ResultHolder[] argumentSpecifics = argumentClassReference.getGenericResolver().getSpecifics();
+                            ResultHolder[] parameterSpecifics = upCastedType.getSpecifics();
+                            ResultHolder[] argumentSpecifics = argumentClassReference.getGenericResolver().getSpecifics();
                             int argumentsToCheck = Math.min(argumentSpecifics.length, parameterSpecifics.length);
                             for (int i = 0; i < argumentsToCheck; i++) {
                                 ResultHolder parameterSpecific = parameterSpecifics[i];
@@ -529,7 +522,7 @@ public class HaxeCallExpressionContext {
         return holder;
     }
 
-    private static @NotNull SpecificTypeReference tryResolve(HaxeGenericResolver callExpressionResolver, SpecificTypeReference type, @Nullable SpecificTypeReference hint) {
+    private static SpecificTypeReference tryResolve(HaxeGenericResolver callExpressionResolver, SpecificTypeReference type, @Nullable SpecificTypeReference hint) {
 
         ResultHolder resolvedParameterType = callExpressionResolver.resolve(type);
         if (resolvedParameterType != null && !resolvedParameterType.isUnknown()) {
@@ -554,9 +547,9 @@ public class HaxeCallExpressionContext {
             if (hint instanceof SpecificHaxeClassReference hintClass) {
                 SpecificHaxeClassReference castedHint = hintClass.tryCastToClass(currentClass);
                 if (castedHint != null) {
-                    @NotNull ResultHolder[] currentSpecifics = currentClass.getSpecifics();
-                    @NotNull ResultHolder[] hintSpecifics = castedHint.getSpecifics();
-                    @NotNull ResultHolder[] newSpecifics = new ResultHolder[currentSpecifics.length];
+                    ResultHolder[] currentSpecifics = currentClass.getSpecifics();
+                    ResultHolder[] hintSpecifics = castedHint.getSpecifics();
+                    ResultHolder[] newSpecifics = new ResultHolder[currentSpecifics.length];
                     for (int i = 0; i < currentSpecifics.length; i++) {
                         ResultHolder currentSpecific = currentSpecifics[i];
                         // TODO should probably traverse types instead of  substituting when containsTypeParameters is true
@@ -675,7 +668,7 @@ public class HaxeCallExpressionContext {
                 }
             }
         } else if (sourceExpression instanceof HaxeNewExpression newExpression) {
-            @NotNull PsiElement[] children = newExpression.getChildren();
+            PsiElement[] children = newExpression.getChildren();
             if (children.length > 0) {
                 PsiElement first = UsefulPsiTreeUtil.getNextSiblingSkipWhiteSpacesAndComments(children[0]);
                 if (first != null) {

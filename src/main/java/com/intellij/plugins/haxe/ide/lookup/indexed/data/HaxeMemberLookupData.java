@@ -3,7 +3,6 @@ package com.intellij.plugins.haxe.ide.lookup.indexed.data;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.model.*;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.util.*;
@@ -22,7 +21,7 @@ public class HaxeMemberLookupData {
     public final String name;
     public final Icon icon;
 
-    public HaxeMemberLookupData(@NotNull HaxeBaseMemberModel model) {
+    public HaxeMemberLookupData(HaxeBaseMemberModel model) {
         this.qualifiedInfo = model.getQualifiedInfo();
         this.name = model.getName();
         this.type = model.getNamedComponentPsi().getComponentType();
@@ -30,7 +29,7 @@ public class HaxeMemberLookupData {
         this.model = model;
     }
 
-    public HaxeMemberLookupData(@NotNull HaxeComponentIndexData indexData, @NotNull Supplier<HaxeMemberModel> supplier) {
+    public HaxeMemberLookupData(HaxeComponentIndexData indexData, Supplier<HaxeMemberModel> supplier) {
         this.qualifiedInfo = indexData.getFqn();
         this.name = indexData.getName();
         this.type = indexData.getType();

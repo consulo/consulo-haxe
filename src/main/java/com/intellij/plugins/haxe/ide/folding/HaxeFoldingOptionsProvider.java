@@ -17,7 +17,7 @@
 package com.intellij.plugins.haxe.ide.folding;
 
 import com.intellij.application.options.editor.CodeFoldingOptionsProvider;
-import com.intellij.openapi.options.BeanConfigurable;
+import consulo.configurable.BeanConfigurable;
 import com.intellij.plugins.haxe.HaxeBundle;
 
 public class HaxeFoldingOptionsProvider extends BeanConfigurable<HaxeFoldingSettings> implements CodeFoldingOptionsProvider {

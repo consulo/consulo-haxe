@@ -4,7 +4,6 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -14,7 +13,7 @@ import java.util.List;
  */
 public class HaxeIntroduceMethodForCallableIntention extends HaxeIntroduceMethodIntentionBase<HaxeReferenceExpression> {
 
-  public HaxeIntroduceMethodForCallableIntention(@NotNull HaxeReferenceExpression referenceExpression, @NotNull HaxeClass targetClass) {
+  public HaxeIntroduceMethodForCallableIntention(HaxeReferenceExpression referenceExpression, HaxeClass targetClass) {
     super(referenceExpression, referenceExpression.getText(), targetClass);
   }
 

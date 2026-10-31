@@ -9,14 +9,13 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFieldStub;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeModuleStub;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.stubs.StubInputStream;
-import com.intellij.psi.stubs.StubOutputStream;
-import com.intellij.psi.stubs.StubSerializer;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
+import consulo.language.ast.IElementType;
+import consulo.index.io.StringRef;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
@@ -25,17 +24,17 @@ public class HaxeFieldStubSerializer implements StubSerializer<HaxeFieldStub> {
 
   private final IElementType myElementType;
 
-  public HaxeFieldStubSerializer(@NotNull IElementType elementType) {
+  public HaxeFieldStubSerializer(IElementType elementType) {
     myElementType = elementType;
   }
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return "haxe.field." + myElementType;
   }
 
   @Override
-  public void serialize(@NotNull HaxeFieldStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+  public void serialize(HaxeFieldStub stub, StubOutputStream dataStream) throws IOException {
     dataStream.writeName(stub.getName());
     dataStream.writeVarInt(stub.getKeywordFlags());
     dataStream.writeVarInt(stub.getMetaFlags());
@@ -43,9 +42,8 @@ public class HaxeFieldStubSerializer implements StubSerializer<HaxeFieldStub> {
     dataStream.writeName(stub.getSetter());
   }
 
-  @NotNull
   @Override
-  public HaxeFieldStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+  public HaxeFieldStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
     StringRef nameRef   = dataStream.readName();
     int flags           = dataStream.readVarInt();
     int metaFlags       = dataStream.readVarInt();
@@ -58,7 +56,7 @@ public class HaxeFieldStubSerializer implements StubSerializer<HaxeFieldStub> {
   }
 
   @Override
-  public void indexStub(@NotNull HaxeFieldStub stub, @NotNull IndexSink sink) {
+  public void indexStub(HaxeFieldStub stub, IndexSink sink) {
 
     if (HaxeIndexUtil.fileBelongToPlatformSpecificStd(stub)) {
      return;
@@ -77,7 +75,7 @@ public class HaxeFieldStubSerializer implements StubSerializer<HaxeFieldStub> {
     }
   }
 
-  private static void addToFqn(@NotNull IndexSink sink, @NonNull HaxeFieldStub stub) {
+  private static void addToFqn(IndexSink sink, @NonNull HaxeFieldStub stub) {
     HaxeBaseMemberModel model = stub.getPsi().getModel();
     if(model != null) {
       FullyQualifiedInfo qualifiedInfo = model.getQualifiedInfo();

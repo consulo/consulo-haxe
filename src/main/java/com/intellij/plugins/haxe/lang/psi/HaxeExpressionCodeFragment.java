@@ -17,8 +17,8 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiCodeFragment;
-import com.intellij.psi.impl.PsiFileEx;
+import consulo.language.psi.PsiCodeFragment;
+import consulo.language.psi.PsiFileEx;
 
 import java.util.Set;
 

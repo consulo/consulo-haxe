@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 public class HaxeCodeFragmentUtil {
 

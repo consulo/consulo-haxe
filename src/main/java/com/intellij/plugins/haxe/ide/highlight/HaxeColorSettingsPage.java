@@ -18,15 +18,13 @@
  */
 package com.intellij.plugins.haxe.ide.highlight;
 
-import com.intellij.openapi.editor.colors.TextAttributesKey;
-import com.intellij.openapi.fileTypes.SyntaxHighlighter;
-import com.intellij.openapi.options.colors.AttributesDescriptor;
-import com.intellij.openapi.options.colors.ColorDescriptor;
-import com.intellij.openapi.options.colors.ColorSettingsPage;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.language.editor.highlight.SyntaxHighlighter;
+import consulo.colorScheme.setting.AttributesDescriptor;
+import consulo.colorScheme.setting.ColorDescriptor;
+import consulo.language.editor.colorScheme.setting.ColorSettingsPage;
 import com.intellij.plugins.haxe.HaxeBundle;
 import org.intellij.lang.annotations.Language;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.util.HashMap;
@@ -83,7 +81,7 @@ public class HaxeColorSettingsPage implements ColorSettingsPage {
     new AttributesDescriptor(HaxeBundle.message("haxe.color.settings.description.markup.attribute.name"), INLINE_XML_ATTRIBUTE_NAME),
   };
 
-  @NonNls private static final Map<String, TextAttributesKey> ourTags = new HashMap<String, TextAttributesKey>();
+  private static final Map<String, TextAttributesKey> ourTags = new HashMap<String, TextAttributesKey>();
 
   /* These strings define what token will be highlighted and selected when the code
      screen is focused/clicked upon in the settings dialog.
@@ -115,7 +113,6 @@ public class HaxeColorSettingsPage implements ColorSettingsPage {
     ourTags.put("xml.attribute.name", INLINE_XML_ATTRIBUTE_NAME);
   }
 
-  @NotNull
   @Override
   public String getDisplayName() {
     return HaxeBundle.message("haxe.title");
@@ -126,13 +123,11 @@ public class HaxeColorSettingsPage implements ColorSettingsPage {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 
-  @NotNull
   @Override
   public ColorDescriptor[] getColorDescriptors() {
     return ColorDescriptor.EMPTY_ARRAY;
   }
 
-  @NotNull
   @Override
   public SyntaxHighlighter getHighlighter() {
     return new HaxeSyntaxHighlighter(null);
@@ -143,13 +138,11 @@ public class HaxeColorSettingsPage implements ColorSettingsPage {
     return ourTags;
   }
 
-  @NotNull
   @Override
   public AttributesDescriptor[] getAttributeDescriptors() {
     return ATTRS;
   }
 
-  @NotNull
   @Override
   @Language("haxe")
   public String getDemoText() {

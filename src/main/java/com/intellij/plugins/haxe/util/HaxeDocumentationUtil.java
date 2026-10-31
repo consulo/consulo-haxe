@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.util;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,8 +15,7 @@ import java.util.stream.Collectors;
 public class HaxeDocumentationUtil {
 
 
-  @NotNull
-  public static String unwrapCommentDelimiters(@NotNull String text) {
+  public static String unwrapCommentDelimiters(String text) {
     if (text.startsWith("/**")) text = text.substring("/**".length());
     if (text.startsWith("/*")) text = text.substring("/*".length());
     if (text.startsWith("//")) text = text.substring("//".length());
@@ -35,8 +33,7 @@ public class HaxeDocumentationUtil {
    * {@code *} per line removed, and a blank line between two indented lines
    * kept at their depth so it does not open a code block.
    */
-  @NotNull
-  public static String stripForRendering(@NotNull String docBody) {
+  public static String stripForRendering(String docBody) {
     String trimmed = removeExcessLines(docBody);
     String stripped = stripIndents(trimmed, docIsJavadocStyle(trimmed));
     return tryFixIndents(stripped);
@@ -90,15 +87,14 @@ public class HaxeDocumentationUtil {
   }
 
   /** The line's leading run of spaces, tabs and carriage returns. */
-  @NotNull
-  public static String leadingWhitespace(@NotNull String line) {
+  public static String leadingWhitespace(String line) {
     int i = 0;
     while (i < line.length() && (line.charAt(i) == ' ' || line.charAt(i) == '\t' || line.charAt(i) == '\r')) i++;
     return line.substring(0, i);
   }
 
   /** Blank lines strip entirely; other lines drop the common prefix when they carry it. */
-  private static String stripPrefix(@NotNull String line, @Nullable String prefix) {
+  private static String stripPrefix(String line, @Nullable String prefix) {
     if (line.isBlank()) return "";
     if (prefix != null && line.startsWith(prefix)) return line.substring(prefix.length());
     return line;

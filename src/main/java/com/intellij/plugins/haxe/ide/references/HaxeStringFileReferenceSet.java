@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.references;
 
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.util.SystemInfo;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiFileSystemItem;
-import com.intellij.psi.impl.source.resolve.reference.impl.providers.FileReferenceSet;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiFileSystemItem;
+import consulo.language.psi.path.FileReferenceSet;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -25,7 +24,7 @@ import java.util.List;
  */
 class HaxeStringFileReferenceSet extends FileReferenceSet {
 
-  HaxeStringFileReferenceSet(@NotNull String path, @NotNull HaxeStringLiteralExpression literal, int startInElement) {
+  HaxeStringFileReferenceSet(String path, HaxeStringLiteralExpression literal, int startInElement) {
     super(path, literal, startInElement, null, SystemInfo.isFileSystemCaseSensitive, false, null);
   }
 
@@ -35,7 +34,7 @@ class HaxeStringFileReferenceSet extends FileReferenceSet {
   }
 
   @Override
-  public @NotNull Collection<PsiFileSystemItem> computeDefaultContexts() {
+  public Collection<PsiFileSystemItem> computeDefaultContexts() {
     List<PsiFileSystemItem> contexts = new ArrayList<>(2);
     PsiFile file = getElement().getContainingFile().getOriginalFile();
     PsiDirectory containingDir = file.getParent();

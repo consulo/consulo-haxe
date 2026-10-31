@@ -19,20 +19,19 @@ package com.intellij.plugins.haxe.ide.completion;
 
 import com.google.common.collect.Sets;
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.patterns.PlatformPatterns;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkUtil;
 import com.intellij.plugins.haxe.ide.lookup.HaxeMemberLookupElement;
 import com.intellij.plugins.haxe.ide.lookup.HaxePsiLookupElement;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.ProcessingContext;
 
 import java.util.*;
 
@@ -50,9 +49,9 @@ public class HaxeControllingCompletionContributor extends CompletionContributor 
              .withSuperParent(2, HaxeReferenceExpression.class),
            new CompletionProvider<CompletionParameters>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
+             protected void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+                                           CompletionResultSet result) {
                LinkedHashSet<CompletionResult> unfilteredCompletions = result.runRemainingContributors(parameters, true);
                // TODO, we only need to filter duplicates from compiler result, might want to  drop this eventually and do  only one or the other
                filterDuplicates(parameters, unfilteredCompletions);
@@ -62,7 +61,7 @@ public class HaxeControllingCompletionContributor extends CompletionContributor 
            });
   }
 
-  private static Set<CompletionResult> filterDuplicates(@NotNull CompletionParameters parameters,
+  private static Set<CompletionResult> filterDuplicates(CompletionParameters parameters,
                                                         Set<CompletionResult> unfilteredCompletions) {
 
     if (null == unfilteredCompletions || unfilteredCompletions.size() <= 1) {

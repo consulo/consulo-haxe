@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.completion.InsertionContext;
+import consulo.language.editor.completion.lookup.InsertionContext;
 import com.intellij.codeInsight.completion.JavaCompletionUtil;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
-import com.intellij.navigation.ItemPresentation;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
+import consulo.navigation.ItemPresentation;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.type.*;
 import icons.HaxeIcons;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -30,8 +29,7 @@ public class HaxeMacroLookupElement extends LookupElement implements HaxeLookupE
   private boolean bold = false;
   private Icon icon = null;
 
-  @NotNull
-  public static HaxeMacroLookupElement create(@NotNull HaxeComponentName componentName, HaxeGenericResolver resolver) {
+  public static HaxeMacroLookupElement create(HaxeComponentName componentName, HaxeGenericResolver resolver) {
     HaxeBaseMemberModel model = HaxeBaseMemberModel.fromPsi(componentName);
     if (model instanceof HaxeMethodModel) {
       return new HaxeMacroLookupElement(componentName, resolver, model, true);
@@ -51,7 +49,6 @@ public class HaxeMacroLookupElement extends LookupElement implements HaxeLookupE
     calculatePresentation();
   }
 
-  @NotNull
   @Override
   public String getLookupString() {
     return "$" +myComponentName.getIdentifier().getText();
@@ -135,7 +132,7 @@ public class HaxeMacroLookupElement extends LookupElement implements HaxeLookupE
   }
 
   @Override
-  public void handleInsert(@NotNull InsertionContext context) {
+  public void handleInsert(InsertionContext context) {
     HaxeBaseMemberModel memberModel = HaxeBaseMemberModel.fromPsi(myComponentName);
     boolean hasParams = false;
     boolean isMethod = false;
@@ -154,7 +151,6 @@ public class HaxeMacroLookupElement extends LookupElement implements HaxeLookupE
   }
 
 
-  @NotNull
   @Override
   public Object getObject() {
     return myComponentName;

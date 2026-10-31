@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.inspections.hierarchy;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.fileEditor.FileEditorManager;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.fileEditor.FileEditorManager;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.generation.OverrideImplementMethodFix;
@@ -17,7 +16,7 @@ import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolverUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import org.apache.commons.lang3.StringUtils;
 import java.util.*;
 import static com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil.hasMacroForCodeGeneration;
@@ -33,7 +32,7 @@ public class HaxeInterfaceMethodSignatureInspection extends HaxeInspection {
   private static final String ACCESSOR_DYNAMIC = HaxeAccessorType.DYNAMIC.text;
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeClass.class, HaxeInterfaceMethodSignatureInspection::checkInterfaceMethodSignatures);
   }
 

@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.module.Module;
+import consulo.disposer.Disposable;
+import consulo.module.Module;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ModuleRootManager;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ModuleRootManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.openapi.util.Disposer;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.virtualFileSystem.VirtualFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,11 +36,11 @@ public class HaxelibCacheManager implements Disposable {
     return instances.values();
   }
 
-  public static HaxelibCacheManager getInstance(@NotNull Module module) {
+  public static HaxelibCacheManager getInstance(Module module) {
     return instances.computeIfAbsent(module, HaxelibCacheManager::new);
   }
 
-  public static void removeInstance(@NotNull Module module) {
+  public static void removeInstance(Module module) {
     instances.remove(module);
   }
 
@@ -90,7 +89,6 @@ public class HaxelibCacheManager implements Disposable {
   }
 
   /** The installed index behind {@link #getInstalledLibraries} — selected versions included. */
-  @NotNull
   public HaxelibInstalledIndex getInstalledIndex() {
     getInstalledLibraries();
     return installedIndex;
@@ -109,7 +107,7 @@ public class HaxelibCacheManager implements Disposable {
    * (failures are NOT cached — the next ask retries).
    */
   @Nullable
-  public HaxelibLibraryInfo getLibraryInfo(@NotNull String name) {
+  public HaxelibLibraryInfo getLibraryInfo(String name) {
     HaxelibLibraryInfo cached = libraryInfos.get(name);
     if (cached != null) return cached;
     HaxelibLibraryInfo fetched = fetchLibraryInfo(name);
@@ -121,12 +119,12 @@ public class HaxelibCacheManager implements Disposable {
 
   /** The cached metadata only — null means "not fetched yet", never triggers a fetch. */
   @Nullable
-  public HaxelibLibraryInfo getCachedLibraryInfo(@NotNull String name) {
+  public HaxelibLibraryInfo getCachedLibraryInfo(String name) {
     return libraryInfos.get(name);
   }
 
   /** Drops one library's cached metadata; the next {@link #getLibraryInfo} refetches. */
-  public void refreshLibraryInfo(@NotNull String name) {
+  public void refreshLibraryInfo(String name) {
     libraryInfos.remove(name);
   }
 
@@ -151,7 +149,7 @@ public class HaxelibCacheManager implements Disposable {
   }
 
   @Nullable
-  private HaxelibLibraryInfo fetchLibraryInfo(@NotNull String name) {
+  private HaxelibLibraryInfo fetchLibraryInfo(String name) {
     SdkContext context = sdkContext();
     if (context == null) {
       log.warn("Unable to fetch library info, invalid SDK paths");
@@ -161,7 +159,7 @@ public class HaxelibCacheManager implements Disposable {
       HaxelibCommandUtils.issueHaxelibCommand(context.sdk(), context.moduleDir(), "info", name));
   }
 
-  private record SdkContext(@NotNull Sdk sdk, @Nullable VirtualFile moduleDir) {
+  private record SdkContext(Sdk sdk, @Nullable VirtualFile moduleDir) {
   }
 
   /**
@@ -192,7 +190,6 @@ public class HaxelibCacheManager implements Disposable {
   }
 
   /** The library's release versions; empty when the info fetch failed. */
-  @NotNull
   private static Set<String> releaseVersions(@Nullable HaxelibLibraryInfo info) {
     if (info == null) return Set.of();
     return info.releases().stream()

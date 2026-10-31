@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.project.Project;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiModificationTracker;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiModificationTracker;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -72,7 +71,7 @@ public final class HaxeModuleVariants {
    * be a target name (see {@link #isTargetName}), so {@code "Foo.Bar"} is not
    * read as module {@code Foo} with a variant {@code Bar}.
    */
-  public static String variantOf(@NotNull String moduleFileName) {
+  public static String variantOf(String moduleFileName) {
     int dot = moduleFileName.lastIndexOf('.');
     if (dot <= 0 || dot == moduleFileName.length() - 1) return null;
     String variant = moduleFileName.substring(dot + 1);
@@ -80,20 +79,18 @@ public final class HaxeModuleVariants {
   }
 
   @Nullable
-  public static String variantOf(@NotNull PsiFile file) {
+  public static String variantOf(PsiFile file) {
     return variantOf(FileUtil.getNameWithoutExtension(file.getName()));
   }
 
   /** The module name a file declares: {@code "String.go"} → {@code "String"}; a plain name unchanged. */
-  @NotNull
-  public static String moduleNameOf(@NotNull String moduleFileName) {
+  public static String moduleNameOf(String moduleFileName) {
     String variant = variantOf(moduleFileName);
     if (variant == null) return moduleFileName;
     return moduleFileName.substring(0, moduleFileName.length() - variant.length() - 1);
   }
 
-  @NotNull
-  public static String moduleNameOf(@NotNull PsiFile file) {
+  public static String moduleNameOf(PsiFile file) {
     return moduleNameOf(FileUtil.getNameWithoutExtension(file.getName()));
   }
 
@@ -104,7 +101,7 @@ public final class HaxeModuleVariants {
    * custom target must match it too, or its variant files would never be
    * picked up.
    */
-  public static boolean isTargetName(@NotNull String name) {
+  public static boolean isTargetName(String name) {
     if (name.isEmpty()) return false;
     char first = name.charAt(0);
     if (first != '_' && !(first >= 'a' && first <= 'z')) return false;
@@ -116,7 +113,7 @@ public final class HaxeModuleVariants {
 
   /** The problem with a {@code --custom-target} name, in the compiler's order of checks; null when it is accepted. */
   @Nullable
-  public static CustomTargetProblem customTargetProblem(@NotNull String name) {
+  public static CustomTargetProblem customTargetProblem(String name) {
     if (RESERVED_TARGET_NAMES.contains(name)) return CustomTargetProblem.RESERVED;
     if (name.length() > MAX_CUSTOM_TARGET_LENGTH) return CustomTargetProblem.TOO_LONG;
     if (!isTargetName(name)) return CustomTargetProblem.NOT_A_TARGET_NAME;
@@ -128,7 +125,7 @@ public final class HaxeModuleVariants {
   }
 
   /** Whether the variant is the project's active platform — its file then IS the base module. */
-  public static boolean isActive(@NotNull String variant, @NotNull Project project) {
+  public static boolean isActive(String variant, Project project) {
     return activeVariants(project).contains(variant);
   }
 
@@ -141,8 +138,7 @@ public final class HaxeModuleVariants {
    * so the modification-count dependency drops this together with every
    * resolve result built on it.
    */
-  @NotNull
-  public static Set<String> activeVariants(@NotNull Project project) {
+  public static Set<String> activeVariants(Project project) {
     // TODO: the active build's defines answer for every requester; a per-file answer needs the requesting file's resolve context
     return CachedValuesManager.getManager(project).getCachedValue(project, () -> {
       Map<String, String> defines = HaxeConditionalExpression.projectDefinitions(project);

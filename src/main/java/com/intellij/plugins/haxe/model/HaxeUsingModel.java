@@ -23,12 +23,11 @@ import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiModificationTracker;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiModificationTracker;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -38,11 +37,11 @@ import java.util.stream.Stream;
 
 public class HaxeUsingModel extends HaxeImportableModel {
 
-  public HaxeUsingModel(@NotNull HaxeUsingStatement usingStatement) {
+  public HaxeUsingModel(HaxeUsingStatement usingStatement) {
     super(usingStatement);
   }
 
-  protected HaxeUsingModel(@NotNull PsiElement basePsi) {
+  protected HaxeUsingModel(PsiElement basePsi) {
     super(basePsi);
   }
 
@@ -91,15 +90,13 @@ public class HaxeUsingModel extends HaxeImportableModel {
     return result.isEmpty() ? null : result.getFirst();
   }
 
-  @NotNull
-  public List<HaxeMethodModel> getExtensionMethods(@NotNull HaxeClass classApplyTo, PsiElement ref) {
+  public List<HaxeMethodModel> getExtensionMethods(HaxeClass classApplyTo, PsiElement ref) {
     HaxeClassModel model = HaxeClassModel.fromElement(classApplyTo);
     SpecificHaxeClassReference classReference = SpecificHaxeClassReference.withoutGenerics(model.createReference(ref));
     return getExtensionMethods(classReference, null);
   }
 
-  @NotNull
-  public List<HaxeMethodModel> getExtensionMethods(@NotNull SpecificTypeReference applyTo, @Nullable String name) {
+  public List<HaxeMethodModel> getExtensionMethods(SpecificTypeReference applyTo, @Nullable String name) {
     List<HaxeClassModel> classes = getClassModels();
     if (classes.isEmpty()) return Collections.emptyList();
 
@@ -160,13 +157,11 @@ public class HaxeUsingModel extends HaxeImportableModel {
    * PSI modification: extension lookup runs once per candidate member
    * resolution.
    */
-  @NotNull
   public List<HaxeClassModel> getClassModels() {
     return CachedValuesManager.getCachedValue(basePsi, () ->
       CachedValueProvider.Result.create(computeClassModels(), PsiModificationTracker.MODIFICATION_COUNT));
   }
 
-  @NotNull
   private List<HaxeClassModel> computeClassModels() {
     List<HaxeModel> result = HaxeProjectModel.fromElement(this.basePsi).resolve(getQualifiedInfo(), this.basePsi.getResolveScope());
     if (result == null || result.isEmpty()) return List.of();

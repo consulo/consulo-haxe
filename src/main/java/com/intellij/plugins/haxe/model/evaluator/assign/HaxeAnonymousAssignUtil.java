@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.model.evaluator.assign;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -19,9 +18,9 @@ public class HaxeAnonymousAssignUtil {
 
   private static RecursionGuard<PsiElement> containsMembersRecursionGuard = RecursionManager.createGuard("containsMembersRecursionGuard");
 
-  static boolean containsAllMembers(@NotNull SpecificHaxeClassReference to,
-                                    @NotNull SpecificHaxeClassReference from,
-                                    @NotNull HaxeAssignEvaluation context) {
+  static boolean containsAllMembers(SpecificHaxeClassReference to,
+                                    SpecificHaxeClassReference from,
+                                    HaxeAssignEvaluation context) {
     if (to.isTypeParameter() || from.isTypeParameter() ) return false; // unable to evaluate members when type is not resolved
 
     // if one of the types is a Class<T>  its was probably wrapped so we unwrap to T

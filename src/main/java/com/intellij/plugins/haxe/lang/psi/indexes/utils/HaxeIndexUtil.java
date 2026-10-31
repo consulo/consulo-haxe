@@ -19,18 +19,17 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.utils;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VfsUtilCore;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
 import com.intellij.plugins.haxe.model.HaxeProjectModel;
 import com.intellij.plugins.haxe.model.HaxeSourceRootModel;
 import com.intellij.plugins.haxe.util.HaxeDebugUtil;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.stubs.StubBase;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.stub.StubBase;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 
 
@@ -48,7 +47,7 @@ public class HaxeIndexUtil {
   }
 
 
-  public static boolean fileBelongToPlatformSpecificStd(@NotNull StubBase<?> stub) {
+  public static boolean fileBelongToPlatformSpecificStd(StubBase<?> stub) {
     PsiFile psiFile = stub.getContainingFileStub().getPsi();
     return fileBelongToPlatformSpecificStd(psiFile);
   }

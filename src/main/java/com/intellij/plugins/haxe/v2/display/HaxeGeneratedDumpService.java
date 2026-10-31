@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.PathManager;
+import consulo.ide.impl.idea.openapi.application.PathManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.project.Project;
+import consulo.application.util.SystemInfo;
+import consulo.util.lang.StringUtil;
+import consulo.util.io.FileUtil;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
@@ -13,10 +13,9 @@ import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
 import com.intellij.plugins.haxe.display.transport.DisplayResponse;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlArguments;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
-import com.intellij.psi.util.PsiModificationTracker;
+import consulo.language.psi.PsiModificationTracker;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -41,7 +40,7 @@ import java.util.stream.Stream;
 @CustomLog
 public final class HaxeGeneratedDumpService {
 
-  private record DumpState(long psiModCount, long sourcesStamp, @NotNull Path targetDumpDir) {
+  private record DumpState(long psiModCount, long sourcesStamp, Path targetDumpDir) {
   }
 
   /** What a dump build came to: the per-target dump directory, or the reason there is none, as shown to the user. */
@@ -49,14 +48,14 @@ public final class HaxeGeneratedDumpService {
   }
 
   /** The per-target dump directory, and the {@link HaxeSavedSourcesStamp} value its dump build started from. */
-  public record Dumped(@NotNull Path targetDumpDir, long sourcesStamp) implements Outcome {
+  public record Dumped(Path targetDumpDir, long sourcesStamp) implements Outcome {
   }
 
-  public record Failed(@NotNull String message) implements Outcome {
+  public record Failed(String message) implements Outcome {
   }
 
   /** A dump-ready argument list plus the target it compiles, which names the dump subdirectory. */
-  record DumpBuild(@NotNull List<String> args, @NotNull HaxeTarget target) {
+  record DumpBuild(List<String> args, HaxeTarget target) {
   }
 
   private static final int WINDOWS_MAX_PATH = 260;
@@ -66,12 +65,11 @@ public final class HaxeGeneratedDumpService {
   private final Project project;
   private final Map<String, DumpState> states = new ConcurrentHashMap<>();
 
-  public HaxeGeneratedDumpService(@NotNull Project project) {
+  public HaxeGeneratedDumpService(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeGeneratedDumpService getInstance(@NotNull Project project) {
+  public static HaxeGeneratedDumpService getInstance(Project project) {
     return project.getService(HaxeGeneratedDumpService.class);
   }
 
@@ -82,8 +80,7 @@ public final class HaxeGeneratedDumpService {
    * argument shape, failed compile). Blocking, so background threads only;
    * callers wrap this in a cancelable progress task.
    */
-  @NotNull
-  public synchronized Outcome ensureDumps(@NotNull HaxeCompilerDisplayService.DisplayContext context) {
+  public synchronized Outcome ensureDumps(HaxeCompilerDisplayService.DisplayContext context) {
     String contextKey = HaxeCompilerDisplayService.contextKey(context);
     long modCount = PsiModificationTracker.getInstance(project).getModificationCount();
     long sourcesStamp = HaxeSavedSourcesStamp.getInstance(project).get();
@@ -149,7 +146,7 @@ public final class HaxeGeneratedDumpService {
    * keeps whatever the compiler writes into it.
    */
   @Nullable
-  private static Path prepareHlScratchDir(@NotNull DumpBuild dumpBuild) {
+  private static Path prepareHlScratchDir(DumpBuild dumpBuild) {
     if (dumpBuild.target() != HaxeTarget.HL) return null;
     Path cwd = HxmlArguments.workDirectory(dumpBuild.args());
     if (cwd == null) return null;
@@ -182,7 +179,7 @@ public final class HaxeGeneratedDumpService {
    * miss falls back to scanning for a file named after the LAST segment.
    */
   @Nullable
-  public Path findModuleDump(@NotNull Path targetDumpDir, @NotNull String dotPath) {
+  public Path findModuleDump(Path targetDumpDir, String dotPath) {
     Path direct = targetDumpDir.resolve(dotPath.replace('.', '/') + ".dump");
     if (Files.isRegularFile(direct)) return direct;
 
@@ -202,8 +199,7 @@ public final class HaxeGeneratedDumpService {
    * package tree exceed the limit. If the temp directory gets cleaned, the
    * next navigation simply dumps again.
    */
-  @NotNull
-  private Path dumpRootFor(@NotNull String contextKey) {
+  private Path dumpRootFor(String contextKey) {
     String key = project.getLocationHash() + "|" + contextKey;
     String hash = Integer.toHexString(key.hashCode());
     Path systemRoot = PathManager.getSystemDir().resolve("haxe-dump").resolve(hash);
@@ -223,7 +219,7 @@ public final class HaxeGeneratedDumpService {
   /// TODO: `--next` sections get the dump defines appended only after
   ///  the last section; multi-build hxml dumps only that section's modules.
   @Nullable
-  static DumpBuild dumpArgs(@NotNull List<String> buildArgs, @NotNull Path dumpRoot) {
+  static DumpBuild dumpArgs(List<String> buildArgs, Path dumpRoot) {
     List<String> args = new ArrayList<>(buildArgs.size() + 8);
     HaxeTarget dumpTarget = null;
     String mainClass = null;
@@ -273,15 +269,13 @@ public final class HaxeGeneratedDumpService {
    * and keeps it for dead-code elimination instead: the same modules and
    * fields survive as in the real build, and nothing runs.
    */
-  @NotNull
-  private static List<String> entryPointArgs(@Nullable String mainClass, @NotNull HaxeTarget dumpTarget) {
+  private static List<String> entryPointArgs(@Nullable String mainClass, HaxeTarget dumpTarget) {
     if (mainClass == null) return List.of();
     if (dumpTarget != HaxeTarget.INTERP) return List.of("-main", mainClass);
     return List.of(mainClass, "--macro", "keep('" + mainClass + "')");
   }
 
-  @NotNull
-  private static String redirectedOutput(@NotNull Path dumpRoot, @NotNull HaxeTarget target) {
+  private static String redirectedOutput(Path dumpRoot, HaxeTarget target) {
     Path out = dumpRoot.resolve("out");
     if (target.isOutputToDirectory()) return out.toString();
     return out.resolve(target.getTargetFileNameWithExtension("dumpbuild")).toString();
@@ -295,7 +289,7 @@ public final class HaxeGeneratedDumpService {
    * never guessed.
    */
   @Nullable
-  static Path targetDumpDir(@NotNull Path dumpParent, @NotNull HaxeTarget target) {
+  static Path targetDumpDir(Path dumpParent, HaxeTarget target) {
     String directoryName = dumpDirectoryNameOf(target);
     Path direct = dumpParent.resolve(directoryName);
     if (Files.isDirectory(direct)) return direct;
@@ -311,8 +305,7 @@ public final class HaxeGeneratedDumpService {
   }
 
   /** The interpreter dumps under its platform name; every other target under its output directory name. */
-  @NotNull
-  private static String dumpDirectoryNameOf(@NotNull HaxeTarget target) {
+  private static String dumpDirectoryNameOf(HaxeTarget target) {
     return target == HaxeTarget.INTERP ? "eval" : target.getDefaultOutputSubdirectory();
   }
 

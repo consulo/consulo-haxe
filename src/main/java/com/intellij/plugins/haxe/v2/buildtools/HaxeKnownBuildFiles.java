@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import com.intellij.plugins.haxe.v2.buildtools.projectmodel.HaxeSourceRootsOffer;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.project.Project;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeActiveBuildFileStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildFilesStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -32,15 +31,13 @@ public final class HaxeKnownBuildFiles {
   }
 
   /** A module's known build files (detected + manual − hidden); none for a disposed module. Call inside a read action. */
-  @NotNull
-  public static List<HaxeBuildFile> forModule(@NotNull Project project, @NotNull Module module) {
+  public static List<HaxeBuildFile> forModule(Project project, Module module) {
     if (module.isDisposed()) return List.of();
     return mergeWithStore(project, module.getName(), HaxeBuildFileScanner.scan(module));
   }
 
   /** A container's known build files: a module's, or the project root's. Call inside a read action. */
-  @NotNull
-  public static List<HaxeBuildFile> forContainer(@NotNull Project project, @NotNull String containerId) {
+  public static List<HaxeBuildFile> forContainer(Project project, String containerId) {
     if (HaxeContainers.PROJECT_ROOT_CONTAINER.equals(containerId)) {
       return mergeWithStore(project, containerId, HaxeBuildFileScanner.scanProjectRoot(project));
     }
@@ -49,8 +46,7 @@ public final class HaxeKnownBuildFiles {
   }
 
   /** Every known build file in the project: all module containers plus the project root. Call inside a read action. */
-  @NotNull
-  public static List<HaxeBuildFile> all(@NotNull Project project) {
+  public static List<HaxeBuildFile> all(Project project) {
     Map<String, HaxeBuildFile> byPath = new LinkedHashMap<>();
     for (Module module : ModuleManager.getInstance(project).getModules()) {
       for (HaxeBuildFile buildFile : forModule(project, module)) {
@@ -72,17 +68,16 @@ public final class HaxeKnownBuildFiles {
    * action, and never from a per-candidate hot path.
    */
   @Nullable
-  public static String effectiveActivePath(@NotNull Project project) {
+  public static String effectiveActivePath(Project project) {
     return HaxeActiveBuildFileStore.getInstance(project).resolveActivePath(knownPaths(project));
   }
 
   /** Whether the path names a known build file of any container. Call inside a read action. */
-  public static boolean isKnown(@NotNull Project project, @NotNull String path) {
+  public static boolean isKnown(Project project, String path) {
     return knownPaths(project).contains(path);
   }
 
-  @NotNull
-  private static List<String> knownPaths(@NotNull Project project) {
+  private static List<String> knownPaths(Project project) {
     return all(project).stream().map(buildFile -> buildFile.file().getPath()).toList();
   }
 
@@ -92,9 +87,9 @@ public final class HaxeKnownBuildFiles {
    * build file can change the module's library set (it may even become the
    * implicit active file). {@code onFinished} runs when the sync completes.
    */
-  public static void registerBuildFile(@NotNull Project project,
-                                       @NotNull String containerId,
-                                       @NotNull VirtualFile file,
+  public static void registerBuildFile(Project project,
+                                       String containerId,
+                                       VirtualFile file,
                                        @Nullable Runnable onFinished) {
     HaxeBuildFilesStore.getInstance(project).addFile(containerId, file.getPath());
     HaxeSourceRootsOffer.offerFor(project, containerId, file);
@@ -102,10 +97,9 @@ public final class HaxeKnownBuildFiles {
   }
 
   /** Applies the manual-files store to a detected set: additions resolved and typed, hidden paths dropped. */
-  @NotNull
-  public static List<HaxeBuildFile> mergeWithStore(@NotNull Project project,
-                                                   @NotNull String containerId,
-                                                   @NotNull List<HaxeBuildFile> detected) {
+  public static List<HaxeBuildFile> mergeWithStore(Project project,
+                                                   String containerId,
+                                                   List<HaxeBuildFile> detected) {
     HaxeBuildFilesStore store = HaxeBuildFilesStore.getInstance(project);
     Map<String, HaxeBuildFile> byPath = new LinkedHashMap<>();
     for (HaxeBuildFile buildFile : detected) {

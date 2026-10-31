@@ -17,20 +17,19 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
 import com.intellij.openapi.roots.LibraryOrSdkOrderEntry;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.roots.OrderEntry;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.roots.ProjectRootManager;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiFileSystemItem;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.orderEntry.OrderEntry;
+import consulo.content.OrderRootType;
+import consulo.module.content.ProjectRootManager;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiFileSystemItem;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -57,7 +56,7 @@ public class PsiFileUtils {
   }
 
   @Nullable
-  static public PsiFileSystemItem findRoot(@NotNull PsiFileSystemItem file) {
+  static public PsiFileSystemItem findRoot(PsiFileSystemItem file) {
     //HaxelibModuleManager
     Project project = file.getProject();
     Module[] modules = ModuleManager.getInstance(project).getModules();

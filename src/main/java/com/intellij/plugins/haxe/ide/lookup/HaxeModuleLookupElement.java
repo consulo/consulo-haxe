@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import icons.HaxeIcons;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -21,7 +20,6 @@ public class HaxeModuleLookupElement extends LookupElement implements HaxeLookup
   private final String moduleName;
 
 
-  @NotNull
   public static List<HaxeModuleLookupElement>  convert(Collection<HaxeComponentIndexData> modules) {
     final List<HaxeModuleLookupElement> result = new ArrayList<>();
     for (HaxeComponentIndexData module : modules) {
@@ -44,11 +42,10 @@ public class HaxeModuleLookupElement extends LookupElement implements HaxeLookup
 
 
   @Override
-  public @NotNull String getLookupString() {
+  public String getLookupString() {
     return moduleName;
   }
 
-  @NotNull
   @Override
   public Object getObject() {
     return moduleName;

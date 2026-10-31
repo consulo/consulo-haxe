@@ -17,13 +17,13 @@ package com.intellij.plugins.haxe.ide.refactoring.memberPullUp;
 
 import com.intellij.codeInsight.AnnotationUtil;
 import com.intellij.codeInsight.ChangeContextUtil;
-import com.intellij.codeInsight.PsiEquivalenceUtil;
-import com.intellij.lang.Language;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Condition;
+import consulo.language.editor.PsiEquivalenceUtil;
+import consulo.language.Language;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import consulo.util.lang.function.Condition;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
@@ -32,26 +32,25 @@ import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.psi.*;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.search.LocalSearchScope;
-import com.intellij.psi.search.searches.ReferencesSearch;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.scope.LocalSearchScope;
+import consulo.language.psi.search.ReferencesSearch;
 import com.intellij.psi.util.InheritanceUtil;
 import com.intellij.psi.util.MethodSignatureUtil;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
 import com.intellij.psi.util.PsiUtil;
 import com.intellij.refactoring.memberPullUp.PullUpData;
 import com.intellij.refactoring.memberPullUp.PullUpHelper;
-import com.intellij.refactoring.util.DocCommentPolicy;
+import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
 import com.intellij.refactoring.util.RefactoringChangeUtil;
 import com.intellij.refactoring.util.RefactoringHierarchyUtil;
 import com.intellij.refactoring.util.RefactoringUtil;
 import com.intellij.refactoring.util.classMembers.ClassMemberReferencesVisitor;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.util.IncorrectOperationException;
 import com.intellij.util.VisibilityUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -351,8 +350,7 @@ public class HaxePullUpHelper implements PullUpHelper<MemberInfo> {
    * semicolon, without the body and without the {@code override} modifier,
    * which an interface method cannot carry.
    */
-  @NotNull
-  private static String prototypeOf(@NotNull HaxeMethodDeclaration method) {
+  private static String prototypeOf(HaxeMethodDeclaration method) {
     PsiElement signatureEnd = signatureEndOf(method);
     StringBuilder prototype = new StringBuilder();
     boolean afterOverride = false;
@@ -367,8 +365,7 @@ public class HaxePullUpHelper implements PullUpHelper<MemberInfo> {
   }
 
   /** The type tag, or the closing parenthesis of the parameter list when the method declares no return type. */
-  @NotNull
-  private static PsiElement signatureEndOf(@NotNull HaxeMethodDeclaration method) {
+  private static PsiElement signatureEndOf(HaxeMethodDeclaration method) {
     if (method.getTypeTag() != null) return method.getTypeTag();
     PsiElement parameters = method.getParameterList();
     if (parameters.getParent() != method) return parameters.getParent();

@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.runner.neko;
 
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.openapi.project.Project;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.HaxeRuntimeRunConfiguration;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A Neko application run configuration, run-only (neko has no debugger): a
@@ -20,7 +19,7 @@ public class NekoRunConfiguration extends HaxeRuntimeRunConfiguration {
   }
 
   @Override
-  protected @NotNull String runtimeName() {
+  protected String runtimeName() {
     return "neko";
   }
 
@@ -30,12 +29,12 @@ public class NekoRunConfiguration extends HaxeRuntimeRunConfiguration {
   }
 
   @Override
-  protected @NotNull String runtimeMissingMessage() {
+  protected String runtimeMissingMessage() {
     return HaxeDebuggerBundle.message("neko.runner.runtime.missing");
   }
 
   @Override
-  protected @NotNull String executableHint() {
+  protected String executableHint() {
     return HaxeDebuggerBundle.message("neko.runner.editor.executable.hint");
   }
 }

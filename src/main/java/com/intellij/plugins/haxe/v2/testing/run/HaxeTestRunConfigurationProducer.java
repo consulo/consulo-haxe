@@ -1,24 +1,23 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.actions.ConfigurationContext;
+import consulo.execution.action.ConfigurationContext;
 import com.intellij.execution.actions.LazyRunConfigurationProducer;
-import com.intellij.execution.configurations.ConfigurationFactory;
+import consulo.execution.configuration.ConfigurationFactory;
 import com.intellij.openapi.actionSystem.PlatformCoreDataKeys;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Ref;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.util.lang.ref.Ref;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestClasses;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestContext;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -41,21 +40,21 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
    * configuration's own suggestedName), set where the location carries a
    * name the stored state does not (a directory, a multi-suite file).
    */
-  private record Selection(@NotNull HaxeTestContext testContext,
-                           @NotNull List<String> testClasses,
+  private record Selection(HaxeTestContext testContext,
+                           List<String> testClasses,
                            @Nullable String testMethod,
                            @Nullable String name) {
   }
 
   @Override
-  public @NotNull ConfigurationFactory getConfigurationFactory() {
+  public ConfigurationFactory getConfigurationFactory() {
     return HaxeTestRunConfigurationType.getInstance().getFactory();
   }
 
   @Override
-  protected boolean setupConfigurationFromContext(@NotNull HaxeTestRunConfiguration configuration,
-                                                  @NotNull ConfigurationContext context,
-                                                  @NotNull Ref<PsiElement> sourceElement) {
+  protected boolean setupConfigurationFromContext(HaxeTestRunConfiguration configuration,
+                                                  ConfigurationContext context,
+                                                  Ref<PsiElement> sourceElement) {
     Selection selection = select(context);
     if (selection == null) return false;
     configuration.setBuildFilePath(selection.testContext().testsBuildPath());
@@ -77,7 +76,7 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
   }
 
   @Override
-  public boolean isConfigurationFromContext(@NotNull HaxeTestRunConfiguration configuration, @NotNull ConfigurationContext context) {
+  public boolean isConfigurationFromContext(HaxeTestRunConfiguration configuration, ConfigurationContext context) {
     Selection selection = select(context);
     return selection != null
            && configuration.getBuildFilePath().equals(selection.testContext().testsBuildPath())
@@ -86,7 +85,7 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
   }
 
   @Nullable
-  private static Selection select(@NotNull ConfigurationContext context) {
+  private static Selection select(ConfigurationContext context) {
     Project project = context.getProject();
     PsiElement[] selected = PlatformCoreDataKeys.PSI_ELEMENT_ARRAY.getData(context.getDataContext());
     if (selected != null && selected.length > 1) return selectMany(project, selected);
@@ -105,7 +104,7 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
   }
 
   @Nullable
-  private static Selection selectClass(@NotNull HaxeTestContext testContext, @NotNull HaxeClass haxeClass, @NotNull PsiElement location) {
+  private static Selection selectClass(HaxeTestContext testContext, HaxeClass haxeClass, PsiElement location) {
     String reference = HaxeTestClasses.templateReference(haxeClass);
     if (reference == null) return null;
     HaxeMethod method = PsiTreeUtil.getParentOfType(location, HaxeMethod.class, false);
@@ -119,7 +118,7 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
   }
 
   @Nullable
-  private static Selection selectFile(@NotNull HaxeTestContext testContext, @NotNull PsiFile file) {
+  private static Selection selectFile(HaxeTestContext testContext, PsiFile file) {
     List<String> suites = HaxeTestClasses.inFile(file, testContext.framework());
     if (suites.isEmpty()) return null;
     String name = suites.size() == 1 ? null : HaxeBundle.message("haxe.test.run.tests.in", file.getName());
@@ -127,7 +126,7 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
   }
 
   @Nullable
-  private static Selection selectDirectory(@NotNull Project project, @NotNull PsiDirectory directory) {
+  private static Selection selectDirectory(Project project, PsiDirectory directory) {
     VirtualFile virtualDirectory = directory.getVirtualFile();
     HaxeTestContext testContext = HaxeTestContext.owning(project, virtualDirectory);
     if (testContext == null) return null;
@@ -138,7 +137,7 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
 
   /** Several selected files/directories: every suite under any of them, all owned by the same tests build. */
   @Nullable
-  private static Selection selectMany(@NotNull Project project, @NotNull PsiElement[] selected) {
+  private static Selection selectMany(Project project, PsiElement[] selected) {
     HaxeTestContext testContext = null;
     Set<String> suites = new LinkedHashSet<>();
     for (PsiElement element : selected) {
@@ -156,7 +155,7 @@ public final class HaxeTestRunConfigurationProducer extends LazyRunConfiguration
   }
 
   @Nullable
-  private static Selection selectFileElement(@NotNull PsiElement element) {
+  private static Selection selectFileElement(PsiElement element) {
     if (!(element instanceof HaxeFile file)) return null;
     HaxeTestContext testContext = HaxeTestContext.forFile(file);
     return testContext == null ? null : selectFile(testContext, file);

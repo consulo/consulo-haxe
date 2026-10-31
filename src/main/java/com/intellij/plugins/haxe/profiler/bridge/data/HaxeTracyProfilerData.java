@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.data;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.project.Project;
+import consulo.disposer.Disposable;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeLiveCaptures;
 import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeCallChartTab;
 import com.intellij.plugins.haxe.profiler.hxt.HxtZoneStore;
@@ -11,8 +11,7 @@ import com.intellij.profiler.api.BaseCallStackElement;
 import com.intellij.profiler.api.CallTreeBuildingData;
 import com.intellij.profiler.api.MultipleCallTreesProfilerData;
 import com.intellij.profiler.model.ThreadInfo;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -42,13 +41,11 @@ public final class HaxeTracyProfilerData extends HaxeChartedProfilerData {
   }
 
   /** The capture's disk store; the gutter hints aggregate their line times from it. */
-  @NotNull
   public HxtZoneStore store() {
     return store;
   }
 
-  @NotNull
-  public static HaxeTracyProfilerData from(@NotNull HxtZoneStore store) throws IOException {
+  public static HaxeTracyProfilerData from(HxtZoneStore store) throws IOException {
     Map<TracySourceLocation, HaxeCallStackElement> elements = new HashMap<>();
     Map<Integer, ThreadAggregation> byThread = new HashMap<>();
     store.scanZones(-1, 0, Long.MAX_VALUE, 0, (threadId, depth, startNs, endNs, location) -> {
@@ -101,7 +98,7 @@ public final class HaxeTracyProfilerData extends HaxeChartedProfilerData {
   }
 
   @Override
-  protected @NotNull Path sessionFile() {
+  protected Path sessionFile() {
     return store.file();
   }
 
@@ -111,8 +108,8 @@ public final class HaxeTracyProfilerData extends HaxeChartedProfilerData {
   }
 
   @Override
-  protected @NotNull JComponent createCallChart(@NotNull Project project, HaxeLiveCaptures.@Nullable Entry live,
-                                                @NotNull Disposable parent) {
+  protected JComponent createCallChart(Project project, HaxeLiveCaptures.@Nullable Entry live,
+                                                Disposable parent) {
     return live != null
            ? HaxeCallChartTab.createLiveZones(project, store, live, parent)
            : HaxeCallChartTab.create(project, store);
@@ -120,7 +117,7 @@ public final class HaxeTracyProfilerData extends HaxeChartedProfilerData {
 
   /** The store opened again on the completed (recompressed) file. */
   @Override
-  protected @NotNull HaxeChartedProfilerData reparse(@NotNull Path completedFile) throws IOException {
+  protected HaxeChartedProfilerData reparse(Path completedFile) throws IOException {
     return from(HxtZoneStore.open(completedFile));
   }
 

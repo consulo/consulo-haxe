@@ -2,17 +2,16 @@ package com.intellij.plugins.haxe.lang.parser;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.impl.source.tree.LazyParseablePsiElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.impl.psi.LazyParseablePsiElement;
+import consulo.language.ast.IElementType;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 public class HaxePsiMetaElement extends LazyParseablePsiElement implements HaxeLazyWithOwner {
 
-    public HaxePsiMetaElement(@NotNull IElementType type, @Nullable CharSequence buffer) {
+    public HaxePsiMetaElement(IElementType type, @Nullable CharSequence buffer) {
         super(type, buffer);
     }
 

@@ -18,16 +18,15 @@
 package com.intellij.plugins.haxe.lang.lexer;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
 
-import com.intellij.psi.TokenType;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.ast.TokenType;
+import consulo.language.ast.IElementType;
 import java.util.Map;
 import java.util.function.Supplier;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 
@@ -283,7 +282,7 @@ public class HaxeConditionalCompilationLexerSupport {
     definitionsResolved = false;
   }
 
-  private boolean evaluate(@NotNull HaxeConditionalExpression condition) {
+  private boolean evaluate(HaxeConditionalExpression condition) {
     Map<String, String> defines = definitions();
     return defines != null ? condition.evaluate(defines) : condition.evaluate(projectContext);
   }

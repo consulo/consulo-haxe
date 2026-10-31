@@ -1,21 +1,19 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.ExecutionException;
+import consulo.process.ExecutionException;
 import com.intellij.ide.trustedProjects.TrustedProjects;
 import com.intellij.ide.trustedProjects.TrustedProjectsListener;
-import com.intellij.notification.Notification;
-import com.intellij.notification.NotificationAction;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.project.ui.notification.Notification;
+import consulo.ide.impl.idea.notification.NotificationAction;
+import consulo.ui.NotificationType;
+import consulo.disposer.Disposable;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.MessageDialogBuilder;
+import consulo.project.Project;
+import consulo.ide.impl.idea.openapi.ui.MessageDialogBuilder;
 import com.intellij.plugins.haxe.HaxeBundle;
 import java.util.concurrent.atomic.AtomicBoolean;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The trust gate in front of everything that can execute PROJECT-AUTHORED
@@ -29,7 +27,7 @@ public final class HaxeProjectTrust {
   }
 
   /** The bare check; callable from any thread. */
-  public static boolean isTrusted(@NotNull Project project) {
+  public static boolean isTrusted(Project project) {
     return TrustedProjects.isProjectTrusted(project);
   }
 
@@ -39,7 +37,7 @@ public final class HaxeProjectTrust {
    * project session raises one warning notification with a Trust Project
    * action — every later refusal is silent. Callable from any thread.
    */
-  public static boolean checkForBackgroundEvaluation(@NotNull Project project) {
+  public static boolean checkForBackgroundEvaluation(Project project) {
     if (isTrusted(project)) {
       return true;
     }
@@ -56,7 +54,7 @@ public final class HaxeProjectTrust {
    * grants trust project-wide on yes. The dialog is the whole error surface —
    * a "no" needs no follow-up balloon. EDT only.
    */
-  public static boolean confirmForAction(@NotNull Project project, @Nls @NotNull String actionName) {
+  public static boolean confirmForAction(Project project, String actionName) {
     if (isTrusted(project)) {
       return true;
     }
@@ -80,7 +78,7 @@ public final class HaxeProjectTrust {
    * other thread only the trust state is checked. A refusal ends the launch
    * with the exception's message.
    */
-  public static void requireTrustForRun(@NotNull Project project) throws ExecutionException {
+  public static void requireTrustForRun(Project project) throws ExecutionException {
     boolean trusted = ApplicationManager.getApplication().isDispatchThread()
                       ? confirmForAction(project, HaxeBundle.message("haxe.trust.action.run.configuration"))
                       : isTrusted(project);
@@ -90,13 +88,13 @@ public final class HaxeProjectTrust {
   }
 
   /** Runs {@code onTrusted} when THIS project becomes trusted; the subscription lives until project close. */
-  public static void whenTrusted(@NotNull Project project, @NotNull Runnable onTrusted) {
+  public static void whenTrusted(Project project, Runnable onTrusted) {
     SessionState state = project.getService(SessionState.class);
     // the topic is app-level - a project-bus subscription would never see it
     ApplicationManager.getApplication().getMessageBus().connect(state)
       .subscribe(TrustedProjectsListener.TOPIC, new TrustedProjectsListener() {
         @Override
-        public void onProjectTrusted(@NotNull Project trusted) {
+        public void onProjectTrusted(Project trusted) {
           if (trusted.equals(project)) {
             onTrusted.run();
           }
@@ -104,14 +102,14 @@ public final class HaxeProjectTrust {
       });
   }
 
-  private static void notifyEvaluationDisabled(@NotNull Project project) {
+  private static void notifyEvaluationDisabled(Project project) {
     if (project.isDisposed() || isTrusted(project)) {
       return;
     }
     NotificationAction trustAction =
       new NotificationAction(HaxeBundle.message("haxe.trust.notification.action")) {
         @Override
-        public void actionPerformed(@NotNull AnActionEvent e, @NotNull Notification notification) {
+        public void actionPerformed(AnActionEvent e, Notification notification) {
           if (confirmForAction(project, HaxeBundle.message("haxe.trust.action.project.evaluation"))) {
             notification.expire();
           }

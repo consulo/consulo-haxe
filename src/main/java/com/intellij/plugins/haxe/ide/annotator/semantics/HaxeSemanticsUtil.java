@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -15,8 +15,7 @@ import com.intellij.plugins.haxe.model.fixer.HaxeTypeTagChangeFixer;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 import java.util.List;
 import java.util.Optional;
@@ -118,8 +117,7 @@ public class HaxeSemanticsUtil {
       return specificTypeReference.getConstant() != null;
     }
 
-    @NotNull
-    public static ResultHolder getTypeFromVarInit(@NotNull HaxeVarInit init, ResultHolder assignType) {
+    public static ResultHolder getTypeFromVarInit(HaxeVarInit init, ResultHolder assignType) {
       HaxeExpression initExpression = init.getExpression();
       HaxeGenericResolver resolver = HaxeGenericResolverUtil.generateResolverFromScopeParents(initExpression);
 
@@ -171,7 +169,7 @@ public class HaxeSemanticsUtil {
     }
 
     /** Replaces the tag's type with its {@code Null<...>} wrapping. */
-    private static @NotNull HaxeFixer nullWrapTypeFix(String type, HaxeTypeTag typeTag) {
+    private static HaxeFixer nullWrapTypeFix(String type, HaxeTypeTag typeTag) {
         String nullable = HaxePresentableUtil.asNullable(type);
         return new HaxeTypeTagChangeFixer(HaxeBundle.message("haxe.quickfix.replace.type.with", nullable), typeTag, nullable);
     }

@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.profiler.bridge.js;
 
-import com.intellij.openapi.options.UnnamedConfigurable;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.configurable.UnnamedConfigurable;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationTypeBase;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The "JavaScript Profiler" entry of the IU Run-with-Profiler executor: a
@@ -22,50 +21,50 @@ public class HaxeJsProfilerConfigurationType extends HaxeProfilerConfigurationTy
   private static final String SAMPLING_INTERVAL_ATTRIBUTE = "samplingIntervalUs";
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return ID;
   }
 
   @Override
-  public @NotNull String getDisplayName() {
+  public String getDisplayName() {
     return HaxeProfilerBundle.message("haxe.profiler.js.configuration.name");
   }
 
   @Override
-  protected @NotNull HaxeProfilableRunConfiguration.Lane lane() {
+  protected HaxeProfilableRunConfiguration.Lane lane() {
     return HaxeProfilableRunConfiguration.Lane.JS;
   }
 
   @Override
-  protected @NotNull String stateElementName() {
+  protected String stateElementName() {
     return "haxeJsProfiler";
   }
 
   @Override
-  public @NotNull HaxeJsProfilerConfigurationState getTemplateState() {
+  public HaxeJsProfilerConfigurationState getTemplateState() {
     return new HaxeJsProfilerConfigurationState(getDisplayName());
   }
 
   @Override
-  public @NotNull HaxeJsProfilerConfigurationState copyState(@NotNull HaxeJsProfilerConfigurationState state) {
+  public HaxeJsProfilerConfigurationState copyState(HaxeJsProfilerConfigurationState state) {
     HaxeJsProfilerConfigurationState copy = new HaxeJsProfilerConfigurationState(state.getDisplayName());
     copy.setSamplingIntervalUs(state.getSamplingIntervalUs());
     return copy;
   }
 
   @Override
-  protected void readSettings(@NotNull HaxeJsProfilerConfigurationState state, @NotNull Element element) {
+  protected void readSettings(HaxeJsProfilerConfigurationState state, Element element) {
     String interval = element.getAttributeValue(SAMPLING_INTERVAL_ATTRIBUTE);
     state.setSamplingIntervalUs(StringUtil.parseInt(interval, state.getSamplingIntervalUs()));
   }
 
   @Override
-  protected void writeSettings(@NotNull HaxeJsProfilerConfigurationState state, @NotNull Element element) {
+  protected void writeSettings(HaxeJsProfilerConfigurationState state, Element element) {
     element.setAttribute(SAMPLING_INTERVAL_ATTRIBUTE, String.valueOf(state.getSamplingIntervalUs()));
   }
 
   @Override
-  public @NotNull UnnamedConfigurable createConfigurable(@NotNull HaxeJsProfilerConfigurationState state) {
+  public UnnamedConfigurable createConfigurable(HaxeJsProfilerConfigurationState state) {
     return new HaxeJsProfilerConfigurable(state);
   }
 }

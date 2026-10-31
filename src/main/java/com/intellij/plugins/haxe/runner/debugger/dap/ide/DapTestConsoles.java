@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.RunProfile;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.testframework.sm.SMTestRunnerConnectionUtil;
-import com.intellij.execution.testframework.sm.runner.SMRunnerConsolePropertiesProvider;
-import com.intellij.execution.testframework.sm.runner.SMTRunnerConsoleProperties;
-import com.intellij.execution.ui.ExecutionConsole;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.util.Disposer;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.RunProfile;
+import consulo.process.ProcessHandler;
+import consulo.execution.test.sm.SMTestRunnerConnectionUtil;
+import consulo.execution.test.sm.runner.SMRunnerConsolePropertiesProvider;
+import consulo.execution.test.sm.runner.SMTRunnerConsoleProperties;
+import consulo.execution.ui.ExecutionConsole;
+import consulo.logging.Logger;
+import consulo.ide.impl.idea.openapi.util.Disposer;
+import org.jspecify.annotations.Nullable;
 
 /**
  * SM test console for debugged test runs. A run profile that provides SM
@@ -31,8 +30,8 @@ public final class DapTestConsoles {
 
   /** The SM console for a test-run profile, attached to {@code processHandler}; null for any other profile. */
   public static @Nullable ExecutionConsole createTestConsole(@Nullable RunProfile profile,
-                                                             @NotNull Executor executor,
-                                                             @NotNull ProcessHandler processHandler) {
+                                                             Executor executor,
+                                                             ProcessHandler processHandler) {
     if (!(profile instanceof SMRunnerConsolePropertiesProvider provider)) {
       return null;
     }

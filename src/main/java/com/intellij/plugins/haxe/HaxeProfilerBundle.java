@@ -1,25 +1,22 @@
 package com.intellij.plugins.haxe;
 
-import com.intellij.AbstractBundle;
+import consulo.component.util.localize.AbstractBundle;
 import com.intellij.DynamicBundle;
 import java.lang.ref.Reference;
 import java.lang.ref.SoftReference;
 import java.util.ResourceBundle;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.PropertyKey;
 
 /** Messages of the profiler integration: snapshot parsers, capture UI and the IU bridge. */
 public class HaxeProfilerBundle extends DynamicBundle {
   private static Reference<ResourceBundle> ourBundle;
 
-  @NonNls
   private static final String BUNDLE = "messages.HaxeProfilerBundle";
 
   public HaxeProfilerBundle() {
     super(BUNDLE);
   }
 
-  public static String message(@PropertyKey(resourceBundle = BUNDLE) String key, Object... params) {
+  public static String message(String key, Object... params) {
     return AbstractBundle.message(getBundle(), key, params);
   }
 

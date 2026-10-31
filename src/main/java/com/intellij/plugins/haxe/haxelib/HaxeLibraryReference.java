@@ -16,11 +16,10 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.roots.libraries.Library;
+import consulo.module.Module;
+import consulo.content.library.Library;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
@@ -49,22 +48,22 @@ public class HaxeLibraryReference {
   protected final HaxelibSemVer semver;
   protected final AtomicBoolean isManaged = new AtomicBoolean(false);
 
-  public HaxeLibraryReference(@NotNull Module module, @NotNull String libName, @NotNull HaxelibSemVer semver) {
+  public HaxeLibraryReference(Module module, String libName, HaxelibSemVer semver) {
     // TODO: I don't like stuffing the "isManaged" knowledge into the name.  Find a better way.
     this(module, libName, semver, false);
   }
 
-  public HaxeLibraryReference(@NotNull ModuleLibraryCache owner, @NotNull String libName, @NotNull HaxelibSemVer semver) {
+  public HaxeLibraryReference(ModuleLibraryCache owner, String libName, HaxelibSemVer semver) {
     this(owner, libName, semver, false);
   }
 
-  public HaxeLibraryReference(@NotNull Module module, @NotNull String libName, @NotNull HaxelibSemVer semver, boolean isManaged) {
+  public HaxeLibraryReference(Module module, String libName, HaxelibSemVer semver, boolean isManaged) {
     this(HaxelibProjectUpdater.getLibraryCache(module), libName, semver, isManaged);
   }
 
-  public HaxeLibraryReference(@NotNull ModuleLibraryCache owner,
-                              @NotNull String libName,
-                              @NotNull HaxelibSemVer semver,
+  public HaxeLibraryReference(ModuleLibraryCache owner,
+                              String libName,
+                              HaxelibSemVer semver,
                               boolean isManaged) {
     this.name = HaxelibNameUtil.parseHaxelib(libName);
     this.isManaged.set(isManaged || HaxelibNameUtil.isManagedLibrary(libName)); // NOT this.name, which has already been stripped!
@@ -78,14 +77,14 @@ public class HaxeLibraryReference {
     }
   }
 
-  public static HaxeLibraryReference create(@NotNull Module module, @NotNull String name) {
+  public static HaxeLibraryReference create(Module module, String name) {
     ModuleLibraryCache owner = HaxelibProjectUpdater.getLibraryCache(module);
     if (owner == null) return null;
     return create(owner, name);
   }
 
 
-  public static HaxeLibraryReference create(@NotNull ModuleLibraryCache owner, @NotNull String name) {
+  public static HaxeLibraryReference create(ModuleLibraryCache owner, String name) {
     if (name.isEmpty()) {
       return null;
     }
@@ -111,7 +110,6 @@ public class HaxeLibraryReference {
   /**
    * @return the undecorated name of the library that this reference refers to.
    */
-  @NotNull
   public String getName() {
     return name;
   }
@@ -121,7 +119,6 @@ public class HaxeLibraryReference {
    *
    * @return the Cache that owns the reference (as given at instantiation).
    */
-  @NotNull
   public ModuleLibraryCache getOwner() {
     return owner;
   }
@@ -130,7 +127,6 @@ public class HaxeLibraryReference {
    * @return the semantic version number for this reference.  If this is a development library,
    * the version may be HaxelibSemVer.DEVELOPMENT_VERSION instead of the library's internal version number.
    */
-  @NotNull
   public HaxelibSemVer getVersion() {
     return semver;
   }
@@ -140,7 +136,6 @@ public class HaxeLibraryReference {
    * The decorated name contains information about whether this object is managed
    * automatically.
    */
-  @NotNull
   public String getPresentableName() {
     StringBuilder bld = new StringBuilder();
     bld.append(isManaged.get() ? HaxelibNameUtil.stringifyHaxelib(name) : name);
@@ -149,7 +144,6 @@ public class HaxeLibraryReference {
     return bld.toString();
   }
 
-  @NotNull
   private String getLoadedVersion() {
     String version = "Unknown";
     HaxeLibrary library = getLibrary();

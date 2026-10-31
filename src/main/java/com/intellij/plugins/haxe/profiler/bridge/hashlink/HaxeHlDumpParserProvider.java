@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge.hashlink;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeStreamDumpParser;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.hl.HlProfDumpTranslator;
 import com.intellij.profiler.api.ProfilerDumpFileParser;
 import com.intellij.profiler.api.SignatureBasedProfilerDumpParserProvider;
-import org.jetbrains.annotations.NotNull;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -21,27 +20,27 @@ import java.util.List;
 public class HaxeHlDumpParserProvider implements SignatureBasedProfilerDumpParserProvider {
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return "haxe.hashlink";
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return HaxeProfilerBundle.message("haxe.profiler.hl.snapshot.name");
   }
 
   @Override
-  public @NotNull String getRequiredFileExtension() {
+  public String getRequiredFileExtension() {
     return "dump";
   }
 
   @Override
-  public @NotNull List<byte[]> getSupportedFileSignatures() {
+  public List<byte[]> getSupportedFileSignatures() {
     return List.of("PROF".getBytes(StandardCharsets.US_ASCII));
   }
 
   @Override
-  public @NotNull ProfilerDumpFileParser createParser(@NotNull Project project) {
+  public ProfilerDumpFileParser createParser(Project project) {
     return new HaxeStreamDumpParser((in, file) -> HaxeSamplingProfilerData.from(HlProfDumpTranslator.translate(in), file));
   }
 }

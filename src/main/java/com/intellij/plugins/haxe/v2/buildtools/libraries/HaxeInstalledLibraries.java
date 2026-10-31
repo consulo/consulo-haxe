@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.content.bundle.Sdk;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.haxelib.HaxelibGitSpec;
 import com.intellij.plugins.haxe.haxelib.HaxelibInstalledIndex;
 import com.intellij.plugins.haxe.haxelib.HaxelibSemVer;
@@ -12,10 +12,8 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDepende
 import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerCaches;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -40,7 +38,7 @@ import java.util.concurrent.CompletableFuture;
 public final class HaxeInstalledLibraries {
 
   /** One installed haxelib: the selected version (null when none is set) and every installed version. */
-  public record InstalledLibrary(@Nullable String selectedVersion, @NotNull Set<String> versions) {
+  public record InstalledLibrary(@Nullable String selectedVersion, Set<String> versions) {
   }
 
   /**
@@ -56,12 +54,11 @@ public final class HaxeInstalledLibraries {
   private volatile @Nullable Map<String, InstalledLibrary> snapshot;
   private @Nullable CompletableFuture<@Nullable Map<String, InstalledLibrary>> inFlight;
 
-  public HaxeInstalledLibraries(@NotNull Project project) {
+  public HaxeInstalledLibraries(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeInstalledLibraries getInstance(@NotNull Project project) {
+  public static HaxeInstalledLibraries getInstance(Project project) {
     return project.getService(HaxeInstalledLibraries.class);
   }
 
@@ -91,8 +88,7 @@ public final class HaxeInstalledLibraries {
   }
 
   /** The dependency's state against {@code installed}; an unknown picture (null) counts every dependency as installed. */
-  @NotNull
-  public static LibraryStatus status(@Nullable Map<String, InstalledLibrary> installed, @NotNull HaxeLibDependency library) {
+  public static LibraryStatus status(@Nullable Map<String, InstalledLibrary> installed, HaxeLibDependency library) {
     if (installed == null) return new LibraryStatus(true, null);
     InstalledLibrary installedLibrary = installed.get(library.key());
     if (installedLibrary == null) return new LibraryStatus(false, null);
@@ -106,7 +102,6 @@ public final class HaxeInstalledLibraries {
   }
 
   /** Seeds the picture; a fetch still in flight is awaited first so it cannot overwrite the seed. */
-  @TestOnly
   public void setSnapshotForTests(@Nullable Map<String, InstalledLibrary> snapshot) {
     CompletableFuture<?> pending = pendingFetch();
     if (pending != null) pending.handle((result, failure) -> null).join();
@@ -118,7 +113,6 @@ public final class HaxeInstalledLibraries {
     return inFlight != null && !inFlight.isDone() ? inFlight : null;
   }
 
-  @NotNull
   private synchronized CompletableFuture<@Nullable Map<String, InstalledLibrary>> refresh() {
     if (inFlight != null && !inFlight.isDone()) return inFlight;
     inFlight = CompletableFuture.supplyAsync(this::fetchAndPublish, AppExecutorUtil.getAppExecutorService());
@@ -137,7 +131,7 @@ public final class HaxeInstalledLibraries {
 
   /** Haxelib's install state per lower-cased library name, or null when haxelib is unavailable. */
   @Nullable
-  private static Map<String, InstalledLibrary> fetchFromHaxelib(@NotNull Project project) {
+  private static Map<String, InstalledLibrary> fetchFromHaxelib(Project project) {
     Sdk sdk = HaxeToolPathResolver.findConfiguredSdk(project);
     VirtualFile workDir = ProjectUtil.guessProjectDir(project);
     if (sdk == null || workDir == null) return null;

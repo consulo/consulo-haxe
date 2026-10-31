@@ -2,17 +2,16 @@ package com.intellij.plugins.haxe.ide.refactoring.rename;
 
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.model.HaxePropertyFamily;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiNamedElement;
-import com.intellij.refactoring.rename.naming.AutomaticRenamer;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiNamedElement;
+import consulo.language.editor.refactoring.rename.AutomaticRenamer;
 
 import java.util.Map;
 
 /** The other members of a property family and the names they take when one member is renamed; see {@link HaxePropertyAccessorRenamerFactory}. */
 class HaxePropertyAccessorRenamer extends AutomaticRenamer {
 
-  HaxePropertyAccessorRenamer(@NotNull PsiElement element, @NotNull String newName) {
+  HaxePropertyAccessorRenamer(PsiElement element, String newName) {
     HaxePropertyFamily family = HaxePropertyFamily.of(element);
     Map<PsiNamedElement, String> renames = family == null ? Map.of() : family.renamesFor(element, newName);
     for (Map.Entry<PsiNamedElement, String> rename : renames.entrySet()) {

@@ -6,10 +6,9 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeMethodStub;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.model.HaxeMemberModel;
-import com.intellij.psi.stubs.StubElement;
+import consulo.language.psi.stub.StubElement;
 import com.intellij.psi.stubs.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.function.BiFunction;
 
@@ -19,21 +18,20 @@ public class HaxeMethodStubFactory implements StubElementFactory<HaxeMethodStub,
   private final HaxeElementType myElementType;
   private final BiFunction<HaxeMethodStub, HaxeElementType, ? extends HaxeMethod> myPsiCreator;
 
-  public HaxeMethodStubFactory(@NotNull HaxeElementType elementType,
-                               @NotNull BiFunction<HaxeMethodStub, HaxeElementType, ? extends HaxeMethod> psiCreator) {
+  public HaxeMethodStubFactory(HaxeElementType elementType,
+                               BiFunction<HaxeMethodStub, HaxeElementType, ? extends HaxeMethod> psiCreator) {
     myElementType = elementType;
     myPsiCreator = psiCreator;
   }
 
   @Override
-  public HaxeMethod createPsi(@NotNull HaxeMethodStub stub) {
+  public HaxeMethod createPsi(HaxeMethodStub stub) {
     return myPsiCreator.apply(stub, myElementType);
   }
 
 
-  @NotNull
   @Override
-  public HaxeMethodStub createStub(@NotNull HaxeMethod psi, StubElement parentStub) {
+  public HaxeMethodStub createStub(HaxeMethod psi, StubElement parentStub) {
     int keywordFlags = buildKeywordFlags(psi);
     int metaFlags = buildMetaFlags(psi);
     int propertyFlags = buildPropertyFlags(psi);
@@ -42,7 +40,7 @@ public class HaxeMethodStubFactory implements StubElementFactory<HaxeMethodStub,
   }
 
   /** Walks preceding sibling metadata and packs the result into a metaFlags bitmask. */
-  private static int buildMetaFlags(@NotNull HaxeMethod psi) {
+  private static int buildMetaFlags(HaxeMethod psi) {
     var metas = HaxeMetadataUtils.getMetadataList(psi, HaxeMeta.COMPILE_TIME);
     int flags = 0;
     for (HaxeMeta meta : metas) {
@@ -60,7 +58,7 @@ public class HaxeMethodStubFactory implements StubElementFactory<HaxeMethodStub,
     return flags;
   }
 
-  private static int buildKeywordFlags(@NotNull HaxeMethod psi) {
+  private static int buildKeywordFlags(HaxeMethod psi) {
     int flags = 0;
     if (psi.isStatic())         flags |= HaxeMethodStub.KEYWORD_STATIC;
     // only the DECLARED visibility: indexing cannot read other files
@@ -74,7 +72,7 @@ public class HaxeMethodStubFactory implements StubElementFactory<HaxeMethodStub,
     return flags;
   }
 
-  private static int buildPropertyFlags(@NotNull HaxeMethod psi) {
+  private static int buildPropertyFlags(HaxeMethod psi) {
     int flags = 0;
     if (psi.isConstructor())  flags |= HaxeMethodStub.IS_CONSTRUCTOR;
     if (psi.hasParameters())  flags |= HaxeMethodStub.HAS_PARAMETERS;

@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge.hxcpp;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeStreamDumpParser;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeHxcppProfilerData;
 import com.intellij.plugins.haxe.profiler.hxcpp.HxcppProfileTranslator;
 import com.intellij.profiler.api.ProfilerDumpFileParser;
 import com.intellij.profiler.api.ProfilerDumpParserProvider;
-import org.jetbrains.annotations.NotNull;
 
 
 /**
@@ -20,22 +19,22 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeHxcppDumpParserProvider implements ProfilerDumpParserProvider {
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return "haxe.hxcpp";
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return HaxeProfilerBundle.message("haxe.profiler.hxcpp.snapshot.name");
   }
 
   @Override
-  public @NotNull String getRequiredFileExtension() {
+  public String getRequiredFileExtension() {
     return "hxcppprof";
   }
 
   @Override
-  public @NotNull ProfilerDumpFileParser createParser(@NotNull Project project) {
+  public ProfilerDumpFileParser createParser(Project project) {
     return new HaxeStreamDumpParser((in, file) -> HaxeHxcppProfilerData.from(HxcppProfileTranslator.translate(in), file));
   }
 }

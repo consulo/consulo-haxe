@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.actionSystem.ToggleAction;
-import com.intellij.openapi.project.DumbAware;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DefaultActionGroup;
+import consulo.ui.ex.action.ToggleAction;
+import consulo.application.dumb.DumbAware;
 import com.intellij.plugins.haxe.HaxeBundle;
 import java.util.EnumSet;
 import java.util.Set;
 import java.util.function.Supplier;
 import javax.swing.Icon;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The explorer tree's visibility state: INCLUSIVE "show" toggles per VERSION
@@ -31,15 +30,14 @@ final class HaxelibExplorerFilters {
     EnumSet.of(Filter.INSTALLED, Filter.NOT_INSTALLED, Filter.DEV, Filter.GIT);
   private final Runnable onChange;
 
-  HaxelibExplorerFilters(@NotNull Runnable onChange) {
+  HaxelibExplorerFilters(Runnable onChange) {
     this.onChange = onChange;
   }
 
-  boolean isActive(@NotNull Filter filter) {
+  boolean isActive(Filter filter) {
     return active.contains(filter);
   }
 
-  @NotNull
   DefaultActionGroup createToggleGroup() {
     DefaultActionGroup group = new DefaultActionGroup();
     group.add(new FilterToggle(Filter.INSTALLED,
@@ -67,18 +65,18 @@ final class HaxelibExplorerFilters {
   private final class FilterToggle extends ToggleAction implements DumbAware {
     private final Filter filter;
 
-    private FilterToggle(@NotNull Filter filter, @NotNull Supplier<String> text, @NotNull Icon icon) {
+    private FilterToggle(Filter filter, Supplier<String> text, Icon icon) {
       super(text, icon);
       this.filter = filter;
     }
 
     @Override
-    public boolean isSelected(@NotNull AnActionEvent e) {
+    public boolean isSelected(AnActionEvent e) {
       return active.contains(filter);
     }
 
     @Override
-    public void setSelected(@NotNull AnActionEvent e, boolean state) {
+    public void setSelected(AnActionEvent e, boolean state) {
       if (state) {
         active.add(filter);
       }
@@ -89,7 +87,7 @@ final class HaxelibExplorerFilters {
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.EDT;
     }
   }

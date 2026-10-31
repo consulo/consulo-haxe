@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.ide.quickfix;
 
-import com.intellij.codeInspection.LocalQuickFix;
-import com.intellij.codeInspection.ProblemDescriptor;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import com.intellij.codeInspection.util.IntentionFamilyName;
-import com.intellij.ide.fileTemplates.FileTemplate;
-import com.intellij.openapi.command.CommandProcessor;
-import com.intellij.openapi.project.Project;
+import consulo.fileTemplate.FileTemplate;
+import consulo.undoRedo.CommandProcessor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.ide.quickfix.typedialog.HaxeCreateTypeDialogBuilder;
@@ -13,32 +13,31 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeIdentifier;
 import com.intellij.plugins.haxe.model.HaxeFileModel;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.SmartPsiElementPointer;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.SmartPsiElementPointer;
 
 import java.util.List;
 
 import static com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil.CLASS_TEMPLATE;
 import static com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil.TYPE_TEMPLATE_NAMES;
-import static com.intellij.psi.SmartPointerManager.createPointer;
+import static consulo.language.psi.SmartPointerManager.createPointer;
 
 /** Creates the unresolved type inside the identifier's own module (only the type templates apply: a module holds types, not files). */
 public class HaxeIntroduceTypeInModuleQuickFix implements LocalQuickFix {
 
-    protected final @NotNull SmartPsiElementPointer<HaxeIdentifier> myPsiTargetPointer;
+    protected final SmartPsiElementPointer<HaxeIdentifier> myPsiTargetPointer;
 
-    public HaxeIntroduceTypeInModuleQuickFix(@NotNull HaxeIdentifier identifier) {
+    public HaxeIntroduceTypeInModuleQuickFix(HaxeIdentifier identifier) {
         myPsiTargetPointer = createPointer(identifier);
     }
 
     @Override
-    public @IntentionFamilyName @NotNull String getFamilyName() {
+    public @IntentionFamilyName String getFamilyName() {
         return HaxeBundle.message("haxe.quickfix.create.type.in.module");
     }
 
     @Override
-    public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+    public void applyFix(Project project, ProblemDescriptor descriptor) {
         CommandProcessor.getInstance().markCurrentCommandAsGlobal(project);
         CommandProcessor.getInstance().allowMergeGlobalCommands(() -> {
             HaxeCreateTypeDialogBuilder builder = HaxeIntroduceTypeUtil.createTypeDialog(project, myPsiTargetPointer);

@@ -19,10 +19,10 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.openapi.progress.ProcessCanceledException;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.component.ProcessCanceledException;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeMethodImpl;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
@@ -31,14 +31,13 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMethod;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -52,14 +51,12 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
 
 @CustomLog
 public class HaxeTypeResolver {
-  @NotNull
-  static public ResultHolder getFieldOrMethodReturnType(@NotNull HaxeNamedComponent comp) {
+  static public ResultHolder getFieldOrMethodReturnType(HaxeNamedComponent comp) {
     return getFieldOrMethodReturnType(comp, null);
   }
 
   // @TODO: Check if cache works
-  @NotNull
-  static public ResultHolder getFieldOrMethodReturnType(@NotNull HaxeNamedComponent comp, @Nullable HaxeGenericResolver resolver) {
+  static public ResultHolder getFieldOrMethodReturnType(HaxeNamedComponent comp, @Nullable HaxeGenericResolver resolver) {
     // @TODO: cache should check if any related type has changed, which return depends
     if (comp.getContainingFile() == null) {
       return SpecificHaxeClassReference.getUnknown(comp).createHolder();
@@ -76,7 +73,6 @@ public class HaxeTypeResolver {
     return _getFieldOrMethodReturnType(comp, resolver);
   }
 
-  @NotNull
   static public ResultHolder getMethodFunctionType(PsiElement comp, @Nullable HaxeGenericResolver resolver) {
     if (comp instanceof HaxeMethod method) {
       resolver = resolver == null ? null : resolver.withoutUnknowns();
@@ -89,7 +85,6 @@ public class HaxeTypeResolver {
     return SpecificTypeReference.getInvalid(comp).createHolder();
   }
 
-  @NotNull
   static private ResultHolder _getFieldOrMethodReturnType(HaxeNamedComponent comp, @Nullable HaxeGenericResolver resolver) {
     try {
       if (comp instanceof PsiMethod) {
@@ -115,7 +110,6 @@ public class HaxeTypeResolver {
     }
   }
 
-  @NotNull
   public static ResultHolder getEnumReturnType(HaxeEnumValueDeclaration comp, HaxeGenericResolver resolver) {
     HaxeEnumValueModel model = (HaxeEnumValueModel)comp.getModel();
     HaxeClassModel declaringEnum = model.getDeclaringEnum();
@@ -134,7 +128,6 @@ public class HaxeTypeResolver {
     return SpecificHaxeClassReference.getUnknown(comp).createHolder();
   }
 
-  @NotNull
   static private ResultHolder getFieldType(HaxeNamedComponent comp, @Nullable HaxeGenericResolver resolver) {
 
     final ResultHolder abstractEnumType = HaxeAbstractEnumUtil.getFieldType(comp, resolver);
@@ -209,13 +202,11 @@ public class HaxeTypeResolver {
    * @param resolver Resolver from a *reference* with instance parameters to apply to the declaration.
    * @return A list of specific resolved types matching the parameters of the declaration.
    */
-  @NotNull
-  static public ResultHolder[] resolveDeclarationParametersToTypes(@NotNull HaxeNamedComponent comp, HaxeGenericResolver resolver) {
+  static public ResultHolder[] resolveDeclarationParametersToTypes(HaxeNamedComponent comp, HaxeGenericResolver resolver) {
     return resolveDeclarationParametersToTypes(comp, resolver, true);
   }
 
-  @NotNull
-  static public ResultHolder[] resolveDeclarationParametersToTypes(@NotNull HaxeNamedComponent comp,
+  static public ResultHolder[] resolveDeclarationParametersToTypes(HaxeNamedComponent comp,
                                                                    HaxeGenericResolver resolver,
                                                                    boolean resolveElementTypes) {
 
@@ -299,8 +290,7 @@ public class HaxeTypeResolver {
    * @param resolver
    * @return
    */
-  @NotNull
-  static public ResultHolder resolveParameterizedType(@NotNull ResultHolder result, HaxeGenericResolver resolver) {
+  static public ResultHolder resolveParameterizedType(ResultHolder result, HaxeGenericResolver resolver) {
     return resolveParameterizedType(result, resolver, false);
   }
 
@@ -308,8 +298,7 @@ public class HaxeTypeResolver {
   private static final RecursionGuard<ResultHolder> propagateRecursionGuard = RecursionManager.createGuard("propagateRecursionGuard");
   private static final RecursionGuard<HaxeReturnStatement> getReturnTypeRecursionGuard = RecursionManager.createGuard("getReturnTypeRecursionGuard");
 
-  @NotNull
-  static public ResultHolder resolveParameterizedType(@NotNull ResultHolder result, HaxeGenericResolver resolver, boolean returnType) {
+  static public ResultHolder resolveParameterizedType(ResultHolder result, HaxeGenericResolver resolver, boolean returnType) {
     SpecificTypeReference typeReference = result.getType();
     if (resolver != null) {
       // if type Param
@@ -330,7 +319,6 @@ public class HaxeTypeResolver {
     return result;
   }
 
-  @NotNull
   static private ResultHolder getFunctionReturnType(HaxeNamedComponent comp, HaxeGenericResolver resolver) {
     if (comp instanceof HaxeMethodImpl method) {
       HaxeTypeTag typeTag = method.getTypeTag();
@@ -419,7 +407,6 @@ public class HaxeTypeResolver {
     return method.getGenericParam().getGenericListPartList().getFirst() == ((SpecificHaxeClassReference) resolve.getType()).getHaxeClass();
   }
 
-  @NotNull
   public static CachedValueProvider.Result<List<HaxeReturnStatement>> findReturnStatementsForMethod(PsiElement psi) {
 
     if (psi instanceof HaxeReturnStatement statement) {
@@ -441,8 +428,7 @@ public class HaxeTypeResolver {
   }
 
 
-  @NotNull
-  static public ResultHolder getTypeFromTypeTag(@Nullable final HaxeTypeTag typeTag, @NotNull PsiElement context) {
+  static public ResultHolder getTypeFromTypeTag(@Nullable final HaxeTypeTag typeTag, PsiElement context) {
     if (typeTag != null) {
 
       final HaxeTypeOrAnonymous typeOrAnonymous = typeTag.getTypeOrAnonymous();
@@ -459,12 +445,10 @@ public class HaxeTypeResolver {
     return SpecificTypeReference.getUnknown(context).createHolder();
   }
 
-  @NotNull
-  static public ResultHolder getTypeFromTypeTag(PsiElement comp, @NotNull PsiElement context) {
+  static public ResultHolder getTypeFromTypeTag(PsiElement comp, PsiElement context) {
     return getTypeFromTypeTag(PsiTreeUtil.getStubChildOfType(comp, HaxeTypeTag.class), context);
   }
 
-  @NotNull
   static public ResultHolder getTypeFromFunctionType(HaxeFunctionType type, @Nullable HaxeGenericResolver resolver) {
     ResultHolder functionType = getTypeFromFunctionType(type);
     if (resolver != null) {
@@ -476,7 +460,6 @@ public class HaxeTypeResolver {
     return functionType;
   }
 
-  @NotNull
   static public ResultHolder getTypeFromFunctionType(HaxeFunctionType type) {
     ArrayList<HaxeArgument> args = new ArrayList<>();
 
@@ -550,7 +533,7 @@ public class HaxeTypeResolver {
     return null;
   }
 
-  private static @Nullable ResultHolder wrapRest(@NotNull ResultHolder holder, HaxeRestArgumentType restArgumentType) {
+  private static @Nullable ResultHolder wrapRest(ResultHolder holder, HaxeRestArgumentType restArgumentType) {
     return SpecificHaxeClassReference.wrapInRest(restArgumentType, holder).createHolder();
   }
 
@@ -565,8 +548,7 @@ public class HaxeTypeResolver {
   /// @param type - Type reference.
   /// @return - resolved type with non-generic parameters resolved.
   /// (e.g. <T> will remain an unresolved reference to T.)
-  @NotNull
-  static public ResultHolder getTypeFromType(@NotNull HaxeType type) {
+  static public ResultHolder getTypeFromType(HaxeType type) {
     return getTypeFromType(type, null);
   }
 
@@ -592,12 +574,11 @@ public class HaxeTypeResolver {
    * @return - resolved type with non-generic parameters resolved.
    * (e.g. &lt;T&gt; will remain an unresolved reference to T.)
    */
-  @NotNull
-  static public ResultHolder getTypeFromType(@NotNull HaxeType type, @Nullable HaxeGenericResolver resolver) {
+  static public ResultHolder getTypeFromType(HaxeType type, @Nullable HaxeGenericResolver resolver) {
     return getTypeFromType(type, resolver, false);
   }
 
-  static public ResultHolder getTypeFromType(@NotNull HaxeType type, @Nullable HaxeGenericResolver resolver, boolean useAssignHint) {
+  static public ResultHolder getTypeFromType(HaxeType type, @Nullable HaxeGenericResolver resolver, boolean useAssignHint) {
     //TODO mlo : looks like we need recursion guard (typedef looping back to itself)
 
     SpecificHaxeClassReference specificHaxeClassReference = resolveTypeFromType(type);
@@ -672,7 +653,7 @@ public class HaxeTypeResolver {
     return SpecificHaxeClassReference.withGenerics(reference, references.toArray(ResultHolder.EMPTY)).createHolder();
   }
 
-  @NotNull private static SpecificHaxeClassReference resolveTypeFromType(@NotNull HaxeType type) {
+  private static SpecificHaxeClassReference resolveTypeFromType(HaxeType type) {
     HaxeReferenceExpression expression = type.getReferenceExpression();
     PsiElement resolved = expression.resolve();
     if (resolved instanceof HaxeTypeParameterDeclaration typeParameter) {
@@ -684,17 +665,16 @@ public class HaxeTypeResolver {
     }
   }
 
-  @NotNull
-  static public ResultHolder getTypeFromTypeOrAnonymous(@NotNull HaxeTypeOrAnonymous typeOrAnonymous) {
+  static public ResultHolder getTypeFromTypeOrAnonymous(HaxeTypeOrAnonymous typeOrAnonymous) {
     return getTypeFromTypeOrAnonymous(typeOrAnonymous, null);
   }
 
-  static public ResultHolder getTypeFromTypeOrAnonymous(@NotNull HaxeTypeOrAnonymous typeOrAnonymous,
+  static public ResultHolder getTypeFromTypeOrAnonymous(HaxeTypeOrAnonymous typeOrAnonymous,
                                                         @Nullable HaxeGenericResolver parentResolver) {
     return getTypeFromTypeOrAnonymous(typeOrAnonymous, parentResolver, false);
   }
 
-  static public ResultHolder getTypeFromTypeOrAnonymous(@NotNull HaxeTypeOrAnonymous typeOrAnonymous,
+  static public ResultHolder getTypeFromTypeOrAnonymous(HaxeTypeOrAnonymous typeOrAnonymous,
                                                         @Nullable HaxeGenericResolver parentResolver,
                                                         boolean useAssignHint) {
     // @TODO: Do a proper type resolving
@@ -736,13 +716,11 @@ public class HaxeTypeResolver {
     return false;
   }
 
-  @NotNull
-  static public ResultHolder getPsiElementType(@NotNull PsiElement element, HaxeGenericResolver resolver) {
+  static public ResultHolder getPsiElementType(PsiElement element, HaxeGenericResolver resolver) {
     return getPsiElementType(element, (PsiElement)null, resolver);
   }
 
-  @NotNull
-  static public ResultHolder getPsiElementType(@NotNull PsiElement element,
+  static public ResultHolder getPsiElementType(PsiElement element,
                                                @Nullable PsiElement resolveContext,
                                                HaxeGenericResolver resolver) {
     if (element == resolveContext) return SpecificTypeReference.getInvalid(element).createHolder();
@@ -750,8 +728,7 @@ public class HaxeTypeResolver {
   }
 
 
-  @NotNull
-  static public HaxeExpressionEvaluatorContext getPsiElementType(@NotNull PsiElement element, @Nullable AnnotationHolder holder,
+  static public HaxeExpressionEvaluatorContext getPsiElementType(PsiElement element, @Nullable AnnotationHolder holder,
                                                                  HaxeGenericResolver resolver) {
     return evaluateWithRecursionGuard(element, new HaxeExpressionEvaluatorContext(element, holder), resolver);
   }

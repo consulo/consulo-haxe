@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.editor.markup.GutterIconRenderer;
+import consulo.application.AllIcons;
+import consulo.codeEditor.markup.GutterIconRenderer;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.StackFrame;
-import com.intellij.xdebugger.frame.XExecutionStack;
-import com.intellij.xdebugger.frame.XStackFrame;
+import consulo.execution.debug.frame.XExecutionStack;
+import consulo.execution.debug.frame.XStackFrame;
 import java.util.List;
 import javax.swing.Icon;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import com.intellij.ui.ColoredTextContainer;
-import com.intellij.ui.SimpleTextAttributes;
+import consulo.ui.ex.ColoredTextContainer;
+import consulo.ui.ex.SimpleTextAttributes;
 
 /**
  * One thread's call stack. The active (stopped) thread is built eagerly from the
@@ -51,7 +50,7 @@ final class DapExecutionStack extends XExecutionStack {
     }
 
     @Override
-    public @NotNull Icon getIcon() {
+    public Icon getIcon() {
       return AllIcons.Debugger.Db_exception_breakpoint;
     }
 
@@ -108,7 +107,7 @@ final class DapExecutionStack extends XExecutionStack {
   /** The one row shown for a thread that is not paused; has no variables. */
   private static final class RunningThreadFrame extends XStackFrame {
     @Override
-    public void customizePresentation(@NotNull ColoredTextContainer component) {
+    public void customizePresentation(ColoredTextContainer component) {
       component.append(HaxeDebuggerBundle.message("dap.debugger.thread.running"),
                        SimpleTextAttributes.GRAYED_ITALIC_ATTRIBUTES);
       component.setIcon(AllIcons.Debugger.ThreadRunning);

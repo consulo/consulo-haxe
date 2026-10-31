@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.OSProcessHandler;
-import com.intellij.execution.process.ProcessOutputType;
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.project.Project;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.internal.OSProcessHandler;
+import consulo.process.ProcessOutputType;
+import consulo.disposer.Disposable;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolEnvironment;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
-import com.intellij.util.execution.ParametersListUtil;
+import consulo.process.cmd.ParametersListUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -43,7 +42,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   protected final Project project;
   protected final Map<String, P> processes = new LinkedHashMap<>();
 
-  HaxeServerProcessManager(@NotNull Project project) {
+  HaxeServerProcessManager(Project project) {
     this.project = project;
     project.getMessageBus().connect(this).subscribe(HaxeServerMetricsListener.TOPIC, new HaxeServerMetricsListener() {
       @Override
@@ -51,14 +50,14 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
       }
 
       @Override
-      public void requestFailed(@NotNull String serverId, @NotNull String method, long millis, @NotNull String reason) {
+      public void requestFailed(String serverId, String method, long millis, String reason) {
         printFailedRequest(serverId, method, millis, reason);
       }
     });
   }
 
   /** A failed request shows in its process's console, next to the server's own output, with its reason. */
-  private synchronized void printFailedRequest(@NotNull String id, @NotNull String method, long millis, @NotNull String reason) {
+  private synchronized void printFailedRequest(String id, String method, long millis, String reason) {
     P process = processes.get(id);
     if (process == null) return;
     String line = HaxeBundle.message("haxe.server.console.request.failed", method, String.valueOf(millis), reason);
@@ -82,8 +81,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
    * {@code --cwd}, so a missing directory (a test fixture, a freshly moved
    * project) must not fail the start.
    */
-  @NotNull
-  protected final GeneralCommandLine serverCommandLine(@NotNull P process, @NotNull String... modeArguments) {
+  protected final GeneralCommandLine serverCommandLine(P process, String... modeArguments) {
     List<String> command = new ArrayList<>();
     command.add(process.executablePath);
     command.addAll(ParametersListUtil.parse(HaxeBuildToolSettings.getInstance(project).getCompilationServerArguments()));
@@ -97,7 +95,6 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   @Override
-  @NotNull
   public synchronized List<ServerInfo> getServers() {
     List<ServerInfo> result = new ArrayList<>();
     for (P process : processes.values()) {
@@ -108,13 +105,13 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   @Override
-  public synchronized boolean isRunning(@NotNull String id) {
+  public synchronized boolean isRunning(String id) {
     P process = processes.get(id);
     return process != null && process.isAlive();
   }
 
   @Override
-  public synchronized void addOutputListener(@NotNull String id, @NotNull ServerOutputListener listener) {
+  public synchronized void addOutputListener(String id, ServerOutputListener listener) {
     P process = processes.get(id);
     if (process != null) {
       process.output.addListener(listener);
@@ -122,7 +119,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   @Override
-  public synchronized void removeOutputListener(@NotNull String id, @NotNull ServerOutputListener listener) {
+  public synchronized void removeOutputListener(String id, ServerOutputListener listener) {
     P process = processes.get(id);
     if (process != null) {
       process.output.removeListener(listener);
@@ -130,7 +127,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   @Override
-  public synchronized void stopServer(@NotNull String id) {
+  public synchronized void stopServer(String id) {
     P process = processes.get(id);
     if (process != null && stopProcessLocked(process)) {
       clearDerivedState(id);
@@ -144,7 +141,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
    * comes back when something next asks for it.
    */
   @Override
-  public synchronized void removeServer(@NotNull String id) {
+  public synchronized void removeServer(String id) {
     P process = processes.remove(id);
     if (process != null) {
       stopProcessLocked(process);
@@ -155,7 +152,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   @Override
-  public synchronized void restartServer(@NotNull String id) {
+  public synchronized void restartServer(String id) {
     P process = processes.get(id);
     if (process == null) return;
     // The console actions ask for trust on the EDT first; this check covers
@@ -179,7 +176,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   /** Stops the process and releases what the subclass attached to it; whether it was running. */
-  protected final boolean stopProcessLocked(@NotNull P process) {
+  protected final boolean stopProcessLocked(P process) {
     boolean wasAlive = process.isAlive();
     process.stop();
     afterStopLocked(process);
@@ -187,20 +184,20 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   /** Launches the command for the process and routes its termination back here. */
-  protected final void startProcess(@NotNull P process, @NotNull GeneralCommandLine commandLine) throws ExecutionException {
+  protected final void startProcess(P process, GeneralCommandLine commandLine) throws ExecutionException {
     launch(process, commandLine, false);
   }
 
   /** {@link #startProcess} for a server that talks over its pipes: its stdin and stderr carry frames. */
-  protected final void startStdioProcess(@NotNull P process, @NotNull GeneralCommandLine commandLine) throws ExecutionException {
+  protected final void startStdioProcess(P process, GeneralCommandLine commandLine) throws ExecutionException {
     launch(process, commandLine, true);
   }
 
-  private void launch(@NotNull P process, @NotNull GeneralCommandLine commandLine, boolean stdio) throws ExecutionException {
+  private void launch(P process, GeneralCommandLine commandLine, boolean stdio) throws ExecutionException {
     process.start(commandLine, stdio, this::terminatedMessage, (handler, exitCode) -> onTerminated(process, handler, exitCode));
   }
 
-  private synchronized void onTerminated(@NotNull P process, @NotNull OSProcessHandler handler, int exitCode) {
+  private synchronized void onTerminated(P process, OSProcessHandler handler, int exitCode) {
     // a deliberate stop clears the handler first, so a matching handler means the process died on its own
     if (process.handler() != handler) return;
     log.info("haxe server process terminated with exit code " + exitCode + " (" + process.id + ")");
@@ -222,17 +219,16 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   }
 
   /** Starts the process; the port it then serves on or connected through, or -1 when the start failed. */
-  protected abstract int startLocked(@NotNull P process);
+  protected abstract int startLocked(P process);
 
   /** Drops what a stopped process left behind (failures, request statistics), so a fresh one starts clean. */
-  protected abstract void clearDerivedState(@NotNull String id);
+  protected abstract void clearDerivedState(String id);
 
   /** Releases what the subclass attached to the process, such as a connection; the process is stopped. */
-  protected void afterStopLocked(@NotNull P process) {
+  protected void afterStopLocked(P process) {
   }
 
   /** The console line for a process that ended with the exit code. */
-  @NotNull
   protected abstract String terminatedMessage(int exitCode);
 
   @Override

@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The offset the server must be asked at for an offset in the editor's text.
@@ -30,7 +29,7 @@ final class HaxeServerOffsets {
   }
 
   /** The server's offset for an editor offset in the file, {@code contents} being the text the request sends, if any. Read action. */
-  static int serverOffset(@NotNull VirtualFile file, int offset, @Nullable String contents) {
+  static int serverOffset(VirtualFile file, int offset, @Nullable String contents) {
     if (!shiftsByLine(file.getDetectedLineSeparator(), contents)) return offset;
     Document document = FileDocumentManager.getInstance().getDocument(file);
     return document == null ? offset : serverOffset(offset, document.getLineNumber(offset), true);

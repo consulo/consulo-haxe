@@ -8,18 +8,17 @@ import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.HaxeLongTemplateEntry;
 import com.intellij.plugins.haxe.lang.psi.HaxeShortTemplateEntry;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
 
 public class HaxeGrazieTextExtractor extends TextExtractor {
 
     @Override
-    protected @Nullable TextContent buildTextContent(@NotNull PsiElement element, @NotNull Set<TextContent.TextDomain> allowedDomains) {
+    protected @Nullable TextContent buildTextContent(PsiElement element, Set<TextContent.TextDomain> allowedDomains) {
         if (element instanceof PsiComment comment) {
             IElementType tokenType = comment.getTokenType();
             if (tokenType == HaxeTokenTypeSets.MSL_COMMENT) {

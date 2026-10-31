@@ -27,11 +27,10 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import com.intellij.psi.PsiDocCommentOwner;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 public abstract class HaxeBaseMemberModel implements HaxeNamedComponentModel {
   protected PsiElement basePsi;
@@ -68,7 +67,6 @@ public abstract class HaxeBaseMemberModel implements HaxeNamedComponentModel {
     return basePsi;
   }
 
-  @NotNull
   public PsiElement getNameOrBasePsi() {
     PsiElement element = getNamePsi();
     if (element == null) element = getBasePsi();
@@ -76,7 +74,6 @@ public abstract class HaxeBaseMemberModel implements HaxeNamedComponentModel {
   }
 
 
-  @NotNull
   public HaxeDocumentModel getDocument() {
     if (document == null) document = new HaxeDocumentModel(this.getBasePsi());
     return document;

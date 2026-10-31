@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
@@ -11,8 +11,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The frameworks the plugin knows, in detection order: the first whose
@@ -29,8 +28,7 @@ public final class HaxeTestFrameworks {
   }
 
   /** The tests build's framework, from the SELECTED section's -lib declarations. Call inside a read action. */
-  @NotNull
-  public static HaxeTestFramework forBuildFile(@NotNull Project project, @NotNull String buildFilePath) {
+  public static HaxeTestFramework forBuildFile(Project project, String buildFilePath) {
     HaxeTestFramework detected = detectedFrameworkFor(project, buildFilePath);
     // utest, the last in detection order, is the default
     return detected != null ? detected : ALL.getLast();
@@ -43,7 +41,7 @@ public final class HaxeTestFrameworks {
    * Call inside a read action.
    */
   @Nullable
-  private static HaxeTestFramework detectedFrameworkFor(@NotNull Project project, @NotNull String buildFilePath) {
+  private static HaxeTestFramework detectedFrameworkFor(Project project, String buildFilePath) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null) return null;
     return detectedFramework(HaxeBuildSections.inspectSelected(project, buildFile).libraries());
@@ -57,7 +55,7 @@ public final class HaxeTestFrameworks {
    * configurations that predate the gate.
    */
   @Nullable
-  public static HaxeTestFramework detectedFramework(@NotNull List<HaxeBuildFileInfo.HaxeLibDependency> libraries) {
+  public static HaxeTestFramework detectedFramework(List<HaxeBuildFileInfo.HaxeLibDependency> libraries) {
     for (HaxeTestFramework framework : ALL) {
       boolean declared = libraries.stream()
         .anyMatch(library -> library.name().equalsIgnoreCase(framework.libraryName()));
@@ -74,10 +72,9 @@ public final class HaxeTestFrameworks {
    * answer every consumer (tool window tree, library sync) shares; callers
    * supply the libraries they already parsed per candidate path.
    */
-  @NotNull
-  public static List<String> testsBuildPaths(@NotNull Project project,
-                                             @NotNull String containerId,
-                                             @NotNull Map<String, List<HaxeBuildFileInfo.HaxeLibDependency>> librariesByPath) {
+  public static List<String> testsBuildPaths(Project project,
+                                             String containerId,
+                                             Map<String, List<HaxeBuildFileInfo.HaxeLibDependency>> librariesByPath) {
     List<String> candidates = new ArrayList<>();
     librariesByPath.forEach((path, libraries) -> {
       if (detectedFramework(libraries) != null) {
@@ -89,10 +86,9 @@ public final class HaxeTestFrameworks {
   }
 
   /** {@link #testsBuildPaths} for build files the caller has not parsed: their selected sections are read here. Read action. */
-  @NotNull
-  public static List<String> testsBuildPathsAmong(@NotNull Project project,
-                                                  @NotNull String containerId,
-                                                  @NotNull List<HaxeBuildFile> buildFiles) {
+  public static List<String> testsBuildPathsAmong(Project project,
+                                                  String containerId,
+                                                  List<HaxeBuildFile> buildFiles) {
     Map<String, List<HaxeBuildFileInfo.HaxeLibDependency>> librariesByPath = new LinkedHashMap<>();
     for (HaxeBuildFile buildFile : buildFiles) {
       librariesByPath.put(buildFile.file().getPath(), HaxeBuildSections.inspectSelected(project, buildFile).libraries());

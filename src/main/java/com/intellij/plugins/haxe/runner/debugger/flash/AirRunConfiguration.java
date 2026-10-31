@@ -1,26 +1,26 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.configurations.RuntimeConfigurationWarning;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.RuntimeConfigurationWarning;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.openapi.projectRoots.ProjectJdkTable;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
+import consulo.content.bundle.Sdk;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport;
@@ -28,13 +28,12 @@ import com.intellij.plugins.haxe.profiler.HaxeTelemetryCapture;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
-import com.intellij.util.execution.ParametersListUtil;
+import consulo.process.cmd.ParametersListUtil;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * An AIR run/debug configuration: the application descriptor (application.xml)
@@ -108,7 +107,7 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new AirRunConfigurationEditor(getProject());
   }
 
@@ -130,7 +129,7 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
   }
 
   @Override
-  public @NotNull Lane profilingLane() {
+  public Lane profilingLane() {
     return Lane.FLASH;
   }
 
@@ -143,7 +142,7 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
   // getState runs before before-launch tasks, so the descriptor a build step
   // produces may not exist yet.
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) throws ExecutionException {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
     // non-null exactly when the IU "Run with Profiler" executor launched us
     // with the Flash Profiler entry selected (the collector itself goes into
@@ -155,12 +154,12 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
                                           : null;
     return new DapCommandLineRunningState(env, () -> profiledAdlCommandLine(capture)) {
       @Override
-      protected @NotNull ProcessHandler startProcess() throws ExecutionException {
+      protected ProcessHandler startProcess() throws ExecutionException {
         ProcessHandler handler = super.startProcess();
         if (capture != null) {
           handler.addProcessListener(new ProcessListener() {
             @Override
-            public void processTerminated(@NotNull ProcessEvent event) {
+            public void processTerminated(ProcessEvent event) {
               capture.processExited();
             }
           });
@@ -170,7 +169,6 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
     };
   }
 
-  @NotNull
   private Path profilerSessionPath() {
     return resolveAgainstModule(descriptorPath).resolveSibling(PROFILER_SESSION_FILE_NAME);
   }
@@ -194,7 +192,6 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
    * unique app id ({@link AdlLaunches#uniqueIdDescriptor}): a debug player
    * orphaned by a stopped fdb would otherwise swallow the launch.
    */
-  @NotNull
   public GeneralCommandLine createAdlCommandLine(boolean debugLaunch) throws ExecutionException {
     Path descriptor = resolveDescriptor();
     Path contentRoot = resolveContentRoot(descriptor);
@@ -208,7 +205,6 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
 
   // --- resolution ---
 
-  @NotNull
   private Path resolveDescriptor() throws ExecutionException {
     if (descriptorPath.isBlank()) {
       throw new ExecutionException(HaxeDebuggerBundle.message("air.runner.no.descriptor"));
@@ -221,8 +217,7 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
   }
 
   /** The directory the descriptor's {@code <content>} resolves against; the descriptor's own directory when unset. */
-  @NotNull
-  private Path resolveContentRoot(@NotNull Path descriptor) {
+  private Path resolveContentRoot(Path descriptor) {
     if (contentRootPath.isBlank()) {
       Path parent = descriptor.getParent();
       return parent != null ? parent : descriptor;
@@ -230,7 +225,6 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
     return resolveAgainstModule(contentRootPath);
   }
 
-  @NotNull
   private Path resolveAdl() throws ExecutionException {
     Path adl = findAdl();
     if (adl == null) {
@@ -261,7 +255,7 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     readModule(element);
     descriptorPath = orEmpty(JDOMExternalizerUtil.readField(element, DESCRIPTOR));
@@ -272,7 +266,7 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element); // also serializes the module
     JDOMExternalizerUtil.writeField(element, DESCRIPTOR, descriptorPath);
     JDOMExternalizerUtil.writeField(element, CONTENT_ROOT, contentRootPath);

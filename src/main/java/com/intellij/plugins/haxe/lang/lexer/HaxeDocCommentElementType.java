@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.PsiBuilder;
-import com.intellij.lang.PsiBuilderFactory;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.language.parser.PsiBuilder;
+import consulo.language.parser.PsiBuilderFactory;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.tree.ILazyParseableElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.ast.ILazyParseableElementType;
 
 /**
  * The doc comment chameleon: the flex lexer still emits one token, and the
@@ -27,7 +26,7 @@ public class HaxeDocCommentElementType extends ILazyParseableElementType {
   }
 
   @Override
-  protected ASTNode doParseContents(@NotNull ASTNode chameleon, @NotNull PsiElement psi) {
+  protected ASTNode doParseContents(ASTNode chameleon, PsiElement psi) {
     Project project = psi.getProject();
     PsiBuilder builder = PsiBuilderFactory.getInstance()
       .createBuilder(project, chameleon, new HaxeDocLexer(), getLanguage(), chameleon.getChars());

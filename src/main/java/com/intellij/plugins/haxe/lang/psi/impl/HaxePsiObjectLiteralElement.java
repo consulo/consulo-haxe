@@ -19,10 +19,9 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 @CustomLog
 public abstract class HaxePsiObjectLiteralElement extends HaxePsiFieldImpl {
@@ -33,7 +32,7 @@ public abstract class HaxePsiObjectLiteralElement extends HaxePsiFieldImpl {
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     HaxeComponentName componentName = getComponentName();
     if (componentName != null) {
       return componentName.getIdentifier().getText();

@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.ide.inspections.members;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeSemanticsUtil;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import java.util.Collection;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 
@@ -20,7 +19,7 @@ import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 public class HaxeParameterInitializerTypeInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeMethod.class, HaxeParameterInitializerTypeInspection::checkParameterInitializers);
   }
   public static void checkParameterInitializers(final HaxeMethod methodPsi, final HaxeProblemReporter reporter) {

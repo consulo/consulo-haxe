@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.ui.ValidationInfo;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.ui.ex.awt.ValidationInfo;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.ui.components.JBTextField;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBTextField;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -24,7 +23,7 @@ final class HaxelibGitInstallDialog extends DialogWrapper {
   private JBTextField urlField;
   private JBTextField refField;
 
-  HaxelibGitInstallDialog(@NotNull Project project, @NotNull String libraryName,
+  HaxelibGitInstallDialog(Project project, String libraryName,
                           @Nullable String initialUrl, @Nullable String initialRef) {
     super(project);
     setTitle(HaxeBundle.message("haxelib.explorer.git.dialog.title", libraryName));
@@ -34,7 +33,7 @@ final class HaxelibGitInstallDialog extends DialogWrapper {
   }
 
   @Override
-  protected @NotNull JComponent createCenterPanel() {
+  protected JComponent createCenterPanel() {
     panel.setPreferredSize(JBUI.size(480, -1));
     return panel;
   }
@@ -52,7 +51,6 @@ final class HaxelibGitInstallDialog extends DialogWrapper {
     return null;
   }
 
-  @NotNull
   String getUrl() {
     return urlField.getText().trim();
   }

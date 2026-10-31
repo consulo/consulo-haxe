@@ -17,21 +17,20 @@
  */
 package com.intellij.plugins.haxe.config.sdk;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.WriteAction;
-import com.intellij.openapi.fileChooser.FileChooserDescriptor;
+import consulo.application.ApplicationManager;
+import consulo.application.WriteAction;
+import consulo.fileChooser.FileChooserDescriptor;
 import com.intellij.openapi.projectRoots.*;
 import com.intellij.openapi.projectRoots.impl.ProjectJdkImpl;
 import com.intellij.openapi.roots.JavadocOrderRootType;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.util.JDOMUtil;
-import com.intellij.openapi.util.SystemInfo;
+import consulo.content.OrderRootType;
+import consulo.util.jdom.JDOMUtil;
+import consulo.application.util.SystemInfo;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeCommonBundle;
-import com.intellij.util.xmlb.XmlSerializer;
+import consulo.util.xml.serializer.XmlSerializer;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -134,7 +133,6 @@ public class HaxeSdkType extends SdkType {
     return JDOMUtil.write(current).equals(JDOMUtil.write(stored));
   }
 
-  @NotNull
   @Override
   public FileChooserDescriptor getHomeChooserDescriptor() {
     final FileChooserDescriptor result = super.getHomeChooserDescriptor();

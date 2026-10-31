@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.ide.inspections.buildfiles;
 
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.codeInspection.LocalInspectionTool;
-import com.intellij.codeInspection.LocalQuickFix;
-import com.intellij.codeInspection.ProblemDescriptor;
-import com.intellij.codeInspection.ProblemsHolder;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.language.editor.inspection.LocalInspectionTool;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.inspection.ProblemsHolder;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.buildsystem.hxml.psi.HXMLFile;
 import com.intellij.plugins.haxe.hxml.psi.HXMLLib;
@@ -19,15 +19,14 @@ import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeInstalledLibraries;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeInstalledLibraries.InstalledLibrary;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeInstalledLibraries.LibraryStatus;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibMutations;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiElementVisitor;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.XmlElementVisitor;
 import com.intellij.psi.xml.XmlAttributeValue;
 import com.intellij.psi.xml.XmlTag;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.collection.ContainerUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -40,7 +39,7 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
   private static final String HAXELIB_TAG = "haxelib";
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     PsiFile file = holder.getFile();
     boolean buildFile = file instanceof HXMLFile || HaxeProjectXmlFiles.isProjectXml(file);
     if (!buildFile) return PsiElementVisitor.EMPTY_VISITOR;
@@ -53,7 +52,7 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
 
   /** The installed picture as last fetched; null while there is none, with a fetch requested that re-runs the inspection when it lands. */
   @Nullable
-  private static Map<String, InstalledLibrary> installedPicture(@NotNull Project project) {
+  private static Map<String, InstalledLibrary> installedPicture(Project project) {
     HaxeInstalledLibraries libraries = HaxeInstalledLibraries.getInstance(project);
     Map<String, InstalledLibrary> installed = libraries.snapshot();
     if (installed == null) libraries.refreshAsync();
@@ -61,9 +60,9 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
   }
 
   /** Registers a problem for each dependency the installed picture lacks, with the install as its fix. */
-  private record MissingLibraryReporter(@NotNull ProblemsHolder holder, @NotNull Map<String, InstalledLibrary> installed) {
+  private record MissingLibraryReporter(ProblemsHolder holder, Map<String, InstalledLibrary> installed) {
 
-    void check(@NotNull PsiElement element, @NotNull TextRange nameRange, @NotNull HaxeLibDependency library) {
+    void check(PsiElement element, TextRange nameRange, HaxeLibDependency library) {
       LibraryStatus status = HaxeInstalledLibraries.status(installed, library);
       if (status.installed()) return;
       InstallLibraryFix fix = new InstallLibraryFix(library.name(), library.version(), status.selectedVersion());
@@ -71,8 +70,7 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
     }
 
     /** Names the missing version when the library itself is installed. */
-    @NotNull
-    private static String message(@NotNull HaxeLibDependency library, @NotNull LibraryStatus status) {
+    private static String message(HaxeLibDependency library, LibraryStatus status) {
       if (status.selectedVersion() != null) {
         return HaxeBundle.message("haxe.inspections.missing.library.version.message", library.name(), library.version());
       }
@@ -83,12 +81,12 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
   private static final class HxmlLibraryVisitor extends HXMLVisitor {
     private final MissingLibraryReporter reporter;
 
-    private HxmlLibraryVisitor(@NotNull MissingLibraryReporter reporter) {
+    private HxmlLibraryVisitor(MissingLibraryReporter reporter) {
       this.reporter = reporter;
     }
 
     @Override
-    public void visitLib(@NotNull HXMLLib lib) {
+    public void visitLib(HXMLLib lib) {
       HXMLValue value = ContainerUtil.getFirstItem(lib.getValueList());
       if (value == null) return;
       HaxeLibDependency library = HaxeLibDependency.parse(librarySpec(value.getText()));
@@ -96,8 +94,7 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
     }
 
     /// The `name[:version]` part of the value: the lexer keeps a trailing comment inside the value token.
-    @NotNull
-    private static String librarySpec(@NotNull String valueText) {
+    private static String librarySpec(String valueText) {
       int end = StringUtil.indexOfAny(valueText, " \t");
       return end < 0 ? valueText : valueText.substring(0, end);
     }
@@ -106,12 +103,12 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
   private static final class ProjectXmlLibraryVisitor extends XmlElementVisitor {
     private final MissingLibraryReporter reporter;
 
-    private ProjectXmlLibraryVisitor(@NotNull MissingLibraryReporter reporter) {
+    private ProjectXmlLibraryVisitor(MissingLibraryReporter reporter) {
       this.reporter = reporter;
     }
 
     @Override
-    public void visitXmlTag(@NotNull XmlTag tag) {
+    public void visitXmlTag(XmlTag tag) {
       if (!HAXELIB_TAG.equalsIgnoreCase(tag.getLocalName())) return;
       XmlAttributeValue name = HaxeXmlAttributeValues.nameAttributeValue(tag);
       if (name == null || name.getValue().isBlank()) return;
@@ -126,19 +123,19 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
     private final @Nullable String version;
     private final @Nullable String selectedVersion;
 
-    private InstallLibraryFix(@NotNull String name, @Nullable String version, @Nullable String selectedVersion) {
+    private InstallLibraryFix(String name, @Nullable String version, @Nullable String selectedVersion) {
       this.name = name;
       this.version = version;
       this.selectedVersion = selectedVersion;
     }
 
     @Override
-    public @NotNull String getName() {
+    public String getName() {
       return HaxeBundle.message("haxe.inspections.missing.library.fix", name);
     }
 
     @Override
-    public @NotNull String getFamilyName() {
+    public String getFamilyName() {
       return HaxeBundle.message("haxe.inspections.missing.library.fix.family");
     }
 
@@ -148,12 +145,12 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
     }
 
     @Override
-    public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull ProblemDescriptor previewDescriptor) {
+    public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
       return IntentionPreviewInfo.EMPTY;
     }
 
     @Override
-    public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+    public void applyFix(Project project, ProblemDescriptor descriptor) {
       HaxelibMutations.install(project, name, version, selectedVersion);
     }
   }

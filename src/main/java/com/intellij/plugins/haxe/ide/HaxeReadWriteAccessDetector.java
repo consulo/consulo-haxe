@@ -15,36 +15,33 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.highlighting.ReadWriteAccessDetector;
+import consulo.language.editor.highlight.ReadWriteAccessDetector;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.util.HaxeExpressionUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
 
 public class HaxeReadWriteAccessDetector extends ReadWriteAccessDetector {
   @Override
-  public boolean isReadWriteAccessible(@NotNull final PsiElement element) {
+  public boolean isReadWriteAccessible(final PsiElement element) {
     return element instanceof HaxePsiField || element instanceof HaxeClass || element instanceof HaxeMethod;
   }
 
   @Override
-  public boolean isDeclarationWriteAccess(@NotNull final PsiElement element) {
+  public boolean isDeclarationWriteAccess(final PsiElement element) {
     if (element instanceof HaxePsiField && ((HaxePsiField)element).getVarInit() != null) {
       return true;
     }
     return element instanceof HaxeParameter && ((HaxeParameter)element).getDeclarationScope() instanceof HaxeForStatement;
   }
 
-  @NotNull
   @Override
-  public Access getReferenceAccess(@NotNull final PsiElement referencedElement, @NotNull final PsiReference reference) {
+  public Access getReferenceAccess(final PsiElement referencedElement, final PsiReference reference) {
     return getExpressionAccess(reference.getElement());
   }
 
-  @NotNull
   @Override
-  public Access getExpressionAccess(@NotNull final PsiElement expression) {
+  public Access getExpressionAccess(final PsiElement expression) {
     if (!(expression instanceof HaxeExpression)) {
       return Access.Read;
     }

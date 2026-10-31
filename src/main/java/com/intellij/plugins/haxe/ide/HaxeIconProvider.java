@@ -18,18 +18,17 @@
 package com.intellij.plugins.haxe.ide;
 
 import com.intellij.ide.IconProvider;
-import com.intellij.openapi.util.Iconable;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.component.util.Iconable;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponent;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.List;
@@ -39,7 +38,7 @@ import java.util.List;
  */
 public class HaxeIconProvider extends IconProvider {
   @Override
-  public Icon getIcon(@NotNull PsiElement element, @Iconable.IconFlags int flags) {
+  public Icon getIcon(PsiElement element, @Iconable.IconFlags int flags) {
     if (element instanceof HaxeFile) {
       return getHaxeFileIcon((HaxeFile)element, flags);
     }

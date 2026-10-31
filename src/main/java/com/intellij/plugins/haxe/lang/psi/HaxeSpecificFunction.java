@@ -21,10 +21,9 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiParameter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,12 +33,11 @@ public class HaxeSpecificFunction extends HaxeAbstractTypeDeclarationImpl {
   public static class Argument extends HaxeFunctionArgumentImpl {
     final private HaxeParameter parameter;
 
-    public Argument(@NotNull HaxeParameter parameter) {
+    public Argument(HaxeParameter parameter) {
       super(parameter.getNode());
       this.parameter = parameter;
     }
 
-    @NotNull
     public ResultHolder getType() {
       return HaxeTypeResolver.getTypeFromTypeTag(parameter.getTypeTag(), parameter);
     }
@@ -85,10 +83,10 @@ public class HaxeSpecificFunction extends HaxeAbstractTypeDeclarationImpl {
   final private HaxeFunctionType functionType;
   final private HaxeMethod method;
 
-  private HaxeSpecificFunction(@NotNull HaxeAbstractTypeDeclaration psiClass,
+  private HaxeSpecificFunction(HaxeAbstractTypeDeclaration psiClass,
                                @Nullable HaxeMethod method,
                                @Nullable HaxeFunctionType functionType,
-                               @NotNull HaxeGenericSpecialization specialization) {
+                               HaxeGenericSpecialization specialization) {
     super(psiClass.getNode());
     this.psiClass = psiClass;
     this.specialization = specialization;
@@ -96,22 +94,22 @@ public class HaxeSpecificFunction extends HaxeAbstractTypeDeclarationImpl {
     this.method = method;
   }
 
-  public HaxeSpecificFunction(@NotNull HaxeAbstractTypeDeclaration psiClass, @NotNull HaxeMethod method, @NotNull HaxeGenericSpecialization specialization) {
+  public HaxeSpecificFunction(HaxeAbstractTypeDeclaration psiClass, HaxeMethod method, HaxeGenericSpecialization specialization) {
     this(psiClass, method, null, specialization);
   }
 
-  public HaxeSpecificFunction(@NotNull HaxeAbstractTypeDeclaration psiClass, @NotNull HaxeFunctionType functionType, @NotNull HaxeGenericSpecialization specialization) {
+  public HaxeSpecificFunction(HaxeAbstractTypeDeclaration psiClass, HaxeFunctionType functionType, HaxeGenericSpecialization specialization) {
     this(psiClass, null, functionType, specialization);
   }
 
 
-  public static HaxeSpecificFunction tryCreate(HaxeFunctionType functionType, @NotNull HaxeGenericSpecialization specialization) {
+  public static HaxeSpecificFunction tryCreate(HaxeFunctionType functionType, HaxeGenericSpecialization specialization) {
     // if SDK is not configured we wont find the SDK Function class so we return null instead
     HaxeAbstractTypeDeclaration functionClass = getFunctionClass(functionType);
     if (functionClass == null) return null;
     return new HaxeSpecificFunction(functionClass, functionType, specialization);
   }
-  public static HaxeSpecificFunction tryCreate(@NotNull HaxeMethod method,  @NotNull HaxeGenericSpecialization specialization) {
+  public static HaxeSpecificFunction tryCreate(HaxeMethod method,  HaxeGenericSpecialization specialization) {
     // if SDK is not configured we wont find the SDK Function class so we return null instead
     HaxeAbstractTypeDeclaration functionClass = getFunctionClass(method);
     if (functionClass == null) return null;
@@ -126,7 +124,6 @@ public class HaxeSpecificFunction extends HaxeAbstractTypeDeclarationImpl {
     return specialization;
   }
 
-  @NotNull
   public List<HaxeFunctionArgument> getFunctionArgumentList() {
     if (null != functionType) {
       return functionType.getFunctionArgumentList();

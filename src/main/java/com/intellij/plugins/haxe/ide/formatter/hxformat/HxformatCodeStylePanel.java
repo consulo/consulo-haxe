@@ -2,13 +2,12 @@ package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeOptionsPreviewPanelBase;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.util.ui.FormBuilder;
-import com.intellij.util.ui.UIUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.util.FormBuilder;
+import consulo.ui.ex.awt.UIUtil;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JPanel;
 
@@ -40,7 +39,7 @@ public class HxformatCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  public void apply(@NotNull CodeStyleSettings settings) {
+  public void apply(CodeStyleSettings settings) {
     haxeSettings(settings).USE_PROJECT_HXFORMAT = useProjectConfig.isSelected();
   }
 
@@ -50,7 +49,7 @@ public class HxformatCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  protected void resetImpl(@NotNull CodeStyleSettings settings) {
+  protected void resetImpl(CodeStyleSettings settings) {
     useProjectConfig.setSelected(haxeSettings(settings).USE_PROJECT_HXFORMAT);
   }
 

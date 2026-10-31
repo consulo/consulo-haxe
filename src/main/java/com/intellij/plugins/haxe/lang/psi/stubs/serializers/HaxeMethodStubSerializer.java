@@ -12,14 +12,13 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeMethodStub;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeModuleStub;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.stubs.StubInputStream;
-import com.intellij.psi.stubs.StubOutputStream;
-import com.intellij.psi.stubs.StubSerializer;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
+import consulo.language.ast.IElementType;
+import consulo.index.io.StringRef;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
@@ -33,21 +32,20 @@ public class HaxeMethodStubSerializer implements StubSerializer<HaxeMethodStub> 
   }
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return  "haxe.method." + myElementType;
   }
 
   @Override
-  public void serialize(@NotNull HaxeMethodStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+  public void serialize(HaxeMethodStub stub, StubOutputStream dataStream) throws IOException {
     dataStream.writeName(stub.getName());
     dataStream.writeVarInt(stub.getKeywordFlags());
     dataStream.writeVarInt(stub.getMetaFlags());
     dataStream.writeVarInt(stub.getPropertyFlags());
   }
 
-  @NotNull
   @Override
-  public HaxeMethodStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+  public HaxeMethodStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
     StringRef nameRef = dataStream.readName();
     int keywordFlags = dataStream.readVarInt();
     int metaFlags = dataStream.readVarInt();
@@ -57,7 +55,7 @@ public class HaxeMethodStubSerializer implements StubSerializer<HaxeMethodStub> 
   }
 
   @Override
-  public void indexStub(@NotNull HaxeMethodStub stub, @NotNull IndexSink sink) {
+  public void indexStub(HaxeMethodStub stub, IndexSink sink) {
     if (HaxeIndexUtil.fileBelongToPlatformSpecificStd(stub)) {
       return;
     }
@@ -80,7 +78,7 @@ public class HaxeMethodStubSerializer implements StubSerializer<HaxeMethodStub> 
     }
   }
 
-  private static void addToFqn(@NotNull IndexSink sink, @NonNull HaxeMethodStub stub) {
+  private static void addToFqn(IndexSink sink, @NonNull HaxeMethodStub stub) {
     HaxeBaseMemberModel model = stub.getPsi().getModel();
     if(model != null) {
       FullyQualifiedInfo qualifiedInfo = model.getQualifiedInfo();

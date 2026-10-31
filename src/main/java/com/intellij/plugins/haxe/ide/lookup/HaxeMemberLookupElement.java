@@ -17,11 +17,11 @@
  */
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.completion.InsertionContext;
+import consulo.language.editor.completion.lookup.InsertionContext;
 import com.intellij.codeInsight.completion.JavaCompletionUtil;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
-import com.intellij.codeInsight.lookup.LookupElementRenderer;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
+import consulo.language.editor.completion.lookup.LookupElementRenderer;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -31,8 +31,7 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
 import icons.HaxeIcons;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
@@ -168,9 +167,9 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
 
 
 
-  public HaxeMemberLookupElement(@NotNull HaxeBaseMemberModel memberModel,
-                                 @NotNull HaxeGenericResolver memberResolver,
-                                 @NotNull HaxeMethodContext context,
+  public HaxeMemberLookupElement(HaxeBaseMemberModel memberModel,
+                                 HaxeGenericResolver memberResolver,
+                                 HaxeMethodContext context,
                                  @Nullable SpecificTypeReference leftReference,
                                  boolean functionType) {
     this.model = memberModel;
@@ -182,7 +181,6 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
 
 
 
-  @NotNull
   @Override
   public String getLookupString() {
     return model.getName();
@@ -325,7 +323,7 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
     }
   }
 
-  private @NotNull String getParameterListAsText() {
+  private String getParameterListAsText() {
     if(model instanceof HaxeMethodModel methodModel) {
       if (!methodModel.canContainGenerics()) {
         // make parameterlist without resolve
@@ -350,7 +348,7 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
   }
 
   @Override
-  public void handleInsert(@NotNull InsertionContext context) {
+  public void handleInsert(InsertionContext context) {
     boolean hasParams = false;
     boolean isMethod = false;
       if (model instanceof HaxeMethodModel methodModel)  {
@@ -380,7 +378,6 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
     return null;
   }
 
-  @NotNull
   @Override
   public Object getObject() {
     return model.getNamePsi();

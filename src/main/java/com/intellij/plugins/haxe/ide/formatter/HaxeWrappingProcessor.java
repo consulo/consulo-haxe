@@ -17,14 +17,14 @@
  */
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.formatting.Wrap;
-import com.intellij.formatting.WrapType;
-import com.intellij.lang.ASTNode;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.formatter.FormatterUtil;
-import com.intellij.psi.formatter.WrappingUtil;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.Wrap;
+import consulo.language.codeStyle.WrapType;
+import consulo.language.ast.ASTNode;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.codeStyle.FormatterUtil;
+import consulo.ide.impl.psi.formatter.WrappingUtil;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeLiteralItemRules;

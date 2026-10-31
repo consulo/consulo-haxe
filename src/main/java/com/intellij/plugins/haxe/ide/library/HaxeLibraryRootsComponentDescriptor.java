@@ -17,21 +17,20 @@
  */
 package com.intellij.plugins.haxe.ide.library;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.ProjectBundle;
+import consulo.module.Module;
+import consulo.project.ProjectBundle;
 import com.intellij.openapi.projectRoots.ui.Util;
 import com.intellij.openapi.roots.JavadocOrderRootType;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.roots.libraries.ui.AttachRootButtonDescriptor;
-import com.intellij.openapi.roots.libraries.ui.LibraryRootsComponentDescriptor;
-import com.intellij.openapi.roots.libraries.ui.OrderRootTypePresentation;
-import com.intellij.openapi.roots.libraries.ui.RootDetector;
-import com.intellij.openapi.roots.ui.configuration.libraryEditor.DefaultLibraryRootsComponentDescriptor;
-import com.intellij.openapi.roots.ui.configuration.libraryEditor.LibraryEditor;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.content.OrderRootType;
+import consulo.content.library.ui.AttachRootButtonDescriptor;
+import consulo.content.library.ui.LibraryRootsComponentDescriptor;
+import consulo.content.library.ui.OrderRootTypePresentation;
+import consulo.content.library.ui.RootDetector;
+import consulo.ide.impl.idea.openapi.roots.ui.configuration.libraryEditor.DefaultLibraryRootsComponentDescriptor;
+import consulo.content.library.ui.LibraryEditor;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Arrays;
@@ -42,11 +41,10 @@ import java.util.List;
  */
 public class HaxeLibraryRootsComponentDescriptor extends LibraryRootsComponentDescriptor {
   @Override
-  public OrderRootTypePresentation getRootTypePresentation(@NotNull OrderRootType type) {
+  public OrderRootTypePresentation getRootTypePresentation(OrderRootType type) {
     return DefaultLibraryRootsComponentDescriptor.getDefaultPresentation(type);
   }
 
-  @NotNull
   @Override
   public List<? extends RootDetector> getRootDetectors() {
     return Arrays.asList(
@@ -55,7 +53,6 @@ public class HaxeLibraryRootsComponentDescriptor extends LibraryRootsComponentDe
     );
   }
 
-  @NotNull
   @Override
   public List<? extends AttachRootButtonDescriptor> createAttachButtons() {
     return List.of(new AttachUrlJavadocDescriptor());
@@ -67,10 +64,10 @@ public class HaxeLibraryRootsComponentDescriptor extends LibraryRootsComponentDe
     }
 
     @Override
-    public VirtualFile[] selectFiles(@NotNull JComponent parent,
+    public VirtualFile[] selectFiles(JComponent parent,
                                      @Nullable VirtualFile initialSelection,
                                      @Nullable Module contextModule,
-                                     @NotNull LibraryEditor libraryEditor) {
+                                     LibraryEditor libraryEditor) {
       final VirtualFile vFile = Util.showSpecifyJavadocUrlDialog(parent);
       if (vFile != null) {
         return new VirtualFile[]{vFile};

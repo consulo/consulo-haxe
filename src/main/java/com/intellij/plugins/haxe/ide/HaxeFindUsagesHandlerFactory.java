@@ -15,20 +15,19 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.find.findUsages.FindUsagesHandler;
-import com.intellij.find.findUsages.FindUsagesHandlerFactory;
-import com.intellij.lang.findUsages.FindUsagesProvider;
+import consulo.find.FindUsagesHandler;
+import consulo.find.FindUsagesHandlerFactory;
+import consulo.language.findUsage.FindUsagesProvider;
 import com.intellij.lang.findUsages.LanguageFindUsages;
-import com.intellij.openapi.progress.ProcessCanceledException;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.Messages;
+import consulo.component.ProcessCanceledException;
+import consulo.project.Project;
+import consulo.ui.ex.awt.Messages;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFileSystemItem;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFileSystemItem;
 import com.intellij.psi.PsiMethod;
-import com.intellij.psi.PsiReference;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiReference;
 
 public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {
 
@@ -47,7 +46,7 @@ public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {
   }
 
   @Override
-  public boolean canFindUsages(@NotNull final PsiElement element) {
+  public boolean canFindUsages(final PsiElement element) {
 
     if (element instanceof PsiFileSystemItem) {
       if (((PsiFileSystemItem)element).getVirtualFile() == null)
@@ -63,7 +62,7 @@ public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {
   }
 
   @Override
-  public FindUsagesHandler createFindUsagesHandler(@NotNull final PsiElement element, final boolean forHighlightUsages) {
+  public FindUsagesHandler createFindUsagesHandler(final PsiElement element, final boolean forHighlightUsages) {
     if (canFindUsages(element)) {
       PsiElement target = HaxeFindUsagesUtil.getTargetElement(element);
 
@@ -98,7 +97,7 @@ public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {
   /** Button text AND ordering -- see TestInterface*/
   final static String[] OVERRIDING_OPTIONS = {BASE_CLASS, CURRENT_CLASS, ANCESTOR_CLASSES};
 
-  private String askWhetherToSearchForOverridingMethods(@NotNull PsiElement psiElement) {
+  private String askWhetherToSearchForOverridingMethods(PsiElement psiElement) {
     // TODO: Externalize the strings.
     int answer = Messages.showDialog(psiElement.getProject(),
                                           "Method is implemented in a base class or interface.  Would you like to find callers of the base class(es)?",

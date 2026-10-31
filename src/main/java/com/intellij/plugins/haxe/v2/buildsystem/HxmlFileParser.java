@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.v2.buildsystem;
 
-import com.intellij.openapi.util.io.FileUtilRt;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.io.FileUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,7 +32,7 @@ public final class HxmlFileParser {
   @FunctionalInterface
   public interface IncludeReader {
     @Nullable
-    String read(@NotNull String path);
+    String read(String path);
   }
 
   // written above every expanded reference so a section keeps the name of the
@@ -77,12 +76,12 @@ public final class HxmlFileParser {
   }
 
   /** Whether the flag token starts a new {@code --next} compilation section. */
-  public static boolean isNextSeparator(@NotNull String token) {
+  public static boolean isNextSeparator(String token) {
     return token.equals(NEXT_SEPARATOR);
   }
 
   /** Whether the flag token starts the shared {@code --each} block. */
-  public static boolean isEachSeparator(@NotNull String token) {
+  public static boolean isEachSeparator(String token) {
     return token.equals(EACH_SEPARATOR);
   }
 
@@ -99,26 +98,25 @@ public final class HxmlFileParser {
    * ({@code --next other.hxml} inside an included file) is split off so it
    * still expands.
    */
-  @NotNull
-  public static String flatten(@NotNull String content, @NotNull IncludeReader reader) {
+  public static String flatten(String content, IncludeReader reader) {
     StringBuilder flat = new StringBuilder();
     flattenInto(content, reader, new HashSet<>(), flat);
     return flat.toString();
   }
 
-  private static void flattenInto(@NotNull String content,
-                                  @NotNull IncludeReader reader,
-                                  @NotNull Set<String> visited,
-                                  @NotNull StringBuilder out) {
+  private static void flattenInto(String content,
+                                  IncludeReader reader,
+                                  Set<String> visited,
+                                  StringBuilder out) {
     for (String rawLine : content.lines().toList()) {
       appendFlattened(rawLine, reader, visited, out);
     }
   }
 
-  private static void appendFlattened(@NotNull String rawLine,
-                                      @NotNull IncludeReader reader,
-                                      @NotNull Set<String> visited,
-                                      @NotNull StringBuilder out) {
+  private static void appendFlattened(String rawLine,
+                                      IncludeReader reader,
+                                      Set<String> visited,
+                                      StringBuilder out) {
     String line = rawLine.trim();
     // the flag token and the rest of the line; a separator's trailing token
     // belongs to the FOLLOWING section
@@ -147,7 +145,7 @@ public final class HxmlFileParser {
    * stacked after it is a nested include — that entry's implementation detail.
    */
   @Nullable
-  public static String leadingIncludedFile(@NotNull String sectionContent) {
+  public static String leadingIncludedFile(String sectionContent) {
     for (String rawLine : sectionContent.lines().toList()) {
       String line = rawLine.trim();
       if (line.startsWith(INCLUDE_MARKER)) {
@@ -161,7 +159,7 @@ public final class HxmlFileParser {
   }
 
   /** A line the compiler acts on - not blank, not a comment (which covers the {@code # include} markers). */
-  private static boolean isSignificantLine(@NotNull String rawLine) {
+  private static boolean isSignificantLine(String rawLine) {
     String line = rawLine.trim();
     return !line.isEmpty() && !line.startsWith("#");
   }
@@ -174,8 +172,7 @@ public final class HxmlFileParser {
    * ({@code compile-cs.hxml}, {@code compile-cs.hxml#2}). Selections stored by
    * identity survive chain edits; a removed section simply stops matching.
    */
-  @NotNull
-  public static List<String> sectionIds(@NotNull String rootFileName, @NotNull List<String> sections) {
+  public static List<String> sectionIds(String rootFileName, List<String> sections) {
     List<String> ids = new ArrayList<>();
     Map<String, Integer> occurrences = new HashMap<>();
     for (String section : sections) {
@@ -196,8 +193,7 @@ public final class HxmlFileParser {
    * a section declaring neither target nor main. Index-aligned with
    * {@code sections}.
    */
-  @NotNull
-  public static List<String> sectionDescriptors(@NotNull List<String> sections) {
+  public static List<String> sectionDescriptors(List<String> sections) {
     List<HaxeBuildFileInfo> infos = sections.stream().map(HxmlFileParser::parse).toList();
     List<String> mains = sections.stream().map(HxmlFileParser::mainClass).toList();
 
@@ -211,7 +207,6 @@ public final class HxmlFileParser {
   }
 
   /** The target's display name, else the main class's simple name, else empty. */
-  @NotNull
   private static String baseDescriptor(@Nullable HaxeTarget target, @Nullable String main) {
     if (target != null) return target.toString();
     if (main != null) return StringUtil.getShortName(main);
@@ -225,8 +220,8 @@ public final class HxmlFileParser {
    * is left alone (appending a shared value separates nothing); a remaining
    * tie is the section number's job.
    */
-  private static void extendCollidingDescriptors(@NotNull List<String> descriptors,
-                                                 @NotNull IntFunction<@Nullable String> extras) {
+  private static void extendCollidingDescriptors(List<String> descriptors,
+                                                 IntFunction<@Nullable String> extras) {
     Map<String, List<Integer>> groups = new LinkedHashMap<>();
     for (int i = 0; i < descriptors.size(); i++) {
       if (!descriptors.get(i).isEmpty()) {
@@ -247,8 +242,7 @@ public final class HxmlFileParser {
   }
 
   /** Parses effective (include-merged) hxml content — see {@link #flatten}. */
-  @NotNull
-  public static HaxeBuildFileInfo parse(@NotNull String content) {
+  public static HaxeBuildFileInfo parse(String content) {
     ParseAccumulator accumulator = new ParseAccumulator();
     for (HxmlLine line : significantLines(content).toList()) {
       String flag = line.flag();
@@ -283,39 +277,36 @@ public final class HxmlFileParser {
   }
 
   /** One significant hxml line as (flag, value); the value is null for a bare flag. */
-  private record HxmlLine(@NotNull String flag, @Nullable String value) {
+  private record HxmlLine(String flag, @Nullable String value) {
   }
 
   /** The compiler-visible lines tokenised — the one line grammar {@link #parse} and {@link #mainClass} share. */
-  @NotNull
-  private static Stream<HxmlLine> significantLines(@NotNull String content) {
+  private static Stream<HxmlLine> significantLines(String content) {
     return content.lines()
       .filter(HxmlFileParser::isSignificantLine)
       .map(HxmlFileParser::tokeniseLine);
   }
 
-  @NotNull
-  private static HxmlLine tokeniseLine(@NotNull String rawLine) {
+  private static HxmlLine tokeniseLine(String rawLine) {
     // the flag token and the rest of the line, which stays ONE argument
     String[] tokens = rawLine.trim().split("\\s+", 2);
     return new HxmlLine(tokens[0], tokens.length > 1 ? tokens[1].trim() : null);
   }
 
   // "name" or "name=value"
-  @NotNull
-  private static HaxeDefine parseDefine(@NotNull String value) {
+  private static HaxeDefine parseDefine(String value) {
     String[] parts = value.split("=", 2);
     return new HaxeDefine(parts[0], parts.length > 1 ? parts[1] : null);
   }
 
   /** A token naming another hxml - an include line or a command-line argument: a bare path with the hxml extension, never a flag. */
-  public static boolean isHxmlReference(@NotNull String token) {
+  public static boolean isHxmlReference(String token) {
     return !token.startsWith("-") && FileUtilRt.extensionEquals(token, HXMLFileType.DEFAULT_EXTENSION);
   }
 
   /** The target a compiler flag selects ({@code -js}, {@code --jvm}, ...), or null for non-target flags. */
   @Nullable
-  public static HaxeTarget targetForFlag(@NotNull String flag) {
+  public static HaxeTarget targetForFlag(String flag) {
     return TARGET_FLAGS.get(flag);
   }
 
@@ -324,7 +315,7 @@ public final class HxmlFileParser {
    * selects the target — unlike {@link #parse}, whose target is the first
    * one declared, this also sees a {@code --next} section further down.
    */
-  public static boolean declaresTarget(@NotNull String content, @NotNull HaxeTarget target) {
+  public static boolean declaresTarget(String content, HaxeTarget target) {
     return significantLines(content).anyMatch(line -> TARGET_FLAGS.get(line.flag()) == target);
   }
 
@@ -333,21 +324,21 @@ public final class HxmlFileParser {
    * flag, Haxe 5's {@code --custom-target}, or {@code --run}. Content without
    * one compiles for the compiler's default platform.
    */
-  public static boolean declaresAnyTarget(@NotNull String content) {
+  public static boolean declaresAnyTarget(String content) {
     return significantLines(content).anyMatch(line -> isTargetSelection(line.flag()));
   }
 
-  private static boolean isTargetSelection(@NotNull String flag) {
+  private static boolean isTargetSelection(String flag) {
     return TARGET_FLAGS.containsKey(flag) || CUSTOM_TARGET_FLAG.equals(flag) || RUN_FLAGS.contains(flag);
   }
 
   /** Whether the flag declares the build's main class ({@code -main}/{@code --main}/{@code -m}). */
-  public static boolean isMainFlag(@NotNull String flag) {
+  public static boolean isMainFlag(String flag) {
     return MAIN_FLAGS.contains(flag);
   }
 
   /** Whether the flag compiles and runs the main class on the interpreter ({@code --run}/{@code -x}). */
-  public static boolean isRunFlag(@NotNull String flag) {
+  public static boolean isRunFlag(String flag) {
     return RUN_FLAGS.contains(flag);
   }
 
@@ -358,7 +349,7 @@ public final class HxmlFileParser {
    * read separately from {@link #parse} - only artifact launching needs it.
    */
   @Nullable
-  public static String mainClass(@NotNull String content) {
+  public static String mainClass(String content) {
     return significantLines(content)
       .filter(line -> MAIN_FLAGS.contains(line.flag()) && line.value() != null)
       .map(HxmlLine::value)
@@ -368,14 +359,14 @@ public final class HxmlFileParser {
 
   /** The class a section starts from: its {@code -main} class, else the class {@code --run} compiles and runs; null when neither. */
   @Nullable
-  public static String entryClass(@NotNull String content) {
+  public static String entryClass(String content) {
     String main = mainClass(content);
     return main != null ? main : runClass(content);
   }
 
   /** The class of the first {@code --run}/{@code -x} line; the words after it are the program's own arguments. */
   @Nullable
-  private static String runClass(@NotNull String content) {
+  private static String runClass(String content) {
     return significantLines(content)
       .filter(line -> RUN_FLAGS.contains(line.flag()) && line.value() != null)
       // the class, then whitespace, then the program's arguments
@@ -410,7 +401,6 @@ public final class HxmlFileParser {
     @Nullable String targetOutput;
     @Nullable String customTarget;
 
-    @NotNull
     HaxeBuildFileInfo toInfo() {
       // a custom target surfaces as the defines the compiler sets for it, so
       // define consumers (CC evaluation, variant activation) need no extra field

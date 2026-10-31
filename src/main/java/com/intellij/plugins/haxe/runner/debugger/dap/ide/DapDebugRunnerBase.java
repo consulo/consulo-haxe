@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfile;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RunnerSettings;
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.process.ColoredProcessHandler;
-import com.intellij.execution.process.ProcessTerminatedListener;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.execution.runners.GenericProgramRunner;
-import com.intellij.execution.ui.RunContentDescriptor;
-import com.intellij.util.net.NetUtils;
-import com.intellij.xdebugger.XDebugProcess;
-import com.intellij.xdebugger.XDebugProcessStarter;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XDebuggerManager;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfile;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RunnerSettings;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.ide.impl.idea.execution.process.ColoredProcessHandler;
+import consulo.execution.process.ProcessTerminatedListener;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.runner.GenericProgramRunner;
+import consulo.execution.ui.RunContentDescriptor;
+import consulo.ide.impl.idea.util.net.NetUtils;
+import consulo.execution.debug.XDebugProcess;
+import consulo.xdebugger.XDebugProcessStarter;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.XDebuggerManager;
 import com.intellij.xdebugger.XSessionStartedResult;
 import java.io.IOException;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The debug-session start dance shared by every DAP debugger, as a template:
@@ -63,12 +62,12 @@ public abstract class DapDebugRunnerBase<C extends RunConfiguration, B extends D
   }
 
   @Override
-  public boolean canRun(@NotNull String executorId, @NotNull RunProfile profile) {
+  public boolean canRun(String executorId, RunProfile profile) {
     return DefaultDebugExecutor.EXECUTOR_ID.equals(executorId) && configurationClass().isInstance(profile);
   }
 
   @Override
-  protected RunContentDescriptor doExecute(@NotNull RunProfileState state, @NotNull ExecutionEnvironment environment)
+  protected RunContentDescriptor doExecute(RunProfileState state, ExecutionEnvironment environment)
     throws ExecutionException {
     C configuration = configurationClass().cast(environment.getRunProfile());
     validate(configuration);
@@ -94,9 +93,8 @@ public abstract class DapDebugRunnerBase<C extends RunConfiguration, B extends D
       // getRunContentDescriptor is deprecated and logs an error)
       XSessionStartedResult started = XDebuggerManager.getInstance(environment.getProject())
         .newSessionBuilder(new XDebugProcessStarter() {
-          @NotNull
           @Override
-          public XDebugProcess start(@NotNull XDebugSession session) {
+          public XDebugProcess start(XDebugSession session) {
             // lightweight: the DAP conversation starts asynchronously in sessionInitialized()
             return new DapDebugProcess(session, backend, debuggeeHandler);
           }

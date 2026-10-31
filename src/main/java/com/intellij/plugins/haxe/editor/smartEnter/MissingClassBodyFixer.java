@@ -18,15 +18,14 @@
  */
 package com.intellij.plugins.haxe.editor.smartEnter;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.editor.Editor;
+import consulo.language.ast.ASTNode;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeCodeGenerateUtil;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.util.IncorrectOperationException;
 
 /**
  * Created by as3boyan on 06.10.14.
@@ -48,11 +47,11 @@ public class MissingClassBodyFixer implements Fixer {
     }
   }
 
-  private boolean isModuleComponent(@NotNull PsiElement element) {
+  private boolean isModuleComponent(PsiElement element) {
     return element.getParent() instanceof HaxeModule;
   }
 
-  private boolean isMissingBody(@NotNull HaxeClass haxeClass) {
+  private boolean isMissingBody(HaxeClass haxeClass) {
     return null == haxeClass.getNode().findChildByType(HaxeTokenTypes.CLASS_BODY);
   }
 
@@ -100,7 +99,7 @@ public class MissingClassBodyFixer implements Fixer {
     }
   }
 
-  private void fixPartialBody(@NotNull Editor editor, @NotNull HaxeClassBody body) {
+  private void fixPartialBody(Editor editor, HaxeClassBody body) {
     if (!HaxeCodeGenerateUtil.addStringAtErrorElement(editor, body, CLASS_BODY_END)) {
       HaxeCodeGenerateUtil.addMissingDelimiters(editor, body, HaxeTokenTypes.PLCURLY, HaxeTokenTypes.PRCURLY);
     }

@@ -16,13 +16,12 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiElement;
-import com.intellij.refactoring.RefactoringBundle;
-import com.intellij.refactoring.ui.UsageViewDescriptorAdapter;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.editor.refactoring.RefactoringBundle;
+import consulo.language.editor.refactoring.ui.UsageViewDescriptorAdapter;
 import com.intellij.refactoring.util.classMembers.ClassMembersUtil;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +52,6 @@ public class ExtractSuperClassViewDescriptor extends UsageViewDescriptorAdapter 
     }
   }
 
-  @NotNull
   public PsiElement[] getElements() {
     return myElements;
   }

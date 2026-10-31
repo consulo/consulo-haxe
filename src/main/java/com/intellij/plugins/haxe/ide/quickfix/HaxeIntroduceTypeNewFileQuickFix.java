@@ -1,38 +1,37 @@
 package com.intellij.plugins.haxe.ide.quickfix;
 
-import com.intellij.codeInspection.LocalQuickFix;
-import com.intellij.codeInspection.ProblemDescriptor;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import com.intellij.codeInspection.util.IntentionFamilyName;
-import com.intellij.openapi.command.CommandProcessor;
-import com.intellij.openapi.project.Project;
+import consulo.undoRedo.CommandProcessor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.ide.quickfix.typedialog.HaxeCreateTypeDialogBuilder;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeIdentifier;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.SmartPsiElementPointer;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.SmartPsiElementPointer;
 
 import static com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil.CLASS_TEMPLATE;
-import static com.intellij.psi.SmartPointerManager.createPointer;
+import static consulo.language.psi.SmartPointerManager.createPointer;
 
 /** Creates the unresolved type as a new file in the identifier's package. */
 public class HaxeIntroduceTypeNewFileQuickFix implements LocalQuickFix {
 
-    protected final @NotNull SmartPsiElementPointer<HaxeIdentifier> myPsiTargetPointer;
+    protected final SmartPsiElementPointer<HaxeIdentifier> myPsiTargetPointer;
 
-    public HaxeIntroduceTypeNewFileQuickFix(@NotNull HaxeIdentifier identifier) {
+    public HaxeIntroduceTypeNewFileQuickFix(HaxeIdentifier identifier) {
         myPsiTargetPointer = createPointer(identifier);
     }
 
     @Override
-    public @IntentionFamilyName @NotNull String getFamilyName() {
+    public @IntentionFamilyName String getFamilyName() {
         return HaxeBundle.message("haxe.quickfix.create.type.in.new.file");
     }
 
     @Override
-    public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+    public void applyFix(Project project, ProblemDescriptor descriptor) {
         CommandProcessor commandProcessor = CommandProcessor.getInstance();
         commandProcessor.markCurrentCommandAsGlobal(project);
         commandProcessor.allowMergeGlobalCommands(() -> {

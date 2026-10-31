@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.inspections.unused;
 
 import com.intellij.codeInspection.*;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiParserFacade;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiParserFacade;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.Collection;
 
@@ -19,19 +18,17 @@ public class HaxeUnusedDeclarationsFixes  {
 
   public static LocalQuickFix createRemoveVarFix(String text) {
     return new LocalQuickFix() {
-      @NotNull
       @Override
       public String getName() {
         return HaxeBundle.message("haxe.inspections.unused.var.remove", text);
       }
 
-      @NotNull
       public String getFamilyName() {
         return getName();
       }
 
       @Override
-      public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+      public void applyFix(Project project, ProblemDescriptor descriptor) {
         PsiElement element = descriptor.getStartElement();
         if (element.getParent() instanceof  HaxeLocalVarDeclaration varDeclaration) {
           HaxeVarInit init = varDeclaration.getVarInit();
@@ -81,19 +78,17 @@ public class HaxeUnusedDeclarationsFixes  {
   }
   public static LocalQuickFix createRemoveFieldFix(String text) {
     return new LocalQuickFix() {
-      @NotNull
       @Override
       public String getName() {
         return HaxeBundle.message("haxe.inspections.unused.field.remove", text);
       }
 
-      @NotNull
       public String getFamilyName() {
         return getName();
       }
 
       @Override
-      public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+      public void applyFix(Project project, ProblemDescriptor descriptor) {
         PsiElement element = descriptor.getStartElement();
         if (element.getParent() instanceof HaxeFieldDeclaration fieldDeclaration) {
           fieldDeclaration.delete();
@@ -103,19 +98,17 @@ public class HaxeUnusedDeclarationsFixes  {
   }
   public static LocalQuickFix createAddKeepMetaFix(String text) {
     return new LocalQuickFix() {
-    @NotNull
     @Override
     public String getName() {
       return HaxeBundle.message("haxe.inspections.unused.field.keep.meta", text);
     }
 
-    @NotNull
     public String getFamilyName() {
       return getName();
     }
 
       @Override
-      public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+      public void applyFix(Project project, ProblemDescriptor descriptor) {
         PsiElement element = descriptor.getStartElement();
         if (element.getParent() instanceof HaxeFieldDeclaration fieldDeclaration) {
           PsiElement meta = HaxeElementGenerator.createMeta(element.getProject(), KEEP, true);
@@ -135,19 +128,17 @@ public class HaxeUnusedDeclarationsFixes  {
 
   public static LocalQuickFix createRemoveMethodFix(String text) {
     return new LocalQuickFix() {
-      @NotNull
       @Override
       public String getName() {
         return HaxeBundle.message("haxe.inspections.unused.method.remove", text);
       }
 
-      @NotNull
       public String getFamilyName() {
         return getName();
       }
 
       @Override
-      public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+      public void applyFix(Project project, ProblemDescriptor descriptor) {
         PsiElement element = descriptor.getStartElement();
         if (element.getParent() instanceof HaxeMethodDeclaration fieldDeclaration) {
           fieldDeclaration.delete();
@@ -160,19 +151,17 @@ public class HaxeUnusedDeclarationsFixes  {
   }
   public static LocalQuickFix createRemoveFunctionFix(String text) {
     return new LocalQuickFix() {
-      @NotNull
       @Override
       public String getName() {
         return HaxeBundle.message("haxe.inspections.unused.function.remove", text);
       }
 
-      @NotNull
       public String getFamilyName() {
         return getName();
       }
 
       @Override
-      public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+      public void applyFix(Project project, ProblemDescriptor descriptor) {
         PsiElement element = descriptor.getStartElement();
         if (element.getParent() instanceof HaxeLocalFunctionDeclaration fieldDeclaration) {
           fieldDeclaration.delete();

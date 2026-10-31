@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.factories;
 
-import com.intellij.lang.LighterAST;
-import com.intellij.lang.LighterASTNode;
+import consulo.language.ast.LighterAST;
+import consulo.language.ast.LighterASTNode;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -9,12 +9,11 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.model.HaxeCompilerMetadata;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.stubs.LightStubElementFactory;
-import com.intellij.psi.stubs.StubElement;
+import consulo.language.psi.stub.StubElement;
 import com.intellij.psi.stubs.StubElementFactory;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -27,21 +26,20 @@ public class HaxeClassStubFactory implements StubElementFactory<HaxeClassStub, H
     private final HaxeElementType myElementType;
     private final BiFunction<HaxeClassStub, HaxeElementType, HaxeClass> myPsiCreator;
 
-    public HaxeClassStubFactory(@NotNull HaxeElementType elementType,
-                                @NotNull BiFunction<HaxeClassStub, HaxeElementType, HaxeClass> psiCreator) {
+    public HaxeClassStubFactory(HaxeElementType elementType,
+                                BiFunction<HaxeClassStub, HaxeElementType, HaxeClass> psiCreator) {
         myElementType = elementType;
         this.myPsiCreator = psiCreator;
     }
 
 
     @Override
-    public HaxeClass createPsi(@NotNull HaxeClassStub stub) {
+    public HaxeClass createPsi(HaxeClassStub stub) {
         return myPsiCreator.apply(stub, myElementType);
     }
 
-    @NotNull
     @Override
-    public HaxeClassStub createStub(@NotNull HaxeClass psi, StubElement parentStub) {
+    public HaxeClassStub createStub(HaxeClass psi, StubElement parentStub) {
         String name = psi.getName();
         String fullyQualifiedName = psi.getFullyQualifiedName();
 
@@ -106,13 +104,13 @@ public class HaxeClassStubFactory implements StubElementFactory<HaxeClassStub, H
                 superNamesArray, metaFlags);
     }
 
-    private boolean hasEnumPsiElement(@NotNull HaxeClass psi) {
+    private boolean hasEnumPsiElement(HaxeClass psi) {
         return psi instanceof HaxeAbstractTypeDeclaration declaration &&
                 declaration.getAbstractClassType().getFirstChild().textMatches("enum");
     }
 
     /** Walks preceding sibling metadata and packs the result into a metaFlags bitmask. */
-    private static int buildMetaFlags(@NotNull HaxeClass psi) {
+    private static int buildMetaFlags(HaxeClass psi) {
         var metas = HaxeMetadataUtils.getMetadataList(psi, HaxeMeta.COMPILE_TIME);
         int flags = 0;
         for (HaxeMeta meta : metas) {
@@ -134,7 +132,7 @@ public class HaxeClassStubFactory implements StubElementFactory<HaxeClassStub, H
     }
 
     @Nullable
-    private static String getUnresolvedTypeName(@NotNull HaxeType type) {
+    private static String getUnresolvedTypeName(HaxeType type) {
         // Get the text of the reference expression without resolving (used for typedefs as getHaxeExtendsList resolves)
         var refExpr = type.getReferenceExpression();
         return refExpr != null ? refExpr.getText() : null;

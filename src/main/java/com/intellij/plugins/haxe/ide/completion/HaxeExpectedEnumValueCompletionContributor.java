@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.ProcessingContext;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -33,9 +32,9 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
   public HaxeExpectedEnumValueCompletionContributor() {
     CompletionProvider<CompletionParameters> provider = new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
-                                    @NotNull ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+      protected void addCompletions(CompletionParameters parameters,
+                                    ProcessingContext context,
+                                    CompletionResultSet result) {
         addExpectedEnumValues(parameters, result);
       }
     };
@@ -43,7 +42,7 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
     extend(CompletionType.SMART, isSimpleIdentifier.andNot(inImportOrUsing), provider);
   }
 
-  private static void addExpectedEnumValues(@NotNull CompletionParameters parameters, @NotNull CompletionResultSet result) {
+  private static void addExpectedEnumValues(CompletionParameters parameters, CompletionResultSet result) {
     HaxeClass enumClass = expectedEnumClass(parameters);
     if (enumClass == null) return;
 
@@ -57,7 +56,7 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
 
   /** The enum whose values the completed expression is expected to yield, or null when the site declares no enum type. */
   @Nullable
-  public static HaxeClass expectedEnumClass(@NotNull CompletionParameters parameters) {
+  public static HaxeClass expectedEnumClass(CompletionParameters parameters) {
     PsiElement position = parameters.getPosition();
     HaxeReferenceExpression reference = PsiTreeUtil.getParentOfType(position, HaxeReferenceExpression.class);
     // in a chain the left side dictates the members; the expected type adds nothing
@@ -73,7 +72,7 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
    * with the lambda contributor, which offers a function literal at the same sites.
    */
   @Nullable
-  static ResultHolder declaredExpectedType(@NotNull HaxeReferenceExpression reference) {
+  static ResultHolder declaredExpectedType(HaxeReferenceExpression reference) {
     PsiElement parent = reference.getParent();
     if (parent instanceof HaxeAssignExpression assign) {
       return assignTargetDeclaredType(assign, reference);
@@ -87,8 +86,8 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
   }
 
   @Nullable
-  private static ResultHolder assignTargetDeclaredType(@NotNull HaxeAssignExpression assign,
-                                                       @NotNull HaxeReferenceExpression reference) {
+  private static ResultHolder assignTargetDeclaredType(HaxeAssignExpression assign,
+                                                       HaxeReferenceExpression reference) {
     List<HaxeExpression> expressions = assign.getExpressionList();
     if (expressions.size() < 2) return null;
     HaxeExpression left = expressions.getFirst();
@@ -106,12 +105,12 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
 
   /** The type a declaration's tag names; null without a tag (the type would need inference). */
   @Nullable
-  private static ResultHolder taggedType(@Nullable HaxeTypeTag tag, @NotNull PsiElement declaration) {
+  private static ResultHolder taggedType(@Nullable HaxeTypeTag tag, PsiElement declaration) {
     return tag == null ? null : HaxeTypeResolver.getTypeFromTypeTag(tag, declaration);
   }
 
   @Nullable
-  private static HaxeClass enumClassOf(@NotNull ResultHolder expected) {
+  private static HaxeClass enumClassOf(ResultHolder expected) {
     SpecificHaxeClassReference classType = expected.getClassType();
     if (classType == null) return null;
     SpecificTypeReference unwrapped = classType.fullyResolveTypeDefAndUnwrapNullTypeReference();
@@ -121,7 +120,7 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
     return haxeClass != null && haxeClass.isEnum() ? haxeClass : null;
   }
 
-  private static List<HaxeBaseMemberModel> enumValues(@NotNull HaxeClass enumClass) {
+  private static List<HaxeBaseMemberModel> enumValues(HaxeClass enumClass) {
     HaxeClassModel model = enumClass.getModel();
     if (model instanceof HaxeEnumModel enumModel) {
       return enumModel.getValues().stream()

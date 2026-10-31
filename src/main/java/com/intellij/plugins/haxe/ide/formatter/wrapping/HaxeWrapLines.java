@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Kind;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.LOCAL_VAR_DECLARATION;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.LOCAL_VAR_DECLARATION_LIST;
@@ -29,7 +28,7 @@ final class HaxeWrapLines {
 
   /** The node's joined line; null when the node is not in a file. */
   @Nullable
-  static HaxeJoinedLine lineOf(@NotNull ASTNode node, @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe) {
+  static HaxeJoinedLine lineOf(ASTNode node, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
     HaxeJoinedLine.Context context = HaxeJoinedLine.Context.of(node, common);
     if (context == null) return null;
     HaxeJoinedLine line = context.statementLine();

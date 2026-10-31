@@ -15,10 +15,9 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.module.Module;
+import consulo.module.Module;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,15 +26,15 @@ public class HaxeLibraryDependency extends HaxeLibraryReference {
   final private HaxeLibraryList reliants;
 
 
-  public HaxeLibraryDependency(@NotNull Module module, @NotNull String name, @Nullable String semver) {
+  public HaxeLibraryDependency(Module module, String name, @Nullable String semver) {
     this(module, name, semver, null);
   }
 
-  public HaxeLibraryDependency(@NotNull Module module, @NotNull String name, @Nullable String semver, @Nullable HaxeLibrary reliant) {
+  public HaxeLibraryDependency(Module module, String name, @Nullable String semver, @Nullable HaxeLibrary reliant) {
     this(HaxelibProjectUpdater.getLibraryCache(module), name, semver, reliant);
   }
 
-  public HaxeLibraryDependency(@NotNull ModuleLibraryCache owner, @NotNull String name, @Nullable String semver, @Nullable HaxeLibrary reliant) {
+  public HaxeLibraryDependency(ModuleLibraryCache owner, String name, @Nullable String semver, @Nullable HaxeLibrary reliant) {
     super(owner, name, HaxelibSemVer.create(semver), false);
     reliants = new HaxeLibraryList(owner.getSdk());
     if (null != reliant) {
@@ -43,7 +42,7 @@ public class HaxeLibraryDependency extends HaxeLibraryReference {
     }
   }
 
-  public HaxeLibraryDependency(@NotNull ModuleLibraryCache owner, @NotNull String name, @Nullable String semver, @NotNull HaxeLibraryList reliants) {
+  public HaxeLibraryDependency(ModuleLibraryCache owner, String name, @Nullable String semver, HaxeLibraryList reliants) {
     this(owner, name, semver, (HaxeLibrary)null);
     this.reliants.addAll(reliants);
   }
@@ -61,7 +60,6 @@ public class HaxeLibraryDependency extends HaxeLibraryReference {
 
   // Note: This was intended to override getPresentableName(), but doing so
   //       makes it difficult to locate the library in the project list.
-  @NotNull
   public String computePresentableName() {
     String name = super.getPresentableName();
     List<String> relnames = null;

@@ -17,13 +17,12 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.Disposable;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.module.Module;
+import consulo.content.bundle.Sdk;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Hashtable;
 
@@ -62,8 +61,7 @@ public class ProjectLibraryCacheManager implements Disposable {
    * @param module - module to look up libraries for.
    * @return a library manager for the given module.
    */
-  @NotNull
-  public ModuleLibraryCache getLibraryManager(@NotNull Module module) {
+  public ModuleLibraryCache getLibraryManager(Module module) {
     Sdk sdk = HaxelibSdkUtils.lookupSdk(module);
     if(myCacheMap.containsKey(module)) {
       return myCacheMap.get(module).getLibraryCache();
@@ -95,17 +93,15 @@ public class ProjectLibraryCacheManager implements Disposable {
     final Module module;
     final ModuleLibraryCache myMgr;
 
-    public SdkEntry(@NotNull Module module, @NotNull Sdk sdk) {
+    public SdkEntry(Module module, Sdk sdk) {
       this.module = module;
       myMgr = new ModuleLibraryCache(module, sdk);
     }
 
-    @NotNull
     public String getName() {
       return module.getName();
     }
 
-    @NotNull
     public ModuleLibraryCache getLibraryCache() {
       return myMgr;
     }

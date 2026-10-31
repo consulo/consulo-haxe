@@ -1,19 +1,17 @@
 package com.intellij.plugins.haxe.lang.psi.stubs;
 
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.StubBasedPsiElement;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.SmartList;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.Unmodifiable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.StubBasedPsiElement;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.SmartList;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
 
-import static com.intellij.psi.util.PsiTreeUtil.findChildrenOfAnyType;
-import static com.intellij.psi.util.PsiTreeUtil.getChildrenOfAnyType;
+import static consulo.language.psi.util.PsiTreeUtil.findChildrenOfAnyType;
+import static consulo.language.psi.util.PsiTreeUtil.getChildrenOfAnyType;
 
 public class StubPsiTreeUtil {
 
@@ -50,7 +48,7 @@ public class StubPsiTreeUtil {
         return null;
     }
 
-    public static @Unmodifiable @NotNull <T extends PsiElement> List<T> getStubChildrenOfAnyType(@Nullable PsiElement element, @NotNull Class<? extends T> @NotNull ... classes) {
+    public static <T extends PsiElement> List<T> getStubChildrenOfAnyType(@Nullable PsiElement element, Class<? extends T> ... classes) {
         if (element == null) return Collections.emptyList();
 
         StubElement<?> stub = element instanceof StubBasedPsiElement ? ((StubBasedPsiElement<?>)element).getStub() : null;

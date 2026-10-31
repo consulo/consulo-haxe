@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.fileEditor.FileEditorManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.newvfs.BulkFileListener;
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
-import com.intellij.ui.EditorNotifications;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.fileEditor.FileEditorManager;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.event.BulkFileListener;
+import consulo.virtualFileSystem.event.VFileEvent;
+import consulo.fileEditor.EditorNotifications;
+import consulo.util.collection.ContainerUtil;
 
 import java.util.List;
 
@@ -19,12 +18,12 @@ import java.util.List;
 public final class HaxeGeneratedPreviewStaleRefresh implements BulkFileListener {
   private final Project project;
 
-  public HaxeGeneratedPreviewStaleRefresh(@NotNull Project project) {
+  public HaxeGeneratedPreviewStaleRefresh(Project project) {
     this.project = project;
   }
 
   @Override
-  public void after(@NotNull List<? extends VFileEvent> events) {
+  public void after(List<? extends VFileEvent> events) {
     if (!ContainerUtil.exists(events, HaxeSavedSourcesStamp::isHaxeSourceChange)) return;
     EditorNotifications notifications = EditorNotifications.getInstance(project);
     for (VirtualFile file : FileEditorManager.getInstance(project).getOpenFiles()) {

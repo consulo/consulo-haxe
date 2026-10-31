@@ -1,20 +1,19 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerValue;
 import com.intellij.plugins.haxe.runner.debugger.dap.EvaluationPath;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Variable;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.VariableKind;
 import javax.swing.Icon;
-import com.intellij.xdebugger.XExpression;
-import com.intellij.xdebugger.frame.XCompositeNode;
-import com.intellij.xdebugger.frame.XValueChildrenList;
-import com.intellij.xdebugger.frame.XValueModifier;
-import com.intellij.xdebugger.frame.XValueNode;
-import com.intellij.xdebugger.frame.XValuePlace;
-import com.intellij.xdebugger.frame.presentation.XRegularValuePresentation;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.debug.breakpoint.XExpression;
+import consulo.execution.debug.frame.XCompositeNode;
+import consulo.execution.debug.frame.XValueChildrenList;
+import consulo.execution.debug.frame.XValueModifier;
+import consulo.execution.debug.frame.XValueNode;
+import consulo.execution.debug.frame.XValuePlace;
+import consulo.execution.debug.frame.presentation.XRegularValuePresentation;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A variable from the debugger: value + type as reported, expandable when the
@@ -47,7 +46,7 @@ final class DapValue extends HaxeDebuggerValue {
   }
 
   @Override
-  public void computePresentation(@NotNull XValueNode node, @NotNull XValuePlace place) {
+  public void computePresentation(XValueNode node, XValuePlace place) {
     boolean expandable = variable.getVariablesReference() > 0;
 
     String type = variable.getType();
@@ -70,7 +69,7 @@ final class DapValue extends HaxeDebuggerValue {
   }
 
   @Override
-  public void computeChildren(@NotNull XCompositeNode node) {
+  public void computeChildren(XCompositeNode node) {
     int reference = variable.getVariablesReference();
     if (reference <= 0) {
       node.addChildren(XValueChildrenList.EMPTY, true);
@@ -104,7 +103,7 @@ final class DapValue extends HaxeDebuggerValue {
       }
 
       @Override
-      public void setValue(@NotNull XExpression expression, @NotNull XModificationCallback callback) {
+      public void setValue(XExpression expression, XModificationCallback callback) {
         String text = expression.getExpression();
         process.onRequestThread(() -> {
           try {

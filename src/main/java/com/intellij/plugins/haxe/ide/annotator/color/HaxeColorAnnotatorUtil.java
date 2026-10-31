@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.annotator.color;
 
-import com.intellij.lang.annotation.AnnotationBuilder;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.colors.TextAttributesKey;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeColorAnnotatorUtil {
 
@@ -26,7 +25,7 @@ public class HaxeColorAnnotatorUtil {
       .create();
   }
 
-  public static @NotNull AnnotationBuilder annotationBuilder(AnnotationHolder holder, TextRange range, TextAttributesKey textAttributesKey) {
+  public static AnnotationBuilder annotationBuilder(AnnotationHolder holder, TextRange range, TextAttributesKey textAttributesKey) {
     return holder.newSilentAnnotation(HighlightSeverity.INFORMATION)
       .textAttributes(textAttributesKey)
       .range(range);

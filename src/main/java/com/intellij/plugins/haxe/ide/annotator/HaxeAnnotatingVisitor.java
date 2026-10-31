@@ -19,14 +19,13 @@
  */
 package com.intellij.plugins.haxe.ide.annotator;
 
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
+import consulo.application.progress.ProgressIndicatorProvider;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.Set;
 
@@ -39,7 +38,7 @@ public abstract class HaxeAnnotatingVisitor extends HaxeVisitor {
     "$type", "__call__", "__vmem_set__", "__vmem_get__", "__vmem_sign__", "__global__", "_global", "__foreach__");
 
   @Override
-  public void visitReferenceExpression(@NotNull HaxeReferenceExpression reference) {
+  public void visitReferenceExpression(HaxeReferenceExpression reference) {
     if (reference.getTokenType() != HaxeTokenTypes.REFERENCE_EXPRESSION) {
       return; // call, array access, this, literal, etc
     }
@@ -62,19 +61,19 @@ public abstract class HaxeAnnotatingVisitor extends HaxeVisitor {
     super.visitReferenceExpression(reference);
   }
 
-  private boolean isBuiltInMethod(@NotNull HaxeReferenceExpression reference) {
+  private boolean isBuiltInMethod(HaxeReferenceExpression reference) {
     return BUILTIN.contains(reference.getReferenceName()) &&
            reference.getParent() instanceof HaxeCallExpression &&
            !(reference.getParent().getParent() instanceof HaxeReference);
   }
 
-  private boolean isInsidePackageStatement(@NotNull HaxeReferenceExpression reference) {
+  private boolean isInsidePackageStatement(HaxeReferenceExpression reference) {
     return PsiTreeUtil.getParentOfType(reference, HaxePackageStatement.class) != null;
 
   }
 
   @Override
-  public void visitMethodDeclaration(@NotNull HaxeMethodDeclaration functionDeclaration) {
+  public void visitMethodDeclaration(HaxeMethodDeclaration functionDeclaration) {
     if (functionDeclaration.isDeprecated()) {
       handleDeprecatedFunctionDeclaration(functionDeclaration);
     }
@@ -83,7 +82,7 @@ public abstract class HaxeAnnotatingVisitor extends HaxeVisitor {
   }
 
   @Override
-  public void visitCallExpression(@NotNull HaxeCallExpression o) {
+  public void visitCallExpression(HaxeCallExpression o) {
     final PsiElement child = o.getFirstChild();
     if (child instanceof HaxeReferenceExpression referenceExpression) {
       final PsiElement reference = referenceExpression.resolve();
@@ -99,7 +98,7 @@ public abstract class HaxeAnnotatingVisitor extends HaxeVisitor {
   }
 
   @Override
-  public void visitFieldDeclaration(@NotNull HaxeFieldDeclaration fieldDeclaration) {
+  public void visitFieldDeclaration(HaxeFieldDeclaration fieldDeclaration) {
     if (fieldDeclaration.isDeprecated()) {
       handleDeprecatedFieldDeclaration(fieldDeclaration);
     }
@@ -140,7 +139,7 @@ public abstract class HaxeAnnotatingVisitor extends HaxeVisitor {
     }
   }
 
-  private boolean isDeprecatedMeta(@NotNull HaxeMeta meta) {
+  private boolean isDeprecatedMeta(HaxeMeta meta) {
     return meta.isType(HaxeMeta.DEPRECATED);
   }
 }

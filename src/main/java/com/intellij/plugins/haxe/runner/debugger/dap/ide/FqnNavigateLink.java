@@ -1,34 +1,33 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.progress.ProcessCanceledException;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.Task;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ModalityState;
+import consulo.application.ReadAction;
+import consulo.component.ProcessCanceledException;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.Task;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceUtil;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.pom.Navigatable;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.OpenSourceUtil;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import com.intellij.xdebugger.frame.XFullValueEvaluator;
-import com.intellij.xdebugger.frame.XValueNode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.navigation.Navigatable;
+import consulo.language.psi.PsiElement;
+import consulo.ui.ex.OpenSourceUtil;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import consulo.execution.debug.frame.XFullValueEvaluator;
+import consulo.execution.debug.frame.XValueNode;
+import org.jspecify.annotations.Nullable;
 
 /** Turns a debugger value naming a class or member into a "Navigate" link on its tree node. */
 final class FqnNavigateLink {
 
-  static void attach(@NotNull XValueNode node, @NotNull Project project, @NotNull String value) {
+  static void attach(XValueNode node, Project project, String value) {
     String possibleQname = stripFunctionPrefix(value);
     if (HaxeReferenceUtil.textCanBeQname(possibleQname)) {
       new Task.Backgroundable(project, HaxeDebuggerBundle.message("dap.debugger.value.navigate.resolving"), true) {
         @Override
-        public void run(@NotNull ProgressIndicator indicator) {
+        public void run(ProgressIndicator indicator) {
           PsiElement element = resolve(project, possibleQname);
           if (element instanceof HaxeNamedComponent component) {
             // getName() reads the stub tree - back under the read lock, the
@@ -43,7 +42,7 @@ final class FqnNavigateLink {
     }
   }
 
-  private static @Nullable PsiElement resolve(@NotNull Project project, @NotNull String value) {
+  private static @Nullable PsiElement resolve(Project project, String value) {
     try {
       return ReadAction.computeCancellable(() -> HaxeQnameResolveUtil.findClassOrMember(value, project));
     }
@@ -61,17 +60,17 @@ final class FqnNavigateLink {
   }
 
   private static class NavigatableValue extends XFullValueEvaluator {
-    private final @NotNull Project myProject;
-    private final @NotNull String myValue;
+    private final Project myProject;
+    private final String myValue;
 
-    public NavigatableValue(String message, String tooltip, @NotNull String value, @NotNull Project project) {
+    public NavigatableValue(String message, String tooltip, String value, Project project) {
       super(message, new LinkAttributes(tooltip, null, null));
       myProject = project;
       myValue = value;
     }
 
     @Override
-    public void startEvaluation(@NotNull XFullValueEvaluationCallback callback) {
+    public void startEvaluation(XFullValueEvaluationCallback callback) {
       ReadAction.nonBlocking(this::getNavigatable)
         // opening an editor changes the model, which the platform refuses under any() modality
         .finishOnUiThread(ModalityState.nonModal(), this::performNavigation)

@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.display.client.HaxeDisplayClient.RequestObserver;
 import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -38,18 +37,16 @@ public final class HaxeServerMetrics {
   private final Project project;
   private final Map<String, Counters> byServer = new ConcurrentHashMap<>();
 
-  public HaxeServerMetrics(@NotNull Project project) {
+  public HaxeServerMetrics(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeServerMetrics getInstance(@NotNull Project project) {
+  public static HaxeServerMetrics getInstance(Project project) {
     return project.getService(HaxeServerMetrics.class);
   }
 
   /** The display client's observer that counts one server's requests here. */
-  @NotNull
-  public RequestObserver observerFor(@NotNull String serverId) {
+  public RequestObserver observerFor(String serverId) {
     return new RequestObserver() {
       @Override
       public void beforeRequest(String method) {
@@ -66,7 +63,7 @@ public final class HaxeServerMetrics {
     };
   }
 
-  public void requestStarted(@NotNull String serverId) {
+  public void requestStarted(String serverId) {
     Counters counters = countersOf(serverId);
     synchronized (counters) {
       counters.pending++;
@@ -75,7 +72,7 @@ public final class HaxeServerMetrics {
   }
 
   /** A request started before its server's counters were cleared (a restart) has nothing pending left to release. */
-  public void requestFinished(@NotNull String serverId, long millis, boolean success) {
+  public void requestFinished(String serverId, long millis, boolean success) {
     Counters counters = countersOf(serverId);
     synchronized (counters) {
       counters.requests++;
@@ -88,13 +85,12 @@ public final class HaxeServerMetrics {
   }
 
   /** Forgets one server's counters, so a stopped or restarted server starts from zero. */
-  public void clear(@NotNull String serverId) {
+  public void clear(String serverId) {
     byServer.remove(serverId);
     announce();
   }
 
-  @NotNull
-  public Snapshot snapshot(@NotNull String serverId) {
+  public Snapshot snapshot(String serverId) {
     Counters counters = byServer.get(serverId);
     if (counters == null) return Snapshot.EMPTY;
     synchronized (counters) {
@@ -103,8 +99,7 @@ public final class HaxeServerMetrics {
     }
   }
 
-  @NotNull
-  private Counters countersOf(@NotNull String serverId) {
+  private Counters countersOf(String serverId) {
     return byServer.computeIfAbsent(serverId, ignored -> new Counters());
   }
 
@@ -113,7 +108,7 @@ public final class HaxeServerMetrics {
     project.getMessageBus().syncPublisher(HaxeServerMetricsListener.TOPIC).metricsChanged();
   }
 
-  private void announceFailure(@NotNull String serverId, @NotNull String method, long millis, @NotNull DisplayRequestException failure) {
+  private void announceFailure(String serverId, String method, long millis, DisplayRequestException failure) {
     if (project.isDisposed()) return;
     String reason = failure.getMessage() != null ? failure.getMessage() : failure.toString();
     project.getMessageBus().syncPublisher(HaxeServerMetricsListener.TOPIC).requestFailed(serverId, method, millis, reason);

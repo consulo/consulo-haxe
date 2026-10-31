@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,11 +10,10 @@ import java.util.List;
  * its form as one argument, so the form's ending (nothing, a space or
  * {@code =}) decides how the tool sees the flag and its value joined.
  */
-public record HaxeToolFlagSpellings(@NotNull String defineForm, @NotNull String classpathForm, @NotNull String macroForm) {
+public record HaxeToolFlagSpellings(String defineForm, String classpathForm, String macroForm) {
 
   /** Respells plain hxml arguments into the tool's forwarding forms; anything else passes through. */
-  @NotNull
-  public List<String> respell(@NotNull List<String> plainArguments) {
+  public List<String> respell(List<String> plainArguments) {
     List<String> spelled = new ArrayList<>();
     for (int i = 0; i < plainArguments.size(); i++) {
       String argument = plainArguments.get(i);

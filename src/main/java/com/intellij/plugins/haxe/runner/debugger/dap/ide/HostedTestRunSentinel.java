@@ -3,8 +3,7 @@ package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The completion line an IDE-injected reporter prints when a BROWSER-hosted
@@ -22,14 +21,13 @@ public final class HostedTestRunSentinel {
 
   /** The sentinel's exit code when the text contains one; null otherwise. */
   @Nullable
-  public static Integer exitCode(@NotNull String text) {
+  public static Integer exitCode(String text) {
     Matcher matcher = LINE.matcher(text);
     return matcher.find() ? Integer.parseInt(matcher.group(1)) : null;
   }
 
   /** The text with any sentinel line removed (it is control flow, not test output). */
-  @NotNull
-  public static String strip(@NotNull String text) {
+  public static String strip(String text) {
     return LINE.matcher(text).replaceAll("");
   }
 }

@@ -27,14 +27,13 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.ThreadLocalCounter;
 import com.intellij.psi.JavaResolveResult;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiManager;
 import com.intellij.psi.PsiSubstitutor;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.SmartList;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.SmartList;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -68,12 +67,12 @@ public class HaxeResolveResult implements Cloneable {
     this(aClass, new HaxeGenericSpecialization());
   }
 
-  private HaxeResolveResult(@Nullable HaxeFunctionType functionType, @NotNull HaxeGenericSpecialization specialization) {
+  private HaxeResolveResult(@Nullable HaxeFunctionType functionType, HaxeGenericSpecialization specialization) {
     this.haxeClass = null;
     this.functionType = functionType;
     this.specialization = specialization;
   }
-  private HaxeResolveResult(@Nullable HaxeClass aClass, @NotNull HaxeGenericSpecialization specialization) {
+  private HaxeResolveResult(@Nullable HaxeClass aClass, HaxeGenericSpecialization specialization) {
     this.haxeClass = aClass;
     this.functionType = null;
     this.specialization = specialization;
@@ -88,32 +87,27 @@ public class HaxeResolveResult implements Cloneable {
     }
   }
 
-  @NotNull
   public static HaxeResolveResult create(@Nullable HaxeFunctionType functionType) {
     return create(functionType, new HaxeGenericSpecialization());
   }
 
-  @NotNull
   public static HaxeResolveResult create(@Nullable HaxeClass aClass) {
     return create(aClass, new HaxeGenericSpecialization());
   }
-  @NotNull
   public static HaxeResolveResult createEmpty() {
     return create((HaxeClass)null, new HaxeGenericSpecialization());
   }
 
-  @NotNull
   private static HaxeResolveResult createEmpty(HaxeGenericSpecialization specialization) {
     return create((HaxeClass)null, specialization);
   }
 
-  @NotNull
   public static HaxeResolveResult create(@Nullable HaxeFunctionType functionType, HaxeGenericSpecialization specialization) {
     if (functionType  == null) {
       return new HaxeResolveResult(null);
     }
     if (specialization == null) {
-      specialization = new HaxeGenericSpecialization(); // Better than chasing @NotNull all over the code base.
+      specialization = new HaxeGenericSpecialization(); // Better than chasing all over the code base.
     }
     //TODO implement specialization?
     return new HaxeResolveResult(functionType, specialization);
@@ -127,13 +121,12 @@ public class HaxeResolveResult implements Cloneable {
    * @param specialization - A set of type names and real types to map them to.
    * @return A HaxeClassResolveResult for the class, with parameters fully typed, if possible.
    */
-  @NotNull
   public static HaxeResolveResult create(@Nullable HaxeClass aClass, HaxeGenericSpecialization specialization) {
     if (aClass == null) {
       return new HaxeResolveResult(null);
     }
     if (specialization == null) {
-      specialization = new HaxeGenericSpecialization(); // Better than chasing @NotNull all over the code base.
+      specialization = new HaxeGenericSpecialization(); // Better than chasing all over the code base.
     }
     try {
       if (resolvesInProcess.get().contains(aClass)) {
@@ -208,7 +201,7 @@ public class HaxeResolveResult implements Cloneable {
     }
   }
 
-  private static HaxeResolveResult getResult(@NotNull HaxeClass aClass, HaxeGenericSpecialization specialization) {
+  private static HaxeResolveResult getResult(HaxeClass aClass, HaxeGenericSpecialization specialization) {
     HaxeResolveResult resolveResult = HaxeClassResolveCache.getInstance(aClass.getProject()).get(aClass);
 
     if (resolveResult == null) {
@@ -330,18 +323,15 @@ public class HaxeResolveResult implements Cloneable {
     return functionType;
   }
 
-  @NotNull
   public HaxeGenericSpecialization getSpecialization() {
     return specialization;
   }
 
-  @NotNull
   public HaxeGenericResolver getGenericResolver() {
     return specialization.toGenericResolver(haxeClass);
   }
 
-  @NotNull
-  public SpecificHaxeClassReference getSpecificClassReference(@NotNull PsiElement context, @Nullable HaxeGenericResolver resolver) {
+  public SpecificHaxeClassReference getSpecificClassReference(PsiElement context, @Nullable HaxeGenericResolver resolver) {
     if (haxeClass == null) return SpecificHaxeClassReference.getUnknown(context);
       HaxeClassModel clazz = haxeClass.getModel();
       HaxeClassReference classReference = new HaxeClassReference(clazz, context);
@@ -353,8 +343,7 @@ public class HaxeResolveResult implements Cloneable {
       }
       return SpecificHaxeClassReference.withoutGenerics(classReference);
   }
-  @NotNull
-  public SpecificTypeReference getSpecificFunctionReference(@NotNull PsiElement context, @Nullable HaxeGenericResolver resolver) {
+  public SpecificTypeReference getSpecificFunctionReference(PsiElement context, @Nullable HaxeGenericResolver resolver) {
     if (functionType == null) return SpecificHaxeClassReference.getUnknown(context);
 
     List<HaxeFunctionArgument> argumentList = functionType.getFunctionArgumentList();
@@ -390,7 +379,6 @@ public class HaxeResolveResult implements Cloneable {
     return new HaxeArgument(argument, index, optional, rest, type, null);
   }
 
-  @NotNull
   private static ResultHolder convertReturnType(HaxeFunctionReturnType functionReturnType) {
     if (functionReturnType.getTypeOrAnonymous() != null) {
       return HaxeTypeResolver.getTypeFromTypeOrAnonymous(functionReturnType.getTypeOrAnonymous());
@@ -508,7 +496,7 @@ public class HaxeResolveResult implements Cloneable {
     }
   }
 
-  public void specializeByParent(@NotNull HaxeGenericResolver parentResolver) {
+  public void specializeByParent(HaxeGenericResolver parentResolver) {
     softMerge(HaxeGenericSpecialization.fromGenericResolver(null, parentResolver));
   }
 
@@ -596,7 +584,6 @@ public class HaxeResolveResult implements Cloneable {
     private HaxeResolveResult originalResult = null;
     public JavaResult(HaxeResolveResult result) { originalResult = result; }
     @Override public PsiElement getElement() { return (originalResult != null ? originalResult.getHaxeClass() : null); }
-    @NotNull
     @Override public PsiSubstitutor getSubstitutor() { return PsiSubstitutor.EMPTY; }
     @Override public boolean isValidResult() { return null != this.getElement(); }
     @Override public boolean isAccessible() { return true; }

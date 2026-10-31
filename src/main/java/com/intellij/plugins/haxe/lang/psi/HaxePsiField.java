@@ -23,7 +23,7 @@ import com.intellij.plugins.haxe.lang.psi.stubs.type.HaxeStubbedElement;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.psi.PsiField;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by srikanthg on 10/9/14.

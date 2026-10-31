@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.formatting.IndentInfo;
-import com.intellij.lang.ASTNode;
+import consulo.language.codeStyle.internal.IndentInfo;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,22 +35,22 @@ public class HaxeConditionalPostFormatProcessor extends HaxeTextPostFormatProces
   private static final TokenSet DIRECTIVES_AND_BRANCHES = TokenSet.create(PPIF, PPELSEIF, PPELSE, PPEND, PPBODY);
 
   @Override
-  protected boolean enabled(@NotNull HaxeCodeStyleSettings settings) {
+  protected boolean enabled(HaxeCodeStyleSettings settings) {
     return settings.ALIGN_INACTIVE_CONDITIONAL_BRANCHES;
   }
 
   @Override
-  protected boolean handles(@NotNull ASTNode node) {
+  protected boolean handles(ASTNode node) {
     return DIRECTIVES_AND_BRANCHES.contains(node.getElementType());
   }
 
   @Override
-  protected @NotNull List<Replacement> replacements(@NotNull List<ASTNode> leaves, @NotNull Pass pass) {
+  protected List<Replacement> replacements(List<ASTNode> leaves, Pass pass) {
     return new RegionWalk(leaves, pass).run();
   }
 
   /** Whether block formatting owns the branch; this pass then leaves it alone. */
-  private static boolean isBlockFormatted(@NotNull ASTNode leaf, @NotNull HaxeCodeStyleSettings settings) {
+  private static boolean isBlockFormatted(ASTNode leaf, HaxeCodeStyleSettings settings) {
     return leaf.getPsi() instanceof HaxeInactiveBody body && !HaxeInactiveBranches.isPreservedVerbatim(body, settings);
   }
 

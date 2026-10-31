@@ -20,17 +20,16 @@ package com.intellij.plugins.haxe.ide;
 
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.usages.Usage;
-import com.intellij.usages.rules.ImportFilteringRule;
-import com.intellij.usages.rules.PsiElementUsage;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.usage.Usage;
+import consulo.usage.rule.ImportFilteringRule;
+import consulo.usage.rule.PsiElementUsage;
 
 public class HaxeImportFilteringRule extends ImportFilteringRule {
   @Override
-  public boolean isVisible(@NotNull Usage usage) {
+  public boolean isVisible(Usage usage) {
     if (usage instanceof PsiElementUsage) {
       final PsiElement psiElement = ((PsiElementUsage)usage).getElement();
       final PsiFile containingFile = psiElement.getContainingFile();

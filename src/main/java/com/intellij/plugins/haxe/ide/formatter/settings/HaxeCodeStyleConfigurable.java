@@ -17,22 +17,21 @@
  */
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
-import com.intellij.application.options.CodeStyleAbstractConfigurable;
-import com.intellij.application.options.CodeStyleAbstractPanel;
+import consulo.language.codeStyle.ui.setting.CodeStyleAbstractConfigurable;
+import consulo.language.codeStyle.ui.setting.CodeStyleAbstractPanel;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.codeStyle.CodeStyleSettings;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeCodeStyleConfigurable extends CodeStyleAbstractConfigurable {
-  public HaxeCodeStyleConfigurable(@NotNull CodeStyleSettings settings, CodeStyleSettings cloneSettings) {
+  public HaxeCodeStyleConfigurable(CodeStyleSettings settings, CodeStyleSettings cloneSettings) {
     super(settings, cloneSettings, HaxeLanguage.INSTANCE.getDisplayName());
   }
 
   @Override
-  protected @NotNull CodeStyleAbstractPanel createPanel(@NotNull CodeStyleSettings settings) {
+  protected CodeStyleAbstractPanel createPanel(CodeStyleSettings settings) {
     return new HaxeCodeStyleMainPanel(getCurrentSettings(), settings);
   }
 }

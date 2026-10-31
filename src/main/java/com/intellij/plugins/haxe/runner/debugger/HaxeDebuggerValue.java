@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.runner.debugger;
 
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XDebuggerUtil;
-import com.intellij.xdebugger.XExpression;
-import com.intellij.xdebugger.evaluation.EvaluationMode;
-import com.intellij.xdebugger.frame.XNamedValue;
-import com.intellij.xdebugger.frame.XNavigatable;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.XDebuggerUtil;
+import consulo.execution.debug.breakpoint.XExpression;
+import consulo.execution.debug.evaluation.EvaluationMode;
+import consulo.execution.debug.frame.XNamedValue;
+import consulo.execution.debug.frame.XNavigatable;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.concurrency.Promise;
 import org.jetbrains.concurrency.Promises;
 
@@ -40,7 +39,7 @@ public abstract class HaxeDebuggerValue extends XNamedValue {
    *                          member of (the debuggers report concrete types),
    *                          or null for frame roots/scopes.
    */
-  protected HaxeDebuggerValue(@NotNull String name, XDebugSession session,
+  protected HaxeDebuggerValue(String name, XDebugSession session,
                               @Nullable String evaluationPath, @Nullable String containerTypeName) {
     super(name);
     this.session = session;
@@ -61,7 +60,7 @@ public abstract class HaxeDebuggerValue extends XNamedValue {
   // Pre-fills the Evaluate Expression dialog when this node is selected; no
   // prefill (empty dialog) for a node whose path is not expressible.
   @Override
-  public @NotNull Promise<XExpression> calculateEvaluationExpression() {
+  public Promise<XExpression> calculateEvaluationExpression() {
     if (evaluationPath != null) {
       return Promises.resolvedPromise(createExpression(evaluationPath));
     } else {
@@ -69,7 +68,7 @@ public abstract class HaxeDebuggerValue extends XNamedValue {
     }
   }
 
-  private @NotNull XExpression createExpression(@NotNull String evaluationPath) {
+  private XExpression createExpression(String evaluationPath) {
     return XDebuggerUtil.getInstance().createExpression(evaluationPath, HaxeLanguage.INSTANCE, null, EvaluationMode.EXPRESSION);
   }
 
@@ -81,7 +80,7 @@ public abstract class HaxeDebuggerValue extends XNamedValue {
   // "Jump to Source": resolve the access path through the Haxe resolver and
   // land on the member's declaration (see HaxeVariableSourceNavigator).
   @Override
-  public void computeSourcePosition(@NotNull XNavigatable navigatable) {
+  public void computeSourcePosition(XNavigatable navigatable) {
     HaxeVariableSourceNavigator.navigate(session, evaluationPath, containerTypeName, getName(), navigatable);
   }
 }

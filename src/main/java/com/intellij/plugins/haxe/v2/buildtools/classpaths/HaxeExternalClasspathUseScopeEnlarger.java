@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.buildtools.classpaths;
 
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.search.UseScopeEnlarger;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.module.ModuleManager;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.content.scope.SearchScope;
+import consulo.ide.impl.psi.search.UseScopeEnlarger;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -22,7 +21,7 @@ import java.util.Objects;
 public final class HaxeExternalClasspathUseScopeEnlarger extends UseScopeEnlarger {
 
   @Override
-  public @Nullable SearchScope getAdditionalUseScope(@NotNull PsiElement element) {
+  public @Nullable SearchScope getAdditionalUseScope(PsiElement element) {
     PsiFile psiFile = element.getContainingFile();
     VirtualFile file = psiFile == null ? null : psiFile.getVirtualFile();
     if (file == null) return null;

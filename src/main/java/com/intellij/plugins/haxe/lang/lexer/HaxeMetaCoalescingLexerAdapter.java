@@ -15,10 +15,10 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lexer.Lexer;
-import com.intellij.lexer.MergeFunction;
-import com.intellij.lexer.MergingLexerAdapterBase;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.lexer.Lexer;
+import consulo.language.lexer.MergeFunction;
+import consulo.language.lexer.MergingLexerAdapterBase;
+import consulo.language.ast.IElementType;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 

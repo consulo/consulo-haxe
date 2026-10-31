@@ -22,9 +22,8 @@ package com.intellij.plugins.haxe.model.type;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeGenericParamModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,23 +33,20 @@ import java.util.Set;
 import static com.intellij.plugins.haxe.model.type.UnificationRules.*;
 
 public class HaxeTypeUnifier {
-  @NotNull
   static public ResultHolder unify(ResultHolder a, ResultHolder b) {
     return unify(a, b, UnificationRules.DEFAULT);
   }
-  static public ResultHolder unify(ResultHolder a, ResultHolder b,  @NotNull  UnificationRules rules) {
+  static public ResultHolder unify(ResultHolder a, ResultHolder b,  UnificationRules rules) {
     return unify(a.getType(), b.getType(), a.getType().context, rules).createHolder();
   }
 
-  @NotNull
-  static public SpecificTypeReference unify(SpecificTypeReference a, SpecificTypeReference b, @NotNull PsiElement context) {
+  static public SpecificTypeReference unify(SpecificTypeReference a, SpecificTypeReference b, PsiElement context) {
     return unify(a,b, context, null,  UnificationRules.DEFAULT);
   }
-  static public SpecificTypeReference unify(SpecificTypeReference a, SpecificTypeReference b, @NotNull PsiElement context, @NotNull  UnificationRules rules) {
+  static public SpecificTypeReference unify(SpecificTypeReference a, SpecificTypeReference b, PsiElement context, UnificationRules rules) {
     return unify(a,b, context, null, rules);
   }
-  @NotNull
-  static public SpecificTypeReference unify(SpecificTypeReference a, SpecificTypeReference b, @NotNull PsiElement context, @Nullable  SpecificTypeReference suggestedType, @NotNull  UnificationRules rules) {
+  static public SpecificTypeReference unify(SpecificTypeReference a, SpecificTypeReference b, PsiElement context, @Nullable  SpecificTypeReference suggestedType, UnificationRules rules) {
     SpecificTypeReference type = _unify(a, b, context, suggestedType, rules);
     if (suggestedType != null && suggestedType.canAssign(type)) {
       return suggestedType;
@@ -58,7 +54,7 @@ public class HaxeTypeUnifier {
     return type;
   }
 
-  static private SpecificTypeReference _unify(SpecificTypeReference a, SpecificTypeReference b, @NotNull PsiElement context, @Nullable  SpecificTypeReference suggestedType, @NotNull  UnificationRules rules) {
+  static private SpecificTypeReference _unify(SpecificTypeReference a, SpecificTypeReference b, PsiElement context, @Nullable  SpecificTypeReference suggestedType, UnificationRules rules) {
     if (a == null && b == null) return SpecificTypeReference.getUnknown(context);
     if (a == null) return b;
     if (b == null) return a;
@@ -125,7 +121,7 @@ public class HaxeTypeUnifier {
 
   private static @Nullable SpecificTypeReference tryToFindCommonEnumClass(SpecificTypeReference a,
                                                               SpecificTypeReference b,
-                                                              @NotNull PsiElement context) {
+                                                              PsiElement context) {
 
     SpecificTypeReference possibleAChange = a;
     SpecificTypeReference possibleBChange = b;
@@ -141,10 +137,9 @@ public class HaxeTypeUnifier {
     return null;
   }
 
-  @NotNull
   static public SpecificTypeReference unifyFunctions(SpecificFunctionReference a,
                                                      SpecificFunctionReference b,
-                                                     @NotNull PsiElement context) {
+                                                     PsiElement context) {
     final List<HaxeArgument> pa = a.getArguments();
     final List<HaxeArgument> pb = b.getArguments();
     if (pa.size() != pb.size()) return SpecificTypeReference.getInvalid(a.getElementContext());
@@ -162,8 +157,7 @@ public class HaxeTypeUnifier {
     return new SpecificFunctionReference(arguments, returnValue, (HaxeMethodModel)null, context);
   }
 
-  @NotNull
-  private static HaxeArgument unify(HaxeArgument a, HaxeArgument b, @NotNull UnificationRules rules) {
+  private static HaxeArgument unify(HaxeArgument a, HaxeArgument b, UnificationRules rules) {
     if (a.isOptional() != b.isOptional()) {
       ResultHolder invalidType = SpecificTypeReference.getInvalid(a.getType().getElementContext()).createHolder();
       return new HaxeArgument(a.getElement(), a.getIndex(), a.isOptional(), false, invalidType, a.getName());
@@ -172,8 +166,7 @@ public class HaxeTypeUnifier {
     return new HaxeArgument(a.getElement(),a.getIndex(), a.isOptional(), false, unify(a.getType(), b.getType(), rules), a.getName());
   }
 
-  @NotNull
-  static public SpecificTypeReference unifyTypes(SpecificHaxeClassReference a, SpecificHaxeClassReference b, @NotNull PsiElement context, @NotNull UnificationRules rules) {
+  static public SpecificTypeReference unifyTypes(SpecificHaxeClassReference a, SpecificHaxeClassReference b, PsiElement context, UnificationRules rules) {
     if(rules == PREFER_DYNAMIC) {
       if (a.isDynamic()) return a.withoutConstantValue();
       if (b.isDynamic()) return b.withoutConstantValue();
@@ -207,8 +200,8 @@ public class HaxeTypeUnifier {
       }
     }
 
-    @NotNull ResultHolder[] specificsA = a.getSpecifics();
-    @NotNull ResultHolder[] specificsB = b.getSpecifics();
+    ResultHolder[] specificsA = a.getSpecifics();
+    ResultHolder[] specificsB = b.getSpecifics();
     if (a.isSameType(b)) {
       if (specificsA.length == 0 && specificsB.length == 0) {
         return a;
@@ -244,9 +237,9 @@ public class HaxeTypeUnifier {
             SpecificHaxeClassReference aCasted = a.tryCastTo(unifyClassType);
             SpecificHaxeClassReference bCasted = b.tryCastTo(unifyClassType);
 
-            @NotNull ResultHolder[] unifiedSpecifics = unifyClassType.getSpecifics();
-            @NotNull ResultHolder[] aCastedSpecifics = aCasted.getSpecifics();
-            @NotNull ResultHolder[] bCastedSpecifics = bCasted.getSpecifics();
+            ResultHolder[] unifiedSpecifics = unifyClassType.getSpecifics();
+            ResultHolder[] aCastedSpecifics = aCasted.getSpecifics();
+            ResultHolder[] bCastedSpecifics = bCasted.getSpecifics();
             ResultHolder[] specifics = unifySpecifics(aCastedSpecifics, bCastedSpecifics, context);
             for (int i = 0; i < specifics.length; i++) {
               if (specifics[i].isUnknown()) {
@@ -298,7 +291,7 @@ public class HaxeTypeUnifier {
     return null;
   }
 
-  private static ResultHolder[] unifySpecifics(@NotNull  ResultHolder[] specificsForA, @NotNull  ResultHolder[] specificsForB,  @NotNull PsiElement context) {
+  private static ResultHolder[] unifySpecifics(ResultHolder[] specificsForA, ResultHolder[] specificsForB,  PsiElement context) {
     // TODO might have to resolve typedefs to get correct amount here
     int size = Math.min(specificsForA.length, specificsForB.length);
     ResultHolder[] unified = new ResultHolder[size];
@@ -329,7 +322,6 @@ public class HaxeTypeUnifier {
     return unified;
   }
 
-  @NotNull
   static public SpecificTypeReference unifyEnumValues(SpecificTypeReference a, SpecificTypeReference b) {
     if (a.isEnumValueClass()) {
       if (b.isEnumValueClass()) {
@@ -361,21 +353,17 @@ public class HaxeTypeUnifier {
     return SpecificTypeReference.getDynamic(a.getElementContext());
   }
 
-  @NotNull
-  static public SpecificTypeReference unify(SpecificTypeReference[] types, @NotNull PsiElement context) {
+  static public SpecificTypeReference unify(SpecificTypeReference[] types, PsiElement context) {
     return unify(Arrays.asList(types), context,  UnificationRules.DEFAULT);
   }
-  @NotNull
-  static public SpecificTypeReference unify(SpecificTypeReference[] types, @NotNull PsiElement context, @NotNull  UnificationRules rules) {
+  static public SpecificTypeReference unify(SpecificTypeReference[] types, PsiElement context, UnificationRules rules) {
     return unify(Arrays.asList(types), context, rules);
   }
 
-  @NotNull
-  static public SpecificTypeReference unify(List<SpecificTypeReference> types, @NotNull PsiElement context, @NotNull  UnificationRules rules) {
+  static public SpecificTypeReference unify(List<SpecificTypeReference> types, PsiElement context, UnificationRules rules) {
     return unify(types, context, null, UnificationRules.DEFAULT);
   }
-  @NotNull
-  static public SpecificTypeReference unify(List<SpecificTypeReference> types, @NotNull PsiElement context, @Nullable  SpecificTypeReference suggestedType, @NotNull  UnificationRules rules) {
+  static public SpecificTypeReference unify(List<SpecificTypeReference> types, PsiElement context, @Nullable  SpecificTypeReference suggestedType, UnificationRules rules) {
     if (types.isEmpty()) {
       return SpecificTypeReference.getUnknown(context);
     }
@@ -391,8 +379,7 @@ public class HaxeTypeUnifier {
     return type;
   }
 
-  @NotNull
-  static public ResultHolder unifyHolders(List<ResultHolder> typeHolders, @NotNull PsiElement context, @NotNull  UnificationRules rules) {
+  static public ResultHolder unifyHolders(List<ResultHolder> typeHolders, PsiElement context, UnificationRules rules) {
     // @TODO: This should mutate unknown holders?
     return unify(ResultHolder.types(typeHolders), context, rules).createHolder();
   }

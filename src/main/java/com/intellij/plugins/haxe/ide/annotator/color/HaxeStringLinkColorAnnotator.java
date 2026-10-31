@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.ide.annotator.color;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.colors.TextAttributesKey;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.psi.impl.source.resolve.reference.impl.providers.FileReference;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.document.util.TextRange;
+import consulo.language.psi.path.FileReference;
 import com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors;
 import com.intellij.plugins.haxe.ide.references.HaxeStringFilePathReference;
 import com.intellij.plugins.haxe.ide.references.HaxeStringQnameReference;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Paints string-literal navigation links (file paths, qualified names) with
@@ -25,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 public class HaxeStringLinkColorAnnotator implements Annotator {
 
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (!(element instanceof HaxeStringLiteralExpression literal)) return;
     FileReference lastSegment = null;
     for (PsiReference reference : literal.getReferences()) {
@@ -54,16 +53,15 @@ public class HaxeStringLinkColorAnnotator implements Annotator {
   }
 
   /** The literal's text between the quotes. */
-  @NotNull
-  private static String contentOf(@NotNull HaxeStringLiteralExpression literal) {
+  private static String contentOf(HaxeStringLiteralExpression literal) {
     String text = literal.getText();
     return text.length() >= 2 ? text.substring(1, text.length() - 1) : "";
   }
 
-  private static void paint(@NotNull AnnotationHolder holder,
-                            @NotNull HaxeStringLiteralExpression literal,
-                            @NotNull TextRange rangeInLiteral,
-                            @NotNull TextAttributesKey key) {
+  private static void paint(AnnotationHolder holder,
+                            HaxeStringLiteralExpression literal,
+                            TextRange rangeInLiteral,
+                            TextAttributesKey key) {
     holder.newSilentAnnotation(HighlightSeverity.INFORMATION)
       .range(rangeInLiteral.shiftRight(literal.getTextRange().getStartOffset()))
       .textAttributes(key)
@@ -71,7 +69,7 @@ public class HaxeStringLinkColorAnnotator implements Annotator {
   }
 
   @Nullable
-  private static TextAttributesKey keyFor(@NotNull PsiReference reference) {
+  private static TextAttributesKey keyFor(PsiReference reference) {
     if (reference instanceof HaxeStringFilePathReference) return HaxeSyntaxHighlighterColors.STRING_FILE_LINK;
     if (reference instanceof HaxeStringQnameReference) return HaxeSyntaxHighlighterColors.STRING_CODE_LINK;
     return null;

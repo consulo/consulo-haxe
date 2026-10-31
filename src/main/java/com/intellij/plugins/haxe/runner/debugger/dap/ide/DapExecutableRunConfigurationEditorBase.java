@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
-import com.intellij.ui.components.JBTextField;
-import org.jetbrains.annotations.NotNull;
+import consulo.ui.ex.awt.JBTextField;
 
 /**
  * Base editor for {@link DapExecutableRunConfigurationBase} configurations:
@@ -50,7 +49,7 @@ public abstract class DapExecutableRunConfigurationEditorBase<C extends DapExecu
                                               FileChooserDescriptorFactory.singleDir());
   }
 
-  protected void resetCommon(@NotNull C configuration) {
+  protected void resetCommon(C configuration) {
     moduleCombo().fillModules(project);
     moduleCombo().setSelectedModule(configuration.getConfigurationModule().getModule());
     executableField().setText(FileUtil.toSystemDependentName(configuration.getExecutablePath()));
@@ -58,7 +57,7 @@ public abstract class DapExecutableRunConfigurationEditorBase<C extends DapExecu
     programArgumentsField().setText(configuration.getProgramArguments());
   }
 
-  protected void applyCommon(@NotNull C configuration) {
+  protected void applyCommon(C configuration) {
     configuration.setModule(moduleCombo().getSelectedModule());
     configuration.setExecutablePath(FileUtil.toSystemIndependentName(executableField().getText().trim()));
     configuration.setWorkingDirectory(FileUtil.toSystemIndependentName(workingDirectoryField().getText().trim()));

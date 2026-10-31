@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerFormats;
 import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeCallChartPanel.CurveLane;
@@ -9,7 +9,7 @@ import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeCallChartPanel.Marker
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Image;
 import java.util.ArrayList;

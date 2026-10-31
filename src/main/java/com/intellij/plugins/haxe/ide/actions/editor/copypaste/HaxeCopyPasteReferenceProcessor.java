@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.actions.editor.copypaste;
 
 import com.intellij.codeInsight.editorActions.ReferenceData;
-import com.intellij.openapi.editor.RangeMarker;
-import com.intellij.openapi.util.TextRange;
+import consulo.document.RangeMarker;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeImportModel;
@@ -10,11 +10,10 @@ import com.intellij.plugins.haxe.model.HaxeUsingModel;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.psi.util.PsiUtilCore;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiUtilCore;
 
 import java.util.*;
 
@@ -93,7 +92,7 @@ public class HaxeCopyPasteReferenceProcessor extends HaxeBaseCopyPasteReferenceP
         );
     }
 
-    protected void removeImports(@NotNull PsiFile file, @NotNull Set<String> imports) {
+    protected void removeImports(PsiFile file, Set<String> imports) {
         if (!imports.isEmpty()) {
             if (file instanceof HaxeFile haxeFile) {
                 List<PsiElement> toDelete = new ArrayList<>();
@@ -122,7 +121,7 @@ public class HaxeCopyPasteReferenceProcessor extends HaxeBaseCopyPasteReferenceP
         }
     }
 
-    protected HaxeReferenceExpression @NotNull [] findReferencesToRestore(@NotNull PsiFile file, @NotNull RangeMarker bounds, HaxeReferenceData @NotNull [] referenceData) {
+    protected HaxeReferenceExpression [] findReferencesToRestore(PsiFile file, RangeMarker bounds, HaxeReferenceData [] referenceData) {
         HaxeReferenceExpression[] referenceExpressions = new HaxeReferenceExpression[referenceData.length];
         if (file instanceof HaxeFile haxeFile) {
             for (int i = 0; i < referenceData.length; i++) {
@@ -143,9 +142,9 @@ public class HaxeCopyPasteReferenceProcessor extends HaxeBaseCopyPasteReferenceP
     }
 
     @Override
-    protected void restoreReferences(HaxeReferenceData @NotNull [] referenceData,
-                                     HaxeReferenceExpression @NotNull [] referenceExpressions,
-                                     @NotNull Set<? super String> imported) {
+    protected void restoreReferences(HaxeReferenceData [] referenceData,
+                                     HaxeReferenceExpression [] referenceExpressions,
+                                     Set<? super String> imported) {
         Set<QNameAndFile> importData = new HashSet<>();
         for (int i = 0; i < referenceExpressions.length; i++) {
             HaxeReferenceExpression referenceExpression = referenceExpressions[i];

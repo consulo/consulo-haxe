@@ -1,15 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.options.SearchableConfigurable;
-import com.intellij.openapi.project.Project;
+import consulo.disposer.Disposable;
+import consulo.ui.ModalityState;
+import consulo.application.ReadAction;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.configurable.SearchableConfigurable;
+import consulo.project.Project;
 import com.intellij.openapi.projectRoots.ProjectJdkTable;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.util.Disposer;
+import consulo.content.bundle.Sdk;
+import consulo.ide.impl.idea.openapi.util.Disposer;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 import com.intellij.plugins.haxe.util.HaxeModuleDetection;
@@ -22,9 +22,8 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfigurations;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -44,12 +43,12 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
   private HaxeBuildToolsSettingsPanel panel;
   private Disposable validatorsDisposable;
 
-  public HaxeBuildToolsConfigurable(@NotNull Project project) {
+  public HaxeBuildToolsConfigurable(Project project) {
     this.project = project;
   }
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return ID;
   }
 
@@ -171,8 +170,7 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
       .submit(AppExecutorUtil.getAppExecutorService());
   }
 
-  @NotNull
-  private List<String> modulesFollowingDefaultSdk(@NotNull HaxeEnvironmentStore environment) {
+  private List<String> modulesFollowingDefaultSdk(HaxeEnvironmentStore environment) {
     List<String> names = new ArrayList<>();
     for (Module module : ModuleManager.getInstance(project).getModules()) {
       if (HaxeModuleDetection.isHaxeModule(module) && environment.getSdkName(module.getName()) == null) {
@@ -208,12 +206,10 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
     panel = null;
   }
 
-  @NotNull
   private HaxeBuildToolSettings getSettings() {
     return HaxeBuildToolSettings.getInstance(project);
   }
 
-  @NotNull
   private static Set<String> getHaxeSdkNames() {
     Set<String> names = new LinkedHashSet<>();
     for (Sdk sdk : ProjectJdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance())) {

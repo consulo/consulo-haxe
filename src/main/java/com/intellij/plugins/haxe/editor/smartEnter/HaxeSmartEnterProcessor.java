@@ -18,14 +18,13 @@
  */
 package com.intellij.plugins.haxe.editor.smartEnter;
 
-import com.intellij.codeInsight.editorActions.smartEnter.SmartEnterProcessor;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.action.SmartEnterProcessor;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,7 +60,7 @@ public class HaxeSmartEnterProcessor extends SmartEnterProcessor {
   }
 
   @Override
-  public boolean process(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile psiFile) {
+  public boolean process(Project project, Editor editor, PsiFile psiFile) {
     commit(editor);
 
     PsiElement statementAtCaret = getStatementAtCaret(editor, psiFile);

@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.testing.*;
-import com.intellij.util.execution.ParametersListUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.ParametersListUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -42,9 +41,8 @@ final class HaxeTestCompileArguments {
    * flags for hxml builds, the tool's forwarding forms for lime-family and nme
    * builds ({@link LimeProjects#FLAG_SPELLINGS}, {@link NmeProjects#FLAG_SPELLINGS}).
    */
-  @NotNull
-  static String compileArguments(@NotNull Project project,
-                                 @NotNull String buildFilePath,
+  static String compileArguments(Project project,
+                                 String buildFilePath,
                                  @Nullable String filterPattern) {
     // only a lime single run can fail to produce arguments, and this form asks for none
     return Objects.requireNonNull(compileArguments(project, buildFilePath, filterPattern, null));
@@ -61,8 +59,8 @@ final class HaxeTestCompileArguments {
    * selection's name, so the launch must fail instead.
    */
   @Nullable
-  static String compileArguments(@NotNull Project project,
-                                 @NotNull String buildFilePath,
+  static String compileArguments(Project project,
+                                 String buildFilePath,
                                  @Nullable String filterPattern,
                                  @Nullable HaxeTestSingleRuns.SingleRun singleRun) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
@@ -81,17 +79,16 @@ final class HaxeTestCompileArguments {
   }
 
   /** Whether the hxml tests build compiles for flash - the adl-hosted lane needs the injected reporter (exit + stdout). */
-  private static boolean isFlashHxml(@NotNull Project project, @NotNull String buildFilePath) {
+  private static boolean isFlashHxml(Project project, String buildFilePath) {
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(buildFilePath);
     if (file == null || !file.isValid()) return false;
     HaxeBuildFileInfo info = HaxeBuildSections.inspectSelected(project, new HaxeBuildFile(file, HaxeBuildFileType.HXML));
     return info.target() == HaxeTarget.FLASH;
   }
 
-  @NotNull
-  private static String limeCompileArguments(@NotNull Project project,
-                                             @NotNull VirtualFile file,
-                                             @NotNull HaxeBuildFileType type,
+  private static String limeCompileArguments(Project project,
+                                             VirtualFile file,
+                                             HaxeBuildFileType type,
                                              @Nullable String filterPattern) {
     String targetFlag = LimeProjects.selectedTargetFlag(project, type, file);
     List<String> plain = frameworkArguments(project, file.getPath(), limeSuiteContext(targetFlag), filterPattern);
@@ -99,8 +96,7 @@ final class HaxeTestCompileArguments {
   }
 
   /** Plain hxml arguments in lime's forwarding spelling, plus the air swf-version flag where the target needs it. */
-  @NotNull
-  private static List<String> limeSpelled(@NotNull Project project, @NotNull String targetFlag, @NotNull List<String> plain) {
+  private static List<String> limeSpelled(Project project, String targetFlag, List<String> plain) {
     List<String> spelled = new ArrayList<>(LimeProjects.FLAG_SPELLINGS.respell(plain));
     if ("air".equals(targetFlag)) {
       spelled.addAll(airSwfVersionFlag(project));
@@ -115,11 +111,11 @@ final class HaxeTestCompileArguments {
    * {@link #compileArguments(Project, String, String, HaxeTestSingleRuns.SingleRun)}).
    */
   @Nullable
-  private static String limeSingleRunCompileArguments(@NotNull Project project,
-                                                      @NotNull VirtualFile file,
-                                                      @NotNull HaxeBuildFileType type,
+  private static String limeSingleRunCompileArguments(Project project,
+                                                      VirtualFile file,
+                                                      HaxeBuildFileType type,
                                                       @Nullable String filterPattern,
-                                                      @NotNull HaxeTestSingleRuns.SingleRun singleRun) {
+                                                      HaxeTestSingleRuns.SingleRun singleRun) {
     HaxeTestFramework framework = HaxeTestFrameworks.forBuildFile(project, file.getPath());
     String targetFlag = LimeProjects.selectedTargetFlag(project, type, file);
     List<String> plain = singleRunArguments(project, framework, limeSuiteContext(targetFlag), filterPattern, singleRun);
@@ -138,8 +134,7 @@ final class HaxeTestCompileArguments {
    * flag overrides the default). No flag when no AIR SDK resolves - the run
    * would already stop at the missing adl.
    */
-  @NotNull
-  private static List<String> airSwfVersionFlag(@NotNull Project project) {
+  private static List<String> airSwfVersionFlag(Project project) {
     String adl = HaxeToolPathResolver.resolveAdlExecutable(project);
     if (adl == null) return List.of();
     // namespaceVersion is "major.minor" (e.g. 31.0); -swf-version takes the major
@@ -147,13 +142,11 @@ final class HaxeTestCompileArguments {
     return List.of("--haxeflag=-swf-version " + major);
   }
 
-  @NotNull
-  private static SuiteContext limeSuiteContext(@NotNull String targetFlag) {
+  private static SuiteContext limeSuiteContext(String targetFlag) {
     return new SuiteContext(suiteLabel(limeTarget(targetFlag)), LimeProjects.isHostedTarget(targetFlag));
   }
 
-  @NotNull
-  private static SuiteContext hxmlSuiteContext(@NotNull Project project, @NotNull String buildFilePath) {
+  private static SuiteContext hxmlSuiteContext(Project project, String buildFilePath) {
     return new SuiteContext(rootSuiteName(project, buildFilePath), isFlashHxml(project, buildFilePath));
   }
 
@@ -169,10 +162,9 @@ final class HaxeTestCompileArguments {
    * class the {@code reporter} define names when the define is set; without
    * that the run stays console-only.
    */
-  @NotNull
-  private static List<String> frameworkArguments(@NotNull Project project,
-                                                 @NotNull String buildFilePath,
-                                                 @NotNull SuiteContext suite,
+  private static List<String> frameworkArguments(Project project,
+                                                 String buildFilePath,
+                                                 SuiteContext suite,
                                                  @Nullable String filterPattern) {
     HaxeTestFramework framework = HaxeTestFrameworks.forBuildFile(project, buildFilePath);
     List<String> arguments = reportingArguments(project, framework, suite);
@@ -187,24 +179,21 @@ final class HaxeTestCompileArguments {
    * transport and the completion sentinel - the live-reporting toggle cannot
    * opt a hosted build out of it.
    */
-  @NotNull
-  private static List<String> reportingArguments(@NotNull Project project,
-                                                 @NotNull HaxeTestFramework framework,
-                                                 @NotNull SuiteContext suite) {
+  private static List<String> reportingArguments(Project project,
+                                                 HaxeTestFramework framework,
+                                                 SuiteContext suite) {
     boolean liveReporting = suite.hostedTests() || HaxeBuildToolSettings.getInstance(project).isLiveTestReporting();
     return new ArrayList<>(framework.reportingArgs(suite.suiteName(), framework.reporterClasspath(), liveReporting));
   }
 
   /** The plan-level target a lime target flag compiles through; unknown ids fall to hxcpp, the desktop default. */
-  @NotNull
-  static HaxeTarget limeTarget(@NotNull String targetFlag) {
+  static HaxeTarget limeTarget(String targetFlag) {
     HaxeTarget target = LimeProjects.targetFor(targetFlag);
     return target != null ? target : HaxeTarget.CPP;
   }
 
-  @NotNull
-  private static String nmeCompileArguments(@NotNull Project project,
-                                            @NotNull VirtualFile file,
+  private static String nmeCompileArguments(Project project,
+                                            VirtualFile file,
                                             @Nullable String filterPattern) {
     String targetFlag = NmeProjects.selectedTargetFlag(project, file);
     // unknown target ids fall to hxcpp, nme's host-desktop default
@@ -216,14 +205,13 @@ final class HaxeTestCompileArguments {
   }
 
   /** The tree's root-suite label for a target ({@code Target: Neko}). */
-  @NotNull
-  private static String suiteLabel(@NotNull HaxeTarget target) {
+  private static String suiteLabel(HaxeTarget target) {
     return "Target: " + target;
   }
 
   /** The tree's root suite label, from the tests build's target. Null when the file cannot be inspected. */
   @Nullable
-  private static String rootSuiteName(@NotNull Project project, @NotNull String buildFilePath) {
+  private static String rootSuiteName(Project project, String buildFilePath) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null || buildFile.type() != HaxeBuildFileType.HXML) return null;
     HaxeTarget target = HaxeBuildSections.inspectSelected(project, buildFile).target();
@@ -231,12 +219,11 @@ final class HaxeTestCompileArguments {
   }
 
   /** The hxml single-run compile arguments: the reporting set plus the selection's narrowing (see {@link #singleRunArguments}). */
-  @NotNull
-  static String singleRunCompileArguments(@NotNull Project project,
-                                          @NotNull String buildFilePath,
-                                          @NotNull HaxeTestFramework framework,
+  static String singleRunCompileArguments(Project project,
+                                          String buildFilePath,
+                                          HaxeTestFramework framework,
                                           @Nullable String filterPattern,
-                                          @NotNull HaxeTestSingleRuns.SingleRun singleRun) {
+                                          HaxeTestSingleRuns.SingleRun singleRun) {
     SuiteContext suite = hxmlSuiteContext(project, buildFilePath);
     return ParametersListUtil.join(singleRunArguments(project, framework, suite, filterPattern, singleRun));
   }
@@ -248,12 +235,11 @@ final class HaxeTestCompileArguments {
    * {@code Class.method}, so it composes with the template's suite) - the
    * method's anchored pattern would collide with it, so a single test ignores it.
    */
-  @NotNull
-  private static List<String> singleRunArguments(@NotNull Project project,
-                                                 @NotNull HaxeTestFramework framework,
-                                                 @NotNull SuiteContext suite,
+  private static List<String> singleRunArguments(Project project,
+                                                 HaxeTestFramework framework,
+                                                 SuiteContext suite,
                                                  @Nullable String filterPattern,
-                                                 @NotNull HaxeTestSingleRuns.SingleRun singleRun) {
+                                                 HaxeTestSingleRuns.SingleRun singleRun) {
     List<String> arguments = reportingArguments(project, framework, suite);
     if (singleRun.singleTest()) {
       arguments.addAll(framework.singleRunFilterArgs(singleRun.testMethod()));

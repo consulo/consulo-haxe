@@ -4,8 +4,7 @@ import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeObjectLiteralImpl;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +16,7 @@ public class HaxeObjectLiteralClassModel extends HaxeClassModel {
 
   private final HaxeObjectLiteralImpl myLiteral;
 
-  public HaxeObjectLiteralClassModel(@NotNull HaxeObjectLiteralImpl objectLiteral) {
+  public HaxeObjectLiteralClassModel(HaxeObjectLiteralImpl objectLiteral) {
     super(objectLiteral);
     myLiteral = objectLiteral;
   }
@@ -55,14 +54,13 @@ public class HaxeObjectLiteralClassModel extends HaxeClassModel {
       .toList();
   }
 
-  @NotNull
   @Override
   public List<HaxeBaseMemberModel> getAllMembers(@Nullable HaxeGenericResolver resolver) {
     return getMembers(resolver);
   }
 
   @Override
-  public @NotNull List<HaxeBaseMemberModel> getMembersSelf() {
+  public List<HaxeBaseMemberModel> getMembersSelf() {
     return getMembers(null);
   }
 

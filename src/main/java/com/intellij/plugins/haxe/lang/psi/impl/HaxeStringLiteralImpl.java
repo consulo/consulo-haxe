@@ -20,15 +20,14 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.ast.ASTNode;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeLiteralExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.resolve.reference.ReferenceProvidersRegistry;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.ReferenceProvidersRegistry;
+import org.jspecify.annotations.Nullable;
 
 abstract public class HaxeStringLiteralImpl extends HaxeReferenceImpl implements PsiLanguageInjectionHost, PsiLiteralValue, HaxeLiteralExpression, PsiLiteralExpression {
 
@@ -43,7 +42,7 @@ abstract public class HaxeStringLiteralImpl extends HaxeReferenceImpl implements
   }
 
   @Override
-  public PsiLanguageInjectionHost updateText(@NotNull String text) {
+  public PsiLanguageInjectionHost updateText(String text) {
     PsiElement expressionFromText = HaxeElementGenerator.createExpressionFromText(getProject(), text);
     if (expressionFromText instanceof HaxeStringLiteralExpression) {
       getNode().replaceAllChildrenToChildrenOf(expressionFromText.getNode());
@@ -51,18 +50,17 @@ abstract public class HaxeStringLiteralImpl extends HaxeReferenceImpl implements
     return this;
   }
 
-  @NotNull
   @Override
   public LiteralTextEscaper<? extends PsiLanguageInjectionHost> createLiteralTextEscaper() {
     return new LiteralTextEscaper<>(this) {
       @Override
-      public boolean decode(@NotNull TextRange rangeInsideHost, @NotNull StringBuilder outChars) {
+      public boolean decode(TextRange rangeInsideHost, StringBuilder outChars) {
         outChars.append(myHost.getText(), rangeInsideHost.getStartOffset(), rangeInsideHost.getEndOffset());
         return true;
       }
 
       @Override
-      public int getOffsetInHost(int offsetInDecoded, @NotNull TextRange rangeInsideHost) {
+      public int getOffsetInHost(int offsetInDecoded, TextRange rangeInsideHost) {
         int offset = offsetInDecoded + rangeInsideHost.getStartOffset();
         if (offset < rangeInsideHost.getStartOffset()) offset = rangeInsideHost.getStartOffset();
         if (offset > rangeInsideHost.getEndOffset()) offset = rangeInsideHost.getEndOffset();
@@ -82,7 +80,7 @@ abstract public class HaxeStringLiteralImpl extends HaxeReferenceImpl implements
         return this.getText();
     }
 
-    public PsiReference @NotNull [] getReferences() {
+    public PsiReference [] getReferences() {
       // necessary for making navigatable web/url references
         return ReferenceProvidersRegistry.getReferencesFromProviders(this);
     }

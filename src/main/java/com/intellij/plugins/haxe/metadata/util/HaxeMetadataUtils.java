@@ -15,7 +15,7 @@
  */
 package com.intellij.plugins.haxe.metadata.util;
 
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
+import consulo.application.progress.ProgressIndicatorProvider;
 import com.intellij.plugins.haxe.lang.psi.HaxeCompiletimeMetaArg;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
@@ -26,11 +26,10 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataContent;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -55,7 +54,7 @@ public class HaxeMetadataUtils {
   @Nullable
   public static HaxeMeta getMetadata(@Nullable PsiElement element,
                                      @Nullable Class<? extends HaxeMeta> clazz,
-                                     @NotNull HaxeMetadataTypeName metaName) {
+                                     HaxeMetadataTypeName metaName) {
     if (null == element) return null;
     HaxeMetadataList list = getMetadataList(element, clazz, metaName);
     return list.isEmpty() ? null : list.get(0);
@@ -66,7 +65,6 @@ public class HaxeMetadataUtils {
    *
    * @return a list of metadata for the element, if any; empty list if none present.
    */
-  @NotNull
   public static HaxeMetadataList getMetadataList(@Nullable PsiElement element) {
     return getMetadataList(element, null, null);
   }
@@ -76,7 +74,6 @@ public class HaxeMetadataUtils {
    *
    * @return a list of metadata for the element, if any; empty list if none present.
    */
-  @NotNull
   public static HaxeMetadataList getMetadataList(@Nullable PsiElement element, @Nullable Class<? extends HaxeMeta> clazz) {
     return getMetadataList(element, clazz, null);
   }
@@ -86,7 +83,6 @@ public class HaxeMetadataUtils {
    *
    * @return a list of metadata for the element, if any; empty list if none present.
    */
-  @NotNull
   public static HaxeMetadataList getMetadataList(@Nullable PsiElement element, @Nullable HaxeMetadataTypeName meta) {
     return getMetadataList(element, null, meta);
   }
@@ -96,7 +92,6 @@ public class HaxeMetadataUtils {
    *
    * @return a list of metadata for the element, if any; empty list if none present.
    */
-  @NotNull
   public static HaxeMetadataList getMetadataList(@Nullable PsiElement element,
                                                  @Nullable Class<? extends HaxeMeta> clazz,
                                                  @Nullable HaxeMetadataTypeName metaName) {
@@ -201,7 +196,6 @@ public class HaxeMetadataUtils {
     return hasMeta.get();
   }
 
-  @NotNull
   public static List<HaxeExpression> getCompileTimeExpressions(@Nullable HaxeMetadataContent content) {
     List<HaxeExpression> expressions = null;
     if (null != content) {

@@ -1,20 +1,19 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.fqn;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.Processor;
-import com.intellij.util.indexing.FileBasedIndex;
-import com.intellij.util.indexing.ID;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.application.util.function.Processor;
+import consulo.language.psi.stub.FileBasedIndex;
+import consulo.index.io.ID;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
@@ -23,7 +22,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class HaxeFqnIndexUtil {
 
 
-    static HaxeModuleModel resolveModule(ID<String, HaxeComponentIndexData> index, @NotNull String qName, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    static HaxeModuleModel resolveModule(ID<String, HaxeComponentIndexData> index, String qName, Project project, @Nullable GlobalSearchScope scope) {
         AtomicReference<HaxeModuleModel> reference = new AtomicReference<>();
         FileBasedIndex.getInstance().getFilesWithKey(index, Set.of(qName),
                 new Processor<VirtualFile>() {

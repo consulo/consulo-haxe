@@ -4,8 +4,7 @@ import com.intellij.plugins.haxe.display.protocol.JsonPos;
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
 import com.intellij.plugins.haxe.display.protocol.server.TypeBlueprint;
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -26,26 +25,25 @@ final class HaxeCompiledMembers {
   /** The bytes of a file by its normalized path; null when the file cannot be read. */
   @FunctionalInterface
   interface FileBytes {
-    byte @Nullable [] read(@NotNull String path);
+    byte @Nullable [] read(String path);
   }
 
   /** A member's declaration range in editor text offsets and its compiler type. */
-  record Member(int startOffset, int endOffset, @NotNull String name, @NotNull JsonTypeRef type) {
+  record Member(int startOffset, int endOffset, String name, JsonTypeRef type) {
   }
 
   private final Map<String, List<Member>> byFile;
   private final int memberCount;
 
-  private HaxeCompiledMembers(@NotNull Map<String, List<Member>> byFile, int memberCount) {
+  private HaxeCompiledMembers(Map<String, List<Member>> byFile, int memberCount) {
     this.byFile = byFile;
     this.memberCount = memberCount;
   }
 
-  @NotNull
-  static HaxeCompiledMembers of(@NotNull List<TypeBlueprint> types,
-                                @NotNull String workDirectory,
+  static HaxeCompiledMembers of(List<TypeBlueprint> types,
+                                String workDirectory,
                                 boolean caseSensitivePaths,
-                                @NotNull FileBytes reader) {
+                                FileBytes reader) {
     Map<String, List<TypeBlueprint.Member>> wireByFile = new HashMap<>();
     for (TypeBlueprint type : types) {
       for (TypeBlueprint.Member member : positionedMembers(type)) {
@@ -67,8 +65,7 @@ final class HaxeCompiledMembers {
   }
 
   /** The fields and statics of a type that carry both a position and a type. */
-  @NotNull
-  private static List<TypeBlueprint.Member> positionedMembers(@NotNull TypeBlueprint type) {
+  private static List<TypeBlueprint.Member> positionedMembers(TypeBlueprint type) {
     List<TypeBlueprint.Member> members = new ArrayList<>();
     for (List<TypeBlueprint.Member> group : List.of(type.fields(), type.statics())) {
       for (TypeBlueprint.Member member : group) {
@@ -78,8 +75,7 @@ final class HaxeCompiledMembers {
     return members;
   }
 
-  @NotNull
-  private static List<Member> convert(@NotNull List<TypeBlueprint.Member> wire, @NotNull HaxeByteOffsets offsets) {
+  private static List<Member> convert(List<TypeBlueprint.Member> wire, HaxeByteOffsets offsets) {
     List<Member> members = new ArrayList<>();
     for (TypeBlueprint.Member member : wire) {
       JsonPos pos = member.pos();
@@ -90,7 +86,7 @@ final class HaxeCompiledMembers {
 
   /** The member whose declaration contains the text offset in the file, or null. */
   @Nullable
-  Member memberAt(@NotNull String normalizedPath, int offset) {
+  Member memberAt(String normalizedPath, int offset) {
     List<Member> members = byFile.get(normalizedPath);
     if (members == null) return null;
     for (Member member : members) {
@@ -113,8 +109,7 @@ final class HaxeCompiledMembers {
    * case-insensitive file system. A position naming no usable path keeps its
    * text.
    */
-  @NotNull
-  static String normalizePath(@NotNull String path, @NotNull String workDirectory, boolean caseSensitive) {
+  static String normalizePath(String path, String workDirectory, boolean caseSensitive) {
     Path parsed = HaxeExternalPaths.pathOf(path);
     String resolved = parsed == null ? path : Path.of(workDirectory).resolve(parsed).normalize().toString();
     String text = resolved.replace('\\', '/');

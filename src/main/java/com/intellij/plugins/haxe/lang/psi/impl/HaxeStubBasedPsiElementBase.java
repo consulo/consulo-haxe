@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.language.ast.ASTNode;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.helper.HaxeProcessDeclarationsHelper;
 import com.intellij.plugins.haxe.metadata.HaxeMetadataList;
@@ -10,16 +10,14 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataListOwner;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.tree.CompositeElement;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiUtilCore;
-import com.intellij.extapi.psi.StubBasedPsiElementBase;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.impl.ast.CompositeElement;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.PsiUtilCore;
+import consulo.language.impl.psi.stub.StubBasedPsiElementBase;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -30,11 +28,11 @@ import java.util.*;
 public abstract class HaxeStubBasedPsiElementBase<T extends StubElement<?>> extends StubBasedPsiElementBase<T>
   implements HaxePsiCompositeElement, HaxeModifierListOwner, HaxeMetadataListOwner {
 
-  public HaxeStubBasedPsiElementBase(@NotNull ASTNode node) {
+  public HaxeStubBasedPsiElementBase(ASTNode node) {
     super(node);
   }
 
-  public HaxeStubBasedPsiElementBase(@NotNull T stub, @NotNull IElementType nodeType) {
+  public HaxeStubBasedPsiElementBase(T stub, IElementType nodeType) {
     super(stub, nodeType);
   }
 
@@ -54,17 +52,17 @@ public abstract class HaxeStubBasedPsiElementBase<T extends StubElement<?>> exte
   }
 
   @Override
-  public boolean processDeclarations(@NotNull PsiScopeProcessor processor,
-                                     @NotNull ResolveState state,
+  public boolean processDeclarations(PsiScopeProcessor processor,
+                                     ResolveState state,
                                      PsiElement lastParent,
-                                     @NotNull PsiElement place) {
+                                     PsiElement place) {
     return HaxeProcessDeclarationsHelper.processDeclarations(this, processor, state, lastParent, place);
   }
 
   // HaxeModifierListOwner implementations
 
   @Override
-  public boolean hasModifierProperty(@PsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  public boolean hasModifierProperty(@PsiModifier.ModifierConstant String name) {
     HaxeModifierList list = getModifierList();
     return null != list && list.hasModifierProperty(name);
   }
@@ -91,7 +89,7 @@ public abstract class HaxeStubBasedPsiElementBase<T extends StubElement<?>> exte
   }
 
   @Override
-  public PsiElement @NotNull [] getChildren() {
+  public PsiElement [] getChildren() {
     PsiElement psiChild = getFirstChild();
     if (psiChild == null) return PsiElement.EMPTY_ARRAY;
 

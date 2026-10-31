@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.ModificationTracker;
+import consulo.component.util.ModificationTracker;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeGenericListPart;
 import com.intellij.plugins.haxe.lang.psi.HaxeGenericParam;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.ParameterizedCachedValue;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.application.util.ParameterizedCachedValue;
 
 import java.util.Objects;
 
@@ -52,7 +51,7 @@ public class HaxeMacroTypeUtil {
     return null;
   }
 
-  public static SpecificTypeReference getExpr(@NotNull PsiElement context) {
+  public static SpecificTypeReference getExpr(PsiElement context) {
     HaxeClass classByQName = getCachedExpr(context, context.getProject());
     HaxeClassReference reference = classByQName != null
                                    ? new HaxeClassReference(classByQName.getModel(), context)
@@ -61,7 +60,7 @@ public class HaxeMacroTypeUtil {
     return SpecificHaxeClassReference.withoutGenerics(reference);
   }
 
-  public static SpecificHaxeClassReference getExprOf(@NotNull PsiElement context, @NotNull ResultHolder specific) {
+  public static SpecificHaxeClassReference getExprOf(PsiElement context, ResultHolder specific) {
     HaxeClass classByQName = getCachedExprOf(context, context.getProject());
     HaxeClassReference reference = classByQName != null
                                    ? new HaxeClassReference(classByQName.getModel(), context)
@@ -70,7 +69,7 @@ public class HaxeMacroTypeUtil {
     return SpecificHaxeClassReference.withGenerics(reference, new ResultHolder[]{specific});
   }
 
-  public static SpecificTypeReference getComplexType(@NotNull PsiElement context) {
+  public static SpecificTypeReference getComplexType(PsiElement context) {
     HaxeClass classByQName = getCachedComplexType(context, context.getProject());
     HaxeClassReference reference = classByQName != null
                                    ? new HaxeClassReference(classByQName.getModel(), context)
@@ -79,7 +78,7 @@ public class HaxeMacroTypeUtil {
     return SpecificHaxeClassReference.withoutGenerics(reference);
   }
 
-  public static SpecificTypeReference getTypeDefinition(@NotNull PsiElement context) {
+  public static SpecificTypeReference getTypeDefinition(PsiElement context) {
     HaxeClass classByQName = getCachedTypeDefinition(context, context.getProject());
     HaxeClassReference reference = classByQName != null
                                    ? new HaxeClassReference(classByQName.getModel(), context)
@@ -90,28 +89,28 @@ public class HaxeMacroTypeUtil {
 
 
 
-  private static HaxeClass getCachedExprOf(@NotNull PsiElement context, Project project) {
+  private static HaxeClass getCachedExprOf(PsiElement context, Project project) {
     return CachedValuesManager.getManager(project).getParameterizedCachedValue(project, EXPR_OF_KEY, c -> {
       HaxeClass haxeClass = HaxeResolveUtil.findClassByQName(EXPR_OF, c);
       return new CachedValueProvider.Result<>(haxeClass, ModificationTracker.EVER_CHANGED);
     }, false, context);
   }
 
-  private static HaxeClass getCachedExpr(@NotNull PsiElement context, Project project) {
+  private static HaxeClass getCachedExpr(PsiElement context, Project project) {
     return CachedValuesManager.getManager(project).getParameterizedCachedValue(project, EXPR_KEY, c -> {
       HaxeClass haxeClass = HaxeResolveUtil.findClassByQName(EXPR, c);
       return new CachedValueProvider.Result<>(haxeClass, ModificationTracker.EVER_CHANGED);
     }, false, context);
   }
 
-  private static HaxeClass getCachedComplexType(@NotNull PsiElement context, Project project) {
+  private static HaxeClass getCachedComplexType(PsiElement context, Project project) {
     return CachedValuesManager.getManager(project).getParameterizedCachedValue(project, COMPLEX_TYPE_KEY, c -> {
       HaxeClass haxeClass = HaxeResolveUtil.findClassByQName(COMPLEX_TYPE, c);
       return new CachedValueProvider.Result<>(haxeClass, ModificationTracker.EVER_CHANGED);
     }, false, context);
   }
 
-  private static HaxeClass getCachedTypeDefinition(@NotNull PsiElement context, Project project) {
+  private static HaxeClass getCachedTypeDefinition(PsiElement context, Project project) {
     return CachedValuesManager.getManager(project).getParameterizedCachedValue(project, TYPE_DEFINITION_KEY, c -> {
       HaxeClass haxeClass = HaxeResolveUtil.findClassByQName(TYPE_DEFINITION, c);
       return new CachedValueProvider.Result<>(haxeClass, ModificationTracker.EVER_CHANGED);
@@ -163,7 +162,6 @@ public class HaxeMacroTypeUtil {
     return false;
   }
   //Legacy solutions for rest arguments
-  @NotNull
   public static SpecificTypeReference getTypeFromMacroVarArgOrRestType(SpecificTypeReference typeReference) {
     // Array<haxe.macro.Expr> // macro rest expression
     // haxe.Rest<Float> // core API rest type

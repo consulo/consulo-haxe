@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.project.Project;
+import consulo.application.progress.ProgressIndicator;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeTracyProfilerData;
@@ -12,8 +12,7 @@ import com.intellij.profiler.api.ProfilerDumpFileParser;
 import com.intellij.profiler.api.ProfilerDumpFileParsingResult;
 import com.intellij.profiler.api.ProfilerDumpParserProvider;
 import com.intellij.profiler.api.Success;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,28 +27,28 @@ import java.io.IOException;
 public class HaxeHxtSessionParserProvider implements ProfilerDumpParserProvider {
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return "haxe.hxtsession";
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return HaxeProfilerBundle.message("haxe.profiler.hxt.snapshot.name");
   }
 
   @Override
-  public @NotNull String getRequiredFileExtension() {
+  public String getRequiredFileExtension() {
     return "hxtsession";
   }
 
   @Override
-  public @NotNull ProfilerDumpFileParser createParser(@NotNull Project project) {
+  public ProfilerDumpFileParser createParser(Project project) {
     return new HxtSessionFileParser();
   }
 
   private static final class HxtSessionFileParser implements ProfilerDumpFileParser {
     @Override
-    public @NotNull ProfilerDumpFileParsingResult parse(@NotNull File file, @NotNull ProgressIndicator indicator) {
+    public ProfilerDumpFileParsingResult parse(File file, ProgressIndicator indicator) {
       // zone captures are served FROM the file (they are too big to load
       // whole), so the translator takes the path rather than a stream
       try {

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
@@ -14,12 +14,11 @@ import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressi
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionEvaluation;
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionUtil;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -141,7 +140,6 @@ public class HaxeExpressionUsageUtil {
   }
 
 
-  @NotNull
   public static ResultHolder searchReferencesForTypeParameters(final HaxeComponentName componentName,
                                                                final HaxeExpressionEvaluatorContext context,
                                                                final HaxeGenericResolver resolver, ResultHolder resultHolder) {
@@ -157,7 +155,7 @@ public class HaxeExpressionUsageUtil {
    * outside the parents' scope, so searching usages inside it can never
    * refine them.
    */
-  public static boolean containsOnlyEnclosingTypeParameters(@Nullable ResultHolder holder, @NotNull PsiElement usageSite) {
+  public static boolean containsOnlyEnclosingTypeParameters(@Nullable ResultHolder holder, PsiElement usageSite) {
     if (holder == null || holder.isUnknown()) return false;
     SpecificTypeReference type = holder.getType();
     if (type instanceof SpecificHaxeClassReference classReference) {
@@ -188,7 +186,6 @@ public class HaxeExpressionUsageUtil {
 
   private static final RecursionGuard<PsiElement> searchReferencesForTypeParametersRecursionGuard = RecursionManager.createGuard("searchReferencesForTypeParametersRecursionGuard");
 
-  @NotNull
   public static ResultHolder searchReferencesForTypeParameters(final HaxeComponentName componentName,
                                                                final HaxeExpressionEvaluatorContext context,
                                                                final HaxeGenericResolver resolver, ResultHolder resultHolder, int continueFrom) {
@@ -351,8 +348,8 @@ public class HaxeExpressionUsageUtil {
         SpecificHaxeClassReference casted = rightClass.tryCastToClass(leftClass);
         if (casted != null)rightClass = casted;
       }
-      @NotNull ResultHolder[] leftSpecifics = leftClass.getSpecifics();
-      @NotNull ResultHolder[] rightSpecifics = rightClass.getSpecifics();
+      ResultHolder[] leftSpecifics = leftClass.getSpecifics();
+      ResultHolder[] rightSpecifics = rightClass.getSpecifics();
       int min = Math.min(leftSpecifics.length, rightSpecifics.length);
         for (int i = 0; i < min; i++) {
             ResultHolder leftSpecific = leftSpecifics[i];
@@ -369,7 +366,7 @@ public class HaxeExpressionUsageUtil {
     return resolver;
   }
 
-  private static @NotNull ResultHolder getInstanceTypeWithDefaultTypeParameters(ResultHolder resultHolder) {
+  private static ResultHolder getInstanceTypeWithDefaultTypeParameters(ResultHolder resultHolder) {
     SpecificHaxeClassReference classType = resultHolder.getClassType();
     if(classType != null && classType.getHaxeClassModel() != null) {
       return classType.getHaxeClassModel().getInstanceType();
@@ -377,14 +374,14 @@ public class HaxeExpressionUsageUtil {
     return resultHolder;// todo enums ?
   }
 
-  private static @NotNull ResultHolder mapTypeParameterIfAssignable(ResultHolder current, ResultHolder found) {
+  private static ResultHolder mapTypeParameterIfAssignable(ResultHolder current, ResultHolder found) {
     if(current.canAssign(found)) {
      return mapTypeParameter(current, found);
     }
     return current;
   }
 
-  private static @NotNull ResultHolder mapTypeParameter(ResultHolder current, ResultHolder found) {
+  private static ResultHolder mapTypeParameter(ResultHolder current, ResultHolder found) {
     SpecificHaxeClassReference foundType = found.getClassType();
     if (foundType == null) return current;
 
@@ -393,9 +390,9 @@ public class HaxeExpressionUsageUtil {
     if (casted == null || casted.getTypePsi() != current.getType().getTypePsi()) return current;
 
 
-    @NotNull ResultHolder[] currentSpecifics = current.getClassType().getSpecifics();
-    @NotNull ResultHolder[] foundSpecifics = casted.getSpecifics();
-    @NotNull ResultHolder[] newSpecifics = new ResultHolder[currentSpecifics.length];
+    ResultHolder[] currentSpecifics = current.getClassType().getSpecifics();
+    ResultHolder[] foundSpecifics = casted.getSpecifics();
+    ResultHolder[] newSpecifics = new ResultHolder[currentSpecifics.length];
       for (int i = 0; i < newSpecifics.length; i++) {
           ResultHolder currentSpecific = currentSpecifics[i];
           ResultHolder foundSpecific = foundSpecifics[i];

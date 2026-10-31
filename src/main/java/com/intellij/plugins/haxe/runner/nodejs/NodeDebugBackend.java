@@ -8,7 +8,7 @@ import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugProcess;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Request;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.ConfiguredLaunchRequest;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import com.intellij.xdebugger.stepping.XSmartStepIntoHandler;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;

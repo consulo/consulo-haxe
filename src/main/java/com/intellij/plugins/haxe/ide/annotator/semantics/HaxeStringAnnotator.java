@@ -2,12 +2,12 @@ package com.intellij.plugins.haxe.ide.annotator.semantics;
 
 import com.intellij.codeInsight.intention.CommonIntentionAction;
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.codeEditor.Editor;
+import consulo.application.dumb.DumbAware;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeAdditiveExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
@@ -15,10 +15,9 @@ import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.fixer.HaxeStringEscapeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.List;
 
@@ -34,7 +33,7 @@ public class HaxeStringAnnotator implements Annotator, DumbAware {
   // the interpolation-quote check lives in HaxeStringInterpolationQuoteInspection;
   // this annotator keeps only the INFORMATION-level convert/merge suggestions
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkip(element)) return;
 
     if(element instanceof HaxeAdditiveExpression additiveExpression) {
@@ -43,7 +42,7 @@ public class HaxeStringAnnotator implements Annotator, DumbAware {
   }
 
 
-  private void checkInterpolation(HaxeAdditiveExpression additiveExpression, @NotNull AnnotationHolder holder) {
+  private void checkInterpolation(HaxeAdditiveExpression additiveExpression, AnnotationHolder holder) {
     List<HaxeExpression> expressionList = additiveExpression.getExpressionList();
     boolean containsString = expressionList.stream().anyMatch(HaxeStringLiteralExpression.class::isInstance);
     boolean allStrings = expressionList.stream().allMatch(HaxeStringInterpolationUtil::allElementsAreString);
@@ -64,11 +63,11 @@ public class HaxeStringAnnotator implements Annotator, DumbAware {
     }
   }
 
-  private @NotNull CommonIntentionAction mergeStringsFix(HaxeAdditiveExpression additiveExpression) {
+  private CommonIntentionAction mergeStringsFix(HaxeAdditiveExpression additiveExpression) {
     return new HaxeFixer(HaxeBundle.message("haxe.semantic.merge.concatenated.strings")) {
 
       @Override
-      public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile file) {
+      public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
         HaxeAdditiveExpression elementInCopy = PsiTreeUtil.findSameElementInCopy(additiveExpression, file);
         HaxeDocumentModel documentModel = new HaxeDocumentModel(editor.getDocument(), file);
         if(elementInCopy != null) {

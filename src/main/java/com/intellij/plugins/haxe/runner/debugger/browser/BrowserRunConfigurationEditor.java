@@ -1,32 +1,31 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.ide.browsers.BrowserSelector;
-import com.intellij.ide.browsers.WebBrowser;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.ide.impl.idea.ide.browsers.BrowserSelector;
+import consulo.webBrowser.WebBrowser;
 import com.intellij.ide.browsers.WebBrowserManager;
-import com.intellij.openapi.fileChooser.FileChooserDescriptor;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.fileChooser.FileChooserDescriptor;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.javascript.DapAdapterStatusRow;
 import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
 import com.intellij.plugins.haxe.runner.debugger.browser.BrowserRunConfiguration.BrowserFamily;
 import com.intellij.ui.components.ActionLink;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBTextField;
-import com.intellij.util.ui.UIUtil;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBTextField;
+import consulo.ui.ex.awt.UIUtil;
 import java.awt.BorderLayout;
 import java.awt.event.ItemEvent;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
 
 /**
@@ -147,7 +146,7 @@ public class BrowserRunConfigurationEditor extends SettingsEditor<BrowserRunConf
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull BrowserRunConfiguration configuration) {
+  protected void resetEditorFrom(BrowserRunConfiguration configuration) {
     moduleCombo.fillModules(project);
     moduleCombo.setSelectedModule(configuration.getConfigurationModule().getModule());
     selectBrowser(configuration.getBrowserId());
@@ -164,7 +163,7 @@ public class BrowserRunConfigurationEditor extends SettingsEditor<BrowserRunConf
   }
 
   @Override
-  protected void applyEditorTo(@NotNull BrowserRunConfiguration configuration) {
+  protected void applyEditorTo(BrowserRunConfiguration configuration) {
     configuration.setModule(moduleCombo.getSelectedModule());
     configuration.setBrowserId(browserSelector.getSelectedBrowserId());
     configuration.setServeContent(serveContentCheckBox.isSelected());
@@ -185,7 +184,7 @@ public class BrowserRunConfigurationEditor extends SettingsEditor<BrowserRunConf
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return panel;
   }
 }

@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.fqn;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeComponentBaseIndex;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeFullyQualifiedNameIndexer;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.psi.scope.GlobalSearchScope;
 import com.intellij.util.indexing.*;
-import com.intellij.util.io.EnumeratorStringDescriptor;
-import com.intellij.util.io.KeyDescriptor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.index.io.EnumeratorStringDescriptor;
+import consulo.index.io.KeyDescriptor;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -27,7 +26,7 @@ public class HaxeFullyQualifiedClassNameIndex extends HaxeComponentBaseIndex {
 
 
     @Override
-    public @NotNull ID<String, HaxeComponentIndexData> getName() {
+    public ID<String, HaxeComponentIndexData> getName() {
         return INDEX;
     }
 
@@ -37,22 +36,22 @@ public class HaxeFullyQualifiedClassNameIndex extends HaxeComponentBaseIndex {
     }
 
     @Override
-    public @NotNull KeyDescriptor<String> getKeyDescriptor() {
+    public KeyDescriptor<String> getKeyDescriptor() {
         return EnumeratorStringDescriptor.INSTANCE;
     }
 
 
     @Override
-    public @NotNull DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
+    public DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
         return new HaxeFullyQualifiedNameIndexer(HaxeFullyQualifiedNameIndexer.CollectType.TYPES);
     }
 
 
-    public static Collection<String> getAllKeys(@NotNull Project project) {
+    public static Collection<String> getAllKeys(Project project) {
         return FileBasedIndex.getInstance().getAllKeys(INDEX, project);
     }
 
-    public static Collection<HaxeClass> getByFqn(@NotNull String name, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static Collection<HaxeClass> getByFqn(String name, Project project, @Nullable GlobalSearchScope scope) {
 
         List<HaxeClass> results = new ArrayList<>();
         List<HaxeComponentIndexData> values = FileBasedIndex.getInstance().getValues(INDEX, name, scope);

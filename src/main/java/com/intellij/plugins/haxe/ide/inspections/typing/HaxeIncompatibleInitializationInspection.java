@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.typing;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeCoalescingExpression;
@@ -8,10 +8,9 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeLocalVarDeclaration;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeSemanticsUtil;
 import com.intellij.plugins.haxe.ide.annotator.HaxeStandardAnnotation;
@@ -33,11 +32,11 @@ import java.util.List;
 public class HaxeIncompatibleInitializationInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     HaxeProblemReporter reporter = HaxeProblemReporter.of(holder, getDefaultLevel().getSeverity());
     return new PsiElementVisitor() {
       @Override
-      public void visitElement(@NotNull PsiElement element) {
+      public void visitElement(PsiElement element) {
         if (AnnotatorUtil.shouldSkip(element)) return;
         if (element instanceof HaxeLocalVarDeclaration var) {
           checkLocalVar(var, reporter);
@@ -54,7 +53,7 @@ public class HaxeIncompatibleInitializationInspection extends HaxeInspection {
       }
     };
   }
-  public static void checkLocalVar(@NotNull HaxeLocalVarDeclaration var, @NotNull HaxeProblemReporter reporter) {
+  public static void checkLocalVar(HaxeLocalVarDeclaration var, HaxeProblemReporter reporter) {
     HaxeLocalVarModel local = (HaxeLocalVarModel) var.getModel();
     if (local.hasInitializer() && local.hasTypeTag()) {
       HaxeSemanticsUtil.TypeTagChecker.check(local.getBasePsi(), local.getTypeTagPsi(), local.getInitializerPsi(), false, reporter);
@@ -69,7 +68,7 @@ public class HaxeIncompatibleInitializationInspection extends HaxeInspection {
   }
 
   /** Operand type compatibility of {@code a ?? b}; the 4.3 level gate lives in HaxeLanguageFeatureAnnotator. */
-  public static void checkCoalescing(@NotNull HaxeCoalescingExpression coalescingExpression, @NotNull HaxeProblemReporter reporter) {
+  public static void checkCoalescing(HaxeCoalescingExpression coalescingExpression, HaxeProblemReporter reporter) {
     List<HaxeExpression> expressionList = coalescingExpression.getExpressionList();
     if (expressionList.size() == 2) {
       HaxeExpression left = expressionList.getFirst();

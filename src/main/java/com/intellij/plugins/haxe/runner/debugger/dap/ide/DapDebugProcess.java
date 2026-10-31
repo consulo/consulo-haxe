@@ -1,19 +1,19 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.filters.TextConsoleBuilderFactory;
-import com.intellij.openapi.project.Project;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.execution.ui.console.TextConsoleBuilderFactory;
+import consulo.project.Project;
 import com.intellij.psi.search.ExecutionSearchScopes;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.process.ProcessOutputTypes;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.execution.ui.ConsoleViewContentType;
-import com.intellij.execution.ui.ExecutionConsole;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.process.ProcessOutputTypes;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.execution.ui.console.ConsoleViewContentType;
+import consulo.execution.ui.ExecutionConsole;
+import consulo.logging.Logger;
+import consulo.ui.ex.action.DefaultActionGroup;
 import com.intellij.plugins.haxe.runner.debugger.exceptions.HaxeExceptionBreakpointProperties;
 import com.intellij.plugins.haxe.runner.debugger.exceptions.HaxeExceptionBreakpointType;
 import com.intellij.plugins.haxe.runner.debugger.*;
@@ -21,29 +21,28 @@ import com.intellij.plugins.haxe.runner.debugger.dap.client.DapEndpoint;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.*;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.events.*;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.*;
-import com.intellij.xdebugger.XDebugSessionListener;
+import consulo.execution.debug.event.XDebugSessionListener;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.responses.*;
-import com.intellij.xdebugger.XDebugProcess;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XSourcePosition;
-import com.intellij.xdebugger.breakpoints.XBreakpoint;
-import com.intellij.xdebugger.breakpoints.XBreakpointHandler;
-import com.intellij.xdebugger.breakpoints.XBreakpointProperties;
-import com.intellij.xdebugger.breakpoints.XLineBreakpoint;
-import com.intellij.xdebugger.evaluation.XDebuggerEditorsProvider;
-import com.intellij.xdebugger.frame.XExecutionStack;
-import com.intellij.xdebugger.frame.XStackFrame;
-import com.intellij.xdebugger.frame.XSuspendContext;
-import com.intellij.xdebugger.stepping.XSmartStepIntoHandler;
-import com.intellij.xdebugger.ui.XDebugTabLayouter;
+import consulo.execution.debug.XDebugProcess;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.breakpoint.XBreakpoint;
+import consulo.execution.debug.breakpoint.XBreakpointHandler;
+import consulo.execution.debug.breakpoint.XBreakpointProperties;
+import consulo.execution.debug.breakpoint.XLineBreakpoint;
+import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
+import consulo.execution.debug.frame.XExecutionStack;
+import consulo.execution.debug.frame.XStackFrame;
+import consulo.execution.debug.frame.XSuspendContext;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
+import consulo.execution.debug.ui.XDebugTabLayouter;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import com.intellij.xdebugger.DefaultDebugProcessHandler;
+import org.jspecify.annotations.Nullable;
+import consulo.execution.debug.DefaultDebugProcessHandler;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -110,7 +109,7 @@ public class DapDebugProcess extends XDebugProcess {
    */
   private volatile boolean pauseOnScreen = false;
 
-  public DapDebugProcess(@NotNull XDebugSession session,
+  public DapDebugProcess(XDebugSession session,
                            DapBackend backend, @Nullable ProcessHandler debuggeeHandler) {
     super(session);
     this.backend = backend;
@@ -129,7 +128,7 @@ public class DapDebugProcess extends XDebugProcess {
     // letting the launch request run into its timeout.
     processHandler.addProcessListener(new ProcessListener() {
       @Override
-      public void processTerminated(@NotNull ProcessEvent event) {
+      public void processTerminated(ProcessEvent event) {
         if (!shuttingDown && !launched) {
           fail("The program exited (code " + event.getExitCode() + ") before the debugger could attach.\n"
                + backend.startupHint());
@@ -141,7 +140,7 @@ public class DapDebugProcess extends XDebugProcess {
       // client != null so the graceful teardown (which nulls client before
       // destroying the handler) and Disconnect skip it.
       @Override
-      public void processWillTerminate(@NotNull ProcessEvent event, boolean willBeDestroyed) {
+      public void processWillTerminate(ProcessEvent event, boolean willBeDestroyed) {
         if (willBeDestroyed && client != null) {
           backend.beforeDebuggeeDestroyed();
         }
@@ -163,7 +162,7 @@ public class DapDebugProcess extends XDebugProcess {
   // A debugged TEST run gets an SM test console instead: the teamcity messages
   // on the debuggee's stdout drive the test tree while breakpoints work.
   @Override
-  public @NotNull ExecutionConsole createConsole() {
+  public ExecutionConsole createConsole() {
     ExecutionConsole testConsole = DapTestConsoles.createTestConsole(
       getSession().getRunProfile(), DefaultDebugExecutor.getDebugExecutorInstance(), processHandler);
     if (testConsole != null) {
@@ -536,7 +535,7 @@ public class DapDebugProcess extends XDebugProcess {
   // Any stop clears it (handleStopped). If the line has no executable code,
   // don't resume — re-assert the current position so the UI leaves "running".
   @Override
-  public void runToPosition(@NotNull XSourcePosition position, @Nullable XSuspendContext context) {
+  public void runToPosition(XSourcePosition position, @Nullable XSuspendContext context) {
     String path = position.getFile().getPath();
     int line = position.getLine() + 1; // XSourcePosition is 0-based; DAP is 1-based
     int threadId = currentThreadId;
@@ -593,7 +592,7 @@ public class DapDebugProcess extends XDebugProcess {
   }
 
   @Override
-  public @NotNull XDebugTabLayouter createTabLayouter() {
+  public XDebugTabLayouter createTabLayouter() {
     XDebugTabLayouter layouter = backend.createTabLayouter(this);
     return layouter != null ? layouter : super.createTabLayouter();
   }
@@ -602,9 +601,9 @@ public class DapDebugProcess extends XDebugProcess {
   // when the backend can honor it (the vshaxe server cannot — it always
   // stringifies and offers no control, so no toggle is shown there).
   @Override
-  public void registerAdditionalActions(@NotNull DefaultActionGroup leftToolbar,
-                                        @NotNull DefaultActionGroup topToolbar,
-                                        @NotNull DefaultActionGroup settings) {
+  public void registerAdditionalActions(DefaultActionGroup leftToolbar,
+                                        DefaultActionGroup topToolbar,
+                                        DefaultActionGroup settings) {
     super.registerAdditionalActions(leftToolbar, topToolbar, settings);
     if (backend.supportsToStringRendering()) {
       settings.add(new HaxeToStringRenderToggleAction(getSession(), this::pushToStringRendering));
@@ -921,7 +920,6 @@ public class DapDebugProcess extends XDebugProcess {
   }
 
   /** The completion targets of a successful response; empty on failure or an answer without targets. */
-  @NotNull
   private static List<CompletionItem> completionTargets(@Nullable Response response) {
     boolean answered = response instanceof CompletionsResponse ok
       && ok.isSuccess() && ok.getBody() != null && ok.getBody().getTargets() != null;
@@ -936,12 +934,12 @@ public class DapDebugProcess extends XDebugProcess {
   }
 
   @Override
-  public @NotNull XDebuggerEditorsProvider getEditorsProvider() {
+  public XDebuggerEditorsProvider getEditorsProvider() {
     return new HaxeDebuggerEditorsProvider();
   }
 
   @Override
-  public XBreakpointHandler<?> @NotNull [] getBreakpointHandlers() {
+  public XBreakpointHandler<?> [] getBreakpointHandlers() {
     if (!backend.supportsExceptionFilters()) {
       return new XBreakpointHandler<?>[]{lineBreakpointHandler()};
     }
@@ -951,12 +949,12 @@ public class DapDebugProcess extends XDebugProcess {
   private XBreakpointHandler<XLineBreakpoint<XBreakpointProperties>> lineBreakpointHandler() {
     return new XBreakpointHandler<>(HaxeBreakpointType.class) {
       @Override
-      public void registerBreakpoint(@NotNull XLineBreakpoint<XBreakpointProperties> breakpoint) {
+      public void registerBreakpoint(XLineBreakpoint<XBreakpointProperties> breakpoint) {
         breakpoints.register(breakpoint);
       }
 
       @Override
-      public void unregisterBreakpoint(@NotNull XLineBreakpoint<XBreakpointProperties> breakpoint, boolean temporary) {
+      public void unregisterBreakpoint(XLineBreakpoint<XBreakpointProperties> breakpoint, boolean temporary) {
         breakpoints.unregister(breakpoint);
       }
     };
@@ -967,12 +965,12 @@ public class DapDebugProcess extends XDebugProcess {
   private XBreakpointHandler<XBreakpoint<HaxeExceptionBreakpointProperties>> exceptionBreakpointHandler() {
     return new XBreakpointHandler<>(HaxeExceptionBreakpointType.class) {
       @Override
-      public void registerBreakpoint(@NotNull XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
+      public void registerBreakpoint(XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
         updateExceptionFilters();
       }
 
       @Override
-      public void unregisterBreakpoint(@NotNull XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint, boolean temporary) {
+      public void unregisterBreakpoint(XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint, boolean temporary) {
         updateExceptionFilters();
       }
     };

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.flash;
 
-import com.intellij.openapi.options.UnnamedConfigurable;
-import org.jetbrains.annotations.Nullable;
+import consulo.configurable.UnnamedConfigurable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 import javax.swing.JPanel;

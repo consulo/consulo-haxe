@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.profiler;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -24,16 +23,16 @@ public interface HaxeProfilerProcessUi {
     void dataReady();
 
     /** Nothing usable was captured; the tab shows the reason. */
-    void failed(@NotNull String reason);
+    void failed(String reason);
   }
 
   /** Opens the process tab for a run whose dump will appear at {@code dumpFile}. */
   @Nullable
-  Session attached(@NotNull Project project, @NotNull String displayName, @NotNull Path dumpFile);
+  Session attached(Project project, String displayName, Path dumpFile);
 
   /** Null-safe form of {@link #attached}: null without the profiler module too. */
   @Nullable
-  static Session notifyAttached(@NotNull Project project, @NotNull String displayName, @NotNull Path dumpFile) {
+  static Session notifyAttached(Project project, String displayName, Path dumpFile) {
     HaxeProfilerProcessUi ui = ApplicationManager.getApplication().getService(HaxeProfilerProcessUi.class);
     return ui == null ? null : ui.attached(project, displayName, dumpFile);
   }

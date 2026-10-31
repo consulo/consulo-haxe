@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.ide.lookup.indexed;
 
-import com.intellij.codeInsight.completion.InsertHandler;
-import com.intellij.codeInsight.completion.InsertionContext;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.completion.lookup.InsertHandler;
+import consulo.language.editor.completion.lookup.InsertionContext;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.lookup.HaxeCompletionPriorityData;
 import com.intellij.plugins.haxe.ide.lookup.HaxePsiLookupElement;
@@ -14,13 +14,12 @@ import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeConstructorUnified
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -103,7 +102,7 @@ public class HaxeIndexedClassLookupElement extends LookupElement implements Haxe
    * of the path. The text is written to the document directly: a PSI replace
    * would reformat the surrounding statement.
    */
-  private static void writePath(@NotNull InsertionContext context, @NotNull String path) {
+  private static void writePath(InsertionContext context, String path) {
     context.commitDocument();
     PsiElement leaf = context.getFile().findElementAt(context.getStartOffset());
     HaxeReference reference = PsiTreeUtil.getParentOfType(leaf, HaxeReference.class);
@@ -139,14 +138,12 @@ public class HaxeIndexedClassLookupElement extends LookupElement implements Haxe
     return classModel != null ?  classModel.getPsi() : null;
   }
 
-  @NotNull
   @Override
   public String getLookupString() {
     return name;
   }
 
 
-  @NotNull
   @Override
   public String deduplicateKey() {
     if (qualifiedInfo != null) {

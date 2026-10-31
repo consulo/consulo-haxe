@@ -16,9 +16,9 @@
 
 package com.intellij.plugins.haxe.metadata.lexer;
 
-import com.intellij.psi.tree.IElementType;
+import consulo.language.ast.IElementType;
 import java.util.*;
-import com.intellij.lexer.FlexLexer;
+import consulo.language.lexer.FlexLexer;
 
 %%
 %{
@@ -164,8 +164,8 @@ META_TYPE=({mMETA_PART} ("." {mMETA_PART})*)?
 
 <CLOSED> [^]                { return HaxeMetadataTokenTypes.EXTRA_DATA; }
 
-{CRLF}+                     { return com.intellij.psi.TokenType.WHITE_SPACE; }
-{WHITE_SPACE}+              { return com.intellij.psi.TokenType.WHITE_SPACE; }
+{CRLF}+                     { return consulo.language.ast.TokenType.WHITE_SPACE; }
+{WHITE_SPACE}+              { return consulo.language.ast.TokenType.WHITE_SPACE; }
 //<<EOF>>                     { return HaxeMetadataTokenTypes.EOF; }
 
 [^]                         { return HaxeMetadataTokenTypes.INVALID_META_CHARACTER; }

@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.profiler.bridge.hints;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.language.editor.CommonDataKeys;
+import consulo.application.dumb.DumbAware;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The editor-gutter popup entry that shows or hides the Haxe gutter time
@@ -23,12 +22,12 @@ public class HaxeToggleProfilerHintsAction extends AnAction implements DumbAware
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 
   @Override
-  public void update(@NotNull AnActionEvent event) {
+  public void update(AnActionEvent event) {
     Project project = event.getProject();
     VirtualFile file = event.getData(CommonDataKeys.VIRTUAL_FILE);
     HaxeIuPerformanceHints hints = HaxeIuPerformanceHints.getInstance();
@@ -41,7 +40,7 @@ public class HaxeToggleProfilerHintsAction extends AnAction implements DumbAware
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent event) {
+  public void actionPerformed(AnActionEvent event) {
     HaxeIuPerformanceHints hints = HaxeIuPerformanceHints.getInstance();
     if (hints == null) return;
     HaxeIuPerformanceHints.setHintsVisible(!HaxeIuPerformanceHints.hintsVisible());

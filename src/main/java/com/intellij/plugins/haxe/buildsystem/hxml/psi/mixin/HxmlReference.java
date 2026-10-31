@@ -1,30 +1,28 @@
 package com.intellij.plugins.haxe.buildsystem.hxml.psi.mixin;
 
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.util.NlsSafe;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiReference;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.impl.psi.ASTWrapperPsiElement;
+import consulo.language.ast.ASTNode;
+import consulo.document.util.TextRange;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiReference;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 public abstract class HxmlReference extends ASTWrapperPsiElement implements PsiReference {
-    public HxmlReference(@NotNull ASTNode node) {
+    public HxmlReference(ASTNode node) {
         super(node);
     }
 
     public abstract @Nullable PsiFile resolveFileReference();
 
     @Override
-    public @NotNull PsiElement getElement() {
+    public PsiElement getElement() {
         return this;
     }
 
     @Override
-    public @NotNull TextRange getRangeInElement() {
+    public TextRange getRangeInElement() {
         return new TextRange(0, getTextLength());
     }
 
@@ -35,12 +33,12 @@ public abstract class HxmlReference extends ASTWrapperPsiElement implements PsiR
     }
 
     @Override
-    public PsiElement handleElementRename(@NotNull String newElementName) throws IncorrectOperationException {
+    public PsiElement handleElementRename(String newElementName) throws IncorrectOperationException {
         throw new IncorrectOperationException();
     }
 
     @Override
-    public PsiElement bindToElement(@NotNull PsiElement element) throws IncorrectOperationException {
+    public PsiElement bindToElement(PsiElement element) throws IncorrectOperationException {
         throw new IncorrectOperationException();
     }
 

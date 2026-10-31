@@ -16,10 +16,9 @@
 package com.intellij.plugins.haxe.ide;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeFindUsagesUtil {
 
@@ -32,7 +31,7 @@ public class HaxeFindUsagesUtil {
    * @return a higher level PsiElement that has context and typing information.
    */
   @Nullable
-  public static PsiElement getTargetElement(@NotNull final PsiElement psiElement) {
+  public static PsiElement getTargetElement(final PsiElement psiElement) {
     PsiElement parent = PsiTreeUtil.getParentOfType(psiElement, HaxeNamedComponent.class, false);
     return parent;
   }

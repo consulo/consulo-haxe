@@ -1,14 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.haxelib.HaxelibCacheManager;
 import com.intellij.plugins.haxe.haxelib.HaxelibUtil;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeLimeProjectInfoService;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeNmeProjectInfoService;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeInstalledLibraries;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerCaches;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The one list of what the build tools cache, with the three ways of
@@ -22,7 +20,7 @@ public final class HaxeBuildCaches {
   }
 
   /** Drops one build file's lime/nme evaluations (every target and toolchain); the next ask re-runs the tool. */
-  public static void clearEvaluations(@NotNull Project project, @NotNull String buildFilePath) {
+  public static void clearEvaluations(Project project, String buildFilePath) {
     HaxeLimeProjectInfoService.getInstance(project).invalidate(buildFilePath);
     HaxeNmeProjectInfoService.getInstance(project).invalidate(buildFilePath);
   }
@@ -33,7 +31,7 @@ public final class HaxeBuildCaches {
    * A context compiled from the old configuration would keep answering
    * otherwise. Call on the EDT.
    */
-  public static void clearDerivedCaches(@NotNull Project project, @NotNull @NonNls String reason) {
+  public static void clearDerivedCaches(Project project, String reason) {
     HaxeLimeProjectInfoService.getInstance(project).clearCache();
     HaxeNmeProjectInfoService.getInstance(project).clearCache();
     HaxeCompilerCaches.clearAndRehighlight(project, reason);
@@ -41,7 +39,7 @@ public final class HaxeBuildCaches {
   }
 
   /** {@link #clearDerivedCaches} plus haxelib's metadata caches and its installed picture. Call on the EDT. */
-  public static void purge(@NotNull Project project) {
+  public static void purge(Project project) {
     HaxelibUtil.clearCache();
     HaxelibCacheManager.getAllInstances().forEach(HaxelibCacheManager::reload);
     HaxeInstalledLibraries.getInstance(project).refreshAsync();

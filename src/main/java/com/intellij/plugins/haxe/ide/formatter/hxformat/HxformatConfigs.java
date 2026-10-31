@@ -1,31 +1,30 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
-import com.intellij.application.options.CodeStyle;
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.language.codeStyle.CodeStyle;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.project.IndexNotReadyException;
-import com.intellij.openapi.project.Project;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.logging.Logger;
+import consulo.application.dumb.IndexNotReadyException;
+import consulo.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.util.ModificationTracker;
-import com.intellij.openapi.util.SimpleModificationTracker;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
-import com.intellij.openapi.vfs.newvfs.BulkFileListener;
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
+import consulo.util.lang.StringUtil;
+import consulo.component.util.ModificationTracker;
+import consulo.component.util.SimpleModificationTracker;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
+import consulo.virtualFileSystem.event.BulkFileListener;
+import consulo.virtualFileSystem.event.VFileEvent;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
-import com.intellij.psi.codeStyle.CodeStyleSettingsManager;
-import com.intellij.psi.search.FilenameIndex;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.codeStyle.CodeStyleSettingsManager;
+import consulo.language.psi.search.FilenameIndex;
+import consulo.language.psi.scope.GlobalSearchScope;
 import com.intellij.util.PathUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
@@ -63,25 +62,25 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
   private final Project project;
   private State state = new State();
 
-  public static HxformatConfigs getInstance(@NotNull Project project) {
+  public static HxformatConfigs getInstance(Project project) {
     return project.getService(HxformatConfigs.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     this.state = state;
   }
 
-  public HxformatConfigs(@NotNull Project project) {
+  public HxformatConfigs(Project project) {
     this.project = project;
     project.getMessageBus().connect().subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {
       @Override
-      public void after(@NotNull List<? extends @NotNull VFileEvent> events) {
+      public void after(List<? extends VFileEvent> events) {
         for (VFileEvent event : events) {
           // match the file NAME - a path ending in "myhxformat.json" is unrelated
           if (!HaxeToolConfigs.FORMATTER_CONFIG_NAME.equals(PathUtil.getFileName(event.getPath()))) continue;
@@ -103,7 +102,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
    * governs nested modules.
    */
   @Nullable
-  public static VirtualFile findConfig(@NotNull Project project, @NotNull VirtualFile file) {
+  public static VirtualFile findConfig(Project project, VirtualFile file) {
     VirtualFile projectDir = ProjectUtil.guessProjectDir(project);
     for (VirtualFile dir = file.getParent(); dir != null; dir = dir.getParent()) {
       VirtualFile config = dir.findChild(HaxeToolConfigs.FORMATTER_CONFIG_NAME);
@@ -172,7 +171,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
 
   /** The parsed config, or null when the file cannot be read or parsed. */
   @Nullable
-  public JsonNode parsed(@NotNull VirtualFile configFile) {
+  public JsonNode parsed(VirtualFile configFile) {
     CachedConfig cached = parsedByPath.get(configFile.getPath());
     if (cached != null && cached.stamp == configFile.getModificationStamp()) {
       return cached.root;
@@ -192,8 +191,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
    * The file's JSON tree; loadText honors the file's detected charset/BOM.
    * An unreadable file throws IOException, malformed JSON a JacksonException.
    */
-  @NotNull
-  static JsonNode readJsonTree(@NotNull VirtualFile file) throws IOException {
+  static JsonNode readJsonTree(VirtualFile file) throws IOException {
     return MAPPER.readTree(VfsUtilCore.loadText(file));
   }
 

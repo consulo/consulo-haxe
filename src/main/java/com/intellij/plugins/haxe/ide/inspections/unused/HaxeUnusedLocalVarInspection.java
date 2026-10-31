@@ -8,11 +8,10 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeLocalVarDeclaration;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorSearchUtil;
 import com.intellij.plugins.haxe.v2.display.HaxeUsageSearch;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.content.scope.SearchScope;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +23,7 @@ public class HaxeUnusedLocalVarInspection extends LocalInspectionTool {
 
     @Nullable
     @Override
-    public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull InspectionManager manager, boolean isOnTheFly) {
+    public ProblemDescriptor[] checkFile(PsiFile file, InspectionManager manager, boolean isOnTheFly) {
         if (!(file instanceof HaxeFile)) return null;
         HaxeCompilerSettings settings = HaxeCompilerSettings.getInstance(file.getProject());
         // the compiler's removable-code annotator owns unused-code analysis while its toggle is on
@@ -33,7 +32,7 @@ public class HaxeUnusedLocalVarInspection extends LocalInspectionTool {
         new HaxeAnnotatingVisitor() {
 
             @Override
-            public void visitLocalVarDeclaration(@NotNull HaxeLocalVarDeclaration varDeclaration) {
+            public void visitLocalVarDeclaration(HaxeLocalVarDeclaration varDeclaration) {
                 SearchScope searchScope = HaxeExpressionEvaluatorSearchUtil.getSmallestPossibleSearchScope(varDeclaration, null);
                 if (!HaxeUsageSearch.isConsideredUsed(varDeclaration, searchScope)) {
                     unusedVarDeclarations.add(varDeclaration);

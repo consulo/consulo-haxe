@@ -18,18 +18,18 @@
  */
 package com.intellij.plugins.haxe.lang.parser;
 
-import com.intellij.lang.ASTFactory;
+import consulo.language.impl.ast.ASTFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxePsiTokenImpl;
-import com.intellij.psi.impl.source.tree.CompositeElement;
-import com.intellij.psi.impl.source.tree.LazyParseableElement;
-import com.intellij.psi.impl.source.tree.LeafElement;
-import com.intellij.psi.impl.source.tree.PsiCommentImpl;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.ILazyParseableElementType;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.impl.ast.CompositeElement;
+import consulo.language.impl.ast.LazyParseableElement;
+import consulo.language.impl.ast.LeafElement;
+import consulo.language.impl.psi.PsiCommentImpl;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.ILazyParseableElementType;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOC_COMMENT;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.PPBODY;

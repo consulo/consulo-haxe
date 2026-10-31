@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.util.messages.Topic;
-import org.jetbrains.annotations.NotNull;
+import consulo.component.messagebus.Topic;
 
 /**
  * Project message bus topic for request-statistics changes: a request was
@@ -19,6 +18,6 @@ public interface HaxeServerMetricsListener {
   void metricsChanged();
 
   /** A request to the server failed: its method, how long it took and why. Delivered on the requesting thread. */
-  default void requestFailed(@NotNull String serverId, @NotNull String method, long millis, @NotNull String reason) {
+  default void requestFailed(String serverId, String method, long millis, String reason) {
   }
 }

@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.psi.codeStyle.NameUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.util.lang.StringUtil;
+import consulo.application.util.matcher.NameUtil;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -28,8 +27,7 @@ public enum HaxeNameKind {
    * {@code name}, or {@code USER_ACCOUNT_NAME}, {@code ACCOUNT_NAME},
    * {@code NAME} for a constant.
    */
-  @NotNull
-  public List<String> variantsOf(@NotNull String rawName) {
+  public List<String> variantsOf(String rawName) {
     if (this == CONSTANT) return tailsOf(rawName, true);
     Set<String> variants = new LinkedHashSet<>();
     for (String tail : tailsOf(rawName, false)) {
@@ -39,14 +37,12 @@ public enum HaxeNameKind {
   }
 
   /** The other casing Haxe code uses for the kind: lowerCamelCase for a constant, nothing for the rest. */
-  @NotNull
-  public List<String> alternateVariantsOf(@NotNull String rawName) {
+  public List<String> alternateVariantsOf(String rawName) {
     return this == CONSTANT ? VARIABLE.variantsOf(rawName) : List.of();
   }
 
   /** The whole name, without its tails, in each casing this kind uses: what a rename offers for a name that breaks the convention. */
-  @NotNull
-  public List<String> recased(@NotNull String name) {
+  public List<String> recased(String name) {
     List<String> recased = new ArrayList<>();
     recased.add(variantsOf(name).getFirst());
     List<String> alternate = alternateVariantsOf(name);
@@ -55,8 +51,7 @@ public enum HaxeNameKind {
   }
 
   /** The name and its tails as the platform builds them, reversed from its shortest-first order so the whole name leads. */
-  @NotNull
-  private static List<String> tailsOf(@NotNull String rawName, boolean upperSnake) {
+  private static List<String> tailsOf(String rawName, boolean upperSnake) {
     List<String> tails = new ArrayList<>(NameUtil.getSuggestionsByName(rawName, "", "", upperSnake, false, false));
     return tails.reversed();
   }

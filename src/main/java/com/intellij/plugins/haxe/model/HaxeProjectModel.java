@@ -16,22 +16,21 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtilCore;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ModuleRootEvent;
-import com.intellij.openapi.roots.ModuleRootListener;
-import com.intellij.openapi.roots.OrderEnumerator;
+import consulo.application.ApplicationManager;
+import consulo.module.Module;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
+import consulo.module.content.layer.event.ModuleRootEvent;
+import consulo.module.content.layer.event.ModuleRootListener;
+import consulo.module.content.layer.OrderEnumerator;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.scope.GlobalSearchScope;
 import com.intellij.plugins.haxe.v2.buildtools.classpaths.HaxeExternalClasspathStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -92,7 +91,7 @@ public class HaxeProjectModel {
    * to another SDK's std.
    */
   @Nullable
-  public static Module moduleOf(@NotNull PsiElement element) {
+  public static Module moduleOf(PsiElement element) {
     PsiFile file = element.getContainingFile();
     return ModuleUtilCore.findModuleForPsiElement(file != null ? file : element);
   }
@@ -119,12 +118,10 @@ public class HaxeProjectModel {
     return getRootsCache().roots;
   }
 
-  @NotNull
   public HaxeSourceRootModel getSdkRoot() {
     return getRootsCache().sdkRoot;
   }
 
-  @NotNull
   public HaxePackageModel getStdPackage() {
     return getRootsCache().stdPackageModel;
   }

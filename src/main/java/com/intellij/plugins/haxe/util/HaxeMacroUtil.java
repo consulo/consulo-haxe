@@ -21,12 +21,11 @@ import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.ResolveState;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.resolve.ResolveState;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -43,7 +42,7 @@ public class HaxeMacroUtil {
     final Set<HaxeComponentName> result = new HashSet<HaxeComponentName>();
     PsiTreeUtil.treeWalkUp(new PsiScopeProcessor() {
       @Override
-      public boolean execute(@NotNull PsiElement element, ResolveState state) {
+      public boolean execute(PsiElement element, ResolveState state) {
         if (element instanceof HaxeNamedComponent haxeNamedComponent) {
           if (haxeNamedComponent.getComponentName() != null && HaxeComponentType.isVariable(haxeNamedComponent.getComponentType())) {
             result.add(haxeNamedComponent.getComponentName());
@@ -53,7 +52,7 @@ public class HaxeMacroUtil {
       }
 
       @Override
-      public <T> T getHint(@NotNull Key<T> hintKey) {
+      public <T> T getHint(Key<T> hintKey) {
         return null;
       }
 

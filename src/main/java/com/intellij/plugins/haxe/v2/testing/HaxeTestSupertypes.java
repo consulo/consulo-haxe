@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.testing;
 
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeClassReferenceModel;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -19,13 +18,13 @@ final class HaxeTestSupertypes {
   }
 
   /** Walks extends + implements transitively; visited qualified names stop diamond/cyclic chains. */
-  static boolean inheritsAny(@NotNull HaxeClassModel model, @NotNull Set<String> markerQualifiedNames) {
+  static boolean inheritsAny(HaxeClassModel model, Set<String> markerQualifiedNames) {
     return inheritsAny(model, markerQualifiedNames, new HashSet<>(), 0);
   }
 
-  private static boolean inheritsAny(@NotNull HaxeClassModel model,
-                                     @NotNull Set<String> markerQualifiedNames,
-                                     @NotNull Set<String> visited,
+  private static boolean inheritsAny(HaxeClassModel model,
+                                     Set<String> markerQualifiedNames,
+                                     Set<String> visited,
                                      int depth) {
     if (depth > MAX_SUPERTYPE_DEPTH) return false;
 

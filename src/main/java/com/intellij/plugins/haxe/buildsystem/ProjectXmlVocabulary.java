@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.buildsystem;
 
 import com.intellij.psi.xml.XmlAttribute;
 import com.intellij.psi.xml.XmlTag;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
@@ -53,30 +52,30 @@ public final class ProjectXmlVocabulary {
   }
 
   /** Whether a file of that name is a library's include file, which lime skips when it looks for a project. */
-  public static boolean isLibraryIncludeFileName(@NotNull String fileName) {
+  public static boolean isLibraryIncludeFileName(String fileName) {
     return LIBRARY_INCLUDE_FILE_NAMES.contains(fileName);
   }
 
   /** Whether the tool substitutes into the path before using it ({@code ${haxelib:x}}, {@code ${define}}); the IDE cannot resolve such a path. */
-  public static boolean isToolExpanded(@NotNull String path) {
+  public static boolean isToolExpanded(String path) {
     return path.contains("${");
   }
 
   /** Whether the element takes the legacy {@code name} spelling of its path. */
-  public static boolean takesLegacyName(@NotNull String elementName) {
+  public static boolean takesLegacyName(String elementName) {
     return LEGACY_NAME_ELEMENTS.contains(elementName.toLowerCase(Locale.ROOT));
   }
 
   /** The attribute carrying the element's path: {@code path}, else the legacy {@code name} where the element takes it; null when neither is present. */
   @Nullable
-  public static XmlAttribute pathAttribute(@NotNull XmlTag tag) {
+  public static XmlAttribute pathAttribute(XmlTag tag) {
     XmlAttribute path = tag.getAttribute(PATH_ATTRIBUTE);
     if (path != null) return path;
     return takesLegacyName(tag.getLocalName()) ? tag.getAttribute(NAME_ATTRIBUTE) : null;
   }
 
   /** Whether the attribute names a file or folder: {@code path} on a path element, or the legacy {@code name} where the element takes it. */
-  public static boolean isPathAttribute(@NotNull XmlAttribute attribute) {
+  public static boolean isPathAttribute(XmlAttribute attribute) {
     XmlTag tag = attribute.getParent();
     if (tag == null) return false;
     String element = tag.getLocalName().toLowerCase(Locale.ROOT);

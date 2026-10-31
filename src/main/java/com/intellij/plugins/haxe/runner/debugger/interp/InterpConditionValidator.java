@@ -2,21 +2,20 @@ package com.intellij.plugins.haxe.runner.debugger.interp;
 
 import static com.intellij.plugins.haxe.runner.debugger.eval.EvalDebugAdapter.stripTrailingSemicolons;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiErrorElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiErrorElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.psi.util.PsiTreeUtil;
 import java.util.ArrayList;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Checks a breakpoint condition BEFORE it reaches the eval VM. The VM parses
@@ -30,7 +29,7 @@ final class InterpConditionValidator {
   }
 
   /** Why {@code condition} cannot be sent to the VM, or null when it is one well-formed expression. */
-  static @Nullable String problem(Project project, @NotNull String condition) {
+  static @Nullable String problem(Project project, String condition) {
     // the adapter drops trailing semicolons before sending, so they are not a defect here
     String sent = stripTrailingSemicolons(condition);
     return HaxeReadActions.compute(() -> problemUnderReadLock(project, sent));

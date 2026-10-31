@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import com.intellij.openapi.extensions.ExtensionPointName;
-import com.intellij.openapi.project.Project;
+import consulo.component.extension.ExtensionPointName;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Opens the library dependency diagram of a build file. The one
@@ -22,5 +21,5 @@ public interface HaxeLibraryDiagramOpener {
     return EP_NAME.getExtensionList().stream().findFirst().orElse(null);
   }
 
-  void open(@NotNull Project project, @NotNull HaxeBuildFile buildFile);
+  void open(Project project, HaxeBuildFile buildFile);
 }

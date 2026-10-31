@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.typing;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeTypeCheckExpr;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.lang.psi.HaxeMacroValueExpression;
@@ -12,20 +11,20 @@ import com.intellij.plugins.haxe.lang.psi.HaxeTypeOrAnonymous;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 
 /** (expr : Type) assertions whose expression does not unify with the asserted type. */
 public class HaxeIncompatibleTypeChecksInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeTypeCheckExpr.class, HaxeIncompatibleTypeChecksInspection::check);
   }
 
 
-  public static void check(@NotNull HaxeTypeCheckExpr expr, @NotNull HaxeProblemReporter reporter) {
+  public static void check(HaxeTypeCheckExpr expr, HaxeProblemReporter reporter) {
     if(PsiTreeUtil.getParentOfType(expr, HaxeMacroValueExpression.class) != null) {
       // TODO: type checks inside macro expressions (reification makes their types dynamic)
       return;

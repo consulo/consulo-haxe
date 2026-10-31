@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.ast.ASTNode;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.SmartPointerManager;
-import com.intellij.psi.SmartPsiElementPointer;
-import com.intellij.psi.SyntaxTraverser;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.impl.source.codeStyle.PostFormatProcessor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.SmartPointerManager;
+import consulo.language.psi.SmartPsiElementPointer;
+import consulo.language.psi.SyntaxTraverser;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.ide.impl.psi.impl.source.codeStyle.PostFormatProcessor;
 
 import java.util.List;
 
@@ -35,7 +34,7 @@ import java.util.List;
 public abstract class HaxeTextPostFormatProcessor implements PostFormatProcessor {
 
   @Override
-  public final @NotNull PsiElement processElement(@NotNull PsiElement source, @NotNull CodeStyleSettings settings) {
+  public final PsiElement processElement(PsiElement source, CodeStyleSettings settings) {
     if (source instanceof HaxeFile file) {
       processText(file, file.getTextRange(), settings);
       return source;
@@ -49,7 +48,7 @@ public abstract class HaxeTextPostFormatProcessor implements PostFormatProcessor
   }
 
   @Override
-  public final @NotNull TextRange processText(@NotNull PsiFile source, @NotNull TextRange rangeToReformat, @NotNull CodeStyleSettings settings) {
+  public final TextRange processText(PsiFile source, TextRange rangeToReformat, CodeStyleSettings settings) {
     if (!(source instanceof HaxeFile)) return rangeToReformat;
     HaxeCodeStyleSettings haxeSettings = settings.getCustomSettings(HaxeCodeStyleSettings.class);
     if (!enabled(haxeSettings)) return rangeToReformat;
@@ -80,45 +79,44 @@ public abstract class HaxeTextPostFormatProcessor implements PostFormatProcessor
   }
 
   /** Whether the pass is switched on. */
-  protected abstract boolean enabled(@NotNull HaxeCodeStyleSettings settings);
+  protected abstract boolean enabled(HaxeCodeStyleSettings settings);
 
   /** Whether the pass may rewrite this node's text. */
-  protected abstract boolean handles(@NotNull ASTNode node);
+  protected abstract boolean handles(ASTNode node);
 
   /**
    * The edits that bring the handled nodes into shape. The nodes arrive in
    * file order; the edits must be in file order too, with offsets in the
    * original document. Empty when nothing needs to change.
    */
-  @NotNull
-  protected abstract List<Replacement> replacements(@NotNull List<ASTNode> nodes, @NotNull Pass pass);
+  protected abstract List<Replacement> replacements(List<ASTNode> nodes, Pass pass);
 
   /** The inputs of one run: the document text before any edit, the range being reformatted and the settings in force. */
-  protected record Pass(@NotNull String text,
-                        @NotNull TextRange range,
-                        @NotNull CodeStyleSettings settings,
-                        @NotNull HaxeCodeStyleSettings haxeSettings) {
+  protected record Pass(String text,
+                        TextRange range,
+                        CodeStyleSettings settings,
+                        HaxeCodeStyleSettings haxeSettings) {
 
     CommonCodeStyleSettings.IndentOptions indentOptions() {
       return settings.getIndentOptions(HaxeFileType.INSTANCE);
     }
 
     /** Whether the node lies at least partly inside the range being reformatted. */
-    boolean covers(@NotNull ASTNode node) {
+    boolean covers(ASTNode node) {
       return range.intersects(node.getTextRange());
     }
 
     /** Whether the node lies in the range and outside every inactive branch that stays as written. */
-    boolean editable(@NotNull ASTNode node) {
+    boolean editable(ASTNode node) {
       return covers(node) && !HaxeInactiveBranches.isInsidePreservedBranch(node, haxeSettings);
     }
   }
 
   /** A document edit, with its offset in the original (pre-edit) document. */
-  protected record Replacement(int start, int length, @NotNull String text) {
+  protected record Replacement(int start, int length, String text) {
 
     /** The edit that swaps the node's whole text for {@code text}. */
-    Replacement(@NotNull ASTNode node, @NotNull String text) {
+    Replacement(ASTNode node, String text) {
       this(node.getStartOffset(), node.getTextLength(), text);
     }
   }

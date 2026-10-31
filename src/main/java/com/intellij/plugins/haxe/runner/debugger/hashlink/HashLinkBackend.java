@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.ColoredProcessHandler;
-import com.intellij.execution.ui.RunnerLayoutUi;
-import com.intellij.execution.ui.layout.PlaceInGrid;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.project.Project;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.ide.impl.idea.execution.process.ColoredProcessHandler;
+import consulo.execution.ui.layout.RunnerLayoutUi;
+import consulo.execution.ui.layout.PlaceInGrid;
+import consulo.application.AllIcons;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.runner.debugger.dap.client.DapClient;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapBackend;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugProcess;
@@ -15,17 +15,16 @@ import com.intellij.plugins.haxe.runner.debugger.dap.protocol.StackFrame;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.LaunchRequest;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.LaunchRequestArguments;
 import com.intellij.plugins.haxe.runner.debugger.dap.transport.AdapterProcess;
-import com.intellij.ui.content.Content;
-import com.intellij.xdebugger.XSourcePosition;
-import com.intellij.xdebugger.stepping.XSmartStepIntoHandler;
-import com.intellij.xdebugger.ui.XDebugTabLayouter;
+import consulo.ui.ex.content.Content;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
+import consulo.execution.debug.ui.XDebugTabLayouter;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.AdapterTargetsSmartStepHandler;
 
 /**
@@ -64,7 +63,6 @@ public class HashLinkBackend implements DapBackend {
   }
 
   /** The debuggee's command line: the HashLink VM runs the program with {@code --debug-wait}, holding it at its first instruction until the adapter attaches on the debug port. */
-  @NotNull
   public GeneralCommandLine debuggeeCommandLine(@Nullable String workDirectory) {
     return new GeneralCommandLine()
       .withExePath(hlExecutable.toString())
@@ -171,7 +169,7 @@ public class HashLinkBackend implements DapBackend {
   public XDebugTabLayouter createTabLayouter(DapDebugProcess process) {
     return new XDebugTabLayouter() {
       @Override
-      public void registerAdditionalContent(@NotNull RunnerLayoutUi ui) {
+      public void registerAdditionalContent(RunnerLayoutUi ui) {
         HashLinkRegistersPanel panel = new HashLinkRegistersPanel(process);
         registersPanel = panel;
         process.getSession().addSessionListener(panel);
@@ -194,7 +192,7 @@ public class HashLinkBackend implements DapBackend {
   }
 
   @Override
-  public String qualifyExpression(Project project, @Nullable XSourcePosition position, @NotNull String expression) {
+  public String qualifyExpression(Project project, @Nullable XSourcePosition position, String expression) {
     return HashLinkExpressionQualifier.qualify(project, position, expression);
   }
 

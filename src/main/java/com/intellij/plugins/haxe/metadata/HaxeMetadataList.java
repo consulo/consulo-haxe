@@ -18,8 +18,7 @@ package com.intellij.plugins.haxe.metadata;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataRunTimeMeta;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -36,7 +35,6 @@ public class HaxeMetadataList extends ArrayList<HaxeMeta> {
   public HaxeMetadataList() {
   }
 
-  @NotNull
   private <T extends HaxeMeta> List<T> collect(Class<T> clazz) {
     List<T> list = null;
     for (HaxeMeta meta : this) {
@@ -48,12 +46,10 @@ public class HaxeMetadataList extends ArrayList<HaxeMeta> {
     return null != list ? list : Collections.emptyList();
   }
 
-  @NotNull
   public List<HaxeMetadataCompileTimeMeta> getCompileTimeMeta() {
     return collect(HaxeMetadataCompileTimeMeta.class);
   }
 
-  @NotNull
   public List<HaxeMetadataRunTimeMeta> getRunTimeMeta() {
     return collect(HaxeMetadataRunTimeMeta.class);
   }
@@ -77,21 +73,18 @@ public class HaxeMetadataList extends ArrayList<HaxeMeta> {
       return emptyList.contains(o);
     }
 
-    @NotNull
     @Override
     public Iterator<HaxeMeta> iterator() {
       return emptyList.iterator();
     }
 
-    @NotNull
     @Override
     public Object[] toArray() {
       return emptyList.toArray();
     }
 
-    @NotNull
     @Override
-    public <T> T[] toArray(@NotNull T[] a) {
+    public <T> T[] toArray(T[] a) {
       return emptyList.toArray(a);
     }
 
@@ -106,27 +99,27 @@ public class HaxeMetadataList extends ArrayList<HaxeMeta> {
     }
 
     @Override
-    public boolean containsAll(@NotNull Collection<?> c) {
+    public boolean containsAll(Collection<?> c) {
       return new HashSet<>(emptyList).containsAll(c);
     }
 
     @Override
-    public boolean addAll(@NotNull Collection<? extends HaxeMeta> c) {
+    public boolean addAll(Collection<? extends HaxeMeta> c) {
       return emptyList.addAll(c);
     }
 
     @Override
-    public boolean addAll(int index, @NotNull Collection<? extends HaxeMeta> c) {
+    public boolean addAll(int index, Collection<? extends HaxeMeta> c) {
       return emptyList.addAll(index, c);
     }
 
     @Override
-    public boolean removeAll(@NotNull Collection<?> c) {
+    public boolean removeAll(Collection<?> c) {
       return emptyList.removeAll(c);
     }
 
     @Override
-    public boolean retainAll(@NotNull Collection<?> c) {
+    public boolean retainAll(Collection<?> c) {
       return emptyList.retainAll(c);
     }
 
@@ -186,19 +179,16 @@ public class HaxeMetadataList extends ArrayList<HaxeMeta> {
       return emptyList.lastIndexOf(o);
     }
 
-    @NotNull
     @Override
     public ListIterator<HaxeMeta> listIterator() {
       return emptyList.listIterator();
     }
 
-    @NotNull
     @Override
     public ListIterator<HaxeMeta> listIterator(int index) {
       return emptyList.listIterator(index);
     }
 
-    @NotNull
     @Override
     public List<HaxeMeta> subList(int fromIndex, int toIndex) {
       return emptyList.subList(fromIndex, toIndex);

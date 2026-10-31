@@ -24,8 +24,7 @@ import com.intellij.psi.search.searches.DeepestSuperMethodsSearch;
 import com.intellij.psi.search.searches.SuperMethodsSearch;
 import com.intellij.psi.util.MethodSignatureBackedByPsiMethod;
 import com.intellij.psi.util.MethodSignatureUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -38,7 +37,7 @@ public class HaxeMethodUtils {
   // These functions were mostly lifted from PsiSuperMethodImplUtil.
   // And then we hacked them.
   //
-  // We're checking for null instead of using @NotNull on the arguments because
+  // We're checking for null instead of using on the arguments because
   // we're adapting to an existing API that's called from the Java implementation.
   //
 
@@ -50,13 +49,11 @@ public class HaxeMethodUtils {
     return parentClass != null;
   }
 
-  @NotNull
   public static PsiMethod[] findSuperMethods(PsiMethod method) {
     PsiClass myclass = null == method ? null : method.getContainingClass();
     return findSuperMethods(method, myclass);
   }
 
-  @NotNull
   public static PsiMethod[] findSuperMethods(PsiMethod method, PsiClass parentClass) {
     if (!canHaveSuperMethod(method, false)) return PsiMethod.EMPTY_ARRAY;
     return findSuperMethodsInternal(method, parentClass);
@@ -64,7 +61,6 @@ public class HaxeMethodUtils {
 
   //  XXX: The old version of findSuperMethodsInternal called FindSuperMethodSignatures,
   //       which may be a better place for us to put the revised code.
-  @NotNull
   private static PsiMethod[] findSuperMethodsInternal(PsiMethod method, PsiClass parentClass) {
     if (null == parentClass || null == method) return PsiMethod.EMPTY_ARRAY;
     List<PsiMethod> sooperMethods = new ArrayList<PsiMethod>();
@@ -81,13 +77,11 @@ public class HaxeMethodUtils {
     return sooperMethods.toArray(PsiMethod.EMPTY_ARRAY);
   }
 
-  @NotNull
   public static List<MethodSignatureBackedByPsiMethod> findSuperMethodSignaturesIncludingStatic(PsiMethod method) {
     if (!canHaveSuperMethod(method, true)) return Collections.emptyList();
     return findSuperMethodSignatures(method, null, true);
   }
 
-  @NotNull
   private static List<MethodSignatureBackedByPsiMethod> findSuperMethodSignatures(PsiMethod method,
                                                                                   PsiClass parentClass,
                                                                                   boolean allowStaticMethod) {

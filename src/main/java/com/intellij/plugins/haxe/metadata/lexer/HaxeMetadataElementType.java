@@ -18,15 +18,13 @@ package com.intellij.plugins.haxe.metadata.lexer;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.lexer.HaxeEmbeddedElementType;
 import com.intellij.plugins.haxe.metadata.HaxeMetadataLanguage;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 
 /**
  * An element type for lexemes emitted from the MetadataLexer and used in the MetadataParser.
  */
 public class HaxeMetadataElementType extends IElementType {
-  public HaxeMetadataElementType(@NotNull @NonNls String debugName) {
+  public HaxeMetadataElementType(String debugName) {
     super(debugName, HaxeMetadataLanguage.INSTANCE);
   }
 

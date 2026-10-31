@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.injection;
 
-import com.intellij.lang.Language;
-import com.intellij.lang.injection.MultiHostInjector;
-import com.intellij.lang.injection.MultiHostRegistrar;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.Language;
+import consulo.language.inject.MultiHostInjector;
+import consulo.language.inject.MultiHostRegistrar;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.ide.documentation.settings.HaxeDocSettings;
@@ -11,9 +11,8 @@ import com.intellij.plugins.haxe.lang.parser.HaxeDocMarkdown;
 import com.intellij.plugins.haxe.lang.parser.HaxeDocMarkdown.DocLine;
 import com.intellij.plugins.haxe.lang.parser.HaxeDocMarkdown.Fence;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
@@ -30,7 +29,7 @@ public class HaxeDocFenceInjector implements MultiHostInjector {
   private static final Set<String> HAXE_FENCE_TAGS = Set.of("", "haxe", "hx");
 
   @Override
-  public void getLanguagesToInject(@NotNull MultiHostRegistrar registrar, @NotNull PsiElement context) {
+  public void getLanguagesToInject(MultiHostRegistrar registrar, PsiElement context) {
     if (!(context instanceof HaxePsiDocCommentImpl docComment)) return;
     if (!HaxeDocSettings.getInstance().getState().injectCodeFences) return;
     // fences in a dead branch would render full-color injected code inside
@@ -57,7 +56,7 @@ public class HaxeDocFenceInjector implements MultiHostInjector {
   }
 
   @Nullable
-  private static Language fenceLanguage(@NotNull String tag) {
+  private static Language fenceLanguage(String tag) {
     if (HAXE_FENCE_TAGS.contains(tag)) {
       return HaxeLanguage.INSTANCE;
     }
@@ -68,7 +67,7 @@ public class HaxeDocFenceInjector implements MultiHostInjector {
   }
 
   @Override
-  public @NotNull List<? extends Class<? extends PsiElement>> elementsToInjectIn() {
+  public List<? extends Class<? extends PsiElement>> elementsToInjectIn() {
     return List.of(HaxePsiDocCommentImpl.class);
   }
 }

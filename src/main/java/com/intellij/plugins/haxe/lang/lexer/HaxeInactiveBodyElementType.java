@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.PsiBuilder;
-import com.intellij.lang.PsiBuilderFactory;
-import com.intellij.lang.parser.GeneratedParserUtilBase;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.language.parser.PsiBuilder;
+import consulo.language.parser.PsiBuilderFactory;
+import consulo.language.impl.parser.GeneratedParserUtilBase;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.parser.HaxeParser;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.TokenType;
-import com.intellij.psi.impl.source.tree.SharedImplUtil;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.ILazyParseableElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.ast.TokenType;
+import consulo.language.impl.ast.SharedImplUtil;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.ILazyParseableElementType;
+import consulo.language.ast.TokenSet;
 
 import java.util.List;
 
@@ -67,7 +66,7 @@ public class HaxeInactiveBodyElementType extends ILazyParseableElementType {
   }
 
   @Override
-  protected ASTNode doParseContents(@NotNull ASTNode chameleon, @NotNull PsiElement psi) {
+  protected ASTNode doParseContents(ASTNode chameleon, PsiElement psi) {
     Project project = psi.getProject();
     List<IElementType> entries = entriesFor(chameleon);
     for (IElementType entry : entries) {
@@ -95,7 +94,7 @@ public class HaxeInactiveBodyElementType extends ILazyParseableElementType {
    * bare entry wrappers are shells; so is a lone concrete node whose only
    * content is an error husk around raw tokens.
    */
-  private static boolean hasMeaningfulStructure(@NotNull ASTNode node) {
+  private static boolean hasMeaningfulStructure(ASTNode node) {
     IElementType type = node.getElementType();
     // collapsed nested chameleons must not be touched in a detached tree
     if (type instanceof ILazyParseableElementType) {
@@ -112,13 +111,13 @@ public class HaxeInactiveBodyElementType extends ILazyParseableElementType {
     return false;
   }
 
-  private static boolean isShell(@NotNull IElementType type) {
+  private static boolean isShell(IElementType type) {
     return type == TokenType.ERROR_ELEMENT
            || type == GeneratedParserUtilBase.DUMMY_BLOCK
            || STRUCTURE_WRAPPERS.contains(type);
   }
 
-  private static boolean hasRealCompositeChild(@NotNull ASTNode node) {
+  private static boolean hasRealCompositeChild(ASTNode node) {
     for (ASTNode child = node.getFirstChildNode(); child != null; child = child.getTreeNext()) {
       IElementType type = child.getElementType();
       if (type instanceof ILazyParseableElementType) continue;
@@ -131,8 +130,7 @@ public class HaxeInactiveBodyElementType extends ILazyParseableElementType {
   }
 
   /** The opaque fallback: the branch's raw tokens as flat leaves, structure-free. */
-  @NotNull
-  private ASTNode flatTokens(@NotNull Project project, @NotNull ASTNode chameleon) {
+  private ASTNode flatTokens(Project project, ASTNode chameleon) {
     PsiBuilder builder = newBuilder(project, chameleon);
     PsiBuilder.Marker root = builder.mark();
     while (!builder.eof()) {
@@ -143,8 +141,7 @@ public class HaxeInactiveBodyElementType extends ILazyParseableElementType {
   }
 
   /** Entries in context order: what the branch's surroundings say its content most likely is. */
-  @NotNull
-  private static List<IElementType> entriesFor(@NotNull ASTNode chameleon) {
+  private static List<IElementType> entriesFor(ASTNode chameleon) {
     ASTNode parent = chameleon.getTreeParent();
     IElementType parentType = parent == null ? null : parent.getElementType();
     if (parentType == CLASS_BODY || parentType == ABSTRACT_BODY
@@ -161,20 +158,18 @@ public class HaxeInactiveBodyElementType extends ILazyParseableElementType {
     return EXPRESSION_CONTEXT;
   }
 
-  @NotNull
-  private static ASTNode parse(@NotNull Project project, @NotNull ASTNode chameleon, @NotNull IElementType entry) {
+  private static ASTNode parse(Project project, ASTNode chameleon, IElementType entry) {
     PsiBuilder builder = newBuilder(project, chameleon);
     return new HaxeParser().parse(entry, builder);
   }
 
-  @NotNull
-  private static PsiBuilder newBuilder(@NotNull Project project, @NotNull ASTNode chameleon) {
+  private static PsiBuilder newBuilder(Project project, ASTNode chameleon) {
     HaxeLexer lexer = HaxeLexer.forFile(project, SharedImplUtil.getContainingFile(chameleon));
     return PsiBuilderFactory.getInstance()
       .createBuilder(project, chameleon, lexer, HaxeLanguage.INSTANCE, chameleon.getChars());
   }
 
-  private static boolean containsErrors(@NotNull ASTNode node) {
+  private static boolean containsErrors(ASTNode node) {
     IElementType type = node.getElementType();
     if (type == TokenType.ERROR_ELEMENT || type == GeneratedParserUtilBase.DUMMY_BLOCK) {
       return true;

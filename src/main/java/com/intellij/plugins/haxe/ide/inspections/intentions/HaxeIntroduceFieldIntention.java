@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
-import com.intellij.codeInsight.CodeInsightUtilCore;
+import consulo.language.editor.CodeInsightUtilCore;
 import com.intellij.codeInspection.util.IntentionName;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
@@ -12,28 +12,27 @@ import com.intellij.plugins.haxe.lang.psi.HaxeTypeTag;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiUtilCore;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.PsiUtilCore;
 
 import java.util.List;
 
 /** Creates the field an unresolved reference names, after the last field declared before the use site. */
 public class HaxeIntroduceFieldIntention extends HaxeIntroduceMemberIntentionBase {
 
-  public HaxeIntroduceFieldIntention(@NotNull HaxeReferenceExpression expression, @NotNull HaxeClass targetClass) {
+  public HaxeIntroduceFieldIntention(HaxeReferenceExpression expression, HaxeClass targetClass) {
     super(expression, targetClass);
   }
 
   @Override
-  public @IntentionName @NotNull String getText() {
+  public @IntentionName String getText() {
     return HaxeBundle.message("haxe.intention.create.field", expressionText, scopeName());
   }
 
   @Override
-  protected PsiFile perform(@NotNull Project project, PsiElement element, @NotNull Editor editor, boolean preview) {
+  protected PsiFile perform(Project project, PsiElement element, Editor editor, boolean preview) {
     if (element instanceof HaxeReferenceExpression expression) {
       PsiFile containingFile = expression.getContainingFile();
       InsertInfo insertInfo = findInsertInfo(expression, preview);
@@ -58,7 +57,7 @@ public class HaxeIntroduceFieldIntention extends HaxeIntroduceMemberIntentionBas
   }
 
   /** Adds imports for the types in the guessed field type that the generated declaration cannot resolve. */
-  private void addImportsFor(@NotNull HaxeFieldDeclaration variableDeclaration, @NotNull PsiFile containingFile) {
+  private void addImportsFor(HaxeFieldDeclaration variableDeclaration, PsiFile containingFile) {
     HaxeTypeTag typeTag = variableDeclaration.getTypeTag();
     if (typeTag == null) return;
     ResultHolder guessedType = guessElementType(myPsiElementPointer.getElement());
@@ -66,7 +65,7 @@ public class HaxeIntroduceFieldIntention extends HaxeIntroduceMemberIntentionBas
     HaxeIntroduceUtil.findTypesRequiringImportsForFieldAndAddToFile(newElementType, guessedType, containingFile);
   }
 
-  private HaxeFieldDeclaration generateDeclaration(@NotNull Project project) {
+  private HaxeFieldDeclaration generateDeclaration(Project project) {
     String privateKeyword = needsToBePublic() ? "public" : "private";
     String text = privateKeyword + (needsToBeStatic() ? " static" : "") + " var " + expressionText + ":" + guessElementTypeText() + ";";
     return HaxeElementGenerator.createVarDeclaration(project, text);
@@ -74,7 +73,7 @@ public class HaxeIntroduceFieldIntention extends HaxeIntroduceMemberIntentionBas
 
   /** After the last member declared before the use site; before the first when none is. */
   @Override
-  protected InsertInfo insertPointAmong(@NotNull PsiElement expression, @NotNull List<? extends PsiElement> members) {
+  protected InsertInfo insertPointAmong(PsiElement expression, List<? extends PsiElement> members) {
     PsiElement element = members.getFirst();
     boolean isAfter = false;
     for (PsiElement next : members) {

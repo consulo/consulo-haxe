@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * How code analysis applies a build file's IDE overrides
@@ -21,7 +20,7 @@ public final class HaxeIdeOverrides {
 
   /** The custom target analysis uses for the build, or null. Call in a read action. */
   @Nullable
-  public static String effectiveCustomTarget(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static String effectiveCustomTarget(Project project, HaxeBuildFile buildFile) {
     String stored = HaxeIdeOverridesStore.getInstance(project).getCustomTarget(buildFile.file().getPath());
     if (stored == null) return null;
     return customTargetFor(stored, buildSelectsTarget(project, buildFile));
@@ -38,7 +37,7 @@ public final class HaxeIdeOverrides {
    * and nme, for an hxml when its selected section, includes merged, names
    * one. Call in a read action.
    */
-  public static boolean buildSelectsTarget(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static boolean buildSelectsTarget(Project project, HaxeBuildFile buildFile) {
     if (buildFile.type() != HaxeBuildFileType.HXML) return true;
     String content = HaxeBuildSections.selectedSectionContent(project, buildFile);
     return content != null && HxmlFileParser.declaresAnyTarget(content);

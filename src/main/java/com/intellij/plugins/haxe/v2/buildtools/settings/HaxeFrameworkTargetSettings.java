@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.application.ApplicationManager;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.config.FrameworkTarget;
 import com.intellij.plugins.haxe.config.LimeTarget;
 import com.intellij.plugins.haxe.config.NMETarget;
 import com.intellij.plugins.haxe.config.OpenFLTarget;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,8 +38,7 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
   /// store), the haxe backend it compiles through (informational; null when
   /// unknown), and the tool's CLI flags — the FIRST flag is the target word
   /// (`lime build <flag>`), the rest ride along (`-64`).
-  public record TargetDefinition(@NotNull String name, @Nullable HaxeTarget target, @NotNull List<String> flags) {
-    @NotNull
+  public record TargetDefinition(String name, @Nullable HaxeTarget target, List<String> flags) {
     public String primaryFlag() {
       return flags.isEmpty() ? "" : flags.getFirst();
     }
@@ -61,14 +59,12 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
 
   private PersistedState state = new PersistedState();
 
-  @NotNull
   public static HaxeFrameworkTargetSettings getInstance() {
     return ApplicationManager.getApplication().getService(HaxeFrameworkTargetSettings.class);
   }
 
   /** The framework's configured targets; the built-in defaults while nothing is stored (or every row was removed). */
-  @NotNull
-  public List<TargetDefinition> getTargets(@NotNull Framework framework) {
+  public List<TargetDefinition> getTargets(Framework framework) {
     List<TargetRow> rows = rowsOf(framework);
     if (rows.isEmpty()) {
       return defaults(framework);
@@ -78,7 +74,7 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
       .toList();
   }
 
-  public void setTargets(@NotNull Framework framework, @NotNull List<TargetDefinition> targets) {
+  public void setTargets(Framework framework, List<TargetDefinition> targets) {
     List<TargetRow> rows = targets.stream()
       .map(HaxeFrameworkTargetSettings::toRow)
       .collect(Collectors.toCollection(ArrayList::new));
@@ -86,8 +82,7 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
   }
 
   /** The stored rows as the settings table edits them (the defaults rendered as rows when nothing is stored). */
-  @NotNull
-  public List<TargetRow> getTargetRows(@NotNull Framework framework) {
+  public List<TargetRow> getTargetRows(Framework framework) {
     List<TargetRow> rows = rowsOf(framework);
     if (rows.isEmpty()) {
       return defaultRows(framework);
@@ -98,15 +93,14 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
   }
 
   /** The defaults rendered as editable rows — what the table's Restore Defaults loads. */
-  @NotNull
-  public static List<TargetRow> defaultRows(@NotNull Framework framework) {
+  public static List<TargetRow> defaultRows(Framework framework) {
     return defaults(framework).stream()
       .map(HaxeFrameworkTargetSettings::toRow)
       .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /** Stores the settings table's rows; rows with neither name nor flags are dropped. */
-  public void setTargetRows(@NotNull Framework framework, @NotNull List<TargetRow> rows) {
+  public void setTargetRows(Framework framework, List<TargetRow> rows) {
     List<TargetRow> kept = rows.stream()
       .filter(row -> !StringUtil.isEmptyOrSpaces(row.name) || !StringUtil.isEmptyOrSpaces(row.flags))
       .map(HaxeFrameworkTargetSettings::copyRow)
@@ -115,8 +109,7 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
   }
 
   /** The name of the framework's built-in default target (each target enum declares its own {@code DEFAULT}). */
-  @NotNull
-  public static String defaultTargetName(@NotNull Framework framework) {
+  public static String defaultTargetName(Framework framework) {
     return switch (framework) {
       case LIME -> LimeTarget.DEFAULT.toString();
       case OPENFL -> OpenFLTarget.DEFAULT.toString();
@@ -125,8 +118,7 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
   }
 
   /** The built-in list a framework starts from — and returns to when every row is removed. */
-  @NotNull
-  public static List<TargetDefinition> defaults(@NotNull Framework framework) {
+  public static List<TargetDefinition> defaults(Framework framework) {
     FrameworkTarget[] targets = switch (framework) {
       case LIME -> LimeTarget.values();
       case OPENFL -> OpenFLTarget.values();
@@ -137,13 +129,11 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
       .toList();
   }
 
-  @NotNull
-  private static TargetDefinition definitionOf(@NotNull FrameworkTarget target) {
+  private static TargetDefinition definitionOf(FrameworkTarget target) {
     return new TargetDefinition(target.toString(), target.getOutputTarget(), List.of(target.getFlags()));
   }
 
-  @NotNull
-  private List<TargetRow> rowsOf(@NotNull Framework framework) {
+  private List<TargetRow> rowsOf(Framework framework) {
     return switch (framework) {
       case LIME -> state.lime;
       case OPENFL -> state.openfl;
@@ -151,7 +141,7 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
     };
   }
 
-  private void storeRows(@NotNull Framework framework, @NotNull List<TargetRow> rows) {
+  private void storeRows(Framework framework, List<TargetRow> rows) {
     switch (framework) {
       case LIME -> state.lime = rows;
       case OPENFL -> state.openfl = rows;
@@ -159,16 +149,14 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
     }
   }
 
-  @NotNull
-  private static TargetDefinition toDefinition(@NotNull TargetRow row) {
+  private static TargetDefinition toDefinition(TargetRow row) {
     // flags are stored space-separated; any run of whitespace splits them
     List<String> flags = StringUtil.isEmptyOrSpaces(row.flags) ? List.of()
                                                                : List.of(row.flags.trim().split("\\s+"));
     return new TargetDefinition(StringUtil.notNullize(row.name), parseHaxeTarget(row.haxeTarget), flags);
   }
 
-  @NotNull
-  private static TargetRow toRow(@NotNull TargetDefinition definition) {
+  private static TargetRow toRow(TargetDefinition definition) {
     TargetRow row = new TargetRow();
     row.name = definition.name();
     row.haxeTarget = definition.target() != null ? definition.target().name() : "";
@@ -176,8 +164,7 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
     return row;
   }
 
-  @NotNull
-  private static TargetRow copyRow(@NotNull TargetRow row) {
+  private static TargetRow copyRow(TargetRow row) {
     TargetRow copy = new TargetRow();
     copy.name = StringUtil.notNullize(row.name).trim();
     copy.haxeTarget = StringUtil.notNullize(row.haxeTarget).trim();
@@ -197,12 +184,12 @@ public final class HaxeFrameworkTargetSettings implements PersistentStateCompone
   }
 
   @Override
-  public @NotNull PersistedState getState() {
+  public PersistedState getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull PersistedState state) {
+  public void loadState(PersistedState state) {
     this.state = state;
   }
 }

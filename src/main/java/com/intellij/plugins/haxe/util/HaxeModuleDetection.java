@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.module.Module;
+import consulo.module.Module;
 import com.intellij.openapi.module.ModuleType;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
-import com.intellij.psi.search.FileTypeIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.search.FileTypeIndex;
+import consulo.language.psi.scope.GlobalSearchScope;
 
 /**
  * Whether a module is haxe-related. v2 modules are plain modules (no module
@@ -21,7 +20,7 @@ public final class HaxeModuleDetection {
   private HaxeModuleDetection() {
   }
 
-  public static boolean isHaxeModule(@NotNull Module module) {
+  public static boolean isHaxeModule(Module module) {
     if (module.isDisposed()) return false;
     if (ModuleType.get(module) == HaxeModuleType.getInstance()) return true;
     if (HaxeEnvironmentStore.getInstance(module.getProject()).getSdkName(module.getName()) != null) return true;

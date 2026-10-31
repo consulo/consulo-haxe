@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.model.evaluator.callexpression;
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -13,7 +12,7 @@ public class HaxeCallExpressionContextContainer {
     @Nullable @Getter private HaxeCallExpressionEvaluation evaluation;
     @Nullable @Getter private HaxeCallExpressionContext context;
 
-    public HaxeCallExpressionContextContainer(@NotNull List<HaxeCallExpressionContext> contexts) {
+    public HaxeCallExpressionContextContainer(List<HaxeCallExpressionContext> contexts) {
         this.contexts = contexts;
     }
 

@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.util.TextRange;
+import consulo.application.AllIcons;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import com.intellij.xdebugger.XSourcePosition;
-import com.intellij.xdebugger.frame.XSuspendContext;
-import com.intellij.xdebugger.stepping.XSmartStepIntoHandler;
-import com.intellij.xdebugger.stepping.XSmartStepIntoVariant;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.frame.XSuspendContext;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
+import consulo.execution.debug.step.XSmartStepIntoVariant;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.concurrency.AsyncPromise;
 import org.jetbrains.concurrency.Promise;
 
@@ -32,7 +31,7 @@ abstract class DapSmartStepHandlerBase<V extends DapSmartStepHandlerBase.Variant
   }
 
   @Override
-  public @NotNull Promise<List<V>> computeSmartStepVariantsAsync(@NotNull XSourcePosition position) {
+  public Promise<List<V>> computeSmartStepVariantsAsync(XSourcePosition position) {
     AsyncPromise<List<V>> promise = new AsyncPromise<>();
     process.onRequestThread(() -> {
       try {
@@ -50,7 +49,7 @@ abstract class DapSmartStepHandlerBase<V extends DapSmartStepHandlerBase.Variant
   // the line the same highlight/Tab chooser appears; with zero or one the
   // platform performs an ordinary step into.
   @Override
-  public @NotNull Promise<List<V>> computeStepIntoVariants(@NotNull XSourcePosition position) {
+  public Promise<List<V>> computeStepIntoVariants(XSourcePosition position) {
     return computeSmartStepVariantsAsync(position);
   }
 
@@ -63,7 +62,7 @@ abstract class DapSmartStepHandlerBase<V extends DapSmartStepHandlerBase.Variant
   }
 
   @Override
-  public void startStepInto(@NotNull V variant, XSuspendContext context) {
+  public void startStepInto(V variant, XSuspendContext context) {
     startStepInto(variant);
   }
 

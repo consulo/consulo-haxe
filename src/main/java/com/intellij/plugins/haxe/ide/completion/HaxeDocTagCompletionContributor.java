@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.CompletionContributor;
-import com.intellij.codeInsight.completion.CompletionParameters;
-import com.intellij.codeInsight.completion.CompletionResultSet;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.document.Document;
+import consulo.application.dumb.DumbAware;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.documentation.HaxeDocTags;
 import com.intellij.plugins.haxe.ide.documentation.settings.HaxeDocSettings;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -27,7 +26,7 @@ public class HaxeDocTagCompletionContributor extends CompletionContributor imple
   private static final Pattern TAG_POSITION = Pattern.compile("\\s*(\\*\\s*)?(@\\w*)");
 
   @Override
-  public void fillCompletionVariants(@NotNull CompletionParameters parameters, @NotNull CompletionResultSet result) {
+  public void fillCompletionVariants(CompletionParameters parameters, CompletionResultSet result) {
     if (!HaxeDocSettings.getInstance().getState().completeDocTags) return;
     if (PsiTreeUtil.getParentOfType(parameters.getPosition(), HaxePsiDocCommentImpl.class, false) == null) return;
 

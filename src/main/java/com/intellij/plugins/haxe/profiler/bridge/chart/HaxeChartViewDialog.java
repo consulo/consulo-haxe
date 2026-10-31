@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.DialogWrapper;
+import consulo.project.Project;
+import consulo.ui.ex.awt.DialogWrapper;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeChartData.CurveCategory;
 import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeChartLanes.Visibility;
-import com.intellij.ui.components.JBCheckBox;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBCheckBox;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.event.ActionEvent;
 import java.util.EnumMap;
@@ -35,7 +34,7 @@ final class HaxeChartViewDialog extends DialogWrapper {
   private JBCheckBox eventsBox;
   private JBCheckBox callsBox;
 
-  HaxeChartViewDialog(@Nullable Project project, @NotNull Visibility current, @NotNull Visibility defaults) {
+  HaxeChartViewDialog(@Nullable Project project, Visibility current, Visibility defaults) {
     super(project);
     this.defaults = defaults;
     setTitle(HaxeProfilerBundle.message("haxe.profiler.callchart.configure.view"));
@@ -49,7 +48,7 @@ final class HaxeChartViewDialog extends DialogWrapper {
   }
 
   @Override
-  protected Action @NotNull [] createLeftSideActions() {
+  protected Action [] createLeftSideActions() {
     return new Action[]{new DialogWrapperAction(HaxeProfilerBundle.message("haxe.profiler.callchart.view.default")) {
       @Override
       protected void doAction(ActionEvent event) {
@@ -70,7 +69,6 @@ final class HaxeChartViewDialog extends DialogWrapper {
   }
 
   /** The chosen visibility after OK. */
-  @NotNull
   Visibility visibility() {
     Map<CurveCategory, Boolean> curves = new EnumMap<>(CurveCategory.class);
     curves.put(CurveCategory.MEMORY, memoryBox.isSelected());

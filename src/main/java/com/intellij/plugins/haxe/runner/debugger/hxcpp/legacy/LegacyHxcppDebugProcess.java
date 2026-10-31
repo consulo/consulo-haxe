@@ -1,43 +1,43 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.legacy;
 
-import com.intellij.execution.ExecutionResult;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.ui.ExecutionConsole;
-import com.intellij.icons.AllIcons;
+import consulo.execution.ExecutionResult;
+import consulo.process.ProcessHandler;
+import consulo.execution.ui.ExecutionConsole;
+import consulo.application.AllIcons;
 import com.intellij.notification.NotificationGroupManager;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Pair;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VfsUtil;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
+import consulo.ui.NotificationType;
+import consulo.application.ApplicationManager;
+import consulo.application.ReadAction;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.util.lang.Pair;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.haxelib.HaxelibClasspathUtils;
 import com.intellij.plugins.haxe.runner.debugger.HaxeBreakpointType;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerEditorsProvider;
 import com.intellij.plugins.haxe.util.HaxeFileUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.FilenameIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.ui.ColoredTextContainer;
-import com.intellij.ui.SimpleTextAttributes;
-import com.intellij.util.concurrency.QueueProcessor;
-import com.intellij.util.io.URLUtil;
-import com.intellij.xdebugger.XDebugProcess;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XDebuggerUtil;
-import com.intellij.xdebugger.XSourcePosition;
-import com.intellij.xdebugger.breakpoints.XBreakpointHandler;
-import com.intellij.xdebugger.breakpoints.XBreakpointProperties;
-import com.intellij.xdebugger.breakpoints.XLineBreakpoint;
-import com.intellij.xdebugger.evaluation.XDebuggerEditorsProvider;
-import com.intellij.xdebugger.evaluation.XDebuggerEvaluator;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.search.FilenameIndex;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.ui.ex.ColoredTextContainer;
+import consulo.ui.ex.SimpleTextAttributes;
+import consulo.application.util.concurrent.QueueProcessor;
+import consulo.util.io.URLUtil;
+import consulo.execution.debug.XDebugProcess;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.XDebuggerUtil;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.breakpoint.XBreakpointHandler;
+import consulo.execution.debug.breakpoint.XBreakpointProperties;
+import consulo.execution.debug.breakpoint.XLineBreakpoint;
+import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
+import consulo.execution.debug.evaluation.XDebuggerEvaluator;
 import com.intellij.xdebugger.frame.*;
 import debugger.Command;
 import debugger.FrameList;
@@ -64,8 +64,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.swing.Icon;
 import javax.swing.SwingUtilities;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The legacy HXCPP debug process: listens on a server socket for the debuggee
@@ -103,7 +102,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
   private boolean stoppedOnce;
   private ExecutionResult executionResult;
 
-  public LegacyHxcppDebugProcess(@NotNull XDebugSession session, Module module, int port) throws IOException {
+  public LegacyHxcppDebugProcess(XDebugSession session, Module module, int port) throws IOException {
     super(session);
     this.project = session.getProject();
     this.module = module;
@@ -135,19 +134,16 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
   }
 
   @Override
-  @NotNull
   public ExecutionConsole createConsole() {
     return executionResult == null ? super.createConsole() : executionResult.getExecutionConsole();
   }
 
   @Override
-  @NotNull
   public XBreakpointHandler<?>[] getBreakpointHandlers() {
     return breakpointHandlers;
   }
 
   @Override
-  @NotNull
   public XDebuggerEditorsProvider getEditorsProvider() {
     return new HaxeDebuggerEditorsProvider();
   }
@@ -203,7 +199,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
   }
 
   @Override
-  public void runToPosition(@NotNull XSourcePosition position, @Nullable XSuspendContext context) {
+  public void runToPosition(XSourcePosition position, @Nullable XSuspendContext context) {
     // TODO: not supported by this protocol without breakpoint juggling
   }
 
@@ -332,7 +328,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
 
   // --- breakpoints ---
 
-  private void registerBreakpoint(@NotNull XLineBreakpoint<XBreakpointProperties> breakpoint) {
+  private void registerBreakpoint(XLineBreakpoint<XBreakpointProperties> breakpoint) {
     XSourcePosition position = breakpoint.getSourcePosition();
     if (position == null) {
       return;
@@ -351,7 +347,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
     });
   }
 
-  private void unregisterBreakpoint(@NotNull XLineBreakpoint<XBreakpointProperties> breakpoint) {
+  private void unregisterBreakpoint(XLineBreakpoint<XBreakpointProperties> breakpoint) {
     Integer id = breakpointIds.remove(breakpoint);
     if (id == null) {
       return;
@@ -365,12 +361,12 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
     return new XBreakpointHandler<?>[]{
       new XBreakpointHandler<XLineBreakpoint<XBreakpointProperties>>(HaxeBreakpointType.class) {
         @Override
-        public void registerBreakpoint(@NotNull XLineBreakpoint<XBreakpointProperties> breakpoint) {
+        public void registerBreakpoint(XLineBreakpoint<XBreakpointProperties> breakpoint) {
           LegacyHxcppDebugProcess.this.registerBreakpoint(breakpoint);
         }
 
         @Override
-        public void unregisterBreakpoint(@NotNull XLineBreakpoint<XBreakpointProperties> breakpoint, boolean temporary) {
+        public void unregisterBreakpoint(XLineBreakpoint<XBreakpointProperties> breakpoint, boolean temporary) {
           LegacyHxcppDebugProcess.this.unregisterBreakpoint(breakpoint);
         }
       }
@@ -521,8 +517,8 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
     public XDebuggerEvaluator getEvaluator() {
       return new XDebuggerEvaluator() {
         @Override
-        public void evaluate(@NotNull String expression,
-                             @NotNull XEvaluationCallback callback,
+        public void evaluate(String expression,
+                             XEvaluationCallback callback,
                              XSourcePosition expressionPosition) {
           callback.evaluated(new Value(expression));
         }
@@ -535,7 +531,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
     }
 
     @Override
-    public void computeChildren(@NotNull XCompositeNode node) {
+    public void computeChildren(XCompositeNode node) {
       // Move to the stack frame first - Variables reads the current frame
       enqueueCommand(Command.SetFrame(frameNumber), (messageId, message) -> {
         if (messageId == JavaProtocol.IdThreadLocation) {
@@ -548,14 +544,14 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
     }
 
     @Override
-    public void customizePresentation(@NotNull ColoredTextContainer component) {
+    public void customizePresentation(ColoredTextContainer component) {
       SimpleTextAttributes attributes = sourcePosition == null ? SimpleTextAttributes.GRAYED_ATTRIBUTES
                                                                : SimpleTextAttributes.REGULAR_ATTRIBUTES;
       component.append(classAndFunctionName + "  [" + fileName + ":" + lineNumber + "]", attributes);
       component.setIcon(AllIcons.Debugger.Frame);
     }
 
-    private void computeChildrenCurrentFrame(@NotNull XCompositeNode node) {
+    private void computeChildrenCurrentFrame(XCompositeNode node) {
       enqueueCommand(Command.Variables(false), (messageId, message) -> {
         if (messageId == JavaProtocol.IdVariables) {
           XValueChildrenList childrenList = new XValueChildrenList();
@@ -599,7 +595,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
       }
 
       @Override
-      public void computePresentation(@NotNull XValueNode node, @NotNull XValuePlace place) {
+      public void computePresentation(XValueNode node, XValuePlace place) {
         // No icon yet means the value has not been fetched
         if (icon == null) {
           fetchValue(node);
@@ -608,7 +604,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
         setPresentation(node);
       }
 
-      private void setPresentation(@NotNull XValueNode node) {
+      private void setPresentation(XValueNode node) {
         node.setPresentation(icon, type, value, children != null);
       }
 
@@ -628,7 +624,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
       }
 
       @Override
-      public void computeChildren(@NotNull XCompositeNode node) {
+      public void computeChildren(XCompositeNode node) {
         if (children == null || waitingForChildrenResults) {
           pendingChildrenNode = node;
           return;
@@ -636,7 +632,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
         addChildrenTo(node);
       }
 
-      private void addChildrenTo(@NotNull XCompositeNode node) {
+      private void addChildrenTo(XCompositeNode node) {
         XValueChildrenList childrenList = new XValueChildrenList(children.size());
         for (Value child : children) {
           childrenList.add(child.name, child);
@@ -644,7 +640,7 @@ public class LegacyHxcppDebugProcess extends XDebugProcess {
         node.addChildren(childrenList, true);
       }
 
-      private void fetchValue(@NotNull XValueNode node) {
+      private void fetchValue(XValueNode node) {
         waitingForChildrenResults = true;
         enqueueCommand(Command.GetStructured(false, expression), (messageId, message) -> {
           if (messageId == JavaProtocol.IdStructured) {

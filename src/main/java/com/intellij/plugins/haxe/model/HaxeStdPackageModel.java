@@ -16,13 +16,12 @@
 package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiModificationTracker;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiFile;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiModificationTracker;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -66,7 +65,7 @@ public class HaxeStdPackageModel extends HaxePackageModel {
 
   private List<HaxeGlobalUsingModel> globalUsingModels = null;
 
-  HaxeStdPackageModel(@NotNull HaxeSourceRootModel root) {
+  HaxeStdPackageModel(HaxeSourceRootModel root) {
     super(root, "", null);
   }
 
@@ -81,7 +80,7 @@ public class HaxeStdPackageModel extends HaxePackageModel {
 
   @Nullable
   @Override
-  public HaxeClassModel getClassModel(@NotNull String className) {
+  public HaxeClassModel getClassModel(String className) {
     Map<String, HaxeClassModel> stdRootTypes = getStdRootTypes();
     if (stdRootTypes != null) {
       return stdRootTypes.get(className);
@@ -170,7 +169,6 @@ public class HaxeStdPackageModel extends HaxePackageModel {
   }
 
 
-  @NotNull
   public List<HaxeGlobalUsingModel> getGlobalUsings() {
     if (null == globalUsingModels || containsInvalidModel()) {
       List<HaxeGlobalUsingModel> modelList = new ArrayList<>();

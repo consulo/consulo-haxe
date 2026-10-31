@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.projectStructure.autoimport;
 
-import com.intellij.openapi.Disposable;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.externalSystem.autoimport.*;
-import com.intellij.openapi.externalSystem.model.ProjectSystemId;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Disposer;
+import consulo.ide.impl.idea.openapi.externalSystem.model.ProjectSystemId;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
+import consulo.ide.impl.idea.openapi.util.Disposer;
 import com.intellij.plugins.haxe.config.HaxeConfiguration;
 import com.intellij.plugins.haxe.haxelib.HaxelibProjectUpdater;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleSettings;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -27,13 +26,11 @@ public class HaxelibAutoImport implements ExternalSystemProjectAware, Disposable
     this.project = project;
   }
 
-  @NotNull
   @Override
   public ExternalSystemProjectId getProjectId() {
     return mySystemProjectId;
   }
 
-  @NotNull
   @Override
   public Set<String> getSettingsFiles() {
     Collection<Module> modules = ModuleUtil.getModulesOfType(project, HaxeModuleType.getInstance());
@@ -56,7 +53,7 @@ public class HaxelibAutoImport implements ExternalSystemProjectAware, Disposable
   }
 
   @Override
-  public boolean isIgnoredSettingsFileEvent(@NotNull String path, @NotNull ExternalSystemSettingsFilesModificationContext context) {
+  public boolean isIgnoredSettingsFileEvent(String path, ExternalSystemSettingsFilesModificationContext context) {
     // TODO: this "if" is just an attempt to prevent Project reload from marking settings files as changed when reloaded
     if(context.getReloadStatus() == ExternalSystemSettingsFilesModificationContext.ReloadStatus.IDLE) {
       Set<String> files = getSettingsFiles();
@@ -68,7 +65,7 @@ public class HaxelibAutoImport implements ExternalSystemProjectAware, Disposable
   }
 
   @Override
-  public void reloadProject(@NotNull ExternalSystemProjectReloadContext context) {
+  public void reloadProject(ExternalSystemProjectReloadContext context) {
     if(context.isExplicitReload() || settingsFilesChanged(context.getSettingsFilesContext())) {
 
       myListeners.forEach(ExternalSystemProjectListener::onProjectReloadStart);
@@ -95,7 +92,7 @@ public class HaxelibAutoImport implements ExternalSystemProjectAware, Disposable
     modules.forEach(module ->  HaxelibProjectUpdater.getLibraryCache(module).reload());
   }
   @Override
-  public void subscribe(@NotNull ExternalSystemProjectListener listener, @NotNull Disposable disposable) {
+  public void subscribe(ExternalSystemProjectListener listener, Disposable disposable) {
     Disposer.register(disposable, this);
     myListeners.add(listener);
   }

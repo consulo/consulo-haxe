@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeIteratorStub;
 import com.intellij.plugins.haxe.model.HaxeIteratorModel;
 import com.intellij.plugins.haxe.model.HaxeModel;
-import org.jetbrains.annotations.NotNull;
 
 public abstract class HaxeIteratorMixin extends HaxeStubBasedNamedComponent<HaxeIteratorStub> implements HaxeIterator {
 
   private HaxeIteratorModel _model;
 
-  public HaxeIteratorMixin(@NotNull ASTNode node) {
+  public HaxeIteratorMixin(ASTNode node) {
     super(node);
   }
 

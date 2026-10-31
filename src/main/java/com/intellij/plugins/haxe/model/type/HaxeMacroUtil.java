@@ -4,9 +4,8 @@ import com.intellij.plugins.haxe.lang.psi.HaxeMacroStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.List;
 
@@ -26,8 +25,7 @@ public class HaxeMacroUtil {
     return false;
   }
 
-  @NotNull
-  public static ResultHolder resolveMacroTypesForFunction(@NotNull ResultHolder type) {
+  public static ResultHolder resolveMacroTypesForFunction(ResultHolder type) {
     if(type.isFunctionType()) {
       SpecificFunctionReference functionType = type.getFunctionType();
       if (functionType != null) {

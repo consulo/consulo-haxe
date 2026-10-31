@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified.specialized;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.specialized.HaxeClassInheritanceFileIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.index.specialized.HaxeClassInheritanceStubIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -18,8 +17,8 @@ public class HaxeClassInheritanceUnifiedIndex {
 
 
 
-    public static List<HaxeClass> getBySuper(@NotNull String name,
-                                          @NotNull Project project,
+    public static List<HaxeClass> getBySuper(String name,
+                                          Project project,
                                           @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
 

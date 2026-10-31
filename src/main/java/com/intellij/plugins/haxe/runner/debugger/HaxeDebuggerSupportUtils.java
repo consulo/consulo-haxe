@@ -17,27 +17,26 @@
  */
 package com.intellij.plugins.haxe.runner.debugger;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeCallExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.psi.*;
-import com.intellij.xdebugger.XSourcePosition;
+import consulo.execution.debug.XSourcePosition;
 import java.util.ArrayList;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeDebuggerSupportUtils {
-  public static Document createDocument(@NotNull final String text,
-                                        @NotNull final Project project,
+  public static Document createDocument(final String text,
+                                        final Project project,
                                         @Nullable final VirtualFile contextVirtualFile,
                                         final int contextOffset) {
 
@@ -59,9 +58,8 @@ public class HaxeDebuggerSupportUtils {
    * cannot intersect the line are pruned, so cost scales with the line, not
    * the file. Call inside a read action.
    */
-  @NotNull
-  public static List<HaxeCallExpression> callExpressionsOnLine(@NotNull Project project,
-                                                               @NotNull XSourcePosition position) {
+  public static List<HaxeCallExpression> callExpressionsOnLine(Project project,
+                                                               XSourcePosition position) {
     List<HaxeCallExpression> calls = new ArrayList<>();
     PsiFile file = PsiManager.getInstance(project).findFile(position.getFile());
     if (file == null) {
@@ -99,7 +97,7 @@ public class HaxeDebuggerSupportUtils {
 
   /** The call's callee NAME identifier, or null for non-reference callees. */
   @Nullable
-  public static PsiElement callNameElement(@NotNull HaxeCallExpression call) {
+  public static PsiElement callNameElement(HaxeCallExpression call) {
     return call.getExpression() instanceof HaxeReference reference ? reference.getReferenceNameElement() : null;
   }
 
@@ -109,7 +107,7 @@ public class HaxeDebuggerSupportUtils {
    * when the file has no PSI or document.
    */
   @Nullable
-  public static PsiElement getContextElement(VirtualFile virtualFile, int offset, final @NotNull Project project) {
+  public static PsiElement getContextElement(VirtualFile virtualFile, int offset, final Project project) {
     Document document = FileDocumentManager.getInstance().getDocument(virtualFile);
     PsiFile file = PsiManager.getInstance(project).findFile(virtualFile);
     if (file == null || document == null) {

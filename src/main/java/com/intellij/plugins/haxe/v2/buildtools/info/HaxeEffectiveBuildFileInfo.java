@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.info;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
@@ -10,7 +10,6 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildSections;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
 import com.intellij.plugins.haxe.v2.buildtools.LimeProjects;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -34,8 +33,7 @@ public final class HaxeEffectiveBuildFileInfo {
   private HaxeEffectiveBuildFileInfo() {
   }
 
-  @NotNull
-  public static HaxeBuildFileInfo of(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static HaxeBuildFileInfo of(Project project, HaxeBuildFile buildFile) {
     return of(project, buildFile, HaxeProjectInfoCache.NO_CALLBACK);
   }
 
@@ -44,10 +42,9 @@ public final class HaxeEffectiveBuildFileInfo {
    * evaluation this call starts: {@code onEvaluated} runs on the EDT when it
    * lands. Kept by identity, so pass one long-lived instance.
    */
-  @NotNull
-  public static HaxeBuildFileInfo of(@NotNull Project project,
-                                     @NotNull HaxeBuildFile buildFile,
-                                     @NotNull Runnable onEvaluated) {
+  public static HaxeBuildFileInfo of(Project project,
+                                     HaxeBuildFile buildFile,
+                                     Runnable onEvaluated) {
     HaxeBuildFileInfo raw = HaxeBuildSections.inspectSelected(project, buildFile);
     HaxeBuildFileType type = buildFile.type();
     String containerId = HaxeContainers.containerIdFor(project, buildFile.file());

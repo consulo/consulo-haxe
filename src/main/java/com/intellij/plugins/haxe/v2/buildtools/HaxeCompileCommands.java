@@ -2,8 +2,8 @@ package com.intellij.plugins.haxe.v2.buildtools;
 
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerManager;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeServerAssignment;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeCustomActionsStore;
@@ -15,9 +15,8 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFrameworks;
-import com.intellij.util.execution.ParametersListUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.ParametersListUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,10 +29,10 @@ import java.util.Objects;
  */
 public final class HaxeCompileCommands {
 
-  public record Resolved(@NotNull String containerId,
-                         @NotNull List<String> command,
+  public record Resolved(String containerId,
+                         List<String> command,
                          @Nullable String workDirectory,
-                         @NotNull String presentable,
+                         String presentable,
                          boolean connectEligible) {
 
     /** A custom action without a command: its run-before chain is the work, nothing runs as the action itself. */
@@ -51,7 +50,7 @@ public final class HaxeCompileCommands {
    * in a read action.
    */
   @Nullable
-  public static Resolved resolve(@NotNull Project project, @NotNull String containerId) {
+  public static Resolved resolve(Project project, String containerId) {
     CompileCommand compileCommand = effectiveCommand(project, containerId);
     if (compileCommand == null) return null;
 
@@ -79,7 +78,7 @@ public final class HaxeCompileCommands {
    * build file to default to. Call in a read action.
    */
   @Nullable
-  public static CompileCommand effectiveCommand(@NotNull Project project, @NotNull String containerId) {
+  public static CompileCommand effectiveCommand(Project project, String containerId) {
     HaxeEnvironmentStore store = HaxeEnvironmentStore.getInstance(project);
     if (store.isBuildSkipped(containerId)) return null;
     CompileCommand stored = store.getCompileCommand(containerId);
@@ -100,9 +99,9 @@ public final class HaxeCompileCommands {
    * when no build file qualifies.
    */
   @Nullable
-  public static CompileCommand defaultCommand(@NotNull Project project,
-                                              @NotNull List<String> buildFilePaths,
-                                              @NotNull List<String> testsPaths) {
+  public static CompileCommand defaultCommand(Project project,
+                                              List<String> buildFilePaths,
+                                              List<String> testsPaths) {
     String activePath = HaxeActiveBuildFileStore.getInstance(project).getActiveFilePath();
     String defaultPath = defaultBuildFilePath(buildFilePaths, testsPaths, activePath);
     return defaultPath == null ? null : new CompileCommand(defaultPath, null, "");
@@ -114,8 +113,8 @@ public final class HaxeCompileCommands {
    * only build file that is not a tests build. Null when neither picks one.
    */
   @Nullable
-  static String defaultBuildFilePath(@NotNull List<String> buildFilePaths,
-                                     @NotNull List<String> testsPaths,
+  static String defaultBuildFilePath(List<String> buildFilePaths,
+                                     List<String> testsPaths,
                                      @Nullable String activePath) {
     if (activePath != null && buildFilePaths.contains(activePath)) return activePath;
     List<String> builds = buildFilePaths.stream()
@@ -131,10 +130,10 @@ public final class HaxeCompileCommands {
    * {@link Resolved#chainOnly() chain-only}. Call in a read action.
    */
   @Nullable
-  public static Resolved resolveAction(@NotNull Project project,
-                                       @NotNull String buildFilePath,
-                                       @NotNull String actionName,
-                                       @NotNull String extraArguments) {
+  public static Resolved resolveAction(Project project,
+                                       String buildFilePath,
+                                       String actionName,
+                                       String extraArguments) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null) return null;
 
@@ -148,17 +147,16 @@ public final class HaxeCompileCommands {
   }
 
   /** The resolution of a custom action without a command: nothing to run, connect or extend with arguments. */
-  @NotNull
-  private static Resolved chainOnly(@NotNull String containerId, @Nullable String workDirectory) {
+  private static Resolved chainOnly(String containerId, @Nullable String workDirectory) {
     return new Resolved(containerId, List.of(), workDirectory, "", false);
   }
 
   /** An action of a chain, by the label it reads under, with its resolved command. */
-  public record NamedAction(@NotNull String name, @NotNull Resolved resolved) {
+  public record NamedAction(String name, Resolved resolved) {
   }
 
   /** The actions an action runs before itself, resolved in order, or the problem stopping them. */
-  public record RunBefore(@NotNull List<NamedAction> actions, @Nullable String problem) {
+  public record RunBefore(List<NamedAction> actions, @Nullable String problem) {
   }
 
   /**
@@ -167,8 +165,7 @@ public final class HaxeCompileCommands {
    * file (a built-in can disappear, as Clean does when the selected section
    * stops building C++). Call in a read action.
    */
-  @NotNull
-  public static RunBefore resolveRunBefore(@NotNull Project project, @NotNull String buildFilePath, @NotNull String actionName) {
+  public static RunBefore resolveRunBefore(Project project, String buildFilePath, String actionName) {
     List<ActionReference> chain = HaxeCustomActionsStore.getInstance(project).runBeforeChain(buildFilePath, actionName);
     if (chain == null) {
       return new RunBefore(List.of(), HaxeBundle.message("haxe.action.chain.cycle", actionName));
@@ -188,8 +185,7 @@ public final class HaxeCompileCommands {
   }
 
   /** Action names offered for a build file: its built-in actions plus its custom actions. */
-  @NotNull
-  public static List<String> availableActionNames(@NotNull Project project, @NotNull VirtualFile file) {
+  public static List<String> availableActionNames(Project project, VirtualFile file) {
     HaxeBuildFileType type = HaxeBuildFileScanner.detectType(project, file);
     List<String> names = new ArrayList<>();
     if (type != null) {
@@ -203,13 +199,12 @@ public final class HaxeCompileCommands {
     return names;
   }
 
-  @NotNull
-  private static Resolved buildResolved(@NotNull Project project,
-                                        @NotNull String containerId,
+  private static Resolved buildResolved(Project project,
+                                        String containerId,
                                         @Nullable String environmentSdk,
-                                        @NotNull VirtualFile file,
-                                        @NotNull List<String> base,
-                                        @NotNull String extraArguments,
+                                        VirtualFile file,
+                                        List<String> base,
+                                        String extraArguments,
                                         @Nullable String workDirectoryOverride) {
     List<String> command = new ArrayList<>(base);
     command.addAll(ParametersListUtil.parse(extraArguments));
@@ -225,9 +220,9 @@ public final class HaxeCompileCommands {
    * Haxe server since 4.1 may write a broken swf on a recompile of the same
    * build; restarting the server clears it.
    */
-  public static boolean connectEligible(@NotNull Project project,
+  public static boolean connectEligible(Project project,
                                         @Nullable String environmentSdk,
-                                        @NotNull List<String> command) {
+                                        List<String> command) {
     return HxmlProjects.isDirectHaxeCommand(project, environmentSdk, command)
            || LimeProjects.isToolCommand(command)
            || NmeProjects.isToolCommand(command);
@@ -239,11 +234,10 @@ public final class HaxeCompileCommands {
   /// after the executable for a direct haxe compile, appended for a
   /// lime/openfl/nme build (the tools forward it to their haxe calls);
   /// otherwise returns the command unchanged.
-  @NotNull
-  public static List<String> connectIfEnabled(@NotNull Project project,
-                                              @NotNull String containerId,
+  public static List<String> connectIfEnabled(Project project,
+                                              String containerId,
                                               boolean connectEligible,
-                                              @NotNull List<String> rawCommand) {
+                                              List<String> rawCommand) {
     List<String> command = HaxeCustomCommands.expandServerPort(project, containerId, rawCommand);
     boolean useServer = connectEligible
                         && HaxeBuildToolSettings.getInstance(project).isCompilationServerEnabled()
@@ -275,16 +269,16 @@ public final class HaxeCompileCommands {
   }
 
   /** A resolved action's command, plus a CUSTOM action's work directory (null = the build file's directory). */
-  private record ActionCommand(@NotNull List<String> command, @Nullable String workDirectory) {
+  private record ActionCommand(List<String> command, @Nullable String workDirectory) {
   }
 
   /** A named default action's command, or a custom action's; null when unknown. */
   @Nullable
-  private static ActionCommand actionCommand(@NotNull Project project,
+  private static ActionCommand actionCommand(Project project,
                                              @Nullable String environmentSdk,
-                                             @NotNull String containerId,
-                                             @NotNull HaxeBuildFile buildFile,
-                                             @NotNull String actionName) {
+                                             String containerId,
+                                             HaxeBuildFile buildFile,
+                                             String actionName) {
     HaxeBuildSystem buildSystem = HaxeBuildSystem.of(buildFile.type());
     List<String> defaultAction = buildSystem.actionCommand(project, environmentSdk, buildFile, actionName);
     if (defaultAction != null) {

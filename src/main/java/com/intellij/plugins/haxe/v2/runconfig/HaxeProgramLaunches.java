@@ -1,16 +1,16 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.execution.BeforeRunTask;
-import com.intellij.execution.Executor;
-import com.intellij.execution.RunManager;
-import com.intellij.execution.RunnerAndConfigurationSettings;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.execution.BeforeRunTask;
+import consulo.execution.executor.Executor;
+import consulo.execution.RunManager;
+import consulo.execution.RunnerAndConfigurationSettings;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.application.ReadAction;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.runner.debugger.browser.BrowserRunConfiguration;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
@@ -29,9 +29,8 @@ import com.intellij.plugins.haxe.v2.buildtools.HxcppExecutables;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildWorkDirectories;
 import com.intellij.plugins.haxe.v2.buildtools.LimeProjects;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchKind.Parameter;
-import com.intellij.util.execution.ParametersListUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.ParametersListUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
@@ -79,11 +78,11 @@ public final class HaxeProgramLaunches {
    * whether an hxml C++ build links an executable this machine runs.
    */
   @Nullable
-  static HaxeLaunchKind kindFor(@NotNull HaxeTarget target,
-                                @NotNull String targetOutput,
-                                @NotNull HaxeBuildFileType type,
+  static HaxeLaunchKind kindFor(HaxeTarget target,
+                                String targetOutput,
+                                HaxeBuildFileType type,
                                 @Nullable String targetFlag,
-                                @NotNull List<HaxeDefine> defines) {
+                                List<HaxeDefine> defines) {
     String output = targetOutput.toLowerCase(Locale.ROOT);
     return switch (target) {
       // HL/C output (-hl out/main.c) is a source directory, not runnable bytecode
@@ -109,10 +108,9 @@ public final class HaxeProgramLaunches {
    * hxnodejs or {@code -D nodejs} puts Node.js first. The lime family's html5
    * is a browser build.
    */
-  @NotNull
-  public static List<HaxeLaunchKind> launchKinds(@NotNull Project project,
-                                                 @NotNull HaxeBuildFileInfo info,
-                                                 @NotNull HaxeBuildFile buildFile) {
+  public static List<HaxeLaunchKind> launchKinds(Project project,
+                                                 HaxeBuildFileInfo info,
+                                                 HaxeBuildFile buildFile) {
     HaxeLaunchKind kind = launchKind(project, info, buildFile);
     if (kind == null) return List.of();
     if (kind != HaxeLaunchKind.BROWSER || buildFile.type() != HaxeBuildFileType.HXML) return List.of(kind);
@@ -121,7 +119,7 @@ public final class HaxeProgramLaunches {
 
   /** The likeliest kind launching this build's output, or null when nothing can. */
   @Nullable
-  private static HaxeLaunchKind launchKind(@NotNull Project project, @NotNull HaxeBuildFileInfo info, @NotNull HaxeBuildFile buildFile) {
+  private static HaxeLaunchKind launchKind(Project project, HaxeBuildFileInfo info, HaxeBuildFile buildFile) {
     String output = launchOutput(info);
     if (info.target() == null || output == null) return null;
     return kindFor(info.target(), output, buildFile.type(), selectedTargetFlag(project, buildFile), info.defines());
@@ -129,7 +127,7 @@ public final class HaxeProgramLaunches {
 
   /** The lime/nme target flag the file is currently set to build; null for hxml, whose target is in the file itself. */
   @Nullable
-  private static String selectedTargetFlag(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  private static String selectedTargetFlag(Project project, HaxeBuildFile buildFile) {
     return HaxeBuildSystem.of(buildFile.type()).selectedTargetFlag(project, buildFile);
   }
 
@@ -138,7 +136,7 @@ public final class HaxeProgramLaunches {
    * interpreter build, which writes none. Null when the build has no output.
    */
   @Nullable
-  public static String launchOutput(@NotNull HaxeBuildFileInfo info) {
+  public static String launchOutput(HaxeBuildFileInfo info) {
     return info.target() == HaxeTarget.INTERP ? "" : info.targetOutput();
   }
 
@@ -146,11 +144,11 @@ public final class HaxeProgramLaunches {
    * Starts the build's Build &amp; run configuration under the executor; does
    * nothing for a build file outside every module. EDT.
    */
-  public static void launchBuildAndRun(@NotNull Project project,
-                                       @NotNull HaxeBuildFile buildFile,
-                                       @NotNull HaxeLaunchKind kind,
-                                       @NotNull String targetOutput,
-                                       @NotNull Executor executor) {
+  public static void launchBuildAndRun(Project project,
+                                       HaxeBuildFile buildFile,
+                                       HaxeLaunchKind kind,
+                                       String targetOutput,
+                                       Executor executor) {
     // the file index needs a read action - the EDT has no implicit read access
     Module module = ReadAction.computeBlocking(() -> ProjectFileIndex.getInstance(project).getModuleForFile(buildFile.file()));
     if (module == null) return;
@@ -159,12 +157,11 @@ public final class HaxeProgramLaunches {
   }
 
   /** Build &amp; run's configuration: the build's output launched through the kind after the type's default build action. */
-  @NotNull
-  public static RunnerAndConfigurationSettings buildAndRunConfiguration(@NotNull Project project,
-                                                                       @NotNull Module module,
-                                                                       @NotNull HaxeBuildFile buildFile,
-                                                                       @NotNull HaxeLaunchKind kind,
-                                                                       @NotNull String targetOutput) {
+  public static RunnerAndConfigurationSettings buildAndRunConfiguration(Project project,
+                                                                       Module module,
+                                                                       HaxeBuildFile buildFile,
+                                                                       HaxeLaunchKind kind,
+                                                                       String targetOutput) {
     String buildAction = HaxeBuildSystem.of(buildFile.type()).defaultBuildActionName();
     return findOrCreate(project, module, buildFile, kind, targetOutput, buildAction, Map.of(), true);
   }
@@ -178,14 +175,13 @@ public final class HaxeProgramLaunches {
    * kind's defaults derived from the build file, overlaid with the non-blank
    * {@code overrides} - a blank override keeps the default live.
    */
-  @NotNull
-  public static RunnerAndConfigurationSettings findOrCreate(@NotNull Project project,
-                                                            @NotNull Module module,
-                                                            @NotNull HaxeBuildFile buildFile,
-                                                            @NotNull HaxeLaunchKind kind,
-                                                            @NotNull String targetOutput,
-                                                            @NotNull String buildAction,
-                                                            @NotNull Map<Parameter, String> overrides,
+  public static RunnerAndConfigurationSettings findOrCreate(Project project,
+                                                            Module module,
+                                                            HaxeBuildFile buildFile,
+                                                            HaxeLaunchKind kind,
+                                                            String targetOutput,
+                                                            String buildAction,
+                                                            Map<Parameter, String> overrides,
                                                             boolean injectDebugArguments) {
     VirtualFile file = buildFile.file();
     Map<Parameter, String> parameters = defaultParameters(project, buildFile, kind, targetOutput);
@@ -228,11 +224,10 @@ public final class HaxeProgramLaunches {
    * beside it. A parameter the file gives no value for is absent, and the
    * visible configuration prompts for it.
    */
-  @NotNull
-  public static Map<Parameter, String> defaultParameters(@NotNull Project project,
-                                                         @NotNull HaxeBuildFile buildFile,
-                                                         @NotNull HaxeLaunchKind kind,
-                                                         @NotNull String targetOutput) {
+  public static Map<Parameter, String> defaultParameters(Project project,
+                                                         HaxeBuildFile buildFile,
+                                                         HaxeLaunchKind kind,
+                                                         String targetOutput) {
     Map<Parameter, String> parameters = new EnumMap<>(Parameter.class);
     switch (kind) {
       case HASHLINK -> hashLinkDefaults(project, buildFile, targetOutput, parameters);
@@ -248,7 +243,7 @@ public final class HaxeProgramLaunches {
   }
 
   /** Writes the parameters onto a configuration of the matching kind; fields without a parameter (SDK, browser choice...) stay. */
-  public static void apply(@NotNull RunConfiguration configuration, @NotNull Map<Parameter, String> parameters) {
+  public static void apply(RunConfiguration configuration, Map<Parameter, String> parameters) {
     switch (configuration) {
       case HashLinkRunConfiguration hashLink -> applyHashLink(hashLink, parameters);
       case BrowserRunConfiguration browser -> ifPresent(parameters, Parameter.CONTENT_ROOT, browser::setContentRoot);
@@ -261,9 +256,9 @@ public final class HaxeProgramLaunches {
     }
   }
 
-  private static void ifPresent(@NotNull Map<Parameter, String> parameters,
-                                @NotNull Parameter parameter,
-                                @NotNull Consumer<String> setter) {
+  private static void ifPresent(Map<Parameter, String> parameters,
+                                Parameter parameter,
+                                Consumer<String> setter) {
     String value = parameters.get(parameter);
     if (value != null) setter.accept(value);
   }
@@ -274,10 +269,10 @@ public final class HaxeProgramLaunches {
   /// plain hl executable cannot run that game, so the launch points at
   /// hlboot.dat and overrides the runtime with the bundled executable. An
   /// hxml's `.hl` runs on the SDK's hl.
-  private static void hashLinkDefaults(@NotNull Project project,
-                                       @NotNull HaxeBuildFile buildFile,
-                                       @NotNull String targetOutput,
-                                       @NotNull Map<Parameter, String> parameters) {
+  private static void hashLinkDefaults(Project project,
+                                       HaxeBuildFile buildFile,
+                                       String targetOutput,
+                                       Map<Parameter, String> parameters) {
     Path output = HaxeBuildWorkDirectories.resolve(project, buildFile.file(), targetOutput);
     if (buildFile.type() == HaxeBuildFileType.HXML) {
       parameters.put(Parameter.HL_FILE, output.toString());
@@ -293,7 +288,7 @@ public final class HaxeProgramLaunches {
     }
   }
 
-  private static void applyHashLink(@NotNull HashLinkRunConfiguration configuration, @NotNull Map<Parameter, String> parameters) {
+  private static void applyHashLink(HashLinkRunConfiguration configuration, Map<Parameter, String> parameters) {
     ifPresent(parameters, Parameter.HL_FILE, configuration::setHlFilePath);
     String binary = parameters.get(Parameter.HL_BINARY);
     if (binary != null) {
@@ -304,10 +299,10 @@ public final class HaxeProgramLaunches {
 
   /// Serve mode hosts the directory containing the compiled .js (plus its
   /// source map and index.html); the browser is picked in the editor.
-  private static void browserDefaults(@NotNull Project project,
-                                      @NotNull HaxeBuildFile buildFile,
-                                      @NotNull String targetOutput,
-                                      @NotNull Map<Parameter, String> parameters) {
+  private static void browserDefaults(Project project,
+                                      HaxeBuildFile buildFile,
+                                      String targetOutput,
+                                      Map<Parameter, String> parameters) {
     Path outputDirectory = HaxeBuildWorkDirectories.resolve(project, buildFile.file(), targetOutput).getParent();
     if (outputDirectory != null) {
       parameters.put(Parameter.CONTENT_ROOT, outputDirectory.toString());
@@ -318,17 +313,17 @@ public final class HaxeProgramLaunches {
   /// target root with the content (swf) in `bin/` beside it, whatever the
   /// configured output directory - the target output names the swf. The
   /// flex/AIR SDK cannot be guessed; the visible configuration prompts for it.
-  private static void airDefaults(@NotNull Project project,
-                                  @NotNull HaxeBuildFile buildFile,
-                                  @NotNull String targetOutput,
-                                  @NotNull Map<Parameter, String> parameters) {
+  private static void airDefaults(Project project,
+                                  HaxeBuildFile buildFile,
+                                  String targetOutput,
+                                  Map<Parameter, String> parameters) {
     Path binDir = HaxeBuildWorkDirectories.resolve(project, buildFile.file(), targetOutput).getParent();
     if (binDir == null || binDir.getParent() == null) return;
     parameters.put(Parameter.DESCRIPTOR, binDir.getParent().resolve("application.xml").toString());
     parameters.put(Parameter.CONTENT_ROOT, binDir.toString());
   }
 
-  private static void applyAir(@NotNull AirRunConfiguration configuration, @NotNull Map<Parameter, String> parameters) {
+  private static void applyAir(AirRunConfiguration configuration, Map<Parameter, String> parameters) {
     ifPresent(parameters, Parameter.DESCRIPTOR, configuration::setDescriptorPath);
     ifPresent(parameters, Parameter.CONTENT_ROOT, configuration::setContentRootPath);
   }
@@ -339,10 +334,10 @@ public final class HaxeProgramLaunches {
   /// fallback yields the C++ obj directory instead — derive bin from it the way
   /// the HL flavor does. Unresolvable (hxp, or an nmml without an app file):
   /// the visible configuration prompts for the executable.
-  private static void hxcppDefaults(@NotNull Project project,
-                                    @NotNull HaxeBuildFile buildFile,
-                                    @NotNull String targetOutput,
-                                    @NotNull Map<Parameter, String> parameters) {
+  private static void hxcppDefaults(Project project,
+                                    HaxeBuildFile buildFile,
+                                    String targetOutput,
+                                    Map<Parameter, String> parameters) {
     if (buildFile.type() == HaxeBuildFileType.HXML) {
       // the name follows the launch's debug flags: resolved per launch
       parameters.put(Parameter.EXECUTABLE, HxcppExecutables.EXECUTABLE_VARIABLE);
@@ -363,7 +358,7 @@ public final class HaxeProgramLaunches {
    * file): the visible configuration then prompts for the executable.
    */
   @Nullable
-  private static Path packagedLauncher(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull Path output) {
+  private static Path packagedLauncher(Project project, HaxeBuildFile buildFile, Path output) {
     if (LimeProjects.binDirBesideObj(output) == null) return output;
     String appFile = appFileName(buildFile);
     String targetFlag = selectedTargetFlag(project, buildFile);
@@ -377,10 +372,10 @@ public final class HaxeProgramLaunches {
    * the bytecode in a launcher executable, which runs directly; both
    * evaluations name the launcher (see {@link #packagedLauncher}).
    */
-  private static void nekoDefaults(@NotNull Project project,
-                                   @NotNull HaxeBuildFile buildFile,
-                                   @NotNull String targetOutput,
-                                   @NotNull Map<Parameter, String> parameters) {
+  private static void nekoDefaults(Project project,
+                                   HaxeBuildFile buildFile,
+                                   String targetOutput,
+                                   Map<Parameter, String> parameters) {
     Path output = HaxeBuildWorkDirectories.resolve(project, buildFile.file(), targetOutput);
     if (buildFile.type() == HaxeBuildFileType.HXML) {
       runtimeDefaults(output, parameters);
@@ -391,13 +386,13 @@ public final class HaxeProgramLaunches {
   }
 
   /** The runtime runs the output from the output's folder; an empty executable is the RUNTIME, resolved at launch. */
-  private static void runtimeDefaults(@NotNull Path output, @NotNull Map<Parameter, String> parameters) {
+  private static void runtimeDefaults(Path output, Map<Parameter, String> parameters) {
     parameters.put(Parameter.EXECUTABLE, "");
     parameters.put(Parameter.PROGRAM_ARGUMENTS, ParametersListUtil.join(List.of(output.toString())));
     parameters.put(Parameter.WORKING_DIRECTORY, String.valueOf(output.getParent()));
   }
 
-  private static void applyRuntime(@NotNull HaxeRuntimeRunConfiguration configuration, @NotNull Map<Parameter, String> parameters) {
+  private static void applyRuntime(HaxeRuntimeRunConfiguration configuration, Map<Parameter, String> parameters) {
     ifPresent(parameters, Parameter.EXECUTABLE, configuration::setExecutablePath);
     ifPresent(parameters, Parameter.PROGRAM_ARGUMENTS, configuration::setProgramArguments);
     ifPresent(parameters, Parameter.WORKING_DIRECTORY, configuration::setWorkingDirectory);
@@ -408,15 +403,15 @@ public final class HaxeProgramLaunches {
    * sniffed) and the file argument relative to it. Extra arguments and the
    * interpreter checkbox stay the user's.
    */
-  private static void interpDefaults(@NotNull Project project,
-                                     @NotNull HaxeBuildFile buildFile,
-                                     @NotNull Map<Parameter, String> parameters) {
+  private static void interpDefaults(Project project,
+                                     HaxeBuildFile buildFile,
+                                     Map<Parameter, String> parameters) {
     String workDirectory = HaxeBuildWorkDirectories.workDirectory(project, buildFile.file());
     parameters.put(Parameter.WORKING_DIRECTORY, StringUtil.notNullize(workDirectory));
     parameters.put(Parameter.COMPILER_ARGUMENTS, HaxeBuildWorkDirectories.fileArgument(buildFile.file(), workDirectory));
   }
 
-  private static void applyInterp(@NotNull InterpRunConfiguration configuration, @NotNull Map<Parameter, String> parameters) {
+  private static void applyInterp(InterpRunConfiguration configuration, Map<Parameter, String> parameters) {
     ifPresent(parameters, Parameter.WORKING_DIRECTORY, configuration::setWorkingDirectory);
     ifPresent(parameters, Parameter.COMPILER_ARGUMENTS, configuration::setCompilerArguments);
   }
@@ -424,17 +419,17 @@ public final class HaxeProgramLaunches {
   /// The `<app file>` name the tool packages under: lime's default when a lime-family
   /// xml declares none; null for hxp (a script, not xml) or an undeclared nmml one.
   @Nullable
-  private static String appFileName(@NotNull HaxeBuildFile buildFile) {
+  private static String appFileName(HaxeBuildFile buildFile) {
     if (buildFile.type() == HaxeBuildFileType.HXP_PROJECT) return null;
     String content = HaxeReadActions.compute(() -> HaxeBuildFileInspector.loadText(buildFile.file()));
     if (content == null) return null;
     return LimeProjects.isLimeFamily(buildFile.type()) ? LimeProjects.appFile(content) : ProjectXmlParser.parseAppFile(content);
   }
 
-  private static boolean matches(@NotNull RunnerAndConfigurationSettings candidate,
-                                 @NotNull HaxeLaunchKind kind,
-                                 @NotNull String buildFilePath,
-                                 @NotNull String buildAction) {
+  private static boolean matches(RunnerAndConfigurationSettings candidate,
+                                 HaxeLaunchKind kind,
+                                 String buildFilePath,
+                                 String buildAction) {
     RunConfiguration configuration = candidate.getConfiguration();
     if (!kind.configurationClass().isInstance(configuration)) return false;
     return configuration instanceof InterpRunConfiguration interp
@@ -442,14 +437,14 @@ public final class HaxeProgramLaunches {
            : configuration.getBeforeRunTasks().stream().anyMatch(task -> buildsFile(task, buildFilePath, buildAction));
   }
 
-  private static boolean buildsFile(@NotNull BeforeRunTask<?> task, @NotNull String buildFilePath, @NotNull String buildAction) {
+  private static boolean buildsFile(BeforeRunTask<?> task, String buildFilePath, String buildAction) {
     return task instanceof HaxeActionBeforeRunTaskProvider.Task build
            && build.getBuildFilePath().equals(buildFilePath)
            && build.getActionName().equals(buildAction);
   }
 
   /** Whether the interpreter configuration's arguments are exactly the hxml, resolved against its working directory. */
-  private static boolean namesBuildFile(@NotNull InterpRunConfiguration configuration, @NotNull String buildFilePath) {
+  private static boolean namesBuildFile(InterpRunConfiguration configuration, String buildFilePath) {
     Path workDirectory = configuration.resolveWorkingDirectory();
     String arguments = configuration.getCompilerArguments().trim();
     if (workDirectory == null || arguments.isEmpty()) return false;
@@ -466,9 +461,9 @@ public final class HaxeProgramLaunches {
    * that compiles {@code buildFile} with {@code buildAction} before it runs,
    * unless it carries that step already. The configuration's other steps stay.
    */
-  public static void ensureBuildStep(@NotNull RunConfiguration configuration,
-                                     @NotNull HaxeBuildFile buildFile,
-                                     @NotNull String buildAction,
+  public static void ensureBuildStep(RunConfiguration configuration,
+                                     HaxeBuildFile buildFile,
+                                     String buildAction,
                                      boolean injectDebugArguments) {
     String path = buildFile.file().getPath();
     List<BeforeRunTask<?>> steps = configuration.getBeforeRunTasks();
@@ -484,9 +479,9 @@ public final class HaxeProgramLaunches {
    * {@code newName} is null. A step naming an action that no longer exists
    * fails every launch of the configuration carrying it.
    */
-  public static void retargetBuildSteps(@NotNull Project project,
-                                        @NotNull String buildFilePath,
-                                        @NotNull String oldName,
+  public static void retargetBuildSteps(Project project,
+                                        String buildFilePath,
+                                        String oldName,
                                         @Nullable String newName) {
     for (RunnerAndConfigurationSettings settings : RunManager.getInstance(project).getAllSettings()) {
       RunConfiguration configuration = settings.getConfiguration();
@@ -498,10 +493,9 @@ public final class HaxeProgramLaunches {
     }
   }
 
-  @NotNull
-  private static List<BeforeRunTask<?>> retargeted(@NotNull List<BeforeRunTask<?>> steps,
-                                                   @NotNull String buildFilePath,
-                                                   @NotNull String oldName,
+  private static List<BeforeRunTask<?>> retargeted(List<BeforeRunTask<?>> steps,
+                                                   String buildFilePath,
+                                                   String oldName,
                                                    @Nullable String newName) {
     List<BeforeRunTask<?>> result = new ArrayList<>();
     for (BeforeRunTask<?> task : steps) {
@@ -518,9 +512,8 @@ public final class HaxeProgramLaunches {
   }
 
   /** The "Run Haxe action" step compiling the build file before the program launches. */
-  @NotNull
-  private static HaxeActionBeforeRunTaskProvider.Task buildStep(@NotNull HaxeBuildFile buildFile,
-                                                                @NotNull String buildAction,
+  private static HaxeActionBeforeRunTaskProvider.Task buildStep(HaxeBuildFile buildFile,
+                                                                String buildAction,
                                                                 boolean injectDebugArguments) {
     HaxeActionBeforeRunTaskProvider.Task buildTask = new HaxeActionBeforeRunTaskProvider.Task();
     buildTask.setBuildFilePath(buildFile.file().getPath());

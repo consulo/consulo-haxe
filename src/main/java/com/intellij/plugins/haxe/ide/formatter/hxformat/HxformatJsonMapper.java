@@ -4,11 +4,9 @@ import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.PropertyKey;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 
 import java.util.ArrayList;
@@ -138,7 +136,7 @@ public final class HxformatJsonMapper {
   private int blankLinesClamp = Integer.MAX_VALUE;
 
   /** Applies the config to the settings and returns what could not be honored: bare config paths and explained notes. */
-  public static List<String> apply(@NotNull CodeStyleSettings settings, @NotNull JsonNode root) {
+  public static List<String> apply(CodeStyleSettings settings, JsonNode root) {
     HxformatJsonMapper mapper = new HxformatJsonMapper(settings, root);
     mapper.applyAll();
     return mapper.unsupported;
@@ -794,7 +792,7 @@ public final class HxformatJsonMapper {
   }
 
   @Nullable
-  private static Integer conditionValue(@NotNull JsonNode rule, @NotNull String cond) {
+  private static Integer conditionValue(JsonNode rule, String cond) {
     JsonNode conditions = rule.get("conditions");
     if (conditions == null || !conditions.isArray()) return null;
     for (JsonNode condition : conditions) {
@@ -835,7 +833,7 @@ public final class HxformatJsonMapper {
   }
 
   /** Consumes each present subtree whole and reports it under the bundle message taking the path. */
-  private void reportUnsupportedSubtrees(List<String> paths, @PropertyKey(resourceBundle = "messages.HaxeCodeStyleBundle") String bundleKey) {
+  private void reportUnsupportedSubtrees(List<String> paths, String bundleKey) {
     for (String path : paths) {
       if (node(path) == null) continue;
       markConsumedSubtree(path);

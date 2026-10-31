@@ -1,26 +1,26 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.execution.filters.TextConsoleBuilderFactory;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.execution.ui.ConsoleViewContentType;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.actionSystem.ActionManager;
-import com.intellij.openapi.actionSystem.ActionToolbar;
+import consulo.execution.ui.console.TextConsoleBuilderFactory;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.execution.ui.console.ConsoleViewContentType;
+import consulo.application.AllIcons;
+import consulo.ui.ex.action.ActionManager;
+import consulo.ui.ex.action.ActionToolbar;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.options.ShowSettingsUtil;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.SimpleToolWindowPanel;
-import com.intellij.openapi.util.Disposer;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DefaultActionGroup;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.ide.setting.ShowSettingsUtil;
+import consulo.application.dumb.DumbAware;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import consulo.ui.ex.awt.SimpleToolWindowPanel;
+import consulo.ide.impl.idea.openapi.util.Disposer;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.wm.ToolWindow;
-import com.intellij.openapi.wm.ToolWindowFactory;
-import com.intellij.openapi.wm.ToolWindowManager;
+import consulo.ui.ex.toolWindow.ToolWindow;
+import consulo.project.ui.wm.ToolWindowFactory;
+import consulo.project.ui.wm.ToolWindowManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
@@ -35,15 +35,14 @@ import com.intellij.plugins.haxe.v2.buildtools.server.HaxeServerProcesses.Server
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.buildtools.settings.ui.HaxeBuildToolsConfigurable;
-import com.intellij.ui.JBSplitter;
-import com.intellij.ui.content.Content;
-import com.intellij.ui.content.ContentFactory;
-import com.intellij.ui.content.ContentManager;
-import com.intellij.ui.content.ContentManagerEvent;
-import com.intellij.ui.content.ContentManagerListener;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBSplitter;
+import consulo.ui.ex.content.Content;
+import consulo.ui.ex.content.ContentFactory;
+import consulo.ui.ex.content.ContentManager;
+import consulo.ui.ex.content.event.ContentManagerEvent;
+import consulo.ui.ex.content.event.ContentManagerListener;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -75,7 +74,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
   private static final Key<HaxeServerStatusPanel> STATUS_PANEL = Key.create("haxe.server.console.status.panel");
 
   @Override
-  public void createToolWindowContent(@NotNull Project project, @NotNull ToolWindow toolWindow) {
+  public void createToolWindowContent(Project project, ToolWindow toolWindow) {
     project.getMessageBus()
       .connect(toolWindow.getDisposable())
       .subscribe(HaxeCompilationServerListener.TOPIC, () -> syncTabs(project, toolWindow));
@@ -94,7 +93,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
         }
 
         @Override
-        public void environmentChanged(@NotNull String containerId, @NotNull EnvironmentAspect aspect) {
+        public void environmentChanged(String containerId, EnvironmentAspect aspect) {
           // the build command changes neither a container's server nor its failures
           if (aspect == EnvironmentAspect.COMPILE_COMMAND) return;
           updateStatusesLater(project, toolWindow);
@@ -112,7 +111,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     // so shutdown-time removals are harmless)
     toolWindow.getContentManager().addContentManagerListener(new ContentManagerListener() {
       @Override
-      public void contentRemoved(@NotNull ContentManagerEvent event) {
+      public void contentRemoved(ContentManagerEvent event) {
         String serverId = event.getContent().getUserData(SERVER_ID);
         HaxeServerProcesses manager = event.getContent().getUserData(MANAGER);
         if (serverId != null && manager != null) {
@@ -125,7 +124,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
   }
 
   /** Activates the console window and selects the server's tab (plain activation when the tab is absent). */
-  public static void open(@NotNull Project project, @NotNull String serverId) {
+  public static void open(Project project, String serverId) {
     ToolWindow toolWindow = ToolWindowManager.getInstance(project).getToolWindow(TOOL_WINDOW_ID);
     if (toolWindow == null) return;
     toolWindow.activate(() -> {
@@ -137,13 +136,12 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
   }
 
   /** The shared compilation servers, then the dedicated display processes. */
-  @NotNull
-  private static List<HaxeServerProcesses> managers(@NotNull Project project) {
+  private static List<HaxeServerProcesses> managers(Project project) {
     return List.of(HaxeCompilationServerManager.getInstance(project), HaxeDisplayProcessManager.getInstance(project));
   }
 
   /** Mirrors the managers' instance lists into tabs; runs on the EDT (the topic delivers there). */
-  private static void syncTabs(@NotNull Project project, @NotNull ToolWindow toolWindow) {
+  private static void syncTabs(Project project, ToolWindow toolWindow) {
     ContentManager contentManager = toolWindow.getContentManager();
     boolean anyServer = false;
     for (HaxeServerProcesses manager : managers(project)) {
@@ -164,12 +162,12 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     updateStatuses(project, toolWindow);
   }
 
-  private static void updateStatusesLater(@NotNull Project project, @NotNull ToolWindow toolWindow) {
+  private static void updateStatusesLater(Project project, ToolWindow toolWindow) {
     ApplicationManager.getApplication().invokeLater(() -> updateStatuses(project, toolWindow));
   }
 
   /** Refreshes every tab's status view and its red/green tab icon. */
-  private static void updateStatuses(@NotNull Project project, @NotNull ToolWindow toolWindow) {
+  private static void updateStatuses(Project project, ToolWindow toolWindow) {
     if (project.isDisposed()) return;
     for (Content content : toolWindow.getContentManager().getContents()) {
       String serverId = content.getUserData(SERVER_ID);
@@ -186,7 +184,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
   }
 
   /** Refreshes only the request counters of every tab. */
-  private static void updateRequestStats(@NotNull Project project, @NotNull ToolWindow toolWindow) {
+  private static void updateRequestStats(Project project, ToolWindow toolWindow) {
     if (project.isDisposed() || toolWindow.isDisposed()) return;
     for (Content content : toolWindow.getContentManager().getContents()) {
       HaxeServerStatusPanel status = content.getUserData(STATUS_PANEL);
@@ -203,7 +201,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
   }
 
   @Nullable
-  private static Content findTab(@NotNull ContentManager contentManager, @NotNull String serverId) {
+  private static Content findTab(ContentManager contentManager, String serverId) {
     for (Content content : contentManager.getContents()) {
       if (serverId.equals(content.getUserData(SERVER_ID))) {
         return content;
@@ -212,7 +210,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     return null;
   }
 
-  private static void removePlaceholder(@NotNull ContentManager contentManager) {
+  private static void removePlaceholder(ContentManager contentManager) {
     for (Content content : contentManager.getContents()) {
       if (content.getUserData(SERVER_ID) == null) {
         contentManager.removeContent(content, true);
@@ -220,8 +218,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     }
   }
 
-  @NotNull
-  private static Content createServerTab(@NotNull Project project, @NotNull HaxeServerProcesses manager, @NotNull ServerInfo info) {
+  private static Content createServerTab(Project project, HaxeServerProcesses manager, ServerInfo info) {
     ConsoleView console = TextConsoleBuilderFactory.getInstance()
       .createBuilder(project)
       .getConsole();
@@ -255,8 +252,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
   }
 
   /** Shown until the first server instance exists; offers starting the default SDK's server. */
-  @NotNull
-  private static Content createPlaceholderTab(@NotNull Project project) {
+  private static Content createPlaceholderTab(Project project) {
     ConsoleView console = TextConsoleBuilderFactory.getInstance()
       .createBuilder(project)
       .getConsole();
@@ -274,8 +270,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     return content;
   }
 
-  @NotNull
-  private static SimpleToolWindowPanel wrapWithToolbar(@NotNull JComponent component, @NotNull DefaultActionGroup group) {
+  private static SimpleToolWindowPanel wrapWithToolbar(JComponent component, DefaultActionGroup group) {
     SimpleToolWindowPanel panel = new SimpleToolWindowPanel(false, true);
     ActionToolbar toolbar = ActionManager.getInstance().createActionToolbar(TOOLBAR_PLACE, group, false);
     toolbar.setTargetComponent(panel);
@@ -291,7 +286,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     private final Runnable refresh;
     private final AtomicBoolean scheduled = new AtomicBoolean();
 
-    ThrottledRefresh(@NotNull Runnable refresh) {
+    ThrottledRefresh(Runnable refresh) {
       this.refresh = refresh;
     }
 
@@ -312,13 +307,13 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
   private static final class StartDefaultServerAction extends DumbAwareAction {
     private final Project project;
 
-    StartDefaultServerAction(@NotNull Project project) {
+    StartDefaultServerAction(Project project) {
       super(HaxeBundle.message("haxe.server.console.start"), null, AllIcons.Actions.Execute);
       this.project = project;
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       // ensureRunning is a no-op returning -1 while the server is disabled in settings
       if (!HaxeBuildToolSettings.getInstance(project).isCompilationServerEnabled()) {
         ShowSettingsUtil.getInstance().showSettingsDialog(project, HaxeBuildToolsConfigurable.class);
@@ -333,19 +328,19 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       e.getPresentation().setEnabled(!HaxeCompilationServerManager.getInstance(project).isAnyRunning());
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.BGT;
     }
   }
 
   /** The toolbar texts of a tab, by the kind of process it shows. */
-  private record ActionLabels(@NotNull String start, @NotNull String restart, @NotNull String stop) {
-    static ActionLabels of(@NotNull HaxeServerProcesses manager) {
+  private record ActionLabels(String start, String restart, String stop) {
+    static ActionLabels of(HaxeServerProcesses manager) {
       if (manager instanceof HaxeDisplayProcessManager) {
         return new ActionLabels(HaxeBundle.message("haxe.server.console.display.start"),
                                 HaxeBundle.message("haxe.server.console.display.restart"),
@@ -367,8 +362,8 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     private final String serverId;
     private final boolean restart;
 
-    StartTabServerAction(@NotNull Project project, @NotNull HaxeServerProcesses manager, @NotNull String serverId,
-                         @NotNull ActionLabels labels, boolean restart) {
+    StartTabServerAction(Project project, HaxeServerProcesses manager, String serverId,
+                         ActionLabels labels, boolean restart) {
       super(restart ? labels.restart() : labels.start(), null, restart ? AllIcons.Actions.Restart : AllIcons.Actions.Execute);
       this.project = project;
       this.manager = manager;
@@ -377,7 +372,7 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       if (!HaxeProjectTrust.confirmForAction(project, HaxeBundle.message("haxe.trust.action.server.start"))) {
         return;
       }
@@ -386,12 +381,12 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       e.getPresentation().setEnabled(manager.isRunning(serverId) == restart);
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.BGT;
     }
   }
@@ -400,24 +395,24 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
     private final HaxeServerProcesses manager;
     private final String serverId;
 
-    StopTabServerAction(@NotNull HaxeServerProcesses manager, @NotNull String serverId, @NotNull ActionLabels labels) {
+    StopTabServerAction(HaxeServerProcesses manager, String serverId, ActionLabels labels) {
       super(labels.stop(), null, AllIcons.Actions.Suspend);
       this.manager = manager;
       this.serverId = serverId;
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       manager.stopServer(serverId);
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       e.getPresentation().setEnabled(manager.isRunning(serverId));
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.BGT;
     }
   }

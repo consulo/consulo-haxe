@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,10 +26,9 @@ public final class HxmlProjects {
 
   /// The direct compile: `haxe <file>`, run in the file's work directory
   /// (see [HaxeBuildWorkDirectories]) with the file referenced relative to it.
-  @NotNull
-  public static List<String> buildCommand(@NotNull Project project,
+  public static List<String> buildCommand(Project project,
                                           @Nullable String environmentSdk,
-                                          @NotNull VirtualFile file) {
+                                          VirtualFile file) {
     String fileArgument = HaxeBuildWorkDirectories.fileArgument(project, file);
     return List.of(HaxeToolPathResolver.resolveHaxeExecutable(project, environmentSdk), fileArgument);
   }
@@ -39,7 +37,7 @@ public final class HxmlProjects {
   /// when that section does not build C++. Haxe leaves hxcpp's `Build.xml`
   /// there, and hxcpp keeps its object files below it.
   @Nullable
-  public static String cppOutput(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static String cppOutput(Project project, HaxeBuildFile buildFile) {
     HaxeBuildFileInfo info = HaxeReadActions.compute(() -> HaxeBuildSections.inspectSelected(project, buildFile));
     return info.target() == HaxeTarget.CPP ? info.targetOutput() : null;
   }
@@ -47,16 +45,15 @@ public final class HxmlProjects {
   /// hxcpp's own clean: the `clean` target of its build tool deletes the
   /// object files, so the next compile rebuilds every one. It runs in the
   /// `-cpp` folder, where the generated `Build.xml` is.
-  @NotNull
-  public static List<String> cleanCommand(@NotNull Project project, @Nullable String environmentSdk) {
+  public static List<String> cleanCommand(Project project, @Nullable String environmentSdk) {
     String haxelib = HaxeToolPathResolver.resolveHaxelibExecutable(project, environmentSdk);
     return List.of(haxelib, "run", "hxcpp", "Build.xml", "clean");
   }
 
   /// Whether the command invokes the haxe compiler directly (and so takes `--connect` right after the executable).
-  public static boolean isDirectHaxeCommand(@NotNull Project project,
+  public static boolean isDirectHaxeCommand(Project project,
                                             @Nullable String environmentSdk,
-                                            @NotNull List<String> command) {
+                                            List<String> command) {
     return command.get(0).equals(HaxeToolPathResolver.resolveHaxeExecutable(project, environmentSdk));
   }
 
@@ -70,10 +67,9 @@ public final class HxmlProjects {
   /// trailing flags its own — and skips the unrelated sibling builds.
   /// Single-section files, and commands not carrying the file argument, come
   /// back unchanged. Call in a read action.
-  @NotNull
-  public static List<String> scopeToSelectedSection(@NotNull Project project,
-                                                    @NotNull VirtualFile file,
-                                                    @NotNull List<String> command) {
+  public static List<String> scopeToSelectedSection(Project project,
+                                                    VirtualFile file,
+                                                    List<String> command) {
     int fileArgumentIndex = command.indexOf(HaxeBuildWorkDirectories.fileArgument(project, file));
     if (fileArgumentIndex < 0) return command;
     List<String> sectionArguments = HaxeBuildSections.selectedSectionArguments(project, file);
@@ -89,10 +85,10 @@ public final class HxmlProjects {
    * read action.
    */
   @Nullable
-  public static List<String> spliceSelectedSection(@NotNull Project project,
-                                                   @NotNull VirtualFile file,
-                                                   @NotNull List<String> command,
-                                                   @NotNull UnaryOperator<List<String>> transform) {
+  public static List<String> spliceSelectedSection(Project project,
+                                                   VirtualFile file,
+                                                   List<String> command,
+                                                   UnaryOperator<List<String>> transform) {
     int fileArgumentIndex = command.indexOf(HaxeBuildWorkDirectories.fileArgument(project, file));
     if (fileArgumentIndex < 0) return null;
     String section = HaxeBuildSections.selectedSectionContent(project, new HaxeBuildFile(file, HaxeBuildFileType.HXML));
@@ -102,8 +98,7 @@ public final class HxmlProjects {
   }
 
   /** The command with the file argument at {@code fileArgumentIndex} replaced by the section's arguments. */
-  @NotNull
-  private static List<String> splice(@NotNull List<String> command, int fileArgumentIndex, @NotNull List<String> sectionArguments) {
+  private static List<String> splice(List<String> command, int fileArgumentIndex, List<String> sectionArguments) {
     List<String> spliced = new ArrayList<>(command.subList(0, fileArgumentIndex));
     spliced.addAll(sectionArguments);
     spliced.addAll(command.subList(fileArgumentIndex + 1, command.size()));

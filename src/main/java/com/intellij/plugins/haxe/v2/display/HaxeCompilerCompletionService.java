@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.CompletionItem;
 import com.intellij.plugins.haxe.display.protocol.CompletionList;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
@@ -12,8 +12,7 @@ import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompletionMode;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.Future;
 
@@ -40,11 +39,11 @@ public final class HaxeCompilerCompletionService {
 
   private final Project project;
 
-  public static HaxeCompilerCompletionService getInstance(@NotNull Project project) {
+  public static HaxeCompilerCompletionService getInstance(Project project) {
     return project.getService(HaxeCompilerCompletionService.class);
   }
 
-  public HaxeCompilerCompletionService(@NotNull Project project) {
+  public HaxeCompilerCompletionService(Project project) {
     this.project = project;
   }
 
@@ -53,7 +52,7 @@ public final class HaxeCompilerCompletionService {
    * {@link HaxeCompilerFeatureAvailability}). A false answer shows the
    * notification, once per project. Call in a read action; no network.
    */
-  public boolean ensureAvailable(@NotNull VirtualFile file) {
+  public boolean ensureAvailable(VirtualFile file) {
     boolean available = HaxeCompilerFeatureAvailability.isAvailable(project, file);
     if (!available) notifyUnavailableOnce();
     return available;
@@ -75,7 +74,7 @@ public final class HaxeCompilerCompletionService {
    * {@link #ensureAvailable}.
    */
   @Nullable
-  public CompletionList complete(@NotNull VirtualFile file, int offset, boolean autoTriggered) {
+  public CompletionList complete(VirtualFile file, int offset, boolean autoTriggered) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
     HaxeCompilerDisplayService.DisplayContext context = displayService.contextFor(file);
     if (context == null) return null;
@@ -95,7 +94,7 @@ public final class HaxeCompilerCompletionService {
    * holding the read lock.
    */
   @Nullable
-  public String resolveDoc(@NotNull VirtualFile file, int index) {
+  public String resolveDoc(VirtualFile file, int index) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
     HaxeCompilerDisplayService.DisplayContext context = HaxeReadActions.compute(() -> displayService.contextFor(file));
     if (context == null) return null;

@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBTextField;
-import com.intellij.util.ui.UIUtil;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBTextField;
+import consulo.ui.ex.awt.UIUtil;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Settings UI for the eval (haxe --interp) run configuration: module,
@@ -41,7 +40,7 @@ public class InterpRunConfigurationEditor extends SettingsEditor<InterpRunConfig
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull InterpRunConfiguration configuration) {
+  protected void resetEditorFrom(InterpRunConfiguration configuration) {
     moduleCombo.fillModules(project);
     moduleCombo.setSelectedModule(configuration.getConfigurationModule().getModule());
     compilerArgumentsField.setText(configuration.getCompilerArguments());
@@ -50,7 +49,7 @@ public class InterpRunConfigurationEditor extends SettingsEditor<InterpRunConfig
   }
 
   @Override
-  protected void applyEditorTo(@NotNull InterpRunConfiguration configuration) {
+  protected void applyEditorTo(InterpRunConfiguration configuration) {
     configuration.setModule(moduleCombo.getSelectedModule());
     configuration.setCompilerArguments(compilerArgumentsField.getText().trim());
     configuration.setWorkingDirectory(FileUtil.toSystemIndependentName(workingDirectoryField.getText().trim()));
@@ -58,7 +57,7 @@ public class InterpRunConfigurationEditor extends SettingsEditor<InterpRunConfig
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return panel;
   }
 }

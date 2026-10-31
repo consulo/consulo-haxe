@@ -6,10 +6,9 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeEnumValueConstructorModel;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -44,7 +43,7 @@ public final class HaxePatternMatchedType {
 
   /** The type matched at the element's position, or null. */
   @Nullable
-  public static ResultHolder at(@NotNull PsiElement patternElement) {
+  public static ResultHolder at(PsiElement patternElement) {
     HaxeSwitchStatement switchStatement = PsiTreeUtil.getParentOfType(patternElement, HaxeSwitchStatement.class);
     List<Step> steps = switchStatement == null ? null : stepsOf(patternElement);
     return steps == null ? null : typeAlong(switchStatement, steps);
@@ -52,7 +51,7 @@ public final class HaxePatternMatchedType {
 
   /** The class of the type matched at the element's position, or null. */
   @Nullable
-  public static HaxeClass classAt(@NotNull PsiElement patternElement) {
+  public static HaxeClass classAt(PsiElement patternElement) {
     ResultHolder matched = at(patternElement);
     SpecificHaxeClassReference classType = matched == null ? null : resolvedClassType(matched);
     return classType == null ? null : classType.getHaxeClass();
@@ -60,7 +59,7 @@ public final class HaxePatternMatchedType {
 
   /** The member an object pattern's field names at the element's position, or null when the position is not a field. */
   @Nullable
-  public static HaxeBaseMemberModel memberAt(@NotNull PsiElement patternElement) {
+  public static HaxeBaseMemberModel memberAt(PsiElement patternElement) {
     HaxeSwitchStatement switchStatement = PsiTreeUtil.getParentOfType(patternElement, HaxeSwitchStatement.class);
     List<Step> steps = switchStatement == null ? null : stepsOf(patternElement);
     if (steps == null || steps.isEmpty() || !(steps.getLast() instanceof Field field)) return null;
@@ -71,7 +70,7 @@ public final class HaxePatternMatchedType {
   }
 
   @Nullable
-  private static ResultHolder typeAlong(@NotNull HaxeSwitchStatement switchStatement, @NotNull List<Step> steps) {
+  private static ResultHolder typeAlong(HaxeSwitchStatement switchStatement, List<Step> steps) {
     ResultHolder type = HaxeSwitchSubjectTypeCache.subjectType(switchStatement);
     for (Step step : steps) {
       if (type == null || type.isUnknown()) return null;
@@ -82,7 +81,7 @@ public final class HaxePatternMatchedType {
 
   /** The steps from the case pattern down to the element, outermost first; null for an unsupported position. */
   @Nullable
-  private static List<Step> stepsOf(@NotNull PsiElement patternElement) {
+  private static List<Step> stepsOf(PsiElement patternElement) {
     Deque<Step> steps = new ArrayDeque<>();
     PsiElement child = patternElement;
     for (PsiElement parent = child.getParent(); parent != null; child = parent, parent = parent.getParent()) {
@@ -108,12 +107,12 @@ public final class HaxePatternMatchedType {
     return null;
   }
 
-  private static int indexAmong(@NotNull PsiElement parent, @NotNull PsiElement child) {
+  private static int indexAmong(PsiElement parent, PsiElement child) {
     return Arrays.asList(parent.getChildren()).indexOf(child);
   }
 
   @Nullable
-  private static ResultHolder step(@NotNull ResultHolder type, @NotNull Step step) {
+  private static ResultHolder step(ResultHolder type, Step step) {
     SpecificHaxeClassReference classType = resolvedClassType(type);
     if (classType == null) return null;
     return switch (step) {
@@ -124,21 +123,21 @@ public final class HaxePatternMatchedType {
   }
 
   @Nullable
-  private static SpecificHaxeClassReference resolvedClassType(@NotNull ResultHolder type) {
+  private static SpecificHaxeClassReference resolvedClassType(ResultHolder type) {
     SpecificHaxeClassReference classType = type.getClassType();
     if (classType == null) return null;
     return classType.fullyResolveTypeDefAndUnwrapNullTypeReference() instanceof SpecificHaxeClassReference resolved ? resolved : null;
   }
 
   @Nullable
-  private static ResultHolder memberType(@NotNull SpecificHaxeClassReference classType, @NotNull String name) {
+  private static ResultHolder memberType(SpecificHaxeClassReference classType, String name) {
     HaxeClassModel model = classType.getHaxeClassModel();
     HaxeBaseMemberModel member = model == null ? null : model.getMember(name, classType.getGenericResolver());
     return member == null ? null : member.getResultType(classType.getGenericResolver());
   }
 
   @Nullable
-  private static ResultHolder constructorArgumentType(@NotNull SpecificHaxeClassReference enumType, @NotNull ConstructorArgument argument) {
+  private static ResultHolder constructorArgumentType(SpecificHaxeClassReference enumType, ConstructorArgument argument) {
     HaxeClassModel model = enumType.getHaxeClassModel();
     if (model == null || argument.index() < 0) return null;
     String constructorName = argument.extractor().getEnumValueReference().getReferenceExpression().getIdentifier().getText();

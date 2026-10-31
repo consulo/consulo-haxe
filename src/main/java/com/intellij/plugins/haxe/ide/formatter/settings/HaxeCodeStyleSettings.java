@@ -17,8 +17,8 @@
  */
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.codeStyle.CustomCodeStyleSettings;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CustomCodeStyleSettings;
 
 /**
  * @author: Fedor.Korotkov

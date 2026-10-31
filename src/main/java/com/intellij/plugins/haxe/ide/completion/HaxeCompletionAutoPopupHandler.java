@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.AutoPopupController;
-import com.intellij.codeInsight.completion.CompletionPhase;
-import com.intellij.codeInsight.completion.impl.CompletionServiceImpl;
-import com.intellij.codeInsight.editorActions.CompletionAutoPopupHandler;
-import com.intellij.codeInsight.lookup.LookupManager;
-import com.intellij.codeInsight.lookup.impl.LookupImpl;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.EditorModificationUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.language.editor.AutoPopupController;
+import consulo.ide.impl.idea.codeInsight.completion.CompletionPhase;
+import consulo.ide.impl.idea.codeInsight.completion.impl.CompletionServiceImpl;
+import consulo.ide.impl.idea.codeInsight.editorActions.CompletionAutoPopupHandler;
+import consulo.language.editor.completion.lookup.LookupManager;
+import consulo.ide.impl.idea.codeInsight.lookup.impl.LookupImpl;
+import consulo.codeEditor.Editor;
+import consulo.ide.impl.idea.openapi.editor.EditorModificationUtil;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.buildsystem.hxml.psi.HXMLFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -26,9 +25,8 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.ONEW;
  */
 @CustomLog
 public class HaxeCompletionAutoPopupHandler extends CompletionAutoPopupHandler {
-  @NotNull
   @Override
-  public Result checkAutoPopup(char charTyped, @NotNull final Project project, @NotNull final Editor editor, @NotNull final PsiFile file) {
+  public Result checkAutoPopup(char charTyped, final Project project, final Editor editor, final PsiFile file) {
     LookupImpl lookup = (LookupImpl)LookupManager.getActiveLookup(editor);
     if(file instanceof HaxeFile) {
       return handleHaxeFile(charTyped, project, editor, lookup);
@@ -38,7 +36,7 @@ public class HaxeCompletionAutoPopupHandler extends CompletionAutoPopupHandler {
     return Result.CONTINUE;
   }
 
-  private static @NotNull Result handleHxmlFile(char charTyped, @NotNull Project project, @NotNull Editor editor, LookupImpl lookup) {
+  private static Result handleHxmlFile(char charTyped, Project project, Editor editor, LookupImpl lookup) {
     CompletionPhase phase = CompletionServiceImpl.getCompletionPhase();
 
     if (log.isDebugEnabled()) {

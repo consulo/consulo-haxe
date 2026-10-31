@@ -4,13 +4,12 @@ import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeCompilerMetadata;
-import com.intellij.psi.stubs.StubBase;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.psi.stub.StubBase;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
 import lombok.Getter;
 import org.intellij.lang.annotations.MagicConstant;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Stub for Haxe class-like declarations: class, interface, enum, abstract, typedef,
@@ -58,14 +57,14 @@ public class HaxeClassStub extends StubBase<HaxeClass> implements StubWithName, 
     private final int metaFlags;
 
     public HaxeClassStub(StubElement parent,
-                         @NotNull IElementType elementType,
+                         IElementType elementType,
                          @Nullable String name,
                          @Nullable String fullyQualifiedName,
                          int componentTypeKey,
                          boolean isPrivate,
                          boolean isExtern,
                          boolean isEnum,
-                         @NotNull String[] superTypeNames,
+                         String[] superTypeNames,
                          int metaFlags) {
         super(parent, elementType);
         this.name = name;

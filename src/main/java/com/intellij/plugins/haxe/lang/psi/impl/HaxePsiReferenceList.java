@@ -17,13 +17,12 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.PsiManagerEx;
+import consulo.language.impl.internal.psi.PsiManagerEx;
 import com.intellij.psi.impl.source.PsiReferenceListImpl;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,7 +52,6 @@ public class HaxePsiReferenceList extends PsiReferenceListImpl implements PsiRef
   }
 
   @Override
-  @NotNull
   public Role getRole() {
     return mRole;
   }
@@ -75,7 +73,6 @@ public class HaxePsiReferenceList extends PsiReferenceListImpl implements PsiRef
   }
 
 
-  @NotNull
   @Override
   public PsiJavaCodeReferenceElement[] getReferenceElements() {
     if (null == mRole) return super.getReferenceElements();
@@ -87,7 +84,6 @@ public class HaxePsiReferenceList extends PsiReferenceListImpl implements PsiRef
     return super.getReferenceElements();
   }
 
-  @NotNull
   @Override
   public PsiClassType[] getReferencedTypes() {
     final PsiElement[] referenceElements = getReferenceElements();
@@ -116,13 +112,11 @@ public class HaxePsiReferenceList extends PsiReferenceListImpl implements PsiRef
     return (PsiManagerEx) mContainingClass.getManager();
   }
 
-  @NotNull
   @Override
   public Project getProject() {
     return mContainingClass.getProject();
   }
 
-  @NotNull
   @Override
   public PsiFile getContainingFile() {
     return mContainingClass.getContainingFile();

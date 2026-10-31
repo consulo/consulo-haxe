@@ -3,7 +3,6 @@ package com.intellij.plugins.haxe.lang.psi;
 import consulo.language.psi.PsiPackage;
 import consulo.util.collection.ArrayFactory;
 
-import jakarta.annotation.Nonnull;
 
 /**
  * @author VISTALL
@@ -14,7 +13,6 @@ public interface HaxePackage extends PsiPackage {
 
   ArrayFactory<HaxePackage> ARRAY_FACTORY = i -> i == 0 ? EMPTY_ARRAY : new HaxePackage[i];
 
-  @Nonnull
   @Override
   HaxePackage[] getSubPackages();
 }

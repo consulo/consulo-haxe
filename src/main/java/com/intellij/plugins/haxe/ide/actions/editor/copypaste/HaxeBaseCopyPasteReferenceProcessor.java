@@ -1,36 +1,34 @@
 package com.intellij.plugins.haxe.ide.actions.editor.copypaste;
 
-import com.intellij.codeInsight.CodeInsightSettings;
-import com.intellij.codeInsight.editorActions.CopyPastePostProcessor;
+import consulo.language.editor.CodeInsightSettings;
+import consulo.ide.impl.idea.codeInsight.editorActions.CopyPastePostProcessor;
 import com.intellij.codeInsight.editorActions.ReferenceCopyPasteProcessor;
-import com.intellij.codeInsight.daemon.impl.CollectHighlightsUtil;
-import com.intellij.codeInsight.hint.HintManager;
-import com.intellij.codeInsight.hint.HintManagerImpl;
-import com.intellij.codeInsight.hint.HintUtil;
+import consulo.language.editor.util.CollectHighlightsUtil;
+import consulo.language.editor.hint.HintManager;
+import consulo.ide.impl.idea.codeInsight.hint.HintManagerImpl;
+import consulo.language.editor.ui.awt.HintUtil;
 import com.intellij.java.JavaBundle;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ex.ApplicationEx;
-import com.intellij.openapi.application.ex.ApplicationManagerEx;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.RangeMarker;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Comparing;
-import com.intellij.openapi.util.NlsContexts;
-import com.intellij.openapi.util.Ref;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.internal.ApplicationEx;
+import consulo.application.internal.ApplicationManagerEx;
+import consulo.language.editor.WriteCommandAction;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.document.RangeMarker;
+import consulo.application.progress.ProgressIndicator;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.util.lang.Comparing;
+import consulo.util.lang.ref.Ref;
 import com.intellij.plugins.haxe.editor.HaxeRestoreReferencesDialog;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.psi.*;
-import com.intellij.psi.util.PsiUtilCore;
-import com.intellij.ui.LightweightHint;
-import com.intellij.util.ArrayUtil;
+import consulo.language.psi.PsiUtilCore;
+import consulo.ide.impl.idea.ui.LightweightHint;
+import consulo.util.collection.ArrayUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.event.HyperlinkListener;
@@ -50,7 +48,7 @@ public abstract class HaxeBaseCopyPasteReferenceProcessor <TRef extends PsiEleme
         extends CopyPastePostProcessor<HaxeReferenceTransferableData> implements ReferenceCopyPasteProcessor {
 
     @Override
-    public @NotNull List<HaxeReferenceTransferableData> collectTransferableData(@NotNull PsiFile file, @NotNull Editor editor, int @NotNull [] startOffsets, int @NotNull [] endOffsets) {
+    public List<HaxeReferenceTransferableData> collectTransferableData(PsiFile file, Editor editor, int [] startOffsets, int [] endOffsets) {
         if (CodeInsightSettings.getInstance().ADD_IMPORTS_ON_PASTE == CodeInsightSettings.NO) {
             return Collections.emptyList();
         }
@@ -80,7 +78,7 @@ public abstract class HaxeBaseCopyPasteReferenceProcessor <TRef extends PsiEleme
                                              ArrayList<HaxeReferenceData> to);
 
     @Override
-    public @NotNull List<HaxeReferenceTransferableData> extractTransferableData(@NotNull Transferable content) {
+    public List<HaxeReferenceTransferableData> extractTransferableData(Transferable content) {
         HaxeReferenceTransferableData referenceData = null;
         if (CodeInsightSettings.getInstance().ADD_IMPORTS_ON_PASTE != CodeInsightSettings.NO) {
             try {
@@ -101,11 +99,11 @@ public abstract class HaxeBaseCopyPasteReferenceProcessor <TRef extends PsiEleme
     }
 
     @Override
-    public void processTransferableData(@NotNull Project project,
-                                        @NotNull Editor editor,
-                                        @NotNull RangeMarker bounds,
+    public void processTransferableData(Project project,
+                                        Editor editor,
+                                        RangeMarker bounds,
                                         int caretOffset,
-                                        @NotNull Ref<? super Boolean> indented, @NotNull List<? extends HaxeReferenceTransferableData> values) {
+                                        Ref<? super Boolean> indented, List<? extends HaxeReferenceTransferableData> values) {
         if (DumbService.getInstance(project).isDumb()) {
             return;
         }
@@ -142,9 +140,9 @@ public abstract class HaxeBaseCopyPasteReferenceProcessor <TRef extends PsiEleme
         app.runWriteActionWithCancellableProgressInDispatchThread(JavaBundle.message("progress.title.restore.references"), project, null, consumer);
     }
 
-    protected abstract void removeImports(@NotNull PsiFile file, @NotNull Set<String> imports);
+    protected abstract void removeImports(PsiFile file, Set<String> imports);
 
-    private void reviewImports(@NotNull Project project, @NotNull PsiFile file, @NotNull Set<String> importedClasses) {
+    private void reviewImports(Project project, PsiFile file, Set<String> importedClasses) {
         HaxeRestoreReferencesDialog dialog = new HaxeRestoreReferencesDialog(project, importedClasses.toArray(String[]::new));
         dialog.setTitle(JavaBundle.message("dialog.import.on.paste.title3"));
         if (dialog.showAndGet()) {
@@ -158,17 +156,17 @@ public abstract class HaxeBaseCopyPasteReferenceProcessor <TRef extends PsiEleme
 
 
 
-    protected abstract TRef @NotNull [] findReferencesToRestore(@NotNull PsiFile file,
-                                                                @NotNull RangeMarker bounds,
-                                                                HaxeReferenceData @NotNull [] referenceData);
+    protected abstract TRef [] findReferencesToRestore(PsiFile file,
+                                                                RangeMarker bounds,
+                                                                HaxeReferenceData [] referenceData);
 
 
-    protected abstract void restoreReferences(HaxeReferenceData @NotNull [] referenceData,
-                                              TRef @NotNull [] refs,
-                                              @NotNull Set<? super String> imported);
+    protected abstract void restoreReferences(HaxeReferenceData [] referenceData,
+                                              TRef [] refs,
+                                              Set<? super String> imported);
 
-    private static void askReferencesToRestore(@NotNull Project project, PsiElement @NotNull [] refs,
-                                               HaxeReferenceData @NotNull [] referenceData) {
+    private static void askReferencesToRestore(Project project, PsiElement [] refs,
+                                               HaxeReferenceData [] referenceData) {
         PsiManager manager = PsiManager.getInstance(project);
 
         ArrayList<Object> array = new ArrayList<>();
@@ -221,7 +219,7 @@ public abstract class HaxeBaseCopyPasteReferenceProcessor <TRef extends PsiEleme
         }
     }
 
-    private static void showHint(@NotNull Editor editor, @NotNull @NlsContexts.HintText String info, @Nullable HyperlinkListener hyperlinkListener) {
+    private static void showHint(Editor editor, String info, @Nullable HyperlinkListener hyperlinkListener) {
         if (ApplicationManager.getApplication().isUnitTestMode()) return;
         LightweightHint hint = new LightweightHint(HintUtil.createInformationLabel(info, hyperlinkListener, null, null));
 
@@ -229,7 +227,7 @@ public abstract class HaxeBaseCopyPasteReferenceProcessor <TRef extends PsiEleme
         HintManagerImpl.getInstanceImpl().showEditorHint(hint, editor, HintManager.UNDER, flags, 0, false);
     }
 
-    private static String getFQName(@NotNull Object element) {
+    private static String getFQName(Object element) {
         return element instanceof PsiClass ? ((PsiClass)element).getQualifiedName() : (String)element;
     }
 }

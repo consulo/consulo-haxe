@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.classpaths;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.roots.AdditionalLibraryRootsProvider;
 import com.intellij.openapi.roots.SyntheticLibrary;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.virtualFileSystem.VirtualFile;
 
 import java.util.Collection;
 import java.util.List;
@@ -17,19 +16,18 @@ import java.util.List;
 public final class HaxeExternalClasspathLibraryProvider extends AdditionalLibraryRootsProvider {
 
   @Override
-  public @NotNull Collection<SyntheticLibrary> getAdditionalProjectLibraries(@NotNull Project project) {
+  public Collection<SyntheticLibrary> getAdditionalProjectLibraries(Project project) {
     return outsideModuleDirectories(project).stream()
       .<SyntheticLibrary>map(HaxeExternalClasspathLibrary::new)
       .toList();
   }
 
   @Override
-  public @NotNull Collection<VirtualFile> getRootsToWatch(@NotNull Project project) {
+  public Collection<VirtualFile> getRootsToWatch(Project project) {
     return outsideModuleDirectories(project);
   }
 
-  @NotNull
-  private static List<VirtualFile> outsideModuleDirectories(@NotNull Project project) {
+  private static List<VirtualFile> outsideModuleDirectories(Project project) {
     if (project.isDefault()) return List.of();
     return HaxeExternalClasspathStore.getInstance(project).outsideModuleDirectories();
   }

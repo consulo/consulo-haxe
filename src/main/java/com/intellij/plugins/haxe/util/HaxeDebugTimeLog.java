@@ -18,11 +18,10 @@
 package com.intellij.plugins.haxe.util;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.diagnostic.Logger;
+import consulo.logging.Logger;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -65,7 +64,7 @@ public final class HaxeDebugTimeLog {
     myLog.setLevel(LogLevel.DEBUG);
   }
 
-  public HaxeDebugTimeLog(@NotNull Logger log, Since since) {
+  public HaxeDebugTimeLog(Logger log, Since since) {
     myLog = log;
     myTimeStamps = new LinkedList<TimeStamp>();
     mySince = since;
@@ -79,8 +78,7 @@ public final class HaxeDebugTimeLog {
    * @param prefix - prefix, or log identifier.
    * @return a new time log against which events can be captured (see stamp()).
    */
-  @NotNull
-  static public HaxeDebugTimeLog startNew(@NotNull String prefix) {
+  static public HaxeDebugTimeLog startNew(String prefix) {
     return startNew(prefix, Since.None);
   }
 
@@ -91,8 +89,7 @@ public final class HaxeDebugTimeLog {
    * @param since - how to display elapsed and accumulated time.  (see Since)
    * @return a new time log against which events can be captured (see stamp()).
    */
-  @NotNull
-  static public HaxeDebugTimeLog startNew(@NotNull String prefix, Since since) {
+  static public HaxeDebugTimeLog startNew(String prefix, Since since) {
     HaxeDebugTimeLog log = new HaxeDebugTimeLog(prefix, since);
     log.stamp("Start");
     return log;
@@ -104,7 +101,7 @@ public final class HaxeDebugTimeLog {
    * @param logger where to write the time stamp.
    * @param message text to identify the message.
    */
-  public static void logStamp(@NotNull Logger logger, @Nullable String message) {
+  public static void logStamp(Logger logger, @Nullable String message) {
     if (null == message) message = "";
     if (logger.isDebugEnabled()) logger.debug(message + ":" + formatTime(System.currentTimeMillis()));
   }
@@ -288,11 +285,11 @@ public final class HaxeDebugTimeLog {
       log(myLog);
     }
 
-    public void log(@NotNull Logger logger) {
+    public void log(Logger logger) {
       if (logger.isDebugEnabled()) logger.debug(buildLogMsg(false, null, null));
     }
 
-    public void log(@NotNull Logger logger, boolean showTimeStamp, @Nullable TimeStamp first, @Nullable TimeStamp previous) {
+    public void log(Logger logger, boolean showTimeStamp, @Nullable TimeStamp first, @Nullable TimeStamp previous) {
       if (logger.isDebugEnabled()) logger.debug(buildLogMsg(showTimeStamp, first, previous));
     }
 

@@ -1,43 +1,43 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.ide.CommonActionsManager;
-import com.intellij.ide.DefaultTreeExpander;
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.actionSystem.ActionManager;
-import com.intellij.openapi.actionSystem.ActionToolbar;
+import consulo.application.AllIcons;
+import consulo.ui.ex.action.CommonActionsManager;
+import consulo.ide.impl.idea.ide.DefaultTreeExpander;
+import consulo.disposer.Disposable;
+import consulo.ui.ex.action.ActionManager;
+import consulo.ui.ex.action.ActionToolbar;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DefaultActionGroup;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.wm.ToolWindow;
-import com.intellij.openapi.wm.ToolWindowManager;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.application.dumb.DumbAware;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ModuleRootManager;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.ui.ex.toolWindow.ToolWindow;
+import consulo.project.ui.wm.ToolWindowManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.haxelib.*;
 import com.intellij.plugins.haxe.ide.toolWindow.HaxelibConsoleWindowFactory;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.ui.content.Content;
-import com.intellij.ui.ColoredTreeCellRenderer;
-import com.intellij.ui.DocumentAdapter;
-import com.intellij.ui.JBColor;
-import com.intellij.ui.OnePixelSplitter;
-import com.intellij.ui.PopupHandler;
-import com.intellij.ui.SearchTextField;
-import com.intellij.ui.SimpleTextAttributes;
-import com.intellij.ui.TreeSpeedSearch;
-import com.intellij.ui.components.JBScrollPane;
+import consulo.ui.ex.content.Content;
+import consulo.ui.ex.awt.tree.ColoredTreeCellRenderer;
+import consulo.ui.ex.awt.event.DocumentAdapter;
+import consulo.ui.ex.JBColor;
+import consulo.ui.ex.awt.OnePixelSplitter;
+import consulo.ui.ex.awt.PopupHandler;
+import consulo.ui.ex.awt.SearchTextField;
+import consulo.ui.ex.SimpleTextAttributes;
+import consulo.ui.ex.awt.speedSearch.TreeSpeedSearch;
+import consulo.ui.ex.awt.JBScrollPane;
 import com.intellij.ui.treeStructure.Tree;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import com.intellij.util.ui.components.BorderLayoutPanel;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import consulo.ui.ex.awt.BorderLayoutPanel;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -58,8 +58,7 @@ import javax.swing.event.TreeWillExpandListener;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The Haxelib tool window's permanent Explorer tab: a library TREE (each
@@ -74,8 +73,8 @@ import org.jetbrains.annotations.Nullable;
 public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Disposable {
 
   /** One library with its LOCAL state (empty versions = not installed). */
-  record LibraryRow(@NotNull String name,
-                    @NotNull Set<String> installedVersions,
+  record LibraryRow(String name,
+                    Set<String> installedVersions,
                     @Nullable String selectedVersion) {
     boolean installed() {
       return !installedVersions.isEmpty();
@@ -96,8 +95,8 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** One version under a library node. */
-  record VersionEntry(@NotNull String library,
-                      @NotNull String version,
+  record VersionEntry(String library,
+                      String version,
                       @Nullable String date,
                       @Nullable String note,
                       boolean installed,
@@ -133,7 +132,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   private final AtomicInteger selectionGeneration = new AtomicInteger();
   private volatile boolean disposed;
 
-  public HaxelibExplorerPanel(@NotNull Project project) {
+  public HaxelibExplorerPanel(Project project) {
     this.project = project;
     this.docsLoader = new HaxelibDocsLoader(project);
 
@@ -155,7 +154,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
     searchField.addDocumentListener(new DocumentAdapter() {
       @Override
-      protected void textChanged(@NotNull DocumentEvent e) {
+      protected void textChanged(DocumentEvent e) {
         refilter();
       }
     });
@@ -173,7 +172,6 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     reload(false);
   }
 
-  @NotNull
   private BorderLayoutPanel createToolbarRow() {
     DefaultActionGroup actions = new DefaultActionGroup();
     actions.add(HaxelibExplorerActions.createAddLibraryAction(this));
@@ -190,7 +188,6 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     return row;
   }
 
-  @NotNull
   private JComponent createFilterStrip() {
     ActionToolbar strip = ActionManager.getInstance()
       .createActionToolbar("HaxelibExplorerFilters", filters.createToggleGroup(), false);
@@ -230,7 +227,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
    * silently fail their conditions. Each answer refreshes the tree, so rows
    * appear while the sweep is still running.
    */
-  private void hydrateLibraryInfo(@NotNull HaxelibCacheManager manager, @NotNull Set<String> names) {
+  private void hydrateLibraryInfo(HaxelibCacheManager manager, Set<String> names) {
     List<String> missing = names.stream()
       .filter(name -> manager.getCachedLibraryInfo(name) == null && infoHydrationPending.add(name))
       .toList();
@@ -282,7 +279,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
    * refresh. The mutated library's cached {@code haxelib info} is dropped
    * too: an install/remove changes the release picture its overview shows.
    */
-  void reloadAfterMutation(@NotNull String libraryName) {
+  void reloadAfterMutation(String libraryName) {
     HaxelibCacheManager manager = cacheManager();
     if (manager != null) {
       manager.refreshInstalled();
@@ -291,9 +288,8 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     reload(false);
   }
 
-  @NotNull
-  private static List<LibraryRow> buildRows(@NotNull HaxelibInstalledIndex installed,
-                                            @NotNull Map<String, Set<String>> catalog) {
+  private static List<LibraryRow> buildRows(HaxelibInstalledIndex installed,
+                                            Map<String, Set<String>> catalog) {
     List<LibraryRow> rows = new ArrayList<>();
     for (String name : installed.getInstalledLibraries()) {
       rows.add(new LibraryRow(name, installed.getInstalledVersions(name), installed.getSelectedVersion(name)));
@@ -310,7 +306,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     return rows;
   }
 
-  private void setRows(@NotNull List<LibraryRow> rows) {
+  private void setRows(List<LibraryRow> rows) {
     allRows = rows;
     refilter();
   }
@@ -348,7 +344,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   // -------------------------------------------------- reveal from outside
 
   /** Opens the Haxelib tool window and reveals the library (and version entry) in its Explorer tab. */
-  public static void reveal(@NotNull Project project, @NotNull String libraryName, @Nullable String version) {
+  public static void reveal(Project project, String libraryName, @Nullable String version) {
     ToolWindow toolWindow = ToolWindowManager.getInstance(project).getToolWindow(HaxelibConsoleWindowFactory.TOOL_WINDOW_ID);
     if (toolWindow == null) return;
     toolWindow.activate(() -> {
@@ -362,13 +358,13 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** Selects the library once a rebuild shows it — for the add flow, whose row does not exist until haxelib ran. */
-  void revealAfterReload(@NotNull String libraryName) {
+  void revealAfterReload(String libraryName) {
     pendingRevealLibrary = libraryName;
     pendingRevealVersion = null;
   }
 
   /** Filters the tree to the library and selects it; a version entry is selected once its child materializes. */
-  private void select(@NotNull String libraryName, @Nullable String version) {
+  private void select(String libraryName, @Nullable String version) {
     pendingRevealLibrary = libraryName;
     pendingRevealVersion = version;
     // a text CHANGE refilters (and applies the reveal) through the document
@@ -396,7 +392,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** Finishes a reveal after the lazy load: selects the wanted version entry among the fresh children. */
-  private void applyPendingVersionSelection(@NotNull DefaultMutableTreeNode node, @NotNull LibraryRow row) {
+  private void applyPendingVersionSelection(DefaultMutableTreeNode node, LibraryRow row) {
     if (pendingRevealVersion == null || !searchField.getText().trim().equalsIgnoreCase(row.name())) return;
     String wanted = pendingRevealVersion;
     pendingRevealVersion = null;
@@ -404,7 +400,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** Selects the library node's version child, when materialized; false leaves the library row selected. */
-  private boolean selectVersionChild(@NotNull DefaultMutableTreeNode node, @NotNull String version) {
+  private boolean selectVersionChild(DefaultMutableTreeNode node, String version) {
     for (int i = 0; i < node.getChildCount(); i++) {
       DefaultMutableTreeNode child = (DefaultMutableTreeNode)node.getChildAt(i);
       if (child.getUserObject() instanceof VersionEntry entry && version.equals(entry.version())) {
@@ -425,7 +421,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
    * name, library|version) — re-expanding goes through the lazy loader, so
    * version children refresh from the new installed state in place.
    */
-  private void restoreTreeState(@NotNull Set<String> expandedLibraries, @Nullable String selectedKey) {
+  private void restoreTreeState(Set<String> expandedLibraries, @Nullable String selectedKey) {
     for (int i = 0; i < root.getChildCount(); i++) {
       DefaultMutableTreeNode libraryNode = (DefaultMutableTreeNode)root.getChildAt(i);
       if (!(libraryNode.getUserObject() instanceof LibraryRow row)) continue;
@@ -437,8 +433,8 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     }
   }
 
-  private void restoreSelection(@NotNull DefaultMutableTreeNode libraryNode, @NotNull LibraryRow row,
-                                @NotNull TreePath libraryPath, @Nullable String selectedKey) {
+  private void restoreSelection(DefaultMutableTreeNode libraryNode, LibraryRow row,
+                                TreePath libraryPath, @Nullable String selectedKey) {
     if (selectedKey == null) return;
     if (selectedKey.equals(row.name())) {
       tree.setSelectionPath(libraryPath);
@@ -458,7 +454,6 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     tree.setSelectionPath(libraryPath);
   }
 
-  @NotNull
   private Set<String> collectExpandedLibraries() {
     Set<String> names = new LinkedHashSet<>();
     var expanded = tree.getExpandedDescendants(new TreePath(root));
@@ -480,8 +475,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     return null;
   }
 
-  @NotNull
-  private static String speedSearchText(@NotNull TreePath path) {
+  private static String speedSearchText(TreePath path) {
     Object userObject = ((DefaultMutableTreeNode)path.getLastPathComponent()).getUserObject();
     if (userObject instanceof LibraryRow row) return row.name();
     if (userObject instanceof VersionEntry entry) return entry.version();
@@ -489,7 +483,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** A library node stays while ANY of its versions would be visible under the version filter. */
-  private boolean accepted(@NotNull LibraryRow row, @NotNull String query, @Nullable HaxelibCacheManager manager) {
+  private boolean accepted(LibraryRow row, String query, @Nullable HaxelibCacheManager manager) {
     boolean anyVersionShown =
       (filters.isActive(HaxelibExplorerFilters.Filter.INSTALLED) && row.installedRelease())
       || (filters.isActive(HaxelibExplorerFilters.Filter.NOT_INSTALLED) && hasNotInstalledVersion(row, manager))
@@ -502,7 +496,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** The filter applied to each version node: visible while its kind's toggle is on. */
-  private boolean versionShown(@NotNull VersionEntry entry) {
+  private boolean versionShown(VersionEntry entry) {
     if (HaxelibSemVer.DEV.equals(entry.version())) return filters.isActive(HaxelibExplorerFilters.Filter.DEV);
     if (HaxelibSemVer.GIT_SCM.equals(entry.version())) return filters.isActive(HaxelibExplorerFilters.Filter.GIT);
     return filters.isActive(entry.installed() ? HaxelibExplorerFilters.Filter.INSTALLED
@@ -511,21 +505,21 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
   // without fetched info the release list is unknown; keep the node visible
   // and let the version filter prune children when they materialize
-  private boolean hasNotInstalledVersion(@NotNull LibraryRow row, @Nullable HaxelibCacheManager manager) {
+  private boolean hasNotInstalledVersion(LibraryRow row, @Nullable HaxelibCacheManager manager) {
     HaxelibLibraryInfo info = manager == null ? null : manager.getCachedLibraryInfo(row.name());
     if (info == null) return true;
     return info.releases().stream().anyMatch(release -> !row.installedVersions().contains(release.version()));
   }
 
   /** Whether a newer release exists than anything installed (answered from cached info only). */
-  private boolean hasKnownUpdate(@NotNull LibraryRow row) {
+  private boolean hasKnownUpdate(LibraryRow row) {
     if (!row.installed() || row.dev() || row.git()) return false;
     String latest = latestVersions.get(row.name());
     return latest != null && !row.installedVersions().contains(latest);
   }
 
   /** Whether the CURRENT selection is a release older than the latest — the forgotten-pin case. */
-  private boolean behindLatest(@NotNull LibraryRow row) {
+  private boolean behindLatest(LibraryRow row) {
     String selected = row.selectedVersion();
     if (selected == null || HaxelibSemVer.isPseudoVersion(selected)) return false;
     String latest = latestVersions.get(row.name());
@@ -534,7 +528,6 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
   // the filters and suffix colouring never trigger a server sweep over the
   // whole catalog: only libraries whose info is already cached contribute
-  @NotNull
   private Map<String, String> collectLatestVersions(@Nullable HaxelibCacheManager manager) {
     if (manager == null) return Map.of();
     Map<String, String> latest = new HashMap<>();
@@ -581,7 +574,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** Fills the library's CURRENT node - a rebuild may have replaced the node the expand fired on. */
-  private void populateVersions(@NotNull String name, @Nullable HaxelibLibraryInfo info) {
+  private void populateVersions(String name, @Nullable HaxelibLibraryInfo info) {
     if (disposed) return;
     DefaultMutableTreeNode node = libraryNode(name);
     if (node != null && node.getUserObject() instanceof LibraryRow row && isPlaceholderOnly(node)) {
@@ -590,7 +583,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   @Nullable
-  private DefaultMutableTreeNode libraryNode(@NotNull String name) {
+  private DefaultMutableTreeNode libraryNode(String name) {
     for (int i = 0; i < root.getChildCount(); i++) {
       DefaultMutableTreeNode child = (DefaultMutableTreeNode)root.getChildAt(i);
       if (child.getUserObject() instanceof LibraryRow row && name.equals(row.name())) {
@@ -600,13 +593,13 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     return null;
   }
 
-  private static boolean isPlaceholderOnly(@NotNull DefaultMutableTreeNode node) {
+  private static boolean isPlaceholderOnly(DefaultMutableTreeNode node) {
     return node.getChildCount() == 1
            && ((DefaultMutableTreeNode)node.getChildAt(0)).getUserObject() == LOADING_PLACEHOLDER;
   }
 
-  private void setVersionChildren(@NotNull DefaultMutableTreeNode node,
-                                  @NotNull LibraryRow row,
+  private void setVersionChildren(DefaultMutableTreeNode node,
+                                  LibraryRow row,
                                   @Nullable HaxelibLibraryInfo info) {
     node.removeAllChildren();
     for (VersionEntry entry : versionEntries(row, info, gitCheckoutNote(row))) {
@@ -621,22 +614,21 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
   /** The git entry's gray suffix: what the checkout points at ("main @ 559b24c9a3"). */
   @Nullable
-  private String gitCheckoutNote(@NotNull LibraryRow row) {
+  private String gitCheckoutNote(LibraryRow row) {
     HaxelibLocalDocs.GitCheckout checkout = gitCheckoutOf(row);
     return checkout == null ? null : checkout.display();
   }
 
   /** The row's git checkout state, or null without one. Callable from the EDT and pooled threads. */
   @Nullable
-  HaxelibLocalDocs.GitCheckout gitCheckoutOf(@NotNull LibraryRow row) {
+  HaxelibLocalDocs.GitCheckout gitCheckoutOf(LibraryRow row) {
     if (!row.git()) return null;
     Path repoRoot = repositoryRoot();
     return repoRoot == null ? null : HaxelibLocalDocs.gitCheckout(repoRoot, row.name());
   }
 
   /** The version list under a library: dev/git and local-only versions first, then every release newest-first. */
-  @NotNull
-  private static List<VersionEntry> versionEntries(@NotNull LibraryRow row,
+  private static List<VersionEntry> versionEntries(LibraryRow row,
                                                    @Nullable HaxelibLibraryInfo info,
                                                    @Nullable String gitCheckoutNote) {
     List<VersionEntry> entries = new ArrayList<>();
@@ -663,7 +655,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     return entries;
   }
 
-  private static VersionEntry entry(@NotNull LibraryRow row, @NotNull String version,
+  private static VersionEntry entry(LibraryRow row, String version,
                                     @Nullable String date, @Nullable String note) {
     return new VersionEntry(row.name(), version, date, note,
                             row.installedVersions().contains(version),
@@ -673,7 +665,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   // ------------------------------------------------------------ selection
 
   /** The render inputs the details pane shows or is loading: library state plus the version whose docs are up. */
-  private record ShownSelection(@NotNull LibraryRow row, @Nullable String docsVersion) {
+  private record ShownSelection(LibraryRow row, @Nullable String docsVersion) {
   }
 
   private void showSelection() {
@@ -713,8 +705,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** The version's doc tabs; none without a resolvable repository or an installed version to read from. */
-  @NotNull
-  private List<HaxelibDetailsPane.DocTab> loadDocsFor(@NotNull LibraryRow row,
+  private List<HaxelibDetailsPane.DocTab> loadDocsFor(LibraryRow row,
                                                       @Nullable String docsVersion,
                                                       @Nullable Path repoRoot) {
     if (docsVersion == null || repoRoot == null) return List.of();
@@ -723,21 +714,21 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
   /** The dev pseudo-version's target directory; null for non-dev rows or without a resolvable repository. */
   @Nullable
-  private static String devPathFor(@NotNull LibraryRow row, @Nullable Path repoRoot) {
+  private static String devPathFor(LibraryRow row, @Nullable Path repoRoot) {
     if (!row.dev() || repoRoot == null) return null;
     return HaxelibLocalDocs.devPath(repoRoot, row.name());
   }
 
   /** The git pseudo-version's branch/commit; null for non-git rows or without a resolvable repository. */
   @Nullable
-  private static HaxelibLocalDocs.GitCheckout gitCheckoutFor(@NotNull LibraryRow row, @Nullable Path repoRoot) {
+  private static HaxelibLocalDocs.GitCheckout gitCheckoutFor(LibraryRow row, @Nullable Path repoRoot) {
     if (!row.git() || repoRoot == null) return null;
     return HaxelibLocalDocs.gitCheckout(repoRoot, row.name());
   }
 
   /** The version whose local files feed the doc tabs: the selected version node, else the library's current one. */
   @Nullable
-  private String docsVersionFor(@NotNull LibraryRow row) {
+  private String docsVersionFor(LibraryRow row) {
     if (selectedUserObject() instanceof VersionEntry entry && entry.installed()) {
       return entry.version();
     }
@@ -762,7 +753,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
   /** The row's registered dev directory, or null without one. Callable from the EDT and pooled threads. */
   @Nullable
-  String devDirectoryOf(@NotNull LibraryRow row) {
+  String devDirectoryOf(LibraryRow row) {
     return devPathFor(row, repositoryRoot());
   }
 
@@ -787,7 +778,6 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     return null;
   }
 
-  @NotNull
   Project getProject() {
     return project;
   }
@@ -817,7 +807,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     });
   }
 
-  private void onUi(@NotNull AtomicInteger guard, int expectedGeneration, @NotNull Runnable update) {
+  private void onUi(AtomicInteger guard, int expectedGeneration, Runnable update) {
     ApplicationManager.getApplication().invokeLater(() -> {
       if (!disposed && guard.get() == expectedGeneration) {
         update.run();
@@ -839,7 +829,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
 
   private final class NodeRenderer extends ColoredTreeCellRenderer {
     @Override
-    public void customizeCellRenderer(@NotNull JTree tree, Object value, boolean selected, boolean expanded,
+    public void customizeCellRenderer(JTree tree, Object value, boolean selected, boolean expanded,
                                       boolean leaf, int row, boolean hasFocus) {
       Object userObject = ((DefaultMutableTreeNode)value).getUserObject();
       if (userObject instanceof LibraryRow library) {
@@ -874,12 +864,12 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       reload(true);
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.BGT;
     }
   }

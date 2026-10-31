@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReferenceBase;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReferenceBase;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A string literal whose VALUE is a resolvable fully-qualified name —
@@ -18,7 +17,7 @@ public class HaxeStringQnameReference extends PsiReferenceBase<HaxeStringLiteral
 
   private final String qname;
 
-  public HaxeStringQnameReference(@NotNull HaxeStringLiteralExpression literal, @NotNull TextRange range, @NotNull String qname) {
+  public HaxeStringQnameReference(HaxeStringLiteralExpression literal, TextRange range, String qname) {
     super(literal, range, true);
     this.qname = qname;
   }

@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.patterns.PlatformPatterns;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.ProcessingContext;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -36,9 +35,9 @@ public class HaxeDeclarationNameCompletionContributor extends CompletionContribu
              .withSuperParent(2, HaxeComponentName.class),
            new CompletionProvider<>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
-                                           @NotNull ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+             protected void addCompletions(CompletionParameters parameters,
+                                           ProcessingContext context,
+                                           CompletionResultSet result) {
                PsiElement declaration = parameters.getPosition().getParent().getParent().getParent();
                for (String name : namesFor(declaration)) {
                  result.addElement(PrioritizedLookupElement.withPriority(LookupElementBuilder.create(name), NAME_PRIORITY));
@@ -47,8 +46,7 @@ public class HaxeDeclarationNameCompletionContributor extends CompletionContribu
            });
   }
 
-  @NotNull
-  private static Set<String> namesFor(@NotNull PsiElement declaration) {
+  private static Set<String> namesFor(PsiElement declaration) {
     return switch (declaration) {
       case HaxeLocalVarDeclaration local -> undeclaredNamesIn(enclosingFunction(local));
       case HaxeParameter parameter -> namesForParameter(parameter);
@@ -58,8 +56,7 @@ public class HaxeDeclarationNameCompletionContributor extends CompletionContribu
   }
 
   /** For a constructor the class's fields first, then the names the function uses without declaring them. */
-  @NotNull
-  private static Set<String> namesForParameter(@NotNull HaxeParameter parameter) {
+  private static Set<String> namesForParameter(HaxeParameter parameter) {
     PsiElement function = parameter.getParent() instanceof HaxeParameterList list ? list.getParent() : null;
     Set<String> names = new LinkedHashSet<>();
     if (function instanceof HaxeMethod method && method.isConstructor() && method.getContainingClass() instanceof HaxeClass owner) {
@@ -72,12 +69,11 @@ public class HaxeDeclarationNameCompletionContributor extends CompletionContribu
   }
 
   @Nullable
-  private static PsiElement enclosingFunction(@NotNull PsiElement element) {
+  private static PsiElement enclosingFunction(PsiElement element) {
     return PsiTreeUtil.getParentOfType(element, HaxeMethod.class, HaxeFunctionLiteral.class);
   }
 
   /** The unqualified and {@code this}-qualified references in {@code scope} that resolve to nothing. */
-  @NotNull
   private static Set<String> undeclaredNamesIn(@Nullable PsiElement scope) {
     Set<String> names = new LinkedHashSet<>();
     if (scope == null || scope.getTextLength() > MAX_SEARCHED_LENGTH) return names;
@@ -95,7 +91,7 @@ public class HaxeDeclarationNameCompletionContributor extends CompletionContribu
    * {@code this} ({@code this.total}). A member of another object
    * ({@code other.total}) and a qualifier ({@code other}) are not.
    */
-  private static boolean isPlainName(@NotNull HaxeReferenceExpression reference) {
+  private static boolean isPlainName(HaxeReferenceExpression reference) {
     PsiElement qualifier = reference.getFirstChild();
     boolean plain = qualifier instanceof HaxeIdentifier || qualifier instanceof HaxeThisExpression;
     boolean isQualifierItself = reference.getParent() instanceof HaxeReferenceExpression parent && parent.getFirstChild() == reference;

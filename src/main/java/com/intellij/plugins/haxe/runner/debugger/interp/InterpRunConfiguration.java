@@ -1,20 +1,20 @@
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.module.Module;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
@@ -23,8 +23,8 @@ import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchScopes;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.execution.ParametersListUtil;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.process.cmd.ParametersListUtil;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
@@ -32,8 +32,7 @@ import java.nio.file.Path;
 import java.util.List;
 import lombok.Getter;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A Haxe interpreter run/debug configuration (experimental): a module (for
@@ -74,7 +73,7 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new InterpRunConfigurationEditor(getProject());
   }
 
@@ -89,7 +88,7 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
   }
 
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) throws ExecutionException {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     HaxeProjectTrust.requireTrustForRun(getProject());
     requireModule();
     return new DapCommandLineRunningState(env, () -> createCommandLine(List.of()));
@@ -214,7 +213,7 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     readModule(element);
     compilerArguments = orEmpty(JDOMExternalizerUtil.readField(element, COMPILER_ARGUMENTS));
@@ -223,7 +222,7 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element); // also serializes the module
     JDOMExternalizerUtil.writeField(element, COMPILER_ARGUMENTS, compilerArguments);
     JDOMExternalizerUtil.writeField(element, WORKING_DIRECTORY, workingDirectory);

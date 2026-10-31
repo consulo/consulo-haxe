@@ -1,27 +1,26 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
-import com.intellij.execution.DefaultExecutionResult;
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.ExecutionResult;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.filters.TextConsoleBuilderFactory;
+import consulo.execution.DefaultExecutionResult;
+import consulo.process.ExecutionException;
+import consulo.execution.ExecutionResult;
+import consulo.execution.executor.Executor;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.ui.console.TextConsoleBuilderFactory;
 import com.intellij.psi.search.ExecutionSearchScopes;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.runners.ProgramRunner;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.ide.browsers.WebBrowser;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.execution.runner.ProgramRunner;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.webBrowser.WebBrowser;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeJsProfilerCapture;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.MostlySilentColoredProcessHandler;
-import com.intellij.util.net.NetUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ide.impl.idea.util.net.NetUtils;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -44,13 +43,13 @@ public class BrowserProfilingState implements RunProfileState {
   private final BrowserRunConfiguration configuration;
   private final int samplingIntervalUs;
 
-  public BrowserProfilingState(@NotNull BrowserRunConfiguration configuration, int samplingIntervalUs) {
+  public BrowserProfilingState(BrowserRunConfiguration configuration, int samplingIntervalUs) {
     this.configuration = configuration;
     this.samplingIntervalUs = samplingIntervalUs;
   }
 
   @Override
-  public @Nullable ExecutionResult execute(Executor executor, @NotNull ProgramRunner<?> runner) throws ExecutionException {
+  public @Nullable ExecutionResult execute(Executor executor, ProgramRunner<?> runner) throws ExecutionException {
     ContentHttpServer server = null;
     boolean handedOver = false;
     try {
@@ -90,7 +89,6 @@ public class BrowserProfilingState implements RunProfileState {
   }
 
   /** The streamed session file: beside the served content, else in the project directory. */
-  @NotNull
   private Path sessionPath(@Nullable Path contentRoot) {
     return contentRoot != null
            ? contentRoot.resolve(PROFILE_FILE_NAME)
@@ -98,8 +96,7 @@ public class BrowserProfilingState implements RunProfileState {
   }
 
   /** The browser process, ending the capture on Stop and releasing the content server when the browser exits. */
-  @NotNull
-  private static ProcessHandler profiledBrowserHandler(@NotNull GeneralCommandLine commandLine,
+  private static ProcessHandler profiledBrowserHandler(GeneralCommandLine commandLine,
                                                        @Nullable HaxeJsProfilerCapture.Handle capture,
                                                        @Nullable ContentHttpServer server) throws ExecutionException {
     ProcessHandler handler = new MostlySilentColoredProcessHandler(commandLine) {
@@ -112,7 +109,7 @@ public class BrowserProfilingState implements RunProfileState {
     };
     handler.addProcessListener(new ProcessListener() {
       @Override
-      public void processTerminated(@NotNull ProcessEvent event) {
+      public void processTerminated(ProcessEvent event) {
         // no-op after a Stop's collection; a browser closed by hand
         // finalizes the session with the segments already streamed
         if (capture != null) capture.connectionLost();

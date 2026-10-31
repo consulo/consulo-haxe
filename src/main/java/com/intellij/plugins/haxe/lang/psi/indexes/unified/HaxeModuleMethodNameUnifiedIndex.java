@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeMemberLookupData;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
@@ -11,20 +11,19 @@ import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeMemberModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.stubs.StubIndex;
-import com.intellij.util.indexing.FileBasedIndex;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.StubIndex;
+import consulo.language.psi.stub.FileBasedIndex;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
 public class HaxeModuleMethodNameUnifiedIndex {
 
 
-    public static Collection<String> getAllKeys(@NotNull Project project) {
+    public static Collection<String> getAllKeys(Project project) {
 
         Collection<String> stubKeys = StubIndex.getInstance().getAllKeys(HaxeModuleMethodNameStubIndex.KEY, project);
         Collection<String> fileKeys = FileBasedIndex.getInstance().getAllKeys(HaxeModuleMethodNameFileIndex.INDEX, project);
@@ -37,8 +36,8 @@ public class HaxeModuleMethodNameUnifiedIndex {
     }
 
 
-    public static Collection<HaxeMethod> getByName(@NotNull String name,
-                                                   @NotNull Project project,
+    public static Collection<HaxeMethod> getByName(String name,
+                                                   Project project,
                                                    @Nullable GlobalSearchScope scope) {
 
         if (DumbService.isDumb(project)) return Collections.emptyList();
@@ -55,8 +54,8 @@ public class HaxeModuleMethodNameUnifiedIndex {
 
 
 
-    public static List<HaxeMemberLookupData> getCompletionData(@NotNull String name,
-                                                               @NotNull Project project,
+    public static List<HaxeMemberLookupData> getCompletionData(String name,
+                                                               Project project,
                                                                @Nullable GlobalSearchScope scope
     ) {
 
@@ -88,7 +87,7 @@ public class HaxeModuleMethodNameUnifiedIndex {
 
 
 
-    public static @Nullable HaxeMemberModel resolveModel(@NotNull FullyQualifiedInfo qualifiedInfo, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static @Nullable HaxeMemberModel resolveModel(FullyQualifiedInfo qualifiedInfo, Project project, @Nullable GlobalSearchScope scope) {
         PsiManager instance = PsiManager.getInstance(project);
 
         String qualifiedName = qualifiedInfo.getQualifiedName(false);

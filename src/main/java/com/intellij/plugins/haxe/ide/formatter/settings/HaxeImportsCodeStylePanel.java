@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.ui.TitledSeparator;
-import com.intellij.ui.components.fields.IntegerField;
-import com.intellij.util.ui.FormBuilder;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.ui.ex.awt.TitledSeparator;
+import consulo.ui.ex.awt.IntegerField;
+import consulo.ui.util.FormBuilder;
 import org.intellij.lang.annotations.Language;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JPanel;
 
@@ -43,7 +42,7 @@ public class HaxeImportsCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  public void apply(@NotNull CodeStyleSettings settings) {
+  public void apply(CodeStyleSettings settings) {
     HaxeCodeStyleSettings haxe = haxeSettings(settings);
     haxe.KEEP_BLANK_LINES_BETWEEN_IMPORTS = keepBetweenImports.getValue();
     haxe.BLANK_LINES_BETWEEN_IMPORT_GROUPS = blanksBetweenGroups.getValue();
@@ -59,7 +58,7 @@ public class HaxeImportsCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  protected void resetImpl(@NotNull CodeStyleSettings settings) {
+  protected void resetImpl(CodeStyleSettings settings) {
     HaxeCodeStyleSettings haxe = haxeSettings(settings);
     keepBetweenImports.setValue(haxe.KEEP_BLANK_LINES_BETWEEN_IMPORTS);
     blanksBetweenGroups.setValue(haxe.BLANK_LINES_BETWEEN_IMPORT_GROUPS);

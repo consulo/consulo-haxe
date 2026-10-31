@@ -15,22 +15,22 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.memberPushDown;
 
-import com.intellij.openapi.help.HelpManager;
-import com.intellij.openapi.project.Project;
+import consulo.application.HelpManager;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.refactoring.memberPullUp.HaxePullUpDialog;
 import com.intellij.psi.PsiClass;
 import com.intellij.psi.PsiMember;
 import com.intellij.refactoring.HelpID;
 import com.intellij.refactoring.JavaRefactoringSettings;
-import com.intellij.refactoring.RefactoringBundle;
-import com.intellij.refactoring.classMembers.MemberInfoChange;
-import com.intellij.refactoring.classMembers.MemberInfoModel;
-import com.intellij.refactoring.classMembers.UsedByDependencyMemberInfoModel;
+import consulo.language.editor.refactoring.RefactoringBundle;
+import consulo.language.editor.refactoring.classMember.MemberInfoChange;
+import consulo.language.editor.refactoring.classMember.MemberInfoModel;
+import consulo.language.editor.refactoring.classMember.UsedByDependencyMemberInfoModel;
 import com.intellij.refactoring.memberPushDown.JavaPushDownHandler;
-import com.intellij.refactoring.ui.DocCommentPanel;
+import consulo.ide.impl.idea.refactoring.ui.DocCommentPanel;
 import com.intellij.refactoring.ui.MemberSelectionPanel;
-import com.intellij.refactoring.ui.RefactoringDialog;
-import com.intellij.refactoring.util.DocCommentPolicy;
+import consulo.language.editor.refactoring.ui.RefactoringDialog;
+import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
 
 import javax.swing.*;

@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import com.intellij.lang.xml.XMLLanguage;
-import com.intellij.openapi.Disposable;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectRootModificationTracker;
-import com.intellij.openapi.util.SimpleModificationTracker;
+import consulo.project.Project;
+import consulo.project.content.ProjectRootModificationTracker;
+import consulo.component.util.SimpleModificationTracker;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
-import com.intellij.psi.util.PsiModificationTracker;
-import com.intellij.util.messages.MessageBusConnection;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiModificationTracker;
+import consulo.component.messagebus.MessageBusConnection;
 
 /**
  * One modification tracker for everything that changes which build files
@@ -27,20 +26,19 @@ public final class HaxeBuildInputs implements Disposable {
   private final Project project;
   private final SimpleModificationTracker tracker = new SimpleModificationTracker();
 
-  public HaxeBuildInputs(@NotNull Project project) {
+  public HaxeBuildInputs(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);
     connection.subscribe(HaxeBuildSettingsListener.TOPIC, new BuildFileSettings());
     connection.subscribe(HaxeBuildEventListener.TOPIC, new BuildFileEvents());
   }
 
-  @NotNull
-  public static HaxeBuildInputs getInstance(@NotNull Project project) {
+  public static HaxeBuildInputs getInstance(Project project) {
     return project.getService(HaxeBuildInputs.class);
   }
 
   /** The dependencies of a cache deriving facts from the build files: this tracker, the project roots, the hxml and xml PSI. */
-  public Object @NotNull [] dependencies() {
+  public Object [] dependencies() {
     PsiModificationTracker psiTracker = PsiModificationTracker.getInstance(project);
     return new Object[]{
       tracker,
@@ -66,27 +64,27 @@ public final class HaxeBuildInputs implements Disposable {
     }
 
     @Override
-    public void targetSelected(@NotNull String buildFilePath) {
+    public void targetSelected(String buildFilePath) {
       tracker.incModificationCount();
     }
 
     @Override
-    public void sectionSelected(@NotNull String buildFilePath) {
+    public void sectionSelected(String buildFilePath) {
       tracker.incModificationCount();
     }
 
     @Override
-    public void environmentChanged(@NotNull String containerId, @NotNull EnvironmentAspect aspect) {
+    public void environmentChanged(String containerId, EnvironmentAspect aspect) {
       tracker.incModificationCount();
     }
 
     @Override
-    public void testsMarkChanged(@NotNull String containerId) {
+    public void testsMarkChanged(String containerId) {
       tracker.incModificationCount();
     }
 
     @Override
-    public void workDirectoryChanged(@NotNull String buildFilePath) {
+    public void workDirectoryChanged(String buildFilePath) {
       tracker.incModificationCount();
     }
   }
@@ -94,22 +92,22 @@ public final class HaxeBuildInputs implements Disposable {
   /** The facts that change the build files on disk or their evaluated classpaths. */
   private final class BuildFileEvents implements HaxeBuildEventListener {
     @Override
-    public void buildFileContentChanged(@NotNull String path) {
+    public void buildFileContentChanged(String path) {
       tracker.incModificationCount();
     }
 
     @Override
-    public void buildFileAdded(@NotNull String path) {
+    public void buildFileAdded(String path) {
       tracker.incModificationCount();
     }
 
     @Override
-    public void buildFileDeleted(@NotNull String path) {
+    public void buildFileDeleted(String path) {
       tracker.incModificationCount();
     }
 
     @Override
-    public void evaluationLanded(@NotNull String buildFilePath) {
+    public void evaluationLanded(String buildFilePath) {
       tracker.incModificationCount();
     }
 

@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.application.PathManager;
-import org.jetbrains.annotations.NotNull;
+import consulo.ide.impl.idea.openapi.application.PathManager;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,8 +21,7 @@ public final class HaxeSystemPaths {
   }
 
   /** {@code <ide-system>/haxe/<name>/<contentHash>}; nothing is created on disk. */
-  @NotNull
-  public static Path cacheDirectory(@NotNull String name, @NotNull String contentHash) {
+  public static Path cacheDirectory(String name, String contentHash) {
     return Path.of(PathManager.getSystemPath(), "haxe", name, contentHash);
   }
 
@@ -33,8 +31,7 @@ public final class HaxeSystemPaths {
    * alone: a plugin update with changed sources lands in a fresh directory and
    * an unchanged one reuses the previous extraction.
    */
-  @NotNull
-  public static Path extractSources(@NotNull String name, @NotNull Map<String, byte[]> sourcesByRelativePath) throws IOException {
+  public static Path extractSources(String name, Map<String, byte[]> sourcesByRelativePath) throws IOException {
     String contentHash = shortHash(sourcesByRelativePath.values().toArray(byte[][]::new));
     Path root = cacheDirectory(name, contentHash);
     for (Map.Entry<String, byte[]> source : sourcesByRelativePath.entrySet()) {
@@ -47,7 +44,6 @@ public final class HaxeSystemPaths {
   }
 
   /** A 16-hex-character SHA-256 prefix over the concatenated content — the {@link #cacheDirectory} key. */
-  @NotNull
   public static String shortHash(byte[]... content) {
     try {
       MessageDigest digest = MessageDigest.getInstance("SHA-256");

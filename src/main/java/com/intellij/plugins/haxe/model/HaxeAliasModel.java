@@ -7,11 +7,10 @@ import com.intellij.plugins.haxe.lang.psi.impl.HaxeImportStatementImpl;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeImportStub;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.StubBasedPsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.StubBasedPsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeAliasModel implements HaxeModel {
   String aliasName;
@@ -28,7 +27,6 @@ public class HaxeAliasModel implements HaxeModel {
     return aliasName;
   }
 
-  @NotNull
   public PsiElement getBasePsi() {
     return aliasPsi;
   }

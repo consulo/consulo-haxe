@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
@@ -9,8 +9,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -45,7 +44,7 @@ public final class HxcppExecutables {
   }
 
   /** Whether a build with these defines links an executable this machine runs. */
-  public static boolean buildsHostExecutable(@NotNull List<HaxeDefine> defines) {
+  public static boolean buildsHostExecutable(List<HaxeDefine> defines) {
     Set<String> names = byName(defines).keySet();
     if (names.stream().anyMatch(CROSS_TOOLCHAIN_DEFINES::contains)) return false;
     if (names.stream().anyMatch(SHARED_LIBRARY_DEFINES::contains)) return false;
@@ -53,8 +52,7 @@ public final class HxcppExecutables {
   }
 
   /** The executable's file name for a build declaring {@code mainClass} (null: none) and {@code defines}. */
-  @NotNull
-  public static String fileName(@Nullable String mainClass, @NotNull List<HaxeDefine> defines) {
+  public static String fileName(@Nullable String mainClass, List<HaxeDefine> defines) {
     Map<String, String> byName = byName(defines);
     String outputFile = byName.get("HAXE_OUTPUT_FILE");
     if (outputFile == null) {
@@ -65,8 +63,7 @@ public final class HxcppExecutables {
   }
 
   /** The defines a compile's command line adds: {@code -debug}, and {@code -D name[=value]} or its {@code --define} spelling. */
-  @NotNull
-  public static List<HaxeDefine> commandLineDefines(@NotNull List<String> arguments) {
+  public static List<HaxeDefine> commandLineDefines(List<String> arguments) {
     List<HaxeDefine> defines = new ArrayList<>();
     for (int i = 0; i < arguments.size(); i++) {
       String argument = arguments.get(i);
@@ -88,7 +85,7 @@ public final class HxcppExecutables {
    * Null for any other build.
    */
   @Nullable
-  public static Path executable(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull List<String> extraArguments) {
+  public static Path executable(Project project, HaxeBuildFile buildFile, List<String> extraArguments) {
     if (buildFile.type() != HaxeBuildFileType.HXML) return null;
     String content = HaxeReadActions.compute(() -> HaxeBuildSections.selectedSectionContent(project, buildFile));
     if (content == null) return null;
@@ -103,8 +100,7 @@ public final class HxcppExecutables {
   }
 
   /** Defines by the name hxcpp sees, a later one winning; a bare define's value is empty. */
-  @NotNull
-  private static Map<String, String> byName(@NotNull List<HaxeDefine> defines) {
+  private static Map<String, String> byName(List<HaxeDefine> defines) {
     Map<String, String> byName = new HashMap<>();
     for (HaxeDefine define : defines) {
       byName.put(HaxeDefine.compilerName(define.name()), define.value() != null ? define.value() : "");
@@ -112,22 +108,19 @@ public final class HxcppExecutables {
     return byName;
   }
 
-  @NotNull
-  private static HaxeDefine define(@NotNull String nameAndValue) {
+  private static HaxeDefine define(String nameAndValue) {
     int equals = nameAndValue.indexOf('=');
     return equals < 0
            ? new HaxeDefine(nameAndValue, null)
            : new HaxeDefine(nameAndValue.substring(0, equals), nameAndValue.substring(equals + 1));
   }
 
-  @NotNull
   private static String simpleName(@Nullable String mainClass) {
     if (mainClass == null) return DEFAULT_OUTPUT_NAME;
     return mainClass.substring(mainClass.lastIndexOf('.') + 1);
   }
 
-  @NotNull
-  private static String debugSuffix(@NotNull Map<String, String> defines) {
+  private static String debugSuffix(Map<String, String> defines) {
     if (!defines.containsKey("debug")) return "";
     return defines.getOrDefault("DEBUGSUFFIX", DEFAULT_DEBUG_SUFFIX);
   }

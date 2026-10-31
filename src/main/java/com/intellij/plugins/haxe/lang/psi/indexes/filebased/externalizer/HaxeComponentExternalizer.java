@@ -2,9 +2,8 @@ package com.intellij.plugins.haxe.lang.psi.indexes.filebased.externalizer;
 
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
-import com.intellij.util.io.DataExternalizer;
-import com.intellij.util.io.IOUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.index.io.data.DataExternalizer;
+import consulo.index.io.data.IOUtil;
 
 import java.io.DataInput;
 import java.io.DataOutput;
@@ -15,7 +14,7 @@ public class HaxeComponentExternalizer implements DataExternalizer<HaxeComponent
     public static final  HaxeComponentExternalizer INSTANCE = new HaxeComponentExternalizer();
 
     @Override
-    public void save(@NotNull DataOutput out, HaxeComponentIndexData value) throws IOException {
+    public void save(DataOutput out, HaxeComponentIndexData value) throws IOException {
         HaxeFqnExternalizer.INSTANCE.save(out, value.getFqn());
         IOUtil.writeUTF(out, value.getName());
         out.writeInt(value.getType().getKey());
@@ -25,13 +24,13 @@ public class HaxeComponentExternalizer implements DataExternalizer<HaxeComponent
     }
 
     @Override
-    public HaxeComponentIndexData read(@NotNull DataInput in) throws IOException {
+    public HaxeComponentIndexData read(DataInput in) throws IOException {
         HaxeComponentIndexData data = new HaxeComponentIndexData();
         read(in, data);
         return data;
     }
 
-    public HaxeComponentIndexData read(@NotNull DataInput in, HaxeComponentIndexData data) throws IOException {
+    public HaxeComponentIndexData read(DataInput in, HaxeComponentIndexData data) throws IOException {
         data.setFqn(HaxeFqnExternalizer.INSTANCE.read(in));
         data.setName(IOUtil.readUTF(in));
         data.setType(HaxeComponentType.valueOf(in.readInt()));

@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.inspections.members;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
@@ -15,7 +14,7 @@ import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 public class HaxePropertyAccessorValidInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeFieldDeclaration.class, HaxePropertyAccessorValidInspection::checkPropertyAccessorValid);
   }
   public static void checkPropertyAccessorValid(final HaxeFieldDeclaration var, final HaxeProblemReporter reporter) {

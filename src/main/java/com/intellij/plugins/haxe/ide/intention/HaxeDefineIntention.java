@@ -17,23 +17,21 @@
  */
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineEffect;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineOverride;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Toggles a conditional-compilation flag by editing the IDE overrides of the
@@ -50,12 +48,11 @@ public class HaxeDefineIntention implements IntentionAction {
   /** The build the toggle edits, named in the text; found by {@link #isAvailable}. */
   private @Nullable String buildFileName;
 
-  public HaxeDefineIntention(@Nls String word, boolean contains) {
+  public HaxeDefineIntention(String word, boolean contains) {
     myWord = word;
     isDefined = contains;
   }
 
-  @NotNull
   @Override
   public String getText() {
     if (buildFileName == null) {
@@ -65,14 +62,13 @@ public class HaxeDefineIntention implements IntentionAction {
     return HaxeBundle.message(key, myWord, buildFileName);
   }
 
-  @NotNull
   @Override
   public String getFamilyName() {
     return HaxeBundle.message("quick.fixes.family");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     // invoke() edits the IDE overrides of the build defining the file; without one it would silently do nothing
     if (HaxeDefineContextService.isCompilerIdentityDefine(myWord)) return false;
     VirtualFile buildFile = definingBuildFile(project, file);
@@ -81,7 +77,7 @@ public class HaxeDefineIntention implements IntentionAction {
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     VirtualFile buildFile = definingBuildFile(project, file);
     if (buildFile == null) return;
 
@@ -101,7 +97,7 @@ public class HaxeDefineIntention implements IntentionAction {
   }
 
   @Nullable
-  private static VirtualFile definingBuildFile(@NotNull Project project, @Nullable PsiFile file) {
+  private static VirtualFile definingBuildFile(Project project, @Nullable PsiFile file) {
     VirtualFile physical = HaxeDefineContextService.physicalFileOf(file);
     return physical == null ? null : HaxeDefineContextService.getInstance(project).definingBuildFile(physical);
   }

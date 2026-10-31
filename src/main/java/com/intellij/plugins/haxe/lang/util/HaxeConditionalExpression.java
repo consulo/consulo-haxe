@@ -15,27 +15,25 @@
  */
 package com.intellij.plugins.haxe.lang.util;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.haxelib.HaxelibSemVer;
 import com.intellij.plugins.haxe.lang.parser.HaxeAstFactory;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.TokenType;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.containers.Stack;
+import consulo.language.psi.PsiFile;
+import consulo.language.ast.TokenType;
+import consulo.language.ast.IElementType;
+import consulo.util.collection.Stack;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.intellij.plugins.haxe.haxelib.definitions.HaxeDefineDetectionManager;
-import org.jetbrains.annotations.TestOnly;
 
 import java.util.*;
 
@@ -67,7 +65,7 @@ public class HaxeConditionalExpression {
   //    private ppStatementWithCondition ::= ("#if" | "#elseif") ppExpression {pin=1 recoverWhile="pp_statement_recover"}
   //    private ppStatementWithoutCondition ::= "#else" | "#end"  {recoverWhile="pp_statement_recover"}
   //    private ppStatementWithComment ::= "#line" | "#error"  {pin=1 recoverWhile="!\n"}
-  //    ppStatement ::= ppStatementWithCondition | ppStatementWithoutCondition | ppStatementWithComment {extends="com.intellij.psi.PsiComment"}
+  //    ppStatement ::= ppStatementWithCondition | ppStatementWithoutCondition | ppStatementWithComment {extends="consulo.language.psi.PsiComment"}
 
   //static {      // Take this out when finished debugging.
   //  log.setLevel(LogLevel.DEBUG);
@@ -86,12 +84,12 @@ public class HaxeConditionalExpression {
     }
   }
 
-  private void createToken(@NotNull CharSequence chars, @NotNull IElementType tokenType) {
+  private void createToken(CharSequence chars, IElementType tokenType) {
     tokens.add(HaxeAstFactory.leaf(tokenType, chars));
     evaluated = false;
   }
 
-  public void extend(@NotNull CharSequence chars, @NotNull IElementType tokenType) {
+  public void extend(CharSequence chars, IElementType tokenType) {
     // The parser will break strings up based upon their content.  This is more of an aspect of dealing
     // with escape characters than
     if (OPEN_QUOTE == tokenType) {
@@ -185,7 +183,7 @@ public class HaxeConditionalExpression {
   }
 
   /** Evaluates against an explicit define set (a file's own context, see {@link #definitionsFor}); cached per set. */
-  public boolean evaluate(@NotNull Map<String, String> definitions) {
+  public boolean evaluate(Map<String, String> definitions) {
     if (this.definitions != definitions) {
       this.definitions = definitions;
       evaluated = false;
@@ -204,7 +202,7 @@ public class HaxeConditionalExpression {
    * comparisons of undefined defines stay silent.
    */
   @Nullable
-  public String diagnose(@NotNull Map<String, String> definitions) {
+  public String diagnose(Map<String, String> definitions) {
     this.definitions = definitions;
     this.context = null;
     if (!isComplete()) return null;
@@ -231,7 +229,7 @@ public class HaxeConditionalExpression {
    * (nothing trustworthy to report there).
    */
   @Nullable
-  public static HaxeConditionalExpression fromCondition(@NotNull String text) {
+  public static HaxeConditionalExpression fromCondition(String text) {
     HaxeConditionalExpression condition = new HaxeConditionalExpression(null);
     int i = 0;
     while (i < text.length()) {
@@ -377,7 +375,6 @@ public class HaxeConditionalExpression {
    * unit-test mode instead of the detection manager. Production code never
    * writes it — tests set it through {@code HaxeTestDefines}.
    */
-  @TestOnly
   public static final Key<Map<String, String>> DEFINES_KEY = Key.create("haxe.test.defines");
 
   /** Evaluation Context */
@@ -618,8 +615,7 @@ public class HaxeConditionalExpression {
     return false;
   }
 
-  @NotNull
-  private HaxeOperatorPrecedenceTable.Arity getArity(@NotNull ASTNode node)
+  private HaxeOperatorPrecedenceTable.Arity getArity(ASTNode node)
     throws CalculationException {
     HaxeOperatorPrecedenceTable.Arity arity = HaxeOperatorPrecedenceTable.getArity(node.getElementType());
     if (null == arity) {
@@ -638,7 +634,6 @@ public class HaxeConditionalExpression {
     return arity;
   }
 
-  @NotNull
   private static Object versionValue(ASTNode node) throws CalculationException {
     HaxelibSemVer version = HaxelibSemVer.parseCompilerVersion(node.getText());
     if (version == null) {
@@ -647,7 +642,6 @@ public class HaxeConditionalExpression {
     return version;
   }
 
-  @NotNull
   private Object constantValue(ASTNode node) throws CalculationException {
     if (isTrueKeyword(node))        { return Boolean.TRUE; }
     if (isFalseKeyword(node))       { return Boolean.FALSE; }
@@ -657,7 +651,6 @@ public class HaxeConditionalExpression {
     throw new CalculationException("Unrecognized value token: " + node.toString());
   }
 
-  @NotNull
   private Object identifierValue(String s) throws CalculationException {
     if (KTRUE.toString().equals(s))   { return Boolean.TRUE; }
     if (KFALSE.toString().equals(s))  { return Boolean.FALSE; }
@@ -677,7 +670,6 @@ public class HaxeConditionalExpression {
     return s;
   }
 
-  @NotNull
   private Object lookupIdentifier(ASTNode identifier) throws CalculationException {
     if (identifier == null) {
       return NULL_VALUE;
@@ -714,8 +706,7 @@ public class HaxeConditionalExpression {
    * keyed on "is X defined" (module-variant activation, CC) reads this one
    * source so they can never disagree.
    */
-  @NotNull
-  public static Map<String, String> projectDefinitions(@NotNull Project project) {
+  public static Map<String, String> projectDefinitions(Project project) {
     if (ApplicationManager.getApplication().isUnitTestMode()) {
       Map<String, String> userData = project.getUserData(DEFINES_KEY);
       return userData != null ? userData : Map.of();
@@ -729,8 +720,7 @@ public class HaxeConditionalExpression {
    * project-wide set ({@link #projectDefinitions}). The {@link #DEFINES_KEY}
    * test injection wins over both when set.
    */
-  @NotNull
-  public static Map<String, String> definitionsFor(@NotNull Project project, @Nullable VirtualFile file) {
+  public static Map<String, String> definitionsFor(Project project, @Nullable VirtualFile file) {
     if (ApplicationManager.getApplication().isUnitTestMode()) {
       Map<String, String> userData = project.getUserData(DEFINES_KEY);
       if (userData != null) return userData;
@@ -740,8 +730,7 @@ public class HaxeConditionalExpression {
   }
 
   /** {@link #definitionsFor(Project, VirtualFile)} for a PSI file; a copy (completion) counts as its original, a light file has none. */
-  @NotNull
-  public static Map<String, String> definitionsFor(@NotNull Project project, @Nullable PsiFile file) {
+  public static Map<String, String> definitionsFor(Project project, @Nullable PsiFile file) {
     return definitionsFor(project, HaxeDefineContextService.physicalFileOf(file));
   }
 
@@ -754,8 +743,7 @@ public class HaxeConditionalExpression {
    * would make the new defines look already lexed under, and the open file
    * would never be re-lexed.
    */
-  @NotNull
-  public static Map<String, String> definitionsForLexing(@NotNull Project project, @Nullable VirtualFile file) {
+  public static Map<String, String> definitionsForLexing(Project project, @Nullable VirtualFile file) {
     if (ApplicationManager.getApplication().isUnitTestMode()) {
       Map<String, String> userData = project.getUserData(DEFINES_KEY);
       if (userData != null) return userData;
@@ -770,8 +758,7 @@ public class HaxeConditionalExpression {
   }
 
   /** {@link #definitionsForLexing(Project, VirtualFile)} for a PSI file. */
-  @NotNull
-  public static Map<String, String> definitionsForLexing(@NotNull Project project, @Nullable PsiFile file) {
+  public static Map<String, String> definitionsForLexing(Project project, @Nullable PsiFile file) {
     return definitionsForLexing(project, HaxeDefineContextService.physicalFileOf(file));
   }
 
@@ -878,7 +865,6 @@ public class HaxeConditionalExpression {
 
   // Parodies Haxe parser eval function
   // https://github.com/HaxeFoundation/haxe/blob/development/src/syntax/parser.mly#L1619
-  @NotNull
   private Object applyUnary(ASTNode op, Object value) throws CalculationException {
     IElementType optype = op.getElementType();
     if (optype.equals(ONOT))  { return !objectIsTrue(value); }
@@ -887,7 +873,6 @@ public class HaxeConditionalExpression {
 
   // Parodies Haxe parser eval function at lines 1617, 1618, and 1621-1634
   // https://github.com/HaxeFoundation/haxe/blob/development/src/syntax/parser.mly#L1617
-  @NotNull
   private Object applyBinary(ASTNode op, Object lhs, Object rhs) throws CalculationException {
     IElementType optype = op.getElementType();
     try {

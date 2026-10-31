@@ -1,13 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,28 +34,26 @@ public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeB
   private final @Nullable Project project;
   private State state = new State();
 
-  public HaxeBuildFilesStore(@NotNull Project project) {
+  public HaxeBuildFilesStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise load/get/set without a project; no events fire then. */
-  @TestOnly
   public HaxeBuildFilesStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeBuildFilesStore getInstance(@NotNull Project project) {
+  public static HaxeBuildFilesStore getInstance(Project project) {
     return project.getService(HaxeBuildFilesStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.containers == null) {
       state.containers = new ArrayList<>();
     }
@@ -70,7 +66,7 @@ public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeB
   }
 
   /** Added and hidden build files keep their entries when they, or a folder above them, are moved or renamed; whether anything changed. */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     boolean changed = false;
     for (ContainerFiles container : state.containers) {
       changed |= HaxeStoredPaths.moveAll(container.addedPaths, oldPath, newPath);
@@ -79,20 +75,17 @@ public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeB
     return changed;
   }
 
-  @NotNull
-  public List<String> getAddedPaths(@NotNull String containerId) {
+  public List<String> getAddedPaths(String containerId) {
     ContainerFiles container = find(containerId);
     return container == null ? List.of() : List.copyOf(container.addedPaths);
   }
 
-  @NotNull
-  public List<String> getHiddenPaths(@NotNull String containerId) {
+  public List<String> getHiddenPaths(String containerId) {
     ContainerFiles container = find(containerId);
     return container == null ? List.of() : List.copyOf(container.hiddenPaths);
   }
 
   /** Every manually added path across all containers (for the build file watcher). */
-  @NotNull
   public List<String> getAllAddedPaths() {
     return state.containers.stream()
       .flatMap(container -> container.addedPaths.stream())
@@ -100,7 +93,7 @@ public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeB
   }
 
   /** Adds a file manually; adding a previously hidden file un-hides it. */
-  public void addFile(@NotNull String containerId, @NotNull String path) {
+  public void addFile(String containerId, String path) {
     ContainerFiles container = getOrCreate(containerId);
     container.hiddenPaths.remove(path);
     if (!container.addedPaths.contains(path)) {
@@ -110,7 +103,7 @@ public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeB
   }
 
   /** Removes a manual entry, or hides an auto-detected file. */
-  public void removeFile(@NotNull String containerId, @NotNull String path) {
+  public void removeFile(String containerId, String path) {
     ContainerFiles container = getOrCreate(containerId);
     if (!container.addedPaths.remove(path) && !container.hiddenPaths.contains(path)) {
       container.hiddenPaths.add(path);
@@ -119,15 +112,14 @@ public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeB
   }
 
   @Nullable
-  private ContainerFiles find(@NotNull String containerId) {
+  private ContainerFiles find(String containerId) {
     return state.containers.stream()
       .filter(container -> containerId.equals(container.containerId))
       .findFirst()
       .orElse(null);
   }
 
-  @NotNull
-  private ContainerFiles getOrCreate(@NotNull String containerId) {
+  private ContainerFiles getOrCreate(String containerId) {
     ContainerFiles container = find(containerId);
     if (container == null) {
       container = new ContainerFiles();

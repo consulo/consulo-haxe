@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.profiler.bridge.tracy;
 
-import com.intellij.execution.Executor;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.project.Project;
+import consulo.execution.executor.Executor;
+import consulo.ui.NotificationType;
+import consulo.logging.Logger;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerProcessUi;
 import com.intellij.plugins.haxe.profiler.HaxeProfilingNotifier;
@@ -19,9 +19,8 @@ import com.intellij.plugins.haxe.profiler.tracy.TracySession;
 import com.intellij.plugins.haxe.profiler.tracy.TracySourceLocation;
 import com.intellij.plugins.haxe.profiler.tracy.connect.*;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
-import com.intellij.util.net.NetUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ide.impl.idea.util.net.NetUtils;
+import org.jspecify.annotations.Nullable;
 
 import java.io.BufferedOutputStream;
 import java.io.IOException;
@@ -48,8 +47,8 @@ public class HaxeIuTracyCapture implements HaxeTracyCapture {
   private static final Logger LOG = Logger.getInstance(HaxeIuTracyCapture.class);
 
   @Override
-  public @Nullable Handle start(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
-                                @NotNull Executor executor) {
+  public @Nullable Handle start(Project project, String displayName, Path sessionFile,
+                                Executor executor) {
     int port;
     try {
       port = NetUtils.findAvailableSocketPort();
@@ -66,8 +65,7 @@ public class HaxeIuTracyCapture implements HaxeTracyCapture {
    * "hxcpp Tracy" entry is its own executor); the type's first
    * configuration, then a template, for launches carrying none.
    */
-  @NotNull
-  private static HaxeHxcppTracyProfilerConfigurationState settingsFor(@NotNull Executor executor) {
+  private static HaxeHxcppTracyProfilerConfigurationState settingsFor(Executor executor) {
     if (HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeHxcppTracyProfilerConfigurationState launched) {
       return launched;
     }
@@ -241,7 +239,6 @@ public class HaxeIuTracyCapture implements HaxeTracyCapture {
       }
     }
 
-    @NotNull
     private TracyVersionStrategy strategy(@Nullable TracyBroadcastListener broadcast) {
       if (pinnedProtocol != null) return TracyVersionStrategy.pinned(pinnedProtocol);
       return TracyVersionStrategy.detect(broadcast == null ? () -> null : broadcast::heard);
@@ -257,7 +254,7 @@ public class HaxeIuTracyCapture implements HaxeTracyCapture {
         private boolean opened;
 
         @Override
-        public void zone(int threadId, int depth, long startNs, long endNs, @NotNull TracySourceLocation location) {
+        public void zone(int threadId, int depth, long startNs, long endNs, TracySourceLocation location) {
           writer.zone(threadId, depth, startNs, endNs, location);
           if (!opened && writer.flushedZones() > 0) {
             opened = true;
@@ -269,7 +266,7 @@ public class HaxeIuTracyCapture implements HaxeTracyCapture {
         }
 
         @Override
-        public void series(TracyEventReader.@NotNull SeriesBatch batch) {
+        public void series(TracyEventReader.SeriesBatch batch) {
           writer.series(batch);
         }
 

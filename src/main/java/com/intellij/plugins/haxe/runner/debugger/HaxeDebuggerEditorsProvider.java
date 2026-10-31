@@ -17,20 +17,19 @@
  */
 package com.intellij.plugins.haxe.runner.debugger;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileTypes.FileType;
-import com.intellij.openapi.project.Project;
+import consulo.document.Document;
+import consulo.virtualFileSystem.fileType.FileType;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.xdebugger.impl.XDebuggerHistoryManager;
+import consulo.ide.impl.idea.xdebugger.impl.XDebuggerHistoryManager;
 import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiFile;
-import com.intellij.xdebugger.XExpression;
-import com.intellij.xdebugger.XSourcePosition;
-import com.intellij.xdebugger.evaluation.EvaluationMode;
-import com.intellij.xdebugger.evaluation.XDebuggerEditorsProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiFile;
+import consulo.execution.debug.breakpoint.XExpression;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.evaluation.EvaluationMode;
+import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
@@ -55,16 +54,14 @@ public class HaxeDebuggerEditorsProvider extends XDebuggerEditorsProvider {
    */
   private static final String SET_VALUE_HISTORY_ID = "setValue";
 
-  @NotNull
   public FileType getFileType() {
     return HaxeFileType.INSTANCE;
   }
 
-  @NotNull
-  public Document createDocument(@NotNull Project project,
-                                 @NotNull XExpression expression,
+  public Document createDocument(Project project,
+                                 XExpression expression,
                                  @Nullable XSourcePosition sourcePosition,
-                                 @NotNull EvaluationMode mode) {
+                                 EvaluationMode mode) {
 
     Document document = HaxeDebuggerSupportUtils.createDocument(expression.getExpression(), project,
                                                                 sourcePosition != null ? sourcePosition.getFile() : null,

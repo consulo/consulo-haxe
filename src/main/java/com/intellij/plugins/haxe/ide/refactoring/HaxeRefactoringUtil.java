@@ -18,26 +18,25 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring;
 
-import com.intellij.codeInsight.PsiEquivalenceUtil;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.PsiEquivalenceUtil;
+import consulo.application.ApplicationManager;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.fakes.HaxeSyntheticDeclarations;
 import com.intellij.plugins.haxe.lang.psi.impl.ComponentNameScopeProcessor;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.PsiMember;
-import com.intellij.psi.ResolveState;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.Function;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.resolve.ResolveState;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import java.util.function.Function;
+import consulo.util.collection.ContainerUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -60,7 +59,7 @@ public class HaxeRefactoringUtil {
     return usedNames;
   }
 
-  private static @NotNull List<String> convertNamesToString(Set<HaxeComponentName> usedComponentNames) {
+  private static List<String> convertNamesToString(Set<HaxeComponentName> usedComponentNames) {
     return ContainerUtil.map(usedComponentNames, new Function<>() {
       @Nullable
       @Override
@@ -78,7 +77,7 @@ public class HaxeRefactoringUtil {
   }
 
   @Nullable
-  public static HaxeExpression getSelectedExpression(@NotNull final PsiElement element1, @NotNull final PsiElement element2) {
+  public static HaxeExpression getSelectedExpression(final PsiElement element1, final PsiElement element2) {
     PsiElement parent = PsiTreeUtil.findCommonParent(element1, element2);
     if (parent == null) {
       return null;
@@ -89,7 +88,7 @@ public class HaxeRefactoringUtil {
     return PsiTreeUtil.getParentOfType(parent, HaxeExpression.class);
   }
   @Nullable
-  public static HaxeComponentName getSelectedComponentName(@NotNull final PsiElement element1, @NotNull final PsiElement element2) {
+  public static HaxeComponentName getSelectedComponentName(final PsiElement element1, final PsiElement element2) {
     PsiElement parent = PsiTreeUtil.findCommonParent(element1, element2);
     if (parent == null) {
       return null;
@@ -111,14 +110,13 @@ public class HaxeRefactoringUtil {
   }
 
 
-  @NotNull
-  public static List<PsiElement> getOccurrences(@NotNull final PsiElement pattern, @Nullable final PsiElement context) {
+  public static List<PsiElement> getOccurrences(final PsiElement pattern, @Nullable final PsiElement context) {
     if (context == null) {
       return Collections.emptyList();
     }
     final List<PsiElement> occurrences = new ArrayList<PsiElement>();
     final HaxeVisitor visitor = new HaxeVisitor() {
-      public void visitElement(@NotNull final PsiElement element) {
+      public void visitElement(final PsiElement element) {
         if (element instanceof HaxeParameter) {
           return;
         }

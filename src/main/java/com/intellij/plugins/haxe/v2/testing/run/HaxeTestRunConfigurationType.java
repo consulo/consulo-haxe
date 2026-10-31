@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.ConfigurationType;
-import com.intellij.icons.AllIcons;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.ConfigurationType;
+import consulo.application.AllIcons;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.util.collection.ContainerUtil;
 
 import javax.swing.*;
 
@@ -22,7 +21,6 @@ public class HaxeTestRunConfigurationType implements ConfigurationType {
     return ContainerUtil.findInstance(CONFIGURATION_TYPE_EP.getExtensionList(), HaxeTestRunConfigurationType.class);
   }
 
-  @NotNull
   public HaxeTestConfigurationFactory getFactory() {
     return factory;
   }
@@ -43,7 +41,7 @@ public class HaxeTestRunConfigurationType implements ConfigurationType {
   }
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return "HaxeTestRunConfiguration";
   }
 

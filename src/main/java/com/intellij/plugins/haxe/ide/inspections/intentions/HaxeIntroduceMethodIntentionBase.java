@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
-import com.intellij.codeInsight.intention.HighPriorityAction;
+import consulo.language.editor.intention.HighPriorityAction;
 import com.intellij.codeInspection.util.IntentionName;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
@@ -11,11 +11,10 @@ import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.SmartPsiElementPointer;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.SmartPsiElementPointer;
+import consulo.language.codeStyle.CodeStyleManager;
 
 import java.util.List;
 
@@ -31,10 +30,10 @@ abstract class HaxeIntroduceMethodIntentionBase<T extends PsiElement>
   extends HaxeUnresolvedSymbolIntentionBase<T>
   implements HighPriorityAction {
 
-  protected final @NotNull SmartPsiElementPointer<HaxeClass> myPsiTargetPointer;
+  protected final SmartPsiElementPointer<HaxeClass> myPsiTargetPointer;
   protected final String methodName;
 
-  protected HaxeIntroduceMethodIntentionBase(@NotNull T element, @NotNull String methodName, @NotNull HaxeClass targetClass) {
+  protected HaxeIntroduceMethodIntentionBase(T element, String methodName, HaxeClass targetClass) {
     super(element);
     this.methodName = methodName;
     myPsiTargetPointer = createPointer(targetClass);
@@ -50,7 +49,7 @@ abstract class HaxeIntroduceMethodIntentionBase<T extends PsiElement>
   protected abstract List<ResultHolder> knownParameterTypes();
 
   @Override
-  public @IntentionName @NotNull String getText() {
+  public @IntentionName String getText() {
     return HaxeBundle.message("haxe.intention.create.method", methodName);
   }
 
@@ -66,7 +65,7 @@ abstract class HaxeIntroduceMethodIntentionBase<T extends PsiElement>
   }
 
   @Override
-  protected PsiFile perform(@NotNull Project project, @NotNull PsiElement element, @NotNull Editor editor, boolean preview) {
+  protected PsiFile perform(Project project, PsiElement element, Editor editor, boolean preview) {
     PsiElement anchor = findInsertAfterElementForMethod(element, myPsiTargetPointer.getElement(), preview);
 
     PsiElement methodDeclaration = generateDeclaration(project).copy();
@@ -85,7 +84,7 @@ abstract class HaxeIntroduceMethodIntentionBase<T extends PsiElement>
     return anchor.getContainingFile();
   }
 
-  private PsiElement generateDeclaration(@NotNull Project project) {
+  private PsiElement generateDeclaration(Project project) {
     String returnType = returnTypeText();
     String typeTag = returnType.equals("Dynamic") ? "" : ":" + returnType;
     String optionalStaticKeyword = needsToBeStatic() ? "static" : "";

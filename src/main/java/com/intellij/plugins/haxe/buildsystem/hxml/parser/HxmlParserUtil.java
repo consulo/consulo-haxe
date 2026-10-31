@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.buildsystem.hxml.parser;
 
-import com.intellij.lang.PsiBuilder;
-import com.intellij.lang.parser.GeneratedParserUtilBase;
+import consulo.language.parser.PsiBuilder;
+import consulo.language.impl.parser.GeneratedParserUtilBase;
 
 public class HxmlParserUtil  extends GeneratedParserUtilBase {
 

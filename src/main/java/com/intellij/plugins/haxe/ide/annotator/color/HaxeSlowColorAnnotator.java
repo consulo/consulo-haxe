@@ -20,18 +20,17 @@
 package com.intellij.plugins.haxe.ide.annotator.color;
 
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.colors.TextAttributesKey;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.colorScheme.TextAttributesKey;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.fakes.HaxeFakeNamedComponent;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import static com.intellij.plugins.haxe.ide.annotator.color.HaxeColorAnnotatorUtil.getAttributeByType;
 
@@ -40,7 +39,7 @@ import static com.intellij.plugins.haxe.ide.annotator.color.HaxeColorAnnotatorUt
  */
 public class HaxeSlowColorAnnotator implements Annotator {
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkipColorAnnotation(element)) return;
 
 

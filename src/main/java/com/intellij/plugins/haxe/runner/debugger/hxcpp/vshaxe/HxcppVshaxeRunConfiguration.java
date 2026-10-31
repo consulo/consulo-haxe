@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
+import consulo.process.ExecutionException;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions;
 import lombok.Getter;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * An HXCPP (vshaxe debug server) run/debug configuration: the shared
@@ -68,7 +67,7 @@ public class HxcppVshaxeRunConfiguration extends DapExecutableRunConfigurationBa
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new HxcppVshaxeRunConfigurationEditor(getProject());
   }
 
@@ -83,14 +82,14 @@ public class HxcppVshaxeRunConfiguration extends DapExecutableRunConfigurationBa
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     setDebugHost(JDOMExternalizerUtil.readField(element, DEBUG_HOST));
     setDebugPort(JDOMExternalizerUtil.readField(element, DEBUG_PORT));
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element);
     JDOMExternalizerUtil.writeField(element, DEBUG_HOST, debugHost);
     JDOMExternalizerUtil.writeField(element, DEBUG_PORT, debugPort);

@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
-import com.intellij.openapi.diagnostic.Logger;
+import consulo.logging.Logger;
 import com.intellij.openapi.options.SchemeFactory;
-import com.intellij.openapi.options.SchemeImportException;
-import com.intellij.openapi.options.SchemeImporter;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.component.persist.scheme.SchemeImportException;
+import consulo.component.persist.scheme.SchemeImporter;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
-import com.intellij.psi.codeStyle.CodeStyleScheme;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyleScheme;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 
@@ -31,15 +30,15 @@ public class HxformatSchemeImporter implements SchemeImporter<CodeStyleScheme> {
   private List<String> lastUnsupported = List.of();
 
   @Override
-  public String @NotNull [] getSourceExtensions() {
+  public String [] getSourceExtensions() {
     return new String[]{"json"};
   }
 
   @Override
-  public @Nullable CodeStyleScheme importScheme(@NotNull Project project,
-                                               @NotNull VirtualFile selectedFile,
-                                               @NotNull CodeStyleScheme currentScheme,
-                                               @NotNull SchemeFactory<? extends CodeStyleScheme> schemeFactory) throws SchemeImportException {
+  public @Nullable CodeStyleScheme importScheme(Project project,
+                                               VirtualFile selectedFile,
+                                               CodeStyleScheme currentScheme,
+                                               SchemeFactory<? extends CodeStyleScheme> schemeFactory) throws SchemeImportException {
     lastUnsupported = List.of();
     JsonNode root = readJson(selectedFile);
     CodeStyleScheme scheme = schemeFactory.createNewScheme(selectedFile.getNameWithoutExtension());
@@ -53,7 +52,7 @@ public class HxformatSchemeImporter implements SchemeImporter<CodeStyleScheme> {
   }
 
   @Override
-  public @Nullable String getAdditionalImportInfo(@NotNull CodeStyleScheme scheme) {
+  public @Nullable String getAdditionalImportInfo(CodeStyleScheme scheme) {
     if (lastUnsupported.isEmpty()) {
       return HaxeCodeStyleBundle.message("hxformat.import.complete");
     }
@@ -65,8 +64,7 @@ public class HxformatSchemeImporter implements SchemeImporter<CodeStyleScheme> {
     return HaxeCodeStyleBundle.message("hxformat.import.partial", lastUnsupported.size(), keys);
   }
 
-  @NotNull
-  private static JsonNode readJson(@NotNull VirtualFile file) throws SchemeImportException {
+  private static JsonNode readJson(VirtualFile file) throws SchemeImportException {
     try {
       return HxformatConfigs.readJsonTree(file);
     }

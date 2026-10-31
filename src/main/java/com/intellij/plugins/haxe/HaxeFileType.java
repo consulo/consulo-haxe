@@ -17,10 +17,8 @@
  */
 package com.intellij.plugins.haxe;
 
-import com.intellij.openapi.fileTypes.LanguageFileType;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.file.LanguageFileType;
+import consulo.virtualFileSystem.VirtualFile;
 import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
@@ -29,27 +27,20 @@ import java.nio.charset.StandardCharsets;
 public class HaxeFileType extends LanguageFileType {
   public static final HaxeFileType INSTANCE = new HaxeFileType();
 
-  @NonNls
   public static final String DEFAULT_EXTENSION = "hx";
 
   private HaxeFileType() {
     super(HaxeLanguage.INSTANCE);
   }
 
-  @NotNull
-  @NonNls
   public String getName() {
     return HaxeBundle.message("haxe.file.type.name");
   }
 
-  @NonNls
-  @NotNull
   public String getDescription() {
     return HaxeBundle.message("haxe.file.type.description");
   }
 
-  @NotNull
-  @NonNls
   public String getDefaultExtension() {
     return DEFAULT_EXTENSION;
   }
@@ -59,7 +50,7 @@ public class HaxeFileType extends LanguageFileType {
   }
 
   @Override
-  public String getCharset(@NotNull VirtualFile file, byte @NonNull [] content) {
+  public String getCharset(VirtualFile file, byte @NonNull [] content) {
     return StandardCharsets.UTF_8.name();
   }
 }

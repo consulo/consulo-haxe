@@ -18,13 +18,12 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ModuleRootManager;
+import consulo.module.Module;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ModuleRootManager;
 
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -64,20 +63,20 @@ public class HaxeLibraryList {
     }
   }
 
-  HaxeLibraryList(@NotNull Sdk sdk, Collection<? extends HaxeLibraryReference> references) {
+  HaxeLibraryList(Sdk sdk, Collection<? extends HaxeLibraryReference> references) {
     this(sdk);
     getEntries(references.size()).addAll(references);
   }
 
-  HaxeLibraryList(@NotNull Module module) {
+  HaxeLibraryList(Module module) {
     this(HaxelibSdkUtils.lookupSdk(module));
   }
 
-  HaxeLibraryList(@NotNull Sdk sdk) {
+  HaxeLibraryList(Sdk sdk) {
     this(sdk, MINIMUM_SIZE);
   }
 
-  HaxeLibraryList(@NotNull Sdk sdk, int sizeHint) {
+  HaxeLibraryList(Sdk sdk, int sizeHint) {
     myOrderedEntries = null;
     mySdk = sdk;
     mySizeHint = sizeHint;
@@ -212,7 +211,6 @@ public class HaxeLibraryList {
    * @param includeSrcRoot Whether library source roots are included (when different from libRoot).
    * @return a HaxeClasspath containing directories that correspond to the libraries in this list.
    */
-  @NotNull
   public HaxeClasspath getLibraryClasspaths(boolean includeLibRoot, boolean includeSrcRoot) {
     if (!hasEntries()) {
       return HaxeClasspath.EMPTY_CLASSPATH;
@@ -262,7 +260,7 @@ public class HaxeLibraryList {
    * @param lambda functional interface for the action to perform.
    * @return what the action returned: true to keep going, or false to stop.
    */
-  public boolean iterate(@NotNull Lambda lambda) {
+  public boolean iterate(Lambda lambda) {
     boolean continu = true;
     if (hasEntries()) {
       synchronized (this) {

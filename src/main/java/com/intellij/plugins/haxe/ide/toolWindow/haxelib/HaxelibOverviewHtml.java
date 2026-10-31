@@ -1,14 +1,12 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.haxelib.HaxelibLibraryInfo;
 import com.intellij.plugins.haxe.haxelib.HaxelibLocalDocs.GitCheckout;
 import java.util.List;
 import java.util.Set;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The Overview tab's HTML: one library's metadata (description,
@@ -23,15 +21,13 @@ final class HaxelibOverviewHtml {
   private HaxelibOverviewHtml() {
   }
 
-  @NotNull
-  static String message(@Nls @NotNull String text) {
+  static String message(String text) {
     return "<html><body><p>" + StringUtil.escapeXmlEntities(text) + "</p></body></html>";
   }
 
   /** The library overview: local state always, server metadata when available. */
-  @NotNull
-  static String render(@NotNull String name,
-                       @NotNull Set<String> installedVersions,
+  static String render(String name,
+                       Set<String> installedVersions,
                        @Nullable String selectedVersion,
                        @Nullable String devPath,
                        @Nullable GitCheckout gitCheckout,
@@ -54,7 +50,7 @@ final class HaxelibOverviewHtml {
     return html.append("</body></html>").toString();
   }
 
-  private static void appendFacts(@NotNull StringBuilder html, @Nullable HaxelibLibraryInfo info) {
+  private static void appendFacts(StringBuilder html, @Nullable HaxelibLibraryInfo info) {
     if (info == null) return;
     html.append("<table>");
     appendFact(html, HaxeBundle.message("haxelib.explorer.latest"), info.latestVersion());
@@ -70,7 +66,7 @@ final class HaxelibOverviewHtml {
     html.append("</table>");
   }
 
-  private static void appendFact(@NotNull StringBuilder html, @Nls String label, @NotNull String value) {
+  private static void appendFact(StringBuilder html, String label, String value) {
     if (value.isEmpty()) return;
     String row = """
       <tr><td>%s</td><td>%s</td></tr>\
@@ -78,8 +74,8 @@ final class HaxelibOverviewHtml {
     html.append(row);
   }
 
-  private static void appendInstalled(@NotNull StringBuilder html,
-                                      @NotNull Set<String> installedVersions,
+  private static void appendInstalled(StringBuilder html,
+                                      Set<String> installedVersions,
                                       @Nullable String selectedVersion,
                                       @Nullable String devPath,
                                       @Nullable GitCheckout gitCheckout) {
@@ -99,7 +95,7 @@ final class HaxelibOverviewHtml {
   }
 
   /** What the dev/git pseudo-versions point at: the dev directory, the git branch/commit. */
-  private static void appendPseudoVersions(@NotNull StringBuilder html,
+  private static void appendPseudoVersions(StringBuilder html,
                                            @Nullable String devPath,
                                            @Nullable GitCheckout gitCheckout) {
     if (devPath == null && gitCheckout == null) return;
@@ -114,7 +110,7 @@ final class HaxelibOverviewHtml {
   }
 
   /** The checkout links to its forge page (commit or branch tree) when the clone's remote is browsable. */
-  private static void appendGitCheckout(@NotNull StringBuilder html, @NotNull GitCheckout checkout) {
+  private static void appendGitCheckout(StringBuilder html, GitCheckout checkout) {
     String webUrl = checkout.webUrl();
     if (webUrl == null) {
       appendFact(html, HaxeBundle.message("haxelib.explorer.git.checkout"), checkout.display());
@@ -128,7 +124,7 @@ final class HaxelibOverviewHtml {
     html.append(checkoutRow);
   }
 
-  private static void appendReleases(@NotNull StringBuilder html, @NotNull List<HaxelibLibraryInfo.Release> releases) {
+  private static void appendReleases(StringBuilder html, List<HaxelibLibraryInfo.Release> releases) {
     if (releases.isEmpty()) return;
     html.append("<h3>").append(HaxeBundle.message("haxelib.explorer.releases")).append("</h3><table>");
     // newest first; haxelib prints oldest first

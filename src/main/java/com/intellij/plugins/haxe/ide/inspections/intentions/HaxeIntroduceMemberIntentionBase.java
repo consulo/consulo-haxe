@@ -3,10 +3,9 @@ package com.intellij.plugins.haxe.ide.inspections.intentions;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.SmartPsiElementPointer;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.SmartPsiElementPointer;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.Arrays;
 import java.util.List;
@@ -22,11 +21,11 @@ abstract class HaxeIntroduceMemberIntentionBase extends HaxeUnresolvedSymbolInte
   protected record InsertInfo(PsiElement element, boolean isAfter) {
   }
 
-  protected final @NotNull SmartPsiElementPointer<HaxeClass> myPsiTargetPointer;
+  protected final SmartPsiElementPointer<HaxeClass> myPsiTargetPointer;
   protected final String expressionText;
   private final String scopeName;
 
-  protected HaxeIntroduceMemberIntentionBase(@NotNull HaxeReferenceExpression expression, @NotNull HaxeClass targetClass) {
+  protected HaxeIntroduceMemberIntentionBase(HaxeReferenceExpression expression, HaxeClass targetClass) {
     super(expression);
     PsiElement[] children = expression.getChildren();
     expressionText = children[children.length - 1].getText();
@@ -47,10 +46,10 @@ abstract class HaxeIntroduceMemberIntentionBase extends HaxeUnresolvedSymbolInte
   }
 
   /** Where among the existing members (in order, never empty) the new one goes. */
-  protected abstract InsertInfo insertPointAmong(@NotNull PsiElement expression, @NotNull List<? extends PsiElement> members);
+  protected abstract InsertInfo insertPointAmong(PsiElement expression, List<? extends PsiElement> members);
 
   /** The insert point: among the target class's fields, else the module's, else the file's start. */
-  protected @NotNull InsertInfo findInsertInfo(@NotNull HaxeReferenceExpression expression, boolean readOnly) {
+  protected InsertInfo findInsertInfo(HaxeReferenceExpression expression, boolean readOnly) {
     HaxeModule myModule = PsiTreeUtil.getStubOrPsiParentOfType(expression, HaxeModule.class);
     HaxeClass myClass = myPsiTargetPointer.getElement();
     if (myClass != null) {
@@ -68,7 +67,7 @@ abstract class HaxeIntroduceMemberIntentionBase extends HaxeUnresolvedSymbolInte
     return new InsertInfo(expression.getContainingFile().getFirstChild(), true);
   }
 
-  private @NotNull InsertInfo findInsertClass(@NotNull PsiElement expression, @NotNull HaxeClass myClass) {
+  private InsertInfo findInsertClass(PsiElement expression, HaxeClass myClass) {
     List<? extends PsiElement> list = Arrays.stream(myClass.getFields()).toList();
     if (!list.isEmpty()) {
       return insertPointAmong(expression, list);

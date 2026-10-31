@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
-import com.intellij.openapi.actionSystem.ActionManager;
+import consulo.ui.ex.action.ActionManager;
 import com.intellij.openapi.actionSystem.ActionUiKind;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.actionSystem.ex.ActionUtil;
-import com.intellij.openapi.actionSystem.impl.SimpleDataContext;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.language.editor.CommonDataKeys;
+import consulo.dataContext.DataContext;
+import consulo.ui.ex.action.util.ActionUtil;
+import consulo.ide.impl.idea.openapi.actionSystem.impl.SimpleDataContext;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibraryDiagramOpener;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Opens the library diagram through the Diagrams plugin's own Show Diagram
@@ -24,7 +23,7 @@ public final class HaxeLibraryDiagramOpenerImpl implements HaxeLibraryDiagramOpe
   private static final String PLACE = "HaxeLibraryDiagram";
 
   @Override
-  public void open(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public void open(Project project, HaxeBuildFile buildFile) {
     AnAction showDiagram = ActionManager.getInstance().getAction(SHOW_DIAGRAM_ACTION_ID);
     if (showDiagram == null) return;
     DataContext context = SimpleDataContext.builder()

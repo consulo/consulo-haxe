@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.ide.inspections.operators;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.codeInspection.options.OptPane;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeIsTypeExpression;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiElementVisitor;
 
 import static com.intellij.codeInspection.options.OptPane.checkbox;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeSurroundFixer;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import java.util.List;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 
@@ -34,17 +33,17 @@ public class HaxeIsTypeExpressionInspection extends HaxeInspection {
   public boolean enforce41Semantics = false;
 
   @Override
-  public @NotNull OptPane getOptionsPane() {
+  public OptPane getOptionsPane() {
     return OptPane.pane(
       checkbox("enforce41Semantics", HaxeBundle.message("haxe.inspections.is.type.expression.inspection.4dot1.compatible.name")));
   }
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     HaxeProblemReporter reporter = HaxeProblemReporter.of(holder, getDefaultLevel().getSeverity());
     return new PsiElementVisitor() {
       @Override
-      public void visitElement(@NotNull PsiElement element) {
+      public void visitElement(PsiElement element) {
         if (AnnotatorUtil.shouldSkip(element)) return;
         if (element instanceof HaxeIsTypeExpression expr) {
           check(expr, reporter, enforce41Semantics);
@@ -54,7 +53,7 @@ public class HaxeIsTypeExpressionInspection extends HaxeInspection {
   }
 
 
-  public static void check(@NotNull HaxeIsTypeExpression expr, @NotNull HaxeProblemReporter reporter,
+  public static void check(HaxeIsTypeExpression expr, HaxeProblemReporter reporter,
                            boolean enforce41Semantics) {
     PsiElement rhsType = getRightHandType(expr);
     if (null != rhsType) {
@@ -137,8 +136,7 @@ public class HaxeIsTypeExpressionInspection extends HaxeInspection {
       .create();
   }
 
-  @NotNull
-  private static HaxeSurroundFixer wrapInnerIsFixer(@NotNull HaxeIsTypeExpression expr) {
+  private static HaxeSurroundFixer wrapInnerIsFixer(HaxeIsTypeExpression expr) {
     PsiElement lhs = expr.getLeftExpression();
     if (lhs instanceof HaxeBinaryExpression) {
       PsiElement lhsrhs = ((HaxeBinaryExpression)lhs).getRightExpression();
@@ -153,24 +151,20 @@ public class HaxeIsTypeExpressionInspection extends HaxeInspection {
     return wrapIsFixer(expr);
   }
 
-  @NotNull
-  private static HaxeSurroundFixer wrapIsFixer(@NotNull HaxeIsTypeExpression expr) {
+  private static HaxeSurroundFixer wrapIsFixer(HaxeIsTypeExpression expr) {
     return HaxeSurroundFixer.withParens(HaxeBundle.message("haxe.quickfix.wrap.is.expression.with.parenthesis"), expr, expr.getTextRange());
   }
 
-  @NotNull
-  private static HaxeSurroundFixer wrapIsFixer(@NotNull PsiElement first, @NotNull PsiElement last) {
+  private static HaxeSurroundFixer wrapIsFixer(PsiElement first, PsiElement last) {
     TextRange range = first.getTextRange().union(last.getTextRange());
     return HaxeSurroundFixer.withParens(HaxeBundle.message("haxe.quickfix.wrap.is.expression.with.parenthesis"), first, range);
   }
 
-  @NotNull
-  private static HaxeSurroundFixer wrapExpressionFixer(@NotNull PsiElement expr) {
+  private static HaxeSurroundFixer wrapExpressionFixer(PsiElement expr) {
     return HaxeSurroundFixer.withParens(HaxeBundle.message("haxe.quickfix.wrap.expression.with.parenthesis"), expr, expr.getTextRange());
   }
 
-  @NotNull
-  private static HaxeSurroundFixer wrapLhsFixer(@NotNull PsiElement expr) {
+  private static HaxeSurroundFixer wrapLhsFixer(PsiElement expr) {
     return HaxeSurroundFixer.withParens(HaxeBundle.message("haxe.quickfix.wrap.left.hand.side.with.parenthesis"), expr,
                                         expr.getTextRange());
   }

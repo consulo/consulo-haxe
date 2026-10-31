@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.lookup.indexed;
 
-import com.intellij.codeInsight.completion.InsertionContext;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
+import consulo.language.editor.completion.lookup.InsertionContext;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.lookup.HaxeCompletionPriorityData;
 import com.intellij.plugins.haxe.ide.lookup.HaxePsiLookupElement;
@@ -14,9 +14,7 @@ import com.intellij.psi.*;
 import lombok.CustomLog;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.Unmodifiable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Set;
@@ -59,7 +57,6 @@ public class HaxeIndexedStaticMemberLookupElement extends LookupElement implemen
 
   }
 
-  @NotNull
   @Override
   public String getLookupString() {
     if (!presentationCalculated) {
@@ -74,7 +71,7 @@ public class HaxeIndexedStaticMemberLookupElement extends LookupElement implemen
   }
 
   @Override
-  public @Unmodifiable Set<String> getAllLookupStrings() {
+  public Set<String> getAllLookupStrings() {
     return Set.of(getLookupString(), memberName);
   }
 
@@ -125,7 +122,6 @@ public class HaxeIndexedStaticMemberLookupElement extends LookupElement implemen
   }
 
 
-  @NotNull
   @Override
   public String deduplicateKey() {
     if (qualifiedInfo != null) {

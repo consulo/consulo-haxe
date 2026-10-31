@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.lang.LanguageParserDefinitions;
-import com.intellij.lang.PsiBuilder;
-import com.intellij.lang.PsiBuilderFactory;
-import com.intellij.lang.PsiParser;
-import com.intellij.lexer.Lexer;
-import com.intellij.openapi.project.Project;
+import consulo.language.parser.PsiBuilder;
+import consulo.language.parser.PsiBuilderFactory;
+import consulo.language.parser.PsiParser;
+import consulo.language.lexer.Lexer;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.tree.IFileElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.ast.IFileElementType;
 
 /**
  * The Haxe file node. Parses with a lexer whose {@code #if} evaluation
@@ -24,7 +23,7 @@ public final class HaxeFileElementType extends IFileElementType {
   }
 
   @Override
-  protected ASTNode doParseContents(@NotNull ASTNode chameleon, @NotNull PsiElement psi) {
+  protected ASTNode doParseContents(ASTNode chameleon, PsiElement psi) {
     Project project = psi.getProject();
     Lexer lexer = HaxeLexer.forFile(project, psi.getContainingFile());
     PsiBuilder builder = PsiBuilderFactory.getInstance()

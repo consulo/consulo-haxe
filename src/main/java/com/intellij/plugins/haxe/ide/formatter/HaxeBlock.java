@@ -19,9 +19,9 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
 import com.intellij.formatting.*;
-import com.intellij.formatting.templateLanguages.BlockWithParent;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.codeStyle.template.BlockWithParent;
+import consulo.language.ast.ASTNode;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes.MetadataRun;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
@@ -29,14 +29,13 @@ import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeCallArgumentFill;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Kind;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.formatter.FormatterUtil;
-import com.intellij.psi.formatter.common.AbstractBlock;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.codeStyle.FormatterUtil;
+import consulo.language.codeStyle.AbstractBlock;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -119,7 +118,7 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
    * therefore trimmed to the branch's content.
    */
   @Override
-  public @NotNull TextRange getTextRange() {
+  public TextRange getTextRange() {
     if (!myLeadingMetadata.isEmpty()) {
       return new TextRange(myLeadingMetadata.getFirst().getStartOffset(), myNode.getTextRange().getEndOffset());
     }
@@ -140,7 +139,7 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
   }
 
   @Override
-  public Spacing getSpacing(Block child1, @NotNull Block child2) {
+  public Spacing getSpacing(Block child1, Block child2) {
     // The pairs inside a metadata span (metadata to metadata, metadata to
     // declaration) belong to the enclosing body and follow its rules.
     HaxeBlock owner = myLeadingMetadata.isEmpty() ? this : (HaxeBlock)myParent;
@@ -300,7 +299,6 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
     return null;
   }
 
-  @NotNull
   @Override
   public ChildAttributes getChildAttributes(final int newIndex) {
     int index = newIndex;

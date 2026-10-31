@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.introduceField;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceHandler;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceOperation;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
@@ -29,12 +29,11 @@ import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeNameKind;
 import com.intellij.plugins.haxe.util.HaxeNameSuggesterUtil;
 import com.intellij.plugins.haxe.util.HaxeSuggestedNames;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiRecursiveElementVisitor;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiRecursiveElementVisitor;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
@@ -49,9 +48,9 @@ public class HaxeIntroduceConstantHandler extends HaxeIntroduceHandler {
   }
 
   @Override
-  protected PsiElement addDeclaration(@NotNull final PsiElement expression,
-                                      @NotNull final PsiElement declaration,
-                                      @NotNull HaxeIntroduceOperation operation) {
+  protected PsiElement addDeclaration(final PsiElement expression,
+                                      final PsiElement declaration,
+                                      HaxeIntroduceOperation operation) {
     return doIntroduceVariable(expression, declaration, operation.getOccurrences(), operation.isReplaceAll());
   }
 

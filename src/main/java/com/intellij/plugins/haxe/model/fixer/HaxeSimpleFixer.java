@@ -1,11 +1,9 @@
 package com.intellij.plugins.haxe.model.fixer;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.language.psi.PsiFile;
 
 abstract public class HaxeSimpleFixer implements IntentionAction {
 
@@ -15,22 +13,18 @@ abstract public class HaxeSimpleFixer implements IntentionAction {
     this.text = text;
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getText() {
     return this.text;
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return "semantic";
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     return true;
   }
 

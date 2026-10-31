@@ -16,14 +16,13 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -35,7 +34,7 @@ public abstract class HaxeImportableModel implements HaxeExposableModel {
 
   private static final RecursionGuard<typedefDeclarationRecursionKey> typeDefRecursionGuard = RecursionManager.createGuard("typeDefRecursionGuard");
 
-  protected HaxeImportableModel(@NotNull PsiElement element) {
+  protected HaxeImportableModel(PsiElement element) {
     this.basePsi = element;
   }
 
@@ -51,7 +50,6 @@ public abstract class HaxeImportableModel implements HaxeExposableModel {
   @Nullable
   public abstract HaxeReferenceExpression getReferenceExpression();
 
-  @NotNull
   public Set<HaxeModel> getExposedMembersInternal() {
     boolean isUsing = this instanceof HaxeUsingModel; // TODO should probably  do thins in a different way
     FullyQualifiedInfo qualifiedInfo = getQualifiedInfo();
@@ -93,7 +91,6 @@ public abstract class HaxeImportableModel implements HaxeExposableModel {
     });
   }
 
-  @NotNull
   @Override
   public List<HaxeModel> getExposedMembers() {
     return getExposedMembersCached(this);
@@ -176,7 +173,6 @@ public abstract class HaxeImportableModel implements HaxeExposableModel {
     return null;
   }
 
-  @NotNull
   @Override
   public PsiElement getBasePsi() {
     return this.basePsi;

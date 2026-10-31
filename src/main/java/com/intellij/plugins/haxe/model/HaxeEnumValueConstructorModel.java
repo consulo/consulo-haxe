@@ -3,8 +3,7 @@ package com.intellij.plugins.haxe.model;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -14,7 +13,7 @@ public class HaxeEnumValueConstructorModel extends HaxeMethodModel implements  H
 
   private final HaxeEnumValueDeclarationConstructor myDeclaration;
 
-  public HaxeEnumValueConstructorModel(@NotNull HaxeEnumValueDeclarationConstructor declaration) {
+  public HaxeEnumValueConstructorModel(HaxeEnumValueDeclarationConstructor declaration) {
     super(declaration);
     myDeclaration = declaration;
   }
@@ -34,7 +33,6 @@ public class HaxeEnumValueConstructorModel extends HaxeMethodModel implements  H
     return false;
   }
 
-  @NotNull
   public HaxeEnumValueDeclarationConstructor getEnumValuePsi() {
     return myDeclaration;
   }
@@ -83,7 +81,7 @@ public class HaxeEnumValueConstructorModel extends HaxeMethodModel implements  H
       if(resolve != null && !resolve.isUnknown()) return resolve;
       return holder;
     }
-    @NotNull ResultHolder[] specifics = resolver.getSpecifics();
+    ResultHolder[] specifics = resolver.getSpecifics();
     if (specifics.length> 0) {
       // drop one level of resolver as we need the resolver for the constructor argument not the result of enumValues
       SpecificHaxeClassReference classType = specifics[0].getClassType();

@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +18,7 @@ public final class HaxeBuildOwnership {
   }
 
   /** Length of the longest directory containing the path ({@code pathAsPrefix} ends in a slash), or -1 when none does. */
-  public static int specificity(@NotNull List<String> sourceDirectories, @NotNull String pathAsPrefix) {
+  public static int specificity(List<String> sourceDirectories, String pathAsPrefix) {
     int longest = -1;
     for (String directory : sourceDirectories) {
       if (pathAsPrefix.startsWith(directory + "/")) longest = Math.max(longest, directory.length());
@@ -28,10 +27,9 @@ public final class HaxeBuildOwnership {
   }
 
   /** The candidates whose directories contain the path, tied for the longest one, in candidate order; empty when none contains it. */
-  @NotNull
-  public static <T> List<T> closest(@NotNull String path,
-                                    @NotNull List<T> candidates,
-                                    @NotNull Function<T, List<String>> directoriesOf) {
+  public static <T> List<T> closest(String path,
+                                    List<T> candidates,
+                                    Function<T, List<String>> directoriesOf) {
     String pathAsPrefix = path + "/";
     int best = -1;
     List<T> closest = new ArrayList<>();

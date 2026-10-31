@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.execution.console;
 
-import com.intellij.execution.filters.CompositeFilter;
+import consulo.execution.ui.console.CompositeFilter;
 import com.intellij.execution.filters.ExceptionFilterFactory;
 import com.intellij.execution.filters.Filter;
-import com.intellij.openapi.project.Project;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
+import consulo.project.Project;
+import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.List;
 import java.util.Objects;
@@ -14,12 +13,12 @@ import java.util.Objects;
 public final class HaxeExceptionFilterFactory implements ExceptionFilterFactory {
 
   @Override
-  public @NotNull Filter create(@NotNull GlobalSearchScope searchScope) {
+  public Filter create(GlobalSearchScope searchScope) {
     return create(Objects.requireNonNull(searchScope.getProject()), searchScope);
   }
 
   @Override
-  public @NotNull Filter create(@NotNull Project project, @NotNull GlobalSearchScope searchScope) {
+  public Filter create(Project project, GlobalSearchScope searchScope) {
     List<Filter> filters = List.of(
       new HaxeStackTraceFilter(project, searchScope),
       new HaxeUtestFailureFilter(project, searchScope));

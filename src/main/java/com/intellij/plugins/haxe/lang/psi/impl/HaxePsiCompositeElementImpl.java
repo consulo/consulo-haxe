@@ -19,9 +19,9 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.language.impl.psi.ASTWrapperPsiElement;
+import consulo.language.ast.ASTNode;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.helper.HaxeProcessDeclarationsHelper;
 import com.intellij.plugins.haxe.metadata.HaxeMetadataList;
@@ -29,17 +29,15 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataListOwner;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiModifier;
-import com.intellij.psi.ResolveState;
-import com.intellij.psi.impl.source.tree.CompositeElement;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiUtilCore;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.resolve.ResolveState;
+import consulo.language.impl.ast.CompositeElement;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.PsiUtilCore;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -57,7 +55,7 @@ import java.util.*;
 public class HaxePsiCompositeElementImpl extends ASTWrapperPsiElement implements HaxePsiCompositeElement, HaxeModifierListOwner,
                                                                                  HaxeMetadataListOwner {
 
-  public HaxePsiCompositeElementImpl(@NotNull ASTNode node) {
+  public HaxePsiCompositeElementImpl(ASTNode node) {
     super(node);
   }
 
@@ -102,10 +100,10 @@ public class HaxePsiCompositeElementImpl extends ASTWrapperPsiElement implements
   }
 
   @Override
-  public boolean processDeclarations(@NotNull PsiScopeProcessor processor,
-                                     @NotNull ResolveState state,
+  public boolean processDeclarations(PsiScopeProcessor processor,
+                                     ResolveState state,
                                      PsiElement lastParent,
-                                     @NotNull PsiElement place) {
+                                     PsiElement place) {
 
     return HaxeProcessDeclarationsHelper.processDeclarations(this, processor, state,lastParent,place);
   }
@@ -114,7 +112,7 @@ public class HaxePsiCompositeElementImpl extends ASTWrapperPsiElement implements
   // HaxeModifierListOwner implementations
 
   @Override
-  public boolean hasModifierProperty(@PsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  public boolean hasModifierProperty(@PsiModifier.ModifierConstant String name) {
     HaxeModifierList list = getModifierList();
     return null == list ? false : list.hasModifierProperty(name);
   }
@@ -139,7 +137,7 @@ public class HaxePsiCompositeElementImpl extends ASTWrapperPsiElement implements
   }
 
   @Override
-  public PsiElement @NotNull [] getChildren() {
+  public PsiElement [] getChildren() {
     PsiElement psiChild = getFirstChild();
     if (psiChild == null) return PsiElement.EMPTY_ARRAY;
 

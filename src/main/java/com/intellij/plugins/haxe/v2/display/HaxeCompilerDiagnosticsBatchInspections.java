@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInspection.LocalInspectionTool;
+import consulo.language.editor.inspection.LocalInspectionTool;
 import com.intellij.codeInspection.ex.ExternalAnnotatorBatchInspection;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The batch inspections paired with the compiler-diagnostics external
@@ -24,21 +23,21 @@ public final class HaxeCompilerDiagnosticsBatchInspections {
 
   public static class Errors extends LocalInspectionTool implements ExternalAnnotatorBatchInspection {
     @Override
-    public @NotNull String getShortName() {
+    public String getShortName() {
       return ERRORS_SHORT_NAME;
     }
   }
 
   public static class UnusedImport extends LocalInspectionTool implements ExternalAnnotatorBatchInspection {
     @Override
-    public @NotNull String getShortName() {
+    public String getShortName() {
       return UNUSED_IMPORT_SHORT_NAME;
     }
   }
 
   public static class RemovableCode extends LocalInspectionTool implements ExternalAnnotatorBatchInspection {
     @Override
-    public @NotNull String getShortName() {
+    public String getShortName() {
       return REMOVABLE_CODE_SHORT_NAME;
     }
   }

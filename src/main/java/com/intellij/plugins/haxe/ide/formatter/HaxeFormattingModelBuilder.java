@@ -17,14 +17,13 @@
  */
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.formatting.Block;
-import com.intellij.formatting.FormattingContext;
-import com.intellij.formatting.FormattingModel;
-import com.intellij.formatting.FormattingModelBuilder;
-import com.intellij.formatting.FormattingModelProvider;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.codeStyle.Block;
+import consulo.language.codeStyle.FormattingContext;
+import consulo.language.codeStyle.FormattingModel;
+import consulo.language.codeStyle.FormattingModelBuilder;
+import consulo.language.codeStyle.FormattingModelProvider;
+import consulo.language.psi.PsiElement;
+import consulo.language.codeStyle.CodeStyleSettings;
 
 /**
  * @author fedor.korotkov
@@ -32,7 +31,7 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeFormattingModelBuilder implements FormattingModelBuilder {
 
   @Override
-  public @NotNull FormattingModel createModel(@NotNull FormattingContext formattingContext) {
+  public FormattingModel createModel(FormattingContext formattingContext) {
     PsiElement element = formattingContext.getPsiElement();
     CodeStyleSettings settings = formattingContext.getCodeStyleSettings();
     Block rootBlock = new HaxeBlock(element.getNode(), null, null, settings);

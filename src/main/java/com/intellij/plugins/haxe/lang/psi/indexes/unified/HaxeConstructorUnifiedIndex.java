@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeMemberLookupData;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
@@ -11,10 +11,9 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeConstr
 import com.intellij.plugins.haxe.lang.psi.stubs.index.specialized.HaxeConstructorStubIndex;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,7 +23,7 @@ import java.util.List;
 public class HaxeConstructorUnifiedIndex {
 
 
-    public static List<HaxeMethod> getConstructors(@NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static List<HaxeMethod> getConstructors(Project project, @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
 
         GlobalSearchScope searchScope = scope != null ? scope : GlobalSearchScope.allScope(project);
@@ -65,7 +64,7 @@ public class HaxeConstructorUnifiedIndex {
         return result;
     }
 
-    public static @Nullable HaxeMemberModel resolveModel(@NotNull FullyQualifiedInfo qualifiedInfo, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static @Nullable HaxeMemberModel resolveModel(FullyQualifiedInfo qualifiedInfo, Project project, @Nullable GlobalSearchScope scope) {
         PsiManager instance = PsiManager.getInstance(project);
 
         String qualifiedName = qualifiedInfo.getQualifiedName(false);

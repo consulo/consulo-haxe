@@ -17,26 +17,25 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.call;
 
-import com.intellij.ide.hierarchy.HierarchyNodeDescriptor;
-import com.intellij.ide.hierarchy.HierarchyTreeStructure;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyTreeStructure;
 import com.intellij.ide.hierarchy.call.CallHierarchyNodeDescriptor;
 import com.intellij.ide.hierarchy.call.CallReferenceProcessor;
-import com.intellij.ide.util.treeView.NodeDescriptor;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.ui.ex.tree.NodeDescriptor;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.openapi.progress.*;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyTimeoutHandler;
 import com.intellij.psi.*;
-import com.intellij.psi.search.SearchScope;
+import consulo.content.scope.SearchScope;
 import com.intellij.psi.search.searches.MethodReferencesSearch;
-import com.intellij.util.ArrayUtil;
-import com.intellij.util.Processor;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.util.collection.ArrayUtil;
+import consulo.application.util.function.Processor;
+import consulo.util.collection.ContainerUtil;
 
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 import java.util.HashMap;
@@ -59,12 +58,12 @@ public class HaxeCallerMethodsTreeStructure extends HierarchyTreeStructure {
   /**
    * Should be called in read action
    */
-  public HaxeCallerMethodsTreeStructure(@NotNull Project project, @NotNull PsiMethod method, final String scopeType) {
+  public HaxeCallerMethodsTreeStructure(Project project, PsiMethod method, final String scopeType) {
     super(project, new CallHierarchyNodeDescriptor(project, null, method, true, false));
     myScopeType = scopeType;
   }
 
-  private String getSearchTargetName(@NotNull final HierarchyNodeDescriptor descriptor) {
+  private String getSearchTargetName(final HierarchyNodeDescriptor descriptor) {
     final PsiMember enclosingElement = ((CallHierarchyNodeDescriptor)descriptor).getEnclosingElement();
     HierarchyNodeDescriptor nodeDescriptor = getBaseDescriptor();
     if (!(enclosingElement instanceof PsiMethod) || nodeDescriptor == null) {
@@ -75,9 +74,8 @@ public class HaxeCallerMethodsTreeStructure extends HierarchyTreeStructure {
   }
 
 
-  @NotNull
   @Override
-  protected final Object[] buildChildren(@NotNull final HierarchyNodeDescriptor descriptor) {
+  protected final Object[] buildChildren(final HierarchyNodeDescriptor descriptor) {
     if (false) {
 
       // XXX: (ebishton)
@@ -98,7 +96,7 @@ public class HaxeCallerMethodsTreeStructure extends HierarchyTreeStructure {
           String title = HaxeBundle.message("haxe.hierarchy.searching.for.callers", getSearchTargetName(descriptor));
           ProgressManager.getInstance().run(new Task.Backgroundable(myProject, title, false) {
               @Override
-              public void run(@NotNull ProgressIndicator indicator) {
+              public void run(ProgressIndicator indicator) {
                 children.addAll(Arrays.asList(buildChildrenInternal(descriptor)));
               }
             });
@@ -116,8 +114,7 @@ public class HaxeCallerMethodsTreeStructure extends HierarchyTreeStructure {
   }
 
 
-  @NotNull
-  protected final Object[] buildChildrenInternal(@NotNull final HierarchyNodeDescriptor descriptor) {
+  protected final Object[] buildChildrenInternal(final HierarchyNodeDescriptor descriptor) {
     final HaxeHierarchyTimeoutHandler timeoutHandler = new HaxeHierarchyTimeoutHandler();
     // final HaxeDebugTimeLog timeLog = HaxeDebugTimeLog.startNew("buildChildren", HaxeDebugTimeLog.Since.StartAndPrevious);
 

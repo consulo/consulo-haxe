@@ -15,8 +15,7 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.security.InvalidParameterException;
 import java.util.HashMap;
@@ -40,34 +39,30 @@ public class HaxeLibraryInfo {
   public String versionString;
 
 
-  HaxeLibraryInfo(@NotNull String name, @NotNull String version, @Nullable String relativeClasspath) {
+  HaxeLibraryInfo(String name, String version, @Nullable String relativeClasspath) {
     this(name, HaxelibSemVer.create(version), null != relativeClasspath ? relativeClasspath : ".");
     if (semver == HaxelibSemVer.ZERO_VERSION) {
       versionString = version;
     }
   }
 
-  HaxeLibraryInfo(@NotNull String name, @NotNull HaxelibSemVer semver, @NotNull String relativeClasspath) {
+  HaxeLibraryInfo(String name, HaxelibSemVer semver, String relativeClasspath) {
     this.name = name;
     this.semver = semver;
     this.relativeClasspath = relativeClasspath;
   }
 
-  @NotNull
   public String getClasspath() {
     return relativeClasspath;
   }
 
-  @NotNull
   public String getName() {
     return name;
   }
 
-  @NotNull
   public HaxelibSemVer getVersion() {
     return semver;
   }
-  @NotNull
   public String  getVersionString() {
     return versionString != null ? versionString : semver.toString();
   }

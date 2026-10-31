@@ -19,7 +19,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFieldStub;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
@@ -30,14 +30,12 @@ import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.*;
 import com.intellij.psi.javadoc.PsiDocComment;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.OPTIONAL;
@@ -77,7 +75,6 @@ public abstract class HaxePsiFieldImpl extends HaxeStubBasedNamedComponent<HaxeF
 
   @Override
   @Nullable
-  @NonNls
   public String getName() {
     String name = super.getName();
     if (null == name) {
@@ -91,7 +88,7 @@ public abstract class HaxePsiFieldImpl extends HaxeStubBasedNamedComponent<HaxeF
   }
 
   @Override
-  public PsiElement setName(@NonNls @NotNull String name) throws IncorrectOperationException {
+  public PsiElement setName(String name) throws IncorrectOperationException {
     final HaxeComponentName componentName = getComponentName();
     if (componentName != null) {
       componentName.setName(name);
@@ -172,7 +169,6 @@ public abstract class HaxePsiFieldImpl extends HaxeStubBasedNamedComponent<HaxeF
     return PsiTreeUtil.getStubOrPsiParentOfType(this, HaxeClass.class);
   }
 
-  @NotNull
   @Override
   public PsiType getType() {
     PsiType psiType = null;
@@ -236,7 +232,6 @@ public abstract class HaxePsiFieldImpl extends HaxeStubBasedNamedComponent<HaxeF
     return null;
   }
 
-  @NotNull
   @Override
   public HaxeModifierList getModifierList() {
 
@@ -249,7 +244,7 @@ public abstract class HaxePsiFieldImpl extends HaxeStubBasedNamedComponent<HaxeF
   }
 
   @Override
-  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant String name) {
     return this.getModifierList().hasModifierProperty(name);
   }
 

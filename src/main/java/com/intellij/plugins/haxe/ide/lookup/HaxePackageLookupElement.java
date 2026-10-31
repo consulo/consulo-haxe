@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.completion.PrioritizedLookupElement;
-import com.intellij.codeInsight.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
+import consulo.language.editor.completion.lookup.LookupElement;
 import com.intellij.codeInsight.lookup.PackageLookupItem;
 import com.intellij.psi.PsiPackage;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -16,7 +15,6 @@ public class HaxePackageLookupElement extends PackageLookupItem implements HaxeL
   @Getter private final HaxeCompletionPriorityData priority = new HaxeCompletionPriorityData();
   private final PsiPackage aPackage;
 
-  @NotNull
   public static Collection<HaxePackageLookupElement>  convert(PsiPackage[] packages) {
     final List<HaxePackageLookupElement> result = new ArrayList<>();
     for (PsiPackage aPackage : packages) {
@@ -31,7 +29,6 @@ public class HaxePackageLookupElement extends PackageLookupItem implements HaxeL
     this.aPackage = aPackage;
   }
 
-  @NotNull
   @Override
   public Object getObject() {
     return aPackage;

@@ -18,23 +18,21 @@
  */
 package com.intellij.plugins.haxe.ide.inspections;
 
-import com.intellij.codeInspection.InspectionManager;
-import com.intellij.codeInspection.LocalInspectionTool;
-import com.intellij.codeInspection.ProblemDescriptor;
-import com.intellij.codeInspection.ProblemHighlightType;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.inspection.scheme.InspectionManager;
+import consulo.language.editor.inspection.LocalInspectionTool;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.inspection.ProblemHighlightType;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeAnnotatingVisitor;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.PsiIdentifier;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,13 +41,10 @@ import java.util.List;
  * Created by Usievaład Čorny on 04.04.2016.
  **/
 public class HaxeDeprecatedInspection extends LocalInspectionTool {
-  @NotNull
   public String getGroupDisplayName() {
     return HaxeBundle.message("inspections.group.name");
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getDisplayName() {
     return HaxeBundle.message("haxe.inspection.deprecated.symbol");
@@ -60,7 +55,6 @@ public class HaxeDeprecatedInspection extends LocalInspectionTool {
     return true;
   }
 
-  @NotNull
   @Override
   public String getShortName() {
     return "HaxeDeprecatedSymbol";
@@ -68,7 +62,7 @@ public class HaxeDeprecatedInspection extends LocalInspectionTool {
 
   @Nullable
   @Override
-  public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull final InspectionManager manager, final boolean isOnTheFly) {
+  public ProblemDescriptor[] checkFile(PsiFile file, final InspectionManager manager, final boolean isOnTheFly) {
     if (!(file instanceof HaxeFile)) return null;
     final List<ProblemDescriptor> result = new ArrayList<ProblemDescriptor>();
     new HaxeAnnotatingVisitor() {

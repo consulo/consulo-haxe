@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.execution.util.ExecUtil;
-import com.intellij.openapi.project.Project;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.ProcessOutput;
+import consulo.ide.impl.idea.execution.util.ExecUtil;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.display.client.HaxeVersionProbe;
 import com.intellij.plugins.haxe.display.protocol.InitializeResult.SemVer;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -31,8 +30,7 @@ public final class HaxeServerGenerations {
   }
 
   /** The SDK's generation; a haxe of unknown version is asked. Background threads only: asking runs haxe. */
-  @NotNull
-  public static HaxeServerGeneration of(@NotNull Project project, @Nullable String sdkName) {
+  public static HaxeServerGeneration of(Project project, @Nullable String sdkName) {
     HaxeServerGeneration fromSdk = fromSdk(project, sdkName);
     if (fromSdk != null) return fromSdk;
     String executablePath = HaxeToolPathResolver.resolveHaxeExecutable(project, sdkName);
@@ -40,8 +38,7 @@ public final class HaxeServerGenerations {
   }
 
   /** The SDK's generation as far as it is known without running haxe; haxe 4 while nobody asked. Safe under the read lock. */
-  @NotNull
-  public static HaxeServerGeneration known(@NotNull Project project, @Nullable String sdkName) {
+  public static HaxeServerGeneration known(Project project, @Nullable String sdkName) {
     HaxeServerGeneration fromSdk = fromSdk(project, sdkName);
     if (fromSdk != null) return fromSdk;
     String executablePath = HaxeToolPathResolver.resolveHaxeExecutable(project, sdkName);
@@ -49,14 +46,13 @@ public final class HaxeServerGenerations {
   }
 
   @Nullable
-  private static HaxeServerGeneration fromSdk(@NotNull Project project, @Nullable String sdkName) {
+  private static HaxeServerGeneration fromSdk(Project project, @Nullable String sdkName) {
     HaxeLanguageLevel level = HaxeLanguageLevelUtil.fromSdkName(project, sdkName);
     return level == null ? null : HaxeServerGeneration.of(level);
   }
 
   /** The generation the executable's {@code -version} answer names; haxe 3 prints it on stderr, newer ones on stdout. */
-  @NotNull
-  private static HaxeServerGeneration ask(@NotNull String executablePath) {
+  private static HaxeServerGeneration ask(String executablePath) {
     try {
       ProcessOutput output = ExecUtil.execAndGetOutput(new GeneralCommandLine(executablePath, "-version"));
       SemVer version = HaxeVersionProbe.parse(output.getStdout() + "\n" + output.getStderr());

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.psi.tree.IElementType;
+import consulo.language.ast.IElementType;
 
 /**
  * Tokens inside a lazily parsed doc comment ({@link HaxeDocLexer}). Line-leading

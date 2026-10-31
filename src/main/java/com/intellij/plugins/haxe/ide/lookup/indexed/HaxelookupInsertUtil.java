@@ -1,24 +1,23 @@
 package com.intellij.plugins.haxe.ide.lookup.indexed;
 
-import com.intellij.codeInsight.CodeInsightSettings;
-import com.intellij.codeInsight.TailType;
+import consulo.language.editor.CodeInsightSettings;
+import consulo.language.editor.completion.lookup.TailType;
 import com.intellij.codeInsight.TailTypes;
-import com.intellij.codeInsight.completion.InsertionContext;
-import com.intellij.codeInsight.completion.util.CompletionStyleUtil;
-import com.intellij.codeInsight.completion.util.ParenthesesInsertHandler;
-import com.intellij.codeInsight.lookup.Lookup;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupItem;
-import com.intellij.openapi.editor.Editor;
+import consulo.language.editor.completion.lookup.InsertionContext;
+import consulo.language.editor.completion.CompletionStyleUtil;
+import consulo.language.editor.completion.lookup.ParenthesesInsertHandler;
+import consulo.language.editor.completion.lookup.Lookup;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupItem;
+import consulo.codeEditor.Editor;
 import com.intellij.psi.*;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.psi.util.PsiUtilCore;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiUtilCore;
 
 public class HaxelookupInsertUtil {
-   public  static PsiElement insertParentheses(@NotNull InsertionContext context,
-                                        @NotNull LookupElement item,
+   public  static PsiElement insertParentheses(InsertionContext context,
+                                        LookupElement item,
                                         boolean hasParams,
                                         boolean forceClosingParenthesis) {
         Editor editor = context.getEditor();
@@ -57,7 +56,7 @@ public class HaxelookupInsertUtil {
                 }
 
                 @Override
-                protected PsiElement findExistingLeftParenthesis(@NotNull InsertionContext context) {
+                protected PsiElement findExistingLeftParenthesis(InsertionContext context) {
                     PsiElement token = super.findExistingLeftParenthesis(context);
                     return isPartOfLambda(token) ? null : token;
                 }

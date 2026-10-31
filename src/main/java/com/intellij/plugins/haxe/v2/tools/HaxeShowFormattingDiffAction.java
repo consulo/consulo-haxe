@@ -1,26 +1,25 @@
 package com.intellij.plugins.haxe.v2.tools;
 
-import com.intellij.diff.DiffContentFactory;
-import com.intellij.diff.DiffManager;
+import consulo.diff.DiffContentFactory;
+import consulo.diff.DiffManager;
 import com.intellij.diff.contents.DocumentContent;
-import com.intellij.diff.requests.SimpleDiffRequest;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.CapturingProcessHandler;
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.Task;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.diff.request.SimpleDiffRequest;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.CapturingProcessHandler;
+import consulo.process.local.ProcessOutput;
+import consulo.ui.NotificationType;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.application.ApplicationManager;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.Task;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -44,19 +43,17 @@ public final class HaxeShowFormattingDiffAction extends HaxeFileToolAction {
   private static final int EXIT_DISABLED = 1;
 
   @Override
-  @NotNull
   String configName() {
     return HaxeToolConfigs.FORMATTER_CONFIG_NAME;
   }
 
   @Override
-  @NotNull
   String toolHaxelib() {
     return HaxeToolConfigs.FORMATTER_HAXELIB;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     VirtualFile file = haxeFile(e);
     VirtualFile configDirectory = configDirectory(e);
@@ -72,15 +69,15 @@ public final class HaxeShowFormattingDiffAction extends HaxeFileToolAction {
     String title = HaxeBundle.message("haxe.tools.format.diff.progress", file.getName());
     new Task.Backgroundable(project, title, true) {
       @Override
-      public void run(@NotNull ProgressIndicator indicator) {
+      public void run(ProgressIndicator indicator) {
         formatAndShow(project, containerId, file, document, before, haxelib, configDirectory.getPath());
       }
     }.queue();
   }
 
-  private static void formatAndShow(@NotNull Project project, @NotNull String containerId, @NotNull VirtualFile file,
-                                    @NotNull Document document, @NotNull String before, @NotNull String haxelib,
-                                    @NotNull String workDirectory) {
+  private static void formatAndShow(Project project, String containerId, VirtualFile file,
+                                    Document document, String before, String haxelib,
+                                    String workDirectory) {
     List<String> command =
       HaxeToolConfigs.toolCommand(haxelib, HaxeToolConfigs.FORMATTER_HAXELIB, List.of("--stdin"), List.of(file.getPath()));
     GeneralCommandLine commandLine = HaxeToolCommandLines.captured(project, containerId, command, workDirectory);
@@ -130,7 +127,7 @@ public final class HaxeShowFormattingDiffAction extends HaxeFileToolAction {
   }
 
   /** The pipe fills ahead of the pump; a writer thread keeps large buffers from deadlocking it. */
-  private static void feedStdin(@NotNull OutputStream processInput, @NotNull String content) {
+  private static void feedStdin(OutputStream processInput, String content) {
     ApplicationManager.getApplication().executeOnPooledThread(() -> {
       try (processInput) {
         processInput.write(content.getBytes(StandardCharsets.UTF_8));
@@ -141,12 +138,11 @@ public final class HaxeShowFormattingDiffAction extends HaxeFileToolAction {
     });
   }
 
-  private static void notifyFailure(@NotNull Project project, @NotNull VirtualFile file, @NotNull String message) {
+  private static void notifyFailure(Project project, VirtualFile file, String message) {
     HaxeCommandNotifications.notify(project, diffTitle(file), message, NotificationType.ERROR);
   }
 
-  @NotNull
-  private static String diffTitle(@NotNull VirtualFile file) {
+  private static String diffTitle(VirtualFile file) {
     return HaxeBundle.message("haxe.tools.format.diff.title", file.getName());
   }
 }

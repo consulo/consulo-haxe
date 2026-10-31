@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
 import com.intellij.openapi.util.io.OSAgnosticPathUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -37,8 +36,7 @@ public final class HaxeBuildFileIncludes {
   }
 
   /** Absolute paths of the EXISTING configuration files the build file imports, recursively; cycles are cut. */
-  @NotNull
-  public static Set<String> configurationIncludes(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public static Set<String> configurationIncludes(Project project, HaxeBuildFile buildFile) {
     return HaxeReadActions.compute(() -> {
       Set<String> includes = new LinkedHashSet<>();
       ProjectFileIndex fileIndex = ProjectFileIndex.getInstance(project);
@@ -51,10 +49,10 @@ public final class HaxeBuildFileIncludes {
     });
   }
 
-  private static void collectHxmlIncludes(@NotNull Project project,
-                                          @NotNull VirtualFile hxml,
-                                          @NotNull ProjectFileIndex fileIndex,
-                                          @NotNull Set<String> includes) {
+  private static void collectHxmlIncludes(Project project,
+                                          VirtualFile hxml,
+                                          ProjectFileIndex fileIndex,
+                                          Set<String> includes) {
     String content = HaxeBuildFileInspector.loadText(hxml);
     VirtualFile workDirectory = HaxeBuildWorkDirectories.anchor(project, hxml);
     if (content == null || workDirectory == null) return;
@@ -66,12 +64,12 @@ public final class HaxeBuildFileIncludes {
    * it records every reference that resolves under a content root. Files
    * outside are still read, so the references THEY hold are followed.
    */
-  private record HxmlIncludeCollector(@NotNull VirtualFile workDirectory,
-                                      @NotNull ProjectFileIndex fileIndex,
-                                      @NotNull Set<String> includes) implements HxmlFileParser.IncludeReader {
+  private record HxmlIncludeCollector(VirtualFile workDirectory,
+                                      ProjectFileIndex fileIndex,
+                                      Set<String> includes) implements HxmlFileParser.IncludeReader {
 
     @Override
-    public @Nullable String read(@NotNull String reference) {
+    public @Nullable String read(String reference) {
       VirtualFile included = workDirectory.findFileByRelativePath(reference);
       if (included == null || included.isDirectory()) return null;
       if (fileIndex.isInContent(included)) {
@@ -81,10 +79,10 @@ public final class HaxeBuildFileIncludes {
     }
   }
 
-  private static void collectXmlIncludes(@NotNull VirtualFile projectFile,
-                                         @NotNull ProjectFileIndex fileIndex,
-                                         @NotNull Set<String> visited,
-                                         @NotNull Set<String> includes) {
+  private static void collectXmlIncludes(VirtualFile projectFile,
+                                         ProjectFileIndex fileIndex,
+                                         Set<String> visited,
+                                         Set<String> includes) {
     visited.add(projectFile.getPath());
     String content = HaxeBuildFileInspector.loadText(projectFile);
     VirtualFile folder = projectFile.getParent();
@@ -108,7 +106,7 @@ public final class HaxeBuildFileIncludes {
    * exists.
    */
   @Nullable
-  public static VirtualFile includeFile(@NotNull VirtualFile folder, @NotNull String path) {
+  public static VirtualFile includeFile(VirtualFile folder, String path) {
     VirtualFile target = fileOrFolder(folder, path);
     if (target == null || !target.isDirectory()) return target;
     for (String name : ProjectXmlVocabulary.FOLDER_INCLUDE_FILE_NAMES) {
@@ -120,7 +118,7 @@ public final class HaxeBuildFileIncludes {
 
   /** The file or folder a project-file path names, resolved against the including file's {@code folder}; null when nothing exists or the path is unusable. */
   @Nullable
-  public static VirtualFile fileOrFolder(@NotNull VirtualFile folder, @NotNull String path) {
+  public static VirtualFile fileOrFolder(VirtualFile folder, String path) {
     if (HaxeExternalPaths.pathOf(path) == null) return null;
     return OSAgnosticPathUtil.isAbsolute(path)
            ? folder.getFileSystem().findFileByPath(path)

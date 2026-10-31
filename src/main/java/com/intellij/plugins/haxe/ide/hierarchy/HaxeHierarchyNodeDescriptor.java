@@ -17,22 +17,21 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy;
 
-import com.intellij.ide.hierarchy.HierarchyNodeDescriptor;
-import com.intellij.ide.util.treeView.NodeDescriptor;
-import com.intellij.openapi.project.Project;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.ui.ex.tree.NodeDescriptor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by ebishton on 1/25/16.
  */
 public class HaxeHierarchyNodeDescriptor extends HierarchyNodeDescriptor {
 
-  public HaxeHierarchyNodeDescriptor(@NotNull Project project,
+  public HaxeHierarchyNodeDescriptor(Project project,
                                      NodeDescriptor parentDescriptor,
-                                     @NotNull PsiElement element, boolean isBase) {
+                                     PsiElement element, boolean isBase) {
     super(project, parentDescriptor, element, isBase);
   }
 

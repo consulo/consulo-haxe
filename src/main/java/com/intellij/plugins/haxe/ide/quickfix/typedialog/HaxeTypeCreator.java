@@ -1,20 +1,17 @@
 package com.intellij.plugins.haxe.ide.quickfix.typedialog;
 
-import com.intellij.openapi.command.CommandProcessor;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.NlsContexts;
-import com.intellij.openapi.util.Pair;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.undoRedo.CommandProcessor;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.util.lang.Pair;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.*;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +25,7 @@ public class HaxeTypeCreator {
             "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T");
 
     @Nullable
-    PsiElement createType(@NotNull Module module, @NonNls @NotNull String qname, @NonNls @NotNull String type, HaxeFile appendToFile, int genericsCount) {
+    PsiElement createType(Module module, String qname, String type, HaxeFile appendToFile, int genericsCount) {
         Project myProject = module.getProject();
         Pair<String, String> splitQName = HaxeResolveUtil.splitQName(qname);
         String packageName = splitQName.first;
@@ -79,7 +76,7 @@ public class HaxeTypeCreator {
         return "<" + String.join(",", name) + ">";
     }
 
-    private PsiElement appendType(String typeName, String generics, @NonNls @NotNull String type, HaxeFile appendToFile) {
+    private PsiElement appendType(String typeName, String generics, String type, HaxeFile appendToFile) {
         Project project = appendToFile.getProject();
         PsiElement element = createTypePsi(project, typeName + generics, type);
         if (element == null) return null;
@@ -87,7 +84,7 @@ public class HaxeTypeCreator {
         return appendToFile.addAfter(element, newLine);
     }
 
-    private PsiElement createTypePsi(@NotNull Project project, String typeName, @NonNls @NotNull String type) {
+    private PsiElement createTypePsi(Project project, String typeName, String type) {
         return switch (type) {
             case CLASS_TEMPLATE -> HaxeElementGenerator.createClass(project, typeName);
             case INTERFACE_TEMPLATE -> HaxeElementGenerator.createInterface(project, typeName);
@@ -98,9 +95,7 @@ public class HaxeTypeCreator {
     }
 
 
-    @NotNull
-    @NlsContexts.Command
-    String getActionName(@NonNls @NotNull String name, @NonNls @NotNull String templateName) {
+    String getActionName(String name, String templateName) {
         String typeName = HaxeResolveUtil.splitQName(name).second;
         return "create " + typeName;
     }

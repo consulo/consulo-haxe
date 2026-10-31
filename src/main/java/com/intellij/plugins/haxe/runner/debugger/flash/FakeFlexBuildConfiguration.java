@@ -21,10 +21,9 @@ import com.intellij.flex.model.bc.BuildConfigurationNature;
 import com.intellij.flex.model.bc.OutputType;
 import com.intellij.flex.model.bc.TargetPlatform;
 import com.intellij.lang.javascript.flex.projectStructure.model.*;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.content.bundle.Sdk;
 
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.util.Collection;
@@ -48,7 +47,6 @@ public class FakeFlexBuildConfiguration implements FlexBuildConfiguration {
     return sdk;
   }
 
-  @NotNull
   @Override
   public TargetPlatform getTargetPlatform() {
     return TargetPlatform.Web;
@@ -64,7 +62,6 @@ public class FakeFlexBuildConfiguration implements FlexBuildConfiguration {
     return url;
   }
 
-  @NotNull
   @Override
   public String getName() {
     return null;
@@ -75,49 +72,41 @@ public class FakeFlexBuildConfiguration implements FlexBuildConfiguration {
     return false;
   }
 
-  @NotNull
   @Override
   public OutputType getOutputType() {
     return null;
   }
 
-  @NotNull
   @Override
   public String getOptimizeFor() {
     return null;
   }
 
-  @NotNull
   @Override
   public String getMainClass() {
     return null;
   }
 
-  @NotNull
   @Override
   public String getOutputFileName() {
     return null;
   }
 
-  @NotNull
   @Override
   public String getOutputFolder() {
     return null;
   }
 
-  @NotNull
   @Override
   public String getWrapperTemplatePath() {
     return null;
   }
 
-  @NotNull
   @Override
   public Collection<RLMInfo> getRLMs() {
     return null;
   }
 
-  @NotNull
   @Override
   public Collection<String> getCssFilesToCompile() {
     return null;
@@ -128,32 +117,27 @@ public class FakeFlexBuildConfiguration implements FlexBuildConfiguration {
     return false;
   }
 
-  @NotNull
   @Override
   public Dependencies getDependencies() {
     log.info("FakeFlexBuildConfiguration::getDependencies");
     return new FakeFlexDependencies();
   }
 
-  @NotNull
   @Override
   public CompilerOptions getCompilerOptions() {
     return null;
   }
 
-  @NotNull
   @Override
   public AirDesktopPackagingOptions getAirDesktopPackagingOptions() {
     return null;
   }
 
-  @NotNull
   @Override
   public AndroidPackagingOptions getAndroidPackagingOptions() {
     return null;
   }
 
-  @NotNull
   @Override
   public IosPackagingOptions getIosPackagingOptions() {
     return null;

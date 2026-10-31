@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtilCore;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.process.ExecutionException;
+import consulo.module.Module;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
@@ -17,9 +17,7 @@ import com.intellij.plugins.haxe.v2.buildtools.info.HaxeEffectiveBuildFileInfo;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeDebugSupport;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import com.intellij.plugins.haxe.v2.testing.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.TestOnly;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -42,25 +40,24 @@ import java.util.Locale;
 final class HaxeTestLaunchPlanner {
 
   /** The command to spawn, where to spawn it, the build's target, and an optional advisory shown to the user. */
-  record Plan(@NotNull List<String> command,
+  record Plan(List<String> command,
               @Nullable String workDirectory,
               boolean singleStage,
-              @NotNull HaxeTarget target,
+              HaxeTarget target,
               @Nullable String hint,
               boolean browserHosted) {
     /** The usual process-launching plan; a BROWSER-hosted plan (served page, no process) uses the canonical constructor. */
-    Plan(@NotNull List<String> command,
+    Plan(List<String> command,
          @Nullable String workDirectory,
          boolean singleStage,
-         @NotNull HaxeTarget target,
+         HaxeTarget target,
          @Nullable String hint) {
       this(command, workDirectory, singleStage, target, hint, false);
     }
   }
 
   /** A browser-hosted plan's served directory (its command's only element; index.html inside is the page). */
-  @NotNull
-  static Path browserWebRoot(@NotNull Plan plan) {
+  static Path browserWebRoot(Plan plan) {
     return Path.of(plan.command().getFirst());
   }
 
@@ -72,7 +69,7 @@ final class HaxeTestLaunchPlanner {
    * target). Unresolvable files count as single-stage so no compile step is
    * attached - checkConfiguration reports the real problem.
    */
-  static boolean isSingleStage(@NotNull Project project, @NotNull String buildFilePath) {
+  static boolean isSingleStage(Project project, String buildFilePath) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null) return true;
     HaxeBuildFileType type = buildFile.type();
@@ -83,13 +80,13 @@ final class HaxeTestLaunchPlanner {
   }
 
   /** Whether the tests build's target can be debugged. Call inside a read action. */
-  static boolean isDebuggableTarget(@NotNull Project project, @NotNull String buildFilePath) {
+  static boolean isDebuggableTarget(Project project, String buildFilePath) {
     return HaxeDebugSupport.supportsTestDebug(launchTarget(project, buildFilePath));
   }
 
   /** The haxe target the tests build's current selection launches, or null when unresolvable. Call inside a read action. */
   @Nullable
-  static HaxeTarget launchTarget(@NotNull Project project, @NotNull String buildFilePath) {
+  static HaxeTarget launchTarget(Project project, String buildFilePath) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null) return null;
     HaxeTarget target = HaxeBuildSystem.of(buildFile.type()).launchTarget(project, buildFile);
@@ -100,7 +97,7 @@ final class HaxeTestLaunchPlanner {
 
   /** The lime HL package's bytecode ({@code hlboot.dat} beside the bundled runtime); null for any other plan shape. */
   @Nullable
-  static Path packagedHlBoot(@NotNull Plan plan) {
+  static Path packagedHlBoot(Plan plan) {
     boolean packagedHl = plan.target() == HaxeTarget.HL && !plan.singleStage() && plan.command().size() == 1;
     if (!packagedHl) return null;
     Path runtime = Path.of(plan.command().getFirst());
@@ -109,41 +106,35 @@ final class HaxeTestLaunchPlanner {
   }
 
   /** The configuration's plan, single-run narrowing included. */
-  @NotNull
-  static Plan planFor(@NotNull HaxeTestRunConfiguration configuration) throws ExecutionException {
+  static Plan planFor(HaxeTestRunConfiguration configuration) throws ExecutionException {
     return plan(configuration.getProject(), configuration.getBuildFilePath(), configuration.getFilterPattern(),
                 configuration.singleRun(), nodeExecutable(configuration.getProject()), false);
   }
 
   /** The debug executor's plan: its before-run compile injects the debug additions, which for hxcpp rename the binary. */
-  @NotNull
-  static Plan planForDebug(@NotNull HaxeTestRunConfiguration configuration) throws ExecutionException {
+  static Plan planForDebug(HaxeTestRunConfiguration configuration) throws ExecutionException {
     return plan(configuration.getProject(), configuration.getBuildFilePath(), configuration.getFilterPattern(),
                 configuration.singleRun(), nodeExecutable(configuration.getProject()), true);
   }
 
   /** The js runs' node runtime: SDK-configured, else PATH; null reports as a missing runtime. */
   @Nullable
-  private static String nodeExecutable(@NotNull Project project) {
+  private static String nodeExecutable(Project project) {
     return HaxeToolPathResolver.resolveNodeExecutable(project, null);
   }
 
   /** The plan without the SDK node lookup: {@code nodeOnPath} stands in for the runtime a test machine may lack. */
-  @TestOnly
-  @NotNull
-  static Plan plan(@NotNull Project project,
-                   @NotNull String buildFilePath,
+  static Plan plan(Project project,
+                   String buildFilePath,
                    @Nullable String filterPattern,
                    boolean nodeOnPath) throws ExecutionException {
     return plan(project, buildFilePath, filterPattern, null, bareNode(nodeOnPath), false);
   }
 
-  @TestOnly
-  @NotNull
-  static Plan planSingle(@NotNull Project project,
-                         @NotNull String buildFilePath,
+  static Plan planSingle(Project project,
+                         String buildFilePath,
                          @Nullable String filterPattern,
-                         @NotNull HaxeTestSingleRuns.SingleRun singleRun,
+                         HaxeTestSingleRuns.SingleRun singleRun,
                          boolean nodeOnPath) throws ExecutionException {
     return plan(project, buildFilePath, filterPattern, singleRun, bareNode(nodeOnPath), false);
   }
@@ -153,9 +144,8 @@ final class HaxeTestLaunchPlanner {
     return nodeOnPath ? HaxeSdkUtilBase.getExecutableName("node") : null;
   }
 
-  @NotNull
-  private static Plan plan(@NotNull Project project,
-                           @NotNull String buildFilePath,
+  private static Plan plan(Project project,
+                           String buildFilePath,
                            @Nullable String filterPattern,
                            @Nullable HaxeTestSingleRuns.SingleRun singleRun,
                            @Nullable String nodeExecutable,
@@ -207,12 +197,11 @@ final class HaxeTestLaunchPlanner {
    * redirected artifact the plan launches. Mirrors the whole-build shapes, with the generated main naming
    * the hxcpp binary.
    */
-  @NotNull
-  private static Plan singleRunPlan(@NotNull Project project,
-                                    @NotNull VirtualFile file,
-                                    @NotNull HaxeBuildFileInfo info,
+  private static Plan singleRunPlan(Project project,
+                                    VirtualFile file,
+                                    HaxeBuildFileInfo info,
                                     @Nullable String filterPattern,
-                                    @NotNull HaxeTestSingleRuns.SingleRun singleRun,
+                                    HaxeTestSingleRuns.SingleRun singleRun,
                                     @Nullable String nodeExecutable,
                                     boolean debugLaunch) throws ExecutionException {
     HaxeTestFramework framework = HaxeTestFrameworks.forBuildFile(project, file.getPath());
@@ -250,10 +239,10 @@ final class HaxeTestLaunchPlanner {
    * exactly like the whole build (see {@link #limePlan}), with the generated
    * main overriding the app's.
    */
-  private static void checkLimeSingleRun(@NotNull Project project,
-                                         @NotNull VirtualFile file,
-                                         @NotNull HaxeBuildFileType type,
-                                         @NotNull HaxeTestSingleRuns.SingleRun singleRun) throws ExecutionException {
+  private static void checkLimeSingleRun(Project project,
+                                         VirtualFile file,
+                                         HaxeBuildFileType type,
+                                         HaxeTestSingleRuns.SingleRun singleRun) throws ExecutionException {
     HaxeTestFramework framework = HaxeTestFrameworks.forBuildFile(project, file.getPath());
     if (!HaxeTestSingleRuns.templateAvailable(framework, singleRun)) {
       throw new ExecutionException(HaxeBundle.message("haxe.test.single.unsupported", framework.libraryName()));
@@ -266,11 +255,10 @@ final class HaxeTestLaunchPlanner {
   }
 
   /** The launch command over an hxml single run's redirected artifact (the whole-build shape lives in {@link #artifactPlan}). */
-  @NotNull
-  private static List<String> singleRunCommand(@NotNull Project project,
-                                               @NotNull VirtualFile file,
-                                               @NotNull Path artifact,
-                                               @NotNull HaxeTarget target,
+  private static List<String> singleRunCommand(Project project,
+                                               VirtualFile file,
+                                               Path artifact,
+                                               HaxeTarget target,
                                                @Nullable String nodeExecutable,
                                                boolean debugLaunch) throws ExecutionException {
     return switch (target) {
@@ -286,21 +274,20 @@ final class HaxeTestLaunchPlanner {
 
   /** The single-run compile for the before-run step; null when unresolvable. Call in a read action. */
   @Nullable
-  static HaxeCompileCommands.Resolved singleRunCompile(@NotNull Project project,
-                                                       @NotNull VirtualFile file,
-                                                       @NotNull HaxeTestFramework framework,
+  static HaxeCompileCommands.Resolved singleRunCompile(Project project,
+                                                       VirtualFile file,
+                                                       HaxeTestFramework framework,
                                                        @Nullable String filterPattern,
-                                                       @NotNull HaxeTestSingleRuns.SingleRun singleRun) {
+                                                       HaxeTestSingleRuns.SingleRun singleRun) {
     String arguments =
       HaxeTestCompileArguments.singleRunCompileArguments(project, file.getPath(), framework, filterPattern, singleRun);
     return HaxeTestSingleRuns.resolveCompile(project, file, framework, arguments, singleRun);
   }
 
   /** The generated main's hxcpp binary inside the redirected output directory. */
-  @NotNull
-  private static Path singleRunCppBinary(@NotNull Project project,
-                                         @NotNull VirtualFile file,
-                                         @NotNull Path outputDirectory,
+  private static Path singleRunCppBinary(Project project,
+                                         VirtualFile file,
+                                         Path outputDirectory,
                                          boolean debugLaunch) throws ExecutionException {
     String effective = HaxeBuildSections.selectedSectionContent(project, new HaxeBuildFile(file, HaxeBuildFileType.HXML));
     return outputDirectory.resolve(hxcppFileName(StringUtil.notNullize(effective), HaxeTestSingleRuns.MAIN_CLASS, debugLaunch));
@@ -314,10 +301,9 @@ final class HaxeTestLaunchPlanner {
    * even the HL app launches directly - but for the same reason it is not the
    * bare {@code [hl, artifact]} shape the HL debug lane attaches to.
    */
-  @NotNull
-  private static Plan limePlan(@NotNull Project project,
-                               @NotNull VirtualFile file,
-                               @NotNull HaxeBuildFileType type,
+  private static Plan limePlan(Project project,
+                               VirtualFile file,
+                               HaxeBuildFileType type,
                                boolean debugLaunch) throws ExecutionException {
     String targetFlag = LimeProjects.selectedTargetFlag(project, type, file);
     String content = HaxeBuildFileInspector.loadText(file);
@@ -361,11 +347,11 @@ final class HaxeTestLaunchPlanner {
    * target that is not host-launchable.
    */
   @Nullable
-  private static Path packagedLimeBinary(@NotNull Project project,
-                                         @NotNull VirtualFile file,
-                                         @NotNull HaxeBuildFileType type,
+  private static Path packagedLimeBinary(Project project,
+                                         VirtualFile file,
+                                         HaxeBuildFileType type,
                                          @Nullable String content,
-                                         @NotNull String targetFlag) {
+                                         String targetFlag) {
     if (content == null) return null;
     String targetOutput = HaxeEffectiveBuildFileInfo.of(project, new HaxeBuildFile(file, type)).targetOutput();
     if (targetOutput == null) return LimeProjects.packagedBinary(file, content, targetFlag);
@@ -374,9 +360,8 @@ final class HaxeTestLaunchPlanner {
   }
 
   /** An nmml tests build: compile through the nme tool, launch the packaged desktop/neko artifact. */
-  @NotNull
-  private static Plan nmePlan(@NotNull Project project,
-                              @NotNull VirtualFile file,
+  private static Plan nmePlan(Project project,
+                              VirtualFile file,
                               boolean debugLaunch) throws ExecutionException {
     String targetFlag = NmeProjects.selectedTargetFlag(project, file);
     String content = HaxeBuildFileInspector.loadText(file);
@@ -403,9 +388,8 @@ final class HaxeTestLaunchPlanner {
    * `--connect` the code would execute inside the server process and the test
    * output would never reach this run's console.
    */
-  @NotNull
-  private static Plan singleStagePlan(@NotNull Project project,
-                                      @NotNull VirtualFile file,
+  private static Plan singleStagePlan(Project project,
+                                      VirtualFile file,
                                       @Nullable String filterPattern) throws ExecutionException {
     String buildAction = HaxeBuildSystem.of(HaxeBuildFileType.HXML).defaultBuildActionName();
     String arguments = HaxeTestCompileArguments.compileArguments(project, file.getPath(), filterPattern);
@@ -420,10 +404,9 @@ final class HaxeTestLaunchPlanner {
     return new Plan(command, resolved.workDirectory(), true, HaxeTarget.INTERP, null);
   }
 
-  @NotNull
-  private static Plan artifactPlan(@NotNull Project project,
-                                   @NotNull VirtualFile file,
-                                   @NotNull HaxeBuildFileInfo info,
+  private static Plan artifactPlan(Project project,
+                                   VirtualFile file,
+                                   HaxeBuildFileInfo info,
                                    @Nullable String nodeExecutable,
                                    boolean debugLaunch) throws ExecutionException {
     HaxeTarget target = info.target();
@@ -454,16 +437,15 @@ final class HaxeTestLaunchPlanner {
 
   /** The plan's HL artifact (the {@code [hl, <file>.hl]} launch shape); null when the plan runs anything else. */
   @Nullable
-  static Path hlArtifact(@NotNull Plan plan) {
+  static Path hlArtifact(Plan plan) {
     boolean hlLaunch = plan.target() == HaxeTarget.HL && plan.command().size() == 2;
     return hlLaunch ? Path.of(plan.command().get(1)) : null;
   }
 
-  @NotNull
-  private static List<String> hlCommand(@NotNull Project project,
-                                        @NotNull VirtualFile file,
-                                        @NotNull Path artifact,
-                                        @NotNull HaxeTarget target) throws ExecutionException {
+  private static List<String> hlCommand(Project project,
+                                        VirtualFile file,
+                                        Path artifact,
+                                        HaxeTarget target) throws ExecutionException {
     // HL/C output (-hl out/main.c) is a source directory, not runnable bytecode
     if (!artifact.toString().toLowerCase(Locale.ROOT).endsWith(".hl")) {
       throw unrunnableTarget(target);
@@ -478,13 +460,11 @@ final class HaxeTestLaunchPlanner {
   }
 
   /** The resolved neko runtime: Build Tools setting, SDK, then PATH. */
-  @NotNull
-  private static String nekoExecutable(@NotNull Project project) {
+  private static String nekoExecutable(Project project) {
     return HaxeToolPathResolver.resolveNekoExecutable(project, null);
   }
 
-  @NotNull
-  private static List<String> jvmCommand(@NotNull Path artifact, @NotNull HaxeTarget target) throws ExecutionException {
+  private static List<String> jvmCommand(Path artifact, HaxeTarget target) throws ExecutionException {
     // only the --jvm single-jar flavor runs directly; --java emits a source directory
     if (!artifact.toString().toLowerCase(Locale.ROOT).endsWith(".jar")) {
       throw unrunnableTarget(target);
@@ -492,8 +472,7 @@ final class HaxeTestLaunchPlanner {
     return List.of(HaxeSdkUtilBase.getExecutableName("java"), "-jar", artifact.toString());
   }
 
-  @NotNull
-  private static List<String> nodeCommand(@NotNull Path artifact, @Nullable String nodeExecutable) throws ExecutionException {
+  private static List<String> nodeCommand(Path artifact, @Nullable String nodeExecutable) throws ExecutionException {
     if (nodeExecutable == null) {
       throw new ExecutionException(HaxeBundle.message("haxe.test.config.no.node"));
     }
@@ -501,10 +480,9 @@ final class HaxeTestLaunchPlanner {
   }
 
   /** The hxcpp binary of the hxml's selected section inside its output directory (see {@link #hxcppFileName}); the section must name a main class. */
-  @NotNull
-  private static Path cppExecutable(@NotNull Project project,
-                                    @NotNull VirtualFile file,
-                                    @NotNull Path outputDirectory,
+  private static Path cppExecutable(Project project,
+                                    VirtualFile file,
+                                    Path outputDirectory,
                                     boolean debugLaunch) throws ExecutionException {
     String effective = HaxeBuildSections.selectedSectionContent(project, new HaxeBuildFile(file, HaxeBuildFileType.HXML));
     String mainClass = effective == null ? null : HxmlFileParser.mainClass(effective);
@@ -523,8 +501,7 @@ final class HaxeTestLaunchPlanner {
    * not be picked. Throws for a build that links nothing this machine runs (a
    * cross toolchain, a static or shared library).
    */
-  @NotNull
-  private static String hxcppFileName(@NotNull String effective, @NotNull String mainClass, boolean debugLaunch)
+  private static String hxcppFileName(String effective, String mainClass, boolean debugLaunch)
     throws ExecutionException {
     List<HaxeDefine> defines = new ArrayList<>(HxmlFileParser.parse(effective).defines());
     if (debugLaunch) {
@@ -536,7 +513,7 @@ final class HaxeTestLaunchPlanner {
 
   /** The hxnodejs hint for a js run whose build carries no node signal; null otherwise. */
   @Nullable
-  private static String nodeHint(@NotNull HaxeTarget target, @NotNull HaxeBuildFileInfo info) {
+  private static String nodeHint(HaxeTarget target, HaxeBuildFileInfo info) {
     if (target == HaxeTarget.JAVA_SCRIPT && !info.hasNodeSignal()) {
       return HaxeBundle.message("haxe.test.config.hxnodejs.hint");
     }
@@ -544,10 +521,9 @@ final class HaxeTestLaunchPlanner {
   }
 
   /** The whole-build flash launch: {@link #adlCommand} behind the framework's flash-support gate. */
-  @NotNull
-  private static List<String> flashCommand(@NotNull Project project,
-                                           @NotNull VirtualFile file,
-                                           @NotNull Path artifact,
+  private static List<String> flashCommand(Project project,
+                                           VirtualFile file,
+                                           Path artifact,
                                            boolean debugLaunch) throws ExecutionException {
     HaxeTestFramework framework = HaxeTestFrameworks.forBuildFile(project, file.getPath());
     if (!framework.supportsFlash()) {
@@ -565,9 +541,8 @@ final class HaxeTestLaunchPlanner {
    * a Flex/AIR SDK (the runtimes chain) or an AIR_SDK environment variable
    * pointing at one.
    */
-  @NotNull
-  private static List<String> adlCommand(@NotNull Project project,
-                                         @NotNull Path artifact,
+  private static List<String> adlCommand(Project project,
+                                         Path artifact,
                                          boolean debugLaunch) throws ExecutionException {
     if (!artifact.toString().toLowerCase(Locale.ROOT).endsWith(".swf")) {
       throw unrunnableTarget(HaxeTarget.FLASH);
@@ -581,8 +556,7 @@ final class HaxeTestLaunchPlanner {
     return AirTestHost.command(adl, descriptor, contentRoot, debugLaunch);
   }
 
-  @NotNull
-  private static ExecutionException unrunnableTarget(@NotNull HaxeTarget target) {
+  private static ExecutionException unrunnableTarget(HaxeTarget target) {
     return new ExecutionException(HaxeBundle.message("haxe.test.config.unrunnable.target", target.toString()));
   }
 }

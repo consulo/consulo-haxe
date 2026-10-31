@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.lang.parser;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeDocTokenTypes;
-import com.intellij.psi.TokenType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.TokenType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,21 +23,20 @@ public final class HaxeDocMarkdown {
   private static final Pattern FENCE_MARKER = Pattern.compile("`{3,}([^`]*)");
 
   /** One content line: absolute start offset, its text, and the newlines separating it from the previous content line. */
-  public record DocLine(int startOffset, @NotNull String text, int newlinesBefore) {
+  public record DocLine(int startOffset, String text, int newlinesBefore) {
   }
 
   /** A fenced code block: the lower-cased info tag ("" when untagged) and its content lines. */
-  public record Fence(@NotNull String tag, @NotNull List<DocLine> lines) {
+  public record Fence(String tag, List<DocLine> lines) {
   }
 
-  public record Scan(@NotNull List<DocLine> proseLines, @NotNull List<Fence> fences) {
+  public record Scan(List<DocLine> proseLines, List<Fence> fences) {
   }
 
   private HaxeDocMarkdown() {
   }
 
-  @NotNull
-  public static Scan scan(@NotNull HaxePsiDocCommentImpl docComment) {
+  public static Scan scan(HaxePsiDocCommentImpl docComment) {
     List<DocLine> proseLines = new ArrayList<>();
     List<Fence> fences = new ArrayList<>();
     List<DocLine> fenceLines = new ArrayList<>();
@@ -78,8 +76,7 @@ public final class HaxeDocMarkdown {
     return new Scan(proseLines, fences);
   }
 
-  @NotNull
-  private static List<DocLine> contentLines(@NotNull HaxePsiDocCommentImpl docComment) {
+  private static List<DocLine> contentLines(HaxePsiDocCommentImpl docComment) {
     List<DocLine> lines = new ArrayList<>();
     int lineStart = -1;
     int newlinesBefore = 0;

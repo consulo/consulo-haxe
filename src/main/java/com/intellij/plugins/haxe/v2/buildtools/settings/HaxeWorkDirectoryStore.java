@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,25 +30,24 @@ public final class HaxeWorkDirectoryStore implements PersistentStateComponent<Ha
     public String workDirectory;
   }
 
-  private final @NotNull Project project;
+  private final Project project;
   private State state = new State();
 
-  public HaxeWorkDirectoryStore(@NotNull Project project) {
+  public HaxeWorkDirectoryStore(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeWorkDirectoryStore getInstance(@NotNull Project project) {
+  public static HaxeWorkDirectoryStore getInstance(Project project) {
     return project.getService(HaxeWorkDirectoryStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.files == null) {
       state.files = new ArrayList<>();
     }
@@ -61,7 +59,7 @@ public final class HaxeWorkDirectoryStore implements PersistentStateComponent<Ha
    * moved or renamed, and a work directory inside a moved folder moves with
    * it; whether anything changed.
    */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     boolean changed = false;
     for (FileWorkDirectory file : state.files) {
       String movedFile = HaxeStoredPaths.moved(file.buildFilePath, oldPath, newPath);
@@ -78,7 +76,7 @@ public final class HaxeWorkDirectoryStore implements PersistentStateComponent<Ha
 
   /** The stored override (absolute path), or null to use the type-derived default. */
   @Nullable
-  public String getWorkDirectory(@NotNull String buildFilePath) {
+  public String getWorkDirectory(String buildFilePath) {
     return state.files.stream()
       .filter(file -> buildFilePath.equals(file.buildFilePath))
       .findFirst()
@@ -87,7 +85,7 @@ public final class HaxeWorkDirectoryStore implements PersistentStateComponent<Ha
   }
 
   /** Sets the override; null or blank clears it back to the default. */
-  public void setWorkDirectory(@NotNull String buildFilePath, @Nullable String workDirectory) {
+  public void setWorkDirectory(String buildFilePath, @Nullable String workDirectory) {
     state.files.removeIf(file -> buildFilePath.equals(file.buildFilePath));
     if (!StringUtil.isEmptyOrSpaces(workDirectory)) {
       FileWorkDirectory entry = new FileWorkDirectory();

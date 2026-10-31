@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.ASTNode;
+import consulo.language.psi.PsiElement;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,8 +34,7 @@ public final class HaxeFormatterNodes {
   }
 
   /** The highest ancestor reachable from the node through parents of the given kinds; the node itself when its parent is of another kind. */
-  @NotNull
-  public static ASTNode outermostOfKind(@NotNull ASTNode node, @NotNull TokenSet kinds) {
+  public static ASTNode outermostOfKind(ASTNode node, TokenSet kinds) {
     ASTNode root = node;
     while (root.getTreeParent() != null && kinds.contains(root.getTreeParent().getElementType())) {
       root = root.getTreeParent();
@@ -57,7 +55,7 @@ public final class HaxeFormatterNodes {
    * the run, or when a comment or directive ends it.
    */
   @Nullable
-  public static MetadataRun sameLineMetadataRun(@NotNull ASTNode node) {
+  public static MetadataRun sameLineMetadataRun(ASTNode node) {
     if (node.getElementType() != EMBEDDED_META) return null;
     List<ASTNode> metadata = new ArrayList<>();
     for (ASTNode sibling = node; sibling != null; sibling = sibling.getTreeNext()) {
@@ -84,14 +82,12 @@ public final class HaxeFormatterNodes {
   }
 
   /** The #if that opens the leaf's region, skipping nested regions, and whether a newline lies between them. */
-  @NotNull
-  public static RegionEnd regionOpener(@NotNull ASTNode leaf) {
+  public static RegionEnd regionOpener(ASTNode leaf) {
     return regionEnd(leaf, false);
   }
 
   /** The #end that closes the leaf's region, skipping nested regions, and whether a newline lies between them. */
-  @NotNull
-  public static RegionEnd regionCloser(@NotNull ASTNode leaf) {
+  public static RegionEnd regionCloser(ASTNode leaf) {
     return regionEnd(leaf, true);
   }
 
@@ -128,7 +124,7 @@ public final class HaxeFormatterNodes {
 
   /** A function's body: the first node after the parameters that is not part of the header; null for a declaration without a body. */
   @Nullable
-  public static ASTNode functionBody(@NotNull ASTNode function) {
+  public static ASTNode functionBody(ASTNode function) {
     ASTNode parameters = function.findChildByType(PARAMETER_LIST);
     if (parameters == null) return null;
     for (ASTNode child = parameters.getTreeNext(); child != null; child = child.getTreeNext()) {
@@ -140,18 +136,18 @@ public final class HaxeFormatterNodes {
   }
 
   /** Whether the function has a body that is neither absent nor an empty block. */
-  public static boolean hasStatementBody(@NotNull ASTNode function) {
+  public static boolean hasStatementBody(ASTNode function) {
     ASTNode body = functionBody(function);
     return body != null && !isEmptyBlock(body);
   }
 
   /** Whether the statement brace style puts a '{' on its own line: NEXT_LINE, NEXT_LINE_SHIFTED or NEXT_LINE_SHIFTED2. */
-  public static boolean isBraceOnNextLine(@NotNull CommonCodeStyleSettings settings) {
+  public static boolean isBraceOnNextLine(CommonCodeStyleSettings settings) {
     return isNextLineStyle(settings.BRACE_STYLE);
   }
 
   /** Whether the body's '{' goes on its own line: under the method brace style for a function body, the statement style otherwise. */
-  public static boolean isBraceOnNextLine(@NotNull CommonCodeStyleSettings settings, @NotNull ASTNode body) {
+  public static boolean isBraceOnNextLine(CommonCodeStyleSettings settings, ASTNode body) {
     ASTNode owner = body.getTreeParent();
     boolean function = owner != null && FUNCTION_LIKE_OWNERS.contains(owner.getElementType());
     return isNextLineStyle(function ? settings.METHOD_BRACE_STYLE : settings.BRACE_STYLE);

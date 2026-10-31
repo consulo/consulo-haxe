@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring;
 
-import com.intellij.lang.refactoring.RefactoringSupportProvider;
+import consulo.language.editor.refactoring.RefactoringSupportProvider;
 import com.intellij.plugins.haxe.ide.refactoring.extractInterface.ExtractInterfaceHandler;
 import com.intellij.plugins.haxe.ide.refactoring.extractMethod.HaxeExtractMethodHandler;
 import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.ExtractSuperclassHandler;
@@ -32,10 +32,10 @@ import com.intellij.plugins.haxe.ide.refactoring.rename.HaxeRenameProcessor;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedElement;
 import com.intellij.plugins.haxe.model.HaxePropertyFamily;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.LocalSearchScope;
-import com.intellij.refactoring.RefactoringActionHandler;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.LocalSearchScope;
+import consulo.language.editor.refactoring.action.RefactoringActionHandler;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov

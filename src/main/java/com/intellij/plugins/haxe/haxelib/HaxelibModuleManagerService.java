@@ -17,17 +17,16 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectTracker;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.ModuleListener;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.project.ProjectManagerListener;
+import consulo.module.Module;
+import consulo.module.event.ModuleListener;
+import consulo.project.Project;
+import consulo.project.event.ProjectManagerListener;
 import com.intellij.plugins.haxe.haxelib.definitions.HaxeDefineDetectionManager;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -47,7 +46,7 @@ public final class HaxelibModuleManagerService implements ProjectManagerListener
 
   //For project open see HaxelibProjectStartActivity
   @Override
-  public void projectClosed(@NotNull Project project) {
+  public void projectClosed(Project project) {
     if (log.isDebugEnabled()) log.debug("Project closed event for  " + project.getName());
 
     if (!ApplicationManager.getApplication().isUnitTestMode()) {
@@ -59,7 +58,7 @@ public final class HaxelibModuleManagerService implements ProjectManagerListener
   // (see HaxelibProjectStartActivity); v2 projects have no tracker and must not
   // trigger external-system refreshes from here.
 
-  public void modulesAdded(@NotNull Project project, @NotNull List<? extends Module> modules) {
+  public void modulesAdded(Project project, List<? extends Module> modules) {
     if (HaxelibProjectUpdater.getInstance().findProjectTracker(project) == null) return;
     for (Module module : modules) {
       if (log.isDebugEnabled()) log.debug("Module added event for " + module.getName());
@@ -69,7 +68,7 @@ public final class HaxelibModuleManagerService implements ProjectManagerListener
 
 
   @Override
-  public void moduleRemoved(@NotNull Project project, @NotNull Module module) {
+  public void moduleRemoved(Project project, Module module) {
     HaxelibCacheManager.removeInstance(module);
     HaxeDefineDetectionManager.getInstance(project).removeDetectedDefinitions(module);
     HaxelibProjectUpdater.ProjectTracker tracker = HaxelibProjectUpdater.getInstance().findProjectTracker(project);

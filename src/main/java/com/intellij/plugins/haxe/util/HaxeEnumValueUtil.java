@@ -23,9 +23,8 @@ import com.intellij.plugins.haxe.model.HaxeMemberModel;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -40,16 +39,15 @@ public class HaxeEnumValueUtil {
 
   //TODO can any of these  results be cached ?
 
-  @NotNull
-  public static SpecificHaxeClassReference getEnumValueClass(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getEnumValueClass(PsiElement context) {
     return getStdClass("EnumValue", context, new ResultHolder[]{});
   }
 
   @Nullable
-  public static HaxeClassModel getEnumValueClassModel(@NotNull PsiElement context) {
+  public static HaxeClassModel getEnumValueClassModel(PsiElement context) {
     return getStdTypeModel("EnumValue", context);
   }
-  public static List<HaxeBaseMemberModel> getEnumValueClassMembers(@NotNull PsiElement context, @Nullable HaxeGenericResolver resolver) {
+  public static List<HaxeBaseMemberModel> getEnumValueClassMembers(PsiElement context, @Nullable HaxeGenericResolver resolver) {
     HaxeClassModel enumValueModel = getStdTypeModel("EnumValue", context);
     if(enumValueModel == null) return new LinkedList<>();
     return  enumValueModel.getMembers(resolver);

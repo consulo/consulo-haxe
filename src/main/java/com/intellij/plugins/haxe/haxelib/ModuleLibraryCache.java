@@ -19,13 +19,12 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.module.Module;
+import consulo.module.Module;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.content.bundle.Sdk;
+import consulo.virtualFileSystem.VirtualFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -49,7 +48,7 @@ public final class ModuleLibraryCache {
   private  HaxelibInstalledIndex haxelibIndex;
 
 
-  public ModuleLibraryCache(@NotNull Module module, @NotNull Sdk sdk) {
+  public ModuleLibraryCache(Module module, Sdk sdk) {
 
     mySdk = sdk;
     myModule = module;
@@ -66,7 +65,7 @@ public final class ModuleLibraryCache {
     loadInstalledLibrariesList(mySdk);
   }
 
-  private void loadInstalledLibrariesList(@NotNull Sdk sdk) {
+  private void loadInstalledLibrariesList(Sdk sdk) {
     if(!HaxelibSdkUtils.isValidHaxeSdk(sdk)){
       log.warn("Unable to load install library list, invalid SDK paths");
       return;
@@ -129,7 +128,6 @@ public final class ModuleLibraryCache {
     return null;
   }
 
-  @NotNull
   public Sdk getSdk() {
     return mySdk;
   }
@@ -141,7 +139,6 @@ public final class ModuleLibraryCache {
    *
    * @return a collection of known libraries.
    */
-  @NotNull
   private Collection<String> retrieveKnownLibraries() {
     // If we don't have the list, then load it.
     if (haxelibIndex == HaxelibInstalledIndex.EMPTY) {

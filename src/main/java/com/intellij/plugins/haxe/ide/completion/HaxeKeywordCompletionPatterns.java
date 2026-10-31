@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.patterns.PsiElementPattern;
+import consulo.language.pattern.PsiElementPattern;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiErrorElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiErrorElement;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
-import static com.intellij.patterns.StandardPatterns.string;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
+import static consulo.language.pattern.StandardPatterns.string;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 
 public class HaxeKeywordCompletionPatterns {
 
-  public static @NotNull PsiElementPattern.Capture<PsiElement>  whitespaceCommaCommentEmptyOrError() {
+  public static PsiElementPattern.Capture<PsiElement>  whitespaceCommaCommentEmptyOrError() {
     return psiElement().andOr(psiElement().whitespace(),
             psiElement(PsiComment.class),
             psiElement(PsiErrorElement.class),

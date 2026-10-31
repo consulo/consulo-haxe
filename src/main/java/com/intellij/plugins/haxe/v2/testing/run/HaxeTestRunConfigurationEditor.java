@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.application.ReadAction;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeKnownBuildFiles;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBTextField;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBTextField;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
 import com.intellij.util.PathUtil;
-import com.intellij.util.ui.FormBuilder;
-import org.jetbrains.annotations.NotNull;
+import consulo.ui.util.FormBuilder;
 
 import javax.swing.*;
 import java.util.Comparator;
@@ -36,13 +35,13 @@ public final class HaxeTestRunConfigurationEditor extends SettingsEditor<HaxeTes
   private final JBLabel runsCaption = new JBLabel(HaxeBundle.message("haxe.test.editor.runs"));
   private final JBLabel runsValue = new JBLabel();
 
-  public HaxeTestRunConfigurationEditor(@NotNull Project project) {
+  public HaxeTestRunConfigurationEditor(Project project) {
     this.project = project;
     fileCombo.setRenderer(BuilderKt.textListCellRenderer("", PathUtil::getFileName));
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull HaxeTestRunConfiguration configuration) {
+  protected void resetEditorFrom(HaxeTestRunConfiguration configuration) {
     DefaultComboBoxModel<String> fileModel = new DefaultComboBoxModel<>();
     collectBuildFilePaths().forEach(fileModel::addElement);
     String current = configuration.getBuildFilePath();
@@ -60,7 +59,7 @@ public final class HaxeTestRunConfigurationEditor extends SettingsEditor<HaxeTes
    * TEST run narrows to its method, which the pattern cannot compose with
    * (see {@code HaxeTestCompileArguments}), so the field is disabled there.
    */
-  private void showSelection(@NotNull HaxeTestRunConfiguration configuration) {
+  private void showSelection(HaxeTestRunConfiguration configuration) {
     boolean singleRun = configuration.hasSingleRun();
     runsCaption.setVisible(singleRun);
     runsValue.setVisible(singleRun);
@@ -71,22 +70,21 @@ public final class HaxeTestRunConfigurationEditor extends SettingsEditor<HaxeTes
   }
 
   /** {@code Class.method} for a single test, else the suite classes. */
-  @NotNull
-  private static String selectionText(@NotNull HaxeTestRunConfiguration configuration) {
+  private static String selectionText(HaxeTestRunConfiguration configuration) {
     String suites = String.join(", ", configuration.getTestClasses());
     String method = configuration.getTestMethod();
     return method.isEmpty() ? suites : suites + "." + method;
   }
 
   @Override
-  protected void applyEditorTo(@NotNull HaxeTestRunConfiguration configuration) {
+  protected void applyEditorTo(HaxeTestRunConfiguration configuration) {
     configuration.setBuildFilePath((String)fileCombo.getSelectedItem());
     configuration.setFilterPattern(patternField.getText().trim());
     HaxeTestRunConfigurations.resyncCompileStepAsync(configuration);
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return FormBuilder.createFormBuilder()
       .addLabeledComponent(HaxeBundle.message("haxe.test.editor.build.file"), fileCombo)
       .addLabeledComponent(HaxeBundle.message("haxe.test.editor.pattern"), patternField)
@@ -95,7 +93,6 @@ public final class HaxeTestRunConfigurationEditor extends SettingsEditor<HaxeTes
   }
 
   /** Every known build file (detected + manually added - hidden), sorted by file name. */
-  @NotNull
   private Set<String> collectBuildFilePaths() {
     // the scan walks module roots - EDT has no implicit read access
     List<HaxeBuildFile> known = ReadAction.computeBlocking(() -> HaxeKnownBuildFiles.all(project));

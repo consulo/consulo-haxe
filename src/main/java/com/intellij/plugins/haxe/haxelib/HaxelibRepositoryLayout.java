@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.haxelib;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.regex.Pattern;
 
@@ -34,20 +33,19 @@ public final class HaxelibRepositoryLayout {
   }
 
   /** The folder a version installs into: dots become commas; a pseudo-version (git, hg, dev) keeps its name. */
-  @NotNull
-  public static String versionDirName(@NotNull String version) {
+  public static String versionDirName(String version) {
     return version.replace('.', ',');
   }
 
   /** The version a version folder denotes: commas become dots, an scm folder names its pseudo-version; null for any other folder. */
   @Nullable
-  public static String versionOf(@NotNull String dirName) {
+  public static String versionOf(String dirName) {
     if (isScmDirName(dirName)) return dirName;
     return RELEASE_DIR_NAME.matcher(dirName).matches() ? dirName.replace(',', '.') : null;
   }
 
   /** Whether the folder holds a git or hg checkout. */
-  public static boolean isScmDirName(@NotNull String dirName) {
+  public static boolean isScmDirName(String dirName) {
     return HaxelibSemVer.GIT_SCM.equals(dirName) || HaxelibSemVer.MERCURIAL_SCM.equals(dirName);
   }
 }

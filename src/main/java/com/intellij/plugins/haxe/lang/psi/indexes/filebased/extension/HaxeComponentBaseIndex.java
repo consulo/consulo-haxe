@@ -4,25 +4,24 @@ import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeSdkInputFilter;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.externalizer.HaxeComponentExternalizer;
 import com.intellij.util.indexing.*;
-import com.intellij.util.io.DataExternalizer;
-import com.intellij.util.io.EnumeratorStringDescriptor;
-import com.intellij.util.io.KeyDescriptor;
-import org.jetbrains.annotations.NotNull;
+import consulo.index.io.data.DataExternalizer;
+import consulo.index.io.EnumeratorStringDescriptor;
+import consulo.index.io.KeyDescriptor;
 
 public abstract class HaxeComponentBaseIndex  extends FileBasedIndexExtension<String, HaxeComponentIndexData> {
 
     @Override
-    public @NotNull KeyDescriptor<String> getKeyDescriptor() {
+    public KeyDescriptor<String> getKeyDescriptor() {
         return EnumeratorStringDescriptor.INSTANCE;
     }
 
     @Override
-    public FileBasedIndex.@NotNull InputFilter getInputFilter() {
+    public FileBasedIndex.InputFilter getInputFilter() {
         return HaxeSdkInputFilter.INSTANCE;
     }
 
     @Override
-    public @NotNull DataExternalizer<HaxeComponentIndexData> getValueExternalizer() {
+    public DataExternalizer<HaxeComponentIndexData> getValueExternalizer() {
         return HaxeComponentExternalizer.INSTANCE;
     }
 

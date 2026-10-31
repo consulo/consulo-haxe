@@ -1,24 +1,23 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.execution.Executor;
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.executors.DefaultRunExecutor;
-import com.intellij.execution.lineMarker.RunLineMarkerContributor;
-import com.intellij.icons.AllIcons;
+import consulo.execution.executor.Executor;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.execution.executor.DefaultRunExecutor;
+import consulo.execution.lineMarker.RunLineMarkerContributor;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeIdentifier;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeMainClassLaunches.MainLaunch;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +34,7 @@ import java.util.List;
 public final class HaxeMainClassRunLineMarkerContributor extends RunLineMarkerContributor {
 
   @Override
-  public @Nullable Info getInfo(@NotNull PsiElement element) {
+  public @Nullable Info getInfo(PsiElement element) {
     if (element.getFirstChild() != null) return null; // leaves only, per the contributor contract
     if (!(element.getParent() instanceof HaxeIdentifier identifier)) return null;
     if (!(identifier.getParent() instanceof HaxeComponentName componentName)) return null;
@@ -57,15 +56,14 @@ public final class HaxeMainClassRunLineMarkerContributor extends RunLineMarkerCo
   }
 
   @Nullable
-  private static HaxeMethod staticMainOf(@NotNull HaxeClass haxeClass) {
+  private static HaxeMethod staticMainOf(HaxeClass haxeClass) {
     for (HaxeMethod method : haxeClass.getHaxeMethodsSelf(null)) {
       if (method.getModel().isStaticMain()) return method;
     }
     return null;
   }
 
-  @NotNull
-  private static Info info(@NotNull HaxeClass mainClass, @NotNull List<MainLaunch> launches) {
+  private static Info info(HaxeClass mainClass, List<MainLaunch> launches) {
     List<AnAction> actions = new ArrayList<>();
     for (MainLaunch launch : launches) {
       actions.add(new LaunchAction(launch, false));
@@ -84,20 +82,19 @@ public final class HaxeMainClassRunLineMarkerContributor extends RunLineMarkerCo
     private final MainLaunch launch;
     private final boolean debug;
 
-    LaunchAction(@NotNull MainLaunch launch, boolean debug) {
+    LaunchAction(MainLaunch launch, boolean debug) {
       super(label(launch, debug), null, debug ? AllIcons.Actions.StartDebugger : AllIcons.Actions.Execute);
       this.launch = launch;
       this.debug = debug;
     }
 
-    @NotNull
-    private static String label(@NotNull MainLaunch launch, boolean debug) {
+    private static String label(MainLaunch launch, boolean debug) {
       String configurationName = launch.kind().configurationName(launch.buildFile().file().getName());
       return HaxeBundle.message(debug ? "haxe.main.gutter.debug" : "haxe.main.gutter.run", configurationName);
     }
 
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       Project project = e.getProject();
       if (project == null) return;
       Executor executor = debug
@@ -107,7 +104,7 @@ public final class HaxeMainClassRunLineMarkerContributor extends RunLineMarkerCo
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.BGT;
     }
   }

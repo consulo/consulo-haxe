@@ -6,7 +6,6 @@ import com.intellij.plugins.haxe.profiler.model.TimelineEvent;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
 import com.intellij.plugins.haxe.profiler.tracy.TracySession;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -20,7 +19,7 @@ import java.util.Map;
  * thread activity curve, which comes from an incremental fold because the
  * store's whole-file scan is too costly per live refresh.
  */
-record HaxeLiveZoneChartData(@NotNull HaxeZoneChartData zones, @NotNull Activity activity) implements HaxeChartData {
+record HaxeLiveZoneChartData(HaxeZoneChartData zones, Activity activity) implements HaxeChartData {
 
   @Override
   public Path captureFile() {

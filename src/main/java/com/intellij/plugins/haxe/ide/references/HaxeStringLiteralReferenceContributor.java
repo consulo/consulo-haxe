@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.patterns.PlatformPatterns;
+import consulo.language.ast.ASTNode;
+import consulo.document.util.TextRange;
+import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceUtil;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.PsiReferenceContributor;
-import com.intellij.psi.PsiReferenceProvider;
-import com.intellij.psi.PsiReferenceRegistrar;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.ProcessingContext;
-import com.intellij.util.SmartList;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.PsiReferenceContributor;
+import consulo.language.psi.PsiReferenceProvider;
+import consulo.language.psi.PsiReferenceRegistrar;
+import consulo.language.ast.IElementType;
+import consulo.language.util.ProcessingContext;
+import consulo.util.collection.SmartList;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -33,7 +32,7 @@ import java.util.List;
 public class HaxeStringLiteralReferenceContributor extends PsiReferenceContributor {
 
   @Override
-  public void registerReferenceProviders(@NotNull PsiReferenceRegistrar registrar) {
+  public void registerReferenceProviders(PsiReferenceRegistrar registrar) {
     registrar.registerReferenceProvider(
       PlatformPatterns.psiElement(HaxeStringLiteralExpression.class),
       new StringLiteralReferenceProvider());
@@ -45,7 +44,7 @@ public class HaxeStringLiteralReferenceContributor extends PsiReferenceContribut
     private static final int MAX_CANDIDATE_LENGTH = 300;
 
     @Override
-    public PsiReference @NotNull [] getReferencesByElement(@NotNull PsiElement element, @NotNull ProcessingContext context) {
+    public PsiReference [] getReferencesByElement(PsiElement element, ProcessingContext context) {
       HaxeStringLiteralExpression literal = (HaxeStringLiteralExpression)element;
       String value = constantValueOf(literal);
       if (value == null || value.length() > MAX_CANDIDATE_LENGTH) {
@@ -82,7 +81,7 @@ public class HaxeStringLiteralReferenceContributor extends PsiReferenceContribut
     }
 
     /** True when the literal's raw content between the quotes IS the value (no escape sequences). */
-    private static boolean rawContentEquals(@NotNull HaxeStringLiteralExpression literal, @NotNull String value) {
+    private static boolean rawContentEquals(HaxeStringLiteralExpression literal, String value) {
       String text = literal.getText();
       return text.length() == value.length() + 2 && text.regionMatches(1, value, 0, value.length());
     }
@@ -94,7 +93,7 @@ public class HaxeStringLiteralReferenceContributor extends PsiReferenceContribut
      * paths or qualified names.
      */
     @Nullable
-    private static String constantValueOf(@NotNull HaxeStringLiteralExpression literal) {
+    private static String constantValueOf(HaxeStringLiteralExpression literal) {
       StringBuilder value = new StringBuilder(literal.getTextLength());
       for (ASTNode child = literal.getNode().getFirstChildNode(); child != null; child = child.getTreeNext()) {
         IElementType type = child.getElementType();
@@ -116,7 +115,7 @@ public class HaxeStringLiteralReferenceContributor extends PsiReferenceContribut
     }
 
     @Nullable
-    private static String unescapePathChar(@NotNull String escape) {
+    private static String unescapePathChar(String escape) {
       return switch (escape) {
         case "\\\\" -> "\\";
         case "\\/" -> "/";

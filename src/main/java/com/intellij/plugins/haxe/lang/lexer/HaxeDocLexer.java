@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lexer.LexerBase;
+import consulo.language.lexer.LexerBase;
 import com.intellij.plugins.haxe.util.HaxeDocumentationUtil;
-import com.intellij.psi.TokenType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.TokenType;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +44,7 @@ public class HaxeDocLexer extends LexerBase {
   private int index;
 
   @Override
-  public void start(@NotNull CharSequence buffer, int startOffset, int endOffset, int initialState) {
+  public void start(CharSequence buffer, int startOffset, int endOffset, int initialState) {
     this.buffer = buffer;
     this.bufferEnd = endOffset;
     this.segments = segment(buffer, startOffset, endOffset);
@@ -78,7 +77,7 @@ public class HaxeDocLexer extends LexerBase {
   }
 
   @Override
-  public @NotNull CharSequence getBufferSequence() {
+  public CharSequence getBufferSequence() {
     return buffer;
   }
 
@@ -87,8 +86,7 @@ public class HaxeDocLexer extends LexerBase {
     return bufferEnd;
   }
 
-  @NotNull
-  private static List<Segment> segment(@NotNull CharSequence buffer, int start, int end) {
+  private static List<Segment> segment(CharSequence buffer, int start, int end) {
     List<Segment> segments = new ArrayList<>();
     String text = buffer.subSequence(start, end).toString();
     if (DEGENERATE_DOC.matcher(text).matches()) {
@@ -126,7 +124,7 @@ public class HaxeDocLexer extends LexerBase {
   }
 
   /** The offset where the trailing star-run + slash closer begins; {@code end} when the comment is unclosed. */
-  private static int closerStart(@NotNull CharSequence buffer, int contentStart, int end) {
+  private static int closerStart(CharSequence buffer, int contentStart, int end) {
     if (end - contentStart < 2 || buffer.charAt(end - 1) != '/' || buffer.charAt(end - 2) != '*') {
       return end;
     }
@@ -136,7 +134,7 @@ public class HaxeDocLexer extends LexerBase {
   }
 
   /** JavaDoc style: at least one interior line, all of them starting with a star. */
-  private static boolean isStarStyle(String @NotNull [] lines) {
+  private static boolean isStarStyle(String [] lines) {
     if (lines.length < 3) return false;
     for (int i = 1; i < lines.length - 1; i++) {
       if (!STAR_LINE.matcher(lines[i]).matches()) return false;
@@ -152,7 +150,7 @@ public class HaxeDocLexer extends LexerBase {
    * body content.
    */
   @Nullable
-  private static String commonPrefix(String @NotNull [] lines) {
+  private static String commonPrefix(String [] lines) {
     String prefix = null;
     for (int i = 1; i < lines.length; i++) {
       String line = lines[i];
@@ -167,10 +165,10 @@ public class HaxeDocLexer extends LexerBase {
     return prefix;
   }
 
-  private static void segmentLine(@NotNull List<Segment> segments,
-                                  @NotNull CharSequence buffer,
+  private static void segmentLine(List<Segment> segments,
+                                  CharSequence buffer,
                                   int lineStart,
-                                  @NotNull String line,
+                                  String line,
                                   boolean firstLine,
                                   boolean starStyle,
                                   @Nullable String commonPrefix) {
@@ -201,7 +199,7 @@ public class HaxeDocLexer extends LexerBase {
   }
 
   /** The line's content after any managed prefix: a leading tag becomes its own token, the rest is opaque data. */
-  private static void segmentContent(@NotNull List<Segment> segments, int start, @NotNull String content) {
+  private static void segmentContent(List<Segment> segments, int start, String content) {
     if (content.isEmpty()) return;
     String afterSpaces = content.stripLeading();
     int spaces = content.length() - afterSpaces.length();
@@ -221,7 +219,7 @@ public class HaxeDocLexer extends LexerBase {
     segments.add(new Segment(DOC_DATA, start, start + content.length()));
   }
 
-  private static void addOrMergeWhitespace(@NotNull List<Segment> segments, int start, int end) {
+  private static void addOrMergeWhitespace(List<Segment> segments, int start, int end) {
     if (!segments.isEmpty()) {
       Segment last = segments.getLast();
       if (last.type == TokenType.WHITE_SPACE && last.end == start) {
@@ -233,8 +231,7 @@ public class HaxeDocLexer extends LexerBase {
   }
 
   /** The whitespace this lexer manages at a line start: the whole run in star style, the common prefix when the line carries it. */
-  @NotNull
-  private static String managedPrefix(boolean starStyle, @NotNull String leadingWhitespace, @Nullable String commonPrefix) {
+  private static String managedPrefix(boolean starStyle, String leadingWhitespace, @Nullable String commonPrefix) {
     if (starStyle) return leadingWhitespace;
     if (commonPrefix == null) return "";
     return leadingWhitespace.startsWith(commonPrefix) ? commonPrefix : "";

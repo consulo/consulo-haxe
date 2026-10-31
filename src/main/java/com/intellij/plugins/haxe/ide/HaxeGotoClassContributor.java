@@ -17,16 +17,15 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.navigation.ChooseByNameContributor;
-import com.intellij.navigation.NavigationItem;
-import com.intellij.openapi.project.Project;
+import consulo.ide.navigation.ChooseByNameContributor;
+import consulo.navigation.NavigationItem;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeClassNameUnifiedIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.index.HaxeClassNameStubIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.stubs.StubIndex;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.StubIndex;
+import consulo.util.collection.ArrayUtil;
 
 import java.util.Collection;
 
@@ -34,7 +33,6 @@ import java.util.Collection;
  * @author: Fedor.Korotkov
  */
 public class HaxeGotoClassContributor implements ChooseByNameContributor {
-  @NotNull
   @Override
   public NavigationItem[] getItemsByName(String name, String pattern, Project project, boolean includeNonProjectItems) {
     final GlobalSearchScope scope = includeNonProjectItems ? GlobalSearchScope.allScope(project) : GlobalSearchScope.projectScope(project);
@@ -42,7 +40,6 @@ public class HaxeGotoClassContributor implements ChooseByNameContributor {
     return result.toArray(new NavigationItem[0]);
   }
 
-  @NotNull
   @Override
   public String[] getNames(Project project, boolean includeNonProjectItems) {
     Collection<String> result = HaxeClassNameUnifiedIndex.getAllKeys(project);

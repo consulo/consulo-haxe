@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.ide.annotator;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.codeInspection.LocalQuickFix;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.inspection.LocalQuickFix;
 import com.intellij.codeInspection.LocalQuickFixBackedByIntentionAction;
-import com.intellij.codeInspection.ProblemDescriptor;
-import com.intellij.codeInspection.ProblemHighlightType;
-import com.intellij.codeInspection.ProblemsHolder;
-import com.intellij.lang.annotation.AnnotationBuilder;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.inspection.ProblemHighlightType;
+import consulo.language.editor.inspection.ProblemsHolder;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.document.util.TextRange;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,9 +20,9 @@ import java.util.List;
 /**
  * One reporting seam for semantic checks, so the same check code can run as
  * an annotator (on-the-fly errors in the highlighting pass) or as a
- * {@link com.intellij.codeInspection.LocalInspectionTool} (profile-controlled
+ * {@link consulo.language.editor.inspection.LocalInspectionTool} (profile-controlled
  * severity, suppression, batch runs under the Haxe group). The platform's
- * AnnotationHolder/AnnotationBuilder are {@code @ApiStatus.NonExtendable}, so
+ * AnnotationHolder/AnnotationBuilder are {@code }, so
  * this is a parallel builder, not an implementation of them.
  *
  * In inspection mode a problem whose severity equals the tool's DEFAULT level
@@ -45,16 +44,15 @@ public final class HaxeProblemReporter {
     this.toolDefaultLevel = toolDefaultLevel;
   }
 
-  public static HaxeProblemReporter of(@NotNull AnnotationHolder holder) {
+  public static HaxeProblemReporter of(AnnotationHolder holder) {
     return new HaxeProblemReporter(holder, null, null);
   }
 
-  public static HaxeProblemReporter of(@NotNull ProblemsHolder holder, @NotNull HighlightSeverity toolDefaultLevel) {
+  public static HaxeProblemReporter of(ProblemsHolder holder, HighlightSeverity toolDefaultLevel) {
     return new HaxeProblemReporter(null, holder, toolDefaultLevel);
   }
 
-  @NotNull
-  public Problem problem(@NotNull HighlightSeverity severity, @NotNull String message) {
+  public Problem problem(HighlightSeverity severity, String message) {
     return new Problem(severity, message);
   }
 
@@ -66,26 +64,23 @@ public final class HaxeProblemReporter {
     private PsiElement element;
     private TextRange textRange;
 
-    private Problem(@NotNull HighlightSeverity severity, @NotNull String message) {
+    private Problem(HighlightSeverity severity, String message) {
       this.severity = severity;
       this.message = message;
     }
 
-    @NotNull
-    public Problem range(@NotNull PsiElement rangeElement) {
+    public Problem range(PsiElement rangeElement) {
       this.element = rangeElement;
       return this;
     }
 
     /** An absolute document range; in inspection mode it anchors to the smallest containing element. */
-    @NotNull
-    public Problem range(@NotNull TextRange absoluteRange) {
+    public Problem range(TextRange absoluteRange) {
       this.textRange = absoluteRange;
       return this;
     }
 
-    @NotNull
-    public Problem withFix(@NotNull IntentionAction fix) {
+    public Problem withFix(IntentionAction fix) {
       fixes.add(fix);
       return this;
     }
@@ -140,8 +135,7 @@ public final class HaxeProblemReporter {
     }
   }
 
-  @NotNull
-  private ProblemHighlightType highlightTypeFor(@NotNull HighlightSeverity severity) {
+  private ProblemHighlightType highlightTypeFor(HighlightSeverity severity) {
     if (severity.equals(toolDefaultLevel)) return ProblemHighlightType.GENERIC_ERROR_OR_WARNING;
     if (severity == HighlightSeverity.ERROR) return ProblemHighlightType.GENERIC_ERROR;
     if (severity == HighlightSeverity.WARNING) return ProblemHighlightType.WARNING;
@@ -150,7 +144,7 @@ public final class HaxeProblemReporter {
   }
 
   @Nullable
-  private static PsiElement smallestElementContaining(@NotNull PsiFile file, @NotNull TextRange range) {
+  private static PsiElement smallestElementContaining(PsiFile file, TextRange range) {
     PsiElement element = file.findElementAt(range.getStartOffset());
     while (element != null && !element.getTextRange().contains(range)) {
       element = element.getParent();

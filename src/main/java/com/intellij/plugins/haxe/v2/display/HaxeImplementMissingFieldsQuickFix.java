@@ -1,26 +1,25 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.FileModificationService;
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.codeInspection.LocalQuickFix;
-import com.intellij.codeInspection.ProblemDescriptor;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.FileModificationService;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.ast.ASTNode;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.MissingFields;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiParserFacade;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiParserFacade;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Adds the members a MISSING_FIELDS entry lists to the end of the class the
@@ -35,14 +34,13 @@ final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, Local
   private final String typeName;
   private final MissingFields.Entry entry;
 
-  HaxeImplementMissingFieldsQuickFix(@NotNull String typeName, @NotNull MissingFields.Entry entry) {
+  HaxeImplementMissingFieldsQuickFix(String typeName, MissingFields.Entry entry) {
     this.text = labelOf(entry);
     this.typeName = typeName;
     this.entry = entry;
   }
 
-  @NotNull
-  private static String labelOf(@NotNull MissingFields.Entry entry) {
+  private static String labelOf(MissingFields.Entry entry) {
     if (entry.isFinalFields()) return HaxeBundle.message("haxe.diagnostics.fix.create.constructor");
     if (entry.isFieldAccess() && !entry.fields().isEmpty()) {
       MissingFields.MissingField field = entry.fields().getFirst();
@@ -53,32 +51,32 @@ final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, Local
   }
 
   @Override
-  public @NotNull String getText() {
+  public String getText() {
     return text;
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return text;
   }
 
   @Override
-  public @NotNull String getFamilyName() {
+  public String getFamilyName() {
     return HaxeBundle.message("haxe.diagnostics.fix.family");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     return targetClass(file) != null;
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     addMembers(project, file);
   }
 
   @Override
-  public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
     PsiElement element = descriptor.getPsiElement();
     if (element != null) {
       addMembers(project, element.getContainingFile());
@@ -90,7 +88,7 @@ final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, Local
     return true;
   }
 
-  private void addMembers(@NotNull Project project, @NotNull PsiFile file) {
+  private void addMembers(Project project, PsiFile file) {
     HaxeClass target = targetClass(file);
     PsiElement body = target == null ? null : target.getModel().getBodyPsi();
     PsiElement closingBrace = body == null ? null : closingBrace(body);
@@ -121,7 +119,7 @@ final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, Local
   }
 
   @Nullable
-  private static PsiElement closingBrace(@NotNull PsiElement body) {
+  private static PsiElement closingBrace(PsiElement body) {
     ASTNode last = body.getNode().getLastChildNode();
     return last != null && last.getElementType() == HaxeTokenTypes.PRCURLY ? last.getPsi() : null;
   }

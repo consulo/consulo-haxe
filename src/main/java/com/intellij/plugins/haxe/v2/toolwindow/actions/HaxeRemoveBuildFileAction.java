@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowEditors;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.BuildFileRow;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Tree context menu on a build file row: removes a manually added file, or hides
@@ -15,18 +14,18 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class HaxeRemoveBuildFileAction extends HaxeSelectedNodeAction<BuildFileRow> {
 
-  public HaxeRemoveBuildFileAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeRemoveBuildFileAction(HaxeToolWindowPanel panel) {
     super(panel, BuildFileRow.class, HaxeBundle.message("haxe.toolwindow.remove.build.file"));
   }
 
   @Override
-  protected void perform(@NotNull Project project, @NotNull BuildFileRow row) {
+  protected void perform(Project project, BuildFileRow row) {
     HaxeToolWindowEditors.confirmAndRemoveBuildFile(project, row);
   }
 
   /** "Remove" for a manually added file, "Hide" for a detected one. */
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     super.update(e);
     BuildFileRow row = selectedNode();
     if (row != null) {

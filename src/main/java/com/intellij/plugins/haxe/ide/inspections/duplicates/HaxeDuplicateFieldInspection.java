@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.inspections.duplicates;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import java.util.*;
@@ -17,7 +16,7 @@ import com.intellij.plugins.haxe.ide.inspections.hierarchy.HaxeClassInspectionUt
 public class HaxeDuplicateFieldInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeClass.class, HaxeDuplicateFieldInspection::checkDuplicateFields);
   }
   public static void checkDuplicateFields(final HaxeClass clazzPsi, final HaxeProblemReporter reporter) {

@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.ide.documentation.providers;
 
 import com.intellij.model.Pointer;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.HtmlBuilder;
-import com.intellij.openapi.util.text.HtmlChunk;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.ReadAction;
+import consulo.project.Project;
+import consulo.application.util.HtmlBuilder;
+import consulo.application.util.HtmlChunk;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.platform.backend.documentation.DocumentationResult;
 import com.intellij.platform.backend.documentation.DocumentationTarget;
 import com.intellij.platform.backend.presentation.TargetPresentation;
@@ -13,8 +13,7 @@ import com.intellij.plugins.haxe.display.protocol.CompletionItem;
 import com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationRenderer;
 import com.intellij.plugins.haxe.util.HaxeDocumentationUtil;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerCompletionService;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Quick documentation for a completion item from the compilation server. It
@@ -33,24 +32,24 @@ final class HaxeCompilerCompletionDocumentationTarget implements DocumentationTa
   private final VirtualFile file;
   private final CompletionItem item;
 
-  HaxeCompilerCompletionDocumentationTarget(@NotNull Project project, @NotNull VirtualFile file, @NotNull CompletionItem item) {
+  HaxeCompilerCompletionDocumentationTarget(Project project, VirtualFile file, CompletionItem item) {
     this.project = project;
     this.file = file;
     this.item = item;
   }
 
   @Override
-  public @NotNull TargetPresentation computePresentation() {
+  public TargetPresentation computePresentation() {
     return TargetPresentation.builder(item.name()).presentation();
   }
 
   @Override
-  public @NotNull Pointer<? extends DocumentationTarget> createPointer() {
+  public Pointer<? extends DocumentationTarget> createPointer() {
     return Pointer.hardPointer(this);
   }
 
   @Override
-  public @NotNull DocumentationResult computeDocumentation() {
+  public DocumentationResult computeDocumentation() {
     if (item.doc() != null) return DocumentationResult.documentation(render(item.doc()));
     boolean resolvable = item.index() >= 0 && (item.isField() || item.isEnumField() || item.isType());
     if (!resolvable) return DocumentationResult.documentation(render(null));

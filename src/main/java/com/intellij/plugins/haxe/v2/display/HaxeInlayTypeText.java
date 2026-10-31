@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,12 +17,12 @@ import java.util.List;
 final class HaxeInlayTypeText {
 
   /** One piece of the text; {@code namedType} is set on a type name, null on punctuation and unbound types. */
-  record Part(@NotNull String text, @Nullable JsonTypeRef namedType) {
+  record Part(String text, @Nullable JsonTypeRef namedType) {
   }
 
   private final List<Part> parts;
 
-  private HaxeInlayTypeText(@NotNull List<Part> parts) {
+  private HaxeInlayTypeText(List<Part> parts) {
     this.parts = List.copyOf(parts);
   }
 
@@ -36,17 +35,14 @@ final class HaxeInlayTypeText {
   }
 
   /** A text with no navigation, as tests seed it. */
-  @NotNull
-  static HaxeInlayTypeText plain(@NotNull String text) {
+  static HaxeInlayTypeText plain(String text) {
     return new HaxeInlayTypeText(List.of(new Part(text, null)));
   }
 
-  @NotNull
   List<Part> parts() {
     return parts;
   }
 
-  @NotNull
   String text() {
     StringBuilder text = new StringBuilder();
     for (Part part : parts) {
@@ -60,7 +56,7 @@ final class HaxeInlayTypeText {
     return text();
   }
 
-  private static void render(@Nullable JsonTypeRef type, @NotNull List<Part> parts) {
+  private static void render(@Nullable JsonTypeRef type, List<Part> parts) {
     switch (type) {
       case JsonTypeRef.NamedType named -> named(named, parts);
       case JsonTypeRef.FunctionType function -> function(function, parts);
@@ -70,7 +66,7 @@ final class HaxeInlayTypeText {
     }
   }
 
-  private static void named(@NotNull JsonTypeRef type, @NotNull List<Part> parts) {
+  private static void named(JsonTypeRef type, List<Part> parts) {
     String name = type.typeName();
     parts.add(new Part(name != null ? name : "?", type));
     List<JsonTypeRef> parameters = type.typeParameters();
@@ -80,7 +76,7 @@ final class HaxeInlayTypeText {
     parts.add(plainPart(">"));
   }
 
-  private static void function(@NotNull JsonTypeRef type, @NotNull List<Part> parts) {
+  private static void function(JsonTypeRef type, List<Part> parts) {
     parts.add(plainPart("("));
     List<JsonTypeRef> arguments = type.functionArguments().stream().map(JsonTypeRef.Argument::type).toList();
     renderList(arguments, parts);
@@ -89,7 +85,7 @@ final class HaxeInlayTypeText {
   }
 
   /** {@code Dynamic}, or {@code Dynamic<T>} when the compiler names the parameter type. */
-  private static void dynamic(@NotNull JsonTypeRef.DynamicType type, @NotNull List<Part> parts) {
+  private static void dynamic(JsonTypeRef.DynamicType type, List<Part> parts) {
     parts.add(plainPart("Dynamic"));
     if (type.args() == null) return;
     parts.add(plainPart("<"));
@@ -97,7 +93,7 @@ final class HaxeInlayTypeText {
     parts.add(plainPart(">"));
   }
 
-  private static void anonymous(@NotNull JsonTypeRef.AnonymousType type, @NotNull List<Part> parts) {
+  private static void anonymous(JsonTypeRef.AnonymousType type, List<Part> parts) {
     parts.add(plainPart("{"));
     boolean first = true;
     for (JsonTypeRef.AnonymousType.Field field : type.fields()) {
@@ -111,15 +107,14 @@ final class HaxeInlayTypeText {
   }
 
   /** The types, comma-separated. */
-  private static void renderList(@NotNull List<JsonTypeRef> types, @NotNull List<Part> parts) {
+  private static void renderList(List<JsonTypeRef> types, List<Part> parts) {
     for (int i = 0; i < types.size(); i++) {
       if (i > 0) parts.add(plainPart(", "));
       render(types.get(i), parts);
     }
   }
 
-  @NotNull
-  private static Part plainPart(@NotNull String text) {
+  private static Part plainPart(String text) {
     return new Part(text, null);
   }
 }

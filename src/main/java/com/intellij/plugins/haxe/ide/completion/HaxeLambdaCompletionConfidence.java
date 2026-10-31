@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.CompletionConfidence;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.ThreeState;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.completion.CompletionConfidence;
+import consulo.codeEditor.Editor;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.util.lang.ThreeState;
 
 /**
  * No completion auto-popup while a lambda template's parameter stop is
@@ -16,9 +15,9 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeLambdaCompletionConfidence extends CompletionConfidence {
 
   @Override
-  public @NotNull ThreeState shouldSkipAutopopup(@NotNull Editor editor,
-                                                 @NotNull PsiElement contextElement,
-                                                 @NotNull PsiFile psiFile,
+  public ThreeState shouldSkipAutopopup(Editor editor,
+                                                 PsiElement contextElement,
+                                                 PsiFile psiFile,
                                                  int offset) {
     boolean fillingIn = HaxeLambdaLookups.isLambdaTemplateActive(psiFile.getProject(), editor.getDocument());
     return fillingIn ? ThreeState.YES : ThreeState.UNSURE;

@@ -1,27 +1,25 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.fileEditor.FileEditor;
-import com.intellij.openapi.fileEditor.TextEditor;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.Task;
-import com.intellij.openapi.project.Project;
+import consulo.application.ApplicationManager;
+import consulo.fileEditor.FileEditor;
+import consulo.fileEditor.TextEditor;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.Task;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeUnsavedDocuments;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedCodePreview.PreparedPreview;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedCodePreview.PreviewOrigin;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedDumpService.Dumped;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedDumpService.Failed;
-import com.intellij.pom.PomNamedTarget;
-import com.intellij.pom.references.PomService;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiTarget;
+import consulo.language.pom.PomNamedTarget;
+import consulo.language.pom.PomService;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiTarget;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.TestOnly;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.concurrent.Future;
@@ -45,9 +43,9 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
   }
 
   /** What to open: a module's preview, at the spot or, unless {@link #NO_LINE}, at a line. */
-  private record PreviewRequest(@NotNull Project project,
-                                @NotNull HaxeCompilerDisplayService.DisplayContext context,
-                                @NotNull HaxeGeneratedPreviewSpot spot,
+  private record PreviewRequest(Project project,
+                                HaxeCompilerDisplayService.DisplayContext context,
+                                HaxeGeneratedPreviewSpot spot,
                                 int caretLine) {
   }
 
@@ -57,36 +55,33 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
   private final HaxeCompilerDisplayService.DisplayContext context;
   private final HaxeGeneratedPreviewSpot spot;
 
-  private HaxeGeneratedPreviewTarget(@NotNull PsiElement previewedElement,
-                                     @NotNull HaxeCompilerDisplayService.DisplayContext context,
-                                     @NotNull HaxeGeneratedPreviewSpot spot) {
+  private HaxeGeneratedPreviewTarget(PsiElement previewedElement,
+                                     HaxeCompilerDisplayService.DisplayContext context,
+                                     HaxeGeneratedPreviewSpot spot) {
     this.previewedElement = previewedElement;
     this.context = context;
     this.spot = spot;
   }
 
   /** A preview opening on the spot, wrapped as the PSI element navigation surfaces expect. */
-  @NotNull
-  public static PsiElement createElement(@NotNull PsiElement previewedElement,
-                                         @NotNull HaxeCompilerDisplayService.DisplayContext context,
-                                         @NotNull HaxeGeneratedPreviewSpot spot) {
+  public static PsiElement createElement(PsiElement previewedElement,
+                                         HaxeCompilerDisplayService.DisplayContext context,
+                                         HaxeGeneratedPreviewSpot spot) {
     HaxeGeneratedPreviewTarget target = new HaxeGeneratedPreviewTarget(previewedElement, context, spot);
     return PomService.convertToPsi(previewedElement.getProject(), target);
   }
 
-  @TestOnly
-  @NotNull
   HaxeGeneratedPreviewSpot spot() {
     return spot;
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return HaxeBundle.message("haxe.generated.preview.target.name", spot.title());
   }
 
   @Override
-  public @NotNull PsiElement getNavigationElement() {
+  public PsiElement getNavigationElement() {
     return previewedElement;
   }
 
@@ -114,7 +109,7 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
    * Builds a fresh dump of a stale preview's module and build and opens it in
    * the preview's place, at the caret line the stale one showed. EDT.
    */
-  static void regenerate(@NotNull Project project, @NotNull VirtualFile staleFile, @NotNull FileEditor fileEditor) {
+  static void regenerate(Project project, VirtualFile staleFile, FileEditor fileEditor) {
     PreviewOrigin origin = HaxeGeneratedCodePreview.originOf(staleFile);
     String typeDotPath = staleFile.getUserData(HaxeGeneratedCodePreview.PREVIEW_KEY);
     if (origin == null || typeDotPath == null) return;
@@ -122,7 +117,7 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
     open(new PreviewRequest(project, origin.context(), spot, caretLineOf(fileEditor)));
   }
 
-  private static int caretLineOf(@NotNull FileEditor fileEditor) {
+  private static int caretLineOf(FileEditor fileEditor) {
     return fileEditor instanceof TextEditor textEditor
            ? textEditor.getEditor().getCaretModel().getLogicalPosition().line
            : NO_LINE;
@@ -132,7 +127,7 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
    * Builds the dump unless the cached one is current and opens the preview.
    * Saves the documents first: the dump build compiles the files on disk. EDT.
    */
-  private static void open(@NotNull PreviewRequest request) {
+  private static void open(PreviewRequest request) {
     Project project = request.project();
     // the dump is a full compile - macros run
     if (!HaxeProjectTrust.confirmForAction(project, HaxeBundle.message("haxe.trust.action.generated.preview"))) {
@@ -146,7 +141,7 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
       private Preparation prepared;
 
       @Override
-      public void run(@NotNull ProgressIndicator indicator) {
+      public void run(ProgressIndicator indicator) {
         indicator.setIndeterminate(true);
         // the dump compile blocks in socket IO and cannot observe the
         // indicator, so it runs on its own thread. Cancel closes the dialog
@@ -170,8 +165,7 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
     dumpTask.queue();
   }
 
-  @NotNull
-  private static Preparation preparePreview(@NotNull PreviewRequest request) {
+  private static Preparation preparePreview(PreviewRequest request) {
     HaxeGeneratedDumpService dumpService = HaxeGeneratedDumpService.getInstance(request.project());
     return switch (dumpService.ensureDumps(request.context())) {
       case Failed failed -> failed(request, failed.message());
@@ -179,10 +173,9 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
     };
   }
 
-  @NotNull
-  private static Preparation prepareFrom(@NotNull PreviewRequest request,
-                                         @NotNull HaxeGeneratedDumpService dumpService,
-                                         @NotNull Dumped dumped) {
+  private static Preparation prepareFrom(PreviewRequest request,
+                                         HaxeGeneratedDumpService dumpService,
+                                         Dumped dumped) {
     String moduleDotPath = request.spot().moduleDotPath();
     Path moduleDump = dumpService.findModuleDump(dumped.targetDumpDir(), moduleDotPath);
     if (moduleDump == null) return failed(request, HaxeBundle.message("haxe.generated.preview.failed.no.module", moduleDotPath));
@@ -195,13 +188,12 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
     return new Preparation(placed, null);
   }
 
-  @NotNull
-  private static Preparation failed(@NotNull PreviewRequest request, @NotNull String message) {
+  private static Preparation failed(PreviewRequest request, String message) {
     log.info("generated-code preview of " + request.spot().moduleDotPath() + ": " + message);
     return new Preparation(null, message);
   }
 
-  private static void notifyFailure(@NotNull Project project, @NotNull String message) {
+  private static void notifyFailure(Project project, String message) {
     HaxeCompilerNotifications.getInstance(project).warn(HaxeBundle.message("haxe.generated.preview.failed.title"), message);
   }
 }

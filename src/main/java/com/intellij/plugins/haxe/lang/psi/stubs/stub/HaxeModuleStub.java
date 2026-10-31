@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.stub;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.stubs.StubBase;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.psi.stub.StubBase;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
 
 /**
  * Lightweight structural stub for the module rule.
@@ -13,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public class HaxeModuleStub extends StubBase<HaxeModule> {
 
-  public HaxeModuleStub(StubElement parent, @NotNull IElementType elementType) {
+  public HaxeModuleStub(StubElement parent, IElementType elementType) {
     super(parent, elementType);
   }
 

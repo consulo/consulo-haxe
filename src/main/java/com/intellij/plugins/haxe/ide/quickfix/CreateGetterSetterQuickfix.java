@@ -15,21 +15,19 @@
  */
 package com.intellij.plugins.haxe.ide.quickfix;
 
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.application.ApplicationManager;
+import consulo.language.editor.WriteCommandAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.generation.GetterSetterMethodBuilder;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiParserFacade;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiParserFacade;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 
@@ -53,26 +51,23 @@ public class CreateGetterSetterQuickfix extends BaseIntentionAction {
     this.generateGetter = generateGetter;
   }
 
-  @NotNull
   @Override
   public String getText() {
     return generateGetter ? "Generate getter" : "Generate setter";
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return getText();
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     return true;
   }
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     ApplicationManager.getApplication().invokeLater(() -> {
         if (classModel == null && moduleModel == null) return;
         if (classModel != null && classModel.getBodyPsi() == null) return;

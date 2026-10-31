@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.completion.PrioritizedLookupElement;
-import com.intellij.codeInsight.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
+import consulo.language.editor.completion.lookup.LookupElement;
 import org.jspecify.annotations.NonNull;
 
 public interface HaxeLookupElement extends Comparable<HaxeLookupElement> {

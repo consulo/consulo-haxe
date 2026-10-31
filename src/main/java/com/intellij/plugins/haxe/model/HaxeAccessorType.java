@@ -18,8 +18,8 @@
 package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.HaxePropertyAccessor;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 public enum HaxeAccessorType {
   DEFAULT("default"),

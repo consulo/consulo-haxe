@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.executors.DefaultRunExecutor;
-import com.intellij.execution.filters.TextConsoleBuilderFactory;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.execution.ui.RunContentDescriptor;
-import com.intellij.execution.ui.RunContentManager;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
+import consulo.execution.executor.DefaultRunExecutor;
+import consulo.execution.ui.console.TextConsoleBuilderFactory;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.execution.ui.RunContentDescriptor;
+import consulo.execution.ui.RunContentManager;
+import consulo.application.ApplicationManager;
+import consulo.module.Module;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.task.ModuleBuildTask;
@@ -16,8 +16,7 @@ import com.intellij.task.ProjectTaskContext;
 import com.intellij.task.ProjectTaskRunner;
 import com.intellij.task.TaskRunnerResults;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.concurrency.AsyncPromise;
 import org.jetbrains.concurrency.Promise;
 
@@ -36,7 +35,7 @@ import java.util.Set;
 public final class HaxeProjectTaskRunner extends ProjectTaskRunner {
 
   @Override
-  public boolean canRun(@NotNull Project project, @NotNull ProjectTask projectTask, @Nullable ProjectTaskContext context) {
+  public boolean canRun(Project project, ProjectTask projectTask, @Nullable ProjectTaskContext context) {
     if (!(projectTask instanceof ModuleBuildTask moduleTask)) return false;
     Module module = moduleTask.getModule();
     if (module.isDisposed()) return false;
@@ -45,9 +44,9 @@ public final class HaxeProjectTaskRunner extends ProjectTaskRunner {
   }
 
   @Override
-  public @NotNull Promise<Result> run(@NotNull Project project,
-                                      @NotNull ProjectTaskContext context,
-                                      ProjectTask @NotNull ... tasks) {
+  public Promise<Result> run(Project project,
+                                      ProjectTaskContext context,
+                                      ProjectTask ... tasks) {
     AsyncPromise<Result> promise = new AsyncPromise<>();
 
     Set<String> containerIds = new LinkedHashSet<>();
@@ -82,7 +81,7 @@ public final class HaxeProjectTaskRunner extends ProjectTaskRunner {
   }
 
   /** Opens the "Haxe Build" tab on the chain: its console streams the output, its Stop ends the chain. */
-  private static void showBuildConsole(@NotNull Project project, @NotNull HaxeBuildChain chain) {
+  private static void showBuildConsole(Project project, HaxeBuildChain chain) {
     ConsoleView console = TextConsoleBuilderFactory.getInstance()
       .createBuilder(project)
       .getConsole();

@@ -17,23 +17,23 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.type;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.ide.hierarchy.HierarchyNodeDescriptor;
-import com.intellij.openapi.editor.markup.TextAttributes;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ui.util.CompositeAppearance;
-import com.intellij.openapi.util.Comparing;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.colorScheme.TextAttributes;
+import consulo.project.Project;
+import consulo.ide.impl.idea.openapi.roots.ui.util.CompositeAppearance;
+import consulo.util.lang.Comparing;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyNodeDescriptor;
 import com.intellij.plugins.haxe.ide.hierarchy.method.HaxeMethodHierarchyNodeDescriptor;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeExternClassDeclaration;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiFile;
-import com.intellij.ui.LayeredIcon;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.desktop.awt.uiOld.LayeredIcon;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.awt.*;

@@ -15,17 +15,16 @@
  */
 package com.intellij.plugins.haxe.metadata.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxePsiCompositeElementImpl;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataTokenTypes;
 import com.intellij.plugins.haxe.metadata.psi.*;
 
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -36,7 +35,7 @@ public class HaxeMetaImpl extends HaxePsiCompositeElementImpl implements HaxeMet
   private static String CT_PREFIX = HaxeMetadataTokenTypes.CT_META_PREFIX.toString();
   private static String RT_PREFIX = HaxeMetadataTokenTypes.RT_META_PREFIX.toString();
 
-  public HaxeMetaImpl(@NotNull ASTNode node) {
+  public HaxeMetaImpl(ASTNode node) {
     super(node);
   }
 
@@ -51,7 +50,6 @@ public class HaxeMetaImpl extends HaxePsiCompositeElementImpl implements HaxeMet
   }
 
   @Override
-  @NotNull
   public PsiElement getContainer() {
     PsiElement container = UsefulPsiTreeUtil.getParent(this, HaxeTokenTypes.EMBEDDED_META);
     if (null == container) {

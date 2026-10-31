@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +35,7 @@ public final class HaxeToolConfigs {
    * config beside their working directory).
    */
   @Nullable
-  public static VirtualFile findConfigDirectory(@NotNull Project project, @NotNull VirtualFile file, @NotNull String configName) {
+  public static VirtualFile findConfigDirectory(Project project, VirtualFile file, String configName) {
     VirtualFile projectDir = ProjectUtil.guessProjectDir(project);
     VirtualFile directory = file.isDirectory() ? file : file.getParent();
     while (directory != null) {
@@ -49,9 +48,8 @@ public final class HaxeToolConfigs {
   }
 
   /** {@code haxelib run <tool> [modes] -s <source>...}: mode flags ({@code --check}, {@code --stdin}) go before the source list. */
-  @NotNull
-  public static List<String> toolCommand(@NotNull String haxelib, @NotNull String tool,
-                                         @NotNull List<String> modes, @NotNull List<String> sources) {
+  public static List<String> toolCommand(String haxelib, String tool,
+                                         List<String> modes, List<String> sources) {
     List<String> command = new ArrayList<>(List.of(haxelib, "run", tool));
     command.addAll(modes);
     for (String source : sources) {

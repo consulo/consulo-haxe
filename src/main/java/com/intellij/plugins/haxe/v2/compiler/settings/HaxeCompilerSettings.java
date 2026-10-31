@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.compiler.settings;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
+import consulo.module.Module;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -18,8 +17,7 @@ import java.util.Map;
  */
 public interface HaxeCompilerSettings {
 
-  @NotNull
-  static HaxeCompilerSettings getInstance(@NotNull Project project) {
+  static HaxeCompilerSettings getInstance(Project project) {
     return project.getService(HaxeCompilerSettings.class);
   }
 
@@ -28,7 +26,6 @@ public interface HaxeCompilerSettings {
    * "use compiler level" mode the level resolved from the configured SDK
    * (latest known level when no SDK is registered).
    */
-  @NotNull
   HaxeLanguageLevel getDefaultLanguageLevel();
 
 
@@ -40,24 +37,22 @@ public interface HaxeCompilerSettings {
   void setDefaultLanguageLevel(@Nullable HaxeLanguageLevel level);
 
   /** Explicit per-container overrides, keyed by container id. Containers without an entry use the default. */
-  @NotNull
   Map<String, HaxeLanguageLevel> getContainerLanguageLevelOverrides();
 
-  void setContainerLanguageLevelOverrides(@NotNull Map<String, HaxeLanguageLevel> overrides);
+  void setContainerLanguageLevelOverrides(Map<String, HaxeLanguageLevel> overrides);
 
   @Nullable
-  HaxeLanguageLevel getContainerLanguageLevelOverride(@NotNull String containerId);
+  HaxeLanguageLevel getContainerLanguageLevelOverride(String containerId);
 
   /** Sets or clears (when {@code level} is null) the override for a single container. */
-  void setContainerLanguageLevelOverride(@NotNull String containerId, @Nullable HaxeLanguageLevel level);
+  void setContainerLanguageLevelOverride(String containerId, @Nullable HaxeLanguageLevel level);
 
   /**
    * The container's level: its override, else the default - where "use
    * compiler level" resolves the CONTAINER's SDK, so containers with different
    * Environment SDKs get different levels.
    */
-  @NotNull
-  HaxeLanguageLevel getEffectiveLanguageLevel(@NotNull String containerId);
+  HaxeLanguageLevel getEffectiveLanguageLevel(String containerId);
 
   /**
    * The master toggle: whether editor highlighting uses the compilation
@@ -112,10 +107,9 @@ public interface HaxeCompilerSettings {
   void setUseLanguageLevelForConditionals(boolean enabled);
 
   /** Where completion and resolve get their symbols; see {@link HaxeCompletionMode}. */
-  @NotNull
   HaxeCompletionMode getCompletionMode();
 
-  void setCompletionMode(@NotNull HaxeCompletionMode mode);
+  void setCompletionMode(HaxeCompletionMode mode);
 
   /**
    * The master toggle for the compiler-backed IDE features: the per-feature
@@ -173,7 +167,6 @@ public interface HaxeCompilerSettings {
   }
 
   /** The completion mode in force: the chosen one while the master and the completion toggles are on, else IDE only. */
-  @NotNull
   default HaxeCompletionMode getEffectiveCompletionMode() {
     boolean enabled = isCompilerIdeFeaturesEnabled() && isCompilerCompletionEnabled();
     return enabled ? getCompletionMode() : HaxeCompletionMode.IDE_ONLY;
@@ -185,13 +178,12 @@ public interface HaxeCompilerSettings {
   }
 
   /** How display requests reach the compiler of an SDK of the generation; see {@link HaxeDisplayConnectionMode}. */
-  @NotNull
-  HaxeDisplayConnectionMode getDisplayConnectionMode(@NotNull HaxeServerGeneration generation);
+  HaxeDisplayConnectionMode getDisplayConnectionMode(HaxeServerGeneration generation);
 
-  void setDisplayConnectionMode(@NotNull HaxeServerGeneration generation, @NotNull HaxeDisplayConnectionMode mode);
+  void setDisplayConnectionMode(HaxeServerGeneration generation, HaxeDisplayConnectionMode mode);
 
   /** Whether an SDK of the generation sends its compiler requests to a dedicated display process rather than the shared server. */
-  default boolean usesDedicatedDisplayProcess(@NotNull HaxeServerGeneration generation) {
+  default boolean usesDedicatedDisplayProcess(HaxeServerGeneration generation) {
     return getDisplayConnectionMode(generation) == HaxeDisplayConnectionMode.DEDICATED_PROCESS;
   }
 }

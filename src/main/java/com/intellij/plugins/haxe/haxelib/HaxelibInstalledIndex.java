@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.content.bundle.Sdk;
+import consulo.virtualFileSystem.VirtualFile;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentSkipListSet;
@@ -40,7 +39,7 @@ public class HaxelibInstalledIndex {
     return selectedVersions.getOrDefault(Library, null);
   }
 
-  public static HaxelibInstalledIndex fetchFromHaxelib(@NotNull Sdk sdk, VirtualFile workDir){
+  public static HaxelibInstalledIndex fetchFromHaxelib(Sdk sdk, VirtualFile workDir){
     return parse(HaxelibCommandUtils.issueHaxelibCommand(sdk, workDir, "list"));
   }
 
@@ -52,8 +51,7 @@ public class HaxelibInstalledIndex {
    * haxelib's repository-format warning) are skipped; an "Unknown command"
    * answer is an empty index.
    */
-  @NotNull
-  public static HaxelibInstalledIndex parse(@NotNull List<String> listOutput) {
+  public static HaxelibInstalledIndex parse(List<String> listOutput) {
     HaxelibInstalledIndex index = new HaxelibInstalledIndex();
     if (!listOutput.isEmpty() && listOutput.getFirst().contains("Unknown command")) return index;
     for (String line : listOutput) {

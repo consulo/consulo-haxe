@@ -20,38 +20,37 @@ package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.psi.PsiModifier;
 import org.intellij.lang.annotations.MagicConstant;
-import org.jetbrains.annotations.NonNls;
 
 /**
  * @author: Srikanth.Ganapavarapu
  */
 public interface HaxePsiModifier extends PsiModifier, HaxePsiCompositeElement {
 
-  @NonNls String PUBLIC = "public";
-  @NonNls String PRIVATE = "private";
-  @NonNls String ABSTRACT = "abstract";
-  @NonNls String EMPTY = "";
+  String PUBLIC = "public";
+  String PRIVATE = "private";
+  String ABSTRACT = "abstract";
+  String EMPTY = "";
 
-  @NonNls String INLINE = "inline";
-  @NonNls String STATIC = "static";
-  @NonNls String DYNAMIC = "dynamic";
-  @NonNls String FINAL = "final";
-  @NonNls String VAR = "var";
-  @NonNls String OVERRIDE = "override";
-  @NonNls String OVERLOAD = "overload";
-  @NonNls String MACRO = "macro";
-  @NonNls String EXTERN = "extern";
+  String INLINE = "inline";
+  String STATIC = "static";
+  String DYNAMIC = "dynamic";
+  String FINAL = "final";
+  String VAR = "var";
+  String OVERRIDE = "override";
+  String OVERLOAD = "overload";
+  String MACRO = "macro";
+  String EXTERN = "extern";
 
-  @NonNls String FINAL_META = "@:final";
-  @NonNls String INLINE_META = "@:inline";
-  @NonNls String IS_VAR_META = "@:isVar";
-  @NonNls String EXTERN_META = "@:extern";
-  @NonNls String OVERLOAD_META = "@:overload";
+  String FINAL_META = "@:final";
+  String INLINE_META = "@:inline";
+  String IS_VAR_META = "@:isVar";
+  String EXTERN_META = "@:extern";
+  String OVERLOAD_META = "@:overload";
 
-  @NonNls String ENUM_META = "@:enum";
-  @NonNls String ABSTRACT_META = "@:abstract";
-  @NonNls String MACRO_META = "@:macro";
-  @NonNls String NATIVE = "@:native";
+  String ENUM_META = "@:enum";
+  String ABSTRACT_META = "@:abstract";
+  String MACRO_META = "@:macro";
+  String NATIVE = "@:native";
 
 
   @MagicConstant(stringValues = {

@@ -1,29 +1,28 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.ide.projectView.ProjectView;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.fileEditor.OpenFileDescriptor;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.LibraryOrderEntry;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.roots.OrderEntry;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.wm.ToolWindow;
-import com.intellij.openapi.wm.ToolWindowId;
-import com.intellij.openapi.wm.ToolWindowManager;
+import consulo.project.ui.view.ProjectView;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.navigation.OpenFileDescriptor;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.project.Project;
+import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.orderEntry.OrderEntry;
+import consulo.content.OrderRootType;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.ui.ex.toolWindow.ToolWindow;
+import consulo.project.ui.wm.ToolWindowId;
+import consulo.project.ui.wm.ToolWindowManager;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileNavigation;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibrarySync;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.*;
-import com.intellij.pom.Navigatable;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.navigation.Navigatable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 
@@ -38,7 +37,7 @@ public final class HaxeToolWindowNavigation {
   }
 
   @Nullable
-  public static Navigatable forSelection(@NotNull Project project, @Nullable Object userObject) {
+  public static Navigatable forSelection(Project project, @Nullable Object userObject) {
     return switch (userObject) {
       case BuildFileRow row -> fileDescriptor(project, row.buildFile().file());
       case TargetNode targetNode -> fileDescriptor(project, targetNode.buildFile().file());
@@ -52,18 +51,18 @@ public final class HaxeToolWindowNavigation {
   }
 
   @Nullable
-  private static Navigatable fileDescriptor(@NotNull Project project, @NotNull VirtualFile file) {
+  private static Navigatable fileDescriptor(Project project, VirtualFile file) {
     return file.isValid() ? new OpenFileDescriptor(project, file) : null;
   }
 
   @Nullable
-  private static Navigatable pathDescriptor(@NotNull Project project, @NotNull String path) {
+  private static Navigatable pathDescriptor(Project project, String path) {
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
     return file == null ? null : fileDescriptor(project, file);
   }
 
   /** Locates the define's declaration lazily, at navigation time. */
-  private record DefineNavigatable(@NotNull Project project, @NotNull DefineNode define) implements Navigatable {
+  private record DefineNavigatable(Project project, DefineNode define) implements Navigatable {
 
     @Override
     public void navigate(boolean requestFocus) {
@@ -73,8 +72,7 @@ public final class HaxeToolWindowNavigation {
       new OpenFileDescriptor(project, file, offset).navigate(requestFocus);
     }
 
-    @NotNull
-    private static String loadText(@NotNull VirtualFile file) {
+    private static String loadText(VirtualFile file) {
       Document document = FileDocumentManager.getInstance().getCachedDocument(file);
       if (document != null) {
         return document.getText();
@@ -99,7 +97,7 @@ public final class HaxeToolWindowNavigation {
   }
 
   /** Selects the synced haxelib module library's root under External Libraries. */
-  private record LibraryNavigatable(@NotNull Project project, @NotNull String libraryName) implements Navigatable {
+  private record LibraryNavigatable(Project project, String libraryName) implements Navigatable {
 
     @Override
     public void navigate(boolean requestFocus) {

@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
-import com.intellij.formatting.WrapType;
-import com.intellij.lang.ASTNode;
+import consulo.language.codeStyle.WrapType;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.formatter.WrappingUtil;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.ide.impl.psi.formatter.WrappingUtil;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +61,7 @@ public final class HaxeLiteralItemRules {
 
     /** The kind of the literal node; null for any other node. */
     @Nullable
-    public static Kind ofLiteral(@NotNull ASTNode node) {
+    public static Kind ofLiteral(ASTNode node) {
       IElementType type = node.getElementType();
       if (type == ARRAY_LITERAL) return ARRAY;
       if (type == MAP_LITERAL) return MAP;
@@ -70,7 +69,7 @@ public final class HaxeLiteralItemRules {
       return null;
     }
 
-    Thresholds thresholds(@NotNull HaxeCodeStyleSettings haxe) {
+    Thresholds thresholds(HaxeCodeStyleSettings haxe) {
       return switch (this) {
         case ARRAY -> new Thresholds(0, haxe.ARRAY_KEEP_TOTAL_LENGTH,
                                      haxe.ARRAY_FILL_EQUAL_ITEM_LENGTH, haxe.ARRAY_FILL_EQUAL_ITEM_COUNT,
@@ -86,7 +85,7 @@ public final class HaxeLiteralItemRules {
     }
 
     /** The literal's items: the expressions, entries or fields between its brackets; none for a comprehension or an empty literal. */
-    List<ASTNode> items(@NotNull ASTNode literal) {
+    List<ASTNode> items(ASTNode literal) {
       ASTNode holder = switch (this) {
         case ARRAY -> literal.findChildByType(EXPRESSION_LIST);
         case MAP -> literal.findChildByType(MAP_INITIALIZER_EXPRESSION_LIST);
@@ -104,7 +103,7 @@ public final class HaxeLiteralItemRules {
     }
 
     /** Whether the literal counts as written over several lines: for arrays and maps an item spans lines, for objects the literal does. */
-    boolean writtenOverLines(@NotNull ASTNode literal, @NotNull List<ASTNode> items) {
+    boolean writtenOverLines(ASTNode literal, List<ASTNode> items) {
       if (this == OBJECT) return literal.textContains('\n');
       return items.stream().anyMatch(item -> item.textContains('\n'));
     }
@@ -123,7 +122,7 @@ public final class HaxeLiteralItemRules {
 
   /** The thresholds of all three kinds, as one settings input of the cache. */
   record AllThresholds(Thresholds array, Thresholds map, Thresholds object) {
-    static AllThresholds of(@NotNull HaxeCodeStyleSettings haxe) {
+    static AllThresholds of(HaxeCodeStyleSettings haxe) {
       return new AllThresholds(Kind.ARRAY.thresholds(haxe), Kind.MAP.thresholds(haxe), Kind.OBJECT.thresholds(haxe));
     }
   }
@@ -138,8 +137,7 @@ public final class HaxeLiteralItemRules {
   }
 
   /** The literal's decision; NONE for a node that is no array, map or object literal, a comprehension or an empty literal. */
-  @NotNull
-  public static Decision decide(@NotNull ASTNode literal, @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe) {
+  public static Decision decide(ASTNode literal, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
     Kind kind = Kind.ofLiteral(literal);
     if (kind == null) return Decision.NONE;
     return HaxeWrapMemo.cached(literal, DECISION_MEMO, common, haxe, () -> decideLiteral(kind, literal, common, haxe));

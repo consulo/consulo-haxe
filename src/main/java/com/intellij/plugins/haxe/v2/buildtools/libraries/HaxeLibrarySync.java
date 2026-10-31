@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import com.intellij.openapi.roots.LibraryOrderEntry;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.roots.OrderEntry;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.orderEntry.OrderEntry;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.haxelib.*;
 import com.intellij.plugins.haxe.haxelib.HaxelibRepositoryLayout;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
@@ -16,13 +16,13 @@ import com.intellij.plugins.haxe.v2.buildtools.classpaths.HaxeExternalClasspaths
 import com.intellij.plugins.haxe.v2.buildtools.classpaths.HaxeExternalClasspaths.ExternalClasspath;
 import java.nio.file.Path;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeEffectiveBuildFileInfo;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.Task;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.Task;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
@@ -30,8 +30,7 @@ import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibPathParser.Libra
 import com.intellij.plugins.haxe.v2.migration.HaxeV1Migrator;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFrameworks;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -64,14 +63,13 @@ public final class HaxeLibrarySync {
   private static final List<String> HXP_TOOLCHAIN_LIBRARIES = List.of("hxp", "lime");
 
   /** A library a module's build declares, with the directory haxelib resolves it from: the declaring build's work directory. */
-  public record DeclaredDependency(@NotNull HaxeLibDependency dependency, @Nullable Path workDirectory) {
+  public record DeclaredDependency(HaxeLibDependency dependency, @Nullable Path workDirectory) {
   }
 
   private HaxeLibrarySync() {
   }
 
-  @NotNull
-  public static String managedLibraryName(@NotNull String libraryName) {
+  public static String managedLibraryName(String libraryName) {
     return MANAGED_PREFIX + libraryName;
   }
 
@@ -80,7 +78,7 @@ public final class HaxeLibrarySync {
    * carry the resolved version as a suffix ("haxelib: openfl 9.5.0"), so an
    * exact-name lookup would miss them.
    */
-  public static boolean isManagedEntryFor(@Nullable String entryName, @NotNull String libraryName) {
+  public static boolean isManagedEntryFor(@Nullable String entryName, String libraryName) {
     if (entryName == null) return false;
     String base = managedLibraryName(libraryName);
     return entryName.equals(base) || entryName.startsWith(base + " ");
@@ -102,21 +100,21 @@ public final class HaxeLibrarySync {
    * output listed with what its haxelib.json requires, and per dependency
    * the names the output listed in order (the closure).
    */
-  private record Resolution(@NotNull Map<String, List<String>> classpaths,
-                            @NotNull Map<String, Map<String, String>> definesByDependency,
-                            @NotNull Map<String, Library> libraries,
-                            @NotNull Map<String, List<String>> closureByDependency) {
+  private record Resolution(Map<String, List<String>> classpaths,
+                            Map<String, Map<String, String>> definesByDependency,
+                            Map<String, Library> libraries,
+                            Map<String, List<String>> closureByDependency) {
   }
 
   /** Everything a sync run records besides the workspace libraries, keyed by module name where per container. */
-  private record SyncResult(@NotNull Map<String, Map<String, Map<String, String>>> definesByModule,
-                            @NotNull Map<String, Library> libraries,
-                            @NotNull Map<String, Map<String, List<String>>> closuresByModule) {
+  private record SyncResult(Map<String, Map<String, Map<String, String>>> definesByModule,
+                            Map<String, Library> libraries,
+                            Map<String, Map<String, List<String>>> closuresByModule) {
   }
 
   /** One run's inputs, read in one read action: per module its declared libraries, and per module name its external classpaths. */
-  record Collected(@NotNull Map<Module, List<DeclaredDependency>> dependencies,
-                   @NotNull Map<String, List<ExternalClasspath>> externalClasspaths) {
+  record Collected(Map<Module, List<DeclaredDependency>> dependencies,
+                   Map<String, List<ExternalClasspath>> externalClasspaths) {
   }
 
   /**
@@ -125,18 +123,18 @@ public final class HaxeLibrarySync {
    * ({@link HaxeLibrarySyncQueue}); {@code onFinished} runs on the EDT once
    * a sync started after this request completed.
    */
-  public static void sync(@NotNull Project project, @Nullable Runnable onFinished) {
+  public static void sync(Project project, @Nullable Runnable onFinished) {
     HaxeLibrarySyncQueue.getInstance(project).request(onFinished);
   }
 
   /** One sync run; {@code onDone} runs on the EDT exactly once, whether the run applied libraries or stopped short. */
-  static void runOnce(@NotNull Project project, @NotNull Runnable onDone) {
+  static void runOnce(Project project, Runnable onDone) {
     new Task.Backgroundable(project, HaxeBundle.message("haxe.library.sync.progress"), false) {
       // once the workspace apply is scheduled, it signals the completion itself
       private boolean applying;
 
       @Override
-      public void run(@NotNull ProgressIndicator indicator) {
+      public void run(ProgressIndicator indicator) {
         Collected collected = HaxeReadActions.compute(() -> collect(project));
         if (project.isDisposed()) return;
         // they need no haxelib run: published before the slow lookups, so files resolve through them early
@@ -167,7 +165,7 @@ public final class HaxeLibrarySync {
   }
 
   /** On the EDT after the libraries landed: the defines and the dependency graph are recorded, then the end of the run is announced. */
-  private static void recordResolution(@NotNull Project project, @NotNull SyncResult result, @Nullable Runnable onFinished) {
+  private static void recordResolution(Project project, SyncResult result, @Nullable Runnable onFinished) {
     if (!project.isDisposed()) {
       HaxeLibraryDefinesStore.getInstance(project).replaceAll(result.definesByModule());
       HaxeLibraryGraph.getInstance(project).replaceAll(result.libraries(), result.closuresByModule());
@@ -180,8 +178,7 @@ public final class HaxeLibrarySync {
   }
 
   /** Every module's inputs; a module the legacy engine equips gets none ({@link #legacyEngineOwns}). Call in a read action. */
-  @NotNull
-  static Collected collect(@NotNull Project project) {
+  static Collected collect(Project project) {
     Collected collected = new Collected(new LinkedHashMap<>(), new LinkedHashMap<>());
     for (Module module : ModuleManager.getInstance(project).getModules()) {
       if (legacyEngineOwns(project, module)) {
@@ -197,11 +194,10 @@ public final class HaxeLibrarySync {
   }
 
   /** The libraries the module's builds ({@code sources}) declare, plus the hxp toolchain when it holds hxp scripts. */
-  @NotNull
-  private static List<DeclaredDependency> declaredDependencies(@NotNull Project project,
-                                                               @NotNull Module module,
-                                                               @NotNull List<HaxeBuildFile> buildFiles,
-                                                               @NotNull List<HaxeBuildFile> sources) {
+  private static List<DeclaredDependency> declaredDependencies(Project project,
+                                                               Module module,
+                                                               List<HaxeBuildFile> buildFiles,
+                                                               List<HaxeBuildFile> sources) {
     List<DeclaredDependency> declared = new ArrayList<>();
     for (HaxeBuildFile buildFile : sources) {
       Path workDirectory = haxelibWorkDirectory(project, module, buildFile);
@@ -220,14 +216,14 @@ public final class HaxeLibrarySync {
    * build without a directory.
    */
   @Nullable
-  private static Path haxelibWorkDirectory(@NotNull Project project, @NotNull Module module, @NotNull HaxeBuildFile buildFile) {
+  private static Path haxelibWorkDirectory(Project project, Module module, HaxeBuildFile buildFile) {
     String workDirectory = HaxeBuildWorkDirectories.workDirectory(project, buildFile.file());
     return workDirectory != null ? Path.of(workDirectory) : containerWorkDirectory(project, module);
   }
 
   /** The container root: where the libraries no build declares (the hxp toolchain) resolve from; null without a project directory. */
   @Nullable
-  private static Path containerWorkDirectory(@NotNull Project project, @NotNull Module module) {
+  private static Path containerWorkDirectory(Project project, Module module) {
     String root = HaxeContainers.containerRootPath(project, module.getName());
     return root == null ? null : Path.of(root);
   }
@@ -239,7 +235,7 @@ public final class HaxeLibrarySync {
    * (and drops what it attached earlier), so no dependency appears twice;
    * the module gets the sync's libraries once it is converted.
    */
-  private static boolean legacyEngineOwns(@NotNull Project project, @NotNull Module module) {
+  private static boolean legacyEngineOwns(Project project, Module module) {
     if (!HaxeV1Migrator.isLegacy(module)) return false;
     if (HaxelibProjectUpdater.tracksProject(project)) return true;
     for (OrderEntry entry : ModuleRootManager.getInstance(module).getOrderEntries()) {
@@ -259,10 +255,10 @@ public final class HaxeLibrarySync {
    * trade-off: the module's own sources can reference these libs too, and
    * only the compiler will complain.
    */
-  private static void addHxpToolchainLibraries(@NotNull Project project,
-                                               @NotNull Module module,
-                                               @NotNull List<HaxeBuildFile> buildFiles,
-                                               @NotNull List<DeclaredDependency> dependencies) {
+  private static void addHxpToolchainLibraries(Project project,
+                                               Module module,
+                                               List<HaxeBuildFile> buildFiles,
+                                               List<DeclaredDependency> dependencies) {
     boolean hasHxpScript = buildFiles.stream()
       .anyMatch(file -> file.type() == HaxeBuildFileType.HXP_PROJECT || file.type() == HaxeBuildFileType.HXP_SCRIPT);
     if (!hasHxpScript) return;
@@ -272,7 +268,7 @@ public final class HaxeLibrarySync {
     }
   }
 
-  private static void addIfNameAbsent(@NotNull List<DeclaredDependency> dependencies, @NotNull DeclaredDependency declared) {
+  private static void addIfNameAbsent(List<DeclaredDependency> dependencies, DeclaredDependency declared) {
     String key = declared.dependency().key();
     boolean known = dependencies.stream().anyMatch(existing -> existing.dependency().key().equals(key));
     if (!known) {
@@ -285,8 +281,7 @@ public final class HaxeLibrarySync {
    * ({@link HaxeEffectiveBuildFileInfo}); a landed evaluation asks for one
    * more sync through the queue's callback.
    */
-  @NotNull
-  private static List<HaxeLibDependency> effectiveLibraries(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  private static List<HaxeLibDependency> effectiveLibraries(Project project, HaxeBuildFile buildFile) {
     Runnable onEvaluated = HaxeLibrarySyncQueue.getInstance(project).resyncRequest();
     return HaxeEffectiveBuildFileInfo.of(project, buildFile, onEvaluated).libraries();
   }
@@ -297,10 +292,9 @@ public final class HaxeLibrarySync {
    * module's source roots hold the test sources too, and a marked tests
    * build need not be a known build file.
    */
-  @NotNull
-  private static List<HaxeBuildFile> dependencySources(@NotNull Project project,
-                                                       @NotNull Module module,
-                                                       @NotNull List<HaxeBuildFile> buildFiles) {
+  private static List<HaxeBuildFile> dependencySources(Project project,
+                                                       Module module,
+                                                       List<HaxeBuildFile> buildFiles) {
     List<HaxeBuildFile> sources = new ArrayList<>(buildFiles);
     for (HaxeBuildFile tests : testsBuildFiles(project, module, buildFiles)) {
       boolean known = sources.stream()
@@ -313,10 +307,9 @@ public final class HaxeLibrarySync {
   }
 
   /** The container's marked (or convention-suggested) tests build files that this module owns (see {@link HaxeTestFrameworks#testsBuildPaths}). */
-  @NotNull
-  private static List<HaxeBuildFile> testsBuildFiles(@NotNull Project project,
-                                                     @NotNull Module module,
-                                                     @NotNull List<HaxeBuildFile> buildFiles) {
+  private static List<HaxeBuildFile> testsBuildFiles(Project project,
+                                                     Module module,
+                                                     List<HaxeBuildFile> buildFiles) {
     Map<String, List<HaxeLibDependency>> librariesByPath = new LinkedHashMap<>();
     for (HaxeBuildFile buildFile : buildFiles) {
       librariesByPath.put(buildFile.file().getPath(), HaxeBuildSections.inspectSelected(project, buildFile).libraries());
@@ -334,7 +327,7 @@ public final class HaxeLibrarySync {
 
   /** Finds the path among the scanned files, or loads it directly (manually added files live outside the scan). */
   @Nullable
-  private static HaxeBuildFile byPath(@NotNull Project project, @NotNull List<HaxeBuildFile> scanned, @Nullable String path) {
+  private static HaxeBuildFile byPath(Project project, List<HaxeBuildFile> scanned, @Nullable String path) {
     if (StringUtil.isEmptyOrSpaces(path)) return null;
     for (HaxeBuildFile buildFile : scanned) {
       if (buildFile.file().getPath().equals(path)) return buildFile;
@@ -342,15 +335,14 @@ public final class HaxeLibrarySync {
     return HaxeBuildFileScanner.findBuildFile(project, path);
   }
 
-  private static boolean ownedBy(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull Module module) {
+  private static boolean ownedBy(Project project, HaxeBuildFile buildFile, Module module) {
     return HaxeContainers.containerIdFor(project, buildFile.file()).equals(module.getName());
   }
 
-  @NotNull
-  private static Resolution resolveClasspaths(@NotNull Project project,
-                                              @NotNull Module module,
-                                              @NotNull List<DeclaredDependency> dependencies,
-                                              @NotNull ProgressIndicator indicator) {
+  private static Resolution resolveClasspaths(Project project,
+                                              Module module,
+                                              List<DeclaredDependency> dependencies,
+                                              ProgressIndicator indicator) {
     Sdk sdk = HaxeToolPathResolver.resolveSdk(project, module.getName());
     Map<String, List<String>> libraries = new LinkedHashMap<>();
     Map<String, Map<String, String>> definesByDependency = new LinkedHashMap<>();
@@ -389,8 +381,7 @@ public final class HaxeLibrarySync {
   }
 
   /** The graph node of a section: its resolved version, and the requirements and folder of the haxelib.json above its roots. */
-  @NotNull
-  private static Library resolvedLibrary(@NotNull LibrarySection section, @Nullable String version) {
+  private static Library resolvedLibrary(LibrarySection section, @Nullable String version) {
     Path manifest = HaxelibManifest.find(section.classpaths());
     List<HaxeLibraryGraph.Requirement> requires = manifest == null ? List.of() : HaxelibManifest.requirements(manifest);
     return new Library(section.name(), version, requires, section.extraDefines(), libraryRoot(section, manifest));
@@ -398,7 +389,7 @@ public final class HaxeLibrarySync {
 
   /** The library's folder as lime takes it: the haxelib.json's, else the classpath haxelib prints right before the library's version define. */
   @Nullable
-  private static String libraryRoot(@NotNull LibrarySection section, @Nullable Path manifest) {
+  private static String libraryRoot(LibrarySection section, @Nullable Path manifest) {
     if (manifest != null) return FileUtil.toSystemIndependentName(manifest.getParent().toString());
     if (section.classpaths().isEmpty()) return null;
     return FileUtil.toSystemIndependentName(Path.of(section.classpaths().getLast()).toString());
@@ -428,8 +419,7 @@ public final class HaxeLibrarySync {
     return false;
   }
 
-  @NotNull
-  private static List<String> unionPreservingOrder(@NotNull List<String> first, @NotNull List<String> second) {
+  private static List<String> unionPreservingOrder(List<String> first, List<String> second) {
     List<String> union = new ArrayList<>(first);
     for (String path : second) {
       if (!union.contains(path)) {
@@ -439,8 +429,7 @@ public final class HaxeLibrarySync {
     return union;
   }
 
-  @NotNull
-  private static List<String> haxelibPathOutput(@NotNull Project project, @NotNull Module module, @NotNull DeclaredDependency declared) {
+  private static List<String> haxelibPathOutput(Project project, Module module, DeclaredDependency declared) {
     HaxeLibDependency dependency = declared.dependency();
     String spec = dependency.name();
     // a release version can be passed to `haxelib path`; git/path specs cannot

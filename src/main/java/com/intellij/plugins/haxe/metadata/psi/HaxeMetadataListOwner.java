@@ -17,8 +17,7 @@ package com.intellij.plugins.haxe.metadata.psi;
 
 import com.intellij.plugins.haxe.metadata.HaxeMetadataList;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public interface HaxeMetadataListOwner {
 
@@ -28,7 +27,6 @@ public interface HaxeMetadataListOwner {
    * @param metadataType The type of metadata to retrieve; null for all types.
    * @return A list of metadata items for this element.
    */
-  @NotNull
   HaxeMetadataList getMetadataList(@Nullable Class<? extends HaxeMeta> metadataType);
 
   boolean hasMetadata(HaxeMetadataTypeName name, @Nullable Class<? extends HaxeMeta> metadataType);

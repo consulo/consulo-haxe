@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.profiler;
 
-import com.intellij.execution.Executor;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.executor.Executor;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -42,13 +41,13 @@ public interface HaxeTracyCapture {
    * is one, and the capture takes ITS settings.
    */
   @Nullable
-  Handle start(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
-               @NotNull Executor executor);
+  Handle start(Project project, String displayName, Path sessionFile,
+               Executor executor);
 
   /** Null-safe form of {@link #start}: null without the profiler module too. */
   @Nullable
-  static Handle startCapture(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
-                             @NotNull Executor executor) {
+  static Handle startCapture(Project project, String displayName, Path sessionFile,
+                             Executor executor) {
     HaxeTracyCapture capture = getInstance();
     return capture == null ? null : capture.start(project, displayName, sessionFile, executor);
   }

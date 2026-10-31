@@ -20,13 +20,13 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.extapi.psi.PsiFileBase;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.fileTypes.FileType;
-import com.intellij.openapi.project.DumbService;
+import consulo.language.impl.psi.PsiFileBase;
+import consulo.language.ast.ASTNode;
+import consulo.application.ApplicationManager;
+import consulo.virtualFileSystem.fileType.FileType;
+import consulo.project.DumbService;
 import com.intellij.openapi.roots.PackageIndex;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
@@ -36,13 +36,11 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxePackageStub;
 import com.intellij.plugins.haxe.model.HaxeFileModel;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.tree.FileElement;
-import com.intellij.psi.stubs.PsiFileStub;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.impl.ast.FileElement;
+import consulo.language.psi.stub.PsiFileStub;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -57,7 +55,7 @@ public class HaxeFile extends PsiFileBase
 
   private HaxeFileModel haxeFileModel;
 
-  public HaxeFile(@NotNull FileViewProvider viewProvider) {
+  public HaxeFile(FileViewProvider viewProvider) {
     super(viewProvider, HaxeLanguage.INSTANCE);
   }
 
@@ -81,7 +79,6 @@ public class HaxeFile extends PsiFileBase
   }
 
 
-  @NotNull
   @Override
   public FileType getFileType() {
     return HaxeFileType.INSTANCE;
@@ -99,7 +96,7 @@ public class HaxeFile extends PsiFileBase
 
 
   @Override
-  public PsiElement setName(@NotNull String newName) throws IncorrectOperationException {
+  public PsiElement setName(String newName) throws IncorrectOperationException {
    return super.setName(newName);
   }
 
@@ -111,18 +108,16 @@ public class HaxeFile extends PsiFileBase
   }
 
   @Override
-  public boolean hasModifierProperty(@PsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  public boolean hasModifierProperty(@PsiModifier.ModifierConstant String name) {
     // usually files don't have annotations or modifiers associated with them
     return false;
   }
 
-  @NotNull
   @Override
   public PsiClass[] getClasses() {
     return HaxeHierarchyUtils.getClassArray(this);
   }
 
-  @NotNull
   public List<HaxeClass> getClassList() {
     return HaxeHierarchyUtils.getClassList(this);
   }
@@ -133,13 +128,13 @@ public class HaxeFile extends PsiFileBase
     return node != null ? (PsiPackageStatement)node.getPsi() : null;
   }
 
-  public static boolean isImportHx(@NotNull String fileName) {
+  public static boolean isImportHx(String fileName) {
     return IMPORT_HX_NAME.equals(fileName);
   }
 
   /** The package an import.hx belongs to: the one its folder maps to; null when the folder is under no source root. */
   @Nullable
-  public static String importHxPackage(@NotNull PsiFile file) {
+  public static String importHxPackage(PsiFile file) {
     VirtualFile virtualFile = file.getVirtualFile();
     return virtualFile == null ? null : PackageIndex.getInstance(file.getProject()).getPackageName(virtualFile);
   }
@@ -185,7 +180,6 @@ public class HaxeFile extends PsiFileBase
   }
 
 
-  @NotNull
   public HaxeFileModel getModel() {
     if(haxeFileModel != null && haxeFileModel.isValid()) return haxeFileModel;
     haxeFileModel =new HaxeFileModel(this);

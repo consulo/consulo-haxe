@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.tools;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VfsUtilCore;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.language.editor.CommonDataKeys;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeConsoleCommandRunner;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -26,25 +25,23 @@ import java.util.List;
 abstract class HaxeFileToolAction extends DumbAwareAction {
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.BGT;
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     e.getPresentation().setEnabledAndVisible(knownConfigDirectory(e) != null);
   }
 
   /** Which config file gates and anchors this action. */
-  @NotNull
   abstract String configName();
 
   /** The haxelib the action runs. */
-  @NotNull
   abstract String toolHaxelib();
 
   @Nullable
-  static VirtualFile haxeFile(@NotNull AnActionEvent e) {
+  static VirtualFile haxeFile(AnActionEvent e) {
     VirtualFile file = e.getData(CommonDataKeys.VIRTUAL_FILE);
     if (e.getProject() == null || file == null || file.isDirectory()) return null;
     return "hx".equalsIgnoreCase(file.getExtension()) ? file : null;
@@ -52,7 +49,7 @@ abstract class HaxeFileToolAction extends DumbAwareAction {
 
   /** The config directory as already detected; null while unknown or when none exists. */
   @Nullable
-  VirtualFile knownConfigDirectory(@NotNull AnActionEvent e) {
+  VirtualFile knownConfigDirectory(AnActionEvent e) {
     Project project = e.getProject();
     VirtualFile file = haxeFile(e);
     if (project == null || file == null) return null;
@@ -61,7 +58,7 @@ abstract class HaxeFileToolAction extends DumbAwareAction {
 
   /** The config directory searched now, for the action's run. */
   @Nullable
-  VirtualFile configDirectory(@NotNull AnActionEvent e) {
+  VirtualFile configDirectory(AnActionEvent e) {
     Project project = e.getProject();
     VirtualFile file = haxeFile(e);
     if (project == null || file == null) return null;
@@ -69,15 +66,14 @@ abstract class HaxeFileToolAction extends DumbAwareAction {
   }
 
   /** The haxelib executable for the file's container, honoring its environment SDK. */
-  @NotNull
-  static String haxelibFor(@NotNull Project project, @NotNull VirtualFile file) {
+  static String haxelibFor(Project project, VirtualFile file) {
     String containerId = HaxeContainers.containerIdFor(project, file);
     String sdkName = HaxeEnvironmentStore.getInstance(project).getSdkName(containerId);
     return HaxeToolPathResolver.resolveHaxelibExecutable(project, sdkName);
   }
 
   /** {@code haxelib run <tool> <flags> -s <file>} in the config directory, shown in the run console. */
-  void runFileTool(@NotNull AnActionEvent e, @NotNull List<String> flags, @Nullable Runnable onTerminated) {
+  void runFileTool(AnActionEvent e, List<String> flags, @Nullable Runnable onTerminated) {
     Project project = e.getProject();
     VirtualFile file = haxeFile(e);
     VirtualFile configDirectory = configDirectory(e);

@@ -25,10 +25,8 @@ import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -36,15 +34,15 @@ import java.util.List;
  * @author: Fedor.Korotkov
  */
 public class HaxePresentableUtil {
-  public static String setterName(@NotNull @Nls String name) {
+  public static String setterName(String name) {
     return "set_" + name;
   }
 
-  public static String getterName(@NotNull @Nls String name) {
+  public static String getterName(String name) {
     return "get_" + name;
   }
 
-  public static String startsWithUpperCase(@NotNull @Nls String name) {
+  public static String startsWithUpperCase(String name) {
     if (name.length() == 1) {
       return String.valueOf(Character.toUpperCase(name.charAt(0)));
     }
@@ -52,12 +50,10 @@ public class HaxePresentableUtil {
   }
 
 
-  @NotNull
   public static String getPresentableParameterList(HaxeNamedComponent element) {
     return getPresentableParameterList(element, new HaxeGenericResolver(), true, false);
   }
 
-  @NotNull
   @Deprecated(forRemoval = true) //"Use overload with HaxeGenericResolver"
   public static String getPresentableParameterList(HaxeNamedComponent element, HaxeGenericSpecialization specialization, boolean addTypes, boolean addOptionalAndDefaults) {
     final StringBuilder result = new StringBuilder();
@@ -94,7 +90,6 @@ public class HaxePresentableUtil {
 
     return result.toString();
   }
-  @NotNull
   public static String getPresentableParameterList(HaxeNamedComponent element, HaxeGenericResolver resolver, boolean addTypes, boolean addOptionalAndDefaults) {
     final StringBuilder result = new StringBuilder();
     final HaxeParameterList parameterList = PsiTreeUtil.getStubChildOfType(element, HaxeParameterList.class);
@@ -301,7 +296,7 @@ public class HaxePresentableUtil {
     return asNullable("Unknown");
   }
 
-  public static String buildTypeText(@NotNull HaxeFunctionType functionType, HaxeGenericSpecialization specialization) {
+  public static String buildTypeText(HaxeFunctionType functionType, HaxeGenericSpecialization specialization) {
 
     final List<HaxeFunctionArgument> arguments = functionType.getFunctionArgumentList();
     StringBuilder builder = new StringBuilder();
@@ -333,7 +328,7 @@ public class HaxePresentableUtil {
   }
 
 
-    public static String buildTypeTextNoResolve(@NotNull HaxeTypeTag typeTag) {
+    public static String buildTypeTextNoResolve(HaxeTypeTag typeTag) {
       HaxeFunctionType functionType = typeTag.getFunctionType();
       if(functionType != null) return buildTypeText(functionType, HaxeGenericSpecialization.EMPTY);
       HaxeTypeOrAnonymous typeOrAnonymous = typeTag.getTypeOrAnonymous();

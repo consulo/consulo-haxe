@@ -1,39 +1,34 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeLocalVarDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeLocalVarDeclarationList;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 
 public class RemoveTypeTagFromFieldIntention extends BaseIntentionAction {
 
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return getText();
   }
-  @NotNull
   @Override
   public String getText() {
     return HaxeBundle.message("haxe.quickfix.remove.type.tag");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
     HaxePsiField myField = attemptToFindField(editor, file);
     return  myField != null && myField.getTypeTag() != null;
@@ -41,7 +36,7 @@ public class RemoveTypeTagFromFieldIntention extends BaseIntentionAction {
 
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     HaxePsiField myField = attemptToFindField(editor, file);
     if (myField != null && myField.getTypeTag() != null) {
       myField.getTypeTag().delete();

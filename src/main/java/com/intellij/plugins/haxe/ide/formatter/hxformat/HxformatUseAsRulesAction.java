@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.actionSystem.ToggleAction;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.language.editor.CommonDataKeys;
+import consulo.ui.ex.action.ToggleAction;
+import consulo.application.dumb.DumbAware;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A context-menu toggle on an hxformat.json. Checking it switches the
@@ -23,18 +22,18 @@ import org.jetbrains.annotations.Nullable;
 public final class HxformatUseAsRulesAction extends ToggleAction implements DumbAware {
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.BGT;
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     super.update(e);
     e.getPresentation().setEnabledAndVisible(configFile(e) != null);
   }
 
   @Override
-  public boolean isSelected(@NotNull AnActionEvent e) {
+  public boolean isSelected(AnActionEvent e) {
     Project project = e.getProject();
     VirtualFile file = configFile(e);
     if (project == null || file == null) return false;
@@ -42,7 +41,7 @@ public final class HxformatUseAsRulesAction extends ToggleAction implements Dumb
   }
 
   @Override
-  public void setSelected(@NotNull AnActionEvent e, boolean state) {
+  public void setSelected(AnActionEvent e, boolean state) {
     Project project = e.getProject();
     VirtualFile file = configFile(e);
     if (project == null || file == null) return;
@@ -54,7 +53,7 @@ public final class HxformatUseAsRulesAction extends ToggleAction implements Dumb
   }
 
   @Nullable
-  private static VirtualFile configFile(@NotNull AnActionEvent e) {
+  private static VirtualFile configFile(AnActionEvent e) {
     if (e.getProject() == null) return null;
     VirtualFile file = e.getData(CommonDataKeys.VIRTUAL_FILE);
     boolean isConfig = file != null && !file.isDirectory()

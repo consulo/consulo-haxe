@@ -2,8 +2,7 @@ package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,10 +27,10 @@ public final class HaxelibPathParser {
    * lines. A {@code --macro} sets its defines at compile time; only the
    * compiler knows them.
    */
-  public record LibrarySection(@NotNull String name,
+  public record LibrarySection(String name,
                                @Nullable String version,
-                               @NotNull List<String> classpaths,
-                               @NotNull List<HaxeDefine> extraDefines) {
+                               List<String> classpaths,
+                               List<HaxeDefine> extraDefines) {
   }
 
   /// Splits `haxelib path <lib>` output into per-library sections. Each
@@ -43,8 +42,7 @@ public final class HaxelibPathParser {
   /// `-D` line with no classpath before it is an extraParams define of the
   /// section that follows, never a marker. Trailing classpaths without a marker
   /// (extraParams.hxml additions) fall to `requestedLib` with no version.
-  @NotNull
-  public static List<LibrarySection> parseSections(@NotNull String requestedLib, @NotNull List<String> outputLines) {
+  public static List<LibrarySection> parseSections(String requestedLib, List<String> outputLines) {
     List<LibrarySection> sections = new ArrayList<>();
     List<String> pending = new ArrayList<>();
     List<HaxeDefine> pendingDefines = new ArrayList<>();
@@ -74,8 +72,7 @@ public final class HaxelibPathParser {
   }
 
   /** {@code -D name} or {@code -D name=value}. */
-  @NotNull
-  private static HaxeDefine defineOf(@NotNull String flagLine) {
+  private static HaxeDefine defineOf(String flagLine) {
     String define = flagLine.substring(DEFINE_PREFIX.length()).trim();
     int equals = define.indexOf('=');
     if (equals < 0) return new HaxeDefine(define, null);

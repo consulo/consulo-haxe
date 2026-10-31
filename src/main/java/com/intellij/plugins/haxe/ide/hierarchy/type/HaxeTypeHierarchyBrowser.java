@@ -17,18 +17,17 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.type;
 
-import com.intellij.ide.hierarchy.HierarchyNodeDescriptor;
-import com.intellij.ide.hierarchy.HierarchyTreeStructure;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.ide.impl.idea.ide.hierarchy.HierarchyTreeStructure;
 import com.intellij.ide.hierarchy.type.TypeHierarchyBrowser;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 
 import com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeSubtypesHierarchyTreeStructure;
 import com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeSupertypesHierarchyTreeStructure;
 import com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeTypeHierarchyTreeStructure;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import static com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeSubtypesHierarchyTreeStructure.getSuperTypesAsArray;
 
@@ -44,7 +43,7 @@ public class HaxeTypeHierarchyBrowser extends TypeHierarchyBrowser {
     super(project, psiClass);
   }
 
-  protected HierarchyTreeStructure createHierarchyTreeStructure(@NotNull final String typeName, @NotNull final PsiElement psiElement) {
+  protected HierarchyTreeStructure createHierarchyTreeStructure(final String typeName, final PsiElement psiElement) {
     HierarchyTreeStructure currentActiveTree = null;
     if (getSupertypesHierarchyType().equals(typeName)) {
       currentActiveTree = new HaxeSupertypesHierarchyTreeStructure(myProject, (PsiClass) psiElement);
@@ -64,7 +63,7 @@ public class HaxeTypeHierarchyBrowser extends TypeHierarchyBrowser {
   // --------
   // this is essential for auto-scrolling to source
   //
-  protected PsiElement getElementFromDescriptor(@NotNull HierarchyNodeDescriptor descriptor) {
+  protected PsiElement getElementFromDescriptor(HierarchyNodeDescriptor descriptor) {
     if (!(descriptor instanceof HaxeTypeHierarchyNodeDescriptor)) return null;
     return ((HaxeTypeHierarchyNodeDescriptor) descriptor).getHaxeClass();
   }

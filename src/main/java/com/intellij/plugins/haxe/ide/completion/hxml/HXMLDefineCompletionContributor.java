@@ -18,20 +18,19 @@
 package com.intellij.plugins.haxe.ide.completion.hxml;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.patterns.PlatformPatterns;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.hxml.psi.HXMLDefine;
 import com.intellij.plugins.haxe.hxml.psi.HXMLTypes;
 import com.intellij.plugins.haxe.hxml.psi.HXMLValue;
 import com.intellij.plugins.haxe.ide.HXMLCompletionItem;
 import com.intellij.plugins.haxe.util.HaxeCompletionCache;
-import com.intellij.util.ProcessingContext;
+import consulo.language.util.ProcessingContext;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -50,13 +49,12 @@ public class HXMLDefineCompletionContributor extends CompletionContributor {
     extend(CompletionType.BASIC, PlatformPatterns.psiElement().withParent(HXMLValue.class).withSuperParent(2, HXMLDefine.class), createProvider());
   }
 
-  @NotNull
   private CompletionProvider<CompletionParameters> createProvider() {
     return new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
+      protected void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+                                    CompletionResultSet result) {
 
         //VirtualFile file = parameters.getEditor().getVirtualFile();   // TODO use this when Android studio switches to 2023.x
         VirtualFile file = parameters.getOriginalFile().getVirtualFile();

@@ -7,10 +7,9 @@ import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.v2.display.HaxeUsageSearch;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,14 +21,14 @@ public class HaxeUnusedFieldInspection extends LocalInspectionTool {
 
     @Nullable
     @Override
-    public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull InspectionManager manager, boolean isOnTheFly) {
+    public ProblemDescriptor[] checkFile(PsiFile file, InspectionManager manager, boolean isOnTheFly) {
         if (!(file instanceof HaxeFile)) return null;
         List<HaxeFieldDeclaration> unusedFieldDeclarations = new ArrayList<>();
         new HaxeAnnotatingVisitor() {
 
 
             @Override
-            public void visitFieldDeclaration(@NotNull HaxeFieldDeclaration fieldDeclaration) {
+            public void visitFieldDeclaration(HaxeFieldDeclaration fieldDeclaration) {
                 if (fieldDeclaration.isPublic()) return;
                 if (fieldDeclaration.isOverride()) return;
                 // registry-known metadata may be consumed invisibly (subsumes the

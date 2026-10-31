@@ -3,12 +3,11 @@ package com.intellij.plugins.haxe.lang.psi.stubs.stub;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
 import com.intellij.plugins.haxe.model.HaxeCompilerMetadata;
-import com.intellij.psi.stubs.StubBase;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.psi.stub.StubBase;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
 import org.intellij.lang.annotations.MagicConstant;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Stub for field declarations (including module-level fields and optional fields,
@@ -41,7 +40,7 @@ public class HaxeFieldStub extends StubBase<HaxePsiField> implements StubWithNam
   @Nullable private final String setter;
 
   public HaxeFieldStub(StubElement parent,
-                        @NotNull IElementType elementType,
+                        IElementType elementType,
                         @Nullable String name,
                         boolean isStatic,
                         boolean isPublic,
@@ -62,7 +61,7 @@ public class HaxeFieldStub extends StubBase<HaxePsiField> implements StubWithNam
   }
 
   public HaxeFieldStub(StubElement parent,
-                        @NotNull IElementType elementType,
+                        IElementType elementType,
                         @Nullable String name,
                         int keywordFlags,
                         int metaFlags,

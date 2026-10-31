@@ -18,33 +18,32 @@
 package com.intellij.plugins.haxe.model.fixer;
 
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.StripSpaces;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeRemoveElementFixer extends HaxeFixer {
 
   PsiElement element;
   StripSpaces stripSpaces;
 
-  public HaxeRemoveElementFixer(@Nullable String text, @NotNull PsiElement element, StripSpaces strips) {
+  public HaxeRemoveElementFixer(@Nullable String text, PsiElement element, StripSpaces strips) {
     super(text == null ? "HaxeRemoveElementFixer" : text);
     this.element = element;
     this.stripSpaces = strips;
   }
 
-  public HaxeRemoveElementFixer(@Nullable String text, @NotNull PsiElement element) {
+  public HaxeRemoveElementFixer(@Nullable String text, PsiElement element) {
     this(text, element, StripSpaces.NONE);
   }
 
   @Override
-  public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile original) {
+  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile original) {
     TextRange range = element.getTextRange();
     editor.getDocument().replaceString(range.getStartOffset(), range.getEndOffset(), "");
     return IntentionPreviewInfo.DIFF;

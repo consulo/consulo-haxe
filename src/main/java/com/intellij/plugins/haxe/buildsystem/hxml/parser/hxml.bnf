@@ -1,7 +1,7 @@
 {
   parserClass="com.intellij.plugins.haxe.hxml.HXMLParser"
 
-  extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+  extends="consulo.language.impl.psi.ASTWrapperPsiElement"
 
   psiClassPrefix="HXML"
   psiImplClassSuffix="Impl"

@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.compiler;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerTypeCatalogService;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.psi.scope.GlobalSearchScope;
 import java.util.ArrayList;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The compiler leg of the unified FQN class lookup: macro-generated types the
@@ -21,8 +20,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public class HaxeFullyQualifiedClassNameCompilerIndex {
 
-    public static List<HaxeClass> getByFqn(@NotNull String fqn,
-                                           @NotNull Project project,
+    public static List<HaxeClass> getByFqn(String fqn,
+                                           Project project,
                                            @SuppressWarnings("unused") @Nullable GlobalSearchScope scope) {
         HaxeCompilerTypeCatalogService catalog = HaxeCompilerTypeCatalogService.getInstance(project);
         List<HaxeClass> result = new ArrayList<>();

@@ -1,19 +1,17 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.navigation.ItemPresentation;
-import com.intellij.openapi.util.NlsSafe;
+import consulo.language.ast.ASTNode;
+import consulo.navigation.ItemPresentation;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeModuleStub;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.model.HaxeModuleModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiNamedElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiNamedElement;
+import consulo.language.ast.IElementType;
+import consulo.language.util.IncorrectOperationException;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -21,11 +19,11 @@ public abstract class HaxeModulePsiMixinImpl extends HaxeStubBasedPsiElementBase
 
     private HaxeModuleModel model;
 
-    public HaxeModulePsiMixinImpl(@NotNull ASTNode node) {
+    public HaxeModulePsiMixinImpl(ASTNode node) {
         super(node);
     }
 
-    public HaxeModulePsiMixinImpl(@NotNull HaxeModuleStub stub, @NotNull IElementType nodeType) {
+    public HaxeModulePsiMixinImpl(HaxeModuleStub stub, IElementType nodeType) {
         super(stub, nodeType);
     }
 
@@ -43,7 +41,7 @@ public abstract class HaxeModulePsiMixinImpl extends HaxeStubBasedPsiElementBase
     }
 
     @Override
-    public PsiElement setName(@NlsSafe @NotNull String name) throws IncorrectOperationException {
+    public PsiElement setName(String name) throws IncorrectOperationException {
         return this; // Ignoring as this element is inheriting its name from the file name
     }
 
@@ -51,7 +49,7 @@ public abstract class HaxeModulePsiMixinImpl extends HaxeStubBasedPsiElementBase
     public ItemPresentation getPresentation() {
         return new ItemPresentation() {
             @Override
-            public @NlsSafe @Nullable String getPresentableText() {
+            public @Nullable String getPresentableText() {
                 return getModel().getName();
             }
 
@@ -61,7 +59,7 @@ public abstract class HaxeModulePsiMixinImpl extends HaxeStubBasedPsiElementBase
             }
 
             @Override
-            public @NlsSafe @Nullable String getLocationString() {
+            public @Nullable String getLocationString() {
                 return getModel().getPackageName();
             }
         };

@@ -17,13 +17,12 @@
  */
 package com.intellij.plugins.haxe.ide.surroundWith;
 
-import com.intellij.lang.surroundWith.SurroundDescriptor;
-import com.intellij.lang.surroundWith.Surrounder;
+import consulo.language.editor.surroundWith.SurroundDescriptor;
+import consulo.language.editor.surroundWith.Surrounder;
 import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatement;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +31,6 @@ import java.util.List;
  * @author: Fedor.Korotkov
  */
 public class HaxeSurroundDescriptor implements SurroundDescriptor {
-  @NotNull
   @Override
   public PsiElement[] getElementsToSurround(PsiFile file, int startOffset, int endOffset) {
     final List<PsiElement> path = UsefulPsiTreeUtil.getPathToParentOfType(file.findElementAt(startOffset), HaxeBlockStatement.class);
@@ -48,7 +46,6 @@ public class HaxeSurroundDescriptor implements SurroundDescriptor {
     return result.toArray(new PsiElement[0]);
   }
 
-  @NotNull
   @Override
   public Surrounder[] getSurrounders() {
     return new Surrounder[]{

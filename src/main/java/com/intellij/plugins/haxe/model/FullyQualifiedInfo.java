@@ -20,8 +20,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import lombok.Getter;
 import lombok.With;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -30,7 +29,7 @@ public class FullyQualifiedInfo {
   public static final char PATH_SEPARATOR = '.';
   public static final String PARAMETER_SEPARATOR = "#";
 
-  @Getter @NotNull final public String packageName;
+  @Getter final public String packageName;
   @Getter @Nullable final public String moduleName;
   @Getter @Nullable final public String className;
   @Getter @Nullable final public String memberName;

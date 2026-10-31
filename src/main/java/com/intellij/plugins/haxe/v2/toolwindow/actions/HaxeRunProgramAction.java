@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.execution.Executor;
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.executors.DefaultRunExecutor;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import consulo.execution.executor.Executor;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.execution.executor.DefaultRunExecutor;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowLaunches;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
@@ -16,8 +16,7 @@ import com.intellij.plugins.haxe.v2.runconfig.HaxeDebugSupport;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchKind;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ProgramNode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Run / Debug on the Build &amp; run tree row and on a launching action row:
@@ -30,7 +29,7 @@ public final class HaxeRunProgramAction extends DumbAwareAction {
   private final HaxeToolWindowPanel panel;
   private final boolean debug;
 
-  public HaxeRunProgramAction(@NotNull HaxeToolWindowPanel panel, boolean debug) {
+  public HaxeRunProgramAction(HaxeToolWindowPanel panel, boolean debug) {
     super(HaxeBundle.message(debug ? "haxe.toolwindow.debug.action" : "haxe.toolwindow.run.action"),
           null,
           debug ? AllIcons.Actions.StartDebugger : AllIcons.Actions.Execute);
@@ -39,7 +38,7 @@ public final class HaxeRunProgramAction extends DumbAwareAction {
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     if (project == null) return;
     Executor executor = debug ? DefaultDebugExecutor.getDebugExecutorInstance()
@@ -52,7 +51,7 @@ public final class HaxeRunProgramAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     // the Debug variant shows only for targets a debugger lane exists for -
     // neko, for one, runs but cannot be debugged
     e.getPresentation().setEnabledAndVisible(applicable(e.getProject(), panel.getSelectedUserObject()));
@@ -78,7 +77,7 @@ public final class HaxeRunProgramAction extends DumbAwareAction {
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

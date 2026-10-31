@@ -18,14 +18,13 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.lang.cacheBuilder.WordsScanner;
-import com.intellij.lang.findUsages.FindUsagesProvider;
+import consulo.language.cacheBuilder.WordsScanner;
+import consulo.language.findUsage.FindUsagesProvider;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
@@ -41,7 +40,7 @@ public class HaxeFindUsagesProvider implements FindUsagesProvider {
   }
 
   @Override
-  public boolean canFindUsagesFor(@NotNull PsiElement psiElement) {
+  public boolean canFindUsagesFor(PsiElement psiElement) {
     boolean ret = false;
     PsiElement parent = HaxeFindUsagesUtil.getTargetElement(psiElement);
     if (null != parent) {
@@ -54,12 +53,11 @@ public class HaxeFindUsagesProvider implements FindUsagesProvider {
   }
 
   @Override
-  public String getHelpId(@NotNull PsiElement psiElement) {
+  public String getHelpId(PsiElement psiElement) {
     return null;
   }
 
-  @NotNull
-  public String getType(@NotNull final PsiElement element) {
+  public String getType(final PsiElement element) {
     String result = HaxeComponentType.getName(HaxeFindUsagesUtil.getTargetElement(element));
     if (null == result) {
       result = "reference";
@@ -70,8 +68,7 @@ public class HaxeFindUsagesProvider implements FindUsagesProvider {
     return result;
   }
 
-  @NotNull
-  public String getDescriptiveName(@NotNull final PsiElement element) {
+  public String getDescriptiveName(final PsiElement element) {
     String result = HaxeComponentType.getPresentableName(HaxeFindUsagesUtil.getTargetElement(element));
     if (null == result) {
       result = "";
@@ -79,8 +76,7 @@ public class HaxeFindUsagesProvider implements FindUsagesProvider {
     return result;
   }
 
-  @NotNull
-  public String getNodeText(@NotNull final PsiElement element, final boolean useFullName) {
+  public String getNodeText(final PsiElement element, final boolean useFullName) {
     PsiElement parent = HaxeFindUsagesUtil.getTargetElement(element);
     if (null != parent) {
       if (useFullName) {

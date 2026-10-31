@@ -1,14 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -54,29 +52,27 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   private final @Nullable Project project;
   private State state = new State();
 
-  public HaxeIdeOverridesStore(@NotNull Project project) {
+  public HaxeIdeOverridesStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise load/get/set without a project; no events fire then. */
-  @TestOnly
   public HaxeIdeOverridesStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeIdeOverridesStore getInstance(@NotNull Project project) {
+  public static HaxeIdeOverridesStore getInstance(Project project) {
     return project.getService(HaxeIdeOverridesStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     state.version = STATE_VERSION;
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.buildFiles == null) {
       state.buildFiles = new ArrayList<>();
     }
@@ -91,8 +87,7 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   }
 
   /** The build file's define entries, in name order. */
-  @NotNull
-  public List<DefineOverride> getDefines(@NotNull String buildFilePath) {
+  public List<DefineOverride> getDefines(String buildFilePath) {
     BuildFileOverrides overrides = find(buildFilePath);
     if (overrides == null) return List.of();
     return overrides.defines.stream()
@@ -103,7 +98,7 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   }
 
   /** Replaces the build file's define entries (the IDE Overrides dialog applies the whole list). */
-  public void setDefines(@NotNull String buildFilePath, @NotNull List<DefineOverride> defines) {
+  public void setDefines(String buildFilePath, List<DefineOverride> defines) {
     List<DefineState> serialized = new ArrayList<>();
     for (DefineOverride define : defines) {
       if (StringUtil.isEmptyOrSpaces(define.name())) continue;
@@ -114,16 +109,16 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   }
 
   /** Adds or updates a SET entry, keeping any other entries. */
-  public void putDefine(@NotNull String buildFilePath, @NotNull String name, @NotNull String value) {
+  public void putDefine(String buildFilePath, String name, String value) {
     putEntry(buildFilePath, toState(name, value, DefineEffect.SET));
   }
 
   /** Adds a REMOVE entry, which hides a define the build sets; replaces any entry of the same name. */
-  public void putUndefine(@NotNull String buildFilePath, @NotNull String name) {
+  public void putUndefine(String buildFilePath, String name) {
     putEntry(buildFilePath, toState(name, "", DefineEffect.REMOVE));
   }
 
-  public void removeDefine(@NotNull String buildFilePath, @NotNull String name) {
+  public void removeDefine(String buildFilePath, String name) {
     BuildFileOverrides overrides = find(buildFilePath);
     if (overrides != null) {
       overrides.defines.removeIf(define -> name.equals(define.name));
@@ -133,18 +128,18 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
 
   /** The stored custom target ({@code --custom-target} name), or null when unset. */
   @Nullable
-  public String getCustomTarget(@NotNull String buildFilePath) {
+  public String getCustomTarget(String buildFilePath) {
     BuildFileOverrides overrides = find(buildFilePath);
     return overrides == null ? null : StringUtil.nullize(overrides.customTarget, true);
   }
 
-  public void setCustomTarget(@NotNull String buildFilePath, @Nullable String customTarget) {
+  public void setCustomTarget(String buildFilePath, @Nullable String customTarget) {
     getOrCreate(buildFilePath).customTarget = customTarget == null ? null : StringUtil.nullize(customTarget.trim());
     changed(buildFilePath);
   }
 
   /** The overrides follow their build file when it, or a folder above it, is moved or renamed; whether anything moved. */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     boolean moved = false;
     for (BuildFileOverrides overrides : state.buildFiles) {
       String movedPath = HaxeStoredPaths.moved(overrides.buildFilePath, oldPath, newPath);
@@ -154,7 +149,7 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
     return moved;
   }
 
-  private void putEntry(@NotNull String buildFilePath, @NotNull DefineState entry) {
+  private void putEntry(String buildFilePath, DefineState entry) {
     BuildFileOverrides overrides = getOrCreate(buildFilePath);
     overrides.defines.removeIf(define -> entry.name.equals(define.name));
     overrides.defines.add(entry);
@@ -162,17 +157,16 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   }
 
   /** Drops an entry left with nothing set, so the stored file lists only build files that have overrides. */
-  private void changed(@NotNull String buildFilePath) {
+  private void changed(String buildFilePath) {
     state.buildFiles.removeIf(overrides -> buildFilePath.equals(overrides.buildFilePath) && isEmpty(overrides));
     HaxeBuildSettingsListener.publisher(project).ideOverridesChanged(buildFilePath);
   }
 
-  private static boolean isEmpty(@NotNull BuildFileOverrides overrides) {
+  private static boolean isEmpty(BuildFileOverrides overrides) {
     return overrides.defines.isEmpty() && StringUtil.isEmptyOrSpaces(overrides.customTarget);
   }
 
-  @NotNull
-  private static DefineState toState(@NotNull String name, @NotNull String value, @NotNull DefineEffect effect) {
+  private static DefineState toState(String name, String value, DefineEffect effect) {
     DefineState defineState = new DefineState();
     defineState.name = name;
     defineState.value = value;
@@ -180,8 +174,7 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
     return defineState;
   }
 
-  @NotNull
-  private static DefineOverride toDefine(@NotNull DefineState defineState) {
+  private static DefineOverride toDefine(DefineState defineState) {
     DefineEffect effect;
     try {
       effect = DefineEffect.valueOf(StringUtil.notNullize(defineState.effect, DefineEffect.SET.name()));
@@ -193,15 +186,14 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   }
 
   @Nullable
-  private BuildFileOverrides find(@NotNull String buildFilePath) {
+  private BuildFileOverrides find(String buildFilePath) {
     return state.buildFiles.stream()
       .filter(overrides -> buildFilePath.equals(overrides.buildFilePath))
       .findFirst()
       .orElse(null);
   }
 
-  @NotNull
-  private BuildFileOverrides getOrCreate(@NotNull String buildFilePath) {
+  private BuildFileOverrides getOrCreate(String buildFilePath) {
     BuildFileOverrides overrides = find(buildFilePath);
     if (overrides == null) {
       overrides = new BuildFileOverrides();

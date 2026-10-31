@@ -20,9 +20,9 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.impl.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
@@ -30,12 +30,10 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeDebugUtil;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerResolveService;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.resolve.ResolveCache;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.resolve.ResolveCache;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -70,7 +68,7 @@ public final class HaxeResolver implements ResolveCache.AbstractResolver<HaxeRef
   // and RecursionManager mechanics live in HaxeResolveFrames
   private final HaxeResolveFrames frames = new HaxeResolveFrames();
 
-  public static @NotNull HaxeResolver getInstance(@NotNull Project project) {
+  public static HaxeResolver getInstance(Project project) {
     return project.getService(HaxeResolver.class);
   }
 
@@ -82,7 +80,7 @@ public final class HaxeResolver implements ResolveCache.AbstractResolver<HaxeRef
    * a blueprint arriving later must not be shadowed by a cached empty result.
    */
   @Override
-  public List<? extends PsiElement> resolve(@NotNull HaxeReference reference, boolean incompleteCode) {
+  public List<? extends PsiElement> resolve(HaxeReference reference, boolean incompleteCode) {
     List<? extends PsiElement> elements = staticResolve(reference, incompleteCode);
     if (elements == null || elements.isEmpty()) {
       List<? extends PsiElement> compilerResolved =
@@ -94,7 +92,7 @@ public final class HaxeResolver implements ResolveCache.AbstractResolver<HaxeRef
     return elements == null ? EMPTY_LIST : elements;
   }
 
-  private List<? extends PsiElement> staticResolve(@NotNull HaxeReference reference, boolean incompleteCode) {
+  private List<? extends PsiElement> staticResolve(HaxeReference reference, boolean incompleteCode) {
        /** See docs on {@link HaxeDebugUtil#isCachingDisabled} for how to set this flag. */
        boolean skipCachingForDebug = HaxeDebugUtil.isCachingDisabled();
 
@@ -147,7 +145,7 @@ public final class HaxeResolver implements ResolveCache.AbstractResolver<HaxeRef
 
 
   @Nullable
-  private List<? extends PsiElement> doResolve(@NotNull HaxeReference reference, boolean incompleteCode) {
+  private List<? extends PsiElement> doResolve(HaxeReference reference, boolean incompleteCode) {
     boolean traceEnabled = log.isTraceEnabled();
     String referenceText =   getReferenceTextFromStubOrPsi(reference);
     if (traceEnabled) {
@@ -187,7 +185,7 @@ public final class HaxeResolver implements ResolveCache.AbstractResolver<HaxeRef
    * pipeline might have resolved it, so caching boundaries must not treat
    * data built on it as complete.
    */
-  private List<? extends PsiElement> reentrantResolve(@NotNull HaxeReference reference, boolean incompleteCode) {
+  private List<? extends PsiElement> reentrantResolve(HaxeReference reference, boolean incompleteCode) {
     if (frames.restrictedResolveInProgress(reference)) {
       // second-level re-entry: no pipeline left to try
       HaxeEvaluationTaint.taint();
@@ -205,12 +203,11 @@ public final class HaxeResolver implements ResolveCache.AbstractResolver<HaxeRef
 
 
   /** Pipeline runs so far, for tests bounding the fan-out of a resolve. */
-  @TestOnly
   public int pipelineRuns() {
     return resolves.get();
   }
 
-  private List<? extends PsiElement> doResolveInner(@NotNull HaxeReference reference, boolean incompleteCode, String referenceText, boolean reentrant) {
+  private List<? extends PsiElement> doResolveInner(HaxeReference reference, boolean incompleteCode, String referenceText, boolean reentrant) {
     resolves.incrementAndGet();
 
     if (reference instanceof HaxeLiteralExpression || reference instanceof HaxeConstantExpression) {

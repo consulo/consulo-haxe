@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.project.Project;
+import consulo.application.ReadAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.haxelib.HaxelibLocalDocs;
 import com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationRenderer;
 import java.io.IOException;
@@ -11,8 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Renders a library version's local doc files (readme/changelog/license)
@@ -25,12 +24,11 @@ final class HaxelibDocsLoader {
 
   private final HaxeDocumentationRenderer markdownRenderer;
 
-  HaxelibDocsLoader(@NotNull Project project) {
+  HaxelibDocsLoader(Project project) {
     markdownRenderer = new HaxeDocumentationRenderer(project);
   }
 
-  @NotNull
-  List<HaxelibDetailsPane.DocTab> loadDocs(@NotNull Path repoRoot, @NotNull String name, @NotNull String version) {
+  List<HaxelibDetailsPane.DocTab> loadDocs(Path repoRoot, String name, String version) {
     Path directory = HaxelibLocalDocs.versionDirectory(repoRoot, name, version);
     if (directory == null) return List.of();
     List<HaxelibDetailsPane.DocTab> docs = new ArrayList<>();
@@ -59,8 +57,7 @@ final class HaxelibDocsLoader {
    * the typical CI/version badges would each render as a broken-image box,
    * so those are dropped.
    */
-  @NotNull
-  private static String adaptImagesForSwing(@NotNull String html) {
+  private static String adaptImagesForSwing(String html) {
     // an entire <img ...> tag whose src attribute points at an .svg file or
     // a shields.io badge (served as SVG regardless of extension)
     String withoutSvg = html.replaceAll("<img[^>]*src=\"[^\"]*(?:\\.svg|img\\.shields\\.io)[^\"]*\"[^>]*>", "");
@@ -68,7 +65,7 @@ final class HaxelibDocsLoader {
   }
 
   @Nullable
-  private static URL directoryUrl(@NotNull Path directory) {
+  private static URL directoryUrl(Path directory) {
     try {
       return directory.toUri().toURL();
     }

@@ -18,19 +18,17 @@
 package com.intellij.plugins.haxe.ide.inspections;
 
 import com.intellij.codeInspection.*;
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.FileASTNode;
+import consulo.language.ast.ASTNode;
+import consulo.language.ast.FileASTNode;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.impl.source.tree.LeafElement;
-import com.intellij.psi.impl.source.tree.TreeUtil;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.impl.ast.LeafElement;
+import consulo.language.impl.ast.TreeUtil;
+import consulo.language.ast.IElementType;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,13 +38,10 @@ import java.util.Stack;
  * Created by ebishton on 2/19/15.
  */
 public class HaxePreprocessorInspection extends LocalInspectionTool {
-  @NotNull
   public String getGroupDisplayName() {
     return HaxeBundle.message("inspections.group.name");
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getDisplayName() {
     return HaxeBundle.message("haxe.inspection.preprocessor.symbol.name");
@@ -57,7 +52,6 @@ public class HaxePreprocessorInspection extends LocalInspectionTool {
     return true;
   }
 
-  @NotNull
   @Override
   public String getShortName() {
     return "HaxePreprocessorInspection";
@@ -65,7 +59,7 @@ public class HaxePreprocessorInspection extends LocalInspectionTool {
 
   @Nullable
   @Override
-  public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull final InspectionManager manager, final boolean isOnTheFly) {
+  public ProblemDescriptor[] checkFile(PsiFile file, final InspectionManager manager, final boolean isOnTheFly) {
     if (!(file instanceof HaxeFile)) return null;
     final List<ProblemDescriptor> result = new ArrayList<ProblemDescriptor>();
     final ProblemReporter reporter = new ProblemReporter() {
@@ -122,7 +116,7 @@ public class HaxePreprocessorInspection extends LocalInspectionTool {
     return ArrayUtil.toObjectArray(result, ProblemDescriptor.class);
   }
 
-  private void validateLevel(List<ASTNode> nodes, @NotNull ProblemReporter reporter) {
+  private void validateLevel(List<ASTNode> nodes, ProblemReporter reporter) {
 
     if (nodes.isEmpty()) {
       return;
@@ -162,7 +156,7 @@ public class HaxePreprocessorInspection extends LocalInspectionTool {
     }
   }
 
-  private void markAllNodes(@NotNull List<ASTNode> nodes, @NotNull String message, @NotNull ProblemReporter reporter) {
+  private void markAllNodes(List<ASTNode> nodes, String message, ProblemReporter reporter) {
     for (ASTNode node : nodes) {
       reporter.reportProblem(node, message);
     }

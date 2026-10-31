@@ -1,40 +1,36 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.openapi.util.NlsSafe;
 import com.intellij.psi.PsiAnnotation;
 import com.intellij.psi.PsiNameHelper;
 import com.intellij.psi.PsiType;
 import com.intellij.psi.PsiTypeVisitor;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 public class HaxePsiPrimitiveType extends PsiType {
   private final String myName;
 
-  public HaxePsiPrimitiveType(@NotNull String name, PsiAnnotation @NotNull [] annotations) {
+  public HaxePsiPrimitiveType(String name, PsiAnnotation [] annotations) {
     super(annotations);
     myName = name;
   }
 
   @Override
-  public @NotNull @NlsSafe String getPresentableText() {
+  public String getPresentableText() {
     return getText(false, false);
   }
 
 
-  @NotNull
   @Override
   public String getCanonicalText(boolean annotated) {
     return getText(true, annotated);
   }
 
   @Override
-  public @NotNull @NlsSafe String getCanonicalText() {
+  public String getCanonicalText() {
     return null;
   }
 
-  @NotNull
   @Override
   public String getInternalCanonicalText() {
     return getCanonicalText(true);
@@ -59,12 +55,12 @@ public class HaxePsiPrimitiveType extends PsiType {
   }
 
   @Override
-  public boolean equalsToText(@NotNull String text) {
+  public boolean equalsToText(String text) {
     return myName.equals(text);
   }
 
   @Override
-  public <A> A accept(@NotNull PsiTypeVisitor<A> visitor) {
+  public <A> A accept(PsiTypeVisitor<A> visitor) {
     return visitor.visitType(this);
   }
 
@@ -75,7 +71,7 @@ public class HaxePsiPrimitiveType extends PsiType {
   }
 
   @Override
-  public PsiType @NotNull [] getSuperTypes() {
+  public PsiType [] getSuperTypes() {
     return EMPTY_ARRAY;
   }
 }

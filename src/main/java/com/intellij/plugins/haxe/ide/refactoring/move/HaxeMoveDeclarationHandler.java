@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.ide.refactoring.move;
 
-import com.intellij.codeInsight.editorActions.moveUpDown.LineRange;
-import com.intellij.codeInsight.editorActions.moveUpDown.StatementUpDownMover;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.LogicalPosition;
+import consulo.language.editor.moveUpDown.LineRange;
+import consulo.language.editor.moveUpDown.StatementUpDownMover;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.LogicalPosition;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.psi.*;
-import com.intellij.application.options.CodeStyle;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.impl.source.tree.LazyParseablePsiElement;
-import com.intellij.psi.impl.source.tree.TreeUtil;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyle;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.impl.psi.LazyParseablePsiElement;
+import consulo.language.impl.ast.TreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -25,7 +24,7 @@ import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.*;
 public class HaxeMoveDeclarationHandler extends HaxeLineMover {
 
     @Override
-    public boolean checkAvailable(@NotNull Editor editor, @NotNull PsiFile file, @NotNull StatementUpDownMover.MoveInfo info, boolean down) {
+    public boolean checkAvailable(Editor editor, PsiFile file, StatementUpDownMover.MoveInfo info, boolean down) {
         boolean available = super.checkAvailable(editor, file, info, down);
         if (!available) return false;
 
@@ -85,7 +84,7 @@ public class HaxeMoveDeclarationHandler extends HaxeLineMover {
         return false;
     }
 
-    private boolean moveInSameScope(@NotNull Editor editor,LineRange firstRange , LineRange secondRange,  HaxeFile haxeFile) {
+    private boolean moveInSameScope(Editor editor,LineRange firstRange , LineRange secondRange,  HaxeFile haxeFile) {
         HaxeNamedComponent source = findComponent(firstRange, editor, haxeFile);
         HaxeNamedComponent target = findComponent(secondRange, editor, haxeFile);
         if(target == null || source == null) return true;
@@ -129,7 +128,7 @@ public class HaxeMoveDeclarationHandler extends HaxeLineMover {
         };
     }
 
-    private LineRange expandRangeToIncludeMetadataAndDocs(@NotNull Editor editor, LineRange range, PsiElement component) {
+    private LineRange expandRangeToIncludeMetadataAndDocs(Editor editor, LineRange range, PsiElement component) {
         PsiElement element = component;
         PsiElement iterator = element;
         do {
@@ -163,7 +162,7 @@ public class HaxeMoveDeclarationHandler extends HaxeLineMover {
             return findPreviousSiblingIncludingFromParent(parent);
         }
 
-        @NotNull PsiElement[] children = parent.getChildren();
+        PsiElement[] children = parent.getChildren();
         PsiElement lastChecked = parent;
         for (PsiElement child : children) {
             if (child != element) {

@@ -18,7 +18,6 @@ package com.intellij.plugins.haxe.metadata.psi.impl;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataTokenTypes;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataType;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Hashtable;
 import java.util.Objects;
@@ -28,7 +27,7 @@ public class HaxeMetadataTypeName {
 
   public final String name;
 
-  public HaxeMetadataTypeName(@NotNull String name) {
+  public HaxeMetadataTypeName(String name) {
     this.name = name;
     this.dictionary.put(name, this);
   }

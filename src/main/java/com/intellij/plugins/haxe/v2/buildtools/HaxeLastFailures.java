@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -17,24 +16,23 @@ public abstract class HaxeLastFailures {
   private final Project project;
   private final Map<String, String> failures = new ConcurrentHashMap<>();
 
-  protected HaxeLastFailures(@NotNull Project project) {
+  protected HaxeLastFailures(Project project) {
     this.project = project;
   }
 
   /** The key's last failure, or null while it succeeds. */
   @Nullable
-  public String lastFailure(@NotNull String key) {
+  public String lastFailure(String key) {
     return failures.get(key);
   }
 
   /** Current failures per key (a copy). */
-  @NotNull
   public Map<String, String> snapshot() {
     return Map.copyOf(failures);
   }
 
   /** Records an outcome; a null failure means success. When the key's failure changes, the tool window repaints. */
-  public void record(@NotNull String key, @Nullable String failure) {
+  public void record(String key, @Nullable String failure) {
     boolean changed = failure != null
                       ? !failure.equals(failures.put(key, failure))
                       : failures.remove(key) != null;
@@ -44,7 +42,6 @@ public abstract class HaxeLastFailures {
   }
 
   /** The keys with a failure (a copy). */
-  @NotNull
   protected List<String> failingKeys() {
     return List.copyOf(failures.keySet());
   }

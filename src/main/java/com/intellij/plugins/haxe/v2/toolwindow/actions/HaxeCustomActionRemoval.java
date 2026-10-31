@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeCustomActionsStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeCustomActionsStore.ActionReference;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -17,21 +16,20 @@ final class HaxeCustomActionRemoval {
   enum References { REMOVE, KEEP, CANCEL }
 
   interface Decisions {
-    boolean confirmRemoval(@NotNull String name);
+    boolean confirmRemoval(String name);
 
     /** Asked only when {@code dependents} - the actions that run it first - is non-empty. */
-    @NotNull
-    References references(@NotNull String name, @NotNull List<ActionReference> dependents);
+    References references(String name, List<ActionReference> dependents);
   }
 
   private HaxeCustomActionRemoval() {
   }
 
   /** Removes the action as decided; false when the user backed out, and the store is untouched then. */
-  static boolean remove(@NotNull HaxeCustomActionsStore store,
-                        @NotNull String ownerId,
-                        @NotNull String name,
-                        @NotNull Decisions decisions) {
+  static boolean remove(HaxeCustomActionsStore store,
+                        String ownerId,
+                        String name,
+                        Decisions decisions) {
     if (!decisions.confirmRemoval(name)) return false;
     List<ActionReference> dependents = store.dependents(ownerId, name);
     References references = dependents.isEmpty() ? References.KEEP : decisions.references(name, dependents);

@@ -16,26 +16,25 @@
 package com.intellij.plugins.haxe.codeInsight.daemon;
 
 import com.intellij.codeInsight.daemon.impl.JavaProjectSdkSetupValidator;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtilCore;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.roots.OrderRootType;
+import consulo.module.Module;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ModuleRootManager;
+import consulo.content.OrderRootType;
 import com.intellij.openapi.roots.ui.configuration.SdkPopupBuilder;
 import com.intellij.openapi.roots.ui.configuration.SdkPopupFactory;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.HaxeProjectBundle;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
 import com.intellij.plugins.haxe.v2.buildtools.projectmodel.HaxeModuleSdkApplier;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.ui.EditorNotificationPanel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.ide.impl.idea.ui.EditorNotificationPanel;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
@@ -49,14 +48,14 @@ import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.HAXE_STD_P
 public class HaxeProjectSdkSetupValidator extends JavaProjectSdkSetupValidator {
 
   @Override
-  public boolean isApplicableFor(@NotNull Project project, @NotNull VirtualFile file) {
+  public boolean isApplicableFor(Project project, VirtualFile file) {
     final PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
     return psiFile != null && psiFile.getLanguage().isKindOf(HaxeLanguage.INSTANCE);
   }
 
   @Nullable
   @Override
-  public String getErrorMessage(@NotNull Project project, @NotNull VirtualFile file) {
+  public String getErrorMessage(Project project, VirtualFile file) {
     SdkValidationResult result = validateSdk(project, file);
     if (result == null) return null;
 
@@ -123,11 +122,11 @@ public class HaxeProjectSdkSetupValidator extends JavaProjectSdkSetupValidator {
   }
 
   @Override
-  public @NotNull EditorNotificationPanel.ActionHandler getFixHandler(@NotNull Project project, @NotNull VirtualFile file) {
+  public EditorNotificationPanel.ActionHandler getFixHandler(Project project, VirtualFile file) {
     return preparePopup(project, file).buildEditorNotificationPanelHandler();
   }
 
-  private @NotNull SdkPopupBuilder preparePopup(@NotNull Project project, @NotNull VirtualFile file) {
+  private SdkPopupBuilder preparePopup(Project project, VirtualFile file) {
     return SdkPopupFactory
       .newBuilder()
       .withProject(project)

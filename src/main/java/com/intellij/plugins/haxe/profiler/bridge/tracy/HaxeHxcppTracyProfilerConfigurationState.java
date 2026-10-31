@@ -3,8 +3,7 @@ package com.intellij.plugins.haxe.profiler.bridge.tracy;
 import com.intellij.plugins.haxe.profiler.hxt.HxtZoneWriter;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationStateBase;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * State of one "hxcpp Tracy" configuration: its user-visible name, the
@@ -28,12 +27,12 @@ public final class HaxeHxcppTracyProfilerConfigurationState extends HaxeProfiler
   private boolean collectProcessCpu;
   private @Nullable TracyProtocolVersion pinnedProtocol;
 
-  public HaxeHxcppTracyProfilerConfigurationState(@NotNull String displayName) {
+  public HaxeHxcppTracyProfilerConfigurationState(String displayName) {
     super(displayName);
   }
 
   @Override
-  public @NotNull String getConfigurationTypeId() {
+  public String getConfigurationTypeId() {
     return HaxeHxcppTracyProfilerConfigurationType.ID;
   }
 

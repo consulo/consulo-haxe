@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.haxelib.definitions;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.disposer.Disposable;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ModuleRootManager;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ModuleRootManager;
 import com.intellij.plugins.haxe.buildsystem.hxml.psi.HXMLFile;
 import com.intellij.plugins.haxe.config.HaxeProjectSettings;
 import com.intellij.plugins.haxe.config.HaxeTarget;
@@ -21,7 +21,6 @@ import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
 import com.intellij.psi.xml.XmlFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
@@ -55,11 +54,11 @@ public class HaxeDefineDetectionManager implements Disposable {
     return "*UNSET*".equalsIgnoreCase(entry.getValue());
   }
 
-  public void removeDetectedDefinitions(@NotNull Module module) {
+  public void removeDetectedDefinitions(Module module) {
     moduleDefinitionsMap.remove(module);
   }
 
-  private void setDetectedDefinitions(@NotNull Module module, @NotNull Map<String, String> definitions) {
+  private void setDetectedDefinitions(Module module, Map<String, String> definitions) {
     moduleDefinitionsMap.put(module, definitions);
   }
 

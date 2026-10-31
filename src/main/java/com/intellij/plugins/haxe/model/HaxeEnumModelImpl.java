@@ -23,11 +23,10 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFieldStub;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.util.HaxeEnumValueUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.util.SmartList;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.stub.StubElement;
+import consulo.util.collection.SmartList;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,7 +35,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
-  public HaxeEnumModelImpl(@NotNull HaxeEnumDeclaration haxeClass) {
+  public HaxeEnumModelImpl(HaxeEnumDeclaration haxeClass) {
     super(haxeClass);
   }
 
@@ -131,7 +130,7 @@ public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
   }
 
   @Override
-  public HaxeBaseMemberModel getMember(@NotNull final String name, @Nullable HaxeGenericResolver resolver) {
+  public HaxeBaseMemberModel getMember(final String name, @Nullable HaxeGenericResolver resolver) {
     HaxeEnumValueModel valueModel = getValue(name);
     HaxeBaseMemberModel value = valueModel instanceof HaxeBaseMemberModel model ? model : null;
     if (!isAbstractType() && value == null) value = getEnumValueMember(name, resolver);
@@ -145,7 +144,6 @@ public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
     return model.getMember(name, resolver);
   }
 
-  @NotNull
   @Override
   public List<HaxeBaseMemberModel> getMembers(@Nullable HaxeGenericResolver resolver) {
     List<HaxeBaseMemberModel> members = getValuesStream().map(HaxeBaseMemberModel.class::cast).collect(Collectors.toList());
@@ -155,7 +153,6 @@ public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
     return members;
   }
 
-  @NotNull
   public List<HaxeBaseMemberModel> getMembers(String name, @Nullable HaxeGenericResolver resolver) {
     if (name == null) return List.of();
     return getMembers(resolver).stream()
@@ -163,7 +160,6 @@ public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
             .collect(Collectors.toList());
   }
 
-  @NotNull
   @Override
   public List<HaxeBaseMemberModel> getMembersSelf() {
     return getMembers(null);
@@ -171,7 +167,7 @@ public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
 
 
   @Override
-  public HaxeEnumValueModel getValue(@NotNull String name) {
+  public HaxeEnumValueModel getValue(String name) {
     HaxeEnumValueDeclaration value = getValueDeclarationsStream()
       .filter(declaration -> name.equals(declaration.getName()))
       .findFirst()
@@ -249,7 +245,6 @@ public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
     return new ArrayList<>();
   }
 
-  @NotNull
   @Override
   public HaxeClass getPsi() {
     return super.getPsi();
@@ -261,7 +256,6 @@ public class HaxeEnumModelImpl extends HaxeClassModel implements HaxeEnumModel {
     return getEnumBodyPsi();
   }
 
-  @NotNull
   @Override
   public List<HaxeGenericParamModel> getGenericParams() {
     return super.getGenericParams();

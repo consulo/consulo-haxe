@@ -2,8 +2,8 @@ package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 public abstract class HaxeLocalValueElementModel extends HaxeBaseMemberModel {
 

@@ -7,22 +7,21 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeModuleStub;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeModel;
 import com.intellij.psi.stubs.EmptyStubSerializer;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;
 
 public class HaxeModuleStubSerializer implements EmptyStubSerializer<HaxeModuleStub> {
 
   private final IElementType myElementType;
 
-  public HaxeModuleStubSerializer(@NotNull IElementType elementType) {
+  public HaxeModuleStubSerializer(IElementType elementType) {
     myElementType = elementType;
   }
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return "haxe.module." + myElementType;
   }
 
@@ -32,7 +31,7 @@ public class HaxeModuleStubSerializer implements EmptyStubSerializer<HaxeModuleS
   }
 
   @Override
-  public void indexStub(@NotNull HaxeModuleStub stub, @NotNull IndexSink sink) {
+  public void indexStub(HaxeModuleStub stub, IndexSink sink) {
     if (HaxeIndexUtil.fileBelongToPlatformSpecificStd(stub)) {
       return;
     }

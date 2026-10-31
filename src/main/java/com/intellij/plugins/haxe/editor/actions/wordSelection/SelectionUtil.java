@@ -15,8 +15,8 @@
  */
 package com.intellij.plugins.haxe.editor.actions.wordSelection;
 
-import com.intellij.openapi.util.TextRange;
-import com.intellij.psi.PsiElement;
+import consulo.document.util.TextRange;
+import consulo.language.psi.PsiElement;
 
 /**
  * Created by ebishton on 6/6/17.

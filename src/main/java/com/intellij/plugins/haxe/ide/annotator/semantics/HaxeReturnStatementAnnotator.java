@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeStandardAnnotation;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -15,11 +15,10 @@ import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.fixer.HaxeTypeTagChangeFixer;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -30,7 +29,7 @@ import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.getTypeTagForMeth
 
 public class HaxeReturnStatementAnnotator implements Annotator {
     @Override
-    public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+    public void annotate(PsiElement element, AnnotationHolder holder) {
       if (AnnotatorUtil.shouldSkip(element)) return;
 
         if (element instanceof HaxeReturnStatement returnStatement) {
@@ -41,7 +40,7 @@ public class HaxeReturnStatementAnnotator implements Annotator {
         }
     }
 
-    private void checkForMissingReturnStatement(HaxeMethod method, @NotNull AnnotationHolder holder) {
+    private void checkForMissingReturnStatement(HaxeMethod method, AnnotationHolder holder) {
         // skip interfaces  etc.
         if(method.getBody() == null) return;
 
@@ -54,7 +53,7 @@ public class HaxeReturnStatementAnnotator implements Annotator {
         // @:overload(function(..):xxx {}) expectes empty body and anything inside the boddy is considdered wrong.
         if(isInOverloadMetadata(method)) return;
 
-        @NotNull PsiElement[] children = method.getBody().getChildren();
+        PsiElement[] children = method.getBody().getChildren();
         boolean hasAllPathsCovered = hasReturnPathsCovered(children);
 
         if(!hasAllPathsCovered) {
@@ -74,7 +73,7 @@ public class HaxeReturnStatementAnnotator implements Annotator {
     }
 
 
-    private void checkReturnStatement(HaxeReturnStatement returnStatement, @NotNull AnnotationHolder holder) {
+    private void checkReturnStatement(HaxeReturnStatement returnStatement, AnnotationHolder holder) {
         HaxePsiCompositeElement compositeElement = PsiTreeUtil.getParentOfType(returnStatement, HaxeMethod.class, HaxeFunctionLiteral.class);
         HaxeTypeTag typeTag = getTypeTagForMethodOrFunction(compositeElement);
         if(typeTag == null) return;
@@ -157,12 +156,12 @@ public class HaxeReturnStatementAnnotator implements Annotator {
 
     }
 
-    private static @NotNull HaxeFixer replaceReturnTypeFix(String type, HaxeTypeTag typeTag) {
+    private static HaxeFixer replaceReturnTypeFix(String type, HaxeTypeTag typeTag) {
         return new HaxeTypeTagChangeFixer(HaxeBundle.message("haxe.quickfix.replace.return.type.with", type), typeTag, type);
     }
 
 
-    private static boolean hasReturnPathsCovered(@NotNull PsiElement[] children) {
+    private static boolean hasReturnPathsCovered(PsiElement[] children) {
         boolean hasReturnPaths = false;
         for (PsiElement child : children) {
             // TODO mlo: would this work if we only check last statement ?

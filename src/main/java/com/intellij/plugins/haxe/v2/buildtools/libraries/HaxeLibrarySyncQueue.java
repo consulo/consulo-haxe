@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The project's library syncs, one at a time: requests arriving while a sync
@@ -21,12 +20,11 @@ public final class HaxeLibrarySyncQueue {
   // registers nothing new
   private final Runnable resyncRequest = () -> request(null);
 
-  public HaxeLibrarySyncQueue(@NotNull Project project) {
+  public HaxeLibrarySyncQueue(Project project) {
     runs = new HaxeCoalescingRunner(onDone -> HaxeLibrarySync.runOnce(project, onDone));
   }
 
-  @NotNull
-  static HaxeLibrarySyncQueue getInstance(@NotNull Project project) {
+  static HaxeLibrarySyncQueue getInstance(Project project) {
     return project.getService(HaxeLibrarySyncQueue.class);
   }
 
@@ -36,7 +34,6 @@ public final class HaxeLibrarySyncQueue {
   }
 
   /** The callback a sync hands the evaluation caches: a landed evaluation asks for one more sync. */
-  @NotNull
   Runnable resyncRequest() {
     return resyncRequest;
   }

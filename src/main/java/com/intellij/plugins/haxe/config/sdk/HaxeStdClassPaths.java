@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.config.sdk;
 
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.application.util.SystemInfo;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -33,8 +32,7 @@ public final class HaxeStdClassPaths {
    * @param compilerDirectory the compiler's directory as {@link #compilerDirectory} resolves it
    * @param unix              whether the compiler runs on a Unix-like OS (Linux, macOS)
    */
-  @NotNull
-  public static Set<String> candidates(@Nullable String haxeStdPathValue, @NotNull Path compilerDirectory, boolean unix) {
+  public static Set<String> candidates(@Nullable String haxeStdPathValue, Path compilerDirectory, boolean unix) {
     Set<String> candidates = new LinkedHashSet<>();
     if (haxeStdPathValue != null) {
       candidates.addAll(HaxeEnvironmentVariables.parsePathList(haxeStdPathValue));
@@ -59,8 +57,7 @@ public final class HaxeStdClassPaths {
    * normalisation that the IDE's case-insensitive file lookup does not need. A path that cannot be
    * resolved is kept as it is, as the compiler does.
    */
-  @NotNull
-  public static Path compilerDirectory(@NotNull Path haxeExecutable) {
+  public static Path compilerDirectory(Path haxeExecutable) {
     Path executable = SystemInfo.isLinux ? realPathOrSelf(haxeExecutable) : haxeExecutable;
     Path directory = executable.toAbsolutePath()
       .normalize()
@@ -68,8 +65,7 @@ public final class HaxeStdClassPaths {
     return SystemInfo.isWindows ? directory : realPathOrSelf(directory);
   }
 
-  @NotNull
-  private static Path realPathOrSelf(@NotNull Path path) {
+  private static Path realPathOrSelf(Path path) {
     try {
       return path.toRealPath();
     }
@@ -78,8 +74,7 @@ public final class HaxeStdClassPaths {
     }
   }
 
-  @NotNull
-  private static String systemIndependentPath(@NotNull Path path) {
+  private static String systemIndependentPath(Path path) {
     return FileUtil.toSystemIndependentName(path.toString());
   }
 }

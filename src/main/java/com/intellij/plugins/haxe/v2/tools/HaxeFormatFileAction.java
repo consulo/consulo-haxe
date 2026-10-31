@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.tools;
 
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -11,19 +10,17 @@ import java.util.List;
 public final class HaxeFormatFileAction extends HaxeFileToolAction {
 
   @Override
-  @NotNull
   String configName() {
     return HaxeToolConfigs.FORMATTER_CONFIG_NAME;
   }
 
   @Override
-  @NotNull
   String toolHaxelib() {
     return HaxeToolConfigs.FORMATTER_HAXELIB;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     VirtualFile file = haxeFile(e);
     if (file == null) return;
     // the tool rewrites the file on disk behind the editor's back

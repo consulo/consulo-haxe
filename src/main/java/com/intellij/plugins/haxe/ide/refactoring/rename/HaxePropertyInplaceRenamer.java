@@ -1,28 +1,27 @@
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import com.intellij.codeInsight.template.Expression;
-import com.intellij.openapi.command.impl.StartMarkAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.util.Pair;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.template.Expression;
+import consulo.undoRedo.internal.StartMarkAction;
+import consulo.codeEditor.Editor;
+import consulo.util.lang.Pair;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.model.HaxePropertyFamily;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiNameIdentifierOwner;
-import com.intellij.psi.PsiNamedElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.search.LocalSearchScope;
-import com.intellij.psi.search.searches.ReferencesSearch;
-import com.intellij.refactoring.rename.RenameProcessor;
-import com.intellij.refactoring.rename.inplace.MemberInplaceRenamer;
-import com.intellij.refactoring.rename.inplace.MyLookupExpression;
-import com.intellij.refactoring.rename.inplace.VariableInplaceRenamer;
-import com.intellij.refactoring.rename.naming.AutomaticRenamerFactory;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiNameIdentifierOwner;
+import consulo.language.psi.PsiNamedElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.scope.LocalSearchScope;
+import consulo.language.psi.search.ReferencesSearch;
+import consulo.language.editor.refactoring.rename.RenameProcessor;
+import consulo.language.editor.refactoring.rename.inplace.MemberInplaceRenamer;
+import consulo.language.editor.refactoring.rename.inplace.MyLookupExpression;
+import consulo.language.editor.refactoring.rename.inplace.VariableInplaceRenamer;
+import consulo.language.editor.refactoring.rename.AutomaticRenamerFactory;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -53,13 +52,13 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
    */
   private final @Nullable String fullOldName;
 
-  HaxePropertyInplaceRenamer(@NotNull PsiNameIdentifierOwner element, @NotNull Editor editor, boolean withAccessors) {
+  HaxePropertyInplaceRenamer(PsiNameIdentifierOwner element, Editor editor, boolean withAccessors) {
     this(element, element, editor, element.getName(), editedNameOf(element, withAccessors), withAccessors);
   }
 
-  private HaxePropertyInplaceRenamer(@NotNull PsiNamedElement element,
+  private HaxePropertyInplaceRenamer(PsiNamedElement element,
                                      @Nullable PsiElement substituted,
-                                     @NotNull Editor editor,
+                                     Editor editor,
                                      @Nullable String initialName,
                                      @Nullable String oldEditedName,
                                      boolean withAccessors) {
@@ -75,19 +74,19 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
   }
 
   @Override
-  protected @NotNull VariableInplaceRenamer createInplaceRenamerToRestart(PsiNamedElement variable, Editor editor, String initialName) {
+  protected VariableInplaceRenamer createInplaceRenamerToRestart(PsiNamedElement variable, Editor editor, String initialName) {
     return new HaxePropertyInplaceRenamer(variable, getSubstituted(), editor, initialName, myOldName, withAccessors);
   }
 
   /** The part of the edited member's name after its prefix, at the declaration. */
   @Override
-  protected @NotNull TextRange getRangeToRename(@NotNull PsiElement element) {
+  protected TextRange getRangeToRename(PsiElement element) {
     return new TextRange(editedPrefix.length(), element.getTextLength());
   }
 
   /** The part of the edited member's name after its prefix, at a reference. */
   @Override
-  protected @NotNull TextRange getRangeToRename(@NotNull PsiReference reference) {
+  protected TextRange getRangeToRename(PsiReference reference) {
     TextRange range = super.getRangeToRename(reference);
     return new TextRange(range.getStartOffset() + editedPrefix.length(), range.getEndOffset());
   }
@@ -108,7 +107,7 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
 
   /** Adds the family's other members in the current file, each edited from the end of its prefix to the end of its name. */
   @Override
-  protected void collectAdditionalElementsToRename(@NotNull List<? super Pair<PsiElement, TextRange>> stringUsages) {
+  protected void collectAdditionalElementsToRename(List<? super Pair<PsiElement, TextRange>> stringUsages) {
     super.collectAdditionalElementsToRename(stringUsages);
     HaxePropertyFamily family = property == null ? null : HaxePropertyFamily.of(property);
     PsiFile currentFile = PsiDocumentManager.getInstance(myProject).getPsiFile(myEditor.getDocument());
@@ -149,10 +148,10 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
   }
 
   /** The member's name identifier and its references in the file, each from {@code prefixLength} to the end of the name. */
-  private static void addOccurrences(@NotNull List<? super Pair<PsiElement, TextRange>> stringUsages,
-                                     @NotNull PsiNameIdentifierOwner member,
+  private static void addOccurrences(List<? super Pair<PsiElement, TextRange>> stringUsages,
+                                     PsiNameIdentifierOwner member,
                                      int prefixLength,
-                                     @NotNull PsiFile file) {
+                                     PsiFile file) {
     PsiElement identifier = member.getNameIdentifier();
     if (identifier != null && identifier.getContainingFile() == file) {
       stringUsages.add(Pair.create(identifier, new TextRange(prefixLength, identifier.getTextLength())));
@@ -171,26 +170,23 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
 
   /** The part of the member's name the template edits: after the prefix of an accessor renamed with its family, otherwise the whole name. */
   @Nullable
-  private static String editedNameOf(@NotNull PsiNamedElement element, boolean withAccessors) {
+  private static String editedNameOf(PsiNamedElement element, boolean withAccessors) {
     String name = element.getName();
     return name == null ? null : name.substring(editedPrefixOf(element, withAccessors).length());
   }
 
-  @NotNull
-  private static String editedPrefixOf(@NotNull PsiNamedElement element, boolean withAccessors) {
+  private static String editedPrefixOf(PsiNamedElement element, boolean withAccessors) {
     if (!withAccessors || HaxePropertyFamily.propertyOf(element) == null) return "";
     return prefixOf(HaxePropertyFamily.declarationOf(element));
   }
 
-  @NotNull
   private static String prefixOf(@Nullable PsiElement declaration) {
     if (!(declaration instanceof HaxeMethod accessor) || accessor.getName() == null) return "";
     if (accessor.getName().startsWith(HaxePropertyFamily.GETTER_PREFIX)) return HaxePropertyFamily.GETTER_PREFIX;
     return accessor.getName().startsWith(HaxePropertyFamily.SETTER_PREFIX) ? HaxePropertyFamily.SETTER_PREFIX : "";
   }
 
-  @NotNull
-  private static Map<PsiNamedElement, String> familyRenames(@NotNull PsiElement element, @NotNull String newName) {
+  private static Map<PsiNamedElement, String> familyRenames(PsiElement element, String newName) {
     HaxePropertyFamily family = HaxePropertyFamily.of(element);
     return family == null ? Map.of() : family.renamesFor(element, newName);
   }

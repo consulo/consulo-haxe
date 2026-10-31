@@ -17,11 +17,9 @@
  */
 package com.intellij.plugins.haxe.buildsystem.hxml;
 
-import com.intellij.openapi.fileTypes.LanguageFileType;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.file.LanguageFileType;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
@@ -31,27 +29,20 @@ public class HXMLFileType extends LanguageFileType {
 
   public static final HXMLFileType INSTANCE = new HXMLFileType();
 
-  @NonNls
   public static final String DEFAULT_EXTENSION = "hxml";
 
   private HXMLFileType() {
     super(HXMLLanguage.INSTANCE);
   }
 
-  @NotNull
-  @NonNls
   public String getName() {
     return HaxeBundle.message("hxml.file.type.name");
   }
 
-  @NonNls
-  @NotNull
   public String getDescription() {
     return HaxeBundle.message("hxml.file.type.description");
   }
 
-  @NotNull
-  @NonNls
   public String getDefaultExtension() {
     return DEFAULT_EXTENSION;
   }
@@ -61,7 +52,7 @@ public class HXMLFileType extends LanguageFileType {
   }
 
   @Override
-  public String getCharset(@NotNull VirtualFile file, byte @NonNull [] content) {
+  public String getCharset(VirtualFile file, byte @NonNull [] content) {
     return StandardCharsets.UTF_8.name();
   }
 }

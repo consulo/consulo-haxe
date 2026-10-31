@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.project.DumbAware;
+import consulo.language.ast.ASTNode;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.application.dumb.DumbAware;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeStandardAnnotation;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
@@ -12,12 +12,11 @@ import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.impl.source.tree.LeafPsiElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.impl.psi.LeafPsiElement;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Flags language constructs the module's language level does not support:
@@ -28,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
 
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkip(element)) return;
 
     if (element instanceof LeafPsiElement leaf) {
@@ -67,7 +66,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** Token-level features: operators and keywords whose mere presence needs a level. */
-  private static void annotateLeaf(@NotNull LeafPsiElement leaf, @NotNull AnnotationHolder holder) {
+  private static void annotateLeaf(LeafPsiElement leaf, AnnotationHolder holder) {
     IElementType type = leaf.getElementType();
     if (type == HaxeTokenTypes.OQUEST_DOT) {
       requireLevel(holder, leaf, HaxeLanguageLevel.HAXE_4_3, "haxe.feature.safe.navigation");
@@ -93,7 +92,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** A WARNING, not an error: the plugin's lexer has always accepted 0b literals, but the compiler only gained them in Haxe 5. */
-  private static void checkBinaryLiteral(@NotNull LeafPsiElement literal, @NotNull AnnotationHolder holder) {
+  private static void checkBinaryLiteral(LeafPsiElement literal, AnnotationHolder holder) {
     if (HaxeLanguageLevelUtil.isAtLeast(literal, HaxeLanguageLevel.HAXE_5_0)) return;
     String feature = HaxeBundle.message("haxe.feature.binary.literals");
     HaxeStandardAnnotation.requiresLanguageLevel(holder, literal, HaxeLanguageLevel.HAXE_5_0, feature, HighlightSeverity.WARNING)
@@ -101,7 +100,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** The {@code enum} of {@code enum abstract} is 4.0+ (the keywords live under the ABSTRACT_CLASS_TYPE child). */
-  private static void checkEnumAbstract(@NotNull HaxeAbstractTypeDeclaration declaration, @NotNull AnnotationHolder holder) {
+  private static void checkEnumAbstract(HaxeAbstractTypeDeclaration declaration, AnnotationHolder holder) {
     HaxeAbstractClassType classType = PsiTreeUtil.getChildOfType(declaration, HaxeAbstractClassType.class);
     ASTNode enumToken = classType == null ? null : classType.getNode().findChildByType(HaxeTokenTypes.KENUM);
     if (enumToken == null) return;
@@ -111,7 +110,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** The `catch (e)` shorthand (implicit haxe.Exception) is 4.1+. */
-  private static void checkUntypedCatch(@NotNull HaxeCatchStatement catchStatement, @NotNull AnnotationHolder holder) {
+  private static void checkUntypedCatch(HaxeCatchStatement catchStatement, AnnotationHolder holder) {
     HaxeParameter parameter = catchStatement.getParameter();
     if (parameter != null && parameter.getTypeTag() == null) {
       requireLevel(holder, parameter, HaxeLanguageLevel.HAXE_4_1, "haxe.feature.untyped.catch");
@@ -119,7 +118,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** `operator` and `overload` became reserved keywords in 4.0. */
-  private static void checkReservedIdentifier(@NotNull HaxeComponentName componentName, @NotNull AnnotationHolder holder) {
+  private static void checkReservedIdentifier(HaxeComponentName componentName, AnnotationHolder holder) {
     String name = componentName.getText();
     if (!"operator".equals(name) && !"overload".equals(name)) return;
     if (!HaxeLanguageLevelUtil.isAtLeast(componentName, HaxeLanguageLevel.HAXE_4_0)) return;
@@ -137,7 +136,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
    * modernizes. New spelling below its arrival level: unavailable, fix
    * downgrades.
    */
-  private static void checkApiMigration(@NotNull HaxeReferenceExpression reference, @NotNull AnnotationHolder holder) {
+  private static void checkApiMigration(HaxeReferenceExpression reference, AnnotationHolder holder) {
     String text = reference.getText();
 
     HaxeSyntaxMigrationFixes.ApiMigration deprecated = HaxeSyntaxMigrationFixes.DEPRECATED_APIS.get(text);
@@ -166,7 +165,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** An {@code &} between types (constraint or structure intersection), as opposed to the bitwise operator. */
-  private static boolean isIntersectionTypeContext(@NotNull PsiElement amp) {
+  private static boolean isIntersectionTypeContext(PsiElement amp) {
     PsiElement parent = amp.getParent();
     return parent instanceof HaxeConstraintTypeList
            || parent instanceof HaxeAnonymousType
@@ -175,7 +174,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** Arrow form only - a keyword `function` literal is fine at every level. */
-  private static void checkArrowFunction(@NotNull HaxeFunctionLiteral literal, @NotNull AnnotationHolder holder) {
+  private static void checkArrowFunction(HaxeFunctionLiteral literal, AnnotationHolder holder) {
     ASTNode node = literal.getNode();
     if (node.findChildByType(HaxeTokenTypes.KFUNCTION) != null) return;
     ASTNode arrow = node.findChildByType(HaxeTokenTypes.OARROW);
@@ -188,7 +187,7 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
    * accessor parsed as a reference expression is the removed pre-4.0
    * accessor-METHOD-name form. A `private` accessor modifier is 5.0+.
    */
-  private static void checkPropertyAccessor(@NotNull HaxePropertyAccessor accessor, @NotNull AnnotationHolder holder) {
+  private static void checkPropertyAccessor(HaxePropertyAccessor accessor, AnnotationHolder holder) {
     requireTokenLevel(holder, accessor, HaxeTokenTypes.KPRIVATE, HaxeLanguageLevel.HAXE_5_0, "haxe.feature.private.accessors");
 
     HaxeReferenceExpression customName = accessor.getReferenceExpression();
@@ -199,18 +198,18 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
     }
   }
 
-  private static void requireLevel(@NotNull AnnotationHolder holder,
-                                   @NotNull PsiElement element,
-                                   @NotNull HaxeLanguageLevel required,
-                                   @NotNull String featureKey) {
+  private static void requireLevel(AnnotationHolder holder,
+                                   PsiElement element,
+                                   HaxeLanguageLevel required,
+                                   String featureKey) {
     requireLevel(holder, element, required, featureKey, null);
   }
 
   /** {@code downgradeFix} rewrites the construct into its pre-{@code required} form. */
-  private static void requireLevel(@NotNull AnnotationHolder holder,
-                                   @NotNull PsiElement element,
-                                   @NotNull HaxeLanguageLevel required,
-                                   @NotNull String featureKey,
+  private static void requireLevel(AnnotationHolder holder,
+                                   PsiElement element,
+                                   HaxeLanguageLevel required,
+                                   String featureKey,
                                    @Nullable HaxeFixer downgradeFix) {
     if (HaxeLanguageLevelUtil.isAtLeast(element, required)) return;
     var annotation = HaxeStandardAnnotation.requiresLanguageLevel(holder, element, required, HaxeBundle.message(featureKey));
@@ -221,24 +220,23 @@ public class HaxeLanguageFeatureAnnotator implements Annotator, DumbAware {
   }
 
   /** An {@code extern} token used as a field/method modifier, as opposed to the extern CLASS keyword. */
-  private static boolean isMemberModifierContext(@NotNull PsiElement externToken) {
+  private static boolean isMemberModifierContext(PsiElement externToken) {
     PsiElement parent = externToken.getParent();
     return parent instanceof HaxeMethodModifier || parent instanceof HaxeFieldModifier;
   }
 
   /** Gates on a DIRECT child token, annotating just that token when present. */
-  private static void requireTokenLevel(@NotNull AnnotationHolder holder,
-                                        @NotNull PsiElement element,
-                                        @NotNull IElementType tokenType,
-                                        @NotNull HaxeLanguageLevel required,
-                                        @NotNull String featureKey) {
+  private static void requireTokenLevel(AnnotationHolder holder,
+                                        PsiElement element,
+                                        IElementType tokenType,
+                                        HaxeLanguageLevel required,
+                                        String featureKey) {
     ASTNode token = element.getNode().findChildByType(tokenType);
     if (token == null) return;
     requireLevel(holder, token.getPsi(), required, featureKey);
   }
 
-  @NotNull
-  private static PsiElement nameOrSelf(@NotNull PsiElement declaration) {
+  private static PsiElement nameOrSelf(PsiElement declaration) {
     HaxeComponentName name = PsiTreeUtil.getChildOfType(declaration, HaxeComponentName.class);
     return name != null ? name : declaration;
   }

@@ -16,7 +16,7 @@
 package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 

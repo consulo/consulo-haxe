@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.execution.process.ColoredProcessHandler;
-import com.intellij.openapi.project.Project;
+import consulo.ide.impl.idea.execution.process.ColoredProcessHandler;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.runner.debugger.dap.client.DapEndpoint;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Request;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.StackFrame;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.LaunchRequest;
-import com.intellij.xdebugger.XSourcePosition;
-import com.intellij.xdebugger.stepping.XSmartStepIntoHandler;
-import com.intellij.xdebugger.ui.XDebugTabLayouter;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
+import consulo.execution.debug.ui.XDebugTabLayouter;
 import java.io.Closeable;
 import java.io.IOException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The connection strategy behind a DAP debug session — the one interface a
@@ -219,7 +218,7 @@ public interface DapBackend extends Closeable {
    * default sends expressions as written. Callers never pass null — an
    * absent condition is simply not qualified.
    */
-  default String qualifyExpression(Project project, @Nullable XSourcePosition position, @NotNull String expression) {
+  default String qualifyExpression(Project project, @Nullable XSourcePosition position, String expression) {
     return expression;
   }
 
@@ -229,7 +228,7 @@ public interface DapBackend extends Closeable {
    * the server and shown invalid with the reason — arming it without the
    * condition would make it stop every time.
    */
-  default @Nullable String conditionProblem(Project project, @NotNull String condition) {
+  default @Nullable String conditionProblem(Project project, String condition) {
     return null;
   }
 

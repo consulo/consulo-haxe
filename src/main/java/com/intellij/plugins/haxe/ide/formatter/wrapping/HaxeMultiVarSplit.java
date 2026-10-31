@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.ide.formatter.HaxeIndentText;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.LOCAL_VAR_DECLARATION;
 
@@ -27,7 +26,7 @@ public final class HaxeMultiVarSplit {
   }
 
   /** Whether the declaration list splits one declarator per line. */
-  public static boolean splits(@NotNull ASTNode declarationList, @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe) {
+  public static boolean splits(ASTNode declarationList, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
     int splitWidth = haxe.MULTI_VAR_SPLIT_WIDTH;
     if (splitWidth <= 0) return false;
     int fillItemLength = haxe.MULTI_VAR_FILL_ITEM_LENGTH;
@@ -43,7 +42,7 @@ public final class HaxeMultiVarSplit {
   }
 
   /** The length of the shortest declarator, measured as the tool measures multiVar items; 0 for a list without declarators. */
-  private static int shortestDeclaratorLength(@NotNull ASTNode declarationList) {
+  private static int shortestDeclaratorLength(ASTNode declarationList) {
     int shortest = Integer.MAX_VALUE;
     boolean first = true;
     for (ASTNode child = declarationList.getFirstChildNode(); child != null; child = child.getTreeNext()) {

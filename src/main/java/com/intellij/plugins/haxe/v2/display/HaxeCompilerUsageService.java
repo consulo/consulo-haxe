@@ -1,15 +1,15 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.io.FileUtilRt;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
-import com.intellij.openapi.vfs.newvfs.BulkFileListener;
-import com.intellij.openapi.vfs.newvfs.events.VFileContentChangeEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
+import consulo.virtualFileSystem.event.BulkFileListener;
+import consulo.virtualFileSystem.event.VFileContentChangeEvent;
+import consulo.virtualFileSystem.event.VFileEvent;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
 import com.intellij.plugins.haxe.display.protocol.FindReferencesKind;
@@ -25,8 +25,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The compiler's answer to "is this member referenced anywhere?" via
@@ -46,10 +45,10 @@ import org.jetbrains.annotations.Nullable;
 @CustomLog
 public final class HaxeCompilerUsageService {
 
-  private record Request(@NotNull Key key,
-                         @NotNull HaxeCompilerDisplayService.DisplayContext context,
-                         @NotNull HaxeCompilerDisplayService.FilePayload payload,
-                         @NotNull FindReferencesKind kind,
+  private record Request(Key key,
+                         HaxeCompilerDisplayService.DisplayContext context,
+                         HaxeCompilerDisplayService.FilePayload payload,
+                         FindReferencesKind kind,
                          long fileStamp) {
   }
 
@@ -60,11 +59,11 @@ public final class HaxeCompilerUsageService {
   private final Set<Key> hydrating = ConcurrentHashMap.newKeySet();
   private final Map<Key, Long> failedAt = new ConcurrentHashMap<>();
 
-  public HaxeCompilerUsageService(@NotNull Project project) {
+  public HaxeCompilerUsageService(Project project) {
     this.project = project;
     project.getMessageBus().connect().subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {
       @Override
-      public void after(@NotNull List<? extends @NotNull VFileEvent> events) {
+      public void after(List<? extends VFileEvent> events) {
         for (VFileEvent event : events) {
           if (event instanceof VFileContentChangeEvent && isHaxeSource(event.getPath())) {
             retireUnusedVerdictsInOtherFiles(event.getPath());
@@ -74,8 +73,7 @@ public final class HaxeCompilerUsageService {
     });
   }
 
-  @NotNull
-  public static HaxeCompilerUsageService getInstance(@NotNull Project project) {
+  public static HaxeCompilerUsageService getInstance(Project project) {
     return project.getService(HaxeCompilerUsageService.class);
   }
 
@@ -84,8 +82,7 @@ public final class HaxeCompilerUsageService {
    * off, the file has no display context, or the answer is still being
    * fetched. Call in a read action.
    */
-  @NotNull
-  public UsageState usageState(@NotNull HaxeNamedComponent declaration) {
+  public UsageState usageState(HaxeNamedComponent declaration) {
     if (!HaxeCompilerSettings.getInstance(project).isCompilerDiagnosticsEnabled()) return UsageState.UNKNOWN;
     if (DumbService.isDumb(project)) return UsageState.UNKNOWN;
     HaxeComponentName componentName = declaration.getComponentName();
@@ -113,7 +110,6 @@ public final class HaxeCompilerUsageService {
   }
 
   /** How the compiler searches a declaration's references: a method's search includes its base and overriding declarations, since an override can be reached through a base-typed call; anything else is searched directly. */
-  @NotNull
   public static FindReferencesKind referenceKindOf(@Nullable HaxeNamedComponent declaration) {
     return declaration instanceof HaxeMethod ? FindReferencesKind.WITH_BASE_AND_DESCENDANTS : FindReferencesKind.DIRECT;
   }
@@ -123,17 +119,17 @@ public final class HaxeCompilerUsageService {
     failedAt.clear();
   }
 
-  private static boolean isHaxeSource(@NotNull String path) {
+  private static boolean isHaxeSource(String path) {
     return FileUtilRt.extensionEquals(path, HaxeFileType.DEFAULT_EXTENSION);
   }
 
-  private void retireUnusedVerdictsInOtherFiles(@NotNull String savedPath) {
+  private void retireUnusedVerdictsInOtherFiles(String savedPath) {
     if (verdicts.dropUnusedInOtherFiles(savedPath)) {
       HaxeCompilerCaches.restartHighlightingLater(project, "haxe: a saved file may reference members held unused");
     }
   }
 
-  private void scheduleHydration(@NotNull Request request) {
+  private void scheduleHydration(Request request) {
     Long failed = failedAt.get(request.key());
     if (failed != null && System.currentTimeMillis() - failed < FAILURE_COOLDOWN_MS) return;
     if (!hydrating.add(request.key())) return;
@@ -157,8 +153,7 @@ public final class HaxeCompilerUsageService {
     });
   }
 
-  @NotNull
-  private UsageState fetchVerdict(@NotNull Request request) {
+  private UsageState fetchVerdict(Request request) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
     List<Location> references = displayService.send(
       request.context(), DisplayMethods.FIND_REFERENCES, request.key().filePath(), request.payload(),

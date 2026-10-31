@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.model.evaluator.assign;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.model.*;
@@ -10,9 +10,8 @@ import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,9 +21,7 @@ import static com.intellij.plugins.haxe.model.evaluator.assign.HaxeTypeCompatibl
 import static com.intellij.plugins.haxe.model.evaluator.assign.HaxeTypeCompatible.canAssignToFromReference;
 
 public class HaxeOverrideOrImplementEvaluation {
-    @NotNull
     private final HaxeMethodModel sourceModel;
-    @NotNull
     private final HaxeMethodModel targetModel;
 
     private final boolean makeAnnotations;
@@ -35,7 +32,7 @@ public class HaxeOverrideOrImplementEvaluation {
     private List<Annotation> annotations = new ArrayList<>();
 
 
-    public HaxeOverrideOrImplementEvaluation(@NotNull HaxeMethodModel sourceModel, @NotNull HaxeMethodModel targetModel, boolean makeAnnotations) {
+    public HaxeOverrideOrImplementEvaluation(HaxeMethodModel sourceModel, HaxeMethodModel targetModel, boolean makeAnnotations) {
         this.sourceModel = sourceModel;
         this.targetModel = targetModel;
         this.makeAnnotations = makeAnnotations;
@@ -84,7 +81,7 @@ public class HaxeOverrideOrImplementEvaluation {
         return this;
     }
 
-    private @NotNull HaxeGenericResolver createOverrideResolver(@NotNull HaxeMethodModel methodModel) {
+    private HaxeGenericResolver createOverrideResolver(HaxeMethodModel methodModel) {
         HaxeGenericResolver resolver = new HaxeGenericResolver();
         HaxeClassModel declaringClass = methodModel.getDeclaringClass();
         if (declaringClass != null) {
@@ -99,7 +96,7 @@ public class HaxeOverrideOrImplementEvaluation {
 
         return resolver;
     }
-    private @NotNull HaxeGenericResolver createImplementResolver(@NotNull HaxeMethodModel methodModel) {
+    private HaxeGenericResolver createImplementResolver(HaxeMethodModel methodModel) {
         HaxeGenericResolver resolver = new HaxeGenericResolver();
         HaxeClassModel declaringClass = methodModel.getDeclaringClass();
         if (declaringClass != null) {
@@ -225,7 +222,7 @@ public class HaxeOverrideOrImplementEvaluation {
         }
     }
 
-    private static @NotNull HaxeFixer createReplaceTypeFix(HaxeDocumentModel document, HaxeParameterModel sourceParam, HaxeParameterModel targetParam) {
+    private static HaxeFixer createReplaceTypeFix(HaxeDocumentModel document, HaxeParameterModel sourceParam, HaxeParameterModel targetParam) {
         return HaxeFixer.create(HaxeBundle.message("haxe.semantic.change.type"), () -> {
             document.replaceElementText(sourceParam.getTypeTagPsi(), targetParam.getTypeTagPsi().getText());
         });
@@ -261,7 +258,7 @@ public class HaxeOverrideOrImplementEvaluation {
     }
 
 
-    private static @NotNull HaxeFixer removeArgumentFix(HaxeParameterModel currentParam) {
+    private static HaxeFixer removeArgumentFix(HaxeParameterModel currentParam) {
         return new HaxeFixer("Remove argument") {
             @Override
             public void run() {
@@ -337,7 +334,7 @@ public class HaxeOverrideOrImplementEvaluation {
     }
 }
 
-record Annotation(@NotNull HighlightSeverity severity, @NotNull String message, @NotNull TextRange textRange,
+record Annotation(HighlightSeverity severity, String message, TextRange textRange,
                   @Nullable IntentionAction fix) {
 
     void create(HaxeProblemReporter reporter) {

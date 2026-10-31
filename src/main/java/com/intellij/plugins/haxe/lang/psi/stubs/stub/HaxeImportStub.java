@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.stub;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.stubs.StubBase;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.psi.stub.StubBase;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Stub for import statements.
@@ -19,7 +18,7 @@ public class HaxeImportStub extends StubBase<HaxeImportStatement> {
   private final String alias;
 
   public HaxeImportStub(StubElement parent,
-                         @NotNull IElementType elementType,
+                         IElementType elementType,
                          @Nullable String importPath,
                          boolean hasWildcard,
                          @Nullable String alias) {

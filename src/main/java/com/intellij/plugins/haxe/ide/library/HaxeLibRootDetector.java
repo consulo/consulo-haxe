@@ -17,17 +17,16 @@
  */
 package com.intellij.plugins.haxe.ide.library;
 
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.roots.libraries.ui.RootDetector;
+import consulo.application.progress.ProgressIndicator;
+import consulo.content.OrderRootType;
+import consulo.content.library.ui.RootDetector;
 import com.intellij.openapi.vfs.JarFileSystem;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileVisitor;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.util.VirtualFileVisitor;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.haxelib.HaxelibRepositoryLayout;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -41,9 +40,8 @@ public class HaxeLibRootDetector extends RootDetector {
     super(rootType, false, presentableRootTypeName);
   }
 
-  @NotNull
   @Override
-  public Collection<VirtualFile> detectRoots(@NotNull VirtualFile rootCandidate, @NotNull ProgressIndicator progressIndicator) {
+  public Collection<VirtualFile> detectRoots(VirtualFile rootCandidate, ProgressIndicator progressIndicator) {
     List<VirtualFile> result = new ArrayList<VirtualFile>();
     collectRoots(rootCandidate, result, progressIndicator);
     return result;
@@ -55,7 +53,7 @@ public class HaxeLibRootDetector extends RootDetector {
     }
     VfsUtilCore.visitChildrenRecursively(file, new VirtualFileVisitor() {
       @Override
-      public boolean visitFile(@NotNull VirtualFile file) {
+      public boolean visitFile(VirtualFile file) {
         if (progressIndicator != null) {
           progressIndicator.checkCanceled();
         }
@@ -80,9 +78,8 @@ public class HaxeLibRootDetector extends RootDetector {
 
   private static boolean containsHaxeFiles(final VirtualFile dir) {
     final VirtualFileVisitor.Result result = VfsUtilCore.visitChildrenRecursively(dir, new VirtualFileVisitor() {
-      @NotNull
       @Override
-      public Result visitFileEx(@NotNull VirtualFile file) {
+      public Result visitFileEx(VirtualFile file) {
         return !file.isDirectory() && HaxeFileType.DEFAULT_EXTENSION.equalsIgnoreCase(file.getExtension()) ? skipTo(dir) : CONTINUE;
       }
     });

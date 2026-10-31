@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.buildsystem;
 
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -22,7 +21,7 @@ public final class HaxeBuildFileNavigation {
    * either spelling: a row may carry the compiler's {@code my_flag} for a
    * file that writes {@code -D my-flag}.
    */
-  public static int findDefineOffset(@NotNull String content, @NotNull HaxeBuildFileType type, @NotNull String defineName) {
+  public static int findDefineOffset(String content, HaxeBuildFileType type, String defineName) {
     Set<String> spellings = new LinkedHashSet<>(List.of(defineName, HaxeDefine.compilerName(defineName), defineName.replace('_', '-')));
     for (String spelling : spellings) {
       for (String pattern : declarationPatterns(type, spelling)) {
@@ -40,8 +39,7 @@ public final class HaxeBuildFileNavigation {
     return 0;
   }
 
-  @NotNull
-  private static List<String> declarationPatterns(@NotNull HaxeBuildFileType type, @NotNull String defineName) {
+  private static List<String> declarationPatterns(HaxeBuildFileType type, String defineName) {
     return switch (type) {
       case HXML -> HxmlFileParser.DEFINE_FLAGS.stream().map(flag -> flag + " " + defineName).toList();
       // xml attribute form used by haxedef/define/undefine tags

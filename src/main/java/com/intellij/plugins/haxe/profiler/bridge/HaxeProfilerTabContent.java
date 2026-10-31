@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.ui.SimpleToolWindowPanel;
-import org.jetbrains.annotations.NotNull;
+import consulo.logging.Logger;
+import consulo.ui.ex.awt.SimpleToolWindowPanel;
 
 import java.awt.Container;
 import javax.swing.JComponent;
@@ -23,7 +22,7 @@ public final class HaxeProfilerTabContent {
   private HaxeProfilerTabContent() {
   }
 
-  public static void swap(@NotNull JComponent current, @NotNull JComponent replacement) {
+  public static void swap(JComponent current, JComponent replacement) {
     SimpleToolWindowPanel panel =
       (SimpleToolWindowPanel)SwingUtilities.getAncestorOfClass(SimpleToolWindowPanel.class, current);
     if (panel != null && panel.getContent() == current) {

@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.codeInsight.AutoPopupController;
-import com.intellij.codeInsight.editorActions.TypedHandlerDelegate;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.AutoPopupController;
+import consulo.language.editor.action.TypedHandlerDelegate;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
 
 import java.util.regex.Pattern;
 
@@ -26,7 +25,7 @@ public class HaxeStringQnameTypedHandler extends TypedHandlerDelegate {
   private static final Pattern QNAME_ONE_DOT = Pattern.compile("[A-Za-z_]\\w*(?:\\.\\w+)+");
 
   @Override
-  public @NotNull Result checkAutoPopup(char charTyped, @NotNull Project project, @NotNull Editor editor, @NotNull PsiFile file) {
+  public Result checkAutoPopup(char charTyped, Project project, Editor editor, PsiFile file) {
     if (charTyped != '.' || !(file instanceof HaxeFile)) return Result.CONTINUE;
     int offset = editor.getCaretModel().getOffset();
     HaxeStringLiteralExpression literal = HaxeStringLiterals.literalAtCaret(file, offset);

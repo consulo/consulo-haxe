@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -70,7 +69,7 @@ public final class HaxeOperatorChainRules {
     }
 
     /** Whether the node is one of the kind's operators, bare or wrapped in its operator element. */
-    public boolean isOperator(@NotNull ASTNode node) {
+    public boolean isOperator(ASTNode node) {
       ASTNode first = node.getFirstChildNode();
       return operators.contains(first == null ? node.getElementType() : first.getElementType());
     }
@@ -81,7 +80,7 @@ public final class HaxeOperatorChainRules {
      * {@code a + b + c} has two levels.
      */
     @Nullable
-    public static Kind ofChainLevel(@NotNull ASTNode node) {
+    public static Kind ofChainLevel(ASTNode node) {
       for (Kind kind : values()) {
         if (kind.chainTypes.contains(node.getElementType())) return kind;
       }
@@ -132,8 +131,8 @@ public final class HaxeOperatorChainRules {
    * before every operator. A filling chain breaks only before an operator
    * whose following operand the fill moves to a new line.
    */
-  public static boolean breaksBefore(@NotNull Kind kind, @NotNull ASTNode operator,
-                                     @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe) {
+  public static boolean breaksBefore(Kind kind, ASTNode operator,
+                                     CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
     Decision decision = decide(kind, chainRootOf(kind, operator), common, haxe);
     if (decision.split() == Split.NONE) return false;
     if (decision.split() == Split.EXPLODE) return true;
@@ -142,8 +141,8 @@ public final class HaxeOperatorChainRules {
   }
 
   /** Whether the chain this level belongs to explodes, which starts every operand on its own line. */
-  static boolean explodes(@NotNull Kind kind, @NotNull ASTNode chainLevel,
-                          @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe) {
+  static boolean explodes(Kind kind, ASTNode chainLevel,
+                          CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
     ASTNode root = HaxeFormatterNodes.outermostOfKind(chainLevel, kind.chainTypes);
     return decide(kind, root, common, haxe).split() == Split.EXPLODE;
   }

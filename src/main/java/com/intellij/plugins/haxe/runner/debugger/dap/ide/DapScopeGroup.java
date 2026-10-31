@@ -3,10 +3,9 @@ package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 import com.intellij.plugins.haxe.runner.debugger.dap.EvaluationPath;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Scope;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Variable;
-import com.intellij.xdebugger.frame.XCompositeNode;
-import com.intellij.xdebugger.frame.XValueChildrenList;
-import com.intellij.xdebugger.frame.XValueGroup;
-import org.jetbrains.annotations.NotNull;
+import consulo.execution.debug.frame.XCompositeNode;
+import consulo.execution.debug.frame.XValueChildrenList;
+import consulo.execution.debug.frame.XValueGroup;
 
 /**
  * A non-Locals DAP scope (e.g. "Members") shown as a collapsible group in the
@@ -23,7 +22,7 @@ final class DapScopeGroup extends XValueGroup {
   }
 
   @Override
-  public void computeChildren(@NotNull XCompositeNode node) {
+  public void computeChildren(XCompositeNode node) {
     process.onRequestThread(() -> {
       XValueChildrenList children = new XValueChildrenList();
       for (Variable variable : process.requestVariables(scope.getVariablesReference())) {

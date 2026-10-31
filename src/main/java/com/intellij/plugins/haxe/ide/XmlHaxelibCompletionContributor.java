@@ -18,21 +18,20 @@
 package com.intellij.plugins.haxe.ide;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import com.intellij.lang.xml.XMLLanguage;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.patterns.PlatformPatterns;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.pattern.PlatformPatterns;
 import com.intellij.patterns.XmlPatterns;
 import com.intellij.plugins.haxe.haxelib.HaxelibCacheManager;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.xml.XmlTag;
-import com.intellij.util.ProcessingContext;
+import consulo.language.util.ProcessingContext;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
@@ -58,9 +57,9 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
   private CompletionProvider<CompletionParameters> createVersionCompletionProvider() {
     return new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
+      protected void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+                                    CompletionResultSet result) {
         //VirtualFile file = parameters.getEditor().getVirtualFile();
         VirtualFile file = parameters.getOriginalFile().getVirtualFile();
         Project project = parameters.getEditor().getProject();
@@ -90,7 +89,7 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
   }
 
   @Nullable
-  private static String extractLibName(@NotNull CompletionParameters parameters) {
+  private static String extractLibName(CompletionParameters parameters) {
     PsiElement position = parameters.getOriginalPosition();
     while(!(position instanceof XmlTag tag)) {
       position = position.getParent();
@@ -100,13 +99,12 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
     return tag.getAttribute("name").getValue();
   }
 
-  @NotNull
   private static CompletionProvider<CompletionParameters> createNameCompletionProvider() {
     return new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
+      protected void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+                                    CompletionResultSet result) {
         //VirtualFile file = parameters.getEditor().getVirtualFile();   // TODO use this when Android studio switches to 2023.x
         VirtualFile file = parameters.getOriginalFile().getVirtualFile();
         Project project = parameters.getEditor().getProject();

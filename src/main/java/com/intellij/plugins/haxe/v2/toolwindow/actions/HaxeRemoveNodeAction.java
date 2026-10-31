@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowEditors;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.BuildFileRow;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.IdeDefineNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ModuleNode;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Toolbar remove, acting on whatever row is selected through the dispatch the
@@ -25,7 +24,7 @@ public final class HaxeRemoveNodeAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeRemoveNodeAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeRemoveNodeAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.remove.module"),
           HaxeBundle.message("haxe.toolwindow.remove.module.description"),
           AllIcons.General.Remove);
@@ -33,14 +32,14 @@ public final class HaxeRemoveNodeAction extends DumbAwareAction {
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     if (project == null) return;
     HaxeToolWindowEditors.confirmAndRemove(project, panel.getSelectedUserObject());
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     // text AND description per branch: the presentation is reused across selections
     switch (panel.getSelectedUserObject()) {
       case ModuleNode ignored -> {
@@ -68,7 +67,7 @@ public final class HaxeRemoveNodeAction extends DumbAwareAction {
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

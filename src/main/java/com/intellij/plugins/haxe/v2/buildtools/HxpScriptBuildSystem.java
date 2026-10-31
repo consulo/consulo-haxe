@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions.Debugger;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /** Plain hxp scripts: they generate their compiler arguments in code, so nothing is derived statically. */
 final class HxpScriptBuildSystem implements HaxeBuildSystem {
@@ -16,35 +15,35 @@ final class HxpScriptBuildSystem implements HaxeBuildSystem {
   }
 
   @Override
-  public @NotNull String defaultBuildActionName() {
+  public String defaultBuildActionName() {
     return HxpScriptProjects.BUILD_ACTION;
   }
 
   @Override
-  public @NotNull List<String> defaultActionNames() {
+  public List<String> defaultActionNames() {
     return List.of(HxpScriptProjects.BUILD_ACTION);
   }
 
   @Override
-  public @Nullable List<String> actionCommand(@NotNull Project project, @Nullable String environmentSdk,
-                                              @NotNull HaxeBuildFile buildFile, @NotNull String actionName) {
+  public @Nullable List<String> actionCommand(Project project, @Nullable String environmentSdk,
+                                              HaxeBuildFile buildFile, String actionName) {
     if (!HxpScriptProjects.BUILD_ACTION.equals(actionName)) return null;
     return HxpScriptProjects.buildCommand(project, environmentSdk, buildFile.file());
   }
 
   @Override
-  public @NotNull String presentableCommand(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull String actionName) {
+  public String presentableCommand(Project project, HaxeBuildFile buildFile, String actionName) {
     return "hxp " + buildFile.file().getName();
   }
 
   @Override
-  public @Nullable HaxeTarget launchTarget(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  public @Nullable HaxeTarget launchTarget(Project project, HaxeBuildFile buildFile) {
     return null;
   }
 
   @Override
-  public @Nullable List<String> debugCompileAdditions(@NotNull Project project, @NotNull HaxeBuildFile buildFile,
-                                                      @NotNull Debugger debugger) {
+  public @Nullable List<String> debugCompileAdditions(Project project, HaxeBuildFile buildFile,
+                                                      Debugger debugger) {
     return null;
   }
 }

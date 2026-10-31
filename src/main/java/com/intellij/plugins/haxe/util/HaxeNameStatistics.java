@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.psi.statistics.StatisticsInfo;
-import com.intellij.psi.statistics.StatisticsManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ide.impl.psi.statistics.StatisticsInfo;
+import consulo.ide.impl.psi.statistics.StatisticsManager;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -30,7 +29,7 @@ public final class HaxeNameStatistics {
   }
 
   /** Counts the pick under the full description and under each of its parts. */
-  public static void recordChosen(@NotNull HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText, @NotNull String name) {
+  public static void recordChosen(HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText, String name) {
     if (propertyName == null && typeText == null) return;
     StatisticsManager statistics = StatisticsManager.getInstance();
     statistics.incUseCount(info(kind, propertyName, typeText, name));
@@ -41,11 +40,10 @@ public final class HaxeNameStatistics {
   }
 
   /** Names picked often enough for this description that are not among {@code names} yet. */
-  @NotNull
-  public static List<String> frequentlyChosen(@NotNull HaxeNameKind kind,
+  public static List<String> frequentlyChosen(HaxeNameKind kind,
                                               @Nullable String propertyName,
                                               @Nullable String typeText,
-                                              @NotNull List<String> names) {
+                                              List<String> names) {
     List<String> frequent = new ArrayList<>();
     for (String context : contexts(kind, propertyName, typeText)) {
       StatisticsInfo[] chosen = StatisticsManager.getInstance().getAllValues(context);
@@ -61,18 +59,17 @@ public final class HaxeNameStatistics {
   }
 
   /** The names sorted by how often they were picked for this description; names never picked keep their order. */
-  @NotNull
-  public static List<String> mostChosenFirst(@NotNull HaxeNameKind kind,
+  public static List<String> mostChosenFirst(HaxeNameKind kind,
                                              @Nullable String propertyName,
                                              @Nullable String typeText,
-                                             @NotNull List<String> names) {
+                                             List<String> names) {
     List<String> sorted = new ArrayList<>(names);
     Comparator<String> byUse = Comparator.comparingInt(name -> useCount(kind, propertyName, typeText, name));
     sorted.sort(byUse.reversed());
     return sorted;
   }
 
-  private static int useCount(@NotNull HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText, @NotNull String name) {
+  private static int useCount(HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText, String name) {
     int count = 0;
     for (String context : contexts(kind, propertyName, typeText)) {
       count += useCount(new StatisticsInfo(context, name));
@@ -80,13 +77,12 @@ public final class HaxeNameStatistics {
     return count;
   }
 
-  private static int useCount(@NotNull StatisticsInfo info) {
+  private static int useCount(StatisticsInfo info) {
     return StatisticsManager.getInstance().getUseCount(info);
   }
 
   /** The full description first, then the property alone and the type alone. */
-  @NotNull
-  private static List<String> contexts(@NotNull HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText) {
+  private static List<String> contexts(HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText) {
     List<String> contexts = new ArrayList<>();
     if (propertyName != null || typeText != null) contexts.add(context(kind, propertyName, typeText));
     if (propertyName != null && typeText != null) {
@@ -96,13 +92,11 @@ public final class HaxeNameStatistics {
     return contexts;
   }
 
-  @NotNull
-  private static StatisticsInfo info(@NotNull HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText, @NotNull String name) {
+  private static StatisticsInfo info(HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText, String name) {
     return new StatisticsInfo(context(kind, propertyName, typeText), name);
   }
 
-  @NotNull
-  private static String context(@NotNull HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText) {
+  private static String context(HaxeNameKind kind, @Nullable String propertyName, @Nullable String typeText) {
     return CONTEXT_PREFIX + kind + "#" + (propertyName == null ? "" : propertyName) + "#" + (typeText == null ? "" : typeText);
   }
 }

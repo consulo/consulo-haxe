@@ -2,13 +2,12 @@ package com.intellij.plugins.haxe.v2.diagram;
 
 import com.intellij.diagram.DiagramNode;
 import com.intellij.diagram.DiagramProvider;
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.util.UserDataHolderBase;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibraryGraph;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibraryGraph.Library;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.Icon;
 import java.util.Locale;
@@ -30,21 +29,21 @@ final class HaxeLibraryDiagramNode extends UserDataHolderBase implements Diagram
   private final HaxeLibraryGraph graph;
   private final HaxeLibraryDiagramElement element;
 
-  HaxeLibraryDiagramNode(@NotNull DiagramProvider<HaxeLibraryDiagramElement> provider,
-                         @NotNull HaxeLibraryGraph graph,
-                         @NotNull HaxeLibraryDiagramElement element) {
+  HaxeLibraryDiagramNode(DiagramProvider<HaxeLibraryDiagramElement> provider,
+                         HaxeLibraryGraph graph,
+                         HaxeLibraryDiagramElement element) {
     this.provider = provider;
     this.graph = graph;
     this.element = element;
   }
 
   @Override
-  public @NotNull HaxeLibraryDiagramElement getIdentifyingElement() {
+  public HaxeLibraryDiagramElement getIdentifyingElement() {
     return element;
   }
 
   @Override
-  public @NotNull DiagramProvider<HaxeLibraryDiagramElement> getProvider() {
+  public DiagramProvider<HaxeLibraryDiagramElement> getProvider() {
     return provider;
   }
 
@@ -72,7 +71,7 @@ final class HaxeLibraryDiagramNode extends UserDataHolderBase implements Diagram
     return Objects.hash(element.kind(), element.key().toLowerCase(Locale.ROOT));
   }
 
-  private boolean sameElement(@NotNull HaxeLibraryDiagramElement other) {
+  private boolean sameElement(HaxeLibraryDiagramElement other) {
     return element.kind() == other.kind() && element.key().equalsIgnoreCase(other.key());
   }
 }

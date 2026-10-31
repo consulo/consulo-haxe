@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.js;
 
-import com.intellij.openapi.diagnostic.Logger;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.logging.Logger;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -38,13 +37,12 @@ final class HaxeCdpConnection implements WebSocket.Listener {
   private volatile boolean closing;
   private WebSocket webSocket;
 
-  private HaxeCdpConnection(@NotNull Consumer<JsonNode> eventListener) {
+  private HaxeCdpConnection(Consumer<JsonNode> eventListener) {
     this.eventListener = eventListener;
   }
 
   /** Connects to a DevTools target's websocket url; blocks until the socket is open. */
-  @NotNull
-  static HaxeCdpConnection open(@NotNull String targetSocketUrl, @NotNull Consumer<JsonNode> eventListener) {
+  static HaxeCdpConnection open(String targetSocketUrl, Consumer<JsonNode> eventListener) {
     HaxeCdpConnection connection = new HaxeCdpConnection(eventListener);
     connection.webSocket = HttpClient.newHttpClient()
       .newWebSocketBuilder()
@@ -54,8 +52,7 @@ final class HaxeCdpConnection implements WebSocket.Listener {
   }
 
   /** One CDP request; the future completes with the response's {@code result}. */
-  @NotNull
-  CompletableFuture<JsonNode> call(@NotNull String method, @Nullable JsonNode params) {
+  CompletableFuture<JsonNode> call(String method, @Nullable JsonNode params) {
     int id = nextId.getAndIncrement();
     CompletableFuture<JsonNode> response = new CompletableFuture<>();
     pending.put(id, response);

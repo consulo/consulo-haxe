@@ -16,31 +16,30 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.find.findUsages.FindUsagesOptions;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.psi.PsiElement;
-import com.intellij.usageView.UsageInfo;
-import com.intellij.util.Processor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.find.FindUsagesOptions;
+import consulo.application.ReadAction;
+import consulo.language.psi.PsiElement;
+import consulo.usage.UsageInfo;
+import consulo.application.util.function.Processor;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Haxe's FindUsagesHandler.  @see{@link HaxeFindUsagesHandlerNS} for implementation.
  */
 public class HaxeFindUsagesHandler extends HaxeFindUsagesHandlerNS {
 
-  protected HaxeFindUsagesHandler(@NotNull PsiElement psiElement) {
+  protected HaxeFindUsagesHandler(PsiElement psiElement) {
     this(psiElement, PsiElement.EMPTY_ARRAY);
   }
 
-  protected HaxeFindUsagesHandler(@NotNull PsiElement psiElement, @Nullable PsiElement[] others) {
+  protected HaxeFindUsagesHandler(PsiElement psiElement, @Nullable PsiElement[] others) {
     super(psiElement, others);
   }
 
   @Override
-  public boolean processElementUsages(@NotNull PsiElement element,
-                                      @NotNull Processor<? super UsageInfo> processor,
-                                      @NotNull FindUsagesOptions options) {
+  public boolean processElementUsages(PsiElement element,
+                                      Processor<? super UsageInfo> processor,
+                                      FindUsagesOptions options) {
     //noinspection unchecked
     return  ReadAction.computeBlocking(() -> {
       return processElementUsagesWorker(element, (Processor<UsageInfo>) processor, options);

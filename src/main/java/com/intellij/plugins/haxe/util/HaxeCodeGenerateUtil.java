@@ -18,19 +18,18 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.codeInsight.completion.CompletionInitializationContext;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.util.Pair;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.completion.CompletionInitializationContext;
+import consulo.language.ast.ASTNode;
+import consulo.codeEditor.Editor;
+import consulo.util.lang.Pair;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeClassBody;
 import com.intellij.plugins.haxe.lang.util.HaxeAstUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiErrorElement;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiErrorElement;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
@@ -92,7 +91,6 @@ public class HaxeCodeGenerateUtil {
    * @return A Pair of delimiting elements found in the relative position.  Pair.first is left; Pair.second is right; either
    * or both may be null, if not found.
    */
-  @NotNull
   public static Pair<PsiElement, PsiElement> getWrappingDelimiters(Position position,
                                                                    PsiElement element,
                                                                    IElementType left,
@@ -144,17 +142,14 @@ public class HaxeCodeGenerateUtil {
     return new Pair<>(lfound, rfound);
   }
 
-  @NotNull
   public static Pair<PsiElement, PsiElement> getParens(Position position, PsiElement element) {
     return getWrappingDelimiters(position, element, HaxeTokenTypes.PLPAREN, HaxeTokenTypes.PRPAREN);
   }
 
-  @NotNull
   public static Pair<PsiElement, PsiElement> getCurlyBrackets(Position position, PsiElement element) {
     return getWrappingDelimiters(position, element, HaxeTokenTypes.PLCURLY, HaxeTokenTypes.PRCURLY);
   }
 
-  @NotNull
   public static Pair<PsiElement, PsiElement> getSquareBrackets(Position position, PsiElement element) {
     return getWrappingDelimiters(position, element, HaxeTokenTypes.PLBRACK, HaxeTokenTypes.PRBRACK);
   }
@@ -168,7 +163,7 @@ public class HaxeCodeGenerateUtil {
    * @param right   - right-hand delimiter
    * @return true if any elements were added; false if nothing was added.
    */
-  public static boolean addMissingDelimiters(@NotNull Editor editor, PsiElement element, IElementType left, IElementType right) {
+  public static boolean addMissingDelimiters(Editor editor, PsiElement element, IElementType left, IElementType right) {
     boolean documentModified = false;
 
     if (null != element) {
@@ -197,7 +192,7 @@ public class HaxeCodeGenerateUtil {
    * @param insert  - new string to insert.
    * @return true if the string was inserted; false, otherwise (e.g. no error element found).
    */
-  public static boolean addStringAtErrorElement(@NotNull Editor editor, @Nullable PsiElement element, @Nullable String insert) {
+  public static boolean addStringAtErrorElement(Editor editor, @Nullable PsiElement element, @Nullable String insert) {
     if (null != element && null != insert && !insert.isEmpty()) {
       PsiErrorElement errorElement = UsefulPsiTreeUtil.getChild(element, PsiErrorElement.class);
       if (null != errorElement) {

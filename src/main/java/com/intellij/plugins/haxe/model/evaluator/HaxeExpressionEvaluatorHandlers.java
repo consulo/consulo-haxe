@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
 import com.esotericsoftware.kryo.kryo5.util.Null;
-import com.intellij.lang.annotation.AnnotationBuilder;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeStandardAnnotation;
 import com.intellij.plugins.haxe.lang.lexer.HaxeEmbeddedElementType;
@@ -19,17 +19,16 @@ import com.intellij.plugins.haxe.model.fixer.*;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.util.*;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.impl.source.tree.LazyParseablePsiElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiReference;
+import consulo.language.impl.psi.LazyParseablePsiElement;
+import consulo.language.ast.IElementType;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -326,7 +325,7 @@ public class HaxeExpressionEvaluatorHandlers {
             HaxeClassReference classReference = new HaxeClassReference(model, element);
 
             if (haxeClass.isGeneric()) {
-              @NotNull ResultHolder[] specifics = resolver.getSpecificsFor(classReference);
+              ResultHolder[] specifics = resolver.getSpecificsFor(classReference);
               SpecificHaxeClassReference specificReference = SpecificHaxeClassReference.withGenerics(classReference, specifics);
               // hackish way to ignore typeParameters for dynamic if not in expression
               if (specificReference.isDynamic() && element.textMatches("Dynamic")) {
@@ -521,7 +520,7 @@ public class HaxeExpressionEvaluatorHandlers {
       String qualifiedName = type.getHaxeClass().getQualifiedName();
       if (qualifiedName != null) {
         if (qualifiedName.equals(HaxeMacroTypeUtil.EXPR_OF)) {
-          @NotNull ResultHolder[] specifics = type.getSpecifics();
+          ResultHolder[] specifics = type.getSpecifics();
           if (specifics.length == 1) return specifics[0];
         } else if (qualifiedName.equals(HaxeMacroTypeUtil.EXPR)) {
           SpecificTypeReference.getDynamic(element).createHolder();
@@ -532,7 +531,7 @@ public class HaxeExpressionEvaluatorHandlers {
   }
 
   private static boolean isReificationReference(HaxeReferenceExpression element) {
-    @NotNull PsiElement[] children = element.getChildren();
+    PsiElement[] children = element.getChildren();
     if (children.length == 1) {
       if (children[0] instanceof HaxeMacroIdentifier identifier) {
         return identifier.getMacroId() != null;
@@ -595,10 +594,10 @@ public class HaxeExpressionEvaluatorHandlers {
    * when neither is available.
    */
   @Nullable
-  static ResultHolder handleSwitchCaseCapture(HaxeExpressionEvaluatorContext context, HaxeGenericResolver resolver, @NotNull PsiElement capture) {
+  static ResultHolder handleSwitchCaseCapture(HaxeExpressionEvaluatorContext context, HaxeGenericResolver resolver, PsiElement capture) {
     HaxeEnumArgumentExtractor argumentExtractor = PsiTreeUtil.getParentOfType(capture, HaxeEnumArgumentExtractor.class, true, HaxeSwitchStatement.class);
     if (argumentExtractor != null) {
-      List<@NotNull PsiElement> argExtractChildren = Arrays.asList(argumentExtractor.getEnumExtractorArgumentList().getChildren());
+      List<PsiElement> argExtractChildren = Arrays.asList(argumentExtractor.getEnumExtractorArgumentList().getChildren());
       int index = argExtractChildren.indexOf(capture);
       if (index > -1) {
         PsiElement enumConsPsi = argumentExtractor.getEnumValueReference().getReferenceExpression().resolve();
@@ -621,7 +620,7 @@ public class HaxeExpressionEvaluatorHandlers {
 
   /** The call a stream capture binds the result of ({@code case [t, e = expr()]}), or null. */
   @Nullable
-  private static HaxeCallExpression capturedCall(@NotNull PsiElement capture) {
+  private static HaxeCallExpression capturedCall(PsiElement capture) {
     if (!(capture instanceof HaxeSwitchCaseCapture switchCaseCapture)) return null;
     List<HaxeExpression> initializers = switchCaseCapture.getExpressionList();
     return initializers.size() == 1 && initializers.getFirst() instanceof HaxeCallExpression call ? call : null;
@@ -680,7 +679,7 @@ public class HaxeExpressionEvaluatorHandlers {
       ResultHolder resultHolder = handleArrayLiteral(new HaxeExpressionEvaluatorContext(spreadExpression), resolver, arrayLiteral);
       SpecificHaxeClassReference classType = resultHolder.getClassType();
       if(classType != null) {
-        @NotNull ResultHolder[] specifics = classType.getSpecifics();
+        ResultHolder[] specifics = classType.getSpecifics();
         if (specifics.length == 1) {
           return specifics[0];
         }
@@ -864,7 +863,7 @@ public class HaxeExpressionEvaluatorHandlers {
   }
 
 
-  static ResultHolder handleExtractedValue(@NotNull HaxeEnumExtractedValueReference extractedValueRef, @NotNull HaxeGenericResolver resolver) {
+  static ResultHolder handleExtractedValue(HaxeEnumExtractedValueReference extractedValueRef, HaxeGenericResolver resolver) {
     HaxeExtractorMatchExpression matchExpression = PsiTreeUtil.getParentOfType(extractedValueRef, HaxeExtractorMatchExpression.class, true, HaxeEnumArgumentExtractor.class);
     if (matchExpression != null) {
       HaxeSwitchCaseExpr match = matchExpression.getMatch();
@@ -927,7 +926,7 @@ public class HaxeExpressionEvaluatorHandlers {
     return createUnknown(extractedValueRef);
   }
 
-  private static boolean isLiteralSubject(@NotNull PsiElement patternElement) {
+  private static boolean isLiteralSubject(PsiElement patternElement) {
     HaxeSwitchStatement switchStatement = PsiTreeUtil.getParentOfType(patternElement, HaxeSwitchStatement.class);
     HaxeExpression subject = switchStatement == null ? null : switchStatement.getExpression();
     while (subject instanceof HaxeParenthesizedExpression parenthesized) {
@@ -936,7 +935,7 @@ public class HaxeExpressionEvaluatorHandlers {
     return subject instanceof HaxeArrayLiteral || subject instanceof HaxeObjectLiteral;
   }
 
-  private static boolean isLiteralInSwitchExpression(PsiElement resolve, @NotNull HaxeEnumExtractedValueReference extractedValueRef) {
+  private static boolean isLiteralInSwitchExpression(PsiElement resolve, HaxeEnumExtractedValueReference extractedValueRef) {
     HaxeLiteralExpression isLiteral = PsiTreeUtil.getParentOfType(resolve, HaxeLiteralExpression.class, false, HaxeSwitchStatement.class);
     HaxeArrayLiteral isInsideArrayLiteral = PsiTreeUtil.getParentOfType(resolve, HaxeArrayLiteral.class, false, HaxeSwitchStatement.class);
     HaxeSwitchStatement resolvedSwitchParent = PsiTreeUtil.getParentOfType(resolve, HaxeSwitchStatement.class);
@@ -951,7 +950,7 @@ public class HaxeExpressionEvaluatorHandlers {
       if(classType != null){
         if(classType.fullyResolveTypeDefAndUnwrapNullTypeReference() instanceof SpecificHaxeClassReference classReference) {
           if(classReference.isArray()) {
-            @NotNull ResultHolder[] specifics = classReference.getSpecifics();
+            ResultHolder[] specifics = classReference.getSpecifics();
             if(specifics.length == 1) return specifics[0];
 //          }else {
             // TODO considder checking array access in other types for expected return value
@@ -991,7 +990,7 @@ public class HaxeExpressionEvaluatorHandlers {
               if (assignHint != null && assignHint.getClassType() != null) {
                 SpecificHaxeClassReference classType = assignHint.getClassType();
                 if (classType.isArray()) {
-                  @NotNull ResultHolder[] specifics = classType.getSpecifics();
+                  ResultHolder[] specifics = classType.getSpecifics();
                   ResultHolder specific = specifics[0];
                   if (specific.canAssign(handle)) return specific;
                 }
@@ -1330,7 +1329,7 @@ public class HaxeExpressionEvaluatorHandlers {
             HaxeGenericResolver interfaceResolver = classResolver.translateFromTo(classReference.getHaxeClass(), interfaceDeclaration);
             ResultHolder interfaceType = interfaceResolver.resolve(interfaceDeclaration.getModel().getInstanceType());
             if(interfaceType != null) {
-              @NotNull ResultHolder[] specifics = interfaceType.getClassType().getSpecifics();
+              ResultHolder[] specifics = interfaceType.getClassType().getSpecifics();
               if (specifics.length == 1) return specifics[0];
             }
           }
@@ -1347,7 +1346,7 @@ public class HaxeExpressionEvaluatorHandlers {
     }
     if(classReference.isArray()) {
       // hack (Array does not have any "get" method for array access)
-      @NotNull ResultHolder[] specifics = classReference.getSpecifics();
+      ResultHolder[] specifics = classReference.getSpecifics();
       if(specifics.length == 1) {
         return specifics[0];
       }
@@ -1370,7 +1369,7 @@ public class HaxeExpressionEvaluatorHandlers {
         HaxeGenericResolver interfaceResolver = classResolver.translateFromTo(classReference.getHaxeClass(), interfaceDeclaration);
         ResultHolder interfaceType = interfaceResolver.resolve(interfaceDeclaration.getModel().getInstanceType());
         if(interfaceType != null) {
-          @NotNull ResultHolder[] specifics = interfaceType.getClassType().getSpecifics();
+          ResultHolder[] specifics = interfaceType.getClassType().getSpecifics();
           if (specifics.length == 1) return specifics[0];
         }
       }
@@ -1558,7 +1557,7 @@ public class HaxeExpressionEvaluatorHandlers {
       }
       // we expect Array<T> or collection type with type parameter (might not work properly if type is implicit cast)
       if (typeTagType.getClassType() != null) {
-        @NotNull ResultHolder[] specifics = typeTagType.getClassType().getSpecifics();
+        ResultHolder[] specifics = typeTagType.getClassType().getSpecifics();
         if (specifics.length == 1) {
           suggestedType = specifics[0].getType();
         }else if (specifics.length == 2) {
@@ -1623,7 +1622,7 @@ public class HaxeExpressionEvaluatorHandlers {
         ResultHolder unknown = createUnknown(mapLiteral);
         SpecificHaxeClassReference map = hintClassType.tryCastTo(createMap(unknown, unknown, mapLiteral));
         if (map != null) {
-          @NotNull ResultHolder[] specifics = hintClassType.getSpecifics();
+          ResultHolder[] specifics = hintClassType.getSpecifics();
           if (specifics.length == 2) {
               if (specifics[0].getType().isEnumValueClass()) enumValuePreferredKey = true;
               if (specifics[1].getType().isEnumValueClass()) enumValuePreferredValue = true;
@@ -1680,7 +1679,6 @@ public class HaxeExpressionEvaluatorHandlers {
     return result.createHolder();
   }
 
-  @NotNull
   static ResultHolder handleExpressionList(
     HaxeExpressionEvaluatorContext context,
     HaxeGenericResolver resolver,
@@ -1821,7 +1819,7 @@ public class HaxeExpressionEvaluatorHandlers {
 
       ResultHolder holder = enumClass.createHolder();
       SpecificHaxeClassReference type = holder.getClassType();
-      @NotNull ResultHolder[] specifics = type.getSpecifics();
+      ResultHolder[] specifics = type.getSpecifics();
       // convert any parameter that matches argument of type TypeParameter into specifics for enum type
       HaxeGenericParam param = enumClass.getHaxeClass().getGenericParam();
       List<HaxeGenericParamModel> params = enumClass.getHaxeClassModel().getGenericParams();
@@ -2098,7 +2096,7 @@ public class HaxeExpressionEvaluatorHandlers {
     if (result == null) return false;
     SpecificHaxeClassReference classType = result.getClassType();
     if (classType != null && result.getClassType().isArray()) {
-      @NotNull ResultHolder[] specifics = classType.getSpecifics();
+      ResultHolder[] specifics = classType.getSpecifics();
       if (specifics.length == 1) {
         ResultHolder specific = specifics[0];
         if (specific.isUnknown() || isUnknownLiteralArray(specific)) return true;
@@ -2176,7 +2174,7 @@ public class HaxeExpressionEvaluatorHandlers {
     HaxeWhileStatement whileStatement) {
     HaxeDoWhileBody whileBody = whileStatement.getBody();
     if (whileBody != null) {
-      @NotNull PsiElement[] children = whileBody.getChildren();
+      PsiElement[] children = whileBody.getChildren();
       PsiElement lastChild = children[children.length - 1];
       return handle(lastChild, context, resolver);
     }
@@ -2203,7 +2201,6 @@ public class HaxeExpressionEvaluatorHandlers {
 //    }
 //  }
 
-  @NotNull
   static ResultHolder handleRestParameter(HaxeRestParameter restParameter) {
     HaxeTypeTag tag = restParameter.getTypeTag();
     ResultHolder type = HaxeTypeResolver.getTypeFromTypeTag(tag, restParameter);
@@ -2244,7 +2241,6 @@ public class HaxeExpressionEvaluatorHandlers {
     return SpecificHaxeClassReference.withGenerics(new HaxeClassReference(model, abstractExpression), specifics).createHolder();
   }
 
-  @NotNull
   static ResultHolder handleSwitchCaseBlock(
     HaxeExpressionEvaluatorContext context,
     HaxeGenericResolver resolver,
@@ -2261,7 +2257,7 @@ public class HaxeExpressionEvaluatorHandlers {
     }
     // if block only has one expression (for some reason getExpressionList returns empty list)
     if(returnStatements.isEmpty() && expressions.isEmpty()) {
-      @NotNull PsiElement[] children = caseBlock.getChildren();
+      PsiElement[] children = caseBlock.getChildren();
       if(children.length == 1) {
         return handle(children[0], context, resolver);
       }
@@ -2269,7 +2265,6 @@ public class HaxeExpressionEvaluatorHandlers {
     return new ResultHolder(SpecificHaxeClassReference.getVoid(caseBlock));
   }
 
-  @NotNull
   static ResultHolder handleSwitchStatement(
     HaxeExpressionEvaluatorContext context,
     HaxeGenericResolver resolver,
@@ -2446,13 +2441,12 @@ public class HaxeExpressionEvaluatorHandlers {
     return null;
   }
 
-  @NotNull
   static ResultHolder handleTryStatement(HaxeExpressionEvaluatorContext context,
                                                  HaxeGenericResolver resolver,
                                                  HaxeTryStatement tryStatement) {
     //  try-catch can be used as a value expression all blocks must be evaluated and unified
     //  we should also iterate trough so we can pick up any return statements
-    @NotNull PsiElement[] children = tryStatement.getChildren();
+    PsiElement[] children = tryStatement.getChildren();
     List<ResultHolder> blockResults = new ArrayList<>();
     for (PsiElement child : children) {
       blockResults.add(handle(child, context, resolver));
@@ -2460,13 +2454,12 @@ public class HaxeExpressionEvaluatorHandlers {
     UnificationRules rules = context.getScope().unificationRules;
     return HaxeTypeUnifier.unifyHolders(blockResults, tryStatement, rules);
   }
-  @NotNull
   static ResultHolder handleCatchStatement(HaxeExpressionEvaluatorContext context,
                                            HaxeGenericResolver resolver,
                                            HaxeCatchStatement catchStatement) {
     //  try-catch can be used as a value expression all blocks must be evaluated and unified
     //  we should also iterate trough so we can pick up any return statements
-    @NotNull PsiElement[] children = catchStatement.getChildren();
+    PsiElement[] children = catchStatement.getChildren();
     HaxeParameter parameter = catchStatement.getParameter();
     List<ResultHolder> blockResults = new ArrayList<>();
     for (PsiElement child : children) {
@@ -2602,7 +2595,7 @@ public class HaxeExpressionEvaluatorHandlers {
   }
 
   @Nullable
-  static ResultHolder findExpectedTypeForUnify(@NotNull PsiElement element) {
+  static ResultHolder findExpectedTypeForUnify(PsiElement element) {
 
     PsiElement parent = element.getParent();
     if (parent instanceof HaxeVarInit varInit) {

@@ -8,8 +8,7 @@ import com.intellij.profiler.api.BaseCallStackElement;
 import com.intellij.profiler.api.CallTreeBuildingData;
 import com.intellij.profiler.api.SingleCallTreeProfilerData;
 import com.intellij.profiler.model.ThreadInfo;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -31,8 +30,7 @@ public final class HaxeHxcppProfilerData extends SingleCallTreeProfilerData {
   }
 
   /** {@code capture} is the report; its symbols carry no positions, so navigation picks the declarations nearest it. */
-  @NotNull
-  public static HaxeHxcppProfilerData from(@NotNull HxcppProfileReport report, @Nullable Path capture) {
+  public static HaxeHxcppProfilerData from(HxcppProfileReport report, @Nullable Path capture) {
     // the report is per-process with no thread data; hxcpp profiles the thread that called start()
     ThreadInfo thread = new HaxeProfilerThreadInfo(ProfilerThread.MAIN_NAME, "0");
     DummyCallTreeBuilder<BaseCallStackElement> builder = new DummyCallTreeBuilder<>();

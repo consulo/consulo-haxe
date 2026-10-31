@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.ReadAction;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeCompileCommands;
 import javax.swing.DefaultComboBoxModel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /** Shared combo plumbing for the action run configuration UI. */
 final class HaxeActionComboUtil {
@@ -23,8 +22,8 @@ final class HaxeActionComboUtil {
    * combo's current editor text. An unknown previous entry is re-added so a
    * custom action name survives the refill.
    */
-  static void refillActionCombo(@NotNull Project project,
-                                @NotNull ComboBox<String> combo,
+  static void refillActionCombo(Project project,
+                                ComboBox<String> combo,
                                 @Nullable String buildFilePath,
                                 @Nullable String selectedAction) {
     String previous = selectedAction != null ? selectedAction : StringUtil.notNullize((String)combo.getEditor().getItem());

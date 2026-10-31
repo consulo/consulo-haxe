@@ -5,27 +5,25 @@ import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeImportStatementImpl;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeImportStub;
-import com.intellij.psi.stubs.StubElement;
+import consulo.language.psi.stub.StubElement;
 import com.intellij.psi.stubs.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
-import org.jetbrains.annotations.NotNull;
 
 public class HaxeImportStubFactory implements StubElementFactory<HaxeImportStub, HaxeImportStatement> {
 
   private final HaxeElementType myElementType;
 
-  public HaxeImportStubFactory(@NotNull HaxeElementType elementType) {
+  public HaxeImportStubFactory(HaxeElementType elementType) {
     myElementType = elementType;
   }
 
   @Override
-  public HaxeImportStatement createPsi(@NotNull HaxeImportStub stub) {
+  public HaxeImportStatement createPsi(HaxeImportStub stub) {
     return new HaxeImportStatementImpl(stub, myElementType);
   }
 
-  @NotNull
   @Override
-  public HaxeImportStub createStub(@NotNull HaxeImportStatement psi, StubElement parentStub) {
+  public HaxeImportStub createStub(HaxeImportStatement psi, StubElement parentStub) {
     HaxeReferenceExpression refExpr = psi.getReferenceExpression();
     String importPath = refExpr != null ? refExpr.getText() : null;
     boolean hasWildcard = psi.getWildcard() != null;

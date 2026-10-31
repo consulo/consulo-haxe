@@ -8,7 +8,7 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.psi.PsiClass;
 import com.intellij.psi.PsiMember;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /** An enum value, declared as a constructor (with arguments) or as a plain field; both models share the declaring-enum answers. */
 public interface HaxeEnumValueModel extends HaxeNamedComponentModel {

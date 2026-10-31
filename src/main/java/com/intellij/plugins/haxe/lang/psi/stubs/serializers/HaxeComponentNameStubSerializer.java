@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.serializers;
 
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeComponentNameStub;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.stubs.StubInputStream;
-import com.intellij.psi.stubs.StubOutputStream;
-import com.intellij.psi.stubs.StubSerializer;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
+import consulo.language.ast.IElementType;
+import consulo.index.io.StringRef;
 
 import java.io.IOException;
 
@@ -16,28 +15,27 @@ public class HaxeComponentNameStubSerializer implements StubSerializer<HaxeCompo
 
   private final IElementType myElementType;
 
-  public HaxeComponentNameStubSerializer(@NotNull IElementType elementType) {
+  public HaxeComponentNameStubSerializer(IElementType elementType) {
     myElementType = elementType;
   }
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return "haxe.component." + myElementType;
   }
 
   @Override
-  public void serialize(@NotNull HaxeComponentNameStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+  public void serialize(HaxeComponentNameStub stub, StubOutputStream dataStream) throws IOException {
     dataStream.writeName(stub.getName());
   }
 
-  @NotNull
   @Override
-  public HaxeComponentNameStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+  public HaxeComponentNameStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
     StringRef name = dataStream.readName();
     return new HaxeComponentNameStub(parentStub, myElementType, name != null ? name.getString() : null);
   }
 
   @Override
-  public void indexStub(@NotNull HaxeComponentNameStub stub, @NotNull IndexSink sink) {
+  public void indexStub(HaxeComponentNameStub stub, IndexSink sink) {
   }
 }

@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.inspections.style;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxePackageStatement;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
@@ -14,9 +13,9 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.util.PsiFileUtils;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiFileSystemItem;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiFileSystemItem;
 import org.apache.commons.lang3.StringUtils;
 import java.util.List;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
@@ -25,12 +24,12 @@ import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 public class HaxePackageNameInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxePackageStatement.class, HaxePackageNameInspection::check);
   }
 
 
-  public static void check(@NotNull HaxePackageStatement element, @NotNull HaxeProblemReporter reporter) {
+  public static void check(HaxePackageStatement element, HaxeProblemReporter reporter) {
     HaxeFile file = (HaxeFile)element.getContainingFile();
     if (element != file.getPackageStatement()) return; // the annotator flags the extras
 

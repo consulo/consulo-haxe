@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge.js;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeStreamDumpParser;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.js.CpuProfileTranslator;
 import com.intellij.profiler.api.ProfilerDumpFileParser;
 import com.intellij.profiler.api.ProfilerDumpParserProvider;
-import org.jetbrains.annotations.NotNull;
 
 
 /**
@@ -18,22 +17,22 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeJsCpuProfileParserProvider implements ProfilerDumpParserProvider {
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return "haxe.cpuprofile";
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return HaxeProfilerBundle.message("haxe.profiler.js.snapshot.name");
   }
 
   @Override
-  public @NotNull String getRequiredFileExtension() {
+  public String getRequiredFileExtension() {
     return "cpuprofile";
   }
 
   @Override
-  public @NotNull ProfilerDumpFileParser createParser(@NotNull Project project) {
+  public ProfilerDumpFileParser createParser(Project project) {
     return new HaxeStreamDumpParser((in, file) -> HaxeSamplingProfilerData.from(CpuProfileTranslator.translate(in), file));
   }
 }

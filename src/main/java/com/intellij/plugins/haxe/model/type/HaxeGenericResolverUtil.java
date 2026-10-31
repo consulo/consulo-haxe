@@ -15,8 +15,8 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.model.*;
@@ -24,10 +24,9 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -38,7 +37,6 @@ public class HaxeGenericResolverUtil {
 
     private static final RecursionGuard<PsiElement> statementRecursionGuard = RecursionManager.createGuard("StatementGenericResolverGuard");
 
-  @NotNull
   public static HaxeGenericResolver generateResolverFromScopeParents(PsiElement element) {
     HaxeGenericResolver resolver = new HaxeGenericResolver();
 
@@ -67,7 +65,7 @@ public class HaxeGenericResolverUtil {
     return resolver;
   }
 
-  @Nullable static HaxeGenericResolver appendClassGenericResolver(PsiElement element, @NotNull HaxeGenericResolver resolver) {
+  @Nullable static HaxeGenericResolver appendClassGenericResolver(PsiElement element, HaxeGenericResolver resolver) {
     HaxeClass clazz = element instanceof HaxeClass haxeClass
                       ? haxeClass
                       : PsiTreeUtil.getStubOrPsiParentOfType(element, HaxeClass.class);
@@ -80,7 +78,7 @@ public class HaxeGenericResolverUtil {
     return resolver;
   }
 
-  @NotNull public static HaxeGenericResolver appendMethodGenericResolver(PsiElement element, @NotNull HaxeGenericResolver resolver) {
+  public static HaxeGenericResolver appendMethodGenericResolver(PsiElement element, HaxeGenericResolver resolver) {
     HaxeMethod method = PsiTreeUtil.getStubOrPsiParentOfType(element, HaxeMethod.class);
     if (null != method) {
       appendMethodGenericResolver(method, resolver);
@@ -92,7 +90,7 @@ public class HaxeGenericResolverUtil {
     return resolver;
   }
 
-  @NotNull static HaxeGenericResolver appendStatementGenericResolver(PsiElement element, @NotNull HaxeGenericResolver resolver) {
+  static HaxeGenericResolver appendStatementGenericResolver(PsiElement element, HaxeGenericResolver resolver) {
     if (null == element) return resolver;
 
     if (element instanceof HaxeReference) {
@@ -111,7 +109,7 @@ public class HaxeGenericResolverUtil {
   }
 // todo replace  with proper recursion guard
   private static final ThreadLocal<Stack<HaxeCallExpression>> processingCallExpressions = ThreadLocal.withInitial(Stack::new);
-  @NotNull public static HaxeGenericResolver appendCallExpressionGenericResolver(@Nullable PsiElement element, @NotNull HaxeGenericResolver resolver) {
+  public static HaxeGenericResolver appendCallExpressionGenericResolver(@Nullable PsiElement element, HaxeGenericResolver resolver) {
     if (null == element) return resolver;
 
     Map<Integer, HaxeParameterUtil.ParameterToArgumentAndResolver> parameterArgumentMap = null;
@@ -204,7 +202,7 @@ public class HaxeGenericResolverUtil {
   // Hack?
   // Since null<T> references in some places are handled as if they where type T
   // we also have to support resolving Type Parameters as if Null<T> was just T
-  public  static  HaxeGenericResolver getResolverSkipAbstractNullScope(@Nullable HaxeClassModel model, @NotNull HaxeGenericResolver resolver) {
+  public  static  HaxeGenericResolver getResolverSkipAbstractNullScope(@Nullable HaxeClassModel model, HaxeGenericResolver resolver) {
     if (model instanceof HaxeAbstractClassModel abstractClassModel) {
       if ("Null".equals(abstractClassModel.getName()) && abstractClassModel.isCoreType()) {
         HaxeGenericParam param = abstractClassModel.getAbstractClass().getGenericParam();
@@ -242,8 +240,8 @@ public class HaxeGenericResolverUtil {
     }
 
     if (paramType instanceof  SpecificHaxeClassReference paramClass && argType instanceof SpecificHaxeClassReference argClass) {
-      @NotNull ResultHolder[] paramSpecifics = paramClass.getSpecifics();
-      @NotNull ResultHolder[] argSpecifics = argClass.getSpecifics();
+      ResultHolder[] paramSpecifics = paramClass.getSpecifics();
+      ResultHolder[] argSpecifics = argClass.getSpecifics();
       if (paramSpecifics.length == argSpecifics.length) {
         for (int i = 0; i < paramSpecifics.length; i++) {
           ResultHolder paramSpec = paramSpecifics[i];

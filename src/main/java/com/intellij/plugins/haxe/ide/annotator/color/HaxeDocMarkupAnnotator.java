@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.ide.annotator.color;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.colors.TextAttributesKey;
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.ast.ASTNode;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.application.dumb.DumbAware;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.ide.documentation.settings.HaxeDocSettings;
 import com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors;
 import com.intellij.plugins.haxe.lang.lexer.HaxeDocTokenTypes;
 import com.intellij.plugins.haxe.lang.parser.HaxeDocMarkdown;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.ast.TokenSet;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -34,7 +33,7 @@ public class HaxeDocMarkupAnnotator implements Annotator, DumbAware {
   private static final TokenSet DOC_TAG_TOKEN = TokenSet.create(HaxeDocTokenTypes.DOC_TAG_NAME);
 
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (!(element instanceof HaxePsiDocCommentImpl docComment)) return;
     if (!HaxeDocSettings.getInstance().getState().highlightDocMarkup) return;
     // a doc comment in a dead branch keeps its uniform dimmed doc color
@@ -53,7 +52,7 @@ public class HaxeDocMarkupAnnotator implements Annotator, DumbAware {
     }
   }
 
-  private static void annotate(@NotNull AnnotationHolder holder, @NotNull TextRange range, @NotNull TextAttributesKey key) {
+  private static void annotate(AnnotationHolder holder, TextRange range, TextAttributesKey key) {
     holder.newSilentAnnotation(HighlightSeverity.INFORMATION)
       .range(range)
       .textAttributes(key)

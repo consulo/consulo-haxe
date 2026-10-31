@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.tools;
 
-import com.intellij.openapi.actionSystem.AnActionEvent;
+import consulo.ui.ex.action.AnActionEvent;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -10,19 +9,17 @@ import java.util.List;
 public final class HaxeRunCheckstyleFileAction extends HaxeFileToolAction {
 
   @Override
-  @NotNull
   String configName() {
     return HaxeToolConfigs.CHECKSTYLE_CONFIG_NAME;
   }
 
   @Override
-  @NotNull
   String toolHaxelib() {
     return HaxeToolConfigs.CHECKSTYLE_HAXELIB;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     runFileTool(e, List.of(), null);
   }
 }

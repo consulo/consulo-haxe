@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
 import com.jetbrains.jsonSchema.extension.JsonSchemaFileProvider;
 import com.jetbrains.jsonSchema.extension.JsonSchemaProviderFactory;
 import com.jetbrains.jsonSchema.extension.SchemaType;
 import com.jetbrains.jsonSchema.impl.JsonSchemaVersion;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -23,18 +22,18 @@ public class HxformatJsonSchemaProviderFactory implements JsonSchemaProviderFact
   private static final String SCHEMA_RESOURCE_PATH = "/schema/hxformat/schema.json";
 
   @Override
-  public @NotNull List<JsonSchemaFileProvider> getProviders(@NotNull Project project) {
+  public List<JsonSchemaFileProvider> getProviders(Project project) {
     return List.of(new HxformatSchemaProvider());
   }
 
   private static class HxformatSchemaProvider implements JsonSchemaFileProvider {
     @Override
-    public boolean isAvailable(@NotNull VirtualFile file) {
+    public boolean isAvailable(VirtualFile file) {
       return HaxeToolConfigs.FORMATTER_CONFIG_NAME.equals(file.getName());
     }
 
     @Override
-    public @NotNull String getName() {
+    public String getName() {
       return HaxeCodeStyleBundle.message("hxformat.schema.name");
     }
 
@@ -44,12 +43,12 @@ public class HxformatJsonSchemaProviderFactory implements JsonSchemaProviderFact
     }
 
     @Override
-    public @NotNull SchemaType getSchemaType() {
+    public SchemaType getSchemaType() {
       return SchemaType.embeddedSchema;
     }
 
     @Override
-    public @NotNull JsonSchemaVersion getSchemaVersion() {
+    public JsonSchemaVersion getSchemaVersion() {
       return JsonSchemaVersion.SCHEMA_7;
     }
   }

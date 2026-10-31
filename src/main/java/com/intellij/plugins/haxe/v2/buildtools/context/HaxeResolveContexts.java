@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.v2.buildtools.context;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.LibraryOrderEntry;
-import com.intellij.openapi.roots.OrderEntry;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
+import consulo.module.content.layer.orderEntry.OrderEntry;
+import consulo.module.content.ProjectFileIndex;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibrarySync;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeResolveContextStore;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,17 +48,17 @@ public final class HaxeResolveContexts {
    * section declares; {@code mainFileSuffix} is {@code /pkg/Main.hx} for an hxml
    * {@code -main}.
    */
-  private record Ownership(@NotNull HaxeBuildFile buildFile,
-                           @NotNull List<String> sourceDirectories,
-                           @NotNull Set<String> haxelibs,
+  private record Ownership(HaxeBuildFile buildFile,
+                           List<String> sourceDirectories,
+                           Set<String> haxelibs,
                            @Nullable String mainFileSuffix) {
     /** Length of the longest source directory containing the path, or -1 when none does. */
-    int specificity(@NotNull String pathAsPrefix) {
+    int specificity(String pathAsPrefix) {
       return HaxeBuildOwnership.specificity(sourceDirectories, pathAsPrefix);
     }
 
     /** Whether the file is this build's main class. */
-    boolean isMain(@NotNull String path) {
+    boolean isMain(String path) {
       if (mainFileSuffix == null) return false;
       return sourceDirectories.stream().anyMatch(directory -> path.equals(directory + mainFileSuffix));
     }
@@ -67,12 +66,11 @@ public final class HaxeResolveContexts {
 
   private final Project project;
 
-  public HaxeResolveContexts(@NotNull Project project) {
+  public HaxeResolveContexts(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeResolveContexts getInstance(@NotNull Project project) {
+  public static HaxeResolveContexts getInstance(Project project) {
     return project.getService(HaxeResolveContexts.class);
   }
 
@@ -84,7 +82,7 @@ public final class HaxeResolveContexts {
    */
   // TODO: multiverse: the provider's getPreferredContext answers this
   @Nullable
-  public HaxeResolveContext contextFor(@NotNull VirtualFile file) {
+  public HaxeResolveContext contextFor(VirtualFile file) {
     List<Ownership> owners = owners(file);
     Ownership chosen = chosenAmong(file, owners);
     if (chosen != null) {
@@ -100,12 +98,12 @@ public final class HaxeResolveContexts {
   }
 
   /** Whether the file's context is a pin that still applies (its build contains the file). Call in a read action. */
-  public boolean isPinned(@NotNull VirtualFile file) {
+  public boolean isPinned(VirtualFile file) {
     return pinnedAmong(file, owners(file)) != null;
   }
 
   /** Whether the file shows the context a navigation gave it (no pin, and that build is among its closest owners). Call in a read action. */
-  public boolean isFollowed(@NotNull VirtualFile file) {
+  public boolean isFollowed(VirtualFile file) {
     List<Ownership> owners = owners(file);
     return pinnedAmong(file, owners) == null && followedAmong(file, owners) != null;
   }
@@ -119,7 +117,7 @@ public final class HaxeResolveContexts {
    * the two already agree. Returns whether the context changed. Call in a
    * read action.
    */
-  public boolean follow(@NotNull VirtualFile from, @NotNull VirtualFile to) {
+  public boolean follow(VirtualFile from, VirtualFile to) {
     HaxeResolveContextStore store = HaxeResolveContextStore.getInstance(project);
     if (store.getPinnedBuildFile(to) != null) return false;
     HaxeResolveContext origin = contextFor(from);
@@ -136,27 +134,27 @@ public final class HaxeResolveContexts {
 
   /** The user's pin, else the context a navigation gave the file - each only while its build contains the file. */
   @Nullable
-  private Ownership chosenAmong(@NotNull VirtualFile file, @NotNull List<Ownership> owners) {
+  private Ownership chosenAmong(VirtualFile file, List<Ownership> owners) {
     Ownership pinned = pinnedAmong(file, owners);
     return pinned != null ? pinned : followedAmong(file, owners);
   }
 
   @Nullable
-  private Ownership pinnedAmong(@NotNull VirtualFile file, @NotNull List<Ownership> owners) {
+  private Ownership pinnedAmong(VirtualFile file, List<Ownership> owners) {
     String pinnedPath = HaxeResolveContextStore.getInstance(project).getPinnedBuildFile(file);
     return pinnedPath == null ? null : findOwner(owners, pinnedPath);
   }
 
   /** The followed build applies only while it stays among the file's closest owners - the rule {@link #follow} chose it by. */
   @Nullable
-  private Ownership followedAmong(@NotNull VirtualFile file, @NotNull List<Ownership> owners) {
+  private Ownership followedAmong(VirtualFile file, List<Ownership> owners) {
     String followedPath = HaxeResolveContextStore.getInstance(project).getFollowedBuildFile(file);
     if (followedPath == null || owners.isEmpty()) return null;
     return findOwner(closestOwners(file.getPath(), owners), followedPath);
   }
 
   @Nullable
-  private static Ownership findOwner(@NotNull List<Ownership> owners, @Nullable String buildFilePath) {
+  private static Ownership findOwner(List<Ownership> owners, @Nullable String buildFilePath) {
     if (buildFilePath == null) return null;
     return owners.stream()
       .filter(ownership -> ownership.buildFile().file().getPath().equals(buildFilePath))
@@ -166,8 +164,7 @@ public final class HaxeResolveContexts {
 
   /** Every build whose sources contain the file: the most specific first, tool-window order among equals. Call in a read action. */
   // TODO: multiverse: the provider's getContexts answers this
-  @NotNull
-  public List<HaxeResolveContext> contextsReaching(@NotNull VirtualFile file) {
+  public List<HaxeResolveContext> contextsReaching(VirtualFile file) {
     return owners(file).stream()
       .map(ownership -> new HaxeResolveContext(ownership.buildFile()))
       .toList();
@@ -179,7 +176,7 @@ public final class HaxeResolveContexts {
    * the module has neither.
    */
   @Nullable
-  public HaxeBuildFile defaultBuildFileFor(@NotNull Module module) {
+  public HaxeBuildFile defaultBuildFileFor(Module module) {
     HaxeBuildFile active = buildFileOwnedBy(HaxeKnownBuildFiles.effectiveActivePath(project), module);
     if (active != null) return active;
     HaxeEnvironmentStore.CompileCommand command = HaxeEnvironmentStore.getInstance(project).getCompileCommand(module.getName());
@@ -187,7 +184,7 @@ public final class HaxeResolveContexts {
   }
 
   @Nullable
-  private HaxeBuildFile buildFileOwnedBy(@Nullable String path, @NotNull Module module) {
+  private HaxeBuildFile buildFileOwnedBy(@Nullable String path, Module module) {
     if (path == null || path.isBlank()) return null;
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, path);
     if (buildFile == null) return null;
@@ -202,8 +199,7 @@ public final class HaxeResolveContexts {
    * std, a plain path library) by every known build, since every build
    * compiles against them.
    */
-  @NotNull
-  private List<Ownership> owners(@NotNull VirtualFile file) {
+  private List<Ownership> owners(VirtualFile file) {
     String pathAsPrefix = file.getPath() + "/";
     List<Ownership> owners = new ArrayList<>();
     for (Ownership ownership : ownerships()) {
@@ -221,8 +217,7 @@ public final class HaxeResolveContexts {
    * it or a library that depends on it; every build when the file is not
    * under a synced haxelib entry or no build reaches its lib.
    */
-  @NotNull
-  private List<Ownership> declaringBuilds(@NotNull VirtualFile file) {
+  private List<Ownership> declaringBuilds(VirtualFile file) {
     String haxelib = haxelibOf(file);
     if (haxelib == null) return ownerships();
     String wanted = HaxeLibDependency.key(haxelib);
@@ -234,7 +229,7 @@ public final class HaxeResolveContexts {
 
   /** The lib of the synced haxelib entry whose roots hold the file, or null. */
   @Nullable
-  private String haxelibOf(@NotNull VirtualFile file) {
+  private String haxelibOf(VirtualFile file) {
     for (OrderEntry entry : ProjectFileIndex.getInstance(project).getOrderEntriesForFile(file)) {
       if (!(entry instanceof LibraryOrderEntry libraryEntry)) continue;
       String haxelib = HaxeLibrarySync.haxelibNameOf(libraryEntry.getLibraryName());
@@ -248,8 +243,7 @@ public final class HaxeResolveContexts {
    * -main build, else the active build file, else the Build command of the
    * file's container, else the first in tool-window order.
    */
-  @NotNull
-  private Ownership preferred(@NotNull VirtualFile file, @NotNull List<Ownership> owners) {
+  private Ownership preferred(VirtualFile file, List<Ownership> owners) {
     String path = file.getPath();
     List<Ownership> candidates = closestOwners(path, owners);
     for (Ownership candidate : candidates) {
@@ -263,27 +257,24 @@ public final class HaxeResolveContexts {
 
   /** The build file of the Build command set for the file's container, or null. */
   @Nullable
-  private String compileCommandPath(@NotNull VirtualFile file) {
+  private String compileCommandPath(VirtualFile file) {
     String containerId = HaxeContainers.containerIdFor(project, file);
     HaxeEnvironmentStore.CompileCommand command = HaxeEnvironmentStore.getInstance(project).getCompileCommand(containerId);
     return command == null ? null : command.buildFilePath();
   }
 
   /** The owners tied for the most specific source directory containing the path; all owners when none contains it (a library file). */
-  @NotNull
-  private static List<Ownership> closestOwners(@NotNull String path, @NotNull List<Ownership> owners) {
+  private static List<Ownership> closestOwners(String path, List<Ownership> owners) {
     List<Ownership> closest = HaxeBuildOwnership.closest(path, owners, Ownership::sourceDirectories);
     return closest.isEmpty() ? owners : closest;
   }
 
-  @NotNull
   private List<Ownership> ownerships() {
     return CachedValuesManager.getManager(project).getCachedValue(project, () ->
       CachedValueProvider.Result.create(computeOwnerships(), HaxeBuildInputs.getInstance(project).dependencies()));
   }
 
   /** One inspection per known build file: its classpaths decide ownership, its main class the tie-break. */
-  @NotNull
   private List<Ownership> computeOwnerships() {
     List<Ownership> ownerships = new ArrayList<>();
     for (HaxeBuildFile buildFile : HaxeKnownBuildFiles.all(project)) {
@@ -301,8 +292,7 @@ public final class HaxeResolveContexts {
    * The libraries the build reaches, lower-cased: the ones it declares and,
    * once a library sync recorded them, everything those bring in.
    */
-  @NotNull
-  private Set<String> reachableLibraries(@NotNull HaxeBuildFile buildFile, @NotNull HaxeBuildFileInfo info) {
+  private Set<String> reachableLibraries(HaxeBuildFile buildFile, HaxeBuildFileInfo info) {
     HaxeLibraryGraph graph = HaxeLibraryGraph.getInstance(project);
     String containerId = HaxeContainers.containerIdFor(project, buildFile.file());
     Set<String> reachable = new HashSet<>();
@@ -319,7 +309,7 @@ public final class HaxeResolveContexts {
   // TODO: a Lime-family suffix from <app main="..."/> (HaxeMainClasses.mainTypePath reads it);
   //  two project.xml sharing a source folder tie on the active file until then
   @Nullable
-  private String mainFileSuffix(@NotNull HaxeBuildFile buildFile) {
+  private String mainFileSuffix(HaxeBuildFile buildFile) {
     if (buildFile.type() != HaxeBuildFileType.HXML) return null;
     String content = HaxeBuildSections.selectedSectionContent(project, buildFile);
     String mainClass = content == null ? null : HxmlFileParser.mainClass(content);

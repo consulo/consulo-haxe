@@ -19,11 +19,10 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 import lombok.EqualsAndHashCode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -35,22 +34,22 @@ public class SpecificHaxeAnonymousReference extends SpecificHaxeClassReference {
   // anonymous types does not have generics but can inherit from Parent, this class lets us keep parent resolver with the reference
   private final HaxeGenericResolver genericResolver;
 
-  public SpecificHaxeAnonymousReference(@NotNull HaxeClassReference classReference,
+  public SpecificHaxeAnonymousReference(HaxeClassReference classReference,
                                         @Nullable HaxeGenericResolver genericResolver,
                                         @Nullable Object constantValue,
                                         @Nullable HaxeRange rangeConstraint,
-                                        @NotNull PsiElement context) {
+                                        PsiElement context) {
     super(classReference,genericResolver == null ? ResultHolder.EMPTY : genericResolver.getSpecificsFor(classReference.getHaxeClass()), constantValue, rangeConstraint, context);
     this.genericResolver = genericResolver;
   }
 
-  public static SpecificHaxeClassReference withGenerics(@NotNull HaxeClassReference clazz,  @Nullable HaxeGenericResolver genericResolver) {
+  public static SpecificHaxeClassReference withGenerics(HaxeClassReference clazz,  @Nullable HaxeGenericResolver genericResolver) {
     return new SpecificHaxeAnonymousReference(clazz, genericResolver, null, null, clazz.elementContext);
   }
 
 
   @Override
-  public @NotNull HaxeGenericResolver getGenericResolver() {
+  public HaxeGenericResolver getGenericResolver() {
     return genericResolver;
   }
 }

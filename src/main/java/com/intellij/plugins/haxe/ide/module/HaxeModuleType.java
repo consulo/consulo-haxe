@@ -21,7 +21,6 @@ import com.intellij.openapi.module.ModuleType;
 import com.intellij.openapi.module.ModuleTypeManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.wizard.HaxeModuleBuilder;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
@@ -42,22 +41,22 @@ public class HaxeModuleType extends ModuleType<HaxeModuleBuilder> {
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return HaxeBundle.message("haxe.module.type.name");
   }
 
   @Override
-  public @NotNull String getDescription() {
+  public String getDescription() {
     return HaxeBundle.message("haxe.module.type.description");
   }
 
   @Override
-  public @NotNull Icon getNodeIcon(boolean isOpened) {
+  public Icon getNodeIcon(boolean isOpened) {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 
   @Override
-  public @NotNull HaxeModuleBuilder createModuleBuilder() {
+  public HaxeModuleBuilder createModuleBuilder() {
     return new HaxeModuleBuilder();
   }
 }

@@ -15,13 +15,13 @@
  */
 package com.intellij.plugins.haxe.lang.parser;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.PsiBuilder;
+import consulo.language.ast.ASTNode;
+import consulo.language.parser.PsiBuilder;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataTokenTypes;
 import com.intellij.plugins.haxe.util.HaxeDebugTimeLog;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.impl.source.resolve.FileContextUtil;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.FileContextUtil;
+import consulo.language.ast.IElementType;
 import lombok.CustomLog;
 
 @CustomLog

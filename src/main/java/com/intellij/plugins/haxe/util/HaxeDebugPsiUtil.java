@@ -15,9 +15,9 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.impl.DebugUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.impl.DebugUtil;
 
 
 import java.util.Stack;

@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.documentation.providers;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.platform.backend.documentation.DocumentationTarget;
 import com.intellij.platform.backend.documentation.DocumentationTargetProvider;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiToken;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataType;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -19,7 +18,7 @@ public class HaxeMetadataDocumentationProvider implements DocumentationTargetPro
 
 
     @Override
-    public @NotNull List<? extends @NotNull DocumentationTarget> documentationTargets(@NotNull PsiFile file, int offset) {
+    public List<? extends DocumentationTarget> documentationTargets(PsiFile file, int offset) {
         if (file instanceof HaxeFile haxeFile) {
             List<HaxeMetadataDocumentationTarget> metadataDocs = getHaxeCompileTimeMetadataDocs(offset, haxeFile);
             if (metadataDocs != null) return metadataDocs;

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.openapi.diagnostic.Logger;
+import consulo.logging.Logger;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerFormats;
 import com.intellij.plugins.haxe.profiler.hxt.HxtZoneStore;
@@ -11,7 +11,6 @@ import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
 import com.intellij.plugins.haxe.profiler.tracy.TracySession;
 import com.intellij.plugins.haxe.profiler.tracy.TracyZone;
 import com.intellij.plugins.haxe.profiler.tracy.TracyZoneTrees;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -28,7 +27,7 @@ import java.util.TreeMap;
  * Tracy captures: exact zone trees served from the store, GC from the
  * collector's free bursts, frames from the frame marks.
  */
-record HaxeZoneChartData(@NotNull HxtZoneStore store) implements HaxeChartData {
+record HaxeZoneChartData(HxtZoneStore store) implements HaxeChartData {
 
   private static final Logger LOG = Logger.getInstance(HaxeZoneChartData.class);
 

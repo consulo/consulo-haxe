@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified.specialized;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.fqn.HaxeFullyQualifiedClassNameIndex;
@@ -11,11 +11,10 @@ import com.intellij.plugins.haxe.lang.psi.stubs.index.specialized.HaxeImportHxSt
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -25,7 +24,7 @@ import java.util.List;
 public class HaxeImportHxFileUnifiedIndex {
 
 
-    public static @Nullable HaxeClassModel resolveModel(@NotNull FullyQualifiedInfo qualifiedInfo, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static @Nullable HaxeClassModel resolveModel(FullyQualifiedInfo qualifiedInfo, Project project, @Nullable GlobalSearchScope scope) {
         PsiManager instance = PsiManager.getInstance(project);
 
         String qualifiedName = qualifiedInfo.getQualifiedName(false);
@@ -36,8 +35,8 @@ public class HaxeImportHxFileUnifiedIndex {
         return null;
     }
 
-    public static List<HaxeFile> getImportHxForPackage(@NotNull String name,
-                                          @NotNull Project project,
+    public static List<HaxeFile> getImportHxForPackage(String name,
+                                          Project project,
                                           @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
 

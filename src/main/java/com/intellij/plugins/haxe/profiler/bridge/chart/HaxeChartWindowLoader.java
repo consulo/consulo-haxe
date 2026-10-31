@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
 
 import java.util.concurrent.atomic.AtomicInteger;

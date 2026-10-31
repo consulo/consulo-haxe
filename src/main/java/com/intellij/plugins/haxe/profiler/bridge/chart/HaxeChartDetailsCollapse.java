@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.ui.popup.IconButton;
+import consulo.application.AllIcons;
+import consulo.ui.ex.popup.IconButton;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
-import com.intellij.ui.InplaceButton;
-import com.intellij.ui.OnePixelSplitter;
-import com.intellij.util.ui.JBUI;
-import com.intellij.util.ui.components.BorderLayoutPanel;
+import consulo.ide.impl.idea.ui.InplaceButton;
+import consulo.ui.ex.awt.OnePixelSplitter;
+import consulo.ui.ex.awt.JBUI;
+import consulo.ui.ex.awt.BorderLayoutPanel;
 
 import java.awt.Dimension;
 import javax.swing.JComponent;

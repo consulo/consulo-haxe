@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.content.bundle.Sdk;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -29,8 +28,7 @@ public final class HaxeToolEnvironment {
   }
 
   /** The command line with the SDK's folders in front of its effective PATH; unchanged without an SDK or without folders. */
-  @NotNull
-  public static GeneralCommandLine withSdkOnPath(@NotNull GeneralCommandLine commandLine, @Nullable Sdk sdk) {
+  public static GeneralCommandLine withSdkOnPath(GeneralCommandLine commandLine, @Nullable Sdk sdk) {
     List<String> folders = sdkFolders(sdk);
     if (folders.isEmpty()) return commandLine;
     Map<String, String> effective = commandLine.getEffectiveEnvironment();
@@ -40,7 +38,6 @@ public final class HaxeToolEnvironment {
   }
 
   /** The folders holding the SDK's compiler, its haxelib and its neko, each once and only when the executable exists. */
-  @NotNull
   static List<String> sdkFolders(@Nullable Sdk sdk) {
     if (sdk == null || sdk.getHomePath() == null) return List.of();
     Set<String> folders = new LinkedHashSet<>();
@@ -50,7 +47,7 @@ public final class HaxeToolEnvironment {
     return List.copyOf(folders);
   }
 
-  private static void addFolderOf(@NotNull Set<String> folders, @Nullable String executablePath) {
+  private static void addFolderOf(Set<String> folders, @Nullable String executablePath) {
     if (executablePath == null) return;
     Path parent = Path.of(executablePath).getParent();
     if (parent != null) folders.add(parent.toString());

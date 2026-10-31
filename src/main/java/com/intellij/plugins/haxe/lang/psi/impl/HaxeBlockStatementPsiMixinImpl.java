@@ -17,13 +17,12 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatementPsiMixin;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiJavaToken;
 import com.intellij.psi.PsiStatement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by ebishton on 10/16/14.
@@ -34,7 +33,6 @@ public class HaxeBlockStatementPsiMixinImpl extends HaxeStatementPsiMixinImpl im
     super(node);
   }
 
-  @NotNull
   @Override
   public PsiStatement[] getStatements() {
     // TODO: Implement

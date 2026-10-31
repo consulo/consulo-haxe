@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.process.OSProcessHandler;
+import consulo.process.ExecutionException;
+import consulo.process.internal.OSProcessHandler;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.server.ServerMemory;
 import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
@@ -12,8 +12,7 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeDisplayConnectionMode;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -45,7 +44,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<HaxeDisplayProcessManager.DisplayProcess> {
 
   /** A live channel and the identity the display service keys its per-server state on (the listen port). */
-  public record Channel(@NotNull FramedDisplayChannel channel, int id) {
+  public record Channel(FramedDisplayChannel channel, int id) {
   }
 
   /** Distinguishes a display process's id from the shared server's, which is the bare executable path. */
@@ -62,7 +61,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
     FramedDisplayChannel channel;
     long failedAt;
 
-    DisplayProcess(@NotNull HaxeServerAssignment assignment, @NotNull String displayName) {
+    DisplayProcess(HaxeServerAssignment assignment, String displayName) {
       super(idFor(assignment), assignment.executablePath(), assignment.sdkName(), displayName);
     }
 
@@ -77,17 +76,16 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
     }
   }
 
-  public HaxeDisplayProcessManager(@NotNull Project project) {
+  public HaxeDisplayProcessManager(Project project) {
     super(project);
   }
 
-  public static HaxeDisplayProcessManager getInstance(@NotNull Project project) {
+  public static HaxeDisplayProcessManager getInstance(Project project) {
     return project.getService(HaxeDisplayProcessManager.class);
   }
 
   /** The id of the display process of a server instance; request metrics are recorded under it. */
-  @NotNull
-  public static String idFor(@NotNull HaxeServerAssignment assignment) {
+  public static String idFor(HaxeServerAssignment assignment) {
     return assignment.id() + ID_SUFFIX;
   }
 
@@ -98,7 +96,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
    * a start waits for the process to connect.
    */
   @Nullable
-  public synchronized Channel channelFor(@NotNull HaxeServerAssignment assignment) {
+  public synchronized Channel channelFor(HaxeServerAssignment assignment) {
     if (!mayStart()) return null;
     DisplayProcess process = processes.get(idFor(assignment));
     if (process == null) {
@@ -113,7 +111,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
   }
 
   /** Makes the connection the project's choice for SDKs of the generation; leaving the dedicated processes stops them. */
-  public void chooseConnection(@NotNull HaxeServerGeneration generation, @NotNull HaxeDisplayConnectionMode mode) {
+  public void chooseConnection(HaxeServerGeneration generation, HaxeDisplayConnectionMode mode) {
     HaxeCompilerSettings settings = HaxeCompilerSettings.getInstance(project);
     if (settings.getDisplayConnectionMode(generation) == mode) return;
     settings.setDisplayConnectionMode(generation, mode);
@@ -121,13 +119,13 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
   }
 
   /** The {@link Channel#id()} of the assigned instance's display process while it runs, or -1; starts nothing. */
-  public synchronized int runningIdFor(@NotNull HaxeServerAssignment assignment) {
+  public synchronized int runningIdFor(HaxeServerAssignment assignment) {
     DisplayProcess process = processes.get(idFor(assignment));
     return process != null && process.isAlive() ? process.port : -1;
   }
 
   @Override
-  protected int startLocked(@NotNull DisplayProcess process) {
+  protected int startLocked(DisplayProcess process) {
     try {
       if (HaxeServerGenerations.of(project, process.sdkName) == HaxeServerGeneration.HAXE_3) {
         connectOverStdio(process);
@@ -147,7 +145,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
   }
 
   /** Haxe 4 on connects back to a loopback port the IDE listens on, and the frames travel on that socket. */
-  private void connectOverSocket(@NotNull DisplayProcess process) throws ExecutionException, IOException {
+  private void connectOverSocket(DisplayProcess process) throws ExecutionException, IOException {
     try (ServerSocket listener = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
       listener.setSoTimeout(ACCEPT_POLL_MS);
       int port = listener.getLocalPort();
@@ -161,7 +159,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
   }
 
   /** Haxe 3 reads the frames on its stdin and answers on its stderr; closing the channel ends the process. */
-  private void connectOverStdio(@NotNull DisplayProcess process) throws ExecutionException {
+  private void connectOverStdio(DisplayProcess process) throws ExecutionException {
     startStdioProcess(process, serverCommandLine(process, HaxeServerGeneration.HAXE_3.listenFlag(), "stdio"));
     OSProcessHandler handler = process.handler();
     if (handler == null) throw new ExecutionException("the process exited at once");
@@ -177,8 +175,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
    * process exits, as a haxe without {@code --server-connect} does at once,
    * else after the accept timeout.
    */
-  @NotNull
-  private static Socket acceptWhileRunning(@NotNull ServerSocket listener, @NotNull DisplayProcess process) throws IOException {
+  private static Socket acceptWhileRunning(ServerSocket listener, DisplayProcess process) throws IOException {
     long deadline = System.currentTimeMillis() + ACCEPT_TIMEOUT_MS;
     while (true) {
       try {
@@ -191,7 +188,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
   }
 
   @Override
-  protected void afterStopLocked(@NotNull DisplayProcess process) {
+  protected void afterStopLocked(DisplayProcess process) {
     if (process.channel != null) {
       process.channel.close();
       process.channel = null;
@@ -199,19 +196,18 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
   }
 
   @Override
-  protected void clearDerivedState(@NotNull String id) {
+  protected void clearDerivedState(String id) {
     HaxeServerMetrics.getInstance(project).clear(id);
   }
 
   @Override
-  @NotNull
   protected String terminatedMessage(int exitCode) {
     return HaxeBundle.message("haxe.display.process.terminated", exitCode);
   }
 
   @Override
   @Nullable
-  public ServerMemory fetchMemory(@NotNull String id) throws DisplayRequestException {
+  public ServerMemory fetchMemory(String id) throws DisplayRequestException {
     FramedDisplayChannel channel;
     String sdkName;
     synchronized (this) {

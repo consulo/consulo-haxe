@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.ide.refactoring;
 
-import com.intellij.lang.refactoring.NamesValidator;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.refactoring.NamesValidator;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 
 import java.util.Arrays;
 import java.util.Set;
@@ -19,25 +18,24 @@ public class HaxeNamesValidator implements NamesValidator {
   /** The reserved words and the constant keywords; the soft keywords ({@code to}, {@code from}) remain usable as names. */
   private static final Set<String> KEYWORDS = keywords();
 
-  public static boolean isIdentifier(@NotNull String name) {
+  public static boolean isIdentifier(String name) {
     return IDENTIFIER.matcher(name).matches() && !isKeyword(name);
   }
 
-  public static boolean isKeyword(@NotNull String name) {
+  public static boolean isKeyword(String name) {
     return KEYWORDS.contains(name);
   }
 
   @Override
-  public boolean isKeyword(@NotNull String name, Project project) {
+  public boolean isKeyword(String name, Project project) {
     return isKeyword(name);
   }
 
   @Override
-  public boolean isIdentifier(@NotNull String name, Project project) {
+  public boolean isIdentifier(String name, Project project) {
     return isIdentifier(name);
   }
 
-  @NotNull
   private static Set<String> keywords() {
     IElementType[] reserved = HaxeTokenTypeSets.KEYWORDS.getTypes();
     IElementType[] constants = HaxeTokenTypeSets.KEYWORD_CONSTANTS.getTypes();

@@ -1,25 +1,23 @@
 package com.intellij.plugins.haxe.ide.symbols;
 
-import com.intellij.navigation.ChooseByNameContributor;
-import com.intellij.navigation.NavigationItem;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.ide.navigation.ChooseByNameContributor;
+import consulo.navigation.NavigationItem;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.*;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.util.collection.ArrayUtil;
 
 import java.util.*;
 
 public class HaxeGotoFieldSymbolContributor implements ChooseByNameContributor {
 
-  @NotNull
   @Override
-  public String[] getNames(@NotNull final Project project, final boolean includeNonProjectItems) {
+  public String[] getNames(final Project project, final boolean includeNonProjectItems) {
     if (DumbService.isDumb(project)) return ArrayUtil.EMPTY_STRING_ARRAY;
     List<String> allFields = new ArrayList<>();
 
@@ -30,11 +28,10 @@ public class HaxeGotoFieldSymbolContributor implements ChooseByNameContributor {
     return ArrayUtil.toStringArray(allFields);
   }
 
-  @NotNull
   @Override
-  public NavigationItem[] getItemsByName(@NotNull final String name,
-                                         @NotNull final String pattern,
-                                         @NotNull final Project project,
+  public NavigationItem[] getItemsByName(final String name,
+                                         final String pattern,
+                                         final Project project,
                                          final boolean includeNonProjectItems) {
     if (DumbService.isDumb(project)) return NavigationItem.EMPTY_NAVIGATION_ITEM_ARRAY;
     final GlobalSearchScope scope = includeNonProjectItems ? GlobalSearchScope.allScope(project) : GlobalSearchScope.projectScope(project);

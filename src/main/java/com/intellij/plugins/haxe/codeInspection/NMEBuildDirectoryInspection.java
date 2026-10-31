@@ -18,20 +18,18 @@
 package com.intellij.plugins.haxe.codeInspection;
 
 import com.intellij.codeInspection.*;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Condition;
-import com.intellij.openapi.util.io.FileUtilRt;
+import consulo.project.Project;
+import consulo.util.lang.function.Condition;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.XmlRecursiveElementVisitor;
 import com.intellij.psi.xml.XmlAttribute;
 import com.intellij.psi.xml.XmlFile;
 import com.intellij.psi.xml.XmlTag;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.util.collection.ContainerUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,22 +39,18 @@ import java.util.List;
  */
 public class NMEBuildDirectoryInspection extends LocalInspectionTool {
 
-  @Nls
-  @NotNull
   @Override
   public String getGroupDisplayName() {
     return HaxeBundle.message("haxe.inspections.group.name");
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getDisplayName() {
     return HaxeBundle.message("haxe.inspections.nme.build.directory");
   }
 
   @Override
-  public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull InspectionManager manager, boolean isOnTheFly) {
+  public ProblemDescriptor[] checkFile(PsiFile file, InspectionManager manager, boolean isOnTheFly) {
     final boolean isNmml = FileUtilRt.extensionEquals(file.getName(), NMMLFileType.DEFAULT_EXTENSION);
     if (!isNmml || !(file instanceof XmlFile)) {
       return ProblemDescriptor.EMPTY_ARRAY;
@@ -112,20 +106,18 @@ public class NMEBuildDirectoryInspection extends LocalInspectionTool {
   }
 
   private static class AddTagFix implements LocalQuickFix {
-    @NotNull
     @Override
     public String getName() {
       return HaxeBundle.message("haxe.inspections.nme.build.directory.fix.name");
     }
 
-    @NotNull
     @Override
     public String getFamilyName() {
       return getName();
     }
 
     @Override
-    public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+    public void applyFix(Project project, ProblemDescriptor descriptor) {
       final PsiElement element = descriptor.getPsiElement();
       assert element instanceof XmlTag;
 

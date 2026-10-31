@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes;
 import com.intellij.plugins.haxe.ide.formatter.HaxeIndentText;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
@@ -57,17 +56,17 @@ final class HaxeJoinedLine {
   }
 
   /** The width of the rest of the line after the node, including the brace of a body that ends the line. */
-  int widthAfter(@NotNull ASTNode node) {
+  int widthAfter(ASTNode node) {
     return width() - columnAfter(node) + (bodyFollows ? 1 : 0);
   }
 
   /** The column the node's first character lands on. */
-  int columnBefore(@NotNull ASTNode node) {
+  int columnBefore(ASTNode node) {
     return indent + oneLineWidth(text, start, node.getStartOffset());
   }
 
   /** The column right after the node's last character. */
-  int columnAfter(@NotNull ASTNode node) {
+  int columnAfter(ASTNode node) {
     return indent + oneLineWidth(text, start, node.getTextRange().getEndOffset());
   }
 
@@ -76,12 +75,12 @@ final class HaxeJoinedLine {
   }
 
   /** The tab width the columns count with. */
-  static int tabSize(@NotNull CommonCodeStyleSettings common) {
+  static int tabSize(CommonCodeStyleSettings common) {
     return HaxeIndentText.indentOptions(common).TAB_SIZE;
   }
 
   /** The node's width when printed on one line, each whitespace run counting as one space. */
-  static int oneLineWidth(@NotNull ASTNode node) {
+  static int oneLineWidth(ASTNode node) {
     CharSequence chars = node.getChars();
     return oneLineWidth(chars, 0, chars.length());
   }
@@ -108,7 +107,7 @@ final class HaxeJoinedLine {
                  ASTNode statement, int lineStart, int indent, CommonCodeStyleSettings common) {
 
     @Nullable
-    static Context of(@NotNull ASTNode node, @NotNull CommonCodeStyleSettings common) {
+    static Context of(ASTNode node, CommonCodeStyleSettings common) {
       PsiFile file = node.getPsi().getContainingFile();
       if (file == null) return null;
       CharSequence text = file.getViewProvider().getContents();
@@ -149,7 +148,7 @@ final class HaxeJoinedLine {
      * declarator per line. The first keeps the statement's start; later
      * ones are indented one step.
      */
-    HaxeJoinedLine declaratorLine(@NotNull ASTNode declarator) {
+    HaxeJoinedLine declaratorLine(ASTNode declarator) {
       boolean first = declarator.getTreePrev() == null || findPrevious(declarator, LOCAL_VAR_DECLARATION) == null;
       int declaratorStart = first ? lineStart : declarator.getStartOffset();
       int declaratorEnd = declarator.getTextRange().getEndOffset();
@@ -161,7 +160,7 @@ final class HaxeJoinedLine {
      * operator). The line starts with the operator before the operand and is
      * indented one step from the chain's indent.
      */
-    HaxeJoinedLine operandLine(@NotNull ASTNode operand, int chainIndent) {
+    HaxeJoinedLine operandLine(ASTNode operand, int chainIndent) {
       ASTNode leadingOperator = UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpacesAndComments(operand);
       int operandStart = leadingOperator == null ? operand.getStartOffset() : leadingOperator.getStartOffset();
       return new HaxeJoinedLine(text, operandStart, operand.getTextRange().getEndOffset(), chainIndent + tabSize, false);
@@ -172,7 +171,7 @@ final class HaxeJoinedLine {
      * method chains chop and the line passes the margin; otherwise the line
      * unchanged.
      */
-    HaxeJoinedLine choppedLinkLine(@NotNull HaxeJoinedLine line, @NotNull ASTNode node) {
+    HaxeJoinedLine choppedLinkLine(HaxeJoinedLine line, ASTNode node) {
       ASTNode link = chainsChop && line.width() > margin ? chainLinkOf(node, statement) : null;
       if (link == null) return line;
       ASTNode dot = link.getFirstChildNode().findChildByType(ODOT);

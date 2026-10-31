@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.codeInspection.LocalQuickFix;
-import com.intellij.codeInspection.ProblemDescriptor;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Replaces a range a compiler diagnostic points at with new text, or removes
@@ -33,8 +32,8 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
   private final String expectedText;
   private final String replacement;
 
-  HaxeReplaceRangeQuickFix(@NotNull String text, @NotNull TextRange range,
-                           @NotNull String expectedText, @NotNull String replacement) {
+  HaxeReplaceRangeQuickFix(String text, TextRange range,
+                           String expectedText, String replacement) {
     this.text = text;
     this.range = range;
     this.expectedText = expectedText;
@@ -42,28 +41,28 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
   }
 
   @Override
-  public @NotNull String getText() {
+  public String getText() {
     return text;
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return text;
   }
 
   @Override
-  public @NotNull String getFamilyName() {
+  public String getFamilyName() {
     return HaxeBundle.message("haxe.diagnostics.fix.family");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     Document document = documentOf(file);
     return document != null && rangeStillMatches(document);
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     Document document = documentOf(file);
     if (document != null) {
       applyTo(document);
@@ -71,7 +70,7 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
   }
 
   @Override
-  public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
     PsiElement element = descriptor.getPsiElement();
     PsiFile file = element == null ? null : element.getContainingFile();
     Document document = file == null ? null : documentOf(file);
@@ -85,7 +84,7 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
     return true;
   }
 
-  private void applyTo(@NotNull Document document) {
+  private void applyTo(Document document) {
     if (!rangeStillMatches(document)) return;
 
     if (replacement.isEmpty()) {
@@ -98,18 +97,17 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
   }
 
   @Nullable
-  private static Document documentOf(@NotNull PsiFile file) {
+  private static Document documentOf(PsiFile file) {
     return file.getViewProvider().getDocument();
   }
 
-  private boolean rangeStillMatches(@NotNull Document document) {
+  private boolean rangeStillMatches(Document document) {
     if (range.getEndOffset() > document.getTextLength()) return false;
     return expectedText.equals(document.getText(range));
   }
 
   /** When the deletion leaves only whitespace on its line(s), take the whole lines including the break. */
-  @NotNull
-  private static TextRange widenToBlankedLines(@NotNull Document document, @NotNull TextRange range) {
+  private static TextRange widenToBlankedLines(Document document, TextRange range) {
     int startLine = document.getLineNumber(range.getStartOffset());
     int endLine = document.getLineNumber(range.getEndOffset());
     int lineStart = document.getLineStartOffset(startLine);

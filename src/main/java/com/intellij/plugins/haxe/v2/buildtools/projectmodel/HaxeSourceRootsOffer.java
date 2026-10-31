@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools.projectmodel;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.MessageDialogBuilder;
-import com.intellij.openapi.ui.Messages;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.ReadAction;
+import consulo.project.Project;
+import consulo.ide.impl.idea.openapi.ui.MessageDialogBuilder;
+import consulo.ui.ex.awt.Messages;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * After a build file is registered (or marked as a tests build), offers to
@@ -27,7 +26,7 @@ public final class HaxeSourceRootsOffer {
   private HaxeSourceRootsOffer() {
   }
 
-  public static void offerFor(@NotNull Project project, @NotNull String containerId, @NotNull VirtualFile file) {
+  public static void offerFor(Project project, String containerId, VirtualFile file) {
     HaxeBuildFileType type = ReadAction.computeBlocking(() -> HaxeBuildFileScanner.detectType(project, file));
     if (type == null) return;
     HaxeBuildFile buildFile = new HaxeBuildFile(file, type);

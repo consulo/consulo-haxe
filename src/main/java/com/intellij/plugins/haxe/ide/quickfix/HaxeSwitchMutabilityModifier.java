@@ -15,8 +15,8 @@
  */
 package com.intellij.plugins.haxe.ide.quickfix;
 
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
@@ -25,10 +25,9 @@ import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.HaxeMemberModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.model.HaxeModifiersModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeSwitchMutabilityModifier extends HaxeFixAndIntentionAction {
   public HaxeSwitchMutabilityModifier(@Nullable HaxeFieldDeclaration element) {
@@ -40,11 +39,11 @@ public class HaxeSwitchMutabilityModifier extends HaxeFixAndIntentionAction {
   }
 
   @Override
-  public void invoke(@NotNull Project project,
-                     @NotNull PsiFile file,
+  public void invoke(Project project,
+                     PsiFile file,
                      @Nullable Editor editor,
-                     @NotNull PsiElement startElement,
-                     @NotNull PsiElement endElement) {
+                     PsiElement startElement,
+                     PsiElement endElement) {
     final HaxeDocumentModel document = HaxeDocumentModel.fromElement(startElement);
     final HaxeMemberModel model = (HaxeMemberModel)((HaxeModelTarget)startElement).getModel();
 
@@ -62,14 +61,13 @@ public class HaxeSwitchMutabilityModifier extends HaxeFixAndIntentionAction {
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project,
-                             @NotNull PsiFile file,
-                             @NotNull PsiElement startElement,
-                             @NotNull PsiElement endElement) {
+  public boolean isAvailable(Project project,
+                             PsiFile file,
+                             PsiElement startElement,
+                             PsiElement endElement) {
     return startElement instanceof HaxeFieldDeclaration || startElement instanceof HaxeMethodDeclaration;
   }
 
-  @NotNull
   @Override
   public String getText() {
     PsiElement element = getStartElement();

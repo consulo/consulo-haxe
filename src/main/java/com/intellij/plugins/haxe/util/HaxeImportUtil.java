@@ -21,15 +21,14 @@ package com.intellij.plugins.haxe.util;
 
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeImportModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.util.SmartList;
-import com.intellij.util.containers.MultiMap;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.util.collection.SmartList;
+import consulo.util.collection.MultiMap;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
@@ -127,7 +126,7 @@ public class HaxeImportUtil {
   }
 
 
-  public static Collection<PsiElement> getExternalReferences(@NotNull PsiFile file) {
+  public static Collection<PsiElement> getExternalReferences(PsiFile file) {
     final Map<PsiElement, PsiElement> result = new HashMap<>();
     final List<String> names = new ArrayList<>();
 
@@ -204,7 +203,7 @@ public class HaxeImportUtil {
       }
 
       @Override
-      public void visitImportStatement(@NotNull HaxeImportStatement o) {
+      public void visitImportStatement(HaxeImportStatement o) {
       }
     });
 

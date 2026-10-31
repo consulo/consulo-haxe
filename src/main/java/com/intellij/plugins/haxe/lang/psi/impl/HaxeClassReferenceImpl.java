@@ -19,18 +19,17 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.ast.ASTNode;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.*;
 
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ArrayUtil;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ArrayUtil;
+import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * @author: Fedor.Korotkov
@@ -68,7 +67,6 @@ public class HaxeClassReferenceImpl extends HaxeReferenceImpl {
     return null;
   }
 
-  @NotNull
   @Override
   public String getCanonicalText() {
     return getText();
@@ -85,7 +83,7 @@ public class HaxeClassReferenceImpl extends HaxeReferenceImpl {
   }
 
   @Override
-  public PsiElement bindToElement(@NotNull PsiElement element) throws IncorrectOperationException {
+  public PsiElement bindToElement(PsiElement element) throws IncorrectOperationException {
     return this;
   }
 
@@ -94,13 +92,11 @@ public class HaxeClassReferenceImpl extends HaxeReferenceImpl {
     return false;
   }
 
-  @NotNull
   @Override
   public Object[] getVariants() {
     return ArrayUtil.EMPTY_OBJECT_ARRAY;
   }
 
-  @NotNull
   @Override
   public HaxeResolveResult resolveHaxeClass() {
     if(log.isTraceEnabled()) log.trace("Resolving " + getText());

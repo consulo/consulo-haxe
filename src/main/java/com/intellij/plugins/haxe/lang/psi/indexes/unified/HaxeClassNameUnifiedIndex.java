@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified;
 
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.application.progress.ProgressManager;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeClassLookupData;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
@@ -12,21 +12,20 @@ import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.lang.psi.indexes.compiler.HaxeClassNameCompilerIndex;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.stubs.StubIndex;
-import com.intellij.util.Processor;
-import com.intellij.util.indexing.FileBasedIndex;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.StubIndex;
+import consulo.application.util.function.Processor;
+import consulo.language.psi.stub.FileBasedIndex;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
 public class HaxeClassNameUnifiedIndex {
 
 
-    public static Collection<String> getAllKeys(@NotNull Project project) {
+    public static Collection<String> getAllKeys(Project project) {
 
         Collection<String> stubKeys = StubIndex.getInstance().getAllKeys(HaxeClassNameStubIndex.KEY, project);
         Collection<String> fileKeys = FileBasedIndex.getInstance().getAllKeys(HaxeClassNameFileIndex.INDEX, project);
@@ -39,8 +38,8 @@ public class HaxeClassNameUnifiedIndex {
     }
 
 
-    public static List<HaxeClassLookupData> getCompletionData(@NotNull String name,
-                                                              @NotNull Project project,
+    public static List<HaxeClassLookupData> getCompletionData(String name,
+                                                              Project project,
                                                               @Nullable GlobalSearchScope scope
     ) {
 
@@ -73,7 +72,7 @@ public class HaxeClassNameUnifiedIndex {
     }
 
 
-    public static @Nullable HaxeClassModel resolveModel(@NotNull FullyQualifiedInfo qualifiedInfo, @NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static @Nullable HaxeClassModel resolveModel(FullyQualifiedInfo qualifiedInfo, Project project, @Nullable GlobalSearchScope scope) {
         PsiManager instance = PsiManager.getInstance(project);
 
         String qualifiedName = qualifiedInfo.getQualifiedName(true);
@@ -83,10 +82,10 @@ public class HaxeClassNameUnifiedIndex {
         }
         return null;
     }
-    public static void processElements(@NotNull String name,
-                                       @NotNull Project project,
+    public static void processElements(String name,
+                                       Project project,
                                        @Nullable GlobalSearchScope scope,
-                                       @NotNull Processor<HaxeClass> processor
+                                       Processor<HaxeClass> processor
     ) {
         Collection<HaxeClass> byNameFiltered = getByNameFiltered(name, project, scope);
         for (HaxeClass haxeClass : byNameFiltered) {
@@ -97,8 +96,8 @@ public class HaxeClassNameUnifiedIndex {
         }
     }
 
-    public static Collection<HaxeClass> getByNameFiltered(@NotNull String name,
-                                                          @NotNull Project project,
+    public static Collection<HaxeClass> getByNameFiltered(String name,
+                                                          Project project,
                                                           @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
 
@@ -119,7 +118,7 @@ public class HaxeClassNameUnifiedIndex {
     }
 
     @Nullable
-    private static String packageNameOf(@NotNull HaxeClass haxeClass) {
+    private static String packageNameOf(HaxeClass haxeClass) {
         HaxeClassModel model = haxeClass.getModel();
         return model != null ? model.getQualifiedInfo().getPackageName() : null;
     }

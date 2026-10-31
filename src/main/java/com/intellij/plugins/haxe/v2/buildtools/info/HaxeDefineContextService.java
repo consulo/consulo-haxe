@@ -1,19 +1,19 @@
 package com.intellij.plugins.haxe.v2.buildtools.info;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ReadAction;
+import consulo.disposer.Disposable;
+import consulo.application.ReadAction;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.ModuleListener;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.module.Module;
+import consulo.module.event.ModuleListener;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.content.OrderRootType;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
@@ -25,16 +25,15 @@ import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContexts;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibraryDefinesStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.*;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import com.intellij.psi.PsiFile;
-import com.intellij.testFramework.LightVirtualFile;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import com.intellij.util.messages.MessageBusConnection;
-import com.intellij.util.text.SemVer;
+import consulo.language.psi.PsiFile;
+import consulo.language.file.light.LightVirtualFile;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import consulo.component.messagebus.MessageBusConnection;
+import consulo.ide.impl.idea.util.text.SemVer;
 import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
@@ -78,13 +77,13 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * recomputes it. What the key cannot see (an included file, a tool
    * evaluation) drops the snapshots through build events instead.
    */
-  private record ContextKey(@NotNull String path, @NotNull HaxeBuildFileType type, long contentStamp,
+  private record ContextKey(String path, HaxeBuildFileType type, long contentStamp,
                             @Nullable String targetId, @Nullable String sdkName, @Nullable String customTarget,
-                            @NotNull String compilerVersion, @NotNull List<DefineOverride> overrides,
-                            @NotNull Map<String, Map<String, String>> libraryDefines) {
+                            String compilerVersion, List<DefineOverride> overrides,
+                            Map<String, Map<String, String>> libraryDefines) {
   }
 
-  private record Snapshot(@NotNull ContextKey key, @NotNull Map<String, String> defines) {
+  private record Snapshot(ContextKey key, Map<String, String> defines) {
   }
 
   /**
@@ -94,7 +93,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * reset, so the fast path must not touch findFileByPath or take a read
    * action.
    */
-  private record FastState(@NotNull VirtualFile file, long contentStamp, @NotNull Map<String, String> defines) {
+  private record FastState(VirtualFile file, long contentStamp, Map<String, String> defines) {
   }
 
   private final Project project;
@@ -123,7 +122,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   private volatile String activeContainerId;
   private volatile boolean activeContainerIdComputed;
 
-  public HaxeDefineContextService(@NotNull Project project) {
+  public HaxeDefineContextService(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);
     connection.subscribe(HaxeBuildSettingsListener.TOPIC, this);
@@ -131,7 +130,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
     connection.subscribe(ModuleListener.TOPIC, new ModuleChanges());
   }
 
-  public static HaxeDefineContextService getInstance(@NotNull Project project) {
+  public static HaxeDefineContextService getInstance(Project project) {
     return project.getService(HaxeDefineContextService.class);
   }
 
@@ -154,24 +153,24 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   }
 
   @Override
-  public void targetSelected(@NotNull String buildFilePath) {
+  public void targetSelected(String buildFilePath) {
     invalidateAndRefresh();
   }
 
   @Override
-  public void sectionSelected(@NotNull String buildFilePath) {
+  public void sectionSelected(String buildFilePath) {
     invalidateAndRefresh();
   }
 
   @Override
-  public void environmentChanged(@NotNull String containerId, @NotNull EnvironmentAspect aspect) {
+  public void environmentChanged(String containerId, EnvironmentAspect aspect) {
     // the server choice changes no define
     if (aspect == EnvironmentAspect.COMPILATION_SERVER) return;
     invalidateAndRefresh();
   }
 
   @Override
-  public void ideOverridesChanged(@NotNull String buildFilePath) {
+  public void ideOverridesChanged(String buildFilePath) {
     invalidateAndRefresh();
   }
 
@@ -229,14 +228,14 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * nothing; the lexer reads through {@link #definesForLexing}.
    */
   @Nullable
-  public Map<String, String> definesForSource(@NotNull VirtualFile sourceFile) {
+  public Map<String, String> definesForSource(VirtualFile sourceFile) {
     VirtualFile buildFile = contextBuildFile(sourceFile);
     return buildFile == null ? null : definesFor(buildFile);
   }
 
   /** {@link #definesForSource} for the lexer: the result is recorded as what the file is lexed under. */
   @Nullable
-  public Map<String, String> definesForLexing(@NotNull VirtualFile sourceFile) {
+  public Map<String, String> definesForLexing(VirtualFile sourceFile) {
     VirtualFile buildFile = contextBuildFile(sourceFile);
     if (buildFile == null) return null;
     Map<String, String> result = definesFor(buildFile);
@@ -245,14 +244,14 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   }
 
   @Nullable
-  private VirtualFile contextBuildFile(@NotNull VirtualFile sourceFile) {
+  private VirtualFile contextBuildFile(VirtualFile sourceFile) {
     HaxeResolveContext context = HaxeReadActions.compute(() -> HaxeResolveContexts.getInstance(project).contextFor(sourceFile));
     return context == null ? null : context.buildFile().file();
   }
 
   /** The build file's defines, null when the file is not a build file. */
   @Nullable
-  public Map<String, String> definesFor(@NotNull VirtualFile buildFile) {
+  public Map<String, String> definesFor(VirtualFile buildFile) {
     String path = buildFile.getPath();
     FastState fast = fastStates.get(path);
     if (isFresh(fast)) {
@@ -271,7 +270,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
 
   /** The build file whose defines a source file is lexed with: its resolve context's, else the active build file; null without either. */
   @Nullable
-  public VirtualFile definingBuildFile(@NotNull VirtualFile sourceFile) {
+  public VirtualFile definingBuildFile(VirtualFile sourceFile) {
     HaxeResolveContext context = HaxeReadActions.compute(() -> HaxeResolveContexts.getInstance(project).contextFor(sourceFile));
     return context != null ? context.buildFile().file() : activeBuildFile();
   }
@@ -288,7 +287,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * changed (pin, unpin, navigation), or a highlighting pass found its
    * branches lexed under defines that no longer hold.
    */
-  public void relexFile(@NotNull VirtualFile sourceFile) {
+  public void relexFile(VirtualFile sourceFile) {
     HaxeDefineContextInvalidator.invalidateFile(project, sourceFile);
   }
 
@@ -309,7 +308,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * dropping its own override and masking a build-file define with a REMOVE
    * entry.
    */
-  public boolean isDefinedWithoutOverrides(@NotNull VirtualFile buildFile, @NotNull String name) {
+  public boolean isDefinedWithoutOverrides(VirtualFile buildFile, String name) {
     return HaxeReadActions.compute(() -> {
       HaxeBuildFileType type = HaxeBuildFileScanner.detectType(project, buildFile);
       if (type == null) return false;
@@ -318,7 +317,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   }
 
   /** Whether the define identifies the compiler ({@code haxe_ver}, {@code haxe}, {@code haxeN}); an override cannot sensibly toggle it. */
-  public static boolean isCompilerIdentityDefine(@NotNull String name) {
+  public static boolean isCompilerIdentityDefine(String name) {
     return COMPILER_IDENTITY_DEFINES.contains(name);
   }
 
@@ -356,7 +355,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
     return file != null && file.isValid() ? file : null;
   }
 
-  private static long contentStamp(@NotNull VirtualFile file) {
+  private static long contentStamp(VirtualFile file) {
     Document document = FileDocumentManager.getInstance().getCachedDocument(file);
     return document != null ? document.getModificationStamp() : file.getModificationStamp();
   }
@@ -404,7 +403,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   @Nullable
   private Set<String> changedContexts(@Nullable Map<String, String> activeBefore,
                                       @Nullable Map<String, String> activeAfter,
-                                      @NotNull Map<String, Map<String, String>> byPathBefore) {
+                                      Map<String, Map<String, String>> byPathBefore) {
     Set<String> changed = new HashSet<>();
     boolean activeChanged = activeBefore != NEVER_LEXED && !Objects.equals(activeBefore, activeAfter);
     boolean everything = false;
@@ -427,7 +426,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   }
 
   @Nullable
-  private Map<String, String> recomputedDefines(@NotNull String buildFilePath) {
+  private Map<String, String> recomputedDefines(String buildFilePath) {
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(buildFilePath);
     if (file == null || !file.isValid()) return null;
     return ReadAction.nonBlocking(() -> definesFor(file))
@@ -437,7 +436,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
 
   /** The snapshot's defines while its inputs are unchanged, else a fresh computation. Call in a read action. */
   @Nullable
-  private Map<String, String> cachedOrComputedDefines(@NotNull VirtualFile file) {
+  private Map<String, String> cachedOrComputedDefines(VirtualFile file) {
     HaxeBuildFileType type = HaxeBuildFileScanner.detectType(project, file);
     if (type == null) return null;
 
@@ -451,8 +450,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
     return defines;
   }
 
-  @NotNull
-  private ContextKey contextKey(@NotNull VirtualFile file, @NotNull HaxeBuildFileType type) {
+  private ContextKey contextKey(VirtualFile file, HaxeBuildFileType type) {
     String containerId = HaxeContainers.containerIdFor(project, file);
     HaxeEnvironmentStore environment = HaxeEnvironmentStore.getInstance(project);
     String targetId = HaxeTargetSelectionStore.getInstance(project).getSelectedTargetId(file);
@@ -467,8 +465,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   }
 
   /** Every define name passes through {@link HaxeDefine#compilerName}: the compiler's key is what {@code #if} looks up. */
-  @NotNull
-  private Map<String, String> compute(@NotNull VirtualFile file, @NotNull HaxeBuildFileType type) {
+  private Map<String, String> compute(VirtualFile file, HaxeBuildFileType type) {
     Map<String, String> defines = definesBeforeOverrides(file, type);
 
     for (DefineOverride override : HaxeIdeOverridesStore.getInstance(project).getDefines(file.getPath())) {
@@ -483,8 +480,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   }
 
   /** The context's defines BEFORE the build file's IDE overrides apply - everything an override can mask. */
-  @NotNull
-  private Map<String, String> definesBeforeOverrides(@NotNull VirtualFile file, @NotNull HaxeBuildFileType type) {
+  private Map<String, String> definesBeforeOverrides(VirtualFile file, HaxeBuildFileType type) {
     HaxeBuildFileInfo info = HaxeEffectiveBuildFileInfo.of(project, new HaxeBuildFile(file, type));
     String containerId = HaxeContainers.containerIdFor(project, file);
 
@@ -512,8 +508,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * from {@code haxelib path}; empty before the first sync. Keyed by the
    * compiler's spelling.
    */
-  @NotNull
-  private Map<String, String> libraryDefines(@NotNull HaxeBuildFileInfo info, @NotNull String containerId) {
+  private Map<String, String> libraryDefines(HaxeBuildFileInfo info, String containerId) {
     Map<String, Map<String, String>> byDependency = HaxeLibraryDefinesStore.getInstance(project).definesByDependency(containerId);
     Map<String, String> defines = new LinkedHashMap<>();
     for (HaxeLibDependency library : info.libraries()) {
@@ -530,7 +525,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * choosing the level), while the build file's IDE overrides still apply on
    * top.
    */
-  private void putCompilerIdentityDefines(@NotNull Map<String, String> defines, @NotNull String containerId) {
+  private void putCompilerIdentityDefines(Map<String, String> defines, String containerId) {
     String version = HaxeLanguageLevelUtil.getHaxeVersion(project, containerId);
     defines.putAll(compilerIdentityDefines(version));
   }
@@ -542,8 +537,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * flag per major version up to its own ({@code haxe3}, {@code haxe4},
    * {@code haxe5}) as the dotted version.
    */
-  @NotNull
-  public static Map<String, String> compilerIdentityDefines(@NotNull String version) {
+  public static Map<String, String> compilerIdentityDefines(String version) {
     Map<String, String> defines = new LinkedHashMap<>();
     defines.put("haxe_ver", HaxeLanguageLevelUtil.haxeVerDefineValue(version));
     defines.put("haxe", version);
@@ -564,7 +558,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * that selects no target of its own ({@link HaxeIdeOverrides}); the build
    * file's IDE define entries still apply on top.
    */
-  private void putCustomTargetDefines(@NotNull Map<String, String> defines, @NotNull HaxeBuildFile buildFile) {
+  private void putCustomTargetDefines(Map<String, String> defines, HaxeBuildFile buildFile) {
     String customTarget = HaxeIdeOverrides.effectiveCustomTarget(project, buildFile);
     if (customTarget == null) return;
     defines.put(HaxeModuleVariants.CUSTOM_TARGET_DEFINE, FLAG_DEFINE_VALUE);
@@ -581,7 +575,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    * A build-file {@code -D hl-ver} keeps precedence (absence-guarded), and
    * the build file's IDE overrides still apply on top.
    */
-  private void putHashlinkVersionDefine(@NotNull Map<String, String> defines, @NotNull String containerId) {
+  private void putHashlinkVersionDefine(Map<String, String> defines, String containerId) {
     if (defines.containsKey("hl_ver")) return;
     String version = readStdHlVersion(containerId);
     if (version != null) {
@@ -590,7 +584,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   }
 
   @Nullable
-  private String readStdHlVersion(@NotNull String containerId) {
+  private String readStdHlVersion(String containerId) {
     Sdk sdk = HaxeToolPathResolver.resolveSdk(project, containerId);
     if (sdk == null) return null;
     for (VirtualFile root : sdk.getRootProvider().getFiles(OrderRootType.SOURCES)) {
@@ -626,17 +620,17 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
    */
   private final class BuildEvents implements HaxeBuildEventListener {
     @Override
-    public void buildFileContentChanged(@NotNull String path) {
+    public void buildFileContentChanged(String path) {
       invalidateAndRefresh();
     }
 
     @Override
-    public void buildFileAdded(@NotNull String path) {
+    public void buildFileAdded(String path) {
       invalidateAndRefresh();
     }
 
     @Override
-    public void buildFileDeleted(@NotNull String path) {
+    public void buildFileDeleted(String path) {
       invalidateAndRefresh();
     }
 
@@ -652,7 +646,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
     }
 
     @Override
-    public void evaluationLanded(@NotNull String buildFilePath) {
+    public void evaluationLanded(String buildFilePath) {
       snapshots.remove(buildFilePath);
       fastStates.remove(buildFilePath);
       refreshAsync();
@@ -662,12 +656,12 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   /** The module set decides which build files exist and which build owns a source file: every define set starts over. */
   private final class ModuleChanges implements ModuleListener {
     @Override
-    public void modulesAdded(@NotNull Project project, @NotNull List<? extends Module> modules) {
+    public void modulesAdded(Project project, List<? extends Module> modules) {
       invalidateAndRefresh();
     }
 
     @Override
-    public void moduleRemoved(@NotNull Project project, @NotNull Module module) {
+    public void moduleRemoved(Project project, Module module) {
       invalidateAndRefresh();
     }
   }

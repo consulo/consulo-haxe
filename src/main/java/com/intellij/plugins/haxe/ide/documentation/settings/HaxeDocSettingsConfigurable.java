@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.ide.documentation.settings;
 
-import com.intellij.codeInsight.daemon.DaemonCodeAnalyzer;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.options.Configurable;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.project.ProjectManager;
+import consulo.language.editor.DaemonCodeAnalyzer;
+import consulo.application.ApplicationManager;
+import consulo.configurable.Configurable;
+import consulo.project.Project;
+import consulo.project.ProjectManager;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.psi.PsiManager;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.util.ui.FormBuilder;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiManager;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.util.FormBuilder;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -30,7 +29,7 @@ public class HaxeDocSettingsConfigurable implements Configurable {
     new JBCheckBox(HaxeBundle.message("haxe.settings.docs.enter.keeps.indentation"));
 
   @Override
-  public @Nls String getDisplayName() {
+  public String getDisplayName() {
     return HaxeBundle.message("haxe.settings.docs.name");
   }
 

@@ -17,9 +17,9 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ModuleRootManager;
+import consulo.module.Module;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ModuleRootManager;
 
 
 public class HaxeHelpUtil {

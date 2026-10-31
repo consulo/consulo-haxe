@@ -21,8 +21,8 @@ package com.intellij.plugins.haxe.model.evaluator;
 
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.openapi.progress.*;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeObjectLiteralImpl;
 import com.intellij.plugins.haxe.model.*;
@@ -33,13 +33,12 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerTypeLookupService;
 import com.intellij.psi.*;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.search.searches.ReferencesSearch;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.psi.util.PsiUtilCore;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.search.ReferencesSearch;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiUtilCore;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.List;
@@ -57,11 +56,9 @@ public class HaxeExpressionEvaluator {
   static { log.setLevel(LogLevel.INFO); }
 
 
-  @NotNull
   static public HaxeExpressionEvaluatorContext evaluate(PsiElement element) {
     return evaluate(element, null);
   }
-  @NotNull
   static public SpecificTypeReference evaluateFullyResolved(PsiElement element) {
     ResultHolder result = evaluate(element, null).result;
     if(result != null && !result.isUnknown()) {
@@ -73,32 +70,28 @@ public class HaxeExpressionEvaluator {
     return createUnknown(element).getType();
   }
 
-  @NotNull
-  static public HaxeExpressionEvaluatorContext evaluate(@NotNull PsiElement element, @Nullable HaxeGenericResolver resolver) {
+  static public HaxeExpressionEvaluatorContext evaluate(PsiElement element, @Nullable HaxeGenericResolver resolver) {
     ProgressIndicatorProvider.checkCanceled();
     HaxeExpressionEvaluatorContext context = new HaxeExpressionEvaluatorContext(element);
     context.result = handle(element, context, resolver);
     return context;
   }
 
-  @NotNull
   static public HaxeExpressionEvaluatorContext evaluate(PsiElement element,
-                                                        @NotNull HaxeExpressionEvaluatorContext context,
+                                                        HaxeExpressionEvaluatorContext context,
                                                         @Nullable HaxeGenericResolver resolver) {
       ProgressIndicatorProvider.checkCanceled();
       context.result = handle(element, context, resolver);
       return context;
   }
-  @NotNull
   static public HaxeExpressionEvaluatorContext evaluateWithRecursionGuard(PsiElement element,
-                                                                          @NotNull HaxeExpressionEvaluatorContext context,
+                                                                          HaxeExpressionEvaluatorContext context,
                                                                           @Nullable HaxeGenericResolver resolver) {
       ResultHolder result = handleWithRecursionGuard(element, context, resolver);
       context.result = result != null ? result : createUnknown(element);
       return context;
   }
-  @NotNull
-  static public HaxeExpressionEvaluatorContext evaluateWithRecursionGuard(@NotNull PsiElement element) {
+  static public HaxeExpressionEvaluatorContext evaluateWithRecursionGuard(PsiElement element) {
     ProgressIndicatorProvider.checkCanceled();
       HaxeExpressionEvaluatorContext context = new HaxeExpressionEvaluatorContext(element);
       ResultHolder result = handleWithRecursionGuard(element, context, null);
@@ -109,9 +102,8 @@ public class HaxeExpressionEvaluator {
 
   // keep package protected, don't use this one outside code running from evaluate()
   // if used outside  it can mess up the result cache
-  @NotNull
-  static ResultHolder handle(@NotNull final PsiElement element,
-                             @NotNull final HaxeExpressionEvaluatorContext context,
+  static ResultHolder handle(final PsiElement element,
+                             final HaxeExpressionEvaluatorContext context,
                              @Nullable final HaxeGenericResolver resolver) {
     try {
       ProgressIndicatorProvider.checkCanceled();
@@ -142,7 +134,7 @@ public class HaxeExpressionEvaluator {
   // this is intentional as providing an unknown result instead can break monomorphs
   @Nullable
   static ResultHolder _handle(@Nullable final PsiElement element,
-                              @NotNull final HaxeExpressionEvaluatorContext context,
+                              final HaxeExpressionEvaluatorContext context,
                               @Nullable final HaxeGenericResolver optionalResolver) {
 
     ProgressIndicatorProvider.checkCanceled();
@@ -493,7 +485,7 @@ public class HaxeExpressionEvaluator {
   }
 
   private static ResultHolder handleMacroStatement(HaxeExpressionEvaluatorContext context, HaxeMacroStatement macroStatement, HaxeGenericResolver resolver) {
-    @NotNull PsiElement[] children = macroStatement.getChildren();
+    PsiElement[] children = macroStatement.getChildren();
     if (children.length > 0) {
       PsiElement child = children[0];
       ResultHolder result = handle(child, context, resolver);
@@ -519,7 +511,6 @@ public class HaxeExpressionEvaluator {
   }
 
 
-  @NotNull
   public static ResultHolder findIteratorType(PsiElement iteratorElement) {
     HaxeForStatement forStatement = PsiTreeUtil.getParentOfType(iteratorElement, HaxeForStatement.class);
     HaxeGenericResolver forResolver = HaxeGenericResolverUtil.generateResolverFromScopeParents(forStatement);
@@ -568,7 +559,6 @@ public class HaxeExpressionEvaluator {
 
 
 
-  @NotNull
   public static ResultHolder searchReferencesForType(final HaxeComponentName componentName,
                                                      final HaxeExpressionEvaluatorContext context,
                                                      final HaxeGenericResolver resolver,
@@ -577,7 +567,6 @@ public class HaxeExpressionEvaluator {
   return searchReferencesForType(componentName, context, resolver,searchScope, null);
   }
 
-  @NotNull
   public static ResultHolder searchReferencesForType(final HaxeComponentName componentName,
                                                      final HaxeExpressionEvaluatorContext context,
                                                      final HaxeGenericResolver resolver,
@@ -637,13 +626,12 @@ public class HaxeExpressionEvaluator {
    * taint - freezes that fixpoint at its sparsest state and the highlighting
    * pass never converges.
    */
-  @NotNull
   public static List<PsiReference> referenceSearch(final HaxeComponentName componentName, @Nullable final PsiElement searchScope) {
     SearchScope scope = HaxeExpressionEvaluatorSearchUtil.getSmallestPossibleSearchScope(componentName, searchScope);
     return referenceSearch(componentName, scope);
   }
 
-  public static List<PsiReference> referenceSearch(final HaxeComponentName componentName, @NotNull final SearchScope searchScope) {
+  public static List<PsiReference> referenceSearch(final HaxeComponentName componentName, final SearchScope searchScope) {
     ProgressManager.checkCanceled();
 
     // For a method, usages inside its own body are recursive calls: their

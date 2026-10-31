@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.fileEditor.FileEditorManager;
-import com.intellij.openapi.fileEditor.OpenFileDescriptor;
-import com.intellij.openapi.project.Project;
+import consulo.application.ReadAction;
+import consulo.fileEditor.FileEditorManager;
+import consulo.navigation.OpenFileDescriptor;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
@@ -15,13 +15,12 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.DisplayContext;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.testFramework.LightVirtualFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.file.light.LightVirtualFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -57,7 +56,7 @@ public final class HaxeGeneratedCodePreview {
   }
 
   /** Whether the preview's dump is older than the Haxe sources on disk. */
-  public static boolean isStale(@NotNull Project project, @Nullable VirtualFile file) {
+  public static boolean isStale(Project project, @Nullable VirtualFile file) {
     PreviewOrigin origin = originOf(file);
     return origin != null && origin.sourcesStamp() != HaxeSavedSourcesStamp.getInstance(project).get();
   }
@@ -73,20 +72,19 @@ public final class HaxeGeneratedCodePreview {
    * renders, and the {@link HaxeSavedSourcesStamp} value its dump build
    * started from.
    */
-  public record PreviewOrigin(@NotNull DisplayContext context, @NotNull String moduleDotPath, long sourcesStamp) {
+  public record PreviewOrigin(DisplayContext context, String moduleDotPath, long sourcesStamp) {
 
     /** Whether both previews render the same module of the same build. */
-    boolean sameModuleAs(@NotNull PreviewOrigin other) {
+    boolean sameModuleAs(PreviewOrigin other) {
       String contextKey = HaxeCompilerDisplayService.contextKey(context);
       return moduleDotPath.equals(other.moduleDotPath) && contextKey.equals(HaxeCompilerDisplayService.contextKey(other.context));
     }
   }
 
   /** A ready-to-open preview: the rendered file and the caret offset of the requested member. */
-  public record PreparedPreview(@NotNull LightVirtualFile file, int offset) {
+  public record PreparedPreview(LightVirtualFile file, int offset) {
 
     /** The same preview opening at the start of the given line, or of its last line when it has fewer. */
-    @NotNull
     PreparedPreview atLine(int line) {
       CharSequence text = file.getContent();
       int lastLine = StringUtil.countNewLines(text);
@@ -102,7 +100,7 @@ public final class HaxeGeneratedCodePreview {
   private static final Pattern QUALIFIED_DECLARATION =
     Pattern.compile("\\b(class|interface|enum|abstract|typedef)\\s+([a-z][\\w]*(?:\\.[\\w]+)*)\\.([A-Z]\\w*)");
 
-  private record CachedPreview(long fileStamp, @NotNull LightVirtualFile file) {
+  private record CachedPreview(long fileStamp, LightVirtualFile file) {
   }
 
   private static final Map<Path, CachedPreview> previews = new ConcurrentHashMap<>();
@@ -122,10 +120,10 @@ public final class HaxeGeneratedCodePreview {
    * threads only.
    */
   @Nullable
-  public static PreparedPreview prepare(@NotNull Project project,
-                                        @NotNull Path dumpFile,
-                                        @NotNull HaxeGeneratedPreviewSpot spot,
-                                        @NotNull PreviewOrigin origin) {
+  public static PreparedPreview prepare(Project project,
+                                        Path dumpFile,
+                                        HaxeGeneratedPreviewSpot spot,
+                                        PreviewOrigin origin) {
     LightVirtualFile file = previewFile(dumpFile, spot.typeDotPath(), origin);
     if (file == null) return null;
     int offset = ReadAction.nonBlocking(() -> spotOffset(project, file, spot)).executeSynchronously();
@@ -133,13 +131,13 @@ public final class HaxeGeneratedCodePreview {
   }
 
   /** Opens a prepared preview in the editor and closes the older previews it replaces. EDT only. */
-  public static void openPrepared(@NotNull Project project, @NotNull PreparedPreview prepared) {
+  public static void openPrepared(Project project, PreparedPreview prepared) {
     new OpenFileDescriptor(project, prepared.file(), prepared.offset()).navigate(true);
     closeReplacedPreviews(project, prepared.file());
   }
 
   /** Closes the open previews of the same module and build as the given one, which shows a newer dump. */
-  private static void closeReplacedPreviews(@NotNull Project project, @NotNull VirtualFile current) {
+  private static void closeReplacedPreviews(Project project, VirtualFile current) {
     PreviewOrigin origin = originOf(current);
     if (origin == null) return;
     FileEditorManager editors = FileEditorManager.getInstance(project);
@@ -152,7 +150,7 @@ public final class HaxeGeneratedCodePreview {
   }
 
   @Nullable
-  private static LightVirtualFile previewFile(@NotNull Path dumpFile, @NotNull String typeDotPath, @NotNull PreviewOrigin origin) {
+  private static LightVirtualFile previewFile(Path dumpFile, String typeDotPath, PreviewOrigin origin) {
     long stamp = dumpFile.toFile().lastModified();
     CachedPreview cached = previews.get(dumpFile);
     if (cached != null && cached.fileStamp() == stamp) return cached.file();
@@ -180,8 +178,7 @@ public final class HaxeGeneratedCodePreview {
    * Backtick names (unbound identifiers, the compiler's temporaries) need no
    * rewriting: the grammar parses them.
    */
-  @NotNull
-  static String sanitize(@NotNull String dumpText) {
+  static String sanitize(String dumpText) {
     String packageName = null;
     Matcher matcher = QUALIFIED_DECLARATION.matcher(dumpText);
     StringBuilder rewritten = new StringBuilder(dumpText.length());
@@ -206,7 +203,7 @@ public final class HaxeGeneratedCodePreview {
    * member lookup would pull type resolution over the whole dump, which can
    * be library-sized.
    */
-  static int spotOffset(@NotNull Project project, @NotNull LightVirtualFile file, @NotNull HaxeGeneratedPreviewSpot spot) {
+  static int spotOffset(Project project, LightVirtualFile file, HaxeGeneratedPreviewSpot spot) {
     if (!(PsiManager.getInstance(project).findFile(file) instanceof HaxeFile haxeFile)) return 0;
     String typeName = StringUtil.getShortName(spot.typeDotPath());
     for (HaxeClass haxeClass : haxeFile.getClassList()) {
@@ -225,7 +222,7 @@ public final class HaxeGeneratedCodePreview {
 
   /** The first declaration of the named local (parameter or variable) inside the member, else null. */
   @Nullable
-  private static HaxeComponentName localIn(@NotNull PsiElement member, @Nullable String localName) {
+  private static HaxeComponentName localIn(PsiElement member, @Nullable String localName) {
     if (localName == null) return null;
     for (HaxeComponentName componentName : PsiTreeUtil.findChildrenOfType(member, HaxeComponentName.class)) {
       if (localName.equals(componentName.getText()) && !isMemberDeclaration(componentName)) return componentName;
@@ -234,7 +231,7 @@ public final class HaxeGeneratedCodePreview {
   }
 
   /** A field or method name, as opposed to a local variable or parameter sharing the name. */
-  private static boolean isMemberDeclaration(@NotNull HaxeComponentName componentName) {
+  private static boolean isMemberDeclaration(HaxeComponentName componentName) {
     PsiElement declaration = componentName.getParent();
     return declaration instanceof HaxeFieldDeclaration || declaration instanceof HaxeMethod;
   }

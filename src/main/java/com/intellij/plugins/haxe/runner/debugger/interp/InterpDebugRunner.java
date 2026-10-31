@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugRunnerBase;
 import java.io.IOException;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug runner for the Haxe interpreter configuration (experimental). Keys on
@@ -19,7 +18,6 @@ import org.jetbrains.annotations.NotNull;
 public class InterpDebugRunner extends DapDebugRunnerBase<InterpRunConfiguration, InterpDapBackend> {
   public static final String RUNNER_ID = "HaxeInterpDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;

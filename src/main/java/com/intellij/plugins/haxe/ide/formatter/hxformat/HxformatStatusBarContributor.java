@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.fileEditor.OpenFileDescriptor;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ui.ex.action.AnAction;
+import consulo.navigation.OpenFileDescriptor;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.modifier.CodeStyleStatusBarUIContributor;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyleStatusBarUIContributor;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -24,17 +23,17 @@ class HxformatStatusBarContributor implements CodeStyleStatusBarUIContributor {
 
   private final VirtualFile configFile;
 
-  HxformatStatusBarContributor(@NotNull VirtualFile configFile) {
+  HxformatStatusBarContributor(VirtualFile configFile) {
     this.configFile = configFile;
   }
 
   @Override
-  public boolean areActionsAvailable(@NotNull VirtualFile file) {
+  public boolean areActionsAvailable(VirtualFile file) {
     return true;
   }
 
   @Override
-  public AnAction @Nullable [] getActions(@NotNull PsiFile file) {
+  public AnAction @Nullable [] getActions(PsiFile file) {
     Project project = file.getProject();
     AnAction openConfig = DumbAwareAction.create(HaxeCodeStyleBundle.message("hxformat.status.bar.open.config"),
                                                  e -> new OpenFileDescriptor(project, configFile).navigate(true));
@@ -47,7 +46,7 @@ class HxformatStatusBarContributor implements CodeStyleStatusBarUIContributor {
   }
 
   @Override
-  public @NotNull String getStatusText(@NotNull PsiFile psiFile) {
+  public String getStatusText(PsiFile psiFile) {
     return HaxeCodeStyleBundle.message("hxformat.status.bar.text");
   }
 
@@ -57,7 +56,7 @@ class HxformatStatusBarContributor implements CodeStyleStatusBarUIContributor {
   }
 
   @Override
-  public @Nullable AnAction createDisableAction(@NotNull Project project) {
+  public @Nullable AnAction createDisableAction(Project project) {
     String text = HaxeCodeStyleBundle.message("hxformat.status.bar.disable");
     return DumbAwareAction.create(text, e -> HxformatConfigs.getInstance(project).setIntegrationEnabled(false));
   }

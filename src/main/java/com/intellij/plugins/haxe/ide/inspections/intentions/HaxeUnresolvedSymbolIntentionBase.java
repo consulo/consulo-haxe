@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.codeInspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
 import com.intellij.codeInspection.util.IntentionFamilyName;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceImpl;
@@ -22,10 +22,9 @@ import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.util.HaxeNameKind;
 import com.intellij.plugins.haxe.util.HaxeNameSuggesterUtil;
 import com.intellij.psi.*;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -36,26 +35,26 @@ import static com.intellij.plugins.haxe.util.HaxeResolveUtil.getLeftReference;
 
 public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> extends LocalQuickFixAndIntentionActionOnPsiElement {
 
-  protected final @NotNull SmartPsiElementPointer<T> myPsiElementPointer;
+  protected final SmartPsiElementPointer<T> myPsiElementPointer;
 
-  public HaxeUnresolvedSymbolIntentionBase(@NotNull T element) {
+  public HaxeUnresolvedSymbolIntentionBase(T element) {
     super(element);
     myPsiElementPointer = createPointer(element);
   }
 
-   protected <T extends PsiElement> @NotNull SmartPsiElementPointer<T> createPointer(@NotNull T element) {
+   protected <T extends PsiElement> SmartPsiElementPointer<T> createPointer(T element) {
     return SmartPointerManager.getInstance(element.getProject()).createSmartPsiElementPointer(element);
   }
 
   @Override
-  public @NotNull @IntentionFamilyName String getFamilyName() {
+  public @IntentionFamilyName String getFamilyName() {
     return getText();
   }
 
 
 
   public static @Nullable HaxeClass getTargetClass(HaxeReferenceExpression expression) {
-    @NotNull PsiElement[] children = expression.getChildren();
+    PsiElement[] children = expression.getChildren();
 
     if(children.length == 1) {
       return PsiTreeUtil.getStubOrPsiParentOfType(expression, HaxeClass.class);
@@ -72,7 +71,7 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
 
 
   @Override
-  public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile file) {
+  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
 
     PsiElement target = getTargetPsi();
 
@@ -99,16 +98,16 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
 
 
   @Override
-  public void invoke(@NotNull Project project,
-                     @NotNull PsiFile file,
+  public void invoke(Project project,
+                     PsiFile file,
                      @Nullable Editor editor,
-                     @NotNull PsiElement startElement,
-                     @NotNull PsiElement endElement) {
+                     PsiElement startElement,
+                     PsiElement endElement) {
 
     perform(project, myPsiElementPointer.getElement(), editor, false);
   }
 
-  protected abstract PsiFile perform(@NotNull Project project, @NotNull PsiElement element, @NotNull Editor editor, boolean preview);
+  protected abstract PsiFile perform(Project project, PsiElement element, Editor editor, boolean preview);
 
 
 
@@ -200,13 +199,13 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
   }
 
   /** The call's arguments; none for a call without an argument list. */
-  protected static List<HaxeExpression> callArguments(@NotNull HaxeCallExpression call) {
+  protected static List<HaxeExpression> callArguments(HaxeCallExpression call) {
     HaxeCallExpressionList list = call.getExpressionList();
     return list == null ? List.of() : list.getExpressionList();
   }
 
   /** The arguments' evaluated types in order, for the import check of the generated declaration. */
-  protected static List<ResultHolder> argumentTypes(@NotNull List<HaxeExpression> arguments) {
+  protected static List<ResultHolder> argumentTypes(List<HaxeExpression> arguments) {
     List<ResultHolder> types = new ArrayList<>();
     for (HaxeExpression expression : arguments) {
       types.add(HaxeExpressionEvaluator.evaluate(expression, null).result);
@@ -222,7 +221,7 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
    * call. {@code pN} is the fallback name; an argument of unknown type gets it
    * without a type.
    */
-  protected String parameterListFromArguments(@NotNull List<HaxeExpression> arguments, boolean avoidNamesVisibleAtCall) {
+  protected String parameterListFromArguments(List<HaxeExpression> arguments, boolean avoidNamesVisibleAtCall) {
     StringBuilder builder = new StringBuilder();
     Set<String> used = new HashSet<>();
     for (int i = 0; i < arguments.size(); i++) {
@@ -248,7 +247,7 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
   }
 
   /** The statement a generated body needs to compile for the return type: nothing for Void, a zero, false or null return otherwise. */
-  protected static String defaultReturnStatement(@NotNull String returnTypeText) {
+  protected static String defaultReturnStatement(String returnTypeText) {
     return switch (returnTypeText) {
       case SpecificHaxeClassReference.VOID -> "";
       case SpecificHaxeClassReference.INT -> " return 0;";
@@ -259,12 +258,12 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
   }
 
   /** Void for a call used as a statement, else the type the call's context asks for. */
-  protected String callReturnTypeText(@NotNull HaxeCallExpression call) {
+  protected String callReturnTypeText(HaxeCallExpression call) {
     return call.getParent() instanceof HaxeBlockStatement ? SpecificHaxeClassReference.VOID : guessElementTypeText();
   }
 
 
-  protected PsiElement createNewLine(@NotNull Project project) {
+  protected PsiElement createNewLine(Project project) {
     return PsiParserFacade.getInstance(project).createWhiteSpaceFromText("\n").copy();
   }
 

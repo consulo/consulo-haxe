@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.ide.annotator.color;
 
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.project.DumbAware;
+import consulo.language.ast.ASTNode;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.application.dumb.DumbAware;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 
 public class HaxeInvalidEscapeAnnotator implements Annotator , DumbAware {
 
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkipColorAnnotation(element)) return;
 
     if (element instanceof HaxeStringLiteralExpression literal) {

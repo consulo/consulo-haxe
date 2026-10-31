@@ -13,8 +13,8 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.navigation.actions.GotoDeclarationHandler;
-import com.intellij.openapi.editor.Editor;
+import consulo.ide.impl.idea.codeInsight.navigation.actions.GotoDeclarationHandler;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.HaxeObjectLiteral;
 import com.intellij.plugins.haxe.lang.psi.HaxeObjectLiteralComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeObjectLiteralElement;
@@ -24,9 +24,9 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.lang.psi.HaxeResolveChecks;
 
 /// Lets you Ctrl/Cmd+Click the *key* of an object literal and jump to the field it fills in

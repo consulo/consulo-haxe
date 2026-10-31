@@ -17,20 +17,19 @@
  */
 package com.intellij.plugins.haxe.ide.annotator;
 
-import com.intellij.codeInsight.daemon.impl.HighlightInfo;
-import com.intellij.codeInsight.daemon.impl.analysis.ErrorQuickFixProvider;
+import consulo.language.editor.rawHighlight.HighlightInfo;
+import consulo.language.editor.intention.ErrorQuickFixProvider;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.model.fixer.HaxeMissingSemicolonFixer;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiErrorElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiErrorElement;
 
 public class MissingSemicolonQuickFixProvider implements ErrorQuickFixProvider {
   private static final String MISSING_SEMICOLON = HaxeBundle.message("parsing.error.missing.semi.colon");
 
 
     @Override
-  public void registerErrorQuickFix(@NotNull PsiErrorElement errorElement, @NotNull HighlightInfo.Builder builder) {
+  public void registerErrorQuickFix(PsiErrorElement errorElement, HighlightInfo.Builder builder) {
     if (MISSING_SEMICOLON.equals(errorElement.getErrorDescription())) {
 
       HaxeMissingSemicolonFixer action = addMissingSemicolon(errorElement);
@@ -38,8 +37,7 @@ public class MissingSemicolonQuickFixProvider implements ErrorQuickFixProvider {
     }
   }
 
-  @NotNull
-  private static HaxeMissingSemicolonFixer addMissingSemicolon(@NotNull PsiElement expr) {
+  private static HaxeMissingSemicolonFixer addMissingSemicolon(PsiElement expr) {
     return new HaxeMissingSemicolonFixer(expr);
   }
 }

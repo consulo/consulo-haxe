@@ -18,13 +18,13 @@
  */
 package com.intellij.plugins.haxe.config.sdk;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.projectRoots.SdkModificator;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
+import consulo.application.ApplicationManager;
+import consulo.content.bundle.SdkModificator;
+import consulo.content.OrderRootType;
+import consulo.application.util.SystemInfo;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
 import com.intellij.plugins.haxe.display.client.HaxeVersionProbe;
 import com.intellij.plugins.haxe.display.protocol.InitializeResult.SemVer;
 import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
@@ -34,8 +34,7 @@ import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeRuntimeTool;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
@@ -90,7 +89,6 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
   }
 
   /** The version a {@code -version} answer names, {@code NA} when none: haxe 3 prints it to stderr, haxe 4 and 5 to stdout. */
-  @NotNull
   private static String versionOf(List<String> stdout, List<String> stderr) {
     String answer = String.join("\n", stdout) + "\n" + String.join("\n", stderr);
     SemVer version = HaxeVersionProbe.parse(answer);
@@ -108,8 +106,7 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
   }
 
   /** The std folders the SDK's compiler searches that exist, in its order; a missing folder cannot be a root. */
-  @NotNull
-  private static Set<VirtualFile> findStdRoots(@NotNull VirtualFile sdkRoot) {
+  private static Set<VirtualFile> findStdRoots(VirtualFile sdkRoot) {
     Set<VirtualFile> stdRoots = new LinkedHashSet<>();
     for (String candidate : stdFolderCandidates(sdkRoot)) {
       VirtualFile stdRoot = findDirectory(candidate);
@@ -118,8 +115,7 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
     return stdRoots;
   }
 
-  @NotNull
-  private static Set<String> stdFolderCandidates(@NotNull VirtualFile sdkRoot) {
+  private static Set<String> stdFolderCandidates(VirtualFile sdkRoot) {
     String compilerPath = getCompilerPathByFolderPath(sdkRoot.getPath());
     if (compilerPath == null) return Set.of();
 
@@ -129,7 +125,7 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
   }
 
   @Nullable
-  private static VirtualFile findDirectory(@NotNull String path) {
+  private static VirtualFile findDirectory(String path) {
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
     return file != null && file.isDirectory() ? file : null;
   }

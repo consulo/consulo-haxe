@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.fileChooser.FileChooserDescriptor;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.fileChooser.FileChooserDescriptor;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.config.sdk.ui.FlexSdkSelector;
-import com.intellij.ui.components.JBTextField;
-import com.intellij.util.ui.FormBuilder;
+import consulo.ui.ex.awt.JBTextField;
+import consulo.ui.util.FormBuilder;
 import javax.swing.JComponent;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Editor for {@link AirRunConfiguration}: module, the application descriptor
@@ -28,7 +27,7 @@ public final class AirRunConfigurationEditor extends SettingsEditor<AirRunConfig
   private final JBTextField adlOptionsField = new JBTextField();
   private final JBTextField programParametersField = new JBTextField();
 
-  public AirRunConfigurationEditor(@NotNull Project project) {
+  public AirRunConfigurationEditor(Project project) {
     FileChooserDescriptor descriptorChooser = FileChooserDescriptorFactory.singleFile()
       .withTitle(HaxeDebuggerBundle.message("air.runner.editor.descriptor.chooser"))
       .withFileFilter(file -> "xml".equalsIgnoreCase(StringUtil.notNullize(file.getExtension())));
@@ -38,7 +37,7 @@ public final class AirRunConfigurationEditor extends SettingsEditor<AirRunConfig
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull AirRunConfiguration configuration) {
+  protected void resetEditorFrom(AirRunConfiguration configuration) {
     moduleCombo.fillModules(configuration.getProject());
     moduleCombo.setSelectedModule(configuration.getConfigurationModule().getModule());
     descriptorField.setText(configuration.getDescriptorPath());
@@ -49,7 +48,7 @@ public final class AirRunConfigurationEditor extends SettingsEditor<AirRunConfig
   }
 
   @Override
-  protected void applyEditorTo(@NotNull AirRunConfiguration configuration) {
+  protected void applyEditorTo(AirRunConfiguration configuration) {
     configuration.setModule(moduleCombo.getSelectedModule());
     configuration.setDescriptorPath(descriptorField.getText().trim());
     configuration.setContentRootPath(contentRootField.getText().trim());
@@ -59,7 +58,7 @@ public final class AirRunConfigurationEditor extends SettingsEditor<AirRunConfig
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return FormBuilder.createFormBuilder()
       .addLabeledComponent(HaxeDebuggerBundle.message("air.runner.editor.module"), moduleCombo)
       .addLabeledComponent(HaxeDebuggerBundle.message("air.runner.editor.descriptor"), descriptorField)

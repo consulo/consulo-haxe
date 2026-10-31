@@ -2,10 +2,9 @@ package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.util.CachedValuesManager;
+import consulo.application.util.CachedValuesManager;
 import lombok.val;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -14,7 +13,7 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
 
   public final HaxeAnonymousType anonymousType;
 
-  public HaxeAnonymousTypeModel(@NotNull HaxeAnonymousType anonymousType) {
+  public HaxeAnonymousTypeModel(HaxeAnonymousType anonymousType) {
     super(anonymousType);
     this.anonymousType = anonymousType;
   }
@@ -35,7 +34,6 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
   public  List<HaxeType> getExtensionTypesPsi() {
     return CachedValuesManager.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getExtendsTypes);
   }
-  @NotNull
   public List<HaxeType> getExtendsList() {
     List<HaxeType> extendList = new ArrayList<>(getCompositeTypesPsi());
     extendList.addAll(getExtensionTypesPsi());
@@ -65,7 +63,7 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
     return CachedValuesManager.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getAnonymousTypeBodyList);
   }
 
-  private static @NotNull List<HaxeAnonymousTypeBody> _getAnonymousTypeBodyList(HaxeAnonymousType anonymousType) {
+  private static List<HaxeAnonymousTypeBody> _getAnonymousTypeBodyList(HaxeAnonymousType anonymousType) {
     return anonymousType.getAnonymousTypeBodyList();
   }
 
@@ -84,7 +82,7 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
     return fields;
   }
 
-  private @NotNull List<HaxeFieldModel> getInheritedFields() {
+  private List<HaxeFieldModel> getInheritedFields() {
     return getCompositeTypes().stream()
             .map(ResultHolder::getClassType)
             .filter(Objects::nonNull)
@@ -125,7 +123,6 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
     return fields;
   }
 
-  @NotNull
   private List<HaxeMethodModel> getInheritedMethods(@Nullable HaxeGenericResolver resolver) {
     return getCompositeTypes().stream()
             .map(ResultHolder::getClassType)
@@ -145,7 +142,6 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
   public List<HaxeBaseMemberModel> getAllMembers(@Nullable HaxeGenericResolver resolver) {
     return getMembers(resolver);
   }
-  @NotNull
   @Override
   public List<HaxeBaseMemberModel> getMembers(@Nullable HaxeGenericResolver resolver) {
     List<HaxeFieldModel> fields = getFields();

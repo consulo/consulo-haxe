@@ -18,13 +18,13 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.Language;
-import com.intellij.navigation.ItemPresentation;
+import consulo.language.ast.ASTNode;
+import consulo.language.Language;
+import consulo.navigation.ItemPresentation;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeType;
 import com.intellij.plugins.haxe.lang.psi.HaxeTypeParam;
@@ -35,20 +35,18 @@ import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 
 import com.intellij.psi.*;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiUtilCore;
-import com.intellij.util.ArrayFactory;
-import com.intellij.util.IncorrectOperationException;
-import com.intellij.util.OpenSourceUtil;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.PsiUtilCore;
+import consulo.util.collection.ArrayFactory;
+import consulo.language.util.IncorrectOperationException;
+import consulo.ui.ex.OpenSourceUtil;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -71,7 +69,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
 
   HaxeType myType = null;
 
-  public HaxePsiTypeAdapter(@NotNull HaxeType haxeType) {
+  public HaxePsiTypeAdapter(HaxeType haxeType) {
     // Haxe doesn't use annotations in the same way that Java does.  Instead, they're all
     // modifiers, including macros (which are more like annotations).
     super(PsiAnnotation.EMPTY_ARRAY);
@@ -94,8 +92,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   //  return myType.getTypeParameterList();
   //}
   //
-  //@NotNull
-  //@Override
+  ////@Override
   //public PsiTypeParameter[] getTypeParameters() {
   //  return myType.getTypeParameters();
   //}
@@ -121,7 +118,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   //}
   //
   //@Override
-  //public boolean hasModifierProperty(@PsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  //public boolean hasModifierProperty(@PsiModifier.ModifierConstant String name) {
   //  return myType.hasModifierProperty(name);
   //}
 
@@ -129,7 +126,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   // HaxeMetadataListOwner
   //
 
-  @NotNull
   @Override
   public HaxeMetadataList getMetadataList(@Nullable Class<? extends HaxeMeta> metadataType) {
     return HaxeMetadataUtils.getMetadataList(this, metadataType);
@@ -146,20 +142,17 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
 
   public static final HaxePsiTypeAdapter[] EMPTY_ARRAY = new HaxePsiTypeAdapter[0];
   public static final ArrayFactory<HaxePsiTypeAdapter> ARRAY_FACTORY = new ArrayFactory<HaxePsiTypeAdapter>() {
-    @NotNull
     @Override
     public HaxePsiTypeAdapter[] create(int count) {
       return count == 0 ? EMPTY_ARRAY : new HaxePsiTypeAdapter[count];
     }
   };
 
-  @NotNull
   public static HaxePsiTypeAdapter[] createArray(int count) {
     return ARRAY_FACTORY.create(count);
   }
 
 
-  @NotNull
   @Override
   public PsiArrayType createArrayType() {
     // Wrong answer, but until we need it, we can punt.
@@ -168,25 +161,21 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return new PsiArrayType(this);
   }
 
-  @NotNull
   @Override
   public String getPresentableText() {
     return myType.getText();
   }
 
-  @NotNull
   @Override
   public String getCanonicalText(boolean annotated) {
     return getCanonicalText();
   }
 
-  @NotNull
   @Override
   public String getCanonicalText() {
     return myType.getText();
   }
 
-  @NotNull
   @Override
   public String getInternalCanonicalText() {
     return myType.getText();
@@ -198,7 +187,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public boolean isAssignableFrom(@NotNull PsiType type) {
+  public boolean isAssignableFrom(PsiType type) {
     // Java uses the TypeConversionUtil.canAssignToFrom, which will most likely fail.
     // TODO: Implement HaxePsiAdapter.isAssignableFrom
     log.debug("Implement HaxePsiAdapter.isAssignableFrom()");
@@ -206,7 +195,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public boolean isConvertibleFrom(@NotNull PsiType type) {
+  public boolean isConvertibleFrom(PsiType type) {
     // Java uses the TypeConversionUtil.isConvertable, which will most likely fail.
     // TODO: Implement HaxePsiAdapter.isConvertibleFrom
     log.debug("Implement HaxePsiAdapter.isConvertibleFrom()");
@@ -214,12 +203,12 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public boolean equalsToText(@NotNull @NonNls String text) {
+  public boolean equalsToText(String text) {
     return text.equals(myType.getText());
   }
 
   @Override
-  public void accept(@NotNull PsiElementVisitor visitor) {
+  public void accept(PsiElementVisitor visitor) {
     myType.accept(visitor);
   }
 
@@ -230,7 +219,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.getResolveScope();
   }
 
-  @NotNull
   @Override
   public PsiType[] getSuperTypes() {
     // TODO: Verify that we don't need to find supertypes through HaxePsiTypeAdapter.getSuperTypes().
@@ -238,7 +226,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return EMPTY_ARRAY;
   }
 
-  @NotNull
   @Override
   public PsiAnnotation[] getAnnotations() {
     // TODO: ?? Find and convert modifiers to annotations for HaxePsiTypeAdapter.getAnnotations() ??
@@ -246,19 +233,17 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public PsiAnnotation findAnnotation(@NotNull @NonNls String qualifiedName) {
+  public PsiAnnotation findAnnotation(String qualifiedName) {
     // TODO: ?? Find and convert modifiers to annotations for HaxePsiTypeAdapter.findAnnotation() ??
     return super.findAnnotation(qualifiedName);
   }
 
-  @NotNull
   @Override
-  public PsiAnnotation addAnnotation(@NotNull @NonNls String qualifiedName) {
+  public PsiAnnotation addAnnotation(String qualifiedName) {
     // Duplicate the super's behavior.
     throw new UnsupportedOperationException();
   }
 
-  @NotNull
   @Override
   public PsiAnnotation[] getApplicableAnnotations() {
     return PsiAnnotation.EMPTY_ARRAY;
@@ -270,7 +255,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public <A> A accept(@NotNull PsiTypeVisitor<A> visitor) {
+  public <A> A accept(PsiTypeVisitor<A> visitor) {
     // TODO: Figure out what accept is supposed to do for HaxePsiTypeAdapter.
     log.debug("Unimplemented HaxePsiTypeAdapter.accept(PsiTypeVisitor<A>) was called.");
     return null; // visitor.visitPsiType(this); // Hmm, ain't no such thing.
@@ -291,7 +276,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.getElementType();
   }
 
-  @NotNull
   @Override
   public HaxeReferenceExpression getReferenceExpression() {
     return myType.getReferenceExpression();
@@ -341,13 +325,11 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.canNavigateToSource();
   }
 
-  @NotNull
   @Override
   public Project getProject() throws PsiInvalidElementAccessException {
     return myType.getProject();
   }
 
-  @NotNull
   @Override
   public Language getLanguage() {
     return myType.getLanguage();
@@ -358,7 +340,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.getManager();
   }
 
-  @NotNull
   @Override
   public PsiElement[] getChildren() {
     return myType.getChildren();
@@ -431,7 +412,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.getText();
   }
 
-  @NotNull
   @Override
   public char[] textToCharArray() {
     return myType.textToCharArray();
@@ -448,12 +428,12 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public boolean textMatches(@NotNull @NonNls CharSequence text) {
+  public boolean textMatches(CharSequence text) {
     return myType.textMatches(text);
   }
 
   @Override
-  public boolean textMatches(@NotNull PsiElement element) {
+  public boolean textMatches(PsiElement element) {
     return myType.textMatches(element);
   }
 
@@ -464,7 +444,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
 
 
   @Override
-  public void acceptChildren(@NotNull PsiElementVisitor visitor) {
+  public void acceptChildren(PsiElementVisitor visitor) {
     myType.acceptChildren(visitor);
   }
 
@@ -474,23 +454,23 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public PsiElement add(@NotNull PsiElement element) throws IncorrectOperationException {
+  public PsiElement add(PsiElement element) throws IncorrectOperationException {
     return myType.add(element);
   }
 
   @Override
-  public PsiElement addBefore(@NotNull PsiElement element, @Nullable PsiElement anchor) throws IncorrectOperationException {
+  public PsiElement addBefore(PsiElement element, @Nullable PsiElement anchor) throws IncorrectOperationException {
     return myType.addBefore(element, anchor);
   }
 
   @Override
-  public PsiElement addAfter(@NotNull PsiElement element, @Nullable PsiElement anchor) throws IncorrectOperationException {
+  public PsiElement addAfter(PsiElement element, @Nullable PsiElement anchor) throws IncorrectOperationException {
     return myType.addAfter(element, anchor);
   }
 
   @Override
   @Deprecated
-  public void checkAdd(@NotNull PsiElement element) throws IncorrectOperationException {
+  public void checkAdd(PsiElement element) throws IncorrectOperationException {
     myType.checkAdd(element);
   }
 
@@ -500,7 +480,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public PsiElement addRangeBefore(@NotNull PsiElement first, @NotNull PsiElement last, PsiElement anchor)
+  public PsiElement addRangeBefore(PsiElement first, PsiElement last, PsiElement anchor)
     throws IncorrectOperationException {
     return myType.addRangeBefore(first, last, anchor);
   }
@@ -527,7 +507,7 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public PsiElement replace(@NotNull PsiElement newElement) throws IncorrectOperationException {
+  public PsiElement replace(PsiElement newElement) throws IncorrectOperationException {
     // XXX: Might need to return a PsiType for it, if it's a HaxeType.
     return myType.replace(newElement);
   }
@@ -543,7 +523,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.getReference();
   }
 
-  @NotNull
   @Override
   public PsiReference[] getReferences() {
     return myType.getReferences();
@@ -561,10 +540,10 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public boolean processDeclarations(@NotNull PsiScopeProcessor processor,
-                                     @NotNull ResolveState state,
+  public boolean processDeclarations(PsiScopeProcessor processor,
+                                     ResolveState state,
                                      @Nullable PsiElement lastParent,
-                                     @NotNull PsiElement place) {
+                                     PsiElement place) {
     return myType.processDeclarations(processor, state, lastParent, place);
   }
 
@@ -579,7 +558,6 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.isPhysical();
   }
 
-  @NotNull
   @Override
   public SearchScope getUseScope() {
     return myType.getUseScope();
@@ -603,12 +581,12 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
 
   @Nullable
   @Override
-  public <T> T getUserData(@NotNull Key<T> key) {
+  public <T> T getUserData(Key<T> key) {
     return myType.getUserData(key);
   }
 
   @Override
-  public <T> void putUserData(@NotNull Key<T> key, @Nullable T value) {
+  public <T> void putUserData(Key<T> key, @Nullable T value) {
     myType.putUserData(key, value);
   }
 

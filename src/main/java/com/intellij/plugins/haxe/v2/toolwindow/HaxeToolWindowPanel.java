@@ -1,28 +1,28 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.execution.executors.DefaultRunExecutor;
-import com.intellij.ide.CommonActionsManager;
-import com.intellij.ide.DefaultTreeExpander;
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.actionSystem.ActionManager;
-import com.intellij.openapi.actionSystem.ActionToolbar;
+import consulo.execution.executor.DefaultRunExecutor;
+import consulo.ui.ex.action.CommonActionsManager;
+import consulo.ide.impl.idea.ide.DefaultTreeExpander;
+import consulo.disposer.Disposable;
+import consulo.ui.ex.action.ActionManager;
+import consulo.ui.ex.action.ActionToolbar;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.actionSystem.CommonShortcuts;
-import com.intellij.openapi.actionSystem.DataSink;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.fileEditor.OpenFileDescriptor;
-import com.intellij.openapi.progress.ProcessCanceledException;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.ModuleListener;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.SimpleToolWindowPanel;
-import com.intellij.openapi.vcs.changes.issueLinks.TreeLinkMouseListener;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.language.editor.CommonDataKeys;
+import consulo.ui.ex.action.CommonShortcuts;
+import consulo.dataContext.DataSink;
+import consulo.application.AllIcons;
+import consulo.ui.ex.action.DefaultActionGroup;
+import consulo.application.ApplicationManager;
+import consulo.application.ReadAction;
+import consulo.navigation.OpenFileDescriptor;
+import consulo.component.ProcessCanceledException;
+import consulo.module.Module;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.module.event.ModuleListener;
+import consulo.project.Project;
+import consulo.ui.ex.awt.SimpleToolWindowPanel;
+import consulo.ide.impl.idea.openapi.vcs.changes.issueLinks.TreeLinkMouseListener;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerListener;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeInstalledLibraries;
@@ -36,17 +36,16 @@ import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowModelBuilder.Contai
 import com.intellij.plugins.haxe.v2.toolwindow.tree.*;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.*;
 import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfigurations;
-import com.intellij.pom.Navigatable;
-import com.intellij.ui.PopupHandler;
-import com.intellij.ui.ScrollPaneFactory;
-import com.intellij.ui.TreeSpeedSearch;
-import com.intellij.ui.awt.RelativePoint;
+import consulo.navigation.Navigatable;
+import consulo.ui.ex.awt.PopupHandler;
+import consulo.ui.ex.awt.ScrollPaneFactory;
+import consulo.ui.ex.awt.speedSearch.TreeSpeedSearch;
+import consulo.ui.ex.RelativePoint;
 import com.intellij.ui.treeStructure.Tree;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import com.intellij.util.ui.tree.TreeUtil;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import consulo.ui.ex.awt.tree.TreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.event.TreeExpansionEvent;
@@ -89,7 +88,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   private final Map<String, List<String>> testsPathsByContainer = new HashMap<>();
   private @Nullable String projectRootContainerId;
 
-  public HaxeToolWindowPanel(@NotNull Project project) {
+  public HaxeToolWindowPanel(Project project) {
     super(true, true);
     this.project = project;
     this.modelBuilder = new HaxeToolWindowModelBuilder(project);
@@ -113,12 +112,12 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
 
     project.getMessageBus().connect(this).subscribe(ModuleListener.TOPIC, new ModuleListener() {
       @Override
-      public void modulesAdded(@NotNull Project project, @NotNull List<? extends Module> modules) {
+      public void modulesAdded(Project project, List<? extends Module> modules) {
         refreshTree();
       }
 
       @Override
-      public void moduleRemoved(@NotNull Project project, @NotNull Module module) {
+      public void moduleRemoved(Project project, Module module) {
         refreshTree();
       }
     });
@@ -135,7 +134,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** The toolbar's filter menu: which empty rows the tree leaves out. */
-  @NotNull
   private DefaultActionGroup filterGroup() {
     DefaultActionGroup filters = DefaultActionGroup.createPopupGroup(() -> HaxeBundle.message("haxe.toolwindow.filter"));
     filters.getTemplatePresentation().setIcon(AllIcons.General.Filter);
@@ -144,7 +142,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
     return filters;
   }
 
-  @NotNull
   private JComponent createToolbar() {
     DefaultActionGroup group = new DefaultActionGroup();
     group.add(new HaxeSyncProjectAction());
@@ -169,7 +166,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
     return toolbar.getComponent();
   }
 
-  @NotNull
   private DefaultActionGroup createTreePopupGroup() {
     DefaultActionGroup group = new DefaultActionGroup();
     group.add(new HaxeRunActionNodeAction(this));
@@ -225,7 +221,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** Never lets a haxelib failure prevent the tree from updating - install state just becomes unknown. */
-  private void updateTree(@NotNull List<ContainerEntry> scan) {
+  private void updateTree(List<ContainerEntry> scan) {
     Map<String, InstalledLibrary> installed = null;
     try {
       installed = HaxeInstalledLibraries.getInstance(project).current();
@@ -247,8 +243,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** The hide-empty-modules toggle removes module rows with no build files, no tools and no user configuration. */
-  @NotNull
-  private List<ContainerEntry> visibleContainers(@NotNull List<ContainerEntry> scan) {
+  private List<ContainerEntry> visibleContainers(List<ContainerEntry> scan) {
     if (!HaxeToolWindowUiState.getInstance(project).isHiding(EmptyRows.MODULES)) return scan;
     return scan.stream()
       .filter(container -> !container.emptyModule())
@@ -256,7 +251,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** Keeps the scan's per-container tests build files, so container-row actions resolve them without re-scanning. */
-  private void rememberTestsPaths(@NotNull List<ContainerEntry> scan) {
+  private void rememberTestsPaths(List<ContainerEntry> scan) {
     testsPathsByContainer.clear();
     // reset alongside the map: a scan without a project-root container must
     // not leave the previous id answering for a container that is gone
@@ -273,7 +268,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
 
   /** The container's FIRST tests build file (marked or convention-suggested) from the last scan, or null - what a container-row run targets. */
   @Nullable
-  private String testsPathFor(@NotNull String containerId) {
+  private String testsPathFor(String containerId) {
     List<String> paths = testsPathsByContainer.get(containerId);
     return paths == null || paths.isEmpty() ? null : paths.get(0);
   }
@@ -301,7 +296,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
    * The missing library rows of the selection's Libraries group — the group row
    * itself, or any MISSING library row in it (siblings included); empty otherwise.
    */
-  @NotNull
   public List<LibraryNode> getSelectedGroupMissingLibraries() {
     TreePath path = tree.getSelectionPath();
     if (path == null || !(path.getLastPathComponent() instanceof DefaultMutableTreeNode node)) return List.of();
@@ -328,15 +322,14 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** The text speed search matches against - the row's primary label as rendered. */
-  @NotNull
-  private static String speedSearchText(@NotNull TreePath path) {
+  private static String speedSearchText(TreePath path) {
     if (!(path.getLastPathComponent() instanceof DefaultMutableTreeNode treeNode)) return "";
     return treeNode.getUserObject() instanceof HaxeToolWindowNode node ? node.label() : "";
   }
 
   /** Supplies the selection's jump-to-source target so F4 / Jump to Source works on tree rows. */
   @Override
-  public void uiDataSnapshot(@NotNull DataSink sink) {
+  public void uiDataSnapshot(DataSink sink) {
     super.uiDataSnapshot(sink);
     Navigatable navigatable = HaxeToolWindowNavigation.forSelection(project, getSelectedUserObject());
     if (navigatable != null) {
@@ -373,7 +366,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** Anchor point for popups on the selected row, falling back to the tree's corner. */
-  @NotNull
   public RelativePoint getSelectionPopupPoint() {
     TreePath path = tree.getSelectionPath();
     var bounds = path != null ? tree.getPathBounds(path) : null;
@@ -388,7 +380,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
    * first fill restores the expansion persisted in the workspace file, so the view
    * survives an IDE restart the way the Maven/Gradle tool windows do.
    */
-  private void applyTreeUpdate(@NotNull DefaultMutableTreeNode newRoot) {
+  private void applyTreeUpdate(DefaultMutableTreeNode newRoot) {
     Set<String> expandedKeys = collectExpandedKeys();
     String selectedKey = chainKey(tree.getSelectionPath());
 
@@ -408,8 +400,8 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
     expandAndSelect(newRoot, expandedKeys, selectedKey);
   }
 
-  private void expandAndSelect(@NotNull DefaultMutableTreeNode root,
-                               @NotNull Set<String> expandedKeys,
+  private void expandAndSelect(DefaultMutableTreeNode root,
+                               Set<String> expandedKeys,
                                @Nullable String selectedKey) {
     restoringExpansion = true;
     try {
@@ -447,7 +439,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
     }
   }
 
-  @NotNull
   private Set<String> collectExpandedKeys() {
     Set<String> keys = new HashSet<>();
     if (treeModel.getRoot() == null) return keys;
@@ -461,7 +452,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
     return keys;
   }
 
-  private static void forEachNode(@NotNull DefaultMutableTreeNode node, @NotNull Consumer<DefaultMutableTreeNode> visitor) {
+  private static void forEachNode(DefaultMutableTreeNode node, Consumer<DefaultMutableTreeNode> visitor) {
     visitor.accept(node);
     for (int i = 0; i < node.getChildCount(); i++) {
       forEachNode((DefaultMutableTreeNode)node.getChildAt(i), visitor);
@@ -480,8 +471,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
     return key.toString();
   }
 
-  @NotNull
-  private static String nodeKey(@NotNull Object userObject) {
+  private static String nodeKey(Object userObject) {
     return userObject instanceof HaxeToolWindowNode node ? node.expansionKey() : String.valueOf(userObject);
   }
 
@@ -518,12 +508,12 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
    * of the row only selects, and a double-click acts on the row like Enter.
    */
   private final class TreeClickListener extends TreeLinkMouseListener {
-    TreeClickListener(@NotNull HaxeToolWindowTreeRenderer renderer) {
+    TreeClickListener(HaxeToolWindowTreeRenderer renderer) {
       super(renderer);
     }
 
     @Override
-    public boolean onClick(@NotNull MouseEvent e, int clickCount) {
+    public boolean onClick(MouseEvent e, int clickCount) {
       if (!SwingUtilities.isLeftMouseButton(e)) return false;
       TreePath path = tree.getPathForLocation(e.getX(), e.getY());
       Rectangle bounds = path == null ? null : tree.getPathBounds(path);
@@ -548,17 +538,17 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** Opens the server console at the tab serving this container's SDK — the status view holds the failure detail. */
-  private void openServerConsole(@NotNull String containerId) {
+  private void openServerConsole(String containerId) {
     HaxeServerConsoleWindowFactory.open(project, HaxeCompilationServerManager.serverIdFor(project, containerId));
   }
 
   /** What a double-click or Enter does to a row: its activation (run, launch, open), else its chooser or toggle. */
-  private boolean actOnNode(@Nullable Object userObject, @NotNull RelativePoint point) {
+  private boolean actOnNode(@Nullable Object userObject, RelativePoint point) {
     return activateNode(userObject) || interactWithNode(userObject, point);
   }
 
   /** A click on a tagged fragment: the server failure text opens the server console, a row's value its chooser. */
-  private void followFragment(@NotNull Object fragmentTag, @Nullable Object userObject, @NotNull RelativePoint point) {
+  private void followFragment(Object fragmentTag, @Nullable Object userObject, RelativePoint point) {
     switch (fragmentTag) {
       case ServerFailureLink link -> openServerConsole(link.containerId());
       case RowValueLink ignored -> interactWithNode(userObject, point);
@@ -583,7 +573,7 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   }
 
   /** The row's chooser/toggle INTERACTION: a click on its value, or a double-click/Enter on a row without an activation. */
-  private boolean interactWithNode(@Nullable Object userObject, @NotNull RelativePoint point) {
+  private boolean interactWithNode(@Nullable Object userObject, RelativePoint point) {
     switch (userObject) {
       case TargetNode targetNode when targetNode.selectable() -> HaxeToolWindowEditors.showTargetPopup(project, targetNode, point);
       case SectionNode sectionNode -> HaxeToolWindowEditors.showSectionPopup(project, sectionNode, point);
@@ -607,19 +597,19 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
    */
   private final class TreeEnterAction extends DumbAwareAction {
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       Object selected = getSelectedUserObject();
       if (actOnNode(selected, getSelectionPopupPoint())) return;
       toggleSelectedExpansion();
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       e.getPresentation().setEnabled(tree.getSelectionPath() != null);
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.EDT;
     }
   }
@@ -627,17 +617,17 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
   /** Delete removes the selected removable row after confirmation, through the dispatch the toolbar's Remove shares. */
   private final class TreeDeleteAction extends DumbAwareAction {
     @Override
-    public void actionPerformed(@NotNull AnActionEvent e) {
+    public void actionPerformed(AnActionEvent e) {
       HaxeToolWindowEditors.confirmAndRemove(project, getSelectedUserObject());
     }
 
     @Override
-    public void update(@NotNull AnActionEvent e) {
+    public void update(AnActionEvent e) {
       e.getPresentation().setEnabled(HaxeToolWindowEditors.isRemovable(getSelectedUserObject()));
     }
 
     @Override
-    public @NotNull ActionUpdateThread getActionUpdateThread() {
+    public ActionUpdateThread getActionUpdateThread() {
       return ActionUpdateThread.EDT;
     }
   }

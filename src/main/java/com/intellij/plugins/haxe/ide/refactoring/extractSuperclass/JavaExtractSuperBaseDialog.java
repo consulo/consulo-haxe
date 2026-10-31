@@ -15,30 +15,30 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
 import com.intellij.openapi.roots.JavaProjectRootsUtil;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.roots.ProjectRootManager;
-import com.intellij.openapi.ui.ComponentWithBrowseButton;
-import com.intellij.openapi.util.Comparing;
-import com.intellij.openapi.util.Computable;
+import consulo.module.content.ProjectFileIndex;
+import consulo.module.content.ProjectRootManager;
+import consulo.ui.ex.awt.ComponentWithBrowseButton;
+import consulo.util.lang.Comparing;
+import consulo.application.util.function.Computable;
 import com.intellij.openapi.util.Pass;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.psi.*;
-import com.intellij.psi.presentation.java.SymbolPresentationUtil;
+import consulo.language.psi.util.SymbolPresentationUtil;
 import com.intellij.refactoring.MoveDestination;
 import com.intellij.refactoring.PackageWrapper;
-import com.intellij.refactoring.RefactoringBundle;
-import com.intellij.refactoring.extractSuperclass.ExtractSuperBaseDialog;
+import consulo.language.editor.refactoring.RefactoringBundle;
+import consulo.ide.impl.idea.refactoring.extractSuperclass.ExtractSuperBaseDialog;
 import com.intellij.refactoring.move.moveClassesOrPackages.DestinationFolderComboBox;
 import com.intellij.refactoring.ui.PackageNameReferenceEditorCombo;
 import com.intellij.refactoring.util.RefactoringMessageUtil;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
-import com.intellij.ui.EditorComboBox;
-import com.intellij.ui.components.JBLabel;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.editor.ui.awt.EditorComboBox;
+import consulo.ui.ex.awt.JBLabel;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.awt.*;

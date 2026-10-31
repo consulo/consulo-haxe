@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.compiler.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
+import consulo.component.persist.PersistentStateComponent;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -54,12 +53,12 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.moduleLanguageLevels == null) {
       state.moduleLanguageLevels = new TreeMap<>();
     }
@@ -67,7 +66,7 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   }
 
   @Override
-  public @NotNull HaxeLanguageLevel getDefaultLanguageLevel() {
+  public HaxeLanguageLevel getDefaultLanguageLevel() {
     return defaultLevelFor(null);
   }
 
@@ -83,7 +82,6 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
 
   // In "use compiler level" mode (also the fallback for unparsable stored
   // values) the container's SDK decides; latest() when no SDK is registered.
-  @NotNull
   private HaxeLanguageLevel defaultLevelFor(@Nullable String containerId) {
     HaxeLanguageLevel explicit = getExplicitDefaultLanguageLevel();
     if (explicit != null) return explicit;
@@ -92,7 +90,7 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   }
 
   @Override
-  public @NotNull Map<String, HaxeLanguageLevel> getContainerLanguageLevelOverrides() {
+  public Map<String, HaxeLanguageLevel> getContainerLanguageLevelOverrides() {
     Map<String, HaxeLanguageLevel> result = new LinkedHashMap<>();
     state.moduleLanguageLevels.forEach((containerId, version) -> {
       HaxeLanguageLevel level = HaxeLanguageLevel.fromVersionString(version);
@@ -104,19 +102,19 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   }
 
   @Override
-  public void setContainerLanguageLevelOverrides(@NotNull Map<String, HaxeLanguageLevel> overrides) {
+  public void setContainerLanguageLevelOverrides(Map<String, HaxeLanguageLevel> overrides) {
     Map<String, String> serialized = new TreeMap<>();
     overrides.forEach((containerId, level) -> serialized.put(containerId, level.getVersionString()));
     state.moduleLanguageLevels = serialized;
   }
 
   @Override
-  public @Nullable HaxeLanguageLevel getContainerLanguageLevelOverride(@NotNull String containerId) {
+  public @Nullable HaxeLanguageLevel getContainerLanguageLevelOverride(String containerId) {
     return HaxeLanguageLevel.fromVersionString(state.moduleLanguageLevels.get(containerId));
   }
 
   @Override
-  public void setContainerLanguageLevelOverride(@NotNull String containerId, @Nullable HaxeLanguageLevel level) {
+  public void setContainerLanguageLevelOverride(String containerId, @Nullable HaxeLanguageLevel level) {
     if (level == null) {
       state.moduleLanguageLevels.remove(containerId);
     }
@@ -126,7 +124,7 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   }
 
   @Override
-  public @NotNull HaxeLanguageLevel getEffectiveLanguageLevel(@NotNull String containerId) {
+  public HaxeLanguageLevel getEffectiveLanguageLevel(String containerId) {
     HaxeLanguageLevel override = getContainerLanguageLevelOverride(containerId);
     return override != null ? override : defaultLevelFor(containerId);
   }
@@ -192,12 +190,12 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   }
 
   @Override
-  public @NotNull HaxeCompletionMode getCompletionMode() {
+  public HaxeCompletionMode getCompletionMode() {
     return HaxeCompletionMode.fromId(state.completionMode);
   }
 
   @Override
-  public void setCompletionMode(@NotNull HaxeCompletionMode mode) {
+  public void setCompletionMode(HaxeCompletionMode mode) {
     state.completionMode = mode.getId();
   }
 
@@ -262,13 +260,13 @@ public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, 
   }
 
   @Override
-  public @NotNull HaxeDisplayConnectionMode getDisplayConnectionMode(@NotNull HaxeServerGeneration generation) {
+  public HaxeDisplayConnectionMode getDisplayConnectionMode(HaxeServerGeneration generation) {
     String id = generation == HaxeServerGeneration.HAXE_3 ? state.haxe3DisplayConnectionMode : state.displayConnectionMode;
     return HaxeDisplayConnectionMode.fromId(id);
   }
 
   @Override
-  public void setDisplayConnectionMode(@NotNull HaxeServerGeneration generation, @NotNull HaxeDisplayConnectionMode mode) {
+  public void setDisplayConnectionMode(HaxeServerGeneration generation, HaxeDisplayConnectionMode mode) {
     if (generation == HaxeServerGeneration.HAXE_3) {
       state.haxe3DisplayConnectionMode = mode.getId();
     }

@@ -19,8 +19,8 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
@@ -37,11 +37,9 @@ import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.DummyHolderElement;
-import com.intellij.psi.stubs.StubElement;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.impl.psi.DummyHolderElement;
+import consulo.language.psi.stub.StubElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -55,7 +53,7 @@ public interface HaxeClass extends HaxeComponent, PsiClass, HaxeModelTarget, Hax
    * Create a Non-existent (source) class that is used to mark untyped monomorphs and unconstrained type parameters.
    * @param node - The AST Node for which we are creating the class.
    */
-  static HaxeClass createUnknownClass(@NotNull PsiElement context) {
+  static HaxeClass createUnknownClass(PsiElement context) {
     return new HaxeUnknownClass(context);
   }
 
@@ -64,13 +62,10 @@ public interface HaxeClass extends HaxeComponent, PsiClass, HaxeModelTarget, Hax
   String getQualifiedName();
   String getFullyQualifiedName();
 
-  @NotNull
   HaxeClassModel getModel();
 
-  @NotNull
   List<HaxeType> getHaxeExtendsList();
 
-  @NotNull
   List<HaxeType> getHaxeImplementsList();
 
   boolean isAbstractType();
@@ -94,11 +89,9 @@ public interface HaxeClass extends HaxeComponent, PsiClass, HaxeModelTarget, Hax
    * @param resolver
    * @return list of Methods defined in current class
    */
-  @NotNull
   List<HaxeMethod> getHaxeMethodsSelf(@Nullable HaxeGenericResolver resolver);
 
 
-  @NotNull
   List<HaxeFieldDeclaration> getFieldSelf(@Nullable HaxeGenericResolver resolver);
 
   /**
@@ -107,7 +100,6 @@ public interface HaxeClass extends HaxeComponent, PsiClass, HaxeModelTarget, Hax
    * @param excludeTypesFilter list of super types not to traverse
    * @return list of Methods
    */
-  @NotNull
   List<HaxeMethod> getHaxeMethodsAll(HaxeComponentType... excludeTypesFilter);
 
   /**
@@ -127,7 +119,6 @@ public interface HaxeClass extends HaxeComponent, PsiClass, HaxeModelTarget, Hax
    * @param resolver
    * @return list of Fields defined in current class
    */
-  @NotNull
   List<HaxeNamedComponent> getHaxeFieldsSelf(@Nullable HaxeGenericResolver resolver);
 
 
@@ -137,19 +128,16 @@ public interface HaxeClass extends HaxeComponent, PsiClass, HaxeModelTarget, Hax
    * @param excludeTypesFilter list of super types not to traverse
    * @return list of FieldDeclaration
    */
-  @NotNull
   List<HaxeNamedComponent> getHaxeFieldAll(HaxeComponentType... excludeTypesFilter);
 
   List<HaxePsiField> getHaxeFieldsAncestor(boolean unique);
 
   @Nullable
-  HaxeNamedComponent findHaxeFieldByName(@NotNull final String name, @Nullable HaxeGenericResolver resolver);
+  HaxeNamedComponent findHaxeFieldByName(final String name, @Nullable HaxeGenericResolver resolver);
 
-  @NotNull
-  List<HaxeNamedComponent>  findHaxeMethodByName(@NotNull final String name, @Nullable HaxeGenericResolver resolver);
+  List<HaxeNamedComponent>  findHaxeMethodByName(final String name, @Nullable HaxeGenericResolver resolver);
 
-  @NotNull
-  List<HaxeNamedComponent>  findHaxeMemberByName(@NotNull final String name, @Nullable HaxeGenericResolver resolver);
+  List<HaxeNamedComponent>  findHaxeMemberByName(final String name, @Nullable HaxeGenericResolver resolver);
 
   /**
    * Given the class resolver, return the resolver used with members.  In most cases, this is

@@ -16,30 +16,29 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.find.findUsages.AbstractFindUsagesDialog;
-import com.intellij.find.findUsages.FindUsagesHandler;
-import com.intellij.find.findUsages.FindUsagesOptions;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.application.ReadActionProcessor;
-import com.intellij.openapi.progress.EmptyProgressIndicator;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.util.TextRange;
+import consulo.find.ui.AbstractFindUsagesDialog;
+import consulo.find.FindUsagesHandler;
+import consulo.find.FindUsagesOptions;
+import consulo.application.ReadAction;
+import consulo.application.util.ReadActionProcessor;
+import consulo.application.progress.EmptyProgressIndicator;
+import consulo.application.progress.ProgressManager;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeNewExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeType;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.search.searches.ReferencesSearch;
-import com.intellij.usageView.UsageInfo;
-import com.intellij.util.ArrayUtil;
-import com.intellij.util.Processor;
-import com.intellij.util.SmartList;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.search.ReferencesSearch;
+import consulo.usage.UsageInfo;
+import consulo.util.collection.ArrayUtil;
+import consulo.application.util.function.Processor;
+import consulo.util.collection.SmartList;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -62,9 +61,9 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     extraElementsToSearch = others != null ? others : PsiElement.EMPTY_ARRAY;
   }
 
-  protected boolean processElementUsagesWorker(@NotNull PsiElement element,
-                                               @NotNull Processor<UsageInfo> processor,
-                                               @NotNull FindUsagesOptions options) {
+  protected boolean processElementUsagesWorker(PsiElement element,
+                                               Processor<UsageInfo> processor,
+                                               FindUsagesOptions options) {
     final SearchScope scope = options.searchScope;
 
     final boolean searchText = options.isSearchForTextOccurrences && scope instanceof GlobalSearchScope;
@@ -111,8 +110,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     return true;
   }
 
-  @NotNull
-  private static ReadActionProcessor<PsiReference> getSimpleSearchProcessor(@NotNull Processor<? super UsageInfo> processor) {
+  private static ReadActionProcessor<PsiReference> getSimpleSearchProcessor(Processor<? super UsageInfo> processor) {
     return new ReadActionProcessor<PsiReference>() {
       @Override
       public boolean processInReadAction(final PsiReference ref) {
@@ -123,8 +121,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     };
   }
 
-  @NotNull
-  private static ReadActionProcessor<PsiReference> getConstructorSearchProcessor(@NotNull Processor<? super UsageInfo> processor) {
+  private static ReadActionProcessor<PsiReference> getConstructorSearchProcessor(Processor<? super UsageInfo> processor) {
     return new ReadActionProcessor<PsiReference>() {
       @Override
       public boolean processInReadAction(PsiReference reference) {
@@ -171,13 +168,11 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     return methods.isEmpty() ? null : methods.toArray(PsiElement.EMPTY_ARRAY);
   }
 
-  @NotNull
   @Override
   public AbstractFindUsagesDialog getFindUsagesDialog(boolean isSingleFile, boolean toShowInNewTab, boolean mustOpenInNewTab) {
     return super.getFindUsagesDialog(isSingleFile, toShowInNewTab, mustOpenInNewTab);
   }
 
-  @NotNull
   @Override
   public PsiElement[] getPrimaryElements() {
     // Return the element.  In Java, this checks for the named parameter in overriding methods (and lamdas) and adds them to to search scope.
@@ -187,7 +182,6 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     return ArrayUtil.mergeArrays(super.getPrimaryElements(), extraElementsToSearch);
   }
 
-  @NotNull
   @Override
   public PsiElement[] getSecondaryElements() {
     PsiElement[] secondaryElements = ReadAction.computeBlocking(() -> {

@@ -3,15 +3,14 @@ package com.intellij.plugins.haxe.v2.wizard;
 import com.intellij.ide.util.projectWizard.ModuleBuilder;
 import com.intellij.openapi.module.GeneralModuleType;
 import com.intellij.openapi.module.ModuleType;
-import com.intellij.openapi.options.ConfigurationException;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ContentEntry;
-import com.intellij.openapi.roots.ModifiableRootModel;
-import com.intellij.openapi.vfs.VfsUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.configurable.ConfigurationException;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.layer.ContentEntry;
+import consulo.module.content.layer.ModifiableRootModel;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeWizardBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 
@@ -30,7 +29,7 @@ public final class HaxeModuleBuilder extends ModuleBuilder {
   }
 
   @Override
-  public void setupRootModel(@NotNull ModifiableRootModel model) throws ConfigurationException {
+  public void setupRootModel(ModifiableRootModel model) throws ConfigurationException {
     String contentEntryPath = getContentEntryPath();
     if (contentEntryPath == null) return;
 
@@ -40,8 +39,7 @@ public final class HaxeModuleBuilder extends ModuleBuilder {
     assignSdk(model);
   }
 
-  @NotNull
-  private static VirtualFile createContentRoot(@NotNull String contentEntryPath) throws ConfigurationException {
+  private static VirtualFile createContentRoot(String contentEntryPath) throws ConfigurationException {
     try {
       VirtualFile contentRoot = VfsUtil.createDirectoryIfMissing(contentEntryPath);
       if (contentRoot == null) {
@@ -61,7 +59,7 @@ public final class HaxeModuleBuilder extends ModuleBuilder {
    * registered Haxe SDK - as an explicit module SDK, so the editor has it
    * before the next project open applies the effective SDKs.
    */
-  static void assignSdk(@NotNull ModifiableRootModel model) {
+  static void assignSdk(ModifiableRootModel model) {
     Sdk sdk = HaxeToolPathResolver.findConfiguredSdk(model.getProject());
     if (sdk == null) {
       model.inheritSdk();

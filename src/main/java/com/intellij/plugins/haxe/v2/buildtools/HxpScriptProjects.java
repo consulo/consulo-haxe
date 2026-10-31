@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -19,10 +18,9 @@ public final class HxpScriptProjects {
   }
 
   /** The hxp tool runs the script itself - no lime, no target flag. */
-  @NotNull
-  public static List<String> buildCommand(@NotNull Project project,
+  public static List<String> buildCommand(Project project,
                                           @Nullable String environmentSdk,
-                                          @NotNull VirtualFile file) {
+                                          VirtualFile file) {
     return List.of(HaxeToolPathResolver.resolveHaxelibExecutable(project, environmentSdk), "run", "hxp", file.getName());
   }
 }

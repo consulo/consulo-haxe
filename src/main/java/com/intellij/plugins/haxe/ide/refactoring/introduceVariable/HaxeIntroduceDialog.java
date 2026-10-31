@@ -17,16 +17,15 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.introduceVariable;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.ui.DialogWrapper;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.ui.ex.awt.DialogWrapper;
 import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.psi.PsiElement;
-import com.intellij.ui.EditorComboBoxEditor;
-import com.intellij.ui.EditorComboBoxRenderer;
-import com.intellij.ui.StringComboboxEditor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.editor.ui.awt.EditorComboBoxEditor;
+import consulo.language.editor.ui.awt.EditorComboBoxRenderer;
+import consulo.language.editor.ui.awt.StringComboboxEditor;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -47,8 +46,8 @@ public class HaxeIntroduceDialog extends DialogWrapper {
   private final int myOccurrencesCount;
   private final PsiElement myExpression;
 
-  public HaxeIntroduceDialog(@NotNull final Project project,
-                             @NotNull final String caption,
+  public HaxeIntroduceDialog(final Project project,
+                             final String caption,
                              final HaxeIntroduceOperation operation) {
     super(project, true);
     myOccurrencesCount = operation.getOccurrences().size();

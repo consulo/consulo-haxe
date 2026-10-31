@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.editor.Editor;
+import consulo.dataContext.DataContext;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.ide.refactoring.HaxeRefactoringSupportProvider;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodPsiMixin;
 import com.intellij.plugins.haxe.lang.psi.HaxeNewExpression;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.refactoring.rename.inplace.InplaceRefactoring;
-import com.intellij.refactoring.rename.inplace.MemberInplaceRenameHandler;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.editor.refactoring.rename.inplace.InplaceRefactoring;
+import consulo.language.editor.refactoring.rename.inplace.MemberInplaceRenameHandler;
+import org.jspecify.annotations.Nullable;
 
 /**
  * In-place rename started on a constructor call ({@code new Helper()})
@@ -26,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 public class HaxeConstructorCallInplaceRenameHandler extends MemberInplaceRenameHandler {
 
   @Override
-  protected boolean isAvailable(@Nullable PsiElement element, @NotNull Editor editor, @NotNull PsiFile file) {
+  protected boolean isAvailable(@Nullable PsiElement element, Editor editor, PsiFile file) {
     PsiElement atCaret = file.findElementAt(editor.getCaretModel().getOffset());
     if (PsiTreeUtil.getParentOfType(atCaret, HaxeNewExpression.class) == null) return false;
     PsiClass constructedClass = classOfConstructor(element);
@@ -34,7 +33,7 @@ public class HaxeConstructorCallInplaceRenameHandler extends MemberInplaceRename
   }
 
   @Override
-  public InplaceRefactoring doRename(@NotNull PsiElement elementToRename, @NotNull Editor editor, @Nullable DataContext dataContext) {
+  public InplaceRefactoring doRename(PsiElement elementToRename, Editor editor, @Nullable DataContext dataContext) {
     PsiClass constructedClass = classOfConstructor(elementToRename);
     return super.doRename(constructedClass != null ? constructedClass : elementToRename, editor, dataContext);
   }

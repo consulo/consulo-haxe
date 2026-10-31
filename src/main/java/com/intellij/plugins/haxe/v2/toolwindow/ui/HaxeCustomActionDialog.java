@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.toolwindow.ui;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.ui.ValidationInfo;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.ui.ex.awt.ValidationInfo;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.ui.HaxeDialogHints;
 import com.intellij.plugins.haxe.v2.buildtools.*;
@@ -19,10 +19,9 @@ import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchKind;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchKind.Parameter;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeProgramLaunches;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeDetectedTools;
-import com.intellij.ui.components.JBTextField;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBTextField;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.function.Function;
@@ -46,7 +45,7 @@ import java.awt.BorderLayout;
 public final class HaxeCustomActionDialog extends DialogWrapper {
 
   /** The values being edited; action rows and tool rows share the dialog. */
-  public record EditedCommand(@NotNull String name, @NotNull String command, @NotNull String workDirectory) {
+  public record EditedCommand(String name, String command, String workDirectory) {
   }
 
   /** The width the hint wraps at: the dialog's width less the label column, on the narrow side so no line is clipped. */
@@ -69,10 +68,10 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
   private JPanel launchPanel;
   private JTextPane hintArea;
 
-  private HaxeCustomActionDialog(@NotNull Project project, @Nullable EditedCommand initial, boolean adding,
-                                 @NotNull String addTitleKey, @NotNull String editTitleKey,
-                                 @Nullable String hintKey, @NotNull String nameRequiredKey, @NotNull String nameTakenKey,
-                                 @NotNull Set<String> takenNames, @Nullable HaxeLaunchSection launchSection,
+  private HaxeCustomActionDialog(Project project, @Nullable EditedCommand initial, boolean adding,
+                                 String addTitleKey, String editTitleKey,
+                                 @Nullable String hintKey, String nameRequiredKey, String nameTakenKey,
+                                 Set<String> takenNames, @Nullable HaxeLaunchSection launchSection,
                                  @Nullable HaxeRunBeforeSection runBeforeSection) {
     super(project);
     this.nameRequiredKey = nameRequiredKey;
@@ -116,26 +115,23 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
    * defaults derived from the file's current target output ({@code launchOutput},
    * null when the file produces nothing launchable).
    */
-  @NotNull
-  public static HaxeCustomActionDialog forAction(@NotNull Project project,
-                                                 @NotNull HaxeBuildFile buildFile,
+  public static HaxeCustomActionDialog forAction(Project project,
+                                                 HaxeBuildFile buildFile,
                                                  @Nullable String launchOutput,
                                                  @Nullable CustomAction initial) {
     return forAction(project, buildFile, launchOutput, initial, initial == null);
   }
 
   /** A copy of a row as a NEW action: the Add title over pre-filled values. */
-  @NotNull
-  public static HaxeCustomActionDialog forDuplicate(@NotNull Project project,
-                                                    @NotNull HaxeBuildFile buildFile,
+  public static HaxeCustomActionDialog forDuplicate(Project project,
+                                                    HaxeBuildFile buildFile,
                                                     @Nullable String launchOutput,
-                                                    @NotNull CustomAction template) {
+                                                    CustomAction template) {
     return forAction(project, buildFile, launchOutput, template, true);
   }
 
-  @NotNull
-  private static HaxeCustomActionDialog forAction(@NotNull Project project,
-                                                  @NotNull HaxeBuildFile buildFile,
+  private static HaxeCustomActionDialog forAction(Project project,
+                                                  HaxeBuildFile buildFile,
                                                   @Nullable String launchOutput,
                                                   @Nullable CustomAction initial,
                                                   boolean adding) {
@@ -166,10 +162,9 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
    * loop is refused with a message ({@link #refusalMessage}) rather than
    * left out silently.
    */
-  @NotNull
-  private static List<ActionReference> runBeforeCandidates(@NotNull Project project,
-                                                           @NotNull HaxeBuildFile buildFile,
-                                                           @NotNull String editedName) {
+  private static List<ActionReference> runBeforeCandidates(Project project,
+                                                           HaxeBuildFile buildFile,
+                                                           String editedName) {
     String path = buildFile.file().getPath();
     List<ActionReference> candidates = new ArrayList<>();
     HaxeCompileCommands.availableActionNames(project, buildFile.file()).forEach(name -> candidates.add(new ActionReference(null, name)));
@@ -184,10 +179,10 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
 
   /** Why the pick cannot run before the edited action, or null when it may. */
   @Nullable
-  private static String refusalMessage(@NotNull Project project,
-                                       @NotNull HaxeBuildFile buildFile,
-                                       @NotNull String editedName,
-                                       @NotNull ActionReference candidate) {
+  private static String refusalMessage(Project project,
+                                       HaxeBuildFile buildFile,
+                                       String editedName,
+                                       ActionReference candidate) {
     String path = buildFile.file().getPath();
     RunBeforeRefusal refusal = HaxeCustomActionsStore.getInstance(project).refusal(candidate.qualifiedFor(path), path, editedName);
     if (refusal == null) return null;
@@ -198,7 +193,7 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
     };
   }
 
-  private static boolean isEdited(@NotNull ActionReference candidate, @NotNull String editedName) {
+  private static boolean isEdited(ActionReference candidate, String editedName) {
     return candidate.buildFile() == null && candidate.action().equals(editedName);
   }
 
@@ -208,8 +203,7 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
    * action per name); {@code editedName} is the edited action's current name,
    * still free to keep.
    */
-  @NotNull
-  public static Set<String> takenNames(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @Nullable String editedName) {
+  public static Set<String> takenNames(Project project, HaxeBuildFile buildFile, @Nullable String editedName) {
     Set<String> taken = new HashSet<>(HaxeBuildSystem.of(buildFile.type()).actionNames(project, buildFile));
     for (CustomAction custom : HaxeCustomActionsStore.getInstance(project).getActions(buildFile.file().getPath())) {
       if (!custom.name().equals(editedName)) taken.add(custom.name());
@@ -218,8 +212,7 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
   }
 
   /** A container's custom tool: no target placeholders, defaults to the container root, no launch; the container's other tool names are taken. */
-  @NotNull
-  public static HaxeCustomActionDialog forTool(@NotNull Project project, @NotNull String containerId, @Nullable EditedCommand initial) {
+  public static HaxeCustomActionDialog forTool(Project project, String containerId, @Nullable EditedCommand initial) {
     Set<String> takenNames = takenToolNames(project, containerId, initial == null ? null : initial.name());
     return new HaxeCustomActionDialog(project, initial, initial == null,
                                       "haxe.custom.tool.dialog.add.title", "haxe.custom.tool.dialog.edit.title",
@@ -232,8 +225,7 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
    * custom tools (the store keeps one tool per name); {@code editedName} is
    * the edited tool's current name, still free to keep.
    */
-  @NotNull
-  private static Set<String> takenToolNames(@NotNull Project project, @NotNull String containerId, @Nullable String editedName) {
+  private static Set<String> takenToolNames(Project project, String containerId, @Nullable String editedName) {
     Set<String> taken = new HashSet<>();
     VirtualFile rootDir = HaxeContainers.containerRootDir(project, containerId);
     if (rootDir != null) taken.addAll(HaxeDetectedTools.namesIn(rootDir));
@@ -243,11 +235,10 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
     return Set.copyOf(taken);
   }
 
-  @NotNull
-  private static Map<Parameter, String> launchDefaults(@NotNull Project project,
-                                                       @NotNull HaxeBuildFile buildFile,
+  private static Map<Parameter, String> launchDefaults(Project project,
+                                                       HaxeBuildFile buildFile,
                                                        @Nullable String launchOutput,
-                                                       @NotNull HaxeLaunchKind kind) {
+                                                       HaxeLaunchKind kind) {
     if (launchOutput == null) return Map.of();
     return HaxeProgramLaunches.defaultParameters(project, buildFile, kind, launchOutput);
   }
@@ -259,7 +250,7 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
   }
 
   @Override
-  protected @NotNull JComponent createCenterPanel() {
+  protected JComponent createCenterPanel() {
     panel.setPreferredSize(JBUI.size(560, -1));
     return panel;
   }
@@ -291,7 +282,6 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
     return null;
   }
 
-  @NotNull
   public CustomAction getAction() {
     EditedCommand edited = getEditedCommand();
     Launch launch = launchSection == null ? null : launchSection.launch();
@@ -300,7 +290,6 @@ public final class HaxeCustomActionDialog extends DialogWrapper {
   }
 
   /** The edited values, independent of which store they land in. */
-  @NotNull
   public EditedCommand getEditedCommand() {
     return new EditedCommand(nameField.getText().trim(), commandField.getText().trim(),
                              workDirectoryField.getText().trim());

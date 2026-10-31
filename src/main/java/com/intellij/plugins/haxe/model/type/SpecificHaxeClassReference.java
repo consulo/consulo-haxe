@@ -20,8 +20,8 @@
 package com.intellij.plugins.haxe.model.type;
 
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxeTypeDefImpl;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
@@ -32,12 +32,11 @@ import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.util.HaxeDebugUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.util.*;
 import lombok.CustomLog;
 import lombok.EqualsAndHashCode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -59,8 +58,8 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
 
   private static final RecursionGuard<PsiElement> processedElementsToStringRecursionGuard = RecursionManager.createGuard("processedElementsToStringRecursionGuard");
 
-  @NotNull private final HaxeClassReference classReference;
-  @NotNull private final ResultHolder[] specifics;
+  private final HaxeClassReference classReference;
+  private final ResultHolder[] specifics;
   @Nullable private final Object constantValue;
   @Nullable private final HaxeRange rangeConstraint;
 
@@ -77,11 +76,11 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
   public boolean isWrapper = false;
 
   public SpecificHaxeClassReference(
-    @NotNull HaxeClassReference classReference,
-    @NotNull ResultHolder[] specifics,
+    HaxeClassReference classReference,
+    ResultHolder[] specifics,
     @Nullable Object constantValue,
     @Nullable HaxeRange rangeConstraint,
-    @NotNull PsiElement context
+    PsiElement context
   ) {
     super(context);
     this.classReference = classReference;
@@ -90,19 +89,19 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
     this.rangeConstraint = rangeConstraint;
   }
 
-  public static SpecificHaxeClassReference withoutGenerics(@NotNull HaxeClassReference clazz) {
+  public static SpecificHaxeClassReference withoutGenerics(HaxeClassReference clazz) {
     return new SpecificHaxeClassReference(clazz, ResultHolder.EMPTY, null, null, clazz.elementContext);
   }
 
-  public static SpecificHaxeClassReference withoutGenerics(@NotNull HaxeClassReference clazz, Object constantValue) {
+  public static SpecificHaxeClassReference withoutGenerics(HaxeClassReference clazz, Object constantValue) {
     return new SpecificHaxeClassReference(clazz, ResultHolder.EMPTY, constantValue, null, clazz.elementContext);
   }
 
-  public static SpecificHaxeClassReference withGenerics(@NotNull HaxeClassReference clazz, ResultHolder[] specifics) {
+  public static SpecificHaxeClassReference withGenerics(HaxeClassReference clazz, ResultHolder[] specifics) {
       return new SpecificHaxeClassReference(clazz, specifics != null ?  specifics : ResultHolder.EMPTY, null, null, clazz.elementContext);
   }
 
-  public static SpecificHaxeClassReference withGenerics(@NotNull HaxeClassReference clazz, ResultHolder[] specifics, Object constantValue) {
+  public static SpecificHaxeClassReference withGenerics(HaxeClassReference clazz, ResultHolder[] specifics, Object constantValue) {
     return new SpecificHaxeClassReference(clazz,  specifics != null ?  specifics : ResultHolder.EMPTY, constantValue, null, clazz.elementContext);
   }
 
@@ -250,7 +249,7 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
 
 
   @Override
-  public void appendCacheKey(@NotNull StringBuilder out, @NotNull Set<SpecificTypeReference> walkPath) {
+  public void appendCacheKey(StringBuilder out, Set<SpecificTypeReference> walkPath) {
     if (isUnknown()) {
       out.append(UNKNOWN);
       return;
@@ -327,7 +326,6 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
     return toStringWithConstant();
   }
 
-  @NotNull
   public HaxeGenericResolver getGenericResolver() {
     HaxeGenericResolver resolver = new HaxeGenericResolver();
     HaxeClassModel model = getHaxeClassModel();
@@ -720,7 +718,6 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
                                                                 : PsiModificationTracker.MODIFICATION_COUNT);
   }
 
-  @NotNull
   private static List<HaxeClass> findNonGenericTypes(Set<SpecificHaxeClassReference> result) {
     List<HaxeClass> nonGenericClasses = new ArrayList<>();
     for (SpecificHaxeClassReference haxeClassReference : result) {
@@ -947,14 +944,12 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
   private static final RecursionGuard<ResolveRecursionGuardKey> fullyresolveRecursionGuard = RecursionManager.createGuard("fullyResolveRecursionGuard");
   private static final RecursionGuard<ResolveRecursionGuardKey> fullyresolveAndUnwrapRecursionGuard = RecursionManager.createGuard("fullyresolveAndUnwrapRecursionGuard");
 
-  @NotNull
   public SpecificTypeReference fullyResolveTypeDefAndUnwrapNullTypeReference() {
     return fullyResolveTypeDefAndUnwrapNullTypeReference(false);
   }
 
   record ResolveRecursionGuardKey(PsiElement element, boolean unwrapExprOf) {}
 
-  @NotNull
   public SpecificTypeReference fullyResolveTypeDefAndUnwrapNullTypeReference(boolean unwrapExprOf) {
     ResolveRecursionGuardKey guardKey = new ResolveRecursionGuardKey(this.context, unwrapExprOf);
     SpecificTypeReference result = HaxeEvaluationTaint.computeOrTaint(fullyresolveAndUnwrapRecursionGuard, guardKey, true, () ->
@@ -1271,8 +1266,8 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
         }
       } else if (typeHolder.getType() instanceof SpecificHaxeClassReference classReference) {
 
-        @NotNull ResultHolder[] originalSpecifics = classReference.getSpecifics();
-        @NotNull ResultHolder[]  newSpecifics = new ResultHolder[originalSpecifics.length];
+        ResultHolder[] originalSpecifics = classReference.getSpecifics();
+        ResultHolder[]  newSpecifics = new ResultHolder[originalSpecifics.length];
 
         for (int i = 0; i < originalSpecifics.length; i++) {
           ResultHolder originalSpecific = originalSpecifics[i];
@@ -1307,17 +1302,14 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
   }
 
 
-  @NotNull
   public HaxeClassReference getHaxeClassReference() {
     return classReference;
   }
 
-  @NotNull
   public ResultHolder[] getSpecifics() {
     return specifics;
   }
 
-  @NotNull
   public HaxeResolveResult asResolveResult() {
     HaxeClass clazz = getHaxeClass();
     return HaxeResolveResult.create(clazz, getGenericResolver().getSpecialization(clazz));

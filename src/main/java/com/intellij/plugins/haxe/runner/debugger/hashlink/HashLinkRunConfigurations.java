@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.openapi.module.Module;
+import consulo.process.ExecutionException;
+import consulo.module.Module;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleSettings;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
@@ -11,7 +11,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Path/executable helpers shared by the HashLink run configuration and

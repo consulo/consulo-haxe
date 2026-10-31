@@ -17,12 +17,12 @@
  */
 package com.intellij.plugins.haxe.ide.documentation.providers;
 
-import com.intellij.codeInsight.documentation.DocumentationManagerUtil;
-import com.intellij.icons.AllIcons;
-import com.intellij.lang.documentation.DocumentationProvider;
-import com.intellij.openapi.editor.DefaultLanguageHighlighterColors;
-import com.intellij.openapi.util.text.HtmlBuilder;
-import com.intellij.openapi.util.text.HtmlChunk;
+import consulo.ide.impl.idea.codeInsight.documentation.DocumentationManagerUtil;
+import consulo.application.AllIcons;
+import consulo.language.editor.documentation.DocumentationProvider;
+import consulo.codeEditor.DefaultLanguageHighlighterColors;
+import consulo.application.util.HtmlBuilder;
+import consulo.application.util.HtmlChunk;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationRenderer;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
@@ -38,11 +38,9 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.*;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.*;
 import java.util.Collection;
@@ -51,7 +49,7 @@ import java.util.function.Consumer;
 
 import static com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationSignatureUtil.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOC_COMMENT;
-import static com.intellij.util.ui.UIUtil.colorToHex;
+import static consulo.ui.ex.awt.UIUtil.colorToHex;
 
 /**
  * @author: Fedor.Korotkov
@@ -213,7 +211,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
   }
 
   @Override
-  public @Nls @Nullable String generateRenderedDoc(@NotNull PsiDocCommentBase comment) {
+  public @Nullable String generateRenderedDoc(PsiDocCommentBase comment) {
     if(comment instanceof  HaxePsiDocCommentImpl haxeDocComment) {
       HaxeDocumentationRenderer renderer = haxeDocComment.getProject().getService(HaxeDocumentationRenderer.class);
 
@@ -227,7 +225,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
   }
 
   @Override
-  public void collectDocComments(@NotNull PsiFile file, @NotNull Consumer<? super @NotNull PsiDocCommentBase> sink) {
+  public void collectDocComments(PsiFile file, Consumer<? super PsiDocCommentBase> sink) {
     if (file instanceof HaxeFile haxeFile) {
 
       Collection<HaxePsiDocCommentImpl> children = PsiTreeUtil.findChildrenOfAnyType(haxeFile, HaxePsiDocCommentImpl.class);
@@ -366,7 +364,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
                                        HaxeMethodModel methodModel) {
     StringBuilder stringBuilder = new StringBuilder();
 
-    @NotNull PsiElement[] children = methodModel.getBasePsi().getChildren();
+    PsiElement[] children = methodModel.getBasePsi().getChildren();
 
     boolean gotParameters = false;
     for (PsiElement child : children) {
@@ -375,7 +373,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
       }
       else if (child instanceof HaxeParameterList parameterList) {
         stringBuilder.append("(");
-        @NotNull List<HaxeParameter> list = parameterList.getParameterList();
+        List<HaxeParameter> list = parameterList.getParameterList();
         for (int i = 0; i < list.size(); i++) {
           HaxeParameter parameter = list.get(i);
           gotParameters = true;

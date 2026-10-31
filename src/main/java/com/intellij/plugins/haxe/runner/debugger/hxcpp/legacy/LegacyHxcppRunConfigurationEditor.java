@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.legacy;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import com.intellij.ui.RawCommandLineEditor;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.fields.IntegerField;
-import com.intellij.util.ui.FormBuilder;
-import com.intellij.util.ui.UIUtil;
+import consulo.execution.ui.awt.RawCommandLineEditor;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.IntegerField;
+import consulo.ui.util.FormBuilder;
+import consulo.ui.ex.awt.UIUtil;
 import javax.swing.JComponent;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Editor for {@link LegacyHxcppRunConfiguration}: module, the hxcpp executable
@@ -30,7 +29,7 @@ public final class LegacyHxcppRunConfigurationEditor extends SettingsEditor<Lega
   private final JBCheckBox remoteCheckBox =
     new JBCheckBox(HaxeDebuggerBundle.message("legacy.hxcpp.runner.editor.remote"));
 
-  public LegacyHxcppRunConfigurationEditor(@NotNull Project project) {
+  public LegacyHxcppRunConfigurationEditor(Project project) {
     executableField.addBrowseFolderListener(project, FileChooserDescriptorFactory.singleFile()
       .withTitle(HaxeDebuggerBundle.message("legacy.hxcpp.runner.editor.executable.chooser")));
     workingDirectoryField.addBrowseFolderListener(project, FileChooserDescriptorFactory.singleDir()
@@ -47,7 +46,7 @@ public final class LegacyHxcppRunConfigurationEditor extends SettingsEditor<Lega
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull LegacyHxcppRunConfiguration configuration) {
+  protected void resetEditorFrom(LegacyHxcppRunConfiguration configuration) {
     moduleCombo.fillModules(configuration.getProject());
     moduleCombo.setSelectedModule(configuration.getConfigurationModule().getModule());
     executableField.setText(configuration.getExecutablePath());
@@ -59,7 +58,7 @@ public final class LegacyHxcppRunConfigurationEditor extends SettingsEditor<Lega
   }
 
   @Override
-  protected void applyEditorTo(@NotNull LegacyHxcppRunConfiguration configuration) {
+  protected void applyEditorTo(LegacyHxcppRunConfiguration configuration) {
     configuration.setModule(moduleCombo.getSelectedModule());
     configuration.setExecutablePath(executableField.getText().trim());
     configuration.setProgramArguments(parametersField.getText().trim());
@@ -69,7 +68,7 @@ public final class LegacyHxcppRunConfigurationEditor extends SettingsEditor<Lega
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     JBLabel hint = new JBLabel(HaxeDebuggerBundle.message("legacy.hxcpp.runner.editor.debug.hint"));
     hint.setForeground(UIUtil.getContextHelpForeground());
     return FormBuilder.createFormBuilder()

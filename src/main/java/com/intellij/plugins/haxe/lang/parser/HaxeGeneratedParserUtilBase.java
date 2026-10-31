@@ -16,14 +16,13 @@
  */
 package com.intellij.plugins.haxe.lang.parser;
 
-import com.intellij.lang.PsiBuilder;
-import com.intellij.lang.WhitespaceSkippedCallback;
-import com.intellij.lang.parser.GeneratedParserUtilBase;
+import consulo.language.parser.PsiBuilder;
+import consulo.language.parser.WhitespaceSkippedCallback;
+import consulo.language.impl.parser.GeneratedParserUtilBase;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 
 import java.text.NumberFormat;
 import java.text.ParseException;
@@ -245,7 +244,7 @@ public class HaxeGeneratedParserUtilBase extends GeneratedParserUtilBase {
   private static final com.intellij.openapi.util.Key<Integer> MAP_INIT_EXPRESSION_COUNTER = new Key<>("HAS_INIT_EXPRESSION_COUNTER");
   private static final com.intellij.openapi.util.Key<Boolean> MAP_INIT_EXPRESSION_STATE = new Key<>("MAP_INIT_EXPRESSION_STATE");
 
-  private static @NotNull Stack<Boolean> getFlagStack(PsiBuilder builder_, Key<Stack<Boolean>> flag) {
+  private static Stack<Boolean> getFlagStack(PsiBuilder builder_, Key<Stack<Boolean>> flag) {
     Stack<Boolean> stack = builder_.getUserData(flag);
     if (stack == null) {
       stack = new Stack<>();

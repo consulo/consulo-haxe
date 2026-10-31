@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.toolwindow.tree;
 
-import com.intellij.execution.runners.ExecutionUtil;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.util.text.HtmlBuilder;
+import consulo.execution.ExecutionUtil;
+import consulo.application.AllIcons;
+import consulo.application.util.HtmlBuilder;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.haxelib.HaxelibGitSpec;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineEffect;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.*;
-import com.intellij.ui.ColoredTreeCellRenderer;
-import com.intellij.ui.SimpleTextAttributes;
+import consulo.ui.ex.awt.tree.ColoredTreeCellRenderer;
+import consulo.ui.ex.SimpleTextAttributes;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -30,7 +29,7 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
   private static final String CHOOSER_MARKER = " ▾";
 
   @Override
-  public void customizeCellRenderer(@NotNull JTree tree,
+  public void customizeCellRenderer(JTree tree,
                                     Object value,
                                     boolean selected,
                                     boolean expanded,
@@ -83,13 +82,13 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
     }
   }
 
-  private void labelRow(@NotNull Icon icon, @NotNull String label) {
+  private void labelRow(Icon icon, String label) {
     setIcon(icon);
     append(label);
   }
 
   /** The label, then its current value grayed; a {@code chooser} row makes the value a click target. */
-  private void valueRow(@NotNull Icon icon, @NotNull String label, @NotNull String value, boolean chooser) {
+  private void valueRow(Icon icon, String label, String value, boolean chooser) {
     setIcon(icon);
     append(label);
     if (chooser) {
@@ -101,19 +100,19 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
   }
 
   /** A chooser's value and its dropdown marker, both tagged so a click on either opens the chooser. */
-  private void appendChooserValue(@NotNull String value, @NotNull SimpleTextAttributes attributes) {
+  private void appendChooserValue(String value, SimpleTextAttributes attributes) {
     append("  ");
     append(value, attributes, RowValueLink.INSTANCE);
     append(CHOOSER_MARKER, SimpleTextAttributes.GRAYED_ATTRIBUTES, RowValueLink.INSTANCE);
   }
 
-  private void countRow(@NotNull Icon icon, @NotNull String label, int count) {
+  private void countRow(Icon icon, String label, int count) {
     setIcon(icon);
     append(label);
     append(" (" + count + ")", SimpleTextAttributes.GRAYED_ATTRIBUTES);
   }
 
-  private void renderBuildFile(@NotNull BuildFileRow fileRow) {
+  private void renderBuildFile(BuildFileRow fileRow) {
     setIcon(fileRow.buildFile().type().getIcon());
     String name = fileRow.buildFile().file().getName();
     if (fileRow.active()) {
@@ -132,7 +131,7 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
   }
 
   /** The name and, for an action that starts something, what it starts - like the Build & run row; the rest is in the tooltip. */
-  private void renderAction(@NotNull ActionNode action) {
+  private void renderAction(ActionNode action) {
     Icon icon = HaxeActionIcons.forAction(action.name());
     String launchTarget = action.launchTarget();
     if (launchTarget == null) {
@@ -143,7 +142,7 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
     }
   }
 
-  private void renderServer(@NotNull CompilationServerNode server) {
+  private void renderServer(CompilationServerNode server) {
     Icon icon = server.running() ? ExecutionUtil.getLiveIndicator(AllIcons.Webreferences.Server) : AllIcons.Webreferences.Server;
     valueRow(icon, HaxeBundle.message("haxe.toolwindow.node.server"), server.display(), true);
     if (server.contextFailure() != null) {
@@ -152,14 +151,14 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
     }
   }
 
-  private void renderSdk(@NotNull EnvSdkNode sdk) {
+  private void renderSdk(EnvSdkNode sdk) {
     setIcon(HaxeIcons.HAXE_LOGO);
     append(HaxeBundle.message("haxe.toolwindow.node.environment.sdk"));
     var attributes = sdk.missing() ? SimpleTextAttributes.ERROR_ATTRIBUTES : SimpleTextAttributes.GRAYED_ATTRIBUTES;
     appendChooserValue(sdk.displayName(), attributes);
   }
 
-  private void renderDefine(@NotNull String name, @Nullable String value) {
+  private void renderDefine(String name, @Nullable String value) {
     setIcon(AllIcons.Nodes.Property);
     append(name);
     if (value != null && !value.isEmpty()) {
@@ -167,7 +166,7 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
     }
   }
 
-  private void renderIdeDefine(@NotNull IdeDefineNode define) {
+  private void renderIdeDefine(IdeDefineNode define) {
     if (define.effect() == DefineEffect.REMOVE) {
       setIcon(AllIcons.Nodes.Property);
       append(define.name(), STRIKEOUT_ATTRIBUTES);
@@ -181,7 +180,7 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
   }
 
   /** A custom target the build's own target beats is struck through, with the target that wins. */
-  private void renderCustomTarget(@NotNull IdeCustomTargetNode customTarget) {
+  private void renderCustomTarget(IdeCustomTargetNode customTarget) {
     String label = customTarget.label();
     if (customTarget.customTarget() == null) {
       valueRow(AllIcons.Nodes.Property, label, HaxeBundle.message("haxe.toolwindow.node.target.unspecified"), true);
@@ -199,7 +198,7 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
     appendChooserValue(buildWins, SimpleTextAttributes.GRAYED_ATTRIBUTES);
   }
 
-  private void renderLibrary(@NotNull LibraryNode library) {
+  private void renderLibrary(LibraryNode library) {
     setIcon(AllIcons.Nodes.PpLib);
     var attributes = library.installed() ? SimpleTextAttributes.REGULAR_ATTRIBUTES : SimpleTextAttributes.ERROR_ATTRIBUTES;
     append(library.name(), attributes);
@@ -249,16 +248,14 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
     };
   }
 
-  @NotNull
-  private static String programTooltip(@NotNull ProgramNode program) {
+  private static String programTooltip(ProgramNode program) {
     boolean builds = program.kind().compilesBeforeLaunch();
     String key = builds ? "haxe.toolwindow.tooltip.program" : "haxe.toolwindow.tooltip.program.run";
     return HaxeBundle.message(key, program.kind().displayName());
   }
 
   /** The command, then what runs first and what the action starts, one per line. */
-  @NotNull
-  private static String actionTooltip(@NotNull ActionNode action) {
+  private static String actionTooltip(ActionNode action) {
     HtmlBuilder tooltip = new HtmlBuilder().append(action.presentableCommand());
     if (!action.runBefore().isEmpty()) {
       String runsFirst = HaxeBundle.message("haxe.toolwindow.tooltip.action.runs.first", String.join(", ", action.runBefore()));
@@ -271,8 +268,7 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
     return tooltip.wrapWithHtmlBody().toString();
   }
 
-  @NotNull
-  private static String serverTooltip(@NotNull CompilationServerNode server) {
+  private static String serverTooltip(CompilationServerNode server) {
     if (server.contextFailure() != null) {
       return HaxeBundle.message("haxe.toolwindow.tooltip.server.context.failing", server.contextFailure());
     }
@@ -282,21 +278,19 @@ public final class HaxeToolWindowTreeRenderer extends ColoredTreeCellRenderer {
 
   /** A git-pinned library shows only {@code git#ref} in the row; the tooltip carries the repository url. */
   @Nullable
-  private static String libraryTooltip(@NotNull LibraryNode library) {
+  private static String libraryTooltip(LibraryNode library) {
     HaxelibGitSpec gitSpec = HaxelibGitSpec.parse(library.version());
     if (gitSpec != null) return HaxeBundle.message("haxe.toolwindow.tooltip.library.git", gitSpec.url());
     return library.transitive() ? HaxeBundle.message("haxe.toolwindow.tooltip.library.transitive", library.requiredBy()) : null;
   }
 
-  @NotNull
-  private static String customTargetTooltip(@NotNull IdeCustomTargetNode customTarget) {
+  private static String customTargetTooltip(IdeCustomTargetNode customTarget) {
     boolean beaten = customTarget.customTarget() != null && customTarget.buildTarget() != null;
     return HaxeBundle.message(beaten ? "haxe.toolwindow.tooltip.ide.custom.target.build.wins"
                                      : "haxe.ide.overrides.dialog.custom.target.tooltip");
   }
 
-  @NotNull
-  private static Icon groupIcon(@NotNull GroupKind kind) {
+  private static Icon groupIcon(GroupKind kind) {
     return kind == GroupKind.LIBRARIES ? AllIcons.Nodes.PpLibFolder : AllIcons.Nodes.Folder;
   }
 }

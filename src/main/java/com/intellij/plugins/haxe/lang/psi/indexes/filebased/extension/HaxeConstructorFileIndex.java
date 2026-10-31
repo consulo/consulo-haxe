@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
@@ -11,13 +11,12 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeConstruc
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeModuleModel;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.Processor;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.application.util.function.Processor;
 import com.intellij.util.indexing.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -33,7 +32,7 @@ public class HaxeConstructorFileIndex extends HaxeComponentBaseIndex {
 
 
     @Override
-    public @NotNull ID<String, HaxeComponentIndexData> getName() {
+    public ID<String, HaxeComponentIndexData> getName() {
         return INDEX;
     }
 
@@ -43,12 +42,12 @@ public class HaxeConstructorFileIndex extends HaxeComponentBaseIndex {
     }
 
     @Override
-    public @NotNull DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
+    public DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
         return new HaxeConstructorNameIndexer();
     }
 
 
-    public static Collection<HaxeComponentIndexData> getAllValues(@NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static Collection<HaxeComponentIndexData> getAllValues(Project project, @Nullable GlobalSearchScope scope) {
         FileBasedIndex instance = FileBasedIndex.getInstance();
         return instance.getAllKeys(INDEX, project).stream()
                 .flatMap(key -> instance.getValues(INDEX, key, scope).stream())
@@ -56,7 +55,7 @@ public class HaxeConstructorFileIndex extends HaxeComponentBaseIndex {
     }
 
 
-    public static Collection<HaxeMethod> getConstructors(@NotNull Project project, GlobalSearchScope searchScope) {
+    public static Collection<HaxeMethod> getConstructors(Project project, GlobalSearchScope searchScope) {
         List<HaxeMethod> elements = new ArrayList<>();
 
         Collection<String> allKeys = FileBasedIndex.getInstance().getAllKeys(INDEX, project);

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.lang.Commenter;
+import consulo.language.Commenter;
 /**
  * @author: Fedor.Korotkov
  */

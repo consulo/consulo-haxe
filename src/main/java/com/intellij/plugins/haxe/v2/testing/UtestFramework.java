@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.IndexNotReadyException;
+import consulo.project.DumbService;
+import consulo.application.dumb.IndexNotReadyException;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +25,7 @@ public final class UtestFramework implements HaxeTestFramework {
   private static final List<String> TEST_METHOD_PREFIXES = List.of("test", "spec");
 
   @Override
-  public boolean isTestClass(@NotNull HaxeClass haxeClass) {
+  public boolean isTestClass(HaxeClass haxeClass) {
     if (DumbService.isDumb(haxeClass.getProject())) return false;
     try {
       HaxeClassModel model = haxeClass.getModel();
@@ -39,7 +38,7 @@ public final class UtestFramework implements HaxeTestFramework {
   }
 
   @Override
-  public boolean isTestMethod(@NotNull HaxeMethod method) {
+  public boolean isTestMethod(HaxeMethod method) {
     if (!hasTestMethodPrefix(method.getName())) return false;
     if (DumbService.isDumb(method.getProject())) return false;
     try {
@@ -56,7 +55,7 @@ public final class UtestFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull String libraryName() {
+  public String libraryName() {
     return "utest";
   }
 
@@ -80,7 +79,7 @@ public final class UtestFramework implements HaxeTestFramework {
    * enhancement the toggle controls.
    */
   @Override
-  public @NotNull List<String> reportingArgs(@Nullable String suiteName,
+  public List<String> reportingArgs(@Nullable String suiteName,
                                              @Nullable String reporterClasspath,
                                              boolean liveReporting) {
     List<String> arguments = new ArrayList<>(List.of("-D", "teamcity"));
@@ -96,7 +95,7 @@ public final class UtestFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> filterArgs(@Nullable String pattern) {
+  public List<String> filterArgs(@Nullable String pattern) {
     return pattern == null ? List.of() : List.of("-D", "UTEST_PATTERN=" + pattern);
   }
 
@@ -107,14 +106,14 @@ public final class UtestFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> singleRunFilterArgs(@NotNull String methodName) {
+  public List<String> singleRunFilterArgs(String methodName) {
     // the runner matches the pattern against "ClassName.methodName" - the
     // dot-prefixed end anchor selects exactly the method within the
     // template's single suite
     return filterArgs("\\." + methodName + "$");
   }
 
-  private static boolean hasTestMethodPrefix(@NotNull String name) {
+  private static boolean hasTestMethodPrefix(String name) {
     return TEST_METHOD_PREFIXES.stream().anyMatch(name::startsWith);
   }
 }

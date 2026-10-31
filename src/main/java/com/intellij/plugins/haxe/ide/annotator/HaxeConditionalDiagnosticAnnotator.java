@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.ide.annotator;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.AnnotationSession;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.colors.CodeInsightColors;
-import com.intellij.openapi.project.DumbAware;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.AnnotationSession;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.codeEditor.CodeInsightColors;
+import consulo.application.dumb.DumbAware;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,7 +36,7 @@ public class HaxeConditionalDiagnosticAnnotator implements Annotator, DumbAware 
   private static final String NO_ERROR = "";
 
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (!(element instanceof PsiComment comment)) return;
     if (comment.getTokenType() != HaxeTokenTypeSets.PPEXPRESSION) return;
     if (AnnotatorUtil.isStaticAnalysisSuppressed(comment)) return;
@@ -61,8 +60,7 @@ public class HaxeConditionalDiagnosticAnnotator implements Annotator, DumbAware 
   }
 
   /** The run's diagnostic ({@link #NO_ERROR} when clean), computed at most once per session. */
-  @NotNull
-  private static String runVerdict(@NotNull PsiElement runHead, @NotNull Map<String, String> definitions, @NotNull AnnotationHolder holder) {
+  private static String runVerdict(PsiElement runHead, Map<String, String> definitions, AnnotationHolder holder) {
     AnnotationSession session = holder.getCurrentAnnotationSession();
     Map<PsiElement, String> verdicts = session.getUserData(RUN_VERDICTS);
     if (verdicts == null) {
@@ -73,8 +71,7 @@ public class HaxeConditionalDiagnosticAnnotator implements Annotator, DumbAware 
     return verdicts.computeIfAbsent(runHead, head -> computeVerdict(head, definitions));
   }
 
-  @NotNull
-  private static String computeVerdict(@NotNull PsiElement runHead, @NotNull Map<String, String> definitions) {
+  private static String computeVerdict(PsiElement runHead, Map<String, String> definitions) {
     PsiElement directive = HaxeConditionalRuns.directiveOf(runHead);
     if (directive == null) return NO_ERROR;
     if (!HaxeConditionalRuns.wouldBeEvaluated(directive, definitions)) return NO_ERROR;

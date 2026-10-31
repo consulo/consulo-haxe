@@ -1,20 +1,19 @@
 package com.intellij.plugins.haxe.v2.buildtools.classpaths;
 
-import com.intellij.codeInsight.daemon.DaemonCodeAnalyzer;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.application.WriteAction;
+import consulo.language.editor.DaemonCodeAnalyzer;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.ReadAction;
+import consulo.application.WriteAction;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.project.RootsChangeRescanningInfo;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.roots.ex.ProjectRootManagerEx;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.content.ProjectFileIndex;
+import consulo.module.content.internal.ProjectRootManagerEx;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.classpaths.HaxeExternalClasspaths.ExternalClasspath;
-import com.intellij.psi.PsiManager;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,43 +34,38 @@ public final class HaxeExternalClasspathStore {
   private final Project project;
   private volatile Map<String, List<ExternalClasspath>> byModuleName = Map.of();
 
-  public HaxeExternalClasspathStore(@NotNull Project project) {
+  public HaxeExternalClasspathStore(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeExternalClasspathStore getInstance(@NotNull Project project) {
+  public static HaxeExternalClasspathStore getInstance(Project project) {
     return project.getService(HaxeExternalClasspathStore.class);
   }
 
   /** Replaces every module's external classpaths; a change refreshes the roots, the scopes and the highlighting. */
-  public void replaceAll(@NotNull Map<String, List<ExternalClasspath>> classpathsByModuleName) {
+  public void replaceAll(Map<String, List<ExternalClasspath>> classpathsByModuleName) {
     if (classpathsByModuleName.equals(byModuleName)) return;
     byModuleName = Map.copyOf(classpathsByModuleName);
     refreshLater();
   }
 
   /** The module's external classpath folders. */
-  @NotNull
-  public List<VirtualFile> directoriesOf(@NotNull String moduleName) {
+  public List<VirtualFile> directoriesOf(String moduleName) {
     return validDirectories(byModuleName.getOrDefault(moduleName, List.of()).stream());
   }
 
   /** Every module's external classpath folders, each once. */
-  @NotNull
   public List<VirtualFile> allDirectories() {
     return validDirectories(allClasspaths());
   }
 
   /** The external classpath folders no module's content holds. */
-  @NotNull
   public List<VirtualFile> outsideModuleDirectories() {
     return validDirectories(allClasspaths().filter(ExternalClasspath::outsideModules));
   }
 
   /** The modules whose external classpaths hold the file. */
-  @NotNull
-  public List<String> modulesReaching(@NotNull VirtualFile file) {
+  public List<String> modulesReaching(VirtualFile file) {
     List<String> moduleNames = new ArrayList<>();
     for (Map.Entry<String, List<ExternalClasspath>> entry : byModuleName.entrySet()) {
       boolean reaches = entry.getValue().stream().anyMatch(classpath -> VfsUtilCore.isAncestor(classpath.directory(), file, false));
@@ -82,15 +76,13 @@ public final class HaxeExternalClasspathStore {
     return moduleNames;
   }
 
-  @NotNull
   private Stream<ExternalClasspath> allClasspaths() {
     return byModuleName.values()
       .stream()
       .flatMap(List::stream);
   }
 
-  @NotNull
-  private static List<VirtualFile> validDirectories(@NotNull Stream<ExternalClasspath> classpaths) {
+  private static List<VirtualFile> validDirectories(Stream<ExternalClasspath> classpaths) {
     return classpaths
       .map(ExternalClasspath::directory)
       .filter(VirtualFile::isValid)

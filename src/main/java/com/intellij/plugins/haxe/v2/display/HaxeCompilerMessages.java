@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.xml.util.XmlStringUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.util.lang.StringUtil;
+import consulo.util.lang.xml.XmlStringUtil;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -22,14 +21,12 @@ final class HaxeCompilerMessages {
   }
 
   /** The message with its code spans in single quotes. */
-  @NotNull
-  static String plainText(@NotNull String message) {
+  static String plainText(String message) {
     return CODE_SPAN.matcher(message).replaceAll("'${code}'");
   }
 
   /** The message as tooltip HTML, its code spans as {@code <code>}. */
-  @NotNull
-  static String html(@NotNull String message) {
+  static String html(String message) {
     StringBuilder html = new StringBuilder();
     Matcher span = CODE_SPAN.matcher(message);
     int copied = 0;

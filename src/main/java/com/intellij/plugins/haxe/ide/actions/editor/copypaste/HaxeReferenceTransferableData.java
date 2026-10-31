@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.ide.actions.editor.copypaste;
 
-import com.intellij.codeInsight.editorActions.TextBlockTransferableData;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ide.impl.idea.codeInsight.editorActions.TextBlockTransferableData;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.datatransfer.DataFlavor;
 import java.io.Serializable;
@@ -11,7 +10,7 @@ import java.io.Serializable;
 public class HaxeReferenceTransferableData  implements TextBlockTransferableData, Cloneable, Serializable {
     private final HaxeReferenceData[] myReferenceDatas;
 
-    public HaxeReferenceTransferableData(HaxeReferenceData @NotNull [] referenceDatas) {
+    public HaxeReferenceTransferableData(HaxeReferenceData [] referenceDatas) {
         myReferenceDatas = referenceDatas;
     }
 
@@ -26,7 +25,7 @@ public class HaxeReferenceTransferableData  implements TextBlockTransferableData
     }
 
     @Override
-    public int getOffsets(int @NotNull [] offsets, int index) {
+    public int getOffsets(int [] offsets, int index) {
         for (HaxeReferenceData data : myReferenceDatas) {
             offsets[index++] = data.startOffset;
             offsets[index++] = data.endOffset;
@@ -35,7 +34,7 @@ public class HaxeReferenceTransferableData  implements TextBlockTransferableData
     }
 
     @Override
-    public int setOffsets(int @NotNull [] offsets, int index) {
+    public int setOffsets(int [] offsets, int index) {
         for (HaxeReferenceData data : myReferenceDatas) {
             data.startOffset = offsets[index++];
             data.endOffset = offsets[index++];
@@ -52,7 +51,7 @@ public class HaxeReferenceTransferableData  implements TextBlockTransferableData
         return new HaxeReferenceTransferableData(newReferenceData);
     }
 
-    public HaxeReferenceData @NotNull [] getData() {
+    public HaxeReferenceData [] getData() {
         return myReferenceDatas;
     }
 }

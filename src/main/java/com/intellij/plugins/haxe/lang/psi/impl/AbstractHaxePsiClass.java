@@ -20,11 +20,11 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Condition;
-import com.intellij.openapi.util.Pair;
+import consulo.project.Project;
+import consulo.util.lang.function.Condition;
+import consulo.util.lang.Pair;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -47,17 +47,15 @@ import com.intellij.psi.impl.source.tree.ChildRole;
 import com.intellij.psi.impl.source.tree.java.PsiTypeParameterListImpl;
 import com.intellij.psi.javadoc.PsiDocComment;
 import com.intellij.psi.stubs.StubBuildCachedValuesManager;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.language.ast.IElementType;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import consulo.util.collection.ContainerUtil;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
@@ -74,11 +72,11 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     log.setLevel(LogLevel.DEBUG);
   }
 
-  public AbstractHaxePsiClass(@NotNull ASTNode node) {
+  public AbstractHaxePsiClass(ASTNode node) {
     super(node);
   }
 
-  public AbstractHaxePsiClass(@NotNull HaxeClassStub stub, @NotNull IElementType nodeType) {
+  public AbstractHaxePsiClass(HaxeClassStub stub, IElementType nodeType) {
     super(stub, nodeType);
   }
 
@@ -145,7 +143,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   private final AtomicReference<HaxeClassModel> _model = new AtomicReference<>();
 
 
-  @NotNull
   public HaxeClassModel getModel() {
     HaxeClassModel model = _model.get();
     if (model != null && model.isValid()) {
@@ -159,7 +156,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     }
 
   }
-  @NotNull
   private HaxeClassModel createModel() {
         // note HaxeGenericConstraintPartImpl implements anonymous interface so it must be first
         // this is a temp workaround until the class hierarchy and abstractClass can be replaced with more flexible interfaces
@@ -190,7 +186,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   // check if class is declared inside haxe module `MyClass.MySupportType`
-  private boolean isAncillaryClass(@NotNull String packageName, @NotNull String name, @NotNull String fileName) {
+  private boolean isAncillaryClass(String packageName, String name, String fileName) {
     // if file name matches type name
     if (fileName.equals(name)) {
       return false;
@@ -240,13 +236,11 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
 
-  @NotNull
   @Override
   public List<HaxeType> getHaxeExtendsList() {
     return HaxeResolveUtil.findExtendsList(PsiTreeUtil.getStubChildOfType(this, HaxeInheritList.class));
   }
 
-  @NotNull
   @Override
   public List<HaxeType> getHaxeImplementsList() {
     return HaxeResolveUtil.getImplementsList(PsiTreeUtil.getStubChildOfType(this, HaxeInheritList.class));
@@ -257,12 +251,11 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  public PsiElement add(@NotNull PsiElement element) throws IncorrectOperationException {
+  public PsiElement add(PsiElement element) throws IncorrectOperationException {
     return super.add(element);
   }
 
-  @NotNull
-  private static List<HaxeMethod> getHaxeMethodsSelfCached(@NotNull HaxeClass haxeClass) {
+  private static List<HaxeMethod> getHaxeMethodsSelfCached(HaxeClass haxeClass) {
     return CachedValuesManager.getCachedValue(haxeClass, () -> {
       final List<HaxeNamedComponent> classMembers = HaxeNamedSubComponentUtil.getNamedSubComponentsFromClassType(haxeClass);
       final List<HaxeNamedComponent> methods = HaxeNamedSubComponentUtil.filterNamedComponentsByType(classMembers, HaxeComponentType.METHOD);
@@ -274,14 +267,12 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     });
   }
 
-  @NotNull
   @Override
   public List<HaxeMethod> getHaxeMethodsSelf(@Nullable HaxeGenericResolver resolver) {
     return getHaxeMethodsSelfCached(this);
   }
 
-  @NotNull
-  private static List<HaxeNamedComponent> getHaxeFieldsSelfCached(@NotNull HaxeClass haxeClass) {
+  private static List<HaxeNamedComponent> getHaxeFieldsSelfCached(HaxeClass haxeClass) {
     return CachedValuesManager.getCachedValue(haxeClass, () -> {
       final List<HaxeNamedComponent> result = HaxeNamedSubComponentUtil.getNamedSubComponents(haxeClass, false);
       List<HaxeNamedComponent> components = HaxeNamedSubComponentUtil.filterNamedComponentsByType(result, HaxeComponentType.FIELD);
@@ -289,13 +280,11 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     });
   }
 
-  @NotNull
   @Override
   public List<HaxeNamedComponent> getHaxeFieldsSelf(@Nullable HaxeGenericResolver resolver) {
     return getHaxeFieldsSelfCached(this);
   }
 
-  @NotNull
   @Override
   public List<HaxeFieldDeclaration> getFieldSelf(@Nullable HaxeGenericResolver resolver) {
     return HaxeResolveUtil.getClassVarDeclarations(this);
@@ -303,7 +292,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
   @Nullable
   @Override
-  public HaxeNamedComponent findHaxeFieldByName(@NotNull final String name, @Nullable HaxeGenericResolver resolver) {
+  public HaxeNamedComponent findHaxeFieldByName(final String name, @Nullable HaxeGenericResolver resolver) {
     List<HaxeNamedComponent> all = getHaxeFieldAll(HaxeComponentType.INTERFACE);
     return ContainerUtil.find(all, component -> name.equals(component.getName()));
   }
@@ -311,7 +300,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
 
   @Override
-  public List<HaxeNamedComponent> findHaxeMethodByName(@NotNull final String name, @Nullable HaxeGenericResolver resolver) {
+  public List<HaxeNamedComponent> findHaxeMethodByName(final String name, @Nullable HaxeGenericResolver resolver) {
     List<HaxeMethod> all = getHaxeMethodsAll(HaxeComponentType.INTERFACE);
     return ContainerUtil.findAll(all, component -> name.equals(component.getName()));
   }
@@ -319,7 +308,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
   /** Optimized path to replace findHaxeMethod and findHaxeField when used together. */
   @Override
-  public List<HaxeNamedComponent> findHaxeMemberByName(@NotNull final String name, @Nullable HaxeGenericResolver resolver) {
+  public List<HaxeNamedComponent> findHaxeMemberByName(final String name, @Nullable HaxeGenericResolver resolver) {
     List<HaxeNamedComponent> namedSubComponents = HaxeNamedSubComponentUtil.getAllNamedSubComponentsInType(this, resolver);
     return ContainerUtil.findAll(namedSubComponents, component -> {
       HaxeComponentType type = component.getComponentType();
@@ -432,7 +421,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiClass[] getSupers() {
     // Extends and Implements in one list
     return PsiClassImplUtil.getSupers(this);
@@ -444,7 +432,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiClassType[] getSuperTypes() {
     return PsiClassImplUtil.getSuperTypes(this);
   }
@@ -483,7 +470,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiClassType[] getExtendsListTypes() {
     final HaxeInheritList extendsList = this.getExtendsList();
     if (extendsList != null) {
@@ -509,7 +495,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiClassType[] getImplementsListTypes() {
     final HaxeInheritList implementsList = this.getImplementsList();
     if (implementsList != null) {
@@ -520,7 +505,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
 
 
-  @NotNull
   private PsiClassType getReferencedClassType(HaxeReferenceExpression referenceExpression) {
     PsiElementFactory factory = JavaPsiFacade.getInstance(getProject()).getElementFactory();
     return factory.createType(referenceExpression);
@@ -531,7 +515,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  public boolean isInheritor(@NotNull PsiClass baseClass, boolean checkDeep) {
+  public boolean isInheritor(PsiClass baseClass, boolean checkDeep) {
     return InheritanceImplUtil.isInheritor(this, baseClass, checkDeep);
   }
 
@@ -541,7 +525,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiClassInitializer[] getInitializers() {
     // XXX: This may be needed during implementation of refactoring feature
     // Needs change in BNF to detect initializer patterns, load them as accessible constructs in a class object
@@ -550,7 +533,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public HaxePsiField[] getFields() {
     List<HaxeNamedComponent> haxeFields = getHaxeFieldsSelf(null);
     HaxePsiField[] psiFields = new HaxePsiField[haxeFields.size()];
@@ -559,18 +541,16 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
 
   @Override
-  @NotNull
   public PsiField[] getAllFields() {
       return PsiClassImplUtil.getAllFields(this);
   }
 
   @Override
   @Nullable
-  public PsiField findFieldByName(@NonNls String name, boolean checkBases) {
+  public PsiField findFieldByName(String name, boolean checkBases) {
     return PsiClassImplUtil.findFieldByName(this, name, checkBases);
   }
 
-  @NotNull
   private static PsiMethod[] getMethodsCached(HaxeClass haxeClass) {
     return CachedValuesManager.getCachedValue(haxeClass, () -> {
       final List<HaxeNamedComponent> allTypes = HaxeNamedSubComponentUtil.getNamedSubComponentsFromClassType(haxeClass);
@@ -580,18 +560,15 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     });
   }
   @Override
-  @NotNull
   public PsiMethod[] getMethods() {
     return getMethodsCached(this);
   }
 
   @Override
-  @NotNull
   public PsiMethod[] getAllMethods() {
     return PsiClassImplUtil.getAllMethods(this);
   }
 
-  @NotNull
   public List<HaxeMethod> getHaxeMethodsAll(HaxeComponentType... excludeTypesFilter) {
     List<HaxeNamedComponent> methods = getAllHaxeNamedComponents(HaxeComponentType.METHOD, excludeTypesFilter);
     final List<HaxeMethod> result = new ArrayList<>();
@@ -601,7 +578,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
     return result;
   }
-  @NotNull
   public List<HaxeMethod> getHaxeMethodsAncestor(boolean unique) {
     List<HaxeNamedComponent> methods = getAncestorHaxeNamedComponents(HaxeComponentType.METHOD, unique);
     final List<HaxeMethod> result = new ArrayList<>();
@@ -610,7 +586,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     }
     return result;
   }
-  @NotNull
   public List<HaxePsiField> getHaxeFieldsAncestor(boolean unique) {
     List<HaxeNamedComponent> fields = getAncestorHaxeNamedComponents(HaxeComponentType.FIELD, unique);
     final List<HaxePsiField> result = new ArrayList<>();
@@ -620,19 +595,16 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     return result;
   }
 
-  @NotNull
   public List<HaxeNamedComponent> getHaxeFieldAll(HaxeComponentType... excludeTypesFilter) {
     List<HaxeNamedComponent> fields = getAllHaxeNamedComponents(HaxeComponentType.FIELD, excludeTypesFilter);
       return new ArrayList<>(fields);
   }
 
-  @NotNull
   public List<HaxeNamedComponent>getAllHaxeNamedComponents(HaxeComponentType componentType, HaxeComponentType... excludeTypesFilter) {
     final List<HaxeNamedComponent> allNamedComponents = HaxeNamedSubComponentUtil.getAllNamedSubComponentsFromClassType(this, excludeTypesFilter);
     return HaxeNamedSubComponentUtil.filterNamedComponentsByType(allNamedComponents, componentType);
   }
 
-  @NotNull
   public List<HaxeNamedComponent>getAncestorHaxeNamedComponents(HaxeComponentType componentType, boolean unique) {
     List<HaxeClass> supers = new ArrayList<>();
     for (PsiClass superType : this.getSupers()) {
@@ -649,7 +621,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
 
   @Override
-  @NotNull
   public PsiMethod[] getConstructors() {
     return PsiClassImplUtil.findMethodsByName(this, HaxeTokenTypes.ONEW.toString(), false);
   }
@@ -661,27 +632,23 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
-  public PsiMethod[] findMethodsByName(@NonNls String name, boolean checkBases) {
+  public PsiMethod[] findMethodsByName(String name, boolean checkBases) {
     if ("main".equals(name)) { checkBases = false; }
     return PsiClassImplUtil.findMethodsByName(this, name, checkBases);
   }
 
   @Override
-  @NotNull
   public PsiMethod[] findMethodsBySignature(PsiMethod patternMethod, boolean checkBases) {
     return PsiClassImplUtil.findMethodsBySignature(this, patternMethod, checkBases);
   }
 
   @Override
-  @NotNull
   public List<Pair<PsiMethod, PsiSubstitutor>> getAllMethodsAndTheirSubstitutors() {
     return PsiClassImplUtil.getAllWithSubstitutorsByMap(this, PsiClassImplUtil.MemberType.METHOD);
   }
 
   @Override
-  @NotNull
-  public List<Pair<PsiMethod, PsiSubstitutor>> findMethodsAndTheirSubstitutorsByName(@NonNls String name, boolean checkBases) {
+  public List<Pair<PsiMethod, PsiSubstitutor>> findMethodsAndTheirSubstitutorsByName(String name, boolean checkBases) {
     return PsiClassImplUtil.findMethodsAndTheirSubstitutorsByName(this, name, checkBases);
   }
 
@@ -697,7 +664,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiTypeParameter[] getTypeParameters() {
     return PsiImplUtil.getTypeParameters(this);
   }
@@ -776,7 +742,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     return !isPrivate();
   }
 
-  @NotNull
   @Override
   public HaxeModifierList getModifierList() {
     // try with stubs first
@@ -820,7 +785,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant String name) {
     return this.getModifierList().hasModifierProperty(name);
   }
 
@@ -832,7 +797,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiElement getNavigationElement() {
     return this;
   }
@@ -847,7 +811,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public Collection<HierarchicalMethodSignature> getVisibleSignatures() {
     return PsiSuperMethodImplUtil.getVisibleSignatures(this);
   }
@@ -868,25 +831,22 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  @NotNull
   public PsiClass[] getInnerClasses() {
     return PsiClass.EMPTY_ARRAY;
   }
 
   @Override
-  @NotNull
   public PsiClass[] getAllInnerClasses() {
     return PsiClass.EMPTY_ARRAY;
   }
 
   @Override
   @Nullable
-  public PsiClass findInnerClassByName(@NonNls String name, boolean checkBases) {
+  public PsiClass findInnerClassByName(String name, boolean checkBases) {
     return null;
   }
 
 
-  @NotNull
   public static AbstractHaxePsiClass createEmptyFacade(Project project) {
     return new AbstractHaxePsiClass(new HaxeDummyASTNode("EMPTY_FACADE", project)) {
       @Nullable
@@ -901,7 +861,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
         return null;
       }
 
-      @NotNull
       @Override
       public Project getProject() {
         return ((HaxeDummyASTNode)getNode()).getProject();

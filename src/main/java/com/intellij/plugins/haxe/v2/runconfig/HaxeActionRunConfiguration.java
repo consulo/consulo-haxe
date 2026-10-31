@@ -1,33 +1,32 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.CommandLineState;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.LocatableConfigurationBase;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.configurations.SearchScopeProvidingRunProfile;
-import com.intellij.execution.process.KillableColoredProcessHandler;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessTerminatedListener;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.CommandLineState;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.LocatableConfigurationBase;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.configuration.SearchScopeProvidingRunProfile;
+import consulo.ide.impl.idea.execution.process.KillableColoredProcessHandler;
+import consulo.process.ProcessHandler;
+import consulo.execution.process.ProcessTerminatedListener;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.*;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.psi.scope.GlobalSearchScope;
 import com.intellij.util.PathUtil;
-import com.intellij.util.io.BaseOutputReader;
+import consulo.process.io.BaseOutputReader;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -49,7 +48,7 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
   private String actionName = "";
   private String extraArguments = "";
 
-  public HaxeActionRunConfiguration(@NotNull Project project, @NotNull ConfigurationFactory factory, @Nullable String name) {
+  public HaxeActionRunConfiguration(Project project, ConfigurationFactory factory, @Nullable String name) {
     super(project, factory, name);
   }
 
@@ -78,13 +77,13 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new HaxeActionRunConfigurationEditor(getProject());
   }
 
   /** Console links resolve inside the action's build (its work directory and classpaths) before the project at large. */
   @Override
-  public @NotNull GlobalSearchScope getSearchScope() {
+  public GlobalSearchScope getSearchScope() {
     if (StringUtil.isEmptyOrSpaces(buildFilePath)) return GlobalSearchScope.allScope(getProject());
     return HaxeLaunchScopes.forBuildFile(getProject(), buildFilePath);
   }
@@ -113,12 +112,12 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
   }
 
   @Override
-  public @Nullable RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment environment)
+  public @Nullable RunProfileState getState(Executor executor, ExecutionEnvironment environment)
     throws ExecutionException {
     HaxeProjectTrust.requireTrustForRun(getProject());
     return new CommandLineState(environment) {
       @Override
-      protected @NotNull ProcessHandler startProcess() throws ExecutionException {
+      protected ProcessHandler startProcess() throws ExecutionException {
         HaxeUnsavedDocuments.saveAll();
         HaxeCompileCommands.Resolved resolved = resolve();
         if (resolved == null) {
@@ -140,9 +139,8 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
    * this one unless it is chain-only, each announced in the console; the first
    * failure ends the chain.
    */
-  @NotNull
-  private ProcessHandler processHandler(@NotNull List<HaxeCompileCommands.NamedAction> before,
-                                        @NotNull HaxeCompileCommands.Resolved resolved) throws ExecutionException {
+  private ProcessHandler processHandler(List<HaxeCompileCommands.NamedAction> before,
+                                        HaxeCompileCommands.Resolved resolved) throws ExecutionException {
     if (before.isEmpty() && resolved.chainOnly()) {
       throw new ExecutionException(HaxeBundle.message("haxe.action.config.nothing.to.run", actionName));
     }
@@ -155,14 +153,12 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
     return new HaxeChainedProcessHandler(steps);
   }
 
-  @NotNull
-  private HaxeChainedProcessHandler.Step step(@NotNull String name, @NotNull HaxeCompileCommands.Resolved resolved) {
+  private HaxeChainedProcessHandler.Step step(String name, HaxeCompileCommands.Resolved resolved) {
     String header = HaxeBundle.message("haxe.action.chain.step", name, resolved.presentable());
     return new HaxeChainedProcessHandler.Step(header, () -> processHandlerFor(resolved));
   }
 
-  @NotNull
-  private ProcessHandler processHandlerFor(@NotNull HaxeCompileCommands.Resolved resolved) throws ExecutionException {
+  private ProcessHandler processHandlerFor(HaxeCompileCommands.Resolved resolved) throws ExecutionException {
     List<String> command =
       HaxeCompileCommands.connectIfEnabled(getProject(), resolved.containerId(), resolved.connectEligible(), resolved.command());
     GeneralCommandLine commandLine =
@@ -171,7 +167,7 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
       // a run action wraps the app - long-running, sparse output; the default reader
       // busy-polls it (a pty needs its own blocking reader)
       @Override
-      protected @NotNull BaseOutputReader.Options readerOptions() {
+      protected BaseOutputReader.Options readerOptions() {
         return hasPty() ? super.readerOptions() : BaseOutputReader.Options.forMostlySilentProcess();
       }
     };
@@ -183,18 +179,16 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
     return HaxeReadActions.compute(() -> HaxeCompileCommands.resolveAction(getProject(), buildFilePath, actionName, extraArguments));
   }
 
-  @NotNull
   private HaxeCompileCommands.RunBefore resolveRunBefore() {
     return HaxeReadActions.compute(() -> HaxeCompileCommands.resolveRunBefore(getProject(), buildFilePath, actionName));
   }
 
-  @NotNull
   private String unresolvableMessage() {
     return HaxeBundle.message("haxe.action.config.unresolvable", actionName, PathUtil.getFileName(buildFilePath));
   }
 
   @Override
-  public void readExternal(@NotNull Element element) {
+  public void readExternal(Element element) {
     super.readExternal(element);
     buildFilePath = StringUtil.notNullize(JDOMExternalizerUtil.readField(element, BUILD_FILE));
     actionName = StringUtil.notNullize(JDOMExternalizerUtil.readField(element, ACTION_NAME));
@@ -202,7 +196,7 @@ public class HaxeActionRunConfiguration extends LocatableConfigurationBase<RunPr
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) {
+  public void writeExternal(Element element) {
     super.writeExternal(element);
     JDOMExternalizerUtil.writeField(element, BUILD_FILE, buildFilePath);
     JDOMExternalizerUtil.writeField(element, ACTION_NAME, actionName);

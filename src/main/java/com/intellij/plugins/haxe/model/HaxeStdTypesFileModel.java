@@ -16,13 +16,12 @@
 package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.util.CachedValuesManager;
-import org.jetbrains.annotations.NotNull;
+import consulo.application.util.CachedValuesManager;
 
 public class HaxeStdTypesFileModel extends HaxeFileModel {
   public static final String STD_TYPES_HX = "StdTypes.hx";
 
-  private HaxeStdTypesFileModel(@NotNull HaxeFile file) {
+  private HaxeStdTypesFileModel(HaxeFile file) {
     super(file);
   }
 
@@ -31,11 +30,11 @@ public class HaxeStdTypesFileModel extends HaxeFileModel {
     return (info.packageName == null || info.packageName.isEmpty()) && (info.moduleName == null || info.moduleName.isEmpty());
   }
 
-  public static HaxeStdTypesFileModel fromFile(@NotNull HaxeFile file) {
+  public static HaxeStdTypesFileModel fromFile(HaxeFile file) {
     return CachedValuesManager.getProjectPsiDependentCache(file, HaxeStdTypesFileModel::cacheValueProvider);
   }
 
-  private static HaxeStdTypesFileModel cacheValueProvider(@NotNull HaxeFile file) {
+  private static HaxeStdTypesFileModel cacheValueProvider(HaxeFile file) {
     return new HaxeStdTypesFileModel(file);
   }
 

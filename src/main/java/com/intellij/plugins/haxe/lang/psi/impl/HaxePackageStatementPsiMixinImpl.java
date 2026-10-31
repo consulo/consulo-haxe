@@ -17,15 +17,14 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxePackageStatementPsiMixin;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxePackageStub;
 import com.intellij.psi.PsiJavaCodeReferenceElement;
 import com.intellij.psi.PsiModifierList;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
 
 /**
  * Created by srikanthg on 10/6/14.
@@ -33,11 +32,11 @@ import org.jetbrains.annotations.NotNull;
 abstract public class HaxePackageStatementPsiMixinImpl extends HaxeStubBasedPsiElementBase<HaxePackageStub>
   implements HaxePackageStatementPsiMixin {
 
-  public HaxePackageStatementPsiMixinImpl(@NotNull ASTNode node) {
+  public HaxePackageStatementPsiMixinImpl(ASTNode node) {
     super(node);
   }
 
-  public HaxePackageStatementPsiMixinImpl(@NotNull HaxePackageStub stub, @NotNull IElementType nodeType) {
+  public HaxePackageStatementPsiMixinImpl(HaxePackageStub stub, IElementType nodeType) {
     super(stub, nodeType);
   }
 

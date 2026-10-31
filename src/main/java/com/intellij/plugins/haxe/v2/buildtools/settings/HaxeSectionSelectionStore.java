@@ -1,15 +1,13 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.components.StoragePathMacros;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.component.persist.StoragePathMacros;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -35,28 +33,26 @@ public final class HaxeSectionSelectionStore implements PersistentStateComponent
   private final @Nullable Project project;
   private State state = new State();
 
-  public HaxeSectionSelectionStore(@NotNull Project project) {
+  public HaxeSectionSelectionStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise load/get/set without a project; no events fire then. */
-  @TestOnly
   public HaxeSectionSelectionStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeSectionSelectionStore getInstance(@NotNull Project project) {
+  public static HaxeSectionSelectionStore getInstance(Project project) {
     return project.getService(HaxeSectionSelectionStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.sectionsByFile == null) {
       state.sectionsByFile = new TreeMap<>();
     }
@@ -65,19 +61,19 @@ public final class HaxeSectionSelectionStore implements PersistentStateComponent
   }
 
   /** A build file keeps its selected section when it, or a folder above it, is moved or renamed; whether anything changed. */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     return HaxeStoredPaths.moveKeys(state.sectionsByFile, oldPath, newPath);
   }
 
   /** The selected section's index among the given identities; the first section when nothing (or a removed section) is stored. */
-  public int getSelectedSection(@NotNull VirtualFile buildFile, @NotNull List<String> sectionIds) {
+  public int getSelectedSection(VirtualFile buildFile, List<String> sectionIds) {
     String stored = state.sectionsByFile.get(buildFile.getPath());
     if (stored == null) return 0;
     int index = sectionIds.indexOf(stored);
     return index < 0 ? 0 : index;
   }
 
-  public void setSelectedSection(@NotNull VirtualFile buildFile, @NotNull String sectionId) {
+  public void setSelectedSection(VirtualFile buildFile, String sectionId) {
     state.sectionsByFile.put(buildFile.getPath(), sectionId);
     HaxeBuildSettingsListener.publisher(project).sectionSelected(buildFile.getPath());
   }

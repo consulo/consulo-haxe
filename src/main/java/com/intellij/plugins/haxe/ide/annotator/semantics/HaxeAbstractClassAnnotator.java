@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
@@ -15,14 +15,13 @@ import com.intellij.plugins.haxe.model.fixer.HaxeModifierAddFixer;
 import com.intellij.plugins.haxe.model.fixer.HaxeModifierRemoveFixer;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 import java.util.List;
 
 public class HaxeAbstractClassAnnotator implements Annotator {
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkip(element)) return;
 
     if (!(element instanceof HaxeClass) && !(element instanceof HaxeMethod)) return;
@@ -41,7 +40,7 @@ public class HaxeAbstractClassAnnotator implements Annotator {
     }
   }
 
-  private static void annotateAbstractModifierRequiresLevel(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  private static void annotateAbstractModifierRequiresLevel(PsiElement element, AnnotationHolder holder) {
     HaxeModifiersModel modifiers = null;
     if (element instanceof HaxeClass haxeClass && haxeClass.getModel().isAbstractClass()) {
       modifiers = haxeClass.getModel().getModifiers();
@@ -60,7 +59,7 @@ public class HaxeAbstractClassAnnotator implements Annotator {
       .create();
   }
 
-  private void checkClass(@NotNull HaxeClass aClass, @NotNull AnnotationHolder holder) {
+  private void checkClass(HaxeClass aClass, AnnotationHolder holder) {
     HaxeClassModel classModel = aClass.getModel();
     boolean isAbstractClass = classModel.isAbstractClass();
     ;
@@ -91,7 +90,7 @@ public class HaxeAbstractClassAnnotator implements Annotator {
     }
   }
 
-  private void checkMethod(@NotNull HaxeMethod method, @NotNull AnnotationHolder holder) {
+  private void checkMethod(HaxeMethod method, AnnotationHolder holder) {
     HaxeMethodModel methodModel = method.getModel();
     if (methodModel != null) {
       if (methodModel.isAbstract()) {

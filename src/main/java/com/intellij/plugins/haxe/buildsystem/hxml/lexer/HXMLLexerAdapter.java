@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.buildsystem.hxml.lexer;
 
-import com.intellij.lexer.FlexAdapter;
+import consulo.language.lexer.FlexAdapter;
 import com.intellij.plugins.haxe.hxml.lexer.HXMLLexer;
 
 /**

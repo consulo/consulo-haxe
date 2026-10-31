@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.runner.debugger.dap.client.DapClient;
 import com.intellij.plugins.haxe.runner.debugger.dap.transport.DapConnection;
 import com.intellij.plugins.haxe.runner.debugger.eval.EvalDebugAdapter;
@@ -10,8 +10,7 @@ import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Backend over the in-process {@link EvalDebugAdapter} (the haxe compiler's
@@ -43,7 +42,6 @@ public class InterpDapBackend implements DapBackend {
    * program's debug branches), and the define that makes the eval VM connect
    * to this backend before running main.
    */
-  @NotNull
   public List<String> debuggeeArguments() {
     return List.of("-debug", "-D", "eval-debugger=127.0.0.1:" + getVmPort());
   }
@@ -86,7 +84,7 @@ public class InterpDapBackend implements DapBackend {
   }
 
   @Override
-  public @Nullable String conditionProblem(Project project, @NotNull String condition) {
+  public @Nullable String conditionProblem(Project project, String condition) {
     return InterpConditionValidator.problem(project, condition);
   }
 

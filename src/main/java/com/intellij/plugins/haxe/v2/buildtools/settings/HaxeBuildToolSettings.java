@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Project-level Haxe build tool configuration (v2), shown under Settings | Build Tools | Haxe:
@@ -11,8 +10,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public interface HaxeBuildToolSettings {
 
-  @NotNull
-  static HaxeBuildToolSettings getInstance(@NotNull Project project) {
+  static HaxeBuildToolSettings getInstance(Project project) {
     return project.getService(HaxeBuildToolSettings.class);
   }
 
@@ -22,37 +20,31 @@ public interface HaxeBuildToolSettings {
 
   void setSdkName(@Nullable String sdkName);
 
-  @NotNull
   String getNekoPath();
 
-  void setNekoPath(@NotNull String path);
+  void setNekoPath(String path);
 
-  @NotNull
   String getHashlinkPath();
 
-  void setHashlinkPath(@NotNull String path);
+  void setHashlinkPath(String path);
 
-  @NotNull
   String getHaxelibPath();
 
-  void setHaxelibPath(@NotNull String path);
+  void setHaxelibPath(String path);
 
-  @NotNull
   String getNodePath();
 
-  void setNodePath(@NotNull String path);
+  void setNodePath(String path);
 
   /** Standalone Flash player (projector) overriding the Haxe SDK's runtimes entry; empty = no override. */
-  @NotNull
   String getFlashPlayerPath();
 
-  void setFlashPlayerPath(@NotNull String path);
+  void setFlashPlayerPath(String path);
 
   /** Name of a Flex/AIR SDK entry in the SDK table overriding the Haxe SDK's runtimes entry; empty = no override. */
-  @NotNull
   String getFlexSdkName();
 
-  void setFlexSdkName(@NotNull String name);
+  void setFlexSdkName(String name);
 
   /**
    * Whether the project keeps a haxe compilation server ({@code --server-listen},
@@ -68,10 +60,9 @@ public interface HaxeBuildToolSettings {
   void setCompilationServerPort(int port);
 
   /** Extra arguments passed to the server process (e.g. "-v"). */
-  @NotNull
   String getCompilationServerArguments();
 
-  void setCompilationServerArguments(@NotNull String arguments);
+  void setCompilationServerArguments(String arguments);
 
   /**
    * Whether test compiles inject the live utest reporter (a {@code --macro}

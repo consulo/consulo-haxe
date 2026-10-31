@@ -2,13 +2,12 @@ package com.intellij.plugins.haxe.ide.hint.types;
 
 import com.intellij.codeInsight.hints.declarative.*;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.SmartPointerManager;
-import com.intellij.psi.SmartPsiElementPointer;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.SmartPointerManager;
+import consulo.language.psi.SmartPsiElementPointer;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
@@ -17,15 +16,14 @@ import java.util.List;
 public abstract class HaxeSharedBypassCollector implements SharedBypassCollector {
 
   /** Adds the type's hint for the declaration; nothing for an unknown or invalid type or an unanchored declaration. */
-  protected static void addTypeHint(@NotNull PsiElement declaration, @NotNull InlayTreeSink sink, @NotNull ResultHolder type) {
+  protected static void addTypeHint(PsiElement declaration, InlayTreeSink sink, ResultHolder type) {
     int offset = HaxeTypeHintAnchors.anchorOf(declaration);
     if (offset < 0 || type.isUnknown() || type.getType().isInvalid()) return;
     HaxeTypeHintAnchors.addTypeHint(sink, offset, typeTexts(type));
   }
 
   /** The type's hint text: class names clickable, type parameters and function signatures spelled out. */
-  @NotNull
-  protected static Function1<PresentationTreeBuilder, Unit> typeTexts(@NotNull ResultHolder type) {
+  protected static Function1<PresentationTreeBuilder, Unit> typeTexts(ResultHolder type) {
     return builder -> {
       buildTypeTexts(type, builder);
       return Unit.INSTANCE;
@@ -33,7 +31,7 @@ public abstract class HaxeSharedBypassCollector implements SharedBypassCollector
   }
 
   @Nullable
-  private static InlayActionData navigationTo(@NotNull ResultHolder type) {
+  private static InlayActionData navigationTo(ResultHolder type) {
     if (type.isUnknown()) return null;
     PsiElement element = type.getType().getTypePsi();
     if (element == null) return null;
@@ -41,7 +39,7 @@ public abstract class HaxeSharedBypassCollector implements SharedBypassCollector
     return new InlayActionData(new PsiPointerInlayActionPayload(pointer), PsiPointerInlayActionNavigationHandler.HANDLER_ID);
   }
 
-  private static void buildTypeTexts(@NotNull ResultHolder type, @NotNull PresentationTreeBuilder builder) {
+  private static void buildTypeTexts(ResultHolder type, PresentationTreeBuilder builder) {
     switch (type.getType()) {
       case SpecificHaxeClassReference classReference -> buildClassTexts(type, classReference, builder);
       case SpecificEnumValueReference enumValueReference -> buildTypeTexts(enumValueReference.getEnumClass().createHolder(), builder);
@@ -50,7 +48,7 @@ public abstract class HaxeSharedBypassCollector implements SharedBypassCollector
     }
   }
 
-  private static void buildClassTexts(@NotNull ResultHolder type, @NotNull SpecificHaxeClassReference classReference, @NotNull PresentationTreeBuilder builder) {
+  private static void buildClassTexts(ResultHolder type, SpecificHaxeClassReference classReference, PresentationTreeBuilder builder) {
     String className = classReference.getHaxeClassReference().getName();
     if (className != null) {
       builder.text(className, navigationTo(type));
@@ -64,7 +62,7 @@ public abstract class HaxeSharedBypassCollector implements SharedBypassCollector
     builder.text(">", null);
   }
 
-  private static void buildFunctionTexts(@NotNull SpecificFunctionReference functionReference, @NotNull PresentationTreeBuilder builder) {
+  private static void buildFunctionTexts(SpecificFunctionReference functionReference, PresentationTreeBuilder builder) {
     List<ResultHolder> argumentTypes = functionReference.getArguments().stream().map(HaxeArgument::getType).toList();
     builder.text("(", null);
     buildSeparated(argumentTypes, builder);
@@ -73,7 +71,7 @@ public abstract class HaxeSharedBypassCollector implements SharedBypassCollector
     buildTypeTexts(functionReference.getReturnType(), builder);
   }
 
-  private static void buildSeparated(@NotNull List<ResultHolder> types, @NotNull PresentationTreeBuilder builder) {
+  private static void buildSeparated(List<ResultHolder> types, PresentationTreeBuilder builder) {
     for (int i = 0; i < types.size(); i++) {
       if (i > 0) builder.text(", ", null);
       buildTypeTexts(types.get(i), builder);

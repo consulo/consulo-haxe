@@ -19,12 +19,12 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.injected.editor.VirtualFileWindow;
-import com.intellij.lang.ImportOptimizer;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.roots.ProjectRootManager;
-import com.intellij.openapi.util.EmptyRunnable;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.file.inject.VirtualFileWindow;
+import consulo.language.editor.refactoring.ImportOptimizer;
+import consulo.document.Document;
+import consulo.module.content.ProjectRootManager;
+import consulo.util.lang.EmptyRunnable;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.model.HaxeFileModel;
@@ -32,12 +32,11 @@ import com.intellij.plugins.haxe.model.HaxeImportModel;
 import com.intellij.plugins.haxe.util.HaxeDebugTimeLog;
 import com.intellij.plugins.haxe.util.HaxeImportUtil;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.util.PsiUtilCore;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.psi.PsiUtilCore;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,7 +50,6 @@ public class HaxeImportOptimizer implements ImportOptimizer {
     return file instanceof HaxeFile;
   }
 
-  @NotNull
   @Override
   public Runnable processFile(final PsiFile file) {
     VirtualFile vFile = file.getVirtualFile();

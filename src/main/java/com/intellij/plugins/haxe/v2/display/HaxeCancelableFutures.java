@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.util.ProgressIndicatorUtils;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.impl.internal.progress.ProgressIndicatorUtils;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
@@ -35,7 +34,7 @@ final class HaxeCancelableFutures {
    * {@code label} names the work in the log.
    */
   @Nullable
-  static <T> T awaitUnderReadLock(@NotNull Future<T> future, long timeoutMs, @NotNull String label) {
+  static <T> T awaitUnderReadLock(Future<T> future, long timeoutMs, String label) {
     long deadline = System.currentTimeMillis() + timeoutMs;
     ProgressIndicatorUtils.awaitWithCheckCanceled(() -> future.isDone() || System.currentTimeMillis() >= deadline);
     if (!future.isDone()) {
@@ -59,7 +58,7 @@ final class HaxeCancelableFutures {
    * wait was interrupted.
    */
   @Nullable
-  static <T> T awaitUnderProgress(@NotNull Future<T> future, @NotNull ProgressIndicator indicator, @NotNull String failureMessage) {
+  static <T> T awaitUnderProgress(Future<T> future, ProgressIndicator indicator, String failureMessage) {
     while (true) {
       indicator.checkCanceled();
       try {

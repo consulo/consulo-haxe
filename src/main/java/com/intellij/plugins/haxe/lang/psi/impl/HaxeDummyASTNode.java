@@ -18,14 +18,13 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.project.Project;
-import com.intellij.psi.TokenType;
-import com.intellij.psi.impl.PsiManagerEx;
-import com.intellij.psi.impl.source.tree.LazyParseableElement;
-import com.intellij.psi.impl.source.tree.TreeElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.ASTNode;
+import consulo.project.Project;
+import consulo.language.ast.TokenType;
+import consulo.language.impl.internal.psi.PsiManagerEx;
+import consulo.language.impl.ast.LazyParseableElement;
+import consulo.language.impl.ast.TreeElement;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by ebishton on 9/22/14.
@@ -33,12 +32,12 @@ import org.jetbrains.annotations.Nullable;
 public class HaxeDummyASTNode  extends LazyParseableElement {
   final private Project project;
 
-  public HaxeDummyASTNode(@NotNull String text, @NotNull Project project) {
+  public HaxeDummyASTNode(String text, Project project) {
     super(TokenType.DUMMY_HOLDER, text);
     this.project = project;
   }
 
-  public static boolean isDummyNode(@NotNull ASTNode node) {
+  public static boolean isDummyNode(ASTNode node) {
     return ! (node instanceof HaxeDummyASTNode);
   }
 
@@ -62,7 +61,6 @@ public class HaxeDummyASTNode  extends LazyParseableElement {
     return PsiManagerEx.getInstanceEx(project);
   }
 
-  @NotNull
   public Project getProject() {
     return project;
   }

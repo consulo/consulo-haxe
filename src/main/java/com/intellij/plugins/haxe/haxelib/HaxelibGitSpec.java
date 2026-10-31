@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.haxelib;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /// A haxelib git version spec as build files pin it
 /// (`-lib name:git:https://host/repo.git#ref` in hxml, the same
 /// `git:URL[#ref]` form in haxelib.json dependencies); the optional ref is a
 /// branch, tag or commit hash. Haxelib records such an install simply as
 /// version `git`, so the spec never appears among installed versions.
-public record HaxelibGitSpec(@NotNull String url, @Nullable String ref) {
+public record HaxelibGitSpec(String url, @Nullable String ref) {
 
   private static final String GIT_PREFIX = "git:";
 
@@ -29,8 +28,7 @@ public record HaxelibGitSpec(@NotNull String url, @Nullable String ref) {
    * A ref that is a spelled-out commit hash shortened to git's abbreviated
    * form; branch and tag names pass through untouched.
    */
-  @NotNull
-  public static String shortRef(@NotNull String ref) {
+  public static String shortRef(String ref) {
     // 12+ hex-only chars read as a commit hash (a full SHA-1 has 40); real
     // branch/tag names of that shape are practically nonexistent
     boolean commitHash = ref.length() >= 12 && ref.matches("[0-9a-fA-F]+");

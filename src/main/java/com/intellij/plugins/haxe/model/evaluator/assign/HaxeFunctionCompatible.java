@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.model.evaluator.assign;
 
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeFunctionCompatible {
 
@@ -16,13 +15,11 @@ public class HaxeFunctionCompatible {
         return checkThisOverrideThat(baseModel, overrideModel, false).result;
     }
 
-    @NotNull
-    static public HaxeOverrideOrImplementEvaluation checkThisImplementsThat(@NotNull HaxeMethodModel thisModel, @NotNull HaxeMethodModel thatModel, boolean makeAnnotations) {
+    static public HaxeOverrideOrImplementEvaluation checkThisImplementsThat(HaxeMethodModel thisModel, HaxeMethodModel thatModel, boolean makeAnnotations) {
         return new HaxeOverrideOrImplementEvaluation(thisModel, thatModel, makeAnnotations).evaluateImplementation();
     }
 
-    @NotNull
-    static public HaxeOverrideOrImplementEvaluation checkThisOverrideThat(@NotNull HaxeMethodModel thisModel, @NotNull HaxeMethodModel thatModel, boolean makeAnnotations) {
+    static public HaxeOverrideOrImplementEvaluation checkThisOverrideThat(HaxeMethodModel thisModel, HaxeMethodModel thatModel, boolean makeAnnotations) {
         return new HaxeOverrideOrImplementEvaluation(thisModel, thatModel, makeAnnotations)
                 .evaluateOverride();
     }

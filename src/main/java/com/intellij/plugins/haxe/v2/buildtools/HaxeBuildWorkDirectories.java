@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
 import com.intellij.openapi.util.io.OSAgnosticPathUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeWorkDirectoryStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -33,14 +32,14 @@ public final class HaxeBuildWorkDirectories {
 
   /** The work directory path, falling back to the project base for a rootless file. */
   @Nullable
-  public static String workDirectory(@NotNull Project project, @NotNull VirtualFile buildFile) {
+  public static String workDirectory(Project project, VirtualFile buildFile) {
     VirtualFile anchor = anchor(project, buildFile);
     return anchor != null ? anchor.getPath() : project.getBasePath();
   }
 
   /** The work directory as a virtual file (for resolving relative paths against it), or null for a rootless file. */
   @Nullable
-  public static VirtualFile anchor(@NotNull Project project, @NotNull VirtualFile buildFile) {
+  public static VirtualFile anchor(Project project, VirtualFile buildFile) {
     String override = HaxeWorkDirectoryStore.getInstance(project).getWorkDirectory(buildFile.getPath());
     if (override != null) {
       VirtualFile directory = buildFile.getFileSystem().findFileByPath(override);
@@ -53,7 +52,7 @@ public final class HaxeBuildWorkDirectories {
 
   /** The sniffed default, ignoring any override (what clearing the override falls back to). */
   @Nullable
-  public static VirtualFile defaultAnchor(@NotNull Project project, @NotNull VirtualFile buildFile) {
+  public static VirtualFile defaultAnchor(Project project, VirtualFile buildFile) {
     return HaxeReadActions.compute(() -> sniffAnchor(project, buildFile));
   }
 
@@ -81,7 +80,7 @@ public final class HaxeBuildWorkDirectories {
     return parent;
   }
 
-  private static boolean anyClasspathUnder(@NotNull VirtualFile directory, @NotNull List<String> classpaths) {
+  private static boolean anyClasspathUnder(VirtualFile directory, List<String> classpaths) {
     for (String classpath : classpaths) {
       // an absolute entry resolves the same everywhere - it says nothing
       // about which directory the file's relative paths anchor to
@@ -98,8 +97,7 @@ public final class HaxeBuildWorkDirectories {
    * the path relative to it (the bare name when the file sits in it), absolute when
    * no relative form exists (different drive).
    */
-  @NotNull
-  public static String fileArgument(@NotNull VirtualFile buildFile, @Nullable String workDirectory) {
+  public static String fileArgument(VirtualFile buildFile, @Nullable String workDirectory) {
     if (workDirectory == null) return buildFile.getName();
     try {
       Path relative = Path.of(workDirectory).relativize(Path.of(buildFile.getPath()));
@@ -116,8 +114,7 @@ public final class HaxeBuildWorkDirectories {
    * folder for the lime family (lime display runs there, so its paths resolve
    * the same), the hxml anchor otherwise.
    */
-  @NotNull
-  public static Path resolve(@NotNull Project project, @NotNull VirtualFile buildFile, @NotNull String path) {
+  public static Path resolve(Project project, VirtualFile buildFile, String path) {
     String anchor = workDirectory(project, buildFile);
     return Path.of(anchor != null ? anchor : buildFile.getParent().getPath())
       .resolve(path)
@@ -125,8 +122,7 @@ public final class HaxeBuildWorkDirectories {
   }
 
   /** The argument for the file's own work directory - the form build commands embed. */
-  @NotNull
-  public static String fileArgument(@NotNull Project project, @NotNull VirtualFile buildFile) {
+  public static String fileArgument(Project project, VirtualFile buildFile) {
     return fileArgument(buildFile, workDirectory(project, buildFile));
   }
 }

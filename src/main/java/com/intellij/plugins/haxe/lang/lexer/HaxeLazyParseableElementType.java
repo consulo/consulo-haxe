@@ -15,13 +15,12 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lang.Language;
-import com.intellij.psi.tree.IReparseableElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.Language;
+import consulo.language.ast.IReparseableElementType;
 
 public class HaxeLazyParseableElementType extends IReparseableElementType {
-  public HaxeLazyParseableElementType(@NotNull String debugName,
-                                      @NotNull Language language) {
+  public HaxeLazyParseableElementType(String debugName,
+                                      Language language) {
     super(debugName, language);
   }
 }

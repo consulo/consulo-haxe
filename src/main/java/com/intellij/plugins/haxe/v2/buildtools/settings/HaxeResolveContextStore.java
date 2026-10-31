@@ -1,15 +1,13 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.components.StoragePathMacros;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.component.persist.StoragePathMacros;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -37,28 +35,26 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
   /** By file path; never persisted - a navigation's choice does not outlive the session. */
   private final Map<String, String> followedBuildFileByFile = new HashMap<>();
 
-  public HaxeResolveContextStore(@NotNull Project project) {
+  public HaxeResolveContextStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise load/get/set without a project; no events fire then. */
-  @TestOnly
   public HaxeResolveContextStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeResolveContextStore getInstance(@NotNull Project project) {
+  public static HaxeResolveContextStore getInstance(Project project) {
     return project.getService(HaxeResolveContextStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.buildFileByFile == null) {
       state.buildFileByFile = new TreeMap<>();
     }
@@ -71,7 +67,7 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
    * folder above it, is moved or renamed, and both follow their moved build
    * file; whether anything changed.
    */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     boolean changed = HaxeStoredPaths.moveKeys(state.buildFileByFile, oldPath, newPath);
     changed |= HaxeStoredPaths.moveKeys(followedBuildFileByFile, oldPath, newPath);
     changed |= HaxeStoredPaths.moveValues(state.buildFileByFile, oldPath, newPath);
@@ -81,17 +77,17 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
 
   /** The pinned build file's path, or null when the file follows the automatic choice. */
   @Nullable
-  public String getPinnedBuildFile(@NotNull VirtualFile file) {
+  public String getPinnedBuildFile(VirtualFile file) {
     return state.buildFileByFile.get(file.getPath());
   }
 
-  public void pin(@NotNull VirtualFile file, @NotNull String buildFilePath) {
+  public void pin(VirtualFile file, String buildFilePath) {
     state.buildFileByFile.put(file.getPath(), buildFilePath);
     HaxeResolveContextListener.publish(project);
   }
 
   /** Back to the automatic choice: drops the pin and the followed context alike. */
-  public void unpin(@NotNull VirtualFile file) {
+  public void unpin(VirtualFile file) {
     boolean pinned = state.buildFileByFile.remove(file.getPath()) != null;
     boolean followed = followedBuildFileByFile.remove(file.getPath()) != null;
     if (pinned || followed) {
@@ -101,11 +97,11 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
 
   /** The build file a navigation gave the file for this session, or null. */
   @Nullable
-  public String getFollowedBuildFile(@NotNull VirtualFile file) {
+  public String getFollowedBuildFile(VirtualFile file) {
     return followedBuildFileByFile.get(file.getPath());
   }
 
-  public void follow(@NotNull VirtualFile file, @NotNull String buildFilePath) {
+  public void follow(VirtualFile file, String buildFilePath) {
     followedBuildFileByFile.put(file.getPath(), buildFilePath);
     HaxeResolveContextListener.publish(project);
   }

@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.NlsSafe;
-import com.intellij.patterns.PsiElementPattern;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.project.Project;
+import consulo.language.pattern.PsiElementPattern;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeMemberLookupData;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.ide.lookup.indexed.HaxeIndexedStaticMemberLookupElement;
@@ -12,18 +11,17 @@ import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeStaticFieldNameUni
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeStaticMethodNameUnifiedIndex;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.stubs.StubIndex;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.StubIndex;
+import consulo.language.util.ProcessingContext;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.List;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.identifierInNewExpression;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInReferenceChain;
 
@@ -41,9 +39,9 @@ public class HaxeStaticMemberCompletionContributor extends CompletionContributor
     extend(CompletionType.BASIC, ELEMENT_CAPTURE,
            new CompletionProvider<CompletionParameters>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
+             protected void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+                                           CompletionResultSet result) {
                final PsiFile file = parameters.getOriginalFile();
                var position = parameters.getOriginalPosition();
                boolean newExpression = identifierInNewExpression.accepts(position);
@@ -66,7 +64,7 @@ public class HaxeStaticMemberCompletionContributor extends CompletionContributor
 
   private static void addVariantsFromIndex(final CompletionResultSet resultSet,
                                             final PsiFile targetFile,
-                                            @NlsSafe String filterText,
+                                            String filterText,
                                             @Nullable FullyQualifiedInfo suppressedClass) {
     final Project project = targetFile.getProject();
     final GlobalSearchScope scope = HaxeResolveUtil.getScopeForElement(targetFile);
@@ -102,7 +100,7 @@ public class HaxeStaticMemberCompletionContributor extends CompletionContributor
 
     private static void addMemberElement(CompletionResultSet resultSet,
                                          HaxeMemberLookupData lookupData,
-                                         @NlsSafe String filterText,
+                                         String filterText,
                                          @Nullable FullyQualifiedInfo suppressedClass) {
         FullyQualifiedInfo qualifiedInfo = lookupData.qualifiedInfo;
         // the expected-enum contributor already offers this class's values at the top; a second copy would scatter below

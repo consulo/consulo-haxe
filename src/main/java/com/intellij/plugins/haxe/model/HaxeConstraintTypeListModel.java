@@ -8,7 +8,6 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,13 +24,12 @@ public class HaxeConstraintTypeListModel extends HaxeAnonymousTypeModel{
   final HaxeConstraintTypeListImpl constraintTypeList;
 
 
-  public HaxeConstraintTypeListModel(@NotNull HaxeConstraintTypeListImpl constraintTypeList) {
+  public HaxeConstraintTypeListModel(HaxeConstraintTypeListImpl constraintTypeList) {
     super(constraintTypeList);
     this.constraintTypeList = constraintTypeList;
   }
 //
-//  @NotNull
-//  public ResultHolder getInstanceType() {
+//  //  public ResultHolder getInstanceType() {
 //    // single element, threat as a reference
 //    List<HaxeTypeListPart> constraintTypeList = constraintPart.getConstraintTypeList();
 //    if (constraintTypeList.size() == 1) {

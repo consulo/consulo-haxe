@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.data;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public interface HaxeIndexMemberData {
     @Nullable public String getTarget();

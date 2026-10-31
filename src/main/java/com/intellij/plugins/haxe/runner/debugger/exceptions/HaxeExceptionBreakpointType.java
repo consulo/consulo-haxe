@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.runner.debugger.exceptions;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.application.WriteAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.Messages;
+import consulo.application.AllIcons;
+import consulo.application.ReadAction;
+import consulo.application.WriteAction;
+import consulo.project.Project;
+import consulo.ui.ex.awt.Messages;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.*;
-import com.intellij.xdebugger.XDebuggerManager;
-import com.intellij.xdebugger.XDebuggerUtil;
-import com.intellij.xdebugger.breakpoints.XBreakpoint;
-import com.intellij.xdebugger.breakpoints.XBreakpointManager;
-import com.intellij.xdebugger.breakpoints.XBreakpointType;
-import com.intellij.xdebugger.breakpoints.ui.XBreakpointCustomPropertiesPanel;
+import consulo.execution.debug.XDebuggerManager;
+import consulo.execution.debug.XDebuggerUtil;
+import consulo.execution.debug.breakpoint.XBreakpoint;
+import consulo.execution.debug.XBreakpointManager;
+import consulo.execution.debug.breakpoint.XBreakpointType;
+import consulo.execution.debug.breakpoint.ui.XBreakpointCustomPropertiesPanel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 import javax.swing.Icon;
 import javax.swing.JComponent;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The single "Haxe Exception Breakpoints" category, shared by every DAP
@@ -48,7 +47,7 @@ public class HaxeExceptionBreakpointType
   }
 
   @Override
-  public @NotNull String getDisplayText(XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
+  public String getDisplayText(XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
     HaxeExceptionBreakpointProperties properties = breakpoint.getProperties();
     return properties != null && properties.isTyped()
            ? "Exception: " + properties.className
@@ -62,25 +61,25 @@ public class HaxeExceptionBreakpointType
 
   // the lightning-bolt exception icons, like the Java debugger's
   @Override
-  public @NotNull Icon getEnabledIcon() {
+  public Icon getEnabledIcon() {
     return AllIcons.Debugger.Db_exception_breakpoint;
   }
 
   @Override
-  public @NotNull Icon getDisabledIcon() {
+  public Icon getDisabledIcon() {
     return AllIcons.Debugger.Db_disabled_exception_breakpoint;
   }
 
   @Override
   public @Nullable XBreakpointCustomPropertiesPanel<XBreakpoint<HaxeExceptionBreakpointProperties>> createCustomPropertiesPanel(
-    @NotNull Project project) {
+    Project project) {
     return new HaxeExceptionBreakpointPropertiesPanel();
   }
 
   /** The undeletable "Any exception" entry every project gets. */
   @Override
   public XBreakpoint<HaxeExceptionBreakpointProperties> createDefaultBreakpoint(
-    @NotNull XBreakpointCreator<HaxeExceptionBreakpointProperties> creator) {
+    XBreakpointCreator<HaxeExceptionBreakpointProperties> creator) {
     // INTENTIONALLY enabled by default (unlike Java's "Any exception"):
     // uncaught + critical stops on, caught off — see the properties' field defaults
     return creator.createBreakpoint(new HaxeExceptionBreakpointProperties());
@@ -101,10 +100,10 @@ public class HaxeExceptionBreakpointType
    * meanings — and per-class breakpoints go as filterTypes, matched
    * debuggee-side against the thrown value's class chain.
    */
-  public static SetExceptionBreakpointsRequest buildFiltersRequest(@NotNull Project project,
-                                                                   @NotNull String caughtWord,
-                                                                   @NotNull String uncaughtWord,
-                                                                   @NotNull String criticalWord) {
+  public static SetExceptionBreakpointsRequest buildFiltersRequest(Project project,
+                                                                   String caughtWord,
+                                                                   String uncaughtWord,
+                                                                   String criticalWord) {
     List<String> filters = new ArrayList<>();
     List<String> filterTypes = new ArrayList<>();
 
@@ -139,8 +138,8 @@ public class HaxeExceptionBreakpointType
    * Runs `consumer` for every ENABLED Haxe exception breakpoint's properties —
    * the one loop the wire filters are built from. Call inside a read action.
    */
-  public static void collectEnabled(@NotNull Project project,
-                                    @NotNull Consumer<HaxeExceptionBreakpointProperties> consumer) {
+  public static void collectEnabled(Project project,
+                                    Consumer<HaxeExceptionBreakpointProperties> consumer) {
     XBreakpointType<?, ?> type = XDebuggerUtil.getInstance()
       .findBreakpointType(HaxeExceptionBreakpointType.class);
     if (type == null) {

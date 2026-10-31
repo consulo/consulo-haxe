@@ -1,15 +1,15 @@
 package com.intellij.plugins.haxe.ide.documentation;
 
-import com.intellij.codeInsight.documentation.DocumentationManagerUtil;
-import com.intellij.lang.Language;
+import consulo.ide.impl.idea.codeInsight.documentation.DocumentationManagerUtil;
+import consulo.language.Language;
 import com.intellij.lang.documentation.DocumentationSettings;
 import com.intellij.lang.documentation.QuickDocHighlightingHelper;
-import com.intellij.openapi.editor.DefaultLanguageHighlighterColors;
+import consulo.codeEditor.DefaultLanguageHighlighterColors;
 import com.intellij.openapi.editor.richcopy.HtmlSyntaxInfoUtil;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.ReferenceCodeLink;
-import com.intellij.psi.PsiDocCommentBase;
+import consulo.language.psi.PsiDocCommentBase;
 import org.commonmark.Extension;
 import org.commonmark.ext.autolink.AutolinkExtension;
 import org.commonmark.ext.gfm.tables.TablesExtension;
@@ -17,7 +17,6 @@ import org.commonmark.node.*;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.NodeRenderer;
 import org.commonmark.renderer.html.*;
-import org.jetbrains.annotations.NotNull;
 
 
 import java.awt.*;
@@ -59,7 +58,7 @@ public class HaxeDocumentationRenderer {
     return renderer.render(document);
   }
 
-  public String parseAndRenderDocs(String docs, @NotNull PsiDocCommentBase comment) {
+  public String parseAndRenderDocs(String docs, PsiDocCommentBase comment) {
     Node document = parser.parse(docs);
     document.accept(new HaxeDocumentationCodeVisitor(comment));
     wrapInDefaultHtmlTags(document);
@@ -84,7 +83,7 @@ public class HaxeDocumentationRenderer {
     document.appendChild(createHtmlTag("</html>"));
   }
 
-  private static @NotNull HtmlInline createHtmlTag(String tag) {
+  private static HtmlInline createHtmlTag(String tag) {
     HtmlInline styleBeginTag = new HtmlInline();
     styleBeginTag.setLiteral(tag);
     return styleBeginTag;

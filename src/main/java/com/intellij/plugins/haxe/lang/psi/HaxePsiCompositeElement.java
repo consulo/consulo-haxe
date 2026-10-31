@@ -19,8 +19,8 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataListOwner;
-import com.intellij.psi.NavigatablePsiElement;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.psi.NavigatablePsiElement;
+import consulo.language.ast.IElementType;
 
 /**
  * @author fedor.korotkov

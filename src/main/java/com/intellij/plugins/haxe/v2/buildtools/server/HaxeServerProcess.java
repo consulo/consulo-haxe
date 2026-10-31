@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.OSProcessHandler;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.process.ProcessOutputType;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.internal.OSProcessHandler;
+import consulo.process.event.ProcessEvent;
+import consulo.process.event.ProcessListener;
+import consulo.process.ProcessOutputType;
 import com.intellij.openapi.util.Key;
-import com.intellij.util.io.BaseOutputReader;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.io.BaseOutputReader;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -35,7 +34,7 @@ class HaxeServerProcess {
   private volatile OSProcessHandler handler;
   int port = -1;
 
-  HaxeServerProcess(@NotNull String id, @NotNull String executablePath, @Nullable String sdkName, @NotNull String displayName) {
+  HaxeServerProcess(String id, String executablePath, @Nullable String sdkName, String displayName) {
     this.id = id;
     this.executablePath = executablePath;
     this.sdkName = sdkName;
@@ -60,10 +59,10 @@ class HaxeServerProcess {
    * server keeps its stdin and stderr for the frames of its requests and
    * answers, so the console shows its stdout alone.
    */
-  void start(@NotNull GeneralCommandLine commandLine,
+  void start(GeneralCommandLine commandLine,
              boolean stdio,
-             @NotNull IntFunction<String> terminatedMessage,
-             @NotNull ObjIntConsumer<OSProcessHandler> onTerminated) throws ExecutionException {
+             IntFunction<String> terminatedMessage,
+             ObjIntConsumer<OSProcessHandler> onTerminated) throws ExecutionException {
     OSProcessHandler started = newHandler(commandLine, stdio);
     started.addProcessListener(new Forwarder(started, terminatedMessage, onTerminated));
     // assigned before the start, so a process that dies at once still matches its handler
@@ -77,7 +76,7 @@ class HaxeServerProcess {
    * stdin for a {@code -D display-stdin} request that carries no buffer, and
    * an open pipe nobody writes would hang that request.
    */
-  private static void closeInput(@NotNull OSProcessHandler started) {
+  private static void closeInput(OSProcessHandler started) {
     OutputStream input = started.getProcessInput();
     if (input == null) return;
     try {
@@ -97,12 +96,11 @@ class HaxeServerProcess {
     }
   }
 
-  @NotNull
-  private static OSProcessHandler newHandler(@NotNull GeneralCommandLine commandLine, boolean stdio) throws ExecutionException {
+  private static OSProcessHandler newHandler(GeneralCommandLine commandLine, boolean stdio) throws ExecutionException {
     return new OSProcessHandler(commandLine) {
       // a server is a long-running, mostly idle daemon, and the default reader busy-polls and wastes CPU
       @Override
-      protected @NotNull BaseOutputReader.Options readerOptions() {
+      protected BaseOutputReader.Options readerOptions() {
         return BaseOutputReader.Options.forMostlySilentProcess();
       }
 
@@ -120,21 +118,21 @@ class HaxeServerProcess {
     private final IntFunction<String> terminatedMessage;
     private final ObjIntConsumer<OSProcessHandler> onTerminated;
 
-    Forwarder(@NotNull OSProcessHandler started,
-              @NotNull IntFunction<String> terminatedMessage,
-              @NotNull ObjIntConsumer<OSProcessHandler> onTerminated) {
+    Forwarder(OSProcessHandler started,
+              IntFunction<String> terminatedMessage,
+              ObjIntConsumer<OSProcessHandler> onTerminated) {
       this.started = started;
       this.terminatedMessage = terminatedMessage;
       this.onTerminated = onTerminated;
     }
 
     @Override
-    public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
+    public void onTextAvailable(ProcessEvent event, Key outputType) {
       output.broadcast(event.getText(), outputType);
     }
 
     @Override
-    public void processTerminated(@NotNull ProcessEvent event) {
+    public void processTerminated(ProcessEvent event) {
       output.broadcast(terminatedMessage.apply(event.getExitCode()) + "\n", ProcessOutputType.SYSTEM);
       onTerminated.accept(started, event.getExitCode());
     }

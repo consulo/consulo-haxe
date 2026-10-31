@@ -16,14 +16,12 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 public interface HaxeModel {
   String getName();
 
-  @NotNull
   PsiElement getBasePsi();
 
   @Nullable

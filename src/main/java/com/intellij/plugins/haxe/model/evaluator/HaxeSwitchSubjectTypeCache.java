@@ -6,11 +6,10 @@ import com.intellij.plugins.haxe.lang.psi.HaxeSwitchStatement;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolverUtil;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiModificationTracker;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiModificationTracker;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The type a switch statement's patterns MATCH, computed once per PSI
@@ -46,7 +45,7 @@ public final class HaxeSwitchSubjectTypeCache {
   }
 
   @Nullable
-  private static ResultHolder computeShareableType(@NotNull HaxeSwitchStatement switchStatement) {
+  private static ResultHolder computeShareableType(HaxeSwitchStatement switchStatement) {
     HaxeExpression subject = unwrappedSubject(switchStatement);
     if (subject == null) return null;
     ResultHolder type = matchedType(switchStatement, subject);
@@ -54,7 +53,7 @@ public final class HaxeSwitchSubjectTypeCache {
     return shareable ? type : null;
   }
 
-  private static ResultHolder matchedType(@NotNull HaxeSwitchStatement switchStatement, @NotNull HaxeExpression subject) {
+  private static ResultHolder matchedType(HaxeSwitchStatement switchStatement, HaxeExpression subject) {
     if (HaxeStreamSwitch.isStreamSwitch(switchStatement)) {
       ResultHolder tokens = HaxeStreamSwitch.tokenListType(switchStatement);
       if (tokens != null) return tokens;
@@ -62,13 +61,13 @@ public final class HaxeSwitchSubjectTypeCache {
     return evaluateSubject(subject);
   }
 
-  private static ResultHolder evaluateSubject(@NotNull HaxeExpression subject) {
+  private static ResultHolder evaluateSubject(HaxeExpression subject) {
     HaxeGenericResolver resolver = HaxeGenericResolverUtil.generateResolverFromScopeParents(subject);
     return HaxeExpressionEvaluator.evaluate(subject, new HaxeExpressionEvaluatorContext(subject), resolver).result;
   }
 
   @Nullable
-  private static HaxeExpression unwrappedSubject(@NotNull HaxeSwitchStatement switchStatement) {
+  private static HaxeExpression unwrappedSubject(HaxeSwitchStatement switchStatement) {
     HaxeExpression expression = switchStatement.getExpression();
     while (expression instanceof HaxeParenthesizedExpression parenthesized) {
       expression = parenthesized.getExpression();

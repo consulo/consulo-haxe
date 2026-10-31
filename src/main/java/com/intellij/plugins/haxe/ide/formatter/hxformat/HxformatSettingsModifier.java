@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiFile;
-import com.intellij.application.options.CodeStyle;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.codeStyle.modifier.CodeStyleSettingsModifier;
-import com.intellij.psi.codeStyle.modifier.CodeStyleStatusBarUIContributor;
-import com.intellij.psi.codeStyle.modifier.TransientCodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyle;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.ide.impl.psi.codeStyle.modifier.CodeStyleSettingsModifier;
+import consulo.language.codeStyle.CodeStyleStatusBarUIContributor;
+import consulo.ide.impl.psi.codeStyle.modifier.TransientCodeStyleSettings;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 
 import java.util.function.Consumer;
@@ -28,7 +27,7 @@ import java.util.function.Consumer;
 public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
 
   @Override
-  public boolean modifySettings(@NotNull TransientCodeStyleSettings settings, @NotNull PsiFile file) {
+  public boolean modifySettings(TransientCodeStyleSettings settings, PsiFile file) {
     if (!(file instanceof HaxeFile)) return false;
     if (!settings.getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT) return false;
     VirtualFile configFile = configFor(file);
@@ -49,14 +48,14 @@ public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
 
   /** Decides the "may be overridden" note on the code style pages: only while a config can actually govern a file. */
   @Override
-  public boolean mayOverrideSettingsOf(@NotNull Project project) {
+  public boolean mayOverrideSettingsOf(Project project) {
     boolean enabled = CodeStyle.getSettings(project).getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT;
     return enabled && HxformatConfigs.getInstance(project).anyConfigAvailable();
   }
 
   /** Backs the note's Disable link; the platform applies it to the scheme and to the settings page's model. */
   @Override
-  public @Nullable Consumer<CodeStyleSettings> getDisablingFunction(@NotNull Project project) {
+  public @Nullable Consumer<CodeStyleSettings> getDisablingFunction(Project project) {
     return settings -> settings.getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT = false;
   }
 
@@ -66,7 +65,7 @@ public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
   }
 
   @Override
-  public @Nullable CodeStyleStatusBarUIContributor getStatusBarUiContributor(@NotNull TransientCodeStyleSettings transientSettings) {
+  public @Nullable CodeStyleStatusBarUIContributor getStatusBarUiContributor(TransientCodeStyleSettings transientSettings) {
     PsiFile file = transientSettings.getPsiFile();
     if (file == null) return null;
     VirtualFile configFile = configFor(file);
@@ -75,7 +74,7 @@ public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
 
   /** The hxformat.json governing the file (a copy resolves through its original), or null. */
   @Nullable
-  private static VirtualFile configFor(@NotNull PsiFile file) {
+  private static VirtualFile configFor(PsiFile file) {
     VirtualFile virtualFile = file.getOriginalFile().getVirtualFile();
     return virtualFile == null ? null : HxformatConfigs.findConfig(file.getProject(), virtualFile);
   }

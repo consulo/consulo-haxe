@@ -15,18 +15,18 @@
  */
 package com.intellij.plugins.haxe.editor.actions.wordSelection;
 
-import com.intellij.codeInsight.editorActions.ExtendWordSelectionHandlerBase;
-import com.intellij.lang.Commenter;
+import consulo.language.editor.action.ExtendWordSelectionHandlerBase;
+import consulo.language.Commenter;
 import com.intellij.lang.LanguageCommenters;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.util.TextRange;
+import consulo.codeEditor.Editor;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.HaxeCommenter;
 import com.intellij.plugins.haxe.lang.lexer.HaxeDocTokenTypes;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
+import consulo.language.psi.PsiElement;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
 
 import java.util.ArrayList;
 import java.util.List;

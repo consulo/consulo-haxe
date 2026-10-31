@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.execution.Executor;
+import consulo.execution.executor.Executor;
 import com.intellij.execution.executors.RunExecutorSettings;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.util.SystemInfo;
+import consulo.logging.Logger;
+import consulo.application.util.SystemInfo;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport;
 import com.intellij.plugins.haxe.profiler.bridge.flash.HaxeFlashProfilerConfigurationState;
@@ -13,8 +13,7 @@ import com.intellij.plugins.haxe.profiler.bridge.js.HaxeJsProfilerConfigurationS
 import com.intellij.plugins.haxe.profiler.bridge.tracy.HaxeHxcppTracyProfilerConfigurationState;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeSystemPaths;
 import com.intellij.profiler.DefaultProfilerExecutorGroup;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -44,13 +43,13 @@ public class HaxeIuProfilerExecutorSupport implements HaxeProfilerExecutorSuppor
     "/haxe/profilerboot/ijhaxe/CppTelemetry.hx");
 
   @Override
-  public @Nullable Integer hashlinkSamplesPerSecondFor(@NotNull Executor executor) {
+  public @Nullable Integer hashlinkSamplesPerSecondFor(Executor executor) {
     if (!(HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeHlProfilerConfigurationState state)) return null;
     return state.getSamplesPerSecond();
   }
 
   @Override
-  public @Nullable List<String> hxcppProfilingAdditionsFor(@NotNull Executor executor, @NotNull Path dumpPath) {
+  public @Nullable List<String> hxcppProfilingAdditionsFor(Executor executor, Path dumpPath) {
     if (!(HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeHxcppProfilerConfigurationState)) return null;
     Path macroRoot = extractBootMacro();
     if (macroRoot == null) return null;
@@ -67,7 +66,7 @@ public class HaxeIuProfilerExecutorSupport implements HaxeProfilerExecutorSuppor
   }
 
   @Override
-  public @Nullable List<String> hxcppTracyAdditionsFor(@NotNull Executor executor) {
+  public @Nullable List<String> hxcppTracyAdditionsFor(Executor executor) {
     if (!(HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeHxcppTracyProfilerConfigurationState state)) return null;
     // HXCPP_TELEMETRY is the master switch, HXCPP_TRACY picks the tracy
     // implementation, and the zones need the stack-frame instrumentation.
@@ -86,7 +85,7 @@ public class HaxeIuProfilerExecutorSupport implements HaxeProfilerExecutorSuppor
   }
 
   @Override
-  public @Nullable List<String> hlProfilingAdditionsFor(@NotNull Executor executor) {
+  public @Nullable List<String> hlProfilingAdditionsFor(Executor executor) {
     if (!(HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeHlProfilerConfigurationState)) return null;
     // hl_profile is the compile-side profiling switch by convention: heaps'
     // main loop emits an end-of-frame marker and pauses sampling across
@@ -96,7 +95,7 @@ public class HaxeIuProfilerExecutorSupport implements HaxeProfilerExecutorSuppor
   }
 
   @Override
-  public @Nullable List<String> flashProfilingAdditionsFor(@NotNull Executor executor) {
+  public @Nullable List<String> flashProfilingAdditionsFor(Executor executor) {
     if (!(HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeFlashProfilerConfigurationState)) return null;
     // advanced-telemetry embeds the EnableTelemetry swf tag (swf-version 17+):
     // the runtime then streams its own Scout telemetry - frames, render
@@ -107,13 +106,13 @@ public class HaxeIuProfilerExecutorSupport implements HaxeProfilerExecutorSuppor
   }
 
   @Override
-  public @Nullable Integer jsSamplingIntervalUsFor(@NotNull Executor executor) {
+  public @Nullable Integer jsSamplingIntervalUsFor(Executor executor) {
     if (!(HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeJsProfilerConfigurationState state)) return null;
     return state.getSamplingIntervalUs();
   }
 
   @Override
-  public @Nullable List<String> jsProfilingAdditionsFor(@NotNull Executor executor) {
+  public @Nullable List<String> jsProfilingAdditionsFor(Executor executor) {
     if (!(HaxeProfilerConfigurations.stateFor(executor) instanceof HaxeJsProfilerConfigurationState)) return null;
     // the sampled positions map back to .hx through the compiler's js
     // source map; both define spellings cover haxe versions before and
@@ -123,7 +122,7 @@ public class HaxeIuProfilerExecutorSupport implements HaxeProfilerExecutorSuppor
   }
 
   @Override
-  public boolean hxcppTracyElevatedFor(@NotNull Executor executor) {
+  public boolean hxcppTracyElevatedFor(Executor executor) {
     // tracy's system tracing has Windows and Linux backends only;
     // elevating on macOS would gain nothing
     if (!SystemInfo.isWindows && !SystemInfo.isLinux) return false;
@@ -132,7 +131,7 @@ public class HaxeIuProfilerExecutorSupport implements HaxeProfilerExecutorSuppor
   }
 
   @Override
-  public @NotNull List<ProfilerEntry> profilerExecutorsFor(HaxeProfilableRunConfiguration.@NotNull Lane lane) {
+  public List<ProfilerEntry> profilerExecutorsFor(HaxeProfilableRunConfiguration.Lane lane) {
     DefaultProfilerExecutorGroup group = DefaultProfilerExecutorGroup.Companion.getInstance();
     if (group == null) return List.of();
     Set<String> typeIds = HaxeProfilerConfigurations.typeIdsFor(lane);

@@ -6,11 +6,10 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiNamedElement;
-import com.intellij.psi.search.searches.DefinitionsScopedSearch;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiNamedElement;
+import consulo.language.psi.search.DefinitionsScopedSearch;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -32,9 +31,9 @@ import java.util.Set;
 ///
 /// TODO: module-level properties (`static var x(get, never)` beside a module
 ///  function `get_x`) get no family; the lookup goes through the class model.
-public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
-                                 @NotNull List<HaxeMethod> getters,
-                                 @NotNull List<HaxeMethod> setters) {
+public record HaxePropertyFamily(List<HaxeFieldDeclaration> properties,
+                                 List<HaxeMethod> getters,
+                                 List<HaxeMethod> setters) {
   public static final String GETTER_PREFIX = "get_";
   public static final String SETTER_PREFIX = "set_";
 
@@ -71,7 +70,7 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
    * A setter needs {@code set} in the same way.
    */
   @Nullable
-  public static HaxeFieldDeclaration propertyOfAccessor(@NotNull HaxeMethod method) {
+  public static HaxeFieldDeclaration propertyOfAccessor(HaxeMethod method) {
     String name = method.getName();
     String prefix = accessorPrefixOf(name);
     HaxeClassModel declaringClass = method.getModel().getDeclaringClass();
@@ -95,8 +94,7 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
    * name, which happens when an accessor is renamed to a name without its
    * prefix.
    */
-  @NotNull
-  public Map<PsiNamedElement, String> renamesFor(@NotNull PsiElement member, @NotNull String newName) {
+  public Map<PsiNamedElement, String> renamesFor(PsiElement member, String newName) {
     String propertyName = propertyNameFor(member, newName);
     if (propertyName == null) return Map.of();
     Map<PsiNamedElement, String> renames = new LinkedHashMap<>();
@@ -109,7 +107,7 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
 
   /** The property name that a member's new name implies: the new name itself for a property, the part after the prefix for an accessor. Null when an accessor's new name drops its prefix. */
   @Nullable
-  private static String propertyNameFor(@NotNull PsiElement member, @NotNull String newName) {
+  private static String propertyNameFor(PsiElement member, String newName) {
     String prefix = declarationOf(member) instanceof HaxeMethod accessor ? accessorPrefixOf(accessor.getName()) : null;
     if (prefix == null) return newName;
     return newName.startsWith(prefix) ? newName.substring(prefix.length()) : null;
@@ -122,13 +120,12 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
     return methodName.startsWith(SETTER_PREFIX) ? SETTER_PREFIX : null;
   }
 
-  private static boolean hasBoundAccessor(@NotNull HaxeFieldDeclaration field) {
+  private static boolean hasBoundAccessor(HaxeFieldDeclaration field) {
     return field.getModel() instanceof HaxeFieldModel model
            && (model.getGetterType().isGetter() || model.getSetterType().isSetter());
   }
 
-  @NotNull
-  private static HaxePropertyFamily familyOf(@NotNull HaxeFieldDeclaration property) {
+  private static HaxePropertyFamily familyOf(HaxeFieldDeclaration property) {
     Set<HaxeFieldDeclaration> properties = new LinkedHashSet<>();
     collectDeclaredAbove(property, properties);
     for (HaxeFieldDeclaration declared : List.copyOf(properties)) properties.addAll(implementationsOf(declared));
@@ -149,7 +146,7 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
    * asked for its own members, since the model's field lookups leave
    * interface bodies out.
    */
-  private static void collectDeclaredAbove(@NotNull HaxeFieldDeclaration property, @NotNull Set<HaxeFieldDeclaration> out) {
+  private static void collectDeclaredAbove(HaxeFieldDeclaration property, Set<HaxeFieldDeclaration> out) {
     out.add(property);
     if (!(property.getModel() instanceof HaxeFieldModel model) || model.getDeclaringClass() == null) return;
     for (HaxeClassModel supertype : allSupertypesOf(model.getDeclaringClass())) {
@@ -163,8 +160,7 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
   }
 
   /** The parent classes and implemented interfaces of the type, transitively, nearest first. */
-  @NotNull
-  private static List<HaxeClassModel> allSupertypesOf(@NotNull HaxeClassModel type) {
+  private static List<HaxeClassModel> allSupertypesOf(HaxeClassModel type) {
     List<HaxeClassModel> supertypes = new ArrayList<>();
     Set<HaxeClass> visited = new HashSet<>();
     Deque<HaxeClassModel> pending = new ArrayDeque<>(directSupertypesOf(type));
@@ -177,8 +173,7 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
     return supertypes;
   }
 
-  @NotNull
-  private static List<HaxeClassModel> directSupertypesOf(@NotNull HaxeClassModel type) {
+  private static List<HaxeClassModel> directSupertypesOf(HaxeClassModel type) {
     List<HaxeClassModel> supertypes = new ArrayList<>();
     if (type.getParentClass() != null) supertypes.add(type.getParentClass());
     for (HaxeClassReferenceModel implemented : type.getImplementingInterfaces()) {
@@ -188,8 +183,7 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
   }
 
   /** The same-named properties in the types below the property's own, at any depth; for an interface property, its implementations. */
-  @NotNull
-  private static List<HaxeFieldDeclaration> implementationsOf(@NotNull HaxeFieldDeclaration property) {
+  private static List<HaxeFieldDeclaration> implementationsOf(HaxeFieldDeclaration property) {
     List<HaxeFieldDeclaration> implementations = new ArrayList<>();
     for (PsiElement definition : definitionsBelow(property.getComponentName())) {
       if (definition instanceof HaxeFieldDeclaration implementation) implementations.add(implementation);
@@ -198,7 +192,6 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
   }
 
   /** The accessor and its overrides at any depth; empty when the property binds no such accessor. */
-  @NotNull
   private static List<HaxeMethod> withOverrides(@Nullable HaxeMethodModel accessor) {
     if (accessor == null) return List.of();
     List<HaxeMethod> methods = new ArrayList<>();
@@ -210,7 +203,6 @@ public record HaxePropertyFamily(@NotNull List<HaxeFieldDeclaration> properties,
   }
 
   /** The same-named members in every inheritor of the member's class. The search expects the name element, not the declaration. */
-  @NotNull
   private static List<PsiElement> definitionsBelow(@Nullable HaxeComponentName name) {
     if (name == null) return List.of();
     return new ArrayList<>(DefinitionsScopedSearch.search(name).findAll());

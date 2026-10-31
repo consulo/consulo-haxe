@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -12,11 +12,10 @@ import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -65,7 +64,7 @@ public final class HaxeSyntaxMigrationFixes {
   /// redundant repeated untyped stays valid).
   public static final Map<String, ApiMigration> MODERN_APIS = invert(DEPRECATED_APIS);
 
-  private record Edit(@NotNull TextRange range, @NotNull String replacement) {
+  private record Edit(TextRange range, String replacement) {
   }
 
   private HaxeSyntaxMigrationFixes() {
@@ -93,7 +92,7 @@ public final class HaxeSyntaxMigrationFixes {
    * construct the keyword cannot express.
    */
   @Nullable
-  public static HaxeFixer modernizeMetaFix(@NotNull HaxeMeta meta) {
+  public static HaxeFixer modernizeMetaFix(HaxeMeta meta) {
     PsiElement associated = HaxeMetadataUtils.getAssociatedElement(meta);
     if (associated == null) return null;
 
@@ -121,7 +120,7 @@ public final class HaxeSyntaxMigrationFixes {
 
   /** {@code enum abstract} -> {@code @:enum abstract}; token is the KENUM leaf. */
   @Nullable
-  public static HaxeFixer enumKeywordDowngradeFix(@NotNull PsiElement enumToken) {
+  public static HaxeFixer enumKeywordDowngradeFix(PsiElement enumToken) {
     HaxeAbstractTypeDeclaration declaration = PsiTreeUtil.getParentOfType(enumToken, HaxeAbstractTypeDeclaration.class);
     return declaration == null ? null : keywordToMetaFix(enumToken, "@:enum", declaration);
   }
@@ -131,7 +130,7 @@ public final class HaxeSyntaxMigrationFixes {
    * (3.4 has no immutable bindings), classes and methods get {@code @:final}.
    */
   @Nullable
-  public static HaxeFixer finalKeywordDowngradeFix(@NotNull PsiElement finalToken) {
+  public static HaxeFixer finalKeywordDowngradeFix(PsiElement finalToken) {
     if (finalToken.getParent() instanceof HaxeMutabilityModifier) {
       String fixText = HaxeBundle.message("haxe.quickfix.replace.with", "var");
       TextRange tokenRange = finalToken.getTextRange();
@@ -143,15 +142,14 @@ public final class HaxeSyntaxMigrationFixes {
 
   /** {@code extern} member modifier -> {@code @:extern}; token is the KEXTERN leaf. */
   @Nullable
-  public static HaxeFixer externModifierDowngradeFix(@NotNull PsiElement externToken) {
+  public static HaxeFixer externModifierDowngradeFix(PsiElement externToken) {
     PsiElement declaration = modifierDeclarationOf(externToken);
     return declaration == null ? null : keywordToMetaFix(externToken, "@:extern", declaration);
   }
 
   // ---- API references ----
 
-  @NotNull
-  public static HaxeFixer replaceReferenceFix(@NotNull HaxeReferenceExpression reference, @NotNull String replacement) {
+  public static HaxeFixer replaceReferenceFix(HaxeReferenceExpression reference, String replacement) {
     String fixText = HaxeBundle.message("haxe.quickfix.replace.with", replacement);
     return HaxeFixer.create(fixText, () -> apply(reference, List.of(new Edit(reference.getTextRange(), replacement))));
   }
@@ -164,7 +162,7 @@ public final class HaxeSyntaxMigrationFixes {
    * std API reference; null when nothing recognizable is there.
    */
   @Nullable
-  public static IntentionAction modernizeFixAt(@NotNull PsiFile file, @NotNull TextRange range) {
+  public static IntentionAction modernizeFixAt(PsiFile file, TextRange range) {
     PsiElement at = file.findElementAt(range.getStartOffset());
     if (at == null) return null;
 
@@ -189,8 +187,7 @@ public final class HaxeSyntaxMigrationFixes {
 
   // ---- mechanics ----
 
-  @NotNull
-  private static HaxeFixer metaToKeywordFix(@NotNull HaxeMeta meta, @NotNull String keywordForm, @NotNull Edit keywordEdit) {
+  private static HaxeFixer metaToKeywordFix(HaxeMeta meta, String keywordForm, Edit keywordEdit) {
     String fixText = HaxeBundle.message("haxe.quickfix.replace.with", keywordForm);
     return HaxeFixer.create(fixText, () -> {
       TextRange metaRange = withTrailingSpace(meta.getContainer());
@@ -198,9 +195,8 @@ public final class HaxeSyntaxMigrationFixes {
     });
   }
 
-  @NotNull
-  private static HaxeFixer keywordToMetaFix(@NotNull PsiElement keywordToken, @NotNull String metaText,
-                                            @NotNull PsiElement declaration) {
+  private static HaxeFixer keywordToMetaFix(PsiElement keywordToken, String metaText,
+                                            PsiElement declaration) {
     String fixText = HaxeBundle.message("haxe.quickfix.replace.with", metaText);
     return HaxeFixer.create(fixText, () -> {
       Edit removeKeyword = new Edit(withTrailingSpace(keywordToken), "");
@@ -211,7 +207,7 @@ public final class HaxeSyntaxMigrationFixes {
 
   /** The declaration a member/class modifier token belongs to — where inserted metadata must go. */
   @Nullable
-  private static PsiElement modifierDeclarationOf(@NotNull PsiElement modifierToken) {
+  private static PsiElement modifierDeclarationOf(PsiElement modifierToken) {
     return PsiTreeUtil.getParentOfType(modifierToken,
                                        HaxeMethodDeclaration.class, HaxeFieldDeclaration.class,
                                        HaxeClassDeclaration.class, HaxeAbstractTypeDeclaration.class,
@@ -221,7 +217,7 @@ public final class HaxeSyntaxMigrationFixes {
 
   /** The {@code abstract} keyword token of an abstract declaration, or null. */
   @Nullable
-  private static PsiElement abstractKeywordOf(@NotNull PsiElement associated) {
+  private static PsiElement abstractKeywordOf(PsiElement associated) {
     HaxeAbstractClassType classType = PsiTreeUtil.findChildOfType(associated, HaxeAbstractClassType.class);
     if (classType == null) return null;
     var token = classType.getNode().findChildByType(HaxeTokenTypes.KABSTRACT);
@@ -230,7 +226,7 @@ public final class HaxeSyntaxMigrationFixes {
 
   /** The {@code var} token of the associated field's mutability modifier, or null when not a var field. */
   @Nullable
-  private static PsiElement mutabilityVarTokenOf(@NotNull PsiElement associated) {
+  private static PsiElement mutabilityVarTokenOf(PsiElement associated) {
     HaxeMutabilityModifier mutability = PsiTreeUtil.findChildOfType(associated, HaxeMutabilityModifier.class);
     if (mutability == null) return null;
     var token = mutability.getNode().findChildByType(HaxeTokenTypes.KVAR);
@@ -239,7 +235,7 @@ public final class HaxeSyntaxMigrationFixes {
 
   /** The widest reference chain containing {@code element} ({@code Std.is}, not {@code Std}). */
   @Nullable
-  private static HaxeReferenceExpression outermostReferenceOf(@NotNull PsiElement element) {
+  private static HaxeReferenceExpression outermostReferenceOf(PsiElement element) {
     HaxeReferenceExpression reference = PsiTreeUtil.getParentOfType(element, HaxeReferenceExpression.class, false);
     while (reference != null && reference.getParent() instanceof HaxeReferenceExpression parent) {
       reference = parent;
@@ -247,13 +243,11 @@ public final class HaxeSyntaxMigrationFixes {
     return reference;
   }
 
-  @NotNull
-  private static Edit insertion(int offset, @NotNull String text) {
+  private static Edit insertion(int offset, String text) {
     return new Edit(TextRange.from(offset, 0), text);
   }
 
-  @NotNull
-  private static TextRange withTrailingSpace(@NotNull PsiElement element) {
+  private static TextRange withTrailingSpace(PsiElement element) {
     TextRange range = element.getTextRange();
     CharSequence text = element.getContainingFile().getViewProvider().getContents();
     int end = range.getEndOffset();
@@ -263,7 +257,7 @@ public final class HaxeSyntaxMigrationFixes {
     return new TextRange(range.getStartOffset(), end);
   }
 
-  private static void apply(@NotNull PsiElement context, @NotNull List<Edit> edits) {
+  private static void apply(PsiElement context, List<Edit> edits) {
     Document document = HaxeDocumentModel.fromElement(context).getDocument();
     List<Edit> backToFront = new ArrayList<>(edits);
     backToFront.sort(Comparator.comparingInt((Edit edit) -> edit.range().getStartOffset()).reversed());

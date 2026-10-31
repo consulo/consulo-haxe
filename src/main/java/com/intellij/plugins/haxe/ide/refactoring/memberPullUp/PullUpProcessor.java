@@ -24,40 +24,39 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.memberPullUp;
 
-import com.intellij.analysis.AnalysisScope;
-import com.intellij.lang.Language;
-import com.intellij.lang.findUsages.DescriptiveNameUtil;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.editor.scope.AnalysisScope;
+import consulo.language.Language;
+import consulo.language.findUsage.DescriptiveNameUtil;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.progress.ProgressManager;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.psi.*;
 import com.intellij.psi.search.searches.ClassInheritorsSearch;
-import com.intellij.psi.search.searches.ReferencesSearch;
+import consulo.language.psi.search.ReferencesSearch;
 import com.intellij.psi.util.PsiUtil;
 import com.intellij.psi.util.TypeConversionUtil;
-import com.intellij.refactoring.BaseRefactoringProcessor;
-import com.intellij.refactoring.RefactoringBundle;
-import com.intellij.refactoring.classMembers.MemberInfoBase;
+import consulo.language.editor.refactoring.BaseRefactoringProcessor;
+import consulo.language.editor.refactoring.RefactoringBundle;
+import consulo.language.editor.refactoring.classMember.MemberInfoBase;
 import com.intellij.refactoring.listeners.JavaRefactoringListenerManager;
-import com.intellij.refactoring.listeners.RefactoringEventData;
+import consulo.language.editor.refactoring.event.RefactoringEventData;
 import com.intellij.refactoring.listeners.impl.JavaRefactoringListenerManagerImpl;
 import com.intellij.refactoring.memberPullUp.PullUpData;
 import com.intellij.refactoring.memberPullUp.PullUpHelper;
-import com.intellij.refactoring.util.DocCommentPolicy;
-import com.intellij.refactoring.util.RefactoringUIUtil;
+import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
+import consulo.language.editor.refactoring.ui.RefactoringUIUtil;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
 import com.intellij.refactoring.util.duplicates.MethodDuplicatesHandler;
-import com.intellij.usageView.UsageInfo;
-import com.intellij.usageView.UsageViewDescriptor;
-import com.intellij.util.Function;
-import com.intellij.util.IncorrectOperationException;
-import com.intellij.util.Query;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.usage.UsageInfo;
+import consulo.usage.UsageViewDescriptor;
+import java.util.function.Function;
+import consulo.language.util.IncorrectOperationException;
+import consulo.application.util.query.Query;
+import consulo.util.collection.ContainerUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -80,13 +79,11 @@ public class PullUpProcessor extends BaseRefactoringProcessor implements PullUpD
   }
 
   @Override
-  @NotNull
   protected UsageViewDescriptor createUsageViewDescriptor(UsageInfo[] usages) {
     return new PullUpUsageViewDescriptor();
   }
 
   @Override
-  @NotNull
   protected UsageInfo[] findUsages() {
     final List<UsageInfo> result = new ArrayList<UsageInfo>();
     for (MemberInfo memberInfo : myMembersToMove) {
@@ -216,7 +213,7 @@ public class PullUpProcessor extends BaseRefactoringProcessor implements PullUpD
     }
   }
 
-  private PullUpHelper<MemberInfo> getProcessor(@NotNull PsiElement element) {
+  private PullUpHelper<MemberInfo> getProcessor(PsiElement element) {
     Language language = element.getLanguage();
     return getProcessor(language);
   }
@@ -231,7 +228,7 @@ public class PullUpProcessor extends BaseRefactoringProcessor implements PullUpD
     return helper;
   }
 
-  private PullUpHelper<MemberInfo> getProcessor(@NotNull MemberInfo info) {
+  private PullUpHelper<MemberInfo> getProcessor(MemberInfo info) {
     PsiReferenceList refList = info.getSourceReferenceList();
     if (refList != null) {
       return getProcessor(refList.getLanguage());
@@ -321,7 +318,6 @@ public class PullUpProcessor extends BaseRefactoringProcessor implements PullUpD
     }
 
     @Override
-    @NotNull
     public PsiElement[] getElements() {
       return new PsiElement[]{mySourceClass};
     }

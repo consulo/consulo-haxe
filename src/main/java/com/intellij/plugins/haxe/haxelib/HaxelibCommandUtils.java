@@ -18,24 +18,23 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.CapturingProcessHandler;
-import com.intellij.openapi.application.Application;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.projectRoots.SdkAdditionalData;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.CapturingProcessHandler;
+import consulo.application.Application;
+import consulo.application.ApplicationManager;
+import consulo.module.Module;
+import consulo.application.progress.ProgressManager;
+import consulo.content.bundle.Sdk;
+import consulo.content.bundle.SdkAdditionalData;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkData;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkUtil;
 import com.intellij.plugins.haxe.util.HaxeProcessUtil;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
@@ -59,8 +58,7 @@ public class HaxelibCommandUtils {
    * @return the configured haxelib for the module (or project, if the module
    * uses the project SDK); "haxelib" if not specified.
    */
-  @NotNull
-  public static String getHaxelibPath(@NotNull Module module) {
+  public static String getHaxelibPath(Module module) {
 
     // ModuleRootManager.getInstance returns either a ModuleJdkOrderEntryImpl
     // or an InheritedJdgOrderEntryImpl, as appropriate.
@@ -74,8 +72,7 @@ public class HaxelibCommandUtils {
    * @param sdk - SDK to look up haxelib for.
    * @return the configured haxelib for the SDK; "haxelib" if not specified.
    */
-  @NotNull
-  public static String getHaxelibPath(@NotNull Sdk sdk) {
+  public static String getHaxelibPath(Sdk sdk) {
 
     String haxelibPath = "haxelib";
     if (sdk != null) {
@@ -100,8 +97,7 @@ public class HaxelibCommandUtils {
    * @return a set of Strings, possibly empty, one per line of command output.
    */
 
-  @NotNull
-  public static List<String> issueHaxelibCommand(@NotNull Sdk sdk, @Nullable VirtualFile workDir, String... args) {
+  public static List<String> issueHaxelibCommand(Sdk sdk, @Nullable VirtualFile workDir, String... args) {
     Application application = ApplicationManager.getApplication();
     if (application.isDispatchThread()) {
       List<String> result = new ArrayList<>();
@@ -129,8 +125,7 @@ public class HaxelibCommandUtils {
 
   }
 
-  @NotNull
-  private static List<String> _issueHaxelibCommand(@NotNull Sdk sdk, @Nullable VirtualFile workDir, String... args) {
+  private static List<String> _issueHaxelibCommand(Sdk sdk, @Nullable VirtualFile workDir, String... args) {
 
     // TODO: Wrap the process with a timer?
 
@@ -187,7 +182,7 @@ public class HaxelibCommandUtils {
         }
 
         @Override
-        public void processTerminated(@NotNull ProcessEvent event) {
+        public void processTerminated(ProcessEvent event) {
           super.processTerminated(event);
         }
       });
@@ -205,8 +200,7 @@ public class HaxelibCommandUtils {
    * one line per entry. A tool that outlives the timeout is killed and the
    * output it produced so far is returned.
    */
-  @NotNull
-  public static List<String> getProcessStdout(@NotNull ArrayList<String> commandLineArguments,
+  public static List<String> getProcessStdout(ArrayList<String> commandLineArguments,
                                               @Nullable File dir,
                                               @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     GeneralCommandLine commandLine = new GeneralCommandLine(commandLineArguments)
@@ -223,15 +217,14 @@ public class HaxelibCommandUtils {
     try {
       return new CapturingProcessHandler(commandLine).runProcess(PROBE_TIMEOUT_MS).getStdoutLines();
     }
-    catch (com.intellij.execution.ExecutionException e) {
+    catch (consulo.process.ExecutionException e) {
       log.info("cannot run " + commandLineArguments.getFirst() + ": " + e.getMessage());
       return List.of();
     }
   }
 
   /** {@link #getProcessStdout(ArrayList, File, HaxeSdkAdditionalDataBase)} in the IDE's current directory. */
-  @NotNull
-  public static List<String> getProcessStdout(@NotNull ArrayList<String> commandLineArguments,
+  public static List<String> getProcessStdout(ArrayList<String> commandLineArguments,
                                               @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     return getProcessStdout(commandLineArguments, null, haxeSdkData);
   }

@@ -2,8 +2,8 @@ package com.intellij.plugins.haxe.ide.annotator.semantics;
 
 import com.intellij.codeInsight.intention.CommonIntentionAction;
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeAdditiveExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
@@ -11,9 +11,8 @@ import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.fixer.HaxeStringEscapeUtil;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.List;
 
@@ -22,10 +21,10 @@ public class HaxeStringInterpolationUtil {
     private static final String DOUBLE_QUOTE = "\"";
     private static final String SINGE_QUOTE = "'";
 
-    public static @NotNull CommonIntentionAction convertToInterpolationFix(HaxeAdditiveExpression additiveExpression) {
+    public static CommonIntentionAction convertToInterpolationFix(HaxeAdditiveExpression additiveExpression) {
         return new HaxeFixer(HaxeBundle.message("haxe.semantic.convert.to.string.interpolation")) {
             @Override
-            public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile file) {
+            public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
                 HaxeAdditiveExpression elementInCopy = PsiTreeUtil.findSameElementInCopy(additiveExpression, file);
                 HaxeDocumentModel documentModel = new HaxeDocumentModel(editor.getDocument(), file);
                 if(elementInCopy != null) {
@@ -118,7 +117,7 @@ public class HaxeStringInterpolationUtil {
         return text;
     }
 
-    public static @NotNull String stripStringWrapping(String text) {
+    public static String stripStringWrapping(String text) {
         return text.substring(1, text.length() - 1);
     }
 

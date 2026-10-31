@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowLaunches;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ToolNode;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Tree context menu on a plain action row or a tool row: runs it (same as
@@ -21,13 +20,13 @@ public final class HaxeRunActionNodeAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeRunActionNodeAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeRunActionNodeAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.run.action"), null, AllIcons.Actions.Execute);
     this.panel = panel;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     if (project == null) return;
     switch (panel.getSelectedUserObject()) {
@@ -38,14 +37,14 @@ public final class HaxeRunActionNodeAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     Object selected = panel.getSelectedUserObject();
     boolean plainAction = selected instanceof ActionNode actionNode && actionNode.launch() == null;
     e.getPresentation().setEnabledAndVisible(plainAction || selected instanceof ToolNode);
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

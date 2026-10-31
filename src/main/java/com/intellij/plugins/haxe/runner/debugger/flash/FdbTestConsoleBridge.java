@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
 import com.intellij.execution.filters.Filter;
-import com.intellij.execution.filters.HyperlinkInfo;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessOutputTypes;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.execution.ui.ConsoleViewContentType;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.util.Disposer;
+import consulo.execution.ui.console.HyperlinkInfo;
+import consulo.process.ProcessHandler;
+import consulo.process.ProcessOutputTypes;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.execution.ui.console.ConsoleViewContentType;
+import consulo.ui.ex.action.AnAction;
+import consulo.ide.impl.idea.openapi.util.Disposer;
 import com.intellij.openapi.util.Key;
 import javax.swing.JComponent;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The debug-session console of a flash-family TEST session: everything the
@@ -27,13 +26,13 @@ class FdbTestConsoleBridge implements ConsoleView {
   private final ConsoleView testConsole;
   private final ProcessHandler testOutputSink;
 
-  FdbTestConsoleBridge(@NotNull ConsoleView testConsole, @NotNull ProcessHandler testOutputSink) {
+  FdbTestConsoleBridge(ConsoleView testConsole, ProcessHandler testOutputSink) {
     this.testConsole = testConsole;
     this.testOutputSink = testOutputSink;
   }
 
   @Override
-  public void print(@NotNull String text, @NotNull ConsoleViewContentType contentType) {
+  public void print(String text, ConsoleViewContentType contentType) {
     Key<?> outputType = contentType == ConsoleViewContentType.ERROR_OUTPUT
                         ? ProcessOutputTypes.STDERR
                         : ProcessOutputTypes.STDOUT;
@@ -41,8 +40,7 @@ class FdbTestConsoleBridge implements ConsoleView {
   }
 
   /** fdb prefixes every app trace line with "[trace] " — stripped so the TeamCity messages start the line, as the converter expects. */
-  @NotNull
-  static String unwrapTraceLines(@NotNull String text) {
+  static String unwrapTraceLines(String text) {
     // the literal marker at the start of any line within the chunk
     return text.replaceAll("(?m)^\\[trace] ", "");
   }
@@ -55,7 +53,7 @@ class FdbTestConsoleBridge implements ConsoleView {
   }
 
   @Override
-  public void attachToProcess(@NotNull ProcessHandler processHandler) {
+  public void attachToProcess(ProcessHandler processHandler) {
     // already attached to the sink; the debug framework's attach (the fdb
     // handler, which never broadcasts output) must not rebind the printer
   }
@@ -86,22 +84,22 @@ class FdbTestConsoleBridge implements ConsoleView {
   }
 
   @Override
-  public void performWhenNoDeferredOutput(@NotNull Runnable runnable) {
+  public void performWhenNoDeferredOutput(Runnable runnable) {
     testConsole.performWhenNoDeferredOutput(runnable);
   }
 
   @Override
-  public void setHelpId(@NotNull String helpId) {
+  public void setHelpId(String helpId) {
     testConsole.setHelpId(helpId);
   }
 
   @Override
-  public void addMessageFilter(@NotNull Filter filter) {
+  public void addMessageFilter(Filter filter) {
     testConsole.addMessageFilter(filter);
   }
 
   @Override
-  public void printHyperlink(@NotNull String hyperlinkText, @Nullable HyperlinkInfo info) {
+  public void printHyperlink(String hyperlinkText, @Nullable HyperlinkInfo info) {
     testConsole.printHyperlink(hyperlinkText, info);
   }
 
@@ -116,7 +114,7 @@ class FdbTestConsoleBridge implements ConsoleView {
   }
 
   @Override
-  public AnAction @NotNull [] createConsoleActions() {
+  public AnAction [] createConsoleActions() {
     return testConsole.createConsoleActions();
   }
 

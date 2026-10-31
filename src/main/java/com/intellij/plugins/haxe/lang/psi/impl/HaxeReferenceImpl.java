@@ -20,11 +20,11 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.language.ast.ASTNode;
+import consulo.application.ApplicationManager;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeReferenceExpressionStub;
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.util.TextRange;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.refactoring.move.HaxeFileMoveHandler;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -39,20 +39,18 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.util.*;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.tree.LeafPsiElement;
+import consulo.language.impl.psi.LeafPsiElement;
 import com.intellij.psi.infos.CandidateInfo;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
-import static com.intellij.openapi.util.text.StringUtil.defaultIfEmpty;
+import static consulo.util.lang.StringUtil.defaultIfEmpty;
 import static com.intellij.plugins.haxe.lang.psi.HaxeCodeFragmentUtil.isInCodeFragment;
 import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator.searchReferencesForType;
 import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.ARRAY;
@@ -104,7 +102,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return new TextRange(0, getTextLength());
   }
 
-  @NotNull
   @Override
   public String getCanonicalText() {
     return getText();
@@ -191,7 +188,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   }
 
 
-  @NotNull
   @Override
   public JavaResolveResult advancedResolve(boolean incompleteCode) {
     PsiElement resolved = resolve(incompleteCode);
@@ -215,7 +211,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return element;
   }
 
-  @NotNull
   private JavaResolveResult[] multiResolve(boolean incompleteCode, boolean resolveToParents) {
     //
     // Resolving through this.resolve, or through the ResolveCache.resolve,
@@ -252,7 +247,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return toCandidateInfoArray(resolveToParents ? resolveNamesToParents(cachedNames) : cachedNames);
   }
 
-  protected List<? extends PsiElement> doResolve(@NotNull HaxeReference reference, boolean incompleteCode) {
+  protected List<? extends PsiElement> doResolve(HaxeReference reference, boolean incompleteCode) {
     return HaxeResolver.getInstance(reference.getProject()).resolve(reference, incompleteCode);
   }
 
@@ -283,7 +278,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
    *                       Usually, code is considered incomplete.
    * @return a (possibly empty) list of candidates that this reference matches.
    */
-  @NotNull
   @Override
   public JavaResolveResult[] multiResolve(boolean incompleteCode) {
     return multiResolve(incompleteCode, true);
@@ -307,7 +301,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return resolved;
   }
 
-  @NotNull
   @Override
   public HaxeResolveResult resolveHaxeClass() {
     if (log.isTraceEnabled()) log.trace(traceMsg("Begin resolving Haxe class:" + this.getText()));
@@ -319,7 +312,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   /**
    * Replacement for instanceof that has better logging and is easier to step over :)
    */
-  @Contract("null->false")
   private boolean isType(Class clazz) {
     if (clazz.isInstance(this)) {
       if (log.isTraceEnabled()) {
@@ -358,7 +350,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   /**
    * Replacement for instanceof that has better logging and is easier to step over :)
    */
-  @Contract("null,_->false")
   private boolean isType(Object o, Class clazz) {
     if (clazz.isInstance(o)) {
       if (log.isTraceEnabled()) traceAs(log, HaxeDebugUtil.getCallerStackFrame(), "Resolving " + o + " as class type " + clazz.getName());
@@ -368,7 +359,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return false;
   }
 
-  @NotNull
   private HaxeResolveResult resolveHaxeClassInternal() {
     HaxeResolveResult result = _resolveHaxeClassInternal();
 
@@ -413,7 +403,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return false;
   }
 
-  @NotNull
   private HaxeResolveResult _resolveHaxeClassInternal() {
     ProgressIndicatorProvider.checkCanceled();
 
@@ -841,7 +830,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
         HaxeEnumArgumentExtractor extractor = PsiTreeUtil.getParentOfType(extractedValue, HaxeEnumArgumentExtractor.class);
         if (extractor != null) {
           int index = -1;
-          @NotNull PsiElement[] children = extractor.getEnumExtractorArgumentList().getChildren();
+          PsiElement[] children = extractor.getEnumExtractorArgumentList().getChildren();
           for (int i = 0; i < children.length; i++) {
             if (children[i] == resolve) {
               index = i;
@@ -953,7 +942,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   }
 
   @Nullable
-  public static ResultHolder tryToFindTypeFromCallExpression(@NotNull HaxeFunctionLiteral literal, @NotNull PsiElement parameter) {
+  public static ResultHolder tryToFindTypeFromCallExpression(HaxeFunctionLiteral literal, PsiElement parameter) {
 
     PsiElement parent = literal.getParent();
 
@@ -1020,7 +1009,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
       return null;
   }
 
-  private static int findParameterIndex(@NotNull HaxeFunctionLiteral literal, @NotNull PsiElement parameter) {
+  private static int findParameterIndex(HaxeFunctionLiteral literal, PsiElement parameter) {
     HaxeParameterList parameterList = literal.getParameterList();
     if (parameterList != null) {
       return parameterList.getParameterList().indexOf(parameter);
@@ -1036,7 +1025,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   }
 
 
-  public boolean isClassOrAliasReferenceOf(@NotNull HaxeClass haxeClass) {
+  public boolean isClassOrAliasReferenceOf(HaxeClass haxeClass) {
     PsiElement resolve = resolve();
     PsiElement parent = getParent();
 
@@ -1056,7 +1045,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     }
   }
 
-  public boolean isPureClassReferenceOf(@NotNull HaxeClass haxeClass) {
+  public boolean isPureClassReferenceOf(HaxeClass haxeClass) {
     PsiElement resolve = resolve();
     PsiElement parent = getParent();
 
@@ -1077,7 +1066,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     }
   }
 
-  public boolean isPureClassReferenceOf(@NotNull String className) {
+  public boolean isPureClassReferenceOf(String className) {
     PsiElement resolve = resolve();
     PsiElement parent = getParent();
     // to be a pure reference the name must be exact match and
@@ -1111,7 +1100,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   }
 
   @Override
-  public PsiElement bindToElement(@NotNull PsiElement element) throws IncorrectOperationException {
+  public PsiElement bindToElement(PsiElement element) throws IncorrectOperationException {
     if (element instanceof HaxeFile) {
       bindToFile(element);
     }
@@ -1302,7 +1291,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return resolve == element;
   }
 
-  @NotNull
   @Override
   public Object[] getVariants() {
     boolean forceShowPrivateMembers = isInCodeFragment(this);
@@ -1312,7 +1300,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
 
 
 
-  @NotNull
   private static HaxeResolveResult tryGetLeftResolveResult(HaxeExpression expression) {
     final HaxeReference leftReference = PsiTreeUtil.getChildOfType(expression, HaxeReference.class);
     return leftReference != null
@@ -1344,7 +1331,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return null;
   }
 
-  @NotNull
   private static JavaResolveResult[] toCandidateInfoArray(List<? extends PsiElement> elements) {
     if (elements == null) return new JavaResolveResult[0];
     final JavaResolveResult[] result = new JavaResolveResult[elements.size()];
@@ -1391,7 +1377,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
     return null;
   }
 
-  @NotNull
   @Override
   public PsiType[] getTypeParameters() {
     // TODO:  Unimplemented.
@@ -1412,7 +1397,7 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   }
 
   @Override
-  public void processVariants(@NotNull PsiScopeProcessor processor) {
+  public void processVariants(PsiScopeProcessor processor) {
     // TODO:  Unimplemented.
     if (!skipUnimplementedWarnings) {
       log.warn("processVariants is unimplemented" + this.getClass().getName());

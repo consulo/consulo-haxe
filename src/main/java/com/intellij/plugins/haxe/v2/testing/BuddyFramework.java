@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.IndexNotReadyException;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.application.dumb.IndexNotReadyException;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +34,7 @@ public final class BuddyFramework implements HaxeTestFramework {
   private static final Set<String> SUITE_MARKERS = Set.of("buddy.BuddySuite", "buddy.Buddy");
 
   @Override
-  public @NotNull String libraryName() {
+  public String libraryName() {
     return "buddy";
   }
 
@@ -51,7 +50,7 @@ public final class BuddyFramework implements HaxeTestFramework {
   }
 
   @Override
-  public boolean isTestClass(@NotNull HaxeClass haxeClass) {
+  public boolean isTestClass(HaxeClass haxeClass) {
     if (DumbService.isDumb(haxeClass.getProject())) return false;
     try {
       return haxeClass.getModel().isClass()
@@ -64,7 +63,7 @@ public final class BuddyFramework implements HaxeTestFramework {
   }
 
   @Override
-  public boolean isTestMethod(@NotNull HaxeMethod method) {
+  public boolean isTestMethod(HaxeMethod method) {
     return false;
   }
 
@@ -77,7 +76,7 @@ public final class BuddyFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> reportingArgs(@Nullable String suiteName,
+  public List<String> reportingArgs(@Nullable String suiteName,
                                              @Nullable String reporterClasspath,
                                              boolean liveReporting) {
     // without the extracted reporter there is nothing to report through -
@@ -93,7 +92,7 @@ public final class BuddyFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> filterArgs(@Nullable String pattern) {
+  public List<String> filterArgs(@Nullable String pattern) {
     // TODO: single-spec buddy runs - buddy filters via @include metadata in
     //  code, not a define, so they need a source-level strategy
     return List.of();
@@ -108,10 +107,10 @@ public final class BuddyFramework implements HaxeTestFramework {
    * site's line number when building its Spec).
    */
   @Override
-  public @Nullable PsiElement resolveTestLocation(@NotNull Project project,
-                                                  @NotNull GlobalSearchScope scope,
-                                                  @NotNull String protocol,
-                                                  @NotNull String path) {
+  public @Nullable PsiElement resolveTestLocation(Project project,
+                                                  GlobalSearchScope scope,
+                                                  String protocol,
+                                                  String path) {
     if (!"haxe:buddy".equals(protocol)) return null;
     int separator = path.indexOf("::");
     if (separator <= 0) return null;
@@ -124,7 +123,7 @@ public final class BuddyFramework implements HaxeTestFramework {
   }
 
   @Nullable
-  private static PsiElement descriptionLiteral(@NotNull PsiFile psiFile, @NotNull String description) {
+  private static PsiElement descriptionLiteral(PsiFile psiFile, String description) {
     String text = psiFile.getText();
     int offset = text.indexOf('"' + description + '"');
     if (offset < 0) {

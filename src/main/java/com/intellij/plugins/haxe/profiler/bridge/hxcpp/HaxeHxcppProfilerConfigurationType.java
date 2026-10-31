@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.profiler.bridge.hxcpp;
 
-import com.intellij.openapi.options.UnnamedConfigurable;
+import consulo.configurable.UnnamedConfigurable;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationTypeBase;
-import com.intellij.ui.components.JBLabel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBLabel;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 
@@ -21,37 +20,37 @@ public class HaxeHxcppProfilerConfigurationType extends HaxeProfilerConfiguratio
   public static final String ID = "HaxeHxcppProfilerConfiguration";
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return ID;
   }
 
   @Override
-  public @NotNull String getDisplayName() {
+  public String getDisplayName() {
     return HaxeProfilerBundle.message("haxe.profiler.hxcpp.configuration.name");
   }
 
   @Override
-  protected @NotNull HaxeProfilableRunConfiguration.Lane lane() {
+  protected HaxeProfilableRunConfiguration.Lane lane() {
     return HaxeProfilableRunConfiguration.Lane.HXCPP;
   }
 
   @Override
-  protected @NotNull String stateElementName() {
+  protected String stateElementName() {
     return "haxeHxcppProfiler";
   }
 
   @Override
-  public @NotNull HaxeHxcppProfilerConfigurationState getTemplateState() {
+  public HaxeHxcppProfilerConfigurationState getTemplateState() {
     return new HaxeHxcppProfilerConfigurationState(getDisplayName());
   }
 
   @Override
-  public @NotNull HaxeHxcppProfilerConfigurationState copyState(@NotNull HaxeHxcppProfilerConfigurationState state) {
+  public HaxeHxcppProfilerConfigurationState copyState(HaxeHxcppProfilerConfigurationState state) {
     return new HaxeHxcppProfilerConfigurationState(state.getDisplayName());
   }
 
   @Override
-  public @NotNull UnnamedConfigurable createConfigurable(@NotNull HaxeHxcppProfilerConfigurationState state) {
+  public UnnamedConfigurable createConfigurable(HaxeHxcppProfilerConfigurationState state) {
     return new UnnamedConfigurable() {
       @Override
       public @Nullable JComponent createComponent() {

@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.profiler;
 
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.ide.actions.RevealFileAction;
-import com.intellij.notification.Notification;
-import com.intellij.notification.NotificationAction;
-import com.intellij.notification.NotificationGroup;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.ide.impl.idea.ide.actions.RevealFileAction;
+import consulo.project.ui.notification.Notification;
+import consulo.ide.impl.idea.notification.NotificationAction;
+import consulo.project.ui.notification.NotificationGroup;
 import com.intellij.notification.NotificationGroupManager;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.project.Project;
+import consulo.ui.NotificationType;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -35,13 +34,13 @@ public final class HaxeProfilingNotifier {
    * as {0}; each lane explains its own dump rules. With a {@code session}
    * the outcome lands in its profiler tab instead of a notification.
    */
-  public static void watch(@NotNull Project project, @NotNull ProcessHandler handler,
-                           @NotNull Path dumpPath, @NotNull String missingMessageKey,
+  public static void watch(Project project, ProcessHandler handler,
+                           Path dumpPath, String missingMessageKey,
                            @Nullable HaxeProfilerProcessUi.Session session) {
     long startedAt = System.currentTimeMillis();
     handler.addProcessListener(new ProcessListener() {
       @Override
-      public void processTerminated(@NotNull ProcessEvent event) {
+      public void processTerminated(ProcessEvent event) {
         notifyOutcome(project, dumpPath, startedAt, missingMessageKey, event.getExitCode(), session);
       }
     });
@@ -73,7 +72,7 @@ public final class HaxeProfilingNotifier {
   }
 
   /** Announces a finished snapshot with an action opening it, or revealing the file where no profiler viewer exists. */
-  public static void notifySnapshotReady(@NotNull Project project, @NotNull String content, @NotNull Path snapshot) {
+  public static void notifySnapshotReady(Project project, String content, Path snapshot) {
     Notification notification = group().createNotification(content, NotificationType.INFORMATION);
     HaxeProfilerSnapshotOpener opener = HaxeProfilerSnapshotOpener.getInstance();
     if (opener != null) {
@@ -88,8 +87,8 @@ public final class HaxeProfilingNotifier {
   }
 
   /** Explains an empty capture in the run's profiler tab, or in a warning when the run has none. */
-  public static void reportNothingCaptured(@NotNull Project project, @Nullable HaxeProfilerProcessUi.Session session,
-                                           @NotNull String content) {
+  public static void reportNothingCaptured(Project project, @Nullable HaxeProfilerProcessUi.Session session,
+                                           String content) {
     if (session != null) {
       session.failed(content);
     }
@@ -99,7 +98,6 @@ public final class HaxeProfilingNotifier {
   }
 
   /** The profiling notification group. */
-  @NotNull
   public static NotificationGroup group() {
     return NotificationGroupManager.getInstance().getNotificationGroup("haxe.profiler");
   }

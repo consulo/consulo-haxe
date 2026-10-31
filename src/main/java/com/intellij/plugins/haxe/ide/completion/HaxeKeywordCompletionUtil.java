@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.PrioritizedLookupElement;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 
 import java.util.List;
 import java.util.Set;
@@ -126,12 +125,12 @@ public class HaxeKeywordCompletionUtil {
     }
   }
 
-  public static @NotNull LookupElement keyword(KeywordCompletionData dataElement, float priority) {
+  public static LookupElement keyword(KeywordCompletionData dataElement, float priority) {
     return PrioritizedLookupElement.withPriority(keyword(dataElement), priority);
   }
 
 
-  public static @NotNull LookupElement keyword(KeywordCompletionData data) {
+  public static LookupElement keyword(KeywordCompletionData data) {
 
     String elementName = data.getKeyword().toString();
     String templateValue = data.getTemplate();

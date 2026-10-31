@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.model.HaxeGenericParamModel;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 public abstract class HaxeTypeParameterDeclarationPsiMixinImpl extends AbstractHaxePsiClass implements HaxeTypeParameterDeclaration {
   private HaxeTypeParameterScope scope;
 
-  public HaxeTypeParameterDeclarationPsiMixinImpl(@NotNull ASTNode node) {
+  public HaxeTypeParameterDeclarationPsiMixinImpl(ASTNode node) {
     super(node);
   }
 
-  public HaxeTypeParameterDeclarationPsiMixinImpl(@NotNull HaxeClassStub stub, @NotNull IElementType type) {
+  public HaxeTypeParameterDeclarationPsiMixinImpl(HaxeClassStub stub, IElementType type) {
     super(stub, type);
   }
 
@@ -41,7 +40,7 @@ public abstract class HaxeTypeParameterDeclarationPsiMixinImpl extends AbstractH
   }
 
 
-  public @NotNull HaxeGenericParamModel getModel() {
+  public HaxeGenericParamModel getModel() {
     return (HaxeGenericParamModel)super.getModel();
   }
 

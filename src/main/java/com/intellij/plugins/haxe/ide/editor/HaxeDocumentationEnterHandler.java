@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.ide.editor;
 
-import com.intellij.application.options.CodeStyle;
-import com.intellij.codeInsight.editorActions.enter.EnterHandlerDelegateAdapter;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.actionSystem.EditorActionHandler;
-import com.intellij.openapi.util.Ref;
+import consulo.language.codeStyle.CodeStyle;
+import consulo.language.editor.action.EnterHandlerDelegateAdapter;
+import consulo.dataContext.DataContext;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.action.EditorActionHandler;
+import consulo.util.lang.ref.Ref;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.ide.HaxeCommenter;
 import com.intellij.plugins.haxe.ide.documentation.settings.HaxeDocSettings;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiDocCommentImpl;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.psi.util.PsiUtilCore;
-import com.intellij.util.text.CharArrayUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiUtilCore;
+import consulo.util.lang.CharArrayUtil;
 
 import java.util.regex.Pattern;
 
@@ -32,11 +31,11 @@ public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
 
     @Override
     public Result preprocessEnter(
-            @NotNull PsiFile file,
-            @NotNull Editor editor,
-            @NotNull Ref<Integer> caretOffsetRef,
-            @NotNull Ref<Integer> caretAdvance,
-            @NotNull DataContext dataContext,
+            PsiFile file,
+            Editor editor,
+            Ref<Integer> caretOffsetRef,
+            Ref<Integer> caretAdvance,
+            DataContext dataContext,
             EditorActionHandler originalHandler
     ) {
         if (file instanceof HaxeFile) {
@@ -87,7 +86,7 @@ public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
      * description columns) instead of falling back to the body indent.
      */
     @Override
-    public Result postProcessEnter(@NotNull PsiFile file, @NotNull Editor editor, @NotNull DataContext dataContext) {
+    public Result postProcessEnter(PsiFile file, Editor editor, DataContext dataContext) {
         if (!(file instanceof HaxeFile)) return Result.Continue;
         if (!HaxeDocSettings.getInstance().getState().enterKeepsIndentation) return Result.Continue;
         Document document = editor.getDocument();
@@ -116,7 +115,7 @@ public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
         return Result.Continue;
     }
 
-    private static boolean isInsideDocsWithoutCloseTag(@NotNull PsiFile file, int caretOffset) {
+    private static boolean isInsideDocsWithoutCloseTag(PsiFile file, int caretOffset) {
         PsiElement elementAtOffset = PsiUtilCore.getElementAtOffset(file, caretOffset);
         // the offset lands on a token INSIDE the lazily parsed comment - the comment is its parent
         HaxePsiDocCommentImpl docComment = PsiTreeUtil.getParentOfType(elementAtOffset, HaxePsiDocCommentImpl.class, false);
@@ -136,7 +135,7 @@ public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
     /**
      * Removes all other documentation blocks from text to avoid accidentally finding endTag belonging to a different block.
      */
-    private static @NotNull String getDocumentWithoutDocumentationBlocks(HaxePsiDocCommentImpl docComment) {
+    private static String getDocumentWithoutDocumentationBlocks(HaxePsiDocCommentImpl docComment) {
         String text = docComment.getText();
         int startTag = text.indexOf(DOC_COMMENT_PREFIX);
         String startOfDocument = text.substring(0, startTag + DOC_COMMENT_PREFIX.length());
@@ -151,8 +150,7 @@ public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
     /**
      * Temp solution to find line indentation (should probably be handled by formatter)
      */
-    @NotNull
-    private static String getLineIndent(@NotNull String lineText) {
+    private static String getLineIndent(String lineText) {
         int indentLength = lineText.stripLeading().length();
         return lineText.substring(0, lineText.length() - indentLength);
     }

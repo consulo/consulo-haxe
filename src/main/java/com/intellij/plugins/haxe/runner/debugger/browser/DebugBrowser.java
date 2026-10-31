@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
-import com.intellij.ide.browsers.WebBrowser;
+import consulo.webBrowser.WebBrowser;
 import com.intellij.ide.browsers.WebBrowserManager;
 import com.intellij.plugins.haxe.runner.debugger.browser.BrowserRunConfiguration.BrowserFamily;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The debugger's view of the IDE browser registry (Settings | Tools | Web

@@ -16,18 +16,17 @@
 package com.intellij.plugins.haxe.buildsystem.hxml.model;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileSystem;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileSystem;
 import com.intellij.plugins.haxe.buildsystem.hxml.psi.mixin.HxmlReference;
 import com.intellij.plugins.haxe.hxml.psi.*;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -114,7 +113,7 @@ public class HXMLProjectModel {
     }
   }
 
-  private static @NotNull List<PsiFile> getHxmlReferencedFiles(PsiFile psiFile) {
+  private static List<PsiFile> getHxmlReferencedFiles(PsiFile psiFile) {
     List<HxmlReference> hxmlReferences = UsefulPsiTreeUtil.getChildren(psiFile, HxmlReference.class);
       return hxmlReferences.stream().map(HxmlReference::resolveFileReference).filter(Objects::nonNull).toList();
   }
@@ -187,7 +186,7 @@ public class HXMLProjectModel {
 
 
   @Nullable
-  public List<String> getProperties(@NotNull String propertyName) {
+  public List<String> getProperties(String propertyName) {
     if (propertyName.isEmpty()) {
       return null;
     }

@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.codeInspection.LocalQuickFix;
-import com.intellij.codeInspection.ProblemDescriptor;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.regex.Pattern;
 
@@ -26,37 +25,37 @@ import java.util.regex.Pattern;
 final class HaxeCompilerImportQuickFix implements IntentionAction, LocalQuickFix {
   private final String qualifiedName;
 
-  HaxeCompilerImportQuickFix(@NotNull String qualifiedName) {
+  HaxeCompilerImportQuickFix(String qualifiedName) {
     this.qualifiedName = qualifiedName;
   }
 
   @Override
-  public @NotNull String getText() {
+  public String getText() {
     return HaxeBundle.message("haxe.diagnostics.fix.import", qualifiedName);
   }
 
   @Override
-  public @NotNull String getName() {
+  public String getName() {
     return getText();
   }
 
   @Override
-  public @NotNull String getFamilyName() {
+  public String getFamilyName() {
     return HaxeBundle.message("haxe.diagnostics.fix.family");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     return file instanceof HaxeFile && !alreadyImported(file);
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     HaxeAddImportHelper.addImport(qualifiedName, file);
   }
 
   @Override
-  public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
     PsiElement element = descriptor.getPsiElement();
     if (element != null) {
       HaxeAddImportHelper.addImport(qualifiedName, element.getContainingFile());
@@ -68,7 +67,7 @@ final class HaxeCompilerImportQuickFix implements IntentionAction, LocalQuickFix
     return true;
   }
 
-  private boolean alreadyImported(@NotNull PsiFile file) {
+  private boolean alreadyImported(PsiFile file) {
     // the whole statement `import <qualified name>;` with any whitespace around the path
     Pattern statement = Pattern.compile("import\\s+" + Pattern.quote(qualifiedName) + "\\s*;");
     return PsiTreeUtil.findChildrenOfType(file, HaxeImportStatement.class).stream()

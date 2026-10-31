@@ -24,9 +24,8 @@ import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.model.HaxeAbstractClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -78,9 +77,9 @@ public class SpecificFunctionReference extends SpecificTypeReference {
   @Nullable final public Object constantValue;
 
   public SpecificFunctionReference(List<HaxeArgument> arguments,
-                                   @NotNull ResultHolder returnValue,
+                                   ResultHolder returnValue,
                                    @Nullable HaxeMethodModel method,
-                                   @NotNull PsiElement context,
+                                   PsiElement context,
                                    @Nullable Object constantValue) {
     super(context);
 
@@ -92,16 +91,16 @@ public class SpecificFunctionReference extends SpecificTypeReference {
   }
 
   public SpecificFunctionReference(List<HaxeArgument> arguments,
-                                   @NotNull ResultHolder returnValue,
+                                   ResultHolder returnValue,
                                    @Nullable HaxeMethodModel method,
-                                   @NotNull PsiElement context) {
+                                   PsiElement context) {
     this(arguments, returnValue, method, context, null);
   }
 
   public SpecificFunctionReference(List<HaxeArgument> arguments,
-                                   @NotNull ResultHolder returnValue,
+                                   ResultHolder returnValue,
                                    @Nullable HaxeFunctionType functionType,
-                                   @NotNull PsiElement context) {
+                                   PsiElement context) {
     super(context);
 
     this.arguments = arguments;
@@ -336,7 +335,7 @@ public class SpecificFunctionReference extends SpecificTypeReference {
   }
 
   @Override
-  public void appendCacheKey(@NotNull StringBuilder out, @NotNull Set<SpecificTypeReference> walkPath) {
+  public void appendCacheKey(StringBuilder out, Set<SpecificTypeReference> walkPath) {
     if (!walkPath.add(this)) {
       out.append(CACHE_KEY_CYCLE);
       return;
@@ -372,7 +371,7 @@ public class SpecificFunctionReference extends SpecificTypeReference {
     return toPresentationString(false); // XXX: If there's an anonymous function, should we be adding it here?
   }
 
-  public SpecificFunctionReference withTypes(@NotNull List<HaxeArgument> newArgs, @NotNull ResultHolder newReturnType) {
+  public SpecificFunctionReference withTypes(List<HaxeArgument> newArgs, ResultHolder newReturnType) {
     return new SpecificFunctionReference( newArgs, newReturnType, method, context, constantValue) ;
   }
 

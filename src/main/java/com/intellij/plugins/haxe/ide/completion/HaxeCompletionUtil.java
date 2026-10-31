@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.InsertionContext;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.completion.lookup.InsertionContext;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.List;
 
@@ -56,7 +55,7 @@ public class HaxeCompletionUtil {
     return previousChar.equals("#");
   }
 
-  public static boolean isInReferenceChain(@NotNull PsiElement position) {
+  public static boolean isInReferenceChain(PsiElement position) {
     HaxeReference reference = PsiTreeUtil.getParentOfType(position, HaxeReference.class);
     if(reference != null) {
       return reference.getChildren().length > 1;
@@ -64,7 +63,7 @@ public class HaxeCompletionUtil {
     return false;
   }
 
-  public static boolean isInMetadataOfType(@NotNull PsiElement position, HaxeMetadataTypeName typeName) {
+  public static boolean isInMetadataOfType(PsiElement position, HaxeMetadataTypeName typeName) {
     HaxeMetadataCompileTimeMeta parentMeta = PsiTreeUtil.getParentOfType(position, HaxeMetadataCompileTimeMeta.class);
     if (parentMeta != null && parentMeta.isType(typeName)) {
       return true;

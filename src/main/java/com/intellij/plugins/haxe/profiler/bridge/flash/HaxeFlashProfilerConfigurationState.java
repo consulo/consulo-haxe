@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.flash;
 
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationStateBase;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * State of one "Flash Profiler" configuration: its user-visible name. The
@@ -11,12 +10,12 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class HaxeFlashProfilerConfigurationState extends HaxeProfilerConfigurationStateBase {
 
-  public HaxeFlashProfilerConfigurationState(@NotNull String displayName) {
+  public HaxeFlashProfilerConfigurationState(String displayName) {
     super(displayName);
   }
 
   @Override
-  public @NotNull String getConfigurationTypeId() {
+  public String getConfigurationTypeId() {
     return HaxeFlashProfilerConfigurationType.ID;
   }
 }

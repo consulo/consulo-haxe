@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildsystem;
 
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
@@ -20,11 +19,10 @@ public enum HaxeBuildFileType {
 
   private final Icon icon;
 
-  HaxeBuildFileType(@NotNull Icon icon) {
+  HaxeBuildFileType(Icon icon) {
     this.icon = icon;
   }
 
-  @NotNull
   public Icon getIcon() {
     return icon;
   }

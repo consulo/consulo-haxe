@@ -6,8 +6,7 @@ import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,13 +15,12 @@ import java.util.Map;
 @CustomLog
 public class HaxeParameterUtil {
 
-  @NotNull
   public static Map<Integer, ParameterToArgumentAndResolver> mapArgumentsToParameters(
-    @NotNull HaxeCallExpression callExpression,
-    @NotNull List<HaxeParameterModel> parameterModelList,
-    @NotNull List<HaxeExpression> argumentList,
+    HaxeCallExpression callExpression,
+    List<HaxeParameterModel> parameterModelList,
+    List<HaxeExpression> argumentList,
     boolean isStatic,
-    @NotNull HaxeGenericResolver methodResolver
+    HaxeGenericResolver methodResolver
   ) {
 
     Map<Integer, ParameterToArgumentAndResolver> map = new HashMap<>();
@@ -77,8 +75,8 @@ public class HaxeParameterUtil {
     return holder;
   }
 
-  private static ResultHolder findArgumentType(@NotNull HaxeCallExpression callExpression,
-                                        @NotNull HaxeGenericResolver resolver,
+  private static ResultHolder findArgumentType(HaxeCallExpression callExpression,
+                                        HaxeGenericResolver resolver,
                                         HaxeExpression expression) {
     HaxeExpressionEvaluatorContext evaluatorContext = new HaxeExpressionEvaluatorContext(callExpression);
     HaxeExpressionEvaluator.evaluate(expression, evaluatorContext, resolver);
@@ -86,6 +84,6 @@ public class HaxeParameterUtil {
     return result;
   }
 
-  public record ParameterToArgumentAndResolver(int index, @NotNull HaxeParameterModel parameter,@Nullable HaxeExpression argumentExpression, @Nullable ResultHolder argumentType, @Nullable HaxeGenericResolver resolver){}
+  public record ParameterToArgumentAndResolver(int index, HaxeParameterModel parameter,@Nullable HaxeExpression argumentExpression, @Nullable ResultHolder argumentType, @Nullable HaxeGenericResolver resolver){}
 
 }

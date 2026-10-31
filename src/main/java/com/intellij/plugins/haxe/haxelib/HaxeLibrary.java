@@ -16,16 +16,15 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.roots.libraries.Library;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.content.bundle.Sdk;
+import consulo.content.OrderRootType;
+import consulo.content.library.Library;
+import consulo.virtualFileSystem.VirtualFile;
 
 import com.intellij.plugins.haxe.util.HaxeFileUtil;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.security.InvalidParameterException;
 import java.util.*;
@@ -48,7 +47,7 @@ public class HaxeLibrary {
   // TODO: Add the extraParams.hxml data here.  Use the hxml parser; see LimeUtil.getLimeProjectModel() as an example.
 
 
-  private HaxeLibrary(@NotNull String name, @NotNull String version,  @NotNull VirtualFile libraryRoot, @NotNull ModuleLibraryCache owner) {
+  private HaxeLibrary(String name, String version,  VirtualFile libraryRoot, ModuleLibraryCache owner) {
     myCache = owner;
     myLibraryRoot = libraryRoot.getUrl();
 
@@ -92,7 +91,6 @@ public class HaxeLibrary {
    * Private because it's only used by collectDependents.
    * Returns a List instead of a HaxeLibraryList to keep synchronized access down.
    */
-  @NotNull
   private List<HaxeLibraryDependency> getDirectDependents() {
     List<HaxelibMetadata.Dependency> mdDependencies = myMetadata.getDependencies();
     if (null == mdDependencies || mdDependencies.isEmpty()) {
@@ -109,7 +107,6 @@ public class HaxeLibrary {
   /**
    * Get all dependent libraries in search order.
    */
-  @NotNull
   public HaxeLibraryList collectDependents() {
     LinkedHashMap<String, HaxeLibraryDependency> collection = new LinkedHashMap<String, HaxeLibraryDependency>();
     collectDependentsInternal(collection);
@@ -120,7 +117,7 @@ public class HaxeLibrary {
     return list;
   }
 
-  private void collectDependentsInternal(/*modifies*/ final @NotNull LinkedHashMap<String, HaxeLibraryDependency> collection) {
+  private void collectDependentsInternal(/*modifies*/ final LinkedHashMap<String, HaxeLibraryDependency> collection) {
     List<HaxeLibraryDependency> dependencies = getDirectDependents();
 
     for (HaxeLibraryDependency dependency : dependencies) {
@@ -144,7 +141,6 @@ public class HaxeLibrary {
   /**
    * Get the internal name of the library.
    */
-  @NotNull
   public String getName() {
     return myName;
   }
@@ -152,7 +148,6 @@ public class HaxeLibrary {
   /**
    * Get the display name of the library.
    */
-  @NotNull
   public String getPresentableName() {
     // TODO: Figure out what extra decorations we might need, like the version, 'dependency of', etc.
     return getName();
@@ -165,7 +160,6 @@ public class HaxeLibrary {
     return cp;
   }
 
-  @NotNull
   public HaxeClasspathEntry getSourceRoot() {
     if (CURRENT_DIR.equals(myRelativeClasspath)) {
       return getLibraryRoot();
@@ -173,16 +167,13 @@ public class HaxeLibrary {
     return new HaxeClasspathEntry(myName, HaxeFileUtil.joinPath(myLibraryRoot, myRelativeClasspath));
   }
 
-  @NotNull
   public HaxeClasspathEntry getLibraryRoot() {
     return new HaxeClasspathEntry(myName, myLibraryRoot);
   }
 
-  @NotNull
   public HaxelibSemVer getVersion() {
     return mySemVer;
   }
-  @NotNull
   public String getVersionString() {
     String version = myMetadata.getVersion();
     if (version == null) {
@@ -223,7 +214,6 @@ public class HaxeLibrary {
    * Create a new reference for this library.
    * @param isManaged whether or not this reference is a "managed reference".
    */
-  @NotNull
   public HaxeLibraryReference createReference(boolean isManaged) {
     return new HaxeLibraryReference(myCache, myName, mySemVer, isManaged);
   }
@@ -231,12 +221,10 @@ public class HaxeLibrary {
   /**
    * Create a new unmanaged reference for this library.
    */
-  @NotNull
   public HaxeLibraryReference createReference() {
     return new HaxeLibraryReference(myCache, myName, mySemVer);
   }
 
-  @NotNull
   public HaxeLibraryReference createReference(HaxelibSemVer override) {
     return new HaxeLibraryReference(myCache, myName, override);
   }

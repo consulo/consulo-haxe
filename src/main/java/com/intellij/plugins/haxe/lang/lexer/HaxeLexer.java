@@ -18,17 +18,16 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lexer.LookAheadLexer;
-import com.intellij.lexer.MergingLexerAdapter;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.lexer.LookAheadLexer;
+import consulo.language.lexer.MergingLexerAdapter;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.tree.TokenSet;
+import consulo.language.psi.PsiFile;
+import consulo.language.ast.TokenSet;
 import java.util.Map;
 import java.util.function.Supplier;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
 
@@ -61,7 +60,7 @@ public class HaxeLexer extends LookAheadLexer {
    * context ({@link HaxeConditionalExpression#definitionsForLexing(Project, PsiFile)});
    * the project-wide set without a file.
    */
-  public static HaxeLexer forFile(@NotNull Project project, @Nullable PsiFile file) {
+  public static HaxeLexer forFile(Project project, @Nullable PsiFile file) {
     return new HaxeLexer(project, () -> HaxeConditionalExpression.definitionsForLexing(project, file), true);
   }
 

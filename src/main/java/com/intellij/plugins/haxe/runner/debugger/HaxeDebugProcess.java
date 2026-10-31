@@ -20,13 +20,12 @@ package com.intellij.plugins.haxe.runner.debugger;
 import com.intellij.lang.javascript.flex.debug.FlexDebugProcess;
 import com.intellij.lang.javascript.flex.projectStructure.model.FlexBuildConfiguration;
 import com.intellij.lang.javascript.flex.run.BCBasedRunnerParameters;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.ReadAction;
+import consulo.module.Module;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapSourceScopes;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.evaluation.XDebuggerEditorsProvider;
-import org.jetbrains.annotations.NotNull;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
 
 import java.io.IOException;
 import java.util.List;
@@ -42,12 +41,11 @@ public class HaxeDebugProcess extends FlexDebugProcess {
   public HaxeDebugProcess(final XDebugSession session,
                           final FlexBuildConfiguration bc,
                           final BCBasedRunnerParameters params,
-                          @NotNull final List<String> sourceDirectories) throws IOException {
+                          final List<String> sourceDirectories) throws IOException {
     super(session, bc, params);
     this.sourceDirectories = sourceDirectories;
   }
 
-  @NotNull
   @Override
   public XDebuggerEditorsProvider getEditorsProvider() {
     return new HaxeDebuggerEditorsProvider();

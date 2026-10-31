@@ -18,19 +18,18 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.application.ApplicationManager;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
 import com.intellij.openapi.projectRoots.impl.ProjectJdkImpl;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.roots.ProjectRootManager;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.ProjectRootManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkData;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -75,8 +74,7 @@ public class HaxelibSdkUtils {
    * @return the SDK instance, or DefaultSDK if the name of the selected SDK does not correspond
    * to any existing SDK instance.
    */
-  @NotNull
-  public static Sdk lookupSdk(@NotNull Module module) {
+  public static Sdk lookupSdk(Module module) {
     ModuleRootManager mgr = ModuleRootManager.getInstance(module);
     Sdk sdk = null != mgr ? mgr.getSdk() : null;
     if (null == sdk) {
@@ -92,8 +90,7 @@ public class HaxelibSdkUtils {
    * @return the SDK instance, or DefaultSDK if the name of the selected SDK does not correspond
    * to any existing SDK instance.
    */
-  @NotNull
-  public static Sdk lookupSdk(@NotNull Project project) {
+  public static Sdk lookupSdk(Project project) {
     ProjectRootManager mgr = ProjectRootManager.getInstance(project);
     Sdk sdk = null != mgr ? mgr.getProjectSdk() : null;
     if (null == sdk) {
@@ -101,7 +98,7 @@ public class HaxelibSdkUtils {
     }
     return sdk;
   }
-  public static boolean isValidHaxeSdk(@NotNull Sdk haxeSdk) {
+  public static boolean isValidHaxeSdk(Sdk haxeSdk) {
     HaxeSdkData data = (HaxeSdkData)haxeSdk.getSdkAdditionalData();
     if(data == null) return false;
     if(!Files.exists(Path.of(data.getHomePath()))) return false;
@@ -109,7 +106,6 @@ public class HaxelibSdkUtils {
   }
 
 
-  @NotNull
   public static Sdk getDefaultSDK(String errorMessage) {
     if (null != errorMessage) {
       // We can argue whether this is just a warning, because we "fix" the

@@ -5,8 +5,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * One library's server-side metadata, parsed from {@code haxelib info}
@@ -14,16 +13,16 @@ import org.jetbrains.annotations.Nullable;
  * banner, blank lines) before the {@code Name:} field — parsing keys on the
  * field labels, never on line positions.
  */
-public record HaxelibLibraryInfo(@NotNull String name,
-                                 @NotNull String description,
-                                 @NotNull String website,
-                                 @NotNull String license,
-                                 @NotNull String owner,
-                                 @NotNull String latestVersion,
-                                 @NotNull List<Release> releases) {
+public record HaxelibLibraryInfo(String name,
+                                 String description,
+                                 String website,
+                                 String license,
+                                 String owner,
+                                 String latestVersion,
+                                 List<Release> releases) {
 
   /** One release line: {@code 2013-12-31 22:17:57 0.9.2 : Restore Emscripten support}. */
-  public record Release(@NotNull String version, @NotNull String date, @NotNull String note) {
+  public record Release(String version, String date, String note) {
   }
 
   // a release line: date, version, then ':' and the release note
@@ -32,7 +31,7 @@ public record HaxelibLibraryInfo(@NotNull String name,
 
   /** Parses one {@code haxelib info} invocation's output; null when no {@code Name:} field is present (unknown library, network failure). */
   @Nullable
-  public static HaxelibLibraryInfo parse(@NotNull List<String> infoOutput) {
+  public static HaxelibLibraryInfo parse(List<String> infoOutput) {
     String name = null;
     String description = "";
     String website = "";
@@ -70,8 +69,7 @@ public record HaxelibLibraryInfo(@NotNull String name,
     return new HaxelibLibraryInfo(name, description, website, license, owner, latestVersion, List.copyOf(releases));
   }
 
-  @NotNull
-  private static String valueOf(@NotNull String fieldLine) {
+  private static String valueOf(String fieldLine) {
     return fieldLine.substring(fieldLine.indexOf(':') + 1).trim();
   }
 }

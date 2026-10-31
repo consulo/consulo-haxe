@@ -19,8 +19,8 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeObjectLiteralImpl;
@@ -34,12 +34,11 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import com.intellij.psi.*;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.stub.StubElement;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
 import org.apache.commons.lang3.NotImplementedException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -53,7 +52,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
 
   private SpecificHaxeClassReference reference;
 
-  public HaxeClassModel(@NotNull HaxeClass haxeClass) {
+  public HaxeClassModel(HaxeClass haxeClass) {
     this.haxeClass = haxeClass;
   }
 
@@ -73,16 +72,13 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return name.substring(0, 1).equals(name.substring(0, 1).toUpperCase());
   }
 
-  @NotNull
   public HaxeClassReference getReference() {
     return new HaxeClassReference(this, this.getPsi());
   }
-  @NotNull
   public HaxeClassReference createReference(PsiElement context) {
     return new HaxeClassReference(this, context);
   }
 
-  @NotNull
   public ResultHolder getInstanceType() {
     return getInstanceReference().createHolder();
   }
@@ -92,7 +88,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     }
     return reference;
   }
-  @NotNull
   public SpecificHaxeClassReference createSpecificReference(PsiElement context) {
         return SpecificHaxeClassReference.withGenerics(createReference(context),getSpecifics());
   }
@@ -102,7 +97,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     HaxeClass haxeClass1 = reference.getHaxeClass();
     if (haxeClass1 != null) {
       if (!reference.getHaxeClass().isValid()) return false;
-      for (@NotNull ResultHolder specific : reference.getSpecifics()) {
+      for (ResultHolder specific : reference.getSpecifics()) {
         if (!specific.getType().context.isValid()) {
           return false;
         }
@@ -111,7 +106,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return true;
   }
 
-  @NotNull
   public List<HaxeClassReferenceModel> getExtendingTypes() {
     List<HaxeType> list = getExtendsList();
     List<HaxeClassReferenceModel> out = new ArrayList<HaxeClassReferenceModel>();
@@ -121,7 +115,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return out;
   }
 
-  @NotNull
   public List<HaxeClassReferenceModel> getImplementingInterfaces() {
     List<HaxeType> list = getImplementsList();
     List<HaxeClassReferenceModel> out = new ArrayList<HaxeClassReferenceModel>();
@@ -168,7 +161,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return hasCompileTimeMeta(HaxeMeta.CORE_TYPE);
   }
 
-  public boolean hasCompileTimeMeta(@NotNull HaxeMetadataTypeName name) {
+  public boolean hasCompileTimeMeta(HaxeMetadataTypeName name) {
     HaxeClassStub stub = haxeClass.getHaxeStub();
     if (stub != null) {
       Boolean stubValue = stub.hasMetadata(name.asCompileTimeText());
@@ -339,7 +332,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
   @Nullable
   //TODO mlo: rewrite:
   //WARNING!  if underlying is just a TypeParameter then  this can resolve to anything and a class return type can not be guarantied
-  public SpecificHaxeClassReference getUnderlyingClassReference(@NotNull HaxeGenericResolver resolver) {
+  public SpecificHaxeClassReference getUnderlyingClassReference(HaxeGenericResolver resolver) {
     if (!isAbstractType() && !isTypedef()) return null;
 
     PsiElement element = getBasePsi();
@@ -513,21 +506,18 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return null;
   }
 
-  @NotNull
   public List<HaxeBaseMemberModel> getMembers(String name, @Nullable HaxeGenericResolver resolver) {
     if (name == null) return List.of();
     List<HaxeNamedComponent> members = haxeClass.findHaxeMemberByName(name, resolver);
     return members.stream().map(HaxeBaseMemberModel::fromPsi).toList();
   }
 
-  @NotNull
   public List<HaxeBaseMemberModel> getMembers(@Nullable HaxeGenericResolver resolver) {
     final List<HaxeBaseMemberModel> members = new ArrayList<>();
     members.addAll(getMethods(resolver));
     members.addAll(getFields());
     return members;
   }
-  @NotNull
   public List<HaxeBaseMemberModel> getAllMembers(@Nullable HaxeGenericResolver resolver) {
     final List<HaxeBaseMemberModel> members = new ArrayList<>();
     members.addAll(getAllMethods(resolver));
@@ -542,7 +532,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return models;
   }
 
-  @NotNull
   public List<HaxeBaseMemberModel> getMembersSelf() {
     if(haxeClass instanceof AbstractHaxePsiClass psiClass) {
       HaxeClassStub greenStub = psiClass.getGreenStub();
@@ -656,7 +645,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return null;
   }
 
-  @NotNull
   public HaxeClass getPsi() {
     return haxeClass;
   }
@@ -670,25 +658,22 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
   public PsiIdentifier getNamePsi() {
     return haxeClass.getNameIdentifier();
   }
-  @NotNull
   public List<HaxeType> getExtendsList() {
     return CachedValuesManager.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getHaxeExtendsListCached);
   }
-  private static List<HaxeType> getHaxeExtendsListCached(@NotNull HaxeClass haxeClass) {
+  private static List<HaxeType> getHaxeExtendsListCached(HaxeClass haxeClass) {
     List<HaxeType> list = haxeClass.getHaxeExtendsList();
     return  List.copyOf(list);
   }
 
-  @NotNull
   public List<HaxeType> getImplementsList() {
     return CachedValuesManager.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getHaxeImplementsListCached);
   }
-  private static List<HaxeType> getHaxeImplementsListCached(@NotNull HaxeClass haxeClass) {
+  private static List<HaxeType> getHaxeImplementsListCached(HaxeClass haxeClass) {
     List<HaxeType> list = haxeClass.getHaxeImplementsList();
     return  List.copyOf(list);
   }
 
-  @NotNull
   public HaxeDocumentModel getDocument() {
     return new HaxeDocumentModel(haxeClass);
   }
@@ -823,7 +808,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return getGenericParamPsi() != null;
   }
 
-  @NotNull
   public List<HaxeGenericParamModel> getGenericParams() {
     final List<HaxeGenericParamModel> out = new ArrayList<>();
     // anonymous structures does not have TypeParameters on their own, but their parent may declare them.
@@ -841,7 +825,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return CachedValuesManager.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getGenericParamPsiCached);
   }
 
-  private static HaxeGenericParam getGenericParamPsiCached(@NotNull HaxeClass haxeClass) {
+  private static HaxeGenericParam getGenericParamPsiCached(HaxeClass haxeClass) {
     boolean isAnonymous = haxeClass instanceof HaxeAnonymousType;
     //TODO Should probably rewrite so that changes in parent will invalidate cache
     HaxeGenericParam param = isAnonymous ? getGenericParamFromParent(haxeClass) : haxeClass.getGenericParam();
@@ -857,7 +841,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return type.getGenericParam();
   }
 
-  @NotNull
   public HaxeGenericResolver getGenericResolver(@Nullable HaxeGenericResolver parentResolver) {
     HaxeGenericParam param = getGenericParamPsi();
     if (param != null) {
@@ -876,7 +859,6 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     }
     return new HaxeGenericResolver();
   }
-  @NotNull
   private ResultHolder[] getSpecifics() {
     HaxeGenericParam param = getGenericParamPsi();
     if (param == null) return new ResultHolder[0];

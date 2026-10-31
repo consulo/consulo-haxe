@@ -1,14 +1,14 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.ui.popup.JBPopupFactory;
-import com.intellij.openapi.ui.popup.PopupStep;
-import com.intellij.openapi.ui.popup.util.BaseListPopupStep;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.DumbService;
+import consulo.ui.ex.popup.JBPopupFactory;
+import consulo.ui.ex.popup.PopupStep;
+import consulo.ui.ex.popup.BaseListPopupStep;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowLaunches;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
@@ -18,9 +18,8 @@ import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchKind;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ProgramNode;
-import com.intellij.execution.Executor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.executor.Executor;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.Icon;
 import java.util.List;
@@ -40,13 +39,13 @@ public final class HaxeProfileProgramAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeProfileProgramAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeProfileProgramAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.profile.action"), null, AllIcons.Actions.Profile);
     this.panel = panel;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     Object selected = panel.getSelectedUserObject();
     if (project == null) return;
@@ -59,7 +58,7 @@ public final class HaxeProfileProgramAction extends DumbAwareAction {
     BaseListPopupStep<ProfilerEntry> step =
       new BaseListPopupStep<>(HaxeBundle.message("haxe.toolwindow.profile.action"), entries) {
         @Override
-        public @NotNull String getTextFor(ProfilerEntry entry) {
+        public String getTextFor(ProfilerEntry entry) {
           return entry.displayName();
         }
 
@@ -79,7 +78,7 @@ public final class HaxeProfileProgramAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     Project project = e.getProject();
     List<ProfilerEntry> entries = project != null ? profilerEntriesFor(panel.getSelectedUserObject()) : List.of();
     // no profiler runner accepts a configuration while the project indexes - Run/Debug gray out then too
@@ -97,7 +96,7 @@ public final class HaxeProfileProgramAction extends DumbAwareAction {
     return lane == null ? List.of() : HaxeProfilerExecutorSupport.profilerExecutors(lane);
   }
 
-  private static void profile(@NotNull Project project, @Nullable Object selected, @NotNull Executor executor) {
+  private static void profile(Project project, @Nullable Object selected, Executor executor) {
     switch (selected) {
       case ProgramNode programNode -> HaxeToolWindowLaunches.profileProgram(project, programNode, executor);
       case ActionNode actionNode when actionNode.launch() != null -> HaxeToolWindowLaunches.profileAction(project, actionNode, executor);
@@ -106,7 +105,7 @@ public final class HaxeProfileProgramAction extends DumbAwareAction {
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

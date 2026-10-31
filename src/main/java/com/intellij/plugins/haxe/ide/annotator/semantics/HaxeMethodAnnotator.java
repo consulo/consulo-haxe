@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.codeInsight.intention.IntentionAction;
+import consulo.language.editor.intention.IntentionAction;
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
@@ -21,11 +21,10 @@ import com.intellij.plugins.haxe.model.fixer.HaxeModifierRemoveFixer;
 import com.intellij.plugins.haxe.model.fixer.HaxeSimpleFixer;
 import com.intellij.plugins.haxe.model.type.HaxeMacroUtil;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 
@@ -40,7 +39,7 @@ import static com.intellij.plugins.haxe.lang.psi.HaxePsiModifier.STATIC;
 public class HaxeMethodAnnotator implements Annotator {
 
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkip(element)) return;
 
     if (element instanceof HaxeMethod haxeMethod) {
@@ -137,12 +136,12 @@ public class HaxeMethodAnnotator implements Annotator {
    static IntentionAction createAddSuperFix(HaxeMethodModel methodModel) {
      return new HaxeSimpleFixer(HaxeBundle.message("haxe.inspections.insert.super")) {
        @Override
-       public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+       public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
          insertSuper(editor, file, methodModel.getBodyPsi());
        }
 
        @Override
-       public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile file) {
+       public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
          PsiElement body = PsiTreeUtil.findSameElementInCopy(methodModel.getBodyPsi(), file);
          insertSuper(editor, file, body);
          return IntentionPreviewInfo.DIFF;

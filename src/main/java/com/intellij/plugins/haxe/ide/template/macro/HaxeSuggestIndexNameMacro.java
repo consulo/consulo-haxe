@@ -21,10 +21,9 @@ import com.intellij.codeInsight.template.*;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.util.HaxeMacroUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.Function;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import java.util.function.Function;
+import consulo.util.collection.ContainerUtil;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -43,14 +42,13 @@ public class HaxeSuggestIndexNameMacro extends Macro {
     return HaxeBundle.message("macro.haxe.index.name");
   }
 
-  @NotNull
   @Override
   public String getDefaultValue() {
     return "i";
   }
 
   @Override
-  public Result calculateResult(@NotNull Expression[] params, ExpressionContext context) {
+  public Result calculateResult(Expression[] params, ExpressionContext context) {
     final PsiElement at = context.getPsiElementAtStartOffset();
     final Set<HaxeComponentName> variables = HaxeMacroUtil.findVariables(at);
     final Set<String> names = new HashSet<String>(ContainerUtil.map(variables, new Function<HaxeComponentName, String>() {

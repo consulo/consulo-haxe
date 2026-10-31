@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -58,8 +57,7 @@ public final class HaxeCallArgumentFill {
   }
 
   /** The arguments of the list that the fill moves to a new line; empty when the joined line fits the margin. */
-  @NotNull
-  public static List<ASTNode> movedArguments(@NotNull ASTNode list, @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe) {
+  public static List<ASTNode> movedArguments(ASTNode list, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
     return HaxeWrapMemo.cached(list, BROKEN_ARGUMENTS_MEMO, common, haxe, () -> computeBrokenArguments(list, common, haxe));
   }
 
@@ -124,7 +122,7 @@ public final class HaxeCallArgumentFill {
    * other list.
    */
   @Nullable
-  public static ASTNode filledListOf(@NotNull ASTNode node) {
+  public static ASTNode filledListOf(ASTNode node) {
     ASTNode list = PARAMETER_AND_ARGUMENT_LISTS.contains(node.getElementType()) ? node : node.getTreeParent();
     if (list == null) return null;
     if (list.getElementType() == NEW_EXPRESSION) return list;

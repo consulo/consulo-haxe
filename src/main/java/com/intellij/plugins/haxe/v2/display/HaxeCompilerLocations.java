@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.document.Document;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.Location;
 import com.intellij.plugins.haxe.display.protocol.Range;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
@@ -15,18 +15,17 @@ import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.lang.util.HaxeExpressionUtil;
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.usageView.UsageInfo;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.usage.UsageInfo;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -43,14 +42,14 @@ final class HaxeCompilerLocations {
 
   /** The file a location names, or null when it is gone or the location names no usable path. */
   @Nullable
-  static VirtualFile fileOf(@NotNull Location location) {
+  static VirtualFile fileOf(Location location) {
     if (HaxeExternalPaths.absolutePathOf(location.file()) == null) return null;
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(location.file());
     return file != null && file.isValid() ? file : null;
   }
 
   @Nullable
-  static PsiFile psiFileOf(@NotNull Project project, @NotNull Location location) {
+  static PsiFile psiFileOf(Project project, Location location) {
     VirtualFile file = fileOf(location);
     return file == null ? null : PsiManager.getInstance(project).findFile(file);
   }
@@ -67,7 +66,7 @@ final class HaxeCompilerLocations {
    * referenced name, or null when unknown.
    */
   @Nullable
-  static UsageInfo usageIn(@NotNull PsiFile file, @NotNull Range range, @Nullable String name) {
+  static UsageInfo usageIn(PsiFile file, Range range, @Nullable String name) {
     TextRange textRange = textRangeIn(file, range);
     if (textRange == null) return null;
     PsiReference reference = file.findReferenceAt(textRange.getStartOffset());
@@ -86,7 +85,7 @@ final class HaxeCompilerLocations {
 
   /** The left-hand reference of the compound assignment ending at {@code end} that assigns {@code name}, else null. */
   @Nullable
-  private static PsiReference compoundAssignmentTarget(@NotNull PsiFile file, int end, @Nullable String name) {
+  private static PsiReference compoundAssignmentTarget(PsiFile file, int end, @Nullable String name) {
     if (end == 0) return null;
     PsiElement candidate = file.findElementAt(end - 1);
     while (candidate != null && candidate.getTextRange().getEndOffset() == end) {
@@ -98,13 +97,13 @@ final class HaxeCompilerLocations {
     return null;
   }
 
-  private static boolean isCompound(@NotNull HaxeAssignExpression assignment) {
+  private static boolean isCompound(HaxeAssignExpression assignment) {
     IElementType operator = HaxeExpressionUtil.getAssignOperationElementType(assignment);
     return operator != null && operator != HaxeTokenTypes.OASSIGN;
   }
 
   @Nullable
-  private static PsiReference assignedReference(@NotNull HaxeAssignExpression assignment, @Nullable String name) {
+  private static PsiReference assignedReference(HaxeAssignExpression assignment, @Nullable String name) {
     List<HaxeExpression> sides = assignment.getExpressionList();
     if (sides.isEmpty()) return null;
     PsiReference left = sides.get(0) instanceof PsiReference reference ? reference : null;
@@ -120,7 +119,7 @@ final class HaxeCompilerLocations {
    * the element there is not it.
    */
   @Nullable
-  static PsiElement declarationIn(@NotNull PsiFile file, @NotNull Range range) {
+  static PsiElement declarationIn(PsiFile file, Range range) {
     TextRange textRange = textRangeIn(file, range);
     if (textRange == null) return null;
     PsiElement element = file.findElementAt(textRange.getStartOffset());
@@ -140,7 +139,7 @@ final class HaxeCompilerLocations {
    * the range. An enclosing declaration's name lies outside it.
    */
   @Nullable
-  private static HaxeNamedComponent declarationSpannedBy(@NotNull PsiFile file, @NotNull TextRange range) {
+  private static HaxeNamedComponent declarationSpannedBy(PsiFile file, TextRange range) {
     PsiElement leaf = file.findElementAt(range.getStartOffset());
     while (leaf instanceof PsiWhiteSpace || leaf instanceof PsiComment) {
       leaf = PsiTreeUtil.nextLeaf(leaf);
@@ -151,7 +150,7 @@ final class HaxeCompilerLocations {
   }
 
   @Nullable
-  private static TextRange textRangeIn(@NotNull PsiFile file, @NotNull Range range) {
+  private static TextRange textRangeIn(PsiFile file, Range range) {
     Document document = PsiDocumentManager.getInstance(file.getProject()).getDocument(file);
     return document == null ? null : HaxeDiagnosticsFetcher.toTextRange(document, range);
   }

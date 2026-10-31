@@ -17,16 +17,16 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
 import com.intellij.openapi.roots.*;
-import com.intellij.openapi.roots.libraries.Library;
-import com.intellij.openapi.roots.libraries.LibraryTable;
-import com.intellij.openapi.roots.libraries.LibraryTablesRegistrar;
+import consulo.content.library.Library;
+import consulo.content.library.LibraryTable;
+import consulo.content.library.LibraryTablesRegistrar;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.util.io.FileUtil;
 import com.intellij.openapi.vfs.*;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
@@ -37,10 +37,9 @@ import com.intellij.plugins.haxe.util.HaxeStringUtil;
 import com.intellij.psi.xml.XmlDocument;
 import com.intellij.psi.xml.XmlFile;
 import com.intellij.psi.xml.XmlTag;
-import com.intellij.util.Processor;
+import consulo.application.util.function.Processor;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
@@ -79,7 +78,7 @@ public class HaxelibUtil {
    * @return
    */
   @Nullable
-  public static VirtualFile getLibraryBasePath(@NotNull final Sdk sdk, VirtualFile workDir) {
+  public static VirtualFile getLibraryBasePath(final Sdk sdk, VirtualFile workDir) {
     String workDirPath = workDir.getCanonicalPath();
     VirtualFile file = null;
     if (libBasePathCache.containsKey(workDirPath)) {
@@ -95,7 +94,7 @@ public class HaxelibUtil {
     return file;
   }
   @Nullable
-  private static VirtualFile _getLibraryBasePath(@NotNull final Sdk sdk, VirtualFile workDir) {
+  private static VirtualFile _getLibraryBasePath(final Sdk sdk, VirtualFile workDir) {
       List<String> output = HaxelibCommandUtils.issueHaxelibCommand(sdk, workDir, "config");
       for (String s : output) {
         // a newer haxelib prints notices around the path
@@ -110,7 +109,7 @@ public class HaxelibUtil {
   }
 
 
-  public static VirtualFile getLibraryRoot(@NotNull Sdk sdk, ModuleLibraryCache libraryCache, @NotNull String libName, String libVersion) {
+  public static VirtualFile getLibraryRoot(Sdk sdk, ModuleLibraryCache libraryCache, String libName, String libVersion) {
     LocalFileSystem lfs = LocalFileSystem.getInstance();
 
     VirtualFile workDirectory = libraryCache.getHaxelibWorkDirectory();
@@ -238,8 +237,7 @@ public class HaxelibUtil {
   //      but that's not so great, either.  The reason I don't like it in this module is
   //      that this has to reach back out to HaxelibProjectUpdater to find the library cache for
   //      the module.
-  @NotNull
-  public static HaxeLibraryList getModuleLibraries(@NotNull final Module module) {
+  public static HaxeLibraryList getModuleLibraries(final Module module) {
     ModuleRootManager rootManager = ModuleRootManager.getInstance(module);
     if (null == rootManager) return new HaxeLibraryList(module);
 
@@ -277,8 +275,7 @@ public class HaxelibUtil {
    * @return a (possibly empty) list of the classpaths for all of the libraries
    *         that are specified on the project (in the library pane).
    */
-  @NotNull
-  public static HaxeLibraryList getProjectLibraries(@NotNull Project project, boolean filterManagedLibs, boolean filterUnmanagedLibs) {
+  public static HaxeLibraryList getProjectLibraries(Project project, boolean filterManagedLibs, boolean filterUnmanagedLibs) {
 
     LibraryTable libraryTable = LibraryTablesRegistrar.getInstance().getLibraryTable(project);
     if (filterManagedLibs && filterUnmanagedLibs) {
@@ -309,7 +306,7 @@ public class HaxelibUtil {
    * @return The relative path, or null if the path isn't a library path.
    */
   @Nullable
-  public static String getLibraryRelativeDirectory(@NotNull Sdk sdk, VirtualFile workDirectory, String path) {
+  public static String getLibraryRelativeDirectory(Sdk sdk, VirtualFile workDirectory, String path) {
     if (null == path || path.isEmpty()) {
       return null;
     }
@@ -333,7 +330,7 @@ public class HaxelibUtil {
    * @return
    */
   @Nullable
-  public static HaxeLibraryInfo deriveLibraryInfoFromPath(@NotNull ModuleLibraryCache libraryCache, String path) {
+  public static HaxeLibraryInfo deriveLibraryInfoFromPath(ModuleLibraryCache libraryCache, String path) {
     // TODO: Figure out how to get info from paths that are dev paths?  Don't need that for current callers.
     VirtualFile workDirectory = libraryCache.getHaxelibWorkDirectory();
     Sdk sdk = libraryCache.getSdk();
@@ -359,8 +356,7 @@ public class HaxelibUtil {
    * @param xmlFile name of the configuration file to read
    * @return a list of dependent libraries; may be empty, won't have duplicates.
    */
-  @NotNull
-  public static List<HaxeLibData> getHaxelibDataFromXmlFile(@NotNull XmlFile xmlFile) {
+  public static List<HaxeLibData> getHaxelibDataFromXmlFile(XmlFile xmlFile) {
     List<HaxeLibraryReference> haxelibNewItems = new ArrayList<HaxeLibraryReference>();
     List<HaxeLibData> haxeLibData = new ArrayList<>();
     XmlDocument document = xmlFile.getDocument();
@@ -379,8 +375,7 @@ public class HaxelibUtil {
     }
     return haxeLibData;
   }
-  @NotNull
-  public static HaxeLibraryList createHaxelibsFromHaxeLibData(@NotNull Module module, @NotNull List<HaxeLibData> haxeLibData, ModuleLibraryCache libraryManager) {
+  public static HaxeLibraryList createHaxelibsFromHaxeLibData(Module module, List<HaxeLibData> haxeLibData, ModuleLibraryCache libraryManager) {
     List<HaxeLibraryReference> haxelibNewItems = new ArrayList<>();
     List<MissingLibInfo> missingList = new ArrayList<>();
 

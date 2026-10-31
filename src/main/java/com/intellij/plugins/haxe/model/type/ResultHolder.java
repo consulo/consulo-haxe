@@ -22,11 +22,10 @@ package com.intellij.plugins.haxe.model.type;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.model.evaluator.assign.HaxeAssignEvaluation;
 import com.intellij.plugins.haxe.model.evaluator.assign.HaxeTypeCompatible;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.EqualsAndHashCode;
 import lombok.Setter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -38,7 +37,6 @@ public class ResultHolder {
 
   @Setter private boolean cacheable = true;
 
-  @NotNull
   private SpecificTypeReference type;
   // NOTE: morph flag is used for typeParameters (prevent updating type)
   // while mutate is used for final fields (prevent update assigned value)
@@ -47,11 +45,10 @@ public class ResultHolder {
   private int mutationCount = 0;
 
 
-  public ResultHolder(@NotNull SpecificTypeReference type) {
+  public ResultHolder(SpecificTypeReference type) {
     this.type = type;
   }
 
-  @NotNull
   public SpecificTypeReference getType() {
     return type;
   }
@@ -261,7 +258,7 @@ public class ResultHolder {
   }
 
   // context is important for recursion guards, make sure you dont use the same context for type and nullwrapped type
-  public ResultHolder wrapInNullType(@NotNull PsiElement context) {
+  public ResultHolder wrapInNullType(PsiElement context) {
     return getType().wrapInNullType(context).createHolder();
   }
 
@@ -270,7 +267,7 @@ public class ResultHolder {
   }
 
 
-  public @NotNull ResultHolder noCache() {
+  public ResultHolder noCache() {
     setCacheable(false);
     return this;
   }

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.CompletionLocation;
-import com.intellij.codeInsight.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionLocation;
+import consulo.language.editor.completion.CompletionParameters;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.lookup.*;
 import com.intellij.plugins.haxe.ide.lookup.indexed.HaxeIndexedStaticMemberLookupElement;
@@ -13,10 +13,9 @@ import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressi
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionEvaluation;
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionUtil;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.*;
 
@@ -25,7 +24,7 @@ import static com.intellij.plugins.haxe.ide.lookup.HaxeCompletionPriorityData.*;
 public class HaxeCompletionPriorityUtil {
 
 
-  public static void calculatePriority(HaxeLookupElement haxeLookupElement, @NotNull CompletionLocation location) {
+  public static void calculatePriority(HaxeLookupElement haxeLookupElement, CompletionLocation location) {
     HaxeCompletionPriorityData priority = haxeLookupElement.getPriority();
     if(priority.done) return;
     CompletionParameters parameters = location.getCompletionParameters();
@@ -323,7 +322,7 @@ public class HaxeCompletionPriorityUtil {
 
   }
 
-  private static @NotNull List<String> getWords(String lookupName) {
+  private static List<String> getWords(String lookupName) {
     String[] camelCaseWords = lookupName.split("(?=[A-Z])");
     return Arrays.stream(camelCaseWords).map(String::toLowerCase).toList();
   }

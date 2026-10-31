@@ -22,15 +22,13 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
 public class HaxeParameterDescriptionBuilder {
 
-  @NotNull
   static HaxeParameterDescription[] buildFromList(@Nullable List<HaxeParameter> parameters, HaxeResolveResult resolveResult) {
     if (parameters == null || parameters.size() == 0) return new HaxeParameterDescription[0];
 
@@ -47,7 +45,6 @@ public class HaxeParameterDescriptionBuilder {
     return result;
   }
 
-  @NotNull
   private static HaxeParameterDescription build(HaxeParameter parameter, HaxeResolveResult resolveResult) {
     final HaxeParameterModel model = new HaxeParameterModel(parameter);
 

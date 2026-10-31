@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.configurations.PathEnvironmentVariableUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.process.PathEnvironmentVariableUtil;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkData;
 import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -48,7 +47,7 @@ public enum HaxeRuntimeTool {
   @FunctionalInterface
   public interface Environment {
     @Nullable
-    String get(@NotNull String name);
+    String get(String name);
   }
 
   public static final Environment PROCESS_ENVIRONMENT = System::getenv;
@@ -60,10 +59,10 @@ public enum HaxeRuntimeTool {
   private final Function<HaxeBuildToolSettings, String> override;
   private final List<String> environmentVariables;
 
-  HaxeRuntimeTool(@NotNull String name,
-                  @NotNull Function<HaxeSdkAdditionalDataBase, String> sdkConfiguredPath,
-                  @NotNull Function<HaxeBuildToolSettings, String> override,
-                  @NotNull List<String> environmentVariables) {
+  HaxeRuntimeTool(String name,
+                  Function<HaxeSdkAdditionalDataBase, String> sdkConfiguredPath,
+                  Function<HaxeBuildToolSettings, String> override,
+                  List<String> environmentVariables) {
     this.name = name;
     this.sdkConfiguredPath = sdkConfiguredPath;
     this.override = override;
@@ -71,14 +70,12 @@ public enum HaxeRuntimeTool {
   }
 
   /** The executable's file name on this OS ({@code neko.exe} on Windows). */
-  @NotNull
   public String executableName() {
     return HaxeSdkUtilBase.getExecutableName(name);
   }
 
   /** The project's Build Tools override, empty when unset. */
-  @NotNull
-  public String override(@NotNull Project project) {
+  public String override(Project project) {
     return override.apply(HaxeBuildToolSettings.getInstance(project));
   }
 
@@ -98,7 +95,7 @@ public enum HaxeRuntimeTool {
 
   /** The executable the tool's own variables name, every entry tried as the file itself and as a directory holding it, in table order. */
   @Nullable
-  public String fromEnvironment(@NotNull Environment environment) {
+  public String fromEnvironment(Environment environment) {
     for (String variable : environmentVariables) {
       for (String entry : HaxeEnvironmentVariables.parsePathList(environment.get(variable))) {
         String found = executableOrInDirectory(entry);
@@ -110,7 +107,7 @@ public enum HaxeRuntimeTool {
 
   /** The copy a PATH lookup finds (absolute); null when none. */
   @Nullable
-  public String fromPath(@NotNull Environment environment) {
+  public String fromPath(Environment environment) {
     String path = environment.get(PATH_VARIABLE);
     if (path == null) return null;
     File onPath = PathEnvironmentVariableUtil.findInPath(executableName(), path, null);
@@ -119,14 +116,14 @@ public enum HaxeRuntimeTool {
 
   /** The environment's copy, else the PATH's: what an empty SDK field inherits, and what a new SDK starts with. */
   @Nullable
-  public String fromEnvironmentOrPath(@NotNull Environment environment) {
+  public String fromEnvironmentOrPath(Environment environment) {
     String fromEnvironment = fromEnvironment(environment);
     return fromEnvironment != null ? fromEnvironment : fromPath(environment);
   }
 
   /** The SDK's copy, else the environment's, else the PATH's: what an empty Build Tools override inherits. */
   @Nullable
-  public String inheritedDefault(@Nullable Sdk sdk, @NotNull Environment environment) {
+  public String inheritedDefault(@Nullable Sdk sdk, Environment environment) {
     return inheritedDefault(fromSdk(sdk), environment);
   }
 
@@ -137,7 +134,7 @@ public enum HaxeRuntimeTool {
    * environment's, else the PATH's.
    */
   @Nullable
-  public String resolve(@Nullable String buildToolsOverride, @Nullable String sdkExecutable, @NotNull Environment environment) {
+  public String resolve(@Nullable String buildToolsOverride, @Nullable String sdkExecutable, Environment environment) {
     if (buildToolsOverride != null && !buildToolsOverride.isBlank()) return executableOrInDirectory(buildToolsOverride);
     return inheritedDefault(sdkExecutable, environment);
   }
@@ -158,7 +155,7 @@ public enum HaxeRuntimeTool {
   }
 
   @Nullable
-  private String inheritedDefault(@Nullable String sdkExecutable, @NotNull Environment environment) {
+  private String inheritedDefault(@Nullable String sdkExecutable, Environment environment) {
     return sdkExecutable != null ? sdkExecutable : fromEnvironmentOrPath(environment);
   }
 }

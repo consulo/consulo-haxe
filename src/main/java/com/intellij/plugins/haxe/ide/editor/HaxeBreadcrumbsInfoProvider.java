@@ -1,15 +1,13 @@
 package com.intellij.plugins.haxe.ide.editor;
 
-import com.intellij.ide.ui.UISettings;
-import com.intellij.lang.Language;
-import com.intellij.openapi.util.NlsSafe;
+import consulo.application.ui.UISettings;
+import consulo.language.Language;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.ui.breadcrumbs.BreadcrumbsProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.ide.impl.idea.ui.breadcrumbs.BreadcrumbsProvider;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -23,7 +21,7 @@ public class HaxeBreadcrumbsInfoProvider implements BreadcrumbsProvider {
     }
 
     @Override
-    public boolean acceptElement(@NotNull PsiElement element) {
+    public boolean acceptElement(PsiElement element) {
         return switch (element) {
             case HaxeClassDeclaration ignored -> true;
             case HaxeExternClassDeclaration ignored -> true;
@@ -43,7 +41,7 @@ public class HaxeBreadcrumbsInfoProvider implements BreadcrumbsProvider {
     }
 
     @Override
-    public @NotNull @NlsSafe String getElementInfo(@NotNull PsiElement element) {
+    public String getElementInfo(PsiElement element) {
         String name = switch (element) {
             //
             case HaxeClassDeclaration declaration -> declaration.getName();
@@ -64,7 +62,7 @@ public class HaxeBreadcrumbsInfoProvider implements BreadcrumbsProvider {
     }
 
     @Override
-    public @Nullable Icon getElementIcon(@NotNull PsiElement element) {
+    public @Nullable Icon getElementIcon(PsiElement element) {
         HaxeComponentType componentType = HaxeComponentType.typeOf(element);
         return componentType == null ? null : componentType.getIcon();
     }

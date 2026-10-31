@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.hashlink;
 
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationStateBase;
-import org.jetbrains.annotations.NotNull;
 
 /** State of one "HashLink Profiler" configuration: its user-visible name and the sampling rate. */
 public final class HaxeHlProfilerConfigurationState extends HaxeProfilerConfigurationStateBase {
@@ -11,13 +10,13 @@ public final class HaxeHlProfilerConfigurationState extends HaxeProfilerConfigur
 
   private int samplesPerSecond;
 
-  public HaxeHlProfilerConfigurationState(@NotNull String displayName, int samplesPerSecond) {
+  public HaxeHlProfilerConfigurationState(String displayName, int samplesPerSecond) {
     super(displayName);
     this.samplesPerSecond = samplesPerSecond;
   }
 
   @Override
-  public @NotNull String getConfigurationTypeId() {
+  public String getConfigurationTypeId() {
     return HaxeHlProfilerConfigurationType.ID;
   }
 

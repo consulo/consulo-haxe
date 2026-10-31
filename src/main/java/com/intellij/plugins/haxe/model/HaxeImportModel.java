@@ -21,20 +21,18 @@ import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeImportAliasPsiMixinImpl;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeImportStub;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class HaxeImportModel extends HaxeImportableModel {
 
-  public HaxeImportModel(@NotNull HaxeImportStatement importStatement) {
+  public HaxeImportModel(HaxeImportStatement importStatement) {
     super(importStatement);
   }
 
-  @NotNull
   @Override
   public HaxeImportStatement getBasePsi() {
     return (HaxeImportStatement)basePsi;
@@ -70,7 +68,6 @@ public class HaxeImportModel extends HaxeImportableModel {
     return getBasePsi().getReferenceExpression();
   }
 
-  @NotNull
   public Set<HaxeModel> getExposedMembersInternal() {
     FullyQualifiedInfo qualifiedInfo = getQualifiedInfo();
     Set<HaxeModel> result =  new HashSet<>();
@@ -122,8 +119,7 @@ public class HaxeImportModel extends HaxeImportableModel {
   }
 
 
-  @NotNull
-  private Set<HaxeModel> exposeEnumValues(@NotNull Set<HaxeModel> enumModels) {
+  private Set<HaxeModel> exposeEnumValues(Set<HaxeModel> enumModels) {
     HashSet<HaxeModel> models = new HashSet<>();
     models.addAll(enumModels);
     models.addAll(
@@ -163,7 +159,6 @@ public class HaxeImportModel extends HaxeImportableModel {
    *  In the case of HaxeEnumValueModel elements, there might be multiple with the same name but in different enums
    *  this method  handles this by returning all matches
    */
-  @NotNull
   public List<PsiElement> exposeAllByName(String name) {
     List<PsiElement> results = new ArrayList<>();
     if (name == null) return results;

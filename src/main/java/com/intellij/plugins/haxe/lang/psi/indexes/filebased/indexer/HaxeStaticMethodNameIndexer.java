@@ -6,9 +6,8 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIn
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.util.indexing.DataIndexer;
-import com.intellij.util.indexing.FileContent;
-import org.jetbrains.annotations.NotNull;
+import consulo.index.io.DataIndexer;
+import consulo.language.psi.stub.FileContent;
 import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
@@ -20,7 +19,7 @@ import static com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexDataUtil
 public class HaxeStaticMethodNameIndexer implements DataIndexer<String, HaxeComponentIndexData, FileContent> {
 
     @Override
-    public @NotNull Map<String, HaxeComponentIndexData> map(@NonNull FileContent inputData) {
+    public Map<String, HaxeComponentIndexData> map(@NonNull FileContent inputData) {
         if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
 
             if(HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {

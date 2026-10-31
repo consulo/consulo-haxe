@@ -1,27 +1,26 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
-import com.intellij.execution.DefaultExecutionResult;
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.ExecutionResult;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.filters.TextConsoleBuilderFactory;
+import consulo.execution.DefaultExecutionResult;
+import consulo.process.ExecutionException;
+import consulo.execution.ExecutionResult;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.ui.console.TextConsoleBuilderFactory;
 import com.intellij.psi.search.ExecutionSearchScopes;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessOutputTypes;
-import com.intellij.execution.runners.ProgramRunner;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.ide.BrowserUtil;
-import com.intellij.ide.browsers.BrowserLauncher;
-import com.intellij.ide.browsers.WebBrowser;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.process.ProcessHandler;
+import consulo.process.ProcessOutputTypes;
+import consulo.execution.runner.ProgramRunner;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.ide.impl.idea.ide.BrowserUtil;
+import consulo.webBrowser.BrowserLauncher;
+import consulo.webBrowser.WebBrowser;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Plain Run for a browser configuration: no debugger, no adapter, no node —
@@ -41,7 +40,7 @@ public class BrowserRunningState implements RunProfileState {
   }
 
   @Override
-  public @Nullable ExecutionResult execute(Executor executor, @NotNull ProgramRunner<?> runner) throws ExecutionException {
+  public @Nullable ExecutionResult execute(Executor executor, ProgramRunner<?> runner) throws ExecutionException {
     ContentHttpServer server = null;
     // the server is unowned until the handler takes it: anything that throws
     // before that must close it, or the port stays bound for the IDE's lifetime

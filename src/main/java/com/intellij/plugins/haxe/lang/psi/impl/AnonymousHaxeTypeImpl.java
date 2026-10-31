@@ -18,8 +18,8 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.model.HaxeAnonymousTypeModel;
@@ -28,10 +28,9 @@ import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.psi.PsiClass;
 import com.intellij.psi.PsiIdentifier;
 import com.intellij.psi.impl.PsiClassImplUtil;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,15 +40,14 @@ import java.util.Objects;
  * @author: Fedor.Korotkov
  */
 public abstract class AnonymousHaxeTypeImpl extends AbstractHaxePsiClass implements HaxeAnonymousType {
-  public AnonymousHaxeTypeImpl(@NotNull ASTNode node) {
+  public AnonymousHaxeTypeImpl(ASTNode node) {
     super(node);
   }
 
-  public AnonymousHaxeTypeImpl(@NotNull HaxeClassStub stub, @NotNull IElementType nodeType) {
+  public AnonymousHaxeTypeImpl(HaxeClassStub stub, IElementType nodeType) {
     super(stub, nodeType);
   }
 
-  @NotNull
   @Override
   public List<HaxeType> getHaxeExtendsList() {
     HaxeAnonymousTypeModel model = (HaxeAnonymousTypeModel) getModel();
@@ -57,7 +55,6 @@ public abstract class AnonymousHaxeTypeImpl extends AbstractHaxePsiClass impleme
   }
 
   @Override
-  @NotNull
   public PsiClass[] getSupers() {
     HaxeAnonymousTypeModel model = (HaxeAnonymousTypeModel) getModel();
     return model.getExtendsTypes().stream()

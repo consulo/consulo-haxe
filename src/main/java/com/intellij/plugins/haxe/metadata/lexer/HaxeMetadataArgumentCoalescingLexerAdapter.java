@@ -15,10 +15,10 @@
  */
 package com.intellij.plugins.haxe.metadata.lexer;
 
-import com.intellij.lexer.Lexer;
-import com.intellij.lexer.LookAheadLexer;
-import com.intellij.lexer.MergingLexerAdapter;
-import com.intellij.psi.tree.TokenSet;
+import consulo.language.lexer.Lexer;
+import consulo.language.lexer.LookAheadLexer;
+import consulo.language.lexer.MergingLexerAdapter;
+import consulo.language.ast.TokenSet;
 
 /** This class coalesces all of the Haxe code that appears inside of metadata into a single
  *  LazyPsiToken that isn't parsed by the metadata parser, but passed back to the Haxe language

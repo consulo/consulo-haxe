@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.js;
 
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationStateBase;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * State of one "JavaScript Profiler" configuration: its user-visible name
@@ -16,12 +15,12 @@ public final class HaxeJsProfilerConfigurationState extends HaxeProfilerConfigur
 
   private int samplingIntervalUs = DEFAULT_SAMPLING_INTERVAL_US;
 
-  public HaxeJsProfilerConfigurationState(@NotNull String displayName) {
+  public HaxeJsProfilerConfigurationState(String displayName) {
     super(displayName);
   }
 
   @Override
-  public @NotNull String getConfigurationTypeId() {
+  public String getConfigurationTypeId() {
     return HaxeJsProfilerConfigurationType.ID;
   }
 

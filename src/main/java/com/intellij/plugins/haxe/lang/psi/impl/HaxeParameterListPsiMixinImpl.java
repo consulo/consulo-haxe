@@ -18,16 +18,15 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeParameter;
 import com.intellij.plugins.haxe.lang.psi.HaxeParameterListPsiMixin;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import com.intellij.psi.PsiParameter;
 import com.intellij.psi.impl.PsiImplUtil;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
 
 /**
  * @author: Srikanth.Ganapavarapu
@@ -36,15 +35,14 @@ public class HaxeParameterListPsiMixinImpl extends HaxeContainerStubPsiElementBa
 
   private static HaxeParameter[] EMPTY_ARRAY = new HaxeParameter[0];
 
-  public HaxeParameterListPsiMixinImpl(@NotNull ASTNode node) {
+  public HaxeParameterListPsiMixinImpl(ASTNode node) {
     super(node);
   }
 
-  public HaxeParameterListPsiMixinImpl(@NotNull HaxeEmptyContainerStub<?> stub, @NotNull IElementType type) {
+  public HaxeParameterListPsiMixinImpl(HaxeEmptyContainerStub<?> stub, IElementType type) {
     super(stub, type);
   }
 
-  @NotNull
   @Override
   public HaxeParameterPsiMixinImpl[] getParameters() {
     HaxeParameterPsiMixinImpl[] psiParameters = UsefulPsiTreeUtil.getChildrenOfType(this, HaxeParameterPsiMixinImpl.class, null);

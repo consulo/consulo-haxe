@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 
-import com.intellij.psi.tree.IElementType;
+import consulo.language.ast.IElementType;
 import lombok.AllArgsConstructor;
 import lombok.Value;
-import org.jetbrains.annotations.NotNull;
 
 @Value
 @AllArgsConstructor
@@ -18,11 +17,11 @@ public class MacroCompletionData {
   String template;
 
 
-  public static MacroCompletionData reificationData(@NotNull IElementType keyword, String prefix, String description) {
+  public static MacroCompletionData reificationData(IElementType keyword, String prefix, String description) {
     return new MacroCompletionData(keyword, prefix + "{...}", description, prefix + "{" + CARET + "}");
   }
 
-  public static MacroCompletionData macroFunctionData(@NotNull IElementType keyword, String prefix, String description) {
+  public static MacroCompletionData macroFunctionData(IElementType keyword, String prefix, String description) {
     return new MacroCompletionData(keyword, prefix + "(...)", description, prefix + "(" + CARET + ")");
   }
 }

@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.util.PsiTreeUtil;
 import org.apache.commons.lang3.mutable.MutableInt;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -66,9 +65,9 @@ public final class HaxeUntypedParameterInference {
     return HaxeUntypedParameterBindingCache.getInstance(parameter.getProject()).bindings();
   }
 
-  public static @Nullable ResultHolder inferMethodParameterType(@NotNull HaxeParameter parameter,
-                                                                @NotNull HaxeExpressionEvaluatorContext context,
-                                                                @NotNull HaxeGenericResolver resolver) {
+  public static @Nullable ResultHolder inferMethodParameterType(HaxeParameter parameter,
+                                                                HaxeExpressionEvaluatorContext context,
+                                                                HaxeGenericResolver resolver) {
     // a settled binding (clean body-derived or call-site type from an earlier
     // query since the last code change) answers directly; without it, a deep query would
     // re-run the body search inside guards where its own usage walk
@@ -103,7 +102,7 @@ public final class HaxeUntypedParameterInference {
   }
 
   /** True when every type parameter the type carries is declared by the method itself or an enclosing class. */
-  private static boolean typeParametersVisibleFrom(@NotNull HaxeMethod method, @NotNull ResultHolder holder) {
+  private static boolean typeParametersVisibleFrom(HaxeMethod method, ResultHolder holder) {
     SpecificTypeReference type = holder.getType();
     if (type instanceof SpecificHaxeClassReference classReference) {
       if (classReference.getHaxeClass() instanceof HaxeTypeParameterDeclaration typeParameter) {
@@ -123,7 +122,7 @@ public final class HaxeUntypedParameterInference {
   }
 
   /** True when the type parameter is declared by the method itself or an enclosing class. */
-  private static boolean isVisibleFrom(@NotNull HaxeTypeParameterDeclaration typeParameter, @NotNull HaxeMethod method) {
+  private static boolean isVisibleFrom(HaxeTypeParameterDeclaration typeParameter, HaxeMethod method) {
     HaxeNamedComponent owner = typeParameter.getOwner();
     return owner != null && PsiTreeUtil.isAncestor(owner, method, false);
   }
@@ -136,7 +135,7 @@ public final class HaxeUntypedParameterInference {
    * Cross-method cycles (m probes its caller c, whose parameter probes c's
    * call sites inside m) are cut by the guard, tainting like any prevention.
    */
-  public static @Nullable ResultHolder callSiteDerivedType(@NotNull HaxeParameter parameter) {
+  public static @Nullable ResultHolder callSiteDerivedType(HaxeParameter parameter) {
     HaxeMethod method = PsiTreeUtil.getParentOfType(parameter, HaxeMethod.class);
     if (method == null) return null;
     // overload selection owns argument typing for overloaded methods
@@ -215,7 +214,7 @@ public final class HaxeUntypedParameterInference {
 
   private record ProbeOutcome(@Nullable ResultHolder binding, boolean bindingEvaluatedClean) {}
 
-  private static @NotNull ProbeOutcome probeCallSites(HaxeMethod method, HaxeComponentName methodName, int parameterIndex) {
+  private static ProbeOutcome probeCallSites(HaxeMethod method, HaxeComponentName methodName, int parameterIndex) {
     // self-recursive call sites are already filtered out by referenceSearch
     List<PsiReference> callSites = referenceSearch(methodName, (PsiElement)null);
     int probed = 0;

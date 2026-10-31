@@ -3,6 +3,8 @@
  * @since 20-Aug-22
  */
 open module com.intellij.plugins.haxe {
+  requires static lombok;
+
   requires consulo.application.api;
   requires consulo.application.content.api;
   requires consulo.base.icon.library;

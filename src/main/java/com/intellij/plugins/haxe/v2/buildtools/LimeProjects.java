@@ -1,17 +1,17 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.CapturingProcessHandler;
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.openapi.application.PathManager;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.project.Project;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.CapturingProcessHandler;
+import consulo.process.local.ProcessOutput;
+import consulo.ide.impl.idea.openapi.application.PathManager;
+import consulo.logging.Logger;
+import consulo.project.Project;
 import com.intellij.openapi.projectRoots.ProjectJdkTable;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.content.bundle.Sdk;
+import consulo.application.util.SystemInfo;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.plugins.haxe.config.FrameworkTarget;
 import com.intellij.plugins.haxe.config.HaxeTarget;
@@ -22,8 +22,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HxmlArguments;
 import com.intellij.plugins.haxe.v2.buildsystem.ProjectXmlParser;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeTargetOptions;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeTargetSelectionStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -86,20 +85,17 @@ public final class LimeProjects {
   }
 
   /** The {@code <app file>} name the tool packages under: the declared one, else lime's default. */
-  @NotNull
-  public static String appFile(@NotNull String content) {
+  public static String appFile(String content) {
     return appFileOrDefault(ProjectXmlParser.parseAppFile(content));
   }
 
   /** The declared {@code <app file>} name, or lime's default when the project xml declares none. */
-  @NotNull
   private static String appFileOrDefault(@Nullable String declaredAppFile) {
     return StringUtil.defaultIfEmpty(declaredAppFile, DEFAULT_APP_FILE);
   }
 
   /** The {@code <app path>} export root: the declared one, else lime's default. */
-  @NotNull
-  public static String appPath(@NotNull String content) {
+  public static String appPath(String content) {
     return StringUtil.defaultIfEmpty(ProjectXmlParser.parseAppPath(content), DEFAULT_APP_PATH);
   }
 
@@ -110,7 +106,7 @@ public final class LimeProjects {
 
   /** The include file the build tool merges from the library in that folder as a nested project; null when the library ships none. */
   @Nullable
-  public static VirtualFile libraryIncludeFile(@NotNull VirtualFile libraryRoot) {
+  public static VirtualFile libraryIncludeFile(VirtualFile libraryRoot) {
     for (String name : ProjectXmlVocabulary.LIBRARY_INCLUDE_FILE_NAMES) {
       VirtualFile include = libraryRoot.findChild(name);
       if (include != null && !include.isDirectory()) return include;
@@ -119,24 +115,21 @@ public final class LimeProjects {
   }
 
   /** The CLI tool that builds the file: openfl projects go through the openfl wrapper, everything else through lime. */
-  @NotNull
-  public static String toolFor(@NotNull HaxeBuildFileType type) {
+  public static String toolFor(HaxeBuildFileType type) {
     return type == HaxeBuildFileType.OPENFL ? "openfl" : "lime";
   }
 
   /** The file's currently selected lime target as the tool's target flag (e.g. "html5", "windows"). */
-  @NotNull
-  public static String selectedTargetFlag(@NotNull Project project,
-                                          @NotNull HaxeBuildFileType type,
-                                          @NotNull VirtualFile file) {
+  public static String selectedTargetFlag(Project project,
+                                          HaxeBuildFileType type,
+                                          VirtualFile file) {
     return HaxeTargetOptions.targetFlagFor(type, HaxeTargetSelectionStore.getInstance(project).getSelectedTargetId(file));
   }
 
   /** The selected target's full flag list — the target word plus configured extras (e.g. "-64"). */
-  @NotNull
-  public static List<String> selectedTargetFlags(@NotNull Project project,
-                                                 @NotNull HaxeBuildFileType type,
-                                                 @NotNull VirtualFile file) {
+  public static List<String> selectedTargetFlags(Project project,
+                                                 HaxeBuildFileType type,
+                                                 VirtualFile file) {
     return HaxeTargetOptions.targetFlagsFor(type, HaxeTargetSelectionStore.getInstance(project).getSelectedTargetId(file));
   }
 
@@ -144,19 +137,18 @@ public final class LimeProjects {
   /// tool treats `--connect` as a haxe flag and forwards it together with the
   /// port after it into the haxe builds it generates, so these commands can
   /// use the compilation server too.
-  public static boolean isToolCommand(@NotNull List<String> command) {
+  public static boolean isToolCommand(List<String> command) {
     if (command.size() < 3 || !"run".equals(command.get(1))) return false;
     String tool = command.get(2);
     return tool.equals("lime") || tool.equals("openfl");
   }
 
   /** One of the tool's actions as a full command line, using the file's selected target (all its flags). */
-  @NotNull
-  public static List<String> actionCommand(@NotNull Project project,
+  public static List<String> actionCommand(Project project,
                                            @Nullable String environmentSdk,
-                                           @NotNull VirtualFile file,
-                                           @NotNull HaxeBuildFileType type,
-                                           @NotNull String actionName) {
+                                           VirtualFile file,
+                                           HaxeBuildFileType type,
+                                           String actionName) {
     String haxelib = HaxeToolPathResolver.resolveHaxelibExecutable(project, environmentSdk);
     List<String> command = new ArrayList<>(List.of(haxelib, "run", toolFor(type), actionName, file.getName()));
     List<String> targetFlags = selectedTargetFlags(project, type, file);
@@ -173,8 +165,7 @@ public final class LimeProjects {
    * the IDE's SDK selection wins over a value hardcoded there. Attached -D
    * spelling: the two-word form trips a lime bug duplicating the value.
    */
-  @NotNull
-  private static List<String> airSdkDefine(@NotNull Project project, @NotNull List<String> targetFlags) {
+  private static List<String> airSdkDefine(Project project, List<String> targetFlags) {
     if (!targetFlags.contains("air")) return List.of();
     String flexSdkName = HaxeToolPathResolver.resolveFlexSdkName(project, null);
     Sdk sdk = flexSdkName == null ? null : ProjectJdkTable.getInstance().findJdk(flexSdkName);
@@ -192,11 +183,11 @@ public final class LimeProjects {
    * and does not echo flags of earlier builds.
    */
   @Nullable
-  public static List<String> displayArguments(@NotNull String haxelibExecutable,
-                                              @NotNull String tool,
-                                              @NotNull String directory,
-                                              @NotNull String fileName,
-                                              @NotNull String targetFlag,
+  public static List<String> displayArguments(String haxelibExecutable,
+                                              String tool,
+                                              String directory,
+                                              String fileName,
+                                              String targetFlag,
                                               int timeoutMs) {
     GeneralCommandLine commandLine = displayCommandLine(haxelibExecutable, tool, directory, fileName, targetFlag);
     try {
@@ -236,12 +227,11 @@ public final class LimeProjects {
    * root without a cache the tool evaluates the project fresh in memory and
    * writes nothing there.
    */
-  @NotNull
-  public static GeneralCommandLine displayCommandLine(@NotNull String haxelibExecutable,
-                                                      @NotNull String tool,
+  public static GeneralCommandLine displayCommandLine(String haxelibExecutable,
+                                                      String tool,
                                                       @Nullable String directory,
-                                                      @NotNull String fileName,
-                                                      @NotNull String targetFlag) {
+                                                      String fileName,
+                                                      String targetFlag) {
     String appPathArgument = APP_PATH_FLAG + displayAppPath();
     return new GeneralCommandLine()
       .withExePath(haxelibExecutable)
@@ -250,7 +240,6 @@ public final class LimeProjects {
   }
 
   /** The export root display runs are pointed at: a plugin folder under the IDE's system directory, never created. */
-  @NotNull
   static String displayAppPath() {
     return PathManager.getSystemDir()
       .resolve("haxe")
@@ -266,8 +255,7 @@ public final class LimeProjects {
    * path. The injected define (see {@link #airSdkDefine}) is mirrored into
    * the process environment; commands without it get no additions.
    */
-  @NotNull
-  public static Map<String, String> commandEnvironment(@NotNull List<String> command) {
+  public static Map<String, String> commandEnvironment(List<String> command) {
     for (String argument : command) {
       if (argument.startsWith(AIR_SDK_DEFINE_PREFIX)) {
         return Map.of(AIR_SDK, argument.substring(AIR_SDK_DEFINE_PREFIX.length()));
@@ -277,7 +265,7 @@ public final class LimeProjects {
   }
 
   /** Whether the flag's tests run under an IDE-provided host (adl for the flash family, a served browser page for html5). */
-  public static boolean isHostedTarget(@NotNull String targetFlag) {
+  public static boolean isHostedTarget(String targetFlag) {
     return FLASH_FAMILY_TARGETS.contains(targetFlag) || BROWSER_TARGETS.contains(targetFlag);
   }
 
@@ -295,14 +283,14 @@ public final class LimeProjects {
    * own index.html inside), or null for other targets or without an app path.
    */
   @Nullable
-  public static Path packagedWebRoot(@NotNull VirtualFile projectFile, @NotNull String content, @NotNull String targetFlag) {
+  public static Path packagedWebRoot(VirtualFile projectFile, String content, String targetFlag) {
     if (!BROWSER_TARGETS.contains(targetFlag)) return null;
     return exportBinDirectory(projectFile, content, targetFlag);
   }
 
   /** The packaged swf a flash/air build exports ({@code <app path>/<target>/bin/<app file>.swf}), or null for another target. */
   @Nullable
-  public static Path packagedSwf(@NotNull VirtualFile projectFile, @NotNull String content, @NotNull String targetFlag) {
+  public static Path packagedSwf(VirtualFile projectFile, String content, String targetFlag) {
     if (!FLASH_FAMILY_TARGETS.contains(targetFlag)) return null;
     return exportBinDirectory(projectFile, content, targetFlag)
       .resolve(appFile(content) + ".swf")
@@ -315,7 +303,7 @@ public final class LimeProjects {
    * tool accepts that the settings do not list. Null for an unknown id.
    */
   @Nullable
-  public static HaxeTarget targetFor(@NotNull String targetFlag) {
+  public static HaxeTarget targetFor(String targetFlag) {
     HaxeTarget listed = FrameworkTarget.outputTargetFor(LimeTarget.values(), targetFlag);
     if (listed != null) return listed;
     return switch (targetFlag) {
@@ -339,7 +327,7 @@ public final class LimeProjects {
    * overload taking the EVALUATED output honours it.
    */
   @Nullable
-  public static Path packagedBinary(@NotNull VirtualFile projectFile, @NotNull String content, @NotNull String targetFlag) {
+  public static Path packagedBinary(VirtualFile projectFile, String content, String targetFlag) {
     if (!HOST_LAUNCHABLE_TARGETS.contains(targetFlag)) return null;
     String platformTarget = platformTarget(targetFlag);
     return exportBinDirectory(projectFile, content, targetDirectory(platformTarget))
@@ -356,7 +344,7 @@ public final class LimeProjects {
    * Null when the target is not host-launchable.
    */
   @Nullable
-  public static Path packagedBinary(@NotNull Path evaluatedOutput, @NotNull String targetFlag, @NotNull String appFile) {
+  public static Path packagedBinary(Path evaluatedOutput, String targetFlag, String appFile) {
     if (!HOST_LAUNCHABLE_TARGETS.contains(targetFlag)) return null;
     Path binDir = binDirBesideObj(evaluatedOutput);
     if (binDir == null) return evaluatedOutput;
@@ -365,13 +353,13 @@ public final class LimeProjects {
 
   /** The bin directory beside obj when the evaluated output is the obj directory or a file directly in it; null otherwise. */
   @Nullable
-  public static Path binDirBesideObj(@NotNull Path evaluatedOutput) {
+  public static Path binDirBesideObj(Path evaluatedOutput) {
     Path objDir = isObjDirectory(evaluatedOutput) ? evaluatedOutput : evaluatedOutput.getParent();
     if (objDir == null || !isObjDirectory(objDir)) return null;
     return objDir.resolveSibling("bin");
   }
 
-  private static boolean isObjDirectory(@NotNull Path path) {
+  private static boolean isObjDirectory(Path path) {
     return "obj".equals(String.valueOf(path.getFileName()));
   }
 
@@ -380,8 +368,7 @@ public final class LimeProjects {
    * {@code <app path>/<target dir>/bin} relative to the project file, the app
    * path defaulting to {@code bin}.
    */
-  @NotNull
-  private static Path exportBinDirectory(@NotNull VirtualFile projectFile, @NotNull String content, @NotNull String targetDirectory) {
+  private static Path exportBinDirectory(VirtualFile projectFile, String content, String targetDirectory) {
     return Path.of(projectFile.getParent().getPath())
       .resolve(appPath(content))
       .resolve(targetDirectory)
@@ -390,14 +377,12 @@ public final class LimeProjects {
   }
 
   /** The lime platform that builds the target: the host desktop platform behind the tool's "cpp" alias, the flag itself otherwise. */
-  @NotNull
-  private static String platformTarget(@NotNull String targetFlag) {
+  private static String platformTarget(String targetFlag) {
     return targetFlag.equals("cpp") ? hostPlatformTarget() : targetFlag;
   }
 
   /** The export subdirectory a platform target builds into by default; lime names the mac one "macos". */
-  @NotNull
-  private static String targetDirectory(@NotNull String platformTarget) {
+  private static String targetDirectory(String platformTarget) {
     return platformTarget.equals("mac") ? "macos" : platformTarget;
   }
 
@@ -407,8 +392,7 @@ public final class LimeProjects {
    * executable inside the .app bundle for mac. Neko and HL package a renamed
    * copy of the host runtime, so they take the host's executable suffix.
    */
-  @NotNull
-  private static String packagedLauncher(@NotNull String platformTarget, @NotNull String appFile) {
+  private static String packagedLauncher(String platformTarget, String appFile) {
     return switch (platformTarget) {
       case "windows" -> appFile + ".exe";
       case "linux" -> appFile;
@@ -418,13 +402,11 @@ public final class LimeProjects {
   }
 
   /** The executable inside the {@code .app} bundle a mac build packages - the bundle itself is a directory, not a launchable file. */
-  @NotNull
-  private static String macBundleExecutable(@NotNull String appFile) {
+  private static String macBundleExecutable(String appFile) {
     return appFile + ".app/Contents/MacOS/" + appFile;
   }
 
   /** The lime target naming the host desktop platform. */
-  @NotNull
   public static String hostPlatformTarget() {
     if (SystemInfo.isWindows) return "windows";
     return SystemInfo.isMac ? "mac" : "linux";
@@ -434,8 +416,7 @@ public final class LimeProjects {
   /// from (`<config:air output-directory="dist"/>` → `air.output-directory`).
   /// Targets built through the host desktop platform (cpp, hl, neko, java,
   /// cs) read the HOST platform's key, as lime routes them to that platform.
-  @NotNull
-  public static String outputDirectoryConfigKey(@NotNull String targetFlag) {
+  public static String outputDirectoryConfigKey(String targetFlag) {
     String platform = HOST_BUILT_TARGETS.contains(targetFlag) ? hostPlatformTarget() : targetFlag;
     return platform + ".output-directory";
   }
@@ -447,9 +428,9 @@ public final class LimeProjects {
   /// directory. Only the targets Build & run can launch need one; the packaged*
   /// lookups above answer the same layout as absolute paths at launch time.
   @Nullable
-  public static String relativeTargetOutput(@NotNull String targetFlag,
-                                            @NotNull String appPath,
-                                            @NotNull String declaredAppFile,
+  public static String relativeTargetOutput(String targetFlag,
+                                            String appPath,
+                                            String declaredAppFile,
                                             @Nullable String outputDirectory) {
     String appFile = appFileOrDefault(declaredAppFile);
     String platformTarget = platformTarget(targetFlag);

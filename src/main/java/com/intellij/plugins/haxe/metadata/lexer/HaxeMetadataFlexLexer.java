@@ -15,12 +15,11 @@
  */
 package com.intellij.plugins.haxe.metadata.lexer;
 
-import com.intellij.lexer.FlexAdapter;
-import com.intellij.lexer.FlexLexer;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.lexer.FlexAdapter;
+import consulo.language.lexer.FlexLexer;
 
 public class HaxeMetadataFlexLexer extends FlexAdapter {
-  public HaxeMetadataFlexLexer(@NotNull FlexLexer flex) {
+  public HaxeMetadataFlexLexer(FlexLexer flex) {
     super(flex);
   }
 }

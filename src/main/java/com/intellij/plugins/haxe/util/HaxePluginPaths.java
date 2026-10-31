@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.application.PathManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ide.impl.idea.openapi.application.PathManager;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
  * Locates files shipped inside the plugin's installation directory.
- * PluginManagerCore.getPlugin is @ApiStatus.Internal, so the plugin home is
+ * PluginManagerCore.getPlugin is , so the plugin home is
  * derived from this class's own jar ({@code <plugin>/lib/<jar>}) instead.
  */
 public final class HaxePluginPaths {
@@ -27,7 +26,7 @@ public final class HaxePluginPaths {
 
   /** A file shipped under the plugin directory, or null when the plugin home cannot be derived or the file is missing. */
   @Nullable
-  public static Path bundledFile(@NotNull String relativePath) {
+  public static Path bundledFile(String relativePath) {
     Path home = pluginHome();
     Path file = home != null ? home.resolve(relativePath) : null;
     return file != null && Files.isRegularFile(file) ? file : null;

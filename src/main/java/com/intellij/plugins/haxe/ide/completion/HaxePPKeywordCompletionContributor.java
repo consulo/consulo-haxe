@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.patterns.StandardPatterns;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.pattern.StandardPatterns;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.util.ProcessingContext;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
-import static com.intellij.codeInsight.completion.CompletionUtil.DUMMY_IDENTIFIER_TRIMMED;
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.editor.impl.internal.completion.CompletionUtil.DUMMY_IDENTIFIER_TRIMMED;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.*;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isPreviousTextHash;
 import static com.intellij.plugins.haxe.ide.completion.HaxeKeywordCompletionUtil.*;
@@ -26,16 +25,16 @@ public class HaxePPKeywordCompletionContributor extends CompletionContributor {
              .andNot(idInExpression.and(inComplexExpression)),
            new CompletionProvider<>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
+             protected void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+                                           CompletionResultSet result) {
                suggestKeywords(parameters.getPosition(), result, context);
              }
            });
   }
 
 
-  private static void suggestKeywords(PsiElement position, @NotNull CompletionResultSet result, ProcessingContext context) {
+  private static void suggestKeywords(PsiElement position, CompletionResultSet result, ProcessingContext context) {
 
     List<LookupElement> lookupElements = new ArrayList<>();
 

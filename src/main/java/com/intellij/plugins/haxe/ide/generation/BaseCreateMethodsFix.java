@@ -19,20 +19,19 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.codeInsight.FileModificationService;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.FileModificationService;
+import consulo.language.ast.ASTNode;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.HaxeNamedElementNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiParserFacade;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiParserFacade;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -92,10 +91,10 @@ abstract public class BaseCreateMethodsFix<T extends HaxeNamedComponent> {
   /**
    * must be called not in write action
    */
-  public void beforeInvoke(@NotNull final Project project, final Editor editor, final PsiFile file) {
+  public void beforeInvoke(final Project project, final Editor editor, final PsiFile file) {
   }
 
-  public void invoke(@NotNull final Project project, final Editor editor, final PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, final Editor editor, final PsiFile file) throws IncorrectOperationException {
     if (!FileModificationService.getInstance().prepareFileForWrite(file)) return;
     evalAnchor(editor, file);
     processElements(project, getElementsToProcess());

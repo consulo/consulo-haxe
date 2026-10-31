@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.disposer.Disposable;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.application.util.SystemInfo;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
 import com.intellij.plugins.haxe.display.protocol.server.TypeBlueprint;
@@ -25,12 +25,10 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.Connected;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.DisplayContext;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerHoverTypes.Scope;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.concurrency.AppExecutorUtil;
+import consulo.language.psi.PsiElement;
+import consulo.application.util.concurrent.AppExecutorUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -73,7 +71,7 @@ import java.util.concurrent.ExecutorService;
 public final class HaxeCompilerInlayService implements Disposable {
 
   /** A context's members and the disk and build state they describe. */
-  private record ContextMembers(long buildStamp, long savedStamp, @NotNull HaxeCompiledMembers members) {
+  private record ContextMembers(long buildStamp, long savedStamp, HaxeCompiledMembers members) {
   }
 
   /** The disk and build state under which a context's compile failed. */
@@ -87,11 +85,11 @@ public final class HaxeCompilerInlayService implements Disposable {
   private final ExecutorService executor = AppExecutorUtil.createBoundedApplicationPoolExecutor("Haxe compiler inlays", 1);
   @Nullable private volatile Map<String, String> testTypeTexts;
 
-  public HaxeCompilerInlayService(@NotNull Project project) {
+  public HaxeCompilerInlayService(Project project) {
     this.project = project;
   }
 
-  public static HaxeCompilerInlayService getInstance(@NotNull Project project) {
+  public static HaxeCompilerInlayService getInstance(Project project) {
     return project.getService(HaxeCompilerInlayService.class);
   }
 
@@ -101,7 +99,7 @@ public final class HaxeCompilerInlayService implements Disposable {
   }
 
   /** Whether the compiler provides the type inlays: the settings say so and the compilation server is enabled. */
-  public static boolean isActive(@NotNull Project project) {
+  public static boolean isActive(Project project) {
     return HaxeCompilerSettings.getInstance(project).usesCompilerInlays()
            && HaxeBuildToolSettings.getInstance(project).isCompilationServerEnabled();
   }
@@ -117,7 +115,7 @@ public final class HaxeCompilerInlayService implements Disposable {
    * compiler has not answered for it. Read action; never waits.
    */
   @Nullable
-  HaxeInlayTypeText typeTextOf(@NotNull PsiElement declaration) {
+  HaxeInlayTypeText typeTextOf(PsiElement declaration) {
     if (!HaxeCompilerHoverTypes.covers(declaration)) return null;
     Map<String, String> seeded = testTypeTexts;
     if (seeded != null) {
@@ -136,7 +134,7 @@ public final class HaxeCompilerInlayService implements Disposable {
     return HaxeInlayTypeText.of(isFunction(declaration) ? returnTypeOf(type) : type);
   }
 
-  private static boolean isFunction(@NotNull PsiElement declaration) {
+  private static boolean isFunction(PsiElement declaration) {
     return declaration instanceof HaxeMethodDeclaration || declaration instanceof HaxeLocalFunctionDeclaration;
   }
 
@@ -146,14 +144,14 @@ public final class HaxeCompilerInlayService implements Disposable {
   }
 
   /** Whether the file's server cannot list the compiled members (Haxe 3); its members are hovered then. */
-  private boolean lacksCompiledTypes(@NotNull VirtualFile file) {
+  private boolean lacksCompiledTypes(VirtualFile file) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
     DisplayContext context = displayService.contextFor(file);
     return context != null && displayService.lacksMethod(context, DisplayMethods.COMPILED_TYPES);
   }
 
   /** Whether the editor holds text for the file that is not on disk yet; a compile would read the older file. */
-  private static boolean isUnsaved(@NotNull VirtualFile file) {
+  private static boolean isUnsaved(VirtualFile file) {
     return HaxeCompilerDisplayService.unsavedContents(file) != null;
   }
 
@@ -161,7 +159,7 @@ public final class HaxeCompilerInlayService implements Disposable {
 
   /** The member's type from its context's answer, queuing a refresh when there is none or it is stale; a parameter's comes from its method. */
   @Nullable
-  private JsonTypeRef memberTypeOf(@NotNull VirtualFile file, @NotNull PsiElement declaration) {
+  private JsonTypeRef memberTypeOf(VirtualFile file, PsiElement declaration) {
     DisplayContext context = HaxeCompilerDisplayService.getInstance(project).contextFor(file);
     if (context == null) return null;
     String key = HaxeCompilerDisplayService.contextKey(context);
@@ -179,11 +177,11 @@ public final class HaxeCompilerInlayService implements Disposable {
     return declaration instanceof HaxeParameter parameter ? member.type().parameterType(name.getText()) : member.type();
   }
 
-  private boolean isStale(@NotNull ContextMembers known) {
+  private boolean isStale(ContextMembers known) {
     return known.buildStamp() != buildInputsStamp() || known.savedStamp() != savedSourcesStamp();
   }
 
-  private void queueRefresh(@NotNull String key, @NotNull DisplayContext context) {
+  private void queueRefresh(String key, DisplayContext context) {
     // fixture tests have no server to ask; never spawn the attempt
     if (ApplicationManager.getApplication().isUnitTestMode()) return;
     FailedState failed = failedContexts.get(key);
@@ -192,7 +190,7 @@ public final class HaxeCompilerInlayService implements Disposable {
     executor.execute(() -> runRefresh(key, context));
   }
 
-  private void runRefresh(@NotNull String key, @NotNull DisplayContext context) {
+  private void runRefresh(String key, DisplayContext context) {
     boolean landed;
     try {
       landed = !project.isDisposed() && refresh(key, context);
@@ -209,7 +207,7 @@ public final class HaxeCompilerInlayService implements Disposable {
    * changed: an answer was stored, or the server turned out to have no such
    * request and the members go to the hovers. Background thread, no read lock.
    */
-  private boolean refresh(@NotNull String key, @NotNull DisplayContext context) {
+  private boolean refresh(String key, DisplayContext context) {
     // read BEFORE the request: a change during it leaves the answer stale-stamped
     long buildStamp = buildInputsStamp();
     long saved = savedSourcesStamp();
@@ -247,14 +245,13 @@ public final class HaxeCompilerInlayService implements Disposable {
   }
 
   /** The directory the compile runs in (every {@code --cwd} composed), which relative file positions are from; the project directory without one. */
-  @NotNull
-  private String workDirectoryOf(@NotNull List<String> args) {
+  private String workDirectoryOf(List<String> args) {
     Path workDirectory = HxmlArguments.workDirectory(args);
     return workDirectory != null ? workDirectory.toString() : StringUtil.notNullize(project.getBasePath());
   }
 
   @Nullable
-  private static byte[] fileBytes(@NotNull String path) {
+  private static byte[] fileBytes(String path) {
     if (HaxeExternalPaths.absolutePathOf(path) == null) return null;
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
     if (file == null) return null;
@@ -267,7 +264,7 @@ public final class HaxeCompilerInlayService implements Disposable {
 
   /** The declaration's name text, or null when it has none. */
   @Nullable
-  private static String nameOf(@NotNull PsiElement declaration) {
+  private static String nameOf(PsiElement declaration) {
     HaxeComponentName name = HaxeTypeHintAnchors.componentNameOf(declaration);
     return name != null ? name.getText() : null;
   }
@@ -278,7 +275,6 @@ public final class HaxeCompilerInlayService implements Disposable {
   }
 
   /** Replaces every lookup with a declaration-name-to-text table, so provider tests run without a server; null restores the compiler. */
-  @TestOnly
   public void useTestTypeTexts(@Nullable Map<String, String> byDeclarationName) {
     testTypeTexts = byDeclarationName;
   }

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
@@ -10,16 +10,15 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeClassNam
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeModuleModel;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.Processor;
-import com.intellij.util.indexing.DataIndexer;
-import com.intellij.util.indexing.FileBasedIndex;
-import com.intellij.util.indexing.FileContent;
-import com.intellij.util.indexing.ID;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.application.util.function.Processor;
+import consulo.index.io.DataIndexer;
+import consulo.language.psi.stub.FileBasedIndex;
+import consulo.language.psi.stub.FileContent;
+import consulo.index.io.ID;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -28,7 +27,7 @@ public class HaxeClassNameFileIndex extends HaxeComponentBaseIndex {
     private static final int INDEX_VERSION = HaxeIndexUtil.BASE_INDEX_VERSION;
 
     @Override
-    public @NotNull ID<String, HaxeComponentIndexData> getName() {
+    public ID<String, HaxeComponentIndexData> getName() {
         return INDEX;
     }
 
@@ -38,18 +37,18 @@ public class HaxeClassNameFileIndex extends HaxeComponentBaseIndex {
     }
 
     @Override
-    public @NotNull DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
+    public DataIndexer<String, HaxeComponentIndexData, FileContent> getIndexer() {
         return new HaxeClassNameIndexer();
     }
 
-    public static Collection<HaxeComponentIndexData> getValues(@NotNull String name,
-                                                                       @NotNull Project project,
+    public static Collection<HaxeComponentIndexData> getValues(String name,
+                                                                       Project project,
                                                                        @Nullable GlobalSearchScope scope) {
         return FileBasedIndex.getInstance().getValues(INDEX, name, scope);
     }
 
-    public static Collection<HaxeClass> getByNameFiltered(@NotNull String name,
-                                                          @NotNull Project project,
+    public static Collection<HaxeClass> getByNameFiltered(String name,
+                                                          Project project,
                                                           @Nullable GlobalSearchScope scope) {
 
         List<HaxeClass> classes = new ArrayList<>();

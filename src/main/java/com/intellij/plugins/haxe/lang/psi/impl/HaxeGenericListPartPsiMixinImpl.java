@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeGenericListPartStub;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Note: this is a Stub mixin as GenericListPart is treated as a class/Type
@@ -14,11 +13,11 @@ import org.jetbrains.annotations.Nullable;
  */
 public abstract class HaxeGenericListPartPsiMixinImpl extends HaxeTypeParameterDeclarationPsiMixinImpl {
 
-  public HaxeGenericListPartPsiMixinImpl(@NotNull ASTNode node) {
+  public HaxeGenericListPartPsiMixinImpl(ASTNode node) {
     super(node);
   }
 
-  public HaxeGenericListPartPsiMixinImpl(@NotNull HaxeClassStub stub, @NotNull IElementType type) {
+  public HaxeGenericListPartPsiMixinImpl(HaxeClassStub stub, IElementType type) {
     super(stub, type);
   }
 

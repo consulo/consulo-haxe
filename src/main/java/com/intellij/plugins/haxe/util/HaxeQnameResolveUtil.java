@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeClassNameUnifiedIndex;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.fqn.HaxeFullyQualifiedClassNameUnifiedIndex;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -30,7 +29,7 @@ public final class HaxeQnameResolveUtil {
    * modules are a compile-time concept). Call in a read action.
    */
   @Nullable
-  public static PsiElement findClassOrMember(@NotNull String qname, @NotNull Project project) {
+  public static PsiElement findClassOrMember(String qname, Project project) {
     PsiElement element = HaxeResolveUtil.findClassOrMemberByQName(qname, project);
     if (element != null) return element;
     return resolveRuntimeName(project, qname);
@@ -42,7 +41,7 @@ public final class HaxeQnameResolveUtil {
    * "auto-popup only once the typed prefix is real" rule for qualified-name
    * completion in strings. Call in a read action; false while dumb.
    */
-  public static boolean isKnownQnamePrefix(@NotNull String prefix, @NotNull Project project) {
+  public static boolean isKnownQnamePrefix(String prefix, Project project) {
     if (DumbService.isDumb(project)) return false;
     if (findClassOrMember(prefix, project) != null) return true;
     String packagePrefix = prefix + ".";
@@ -59,14 +58,13 @@ public final class HaxeQnameResolveUtil {
    * caller can pick by location. Empty for a name that qualifies no class
    * ({@code fn@12}, {@code ?}). Call in a read action.
    */
-  @NotNull
-  public static List<HaxeClass> findClassesByRuntimeName(@NotNull String qname, @NotNull Project project) {
+  public static List<HaxeClass> findClassesByRuntimeName(String qname, Project project) {
     FullyQualifiedInfo info = getRuntimeQualifiedInfo(qname);
     return info == null ? List.of() : classesNamed(project, info);
   }
 
   @Nullable
-  private static PsiElement resolveRuntimeName(@NotNull Project project, @NotNull String value) {
+  private static PsiElement resolveRuntimeName(Project project, String value) {
     FullyQualifiedInfo info = getRuntimeQualifiedInfo(value);
     if (info == null) return null;
     List<HaxeClass> haxeClasses = classesNamed(project, info);
@@ -80,8 +78,7 @@ public final class HaxeQnameResolveUtil {
   }
 
   /** The indexed classes whose qualified name, module dropped, is the one the info names. */
-  @NotNull
-  private static List<HaxeClass> classesNamed(@NotNull Project project, @NotNull FullyQualifiedInfo info) {
+  private static List<HaxeClass> classesNamed(Project project, FullyQualifiedInfo info) {
     GlobalSearchScope scope = GlobalSearchScope.allScope(project);
     FullyQualifiedInfo wanted = info.toClassQualifiedName();
     return HaxeClassNameUnifiedIndex.getByNameFiltered(info.className, project, scope)
@@ -90,7 +87,7 @@ public final class HaxeQnameResolveUtil {
       .toList();
   }
 
-  private static boolean isRuntimeNameOf(@NotNull HaxeClass aClass, @NotNull FullyQualifiedInfo wanted) {
+  private static boolean isRuntimeNameOf(HaxeClass aClass, FullyQualifiedInfo wanted) {
     return wanted.getQualifiedName(false).equals(runtimeClassName(aClass));
   }
 
@@ -101,7 +98,7 @@ public final class HaxeQnameResolveUtil {
    * and that is what frames and type names carry). Null for a nameless class.
    */
   @Nullable
-  public static String runtimeClassName(@NotNull HaxeClass haxeClass) {
+  public static String runtimeClassName(HaxeClass haxeClass) {
     String name = haxeClass.getName();
     if (name == null || name.isEmpty()) return null;
     PsiFile file = haxeClass.getContainingFile();
@@ -115,8 +112,7 @@ public final class HaxeQnameResolveUtil {
    * short name matching every class of that name, a qualified one only the
    * classes whose runtime name it is. Call in a read action.
    */
-  @NotNull
-  public static List<HaxeClass> findRuntimeTypes(@NotNull String typeName, @NotNull Project project) {
+  public static List<HaxeClass> findRuntimeTypes(String typeName, Project project) {
     int typeParameters = typeName.indexOf('<');
     String bare = (typeParameters >= 0 ? typeName.substring(0, typeParameters) : typeName).trim();
     if (bare.isBlank()) return List.of();
@@ -125,7 +121,7 @@ public final class HaxeQnameResolveUtil {
   }
 
   @Nullable
-  private static FullyQualifiedInfo getRuntimeQualifiedInfo(@NotNull String value) {
+  private static FullyQualifiedInfo getRuntimeQualifiedInfo(String value) {
     // Runtime does not contain module info, so it is dropped and only the class is used
     FullyQualifiedInfo info = new FullyQualifiedInfo(value);
     if (!info.hasModuleName()) return null;

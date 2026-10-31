@@ -15,10 +15,9 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.TextRange;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.document.util.TextRange;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 
@@ -54,15 +53,13 @@ public class HaxeRangeUtil {
 
   private HaxeRangeUtil() {}
 
-  @NotNull
   public static TextRange getCombinedRange(@Nullable PsiElement... elements) {
     if (null == elements)
       return TextRange.EMPTY_RANGE;
     return getCombinedRange(Arrays.asList(elements));
   }
 
-  @NotNull
-  public static TextRange getCombinedRange(@NotNull Iterable<? extends PsiElement> iterable) {
+  public static TextRange getCombinedRange(Iterable<? extends PsiElement> iterable) {
     if (null == iterable)
       return TextRange.EMPTY_RANGE;
 

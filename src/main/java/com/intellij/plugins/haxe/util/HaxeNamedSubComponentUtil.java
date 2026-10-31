@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeStubBasedNamedComponent;
@@ -11,14 +11,13 @@ import com.intellij.plugins.haxe.model.HaxeAbstractClassModel;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeGenericParamModel;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.stub.StubElement;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ContainerUtil;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
@@ -43,7 +42,6 @@ public class HaxeNamedSubComponentUtil {
      * @param components list of components
      * @return list of uniquely named components
      */
-    @NotNull
     public static List<HaxeNamedComponent> uniqueNamedSubComponents(List<HaxeNamedComponent> components) {
         final Map<String, HaxeNamedComponent> result = new HashMap<>();
         for (HaxeNamedComponent haxeNamedComponent : components) {
@@ -53,8 +51,7 @@ public class HaxeNamedSubComponentUtil {
         return new ArrayList<>(result.values());
     }
 
-    @NotNull
-    public static Map<String, HaxeNamedComponent> namedComponentToMap(@NotNull List<HaxeNamedComponent> unfilteredResult) {
+    public static Map<String, HaxeNamedComponent> namedComponentToMap(List<HaxeNamedComponent> unfilteredResult) {
         final Map<String, HaxeNamedComponent> result = new HashMap<String, HaxeNamedComponent>();
         for (HaxeNamedComponent haxeNamedComponent : unfilteredResult) {
             // need order
@@ -63,13 +60,11 @@ public class HaxeNamedSubComponentUtil {
         }
         return result;
     }
-    @NotNull
-    public static List<HaxeNamedComponent> filterNamedComponentsByType(@NotNull List<HaxeNamedComponent> result, final HaxeComponentType type) {
+    public static List<HaxeNamedComponent> filterNamedComponentsByType(List<HaxeNamedComponent> result, final HaxeComponentType type) {
         return ContainerUtil.filter(result, component -> component.getComponentType() == type);
     }
 
 
-    @NotNull
     public static List<HaxeNamedComponent> getNamedSubComponents(HaxePsiCompositeElement element, boolean includeInherited) {
         if(element instanceof HaxeClass haxeClass) {
         SpecificTypeReference instance = haxeClass.getModel().getInstanceType().getType();
@@ -80,8 +75,7 @@ public class HaxeNamedSubComponentUtil {
         return List.of();
     }
 
-    @NotNull
-    public static  List<HaxeNamedComponent> getNamedComponentsInModule(@NotNull HaxeModule haxeModule) {
+    public static  List<HaxeNamedComponent> getNamedComponentsInModule(HaxeModule haxeModule) {
         HaxeModuleStub stub = haxeModule.getStub();
         if(stub != null) {
             return getComponentsFromStub(stub);
@@ -107,26 +101,22 @@ public class HaxeNamedSubComponentUtil {
         return list;
     }
 
-    @NotNull
     public static List<HaxeNamedComponent> getNamedSubComponentsInOrder(HaxeClass haxeClass) {
         final List<HaxeNamedComponent> result = HaxeNamedSubComponentUtil.getNamedSubComponentsFromClassType(haxeClass);
         result.sort(Comparator.comparingInt(PsiElement::getTextOffset));
         return result;
     }
 
-    @NotNull
-    public static List<HaxeNamedComponent>getAllNamedSubComponentsFromClassType(@NotNull HaxeClass haxeClass, HaxeComponentType... excludeFilter) {
+    public static List<HaxeNamedComponent>getAllNamedSubComponentsFromClassType(HaxeClass haxeClass, HaxeComponentType... excludeFilter) {
         SpecificTypeReference instance = haxeClass.getModel().getInstanceType().getType();
         return getNamedSubComponentsInType(instance, true, excludeFilter);
     }
-    @NotNull
-    public static List<HaxeNamedComponent>getNamedSubComponentsFromClassType(@NotNull HaxeClass haxeClass, HaxeComponentType... excludeFilter) {
+    public static List<HaxeNamedComponent>getNamedSubComponentsFromClassType(HaxeClass haxeClass, HaxeComponentType... excludeFilter) {
         SpecificTypeReference instance = haxeClass.getModel().getInstanceType().getType();
         return getNamedSubComponentsInType(instance, false, excludeFilter);
     }
 
-    @NotNull
-    public static List<HaxeNamedComponent>getAllNamedSubComponentsFromClassTypes(@NotNull List<HaxeClass> classList, HaxeComponentType... excludeFilter) {
+    public static List<HaxeNamedComponent>getAllNamedSubComponentsFromClassTypes(List<HaxeClass> classList, HaxeComponentType... excludeFilter) {
         List<HaxeNamedComponent> components = new ArrayList<>();
         for (HaxeClass haxeClass : classList) {
             SpecificTypeReference instance = haxeClass.getModel().getInstanceType().getType();
@@ -135,8 +125,7 @@ public class HaxeNamedSubComponentUtil {
         return components;
     }
 
-    @NotNull
-    public static List<HaxeNamedComponent> getAllNamedSubComponentsInType(@NotNull HaxeClass haxeClass, @Nullable HaxeGenericResolver resolver) {
+    public static List<HaxeNamedComponent> getAllNamedSubComponentsInType(HaxeClass haxeClass, @Nullable HaxeGenericResolver resolver) {
         ResultHolder instance = haxeClass.getModel().getInstanceType();
         if(resolver != null) {
             ResultHolder resolve = resolver.resolve(instance);
@@ -146,7 +135,6 @@ public class HaxeNamedSubComponentUtil {
         }
         return getNamedSubComponentsInType(instance.getType(), true);
     }
-    @NotNull
     public static List<HaxeNamedComponent> getNamedSubComponentsInType(SpecificTypeReference typeReference) {
         return getNamedSubComponentsInType(typeReference, false);
     }
@@ -215,13 +203,11 @@ public class HaxeNamedSubComponentUtil {
     }
 
 
-    @NotNull
     private static List<HaxeNamedComponent> getMembersFromAbstractType(HaxeAbstractTypeDeclaration declaration, boolean includeInherited, SpecificHaxeClassReference classReference) {
         List<HaxeNamedComponent> result = new ArrayList<>(getMembersFromClassType(declaration, includeInherited));
         if(includeInherited) result.addAll(getForwardedMembersForAbstract(declaration, classReference));
         return result;
     }
-    @NotNull
     private static  List<HaxeNamedComponent> getForwardedMembersForAbstract(HaxeAbstractTypeDeclaration declaration, SpecificHaxeClassReference classReference) {
         HaxeClassModel model = declaration.getModel();
         if(model instanceof HaxeAbstractClassModel classModel) {
@@ -250,7 +236,6 @@ public class HaxeNamedSubComponentUtil {
         return List.of();
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> getMembersFromClassType(HaxeClass classType, boolean includeInherited, HaxeComponentType ...fromTypes) {
         // from stub
         boolean usingStubData = false;
@@ -306,7 +291,6 @@ public class HaxeNamedSubComponentUtil {
         return result;
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> getMembersInObjectLiteral(HaxeObjectLiteral objectLiteral) {
         return CachedValuesManager.getCachedValue(objectLiteral, () -> {
             List<HaxeObjectLiteralElement> list = objectLiteral.getObjectLiteralElementList();
@@ -323,7 +307,6 @@ public class HaxeNamedSubComponentUtil {
     }
 
 
-    @NotNull
     private static List<HaxeNamedComponent> getMembersInAnonymousType(HaxeAnonymousType anonymousType, boolean includeInherited) {
         List<HaxeAnonymousTypeBody> list = anonymousType.getAnonymousTypeBodyList();
         List<HaxeNamedComponent> cacheable = new ArrayList<>();
@@ -380,7 +363,6 @@ public class HaxeNamedSubComponentUtil {
     }
 
     // non-cacheable (typdef only inherit members)
-    @NotNull
     private static List<HaxeNamedComponent> getMembersFromTypeDef(HaxeTypedefDeclaration typedef, boolean includeInherited, HaxeGenericResolver resolver, HaxeComponentType ...fromTypes) {
         final HaxeTypeOrAnonymous typeOrAnonymous = typedef.getTypeOrAnonymous();
         if (typeOrAnonymous != null) {
@@ -392,7 +374,6 @@ public class HaxeNamedSubComponentUtil {
         return List.of();
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> getMembersFromConstraint(HaxeGenericConstraintPart constraint, boolean includeInherited) {
         // TODO recursion guard ?
         ResultHolder typeFromGenericConstraint = getTypeFromGenericConstraint(constraint);
@@ -402,7 +383,6 @@ public class HaxeNamedSubComponentUtil {
         return List.of();
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> getMembersFromConstraintList(HaxeConstraintTypeList constraint, boolean includeInherited) {
         List<HaxeTypeListPart> typeList = constraint.getConstraintTypes();
         List<HaxeNamedComponent> result = new ArrayList<>();

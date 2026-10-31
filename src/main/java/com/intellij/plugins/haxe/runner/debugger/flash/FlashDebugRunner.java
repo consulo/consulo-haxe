@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.RunProfile;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RunnerSettings;
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.execution.runners.GenericProgramRunner;
-import com.intellij.execution.ui.RunContentDescriptor;
-import com.intellij.openapi.module.Module;
+import consulo.process.ExecutionException;
+import consulo.execution.configuration.RunProfile;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RunnerSettings;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.runner.GenericProgramRunner;
+import consulo.execution.ui.RunContentDescriptor;
+import consulo.module.Module;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug runner for the dedicated Flash configuration: attaches the Flex
@@ -25,19 +24,18 @@ import org.jetbrains.annotations.NotNull;
 public class FlashDebugRunner extends GenericProgramRunner<RunnerSettings> {
   public static final String RUNNER_ID = "HaxeFlashDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;
   }
 
   @Override
-  public boolean canRun(@NotNull String executorId, @NotNull RunProfile profile) {
+  public boolean canRun(String executorId, RunProfile profile) {
     return DefaultDebugExecutor.EXECUTOR_ID.equals(executorId) && profile instanceof FlashRunConfiguration;
   }
 
   @Override
-  protected RunContentDescriptor doExecute(@NotNull RunProfileState state, @NotNull ExecutionEnvironment environment)
+  protected RunContentDescriptor doExecute(RunProfileState state, ExecutionEnvironment environment)
     throws ExecutionException {
     FlashRunConfiguration configuration = (FlashRunConfiguration)environment.getRunProfile();
     Module module = configuration.requireModule();

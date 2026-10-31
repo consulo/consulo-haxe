@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.codeInspection.ProblemHighlightType;
-import com.intellij.lang.annotation.AnnotationBuilder;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.inspection.ProblemHighlightType;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.Diagnostic;
 import com.intellij.plugins.haxe.display.protocol.DiagnosticKind;
@@ -16,9 +16,8 @@ import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeSyntaxMigrationFixe
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +36,7 @@ import java.util.List;
 public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnnotatorBase {
 
   @Override
-  protected boolean isFeatureEnabled(@NotNull HaxeCompilerSettings settings) {
+  protected boolean isFeatureEnabled(HaxeCompilerSettings settings) {
     return settings.isDiagnosticsErrorsEnabled();
   }
 
@@ -48,7 +47,7 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
 
   /** The problem kinds, except warnings the module's language level hides. */
   @Override
-  protected boolean handles(@NotNull PsiFile file, @NotNull Diagnostic diagnostic) {
+  protected boolean handles(PsiFile file, Diagnostic diagnostic) {
     if (!isProblemKind(diagnostic.kind())) return false;
     HaxeLanguageLevel level = HaxeLanguageLevelUtil.getLanguageLevel(file);
     return HaxeDiagnosticMessageFilter.shouldShow(level, connectedHaxeVersion(file), diagnostic);
@@ -59,7 +58,7 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
    * annotators. Inactive #if regions are already shown by the define
    * context, so a weak warning per block would only add noise.
    */
-  private static boolean isProblemKind(@NotNull DiagnosticKind kind) {
+  private static boolean isProblemKind(DiagnosticKind kind) {
     return switch (kind) {
       case COMPILER_ERROR, PARSER_ERROR, DEPRECATION_WARNING, UNRESOLVED_IDENTIFIER, MISSING_FIELDS, UNKNOWN -> true;
       case UNUSED_IMPORT, REMOVABLE_CODE, INACTIVE_BLOCK -> false;
@@ -67,8 +66,8 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
   }
 
   @Override
-  protected void annotate(@NotNull AnnotationHolder holder, @NotNull PsiFile file, @NotNull Document document,
-                          @NotNull Diagnostic diagnostic, @NotNull TextRange range) {
+  protected void annotate(AnnotationHolder holder, PsiFile file, Document document,
+                          Diagnostic diagnostic, TextRange range) {
     String message = HaxeDiagnosticsFetcher.messageOf(diagnostic);
     AnnotationBuilder builder = holder.newAnnotation(HaxeDiagnosticsFetcher.severityOf(diagnostic), HaxeCompilerMessages.plainText(message))
       .tooltip(HaxeCompilerMessages.html(message))
@@ -94,9 +93,8 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
    * correction per unresolved-identifier suggestion, and one fix adding the
    * listed members per missing-fields entry.
    */
-  @NotNull
-  static List<IntentionAction> compilerFixesFor(@NotNull Document document, @NotNull Diagnostic diagnostic,
-                                               @NotNull TextRange range) {
+  static List<IntentionAction> compilerFixesFor(Document document, Diagnostic diagnostic,
+                                               TextRange range) {
     return switch (diagnostic.kind()) {
       case UNRESOLVED_IDENTIFIER -> suggestionFixes(document, diagnostic, range);
       case MISSING_FIELDS -> missingFieldFixes(diagnostic);
@@ -104,9 +102,8 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
     };
   }
 
-  @NotNull
-  private static List<IntentionAction> suggestionFixes(@NotNull Document document, @NotNull Diagnostic diagnostic,
-                                                       @NotNull TextRange range) {
+  private static List<IntentionAction> suggestionFixes(Document document, Diagnostic diagnostic,
+                                                       TextRange range) {
     List<IntentionAction> fixes = new ArrayList<>();
     String currentText = document.getText(range);
     for (Diagnostic.IdentifierSuggestion suggestion : diagnostic.suggestionArgs()) {
@@ -121,8 +118,7 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
     return fixes;
   }
 
-  @NotNull
-  private static List<IntentionAction> missingFieldFixes(@NotNull Diagnostic diagnostic) {
+  private static List<IntentionAction> missingFieldFixes(Diagnostic diagnostic) {
     MissingFields missing = diagnostic.missingFieldsArg();
     if (missing == null) return List.of();
     List<IntentionAction> fixes = new ArrayList<>();
@@ -139,15 +135,15 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
    * decides what counts as a deprecation, for the filter and this fix alike.
    */
   @Nullable
-  private static IntentionAction modernizeFixFor(@NotNull PsiFile file, @NotNull Diagnostic diagnostic,
-                                                 @NotNull TextRange range) {
+  private static IntentionAction modernizeFixFor(PsiFile file, Diagnostic diagnostic,
+                                                 TextRange range) {
     if (!HaxeDiagnosticMessageFilter.isDeprecationWarning(diagnostic, connectedHaxeVersion(file))) return null;
     return HaxeSyntaxMigrationFixes.modernizeFixAt(file, range);
   }
 
   /** The haxe version of the server behind the file's context; null without a context or a running server. */
   @Nullable
-  private static InitializeResult.SemVer connectedHaxeVersion(@NotNull PsiFile file) {
+  private static InitializeResult.SemVer connectedHaxeVersion(PsiFile file) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(file.getProject());
     VirtualFile virtualFile = file.getOriginalFile().getVirtualFile();
     var context = virtualFile == null ? null : displayService.contextFor(virtualFile);

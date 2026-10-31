@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.LowMemoryWatcher;
+import consulo.disposer.Disposable;
+import consulo.project.Project;
+import consulo.application.util.LowMemoryWatcher;
 import com.intellij.plugins.haxe.lang.psi.HaxeParameter;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 import java.util.Optional;
@@ -23,12 +22,10 @@ public final class HaxeUntypedParameterBindingCache implements Disposable {
   private final Map<HaxeParameter, Optional<ResultHolder>> bindings = new ConcurrentHashMap<>();
   private final LowMemoryWatcher watcher = LowMemoryWatcher.register(this::clearCaches);
 
-  @NotNull
-  public static HaxeUntypedParameterBindingCache getInstance(@NotNull Project project) {
+  public static HaxeUntypedParameterBindingCache getInstance(Project project) {
     return project.getService(HaxeUntypedParameterBindingCache.class);
   }
 
-  @NotNull
   Map<HaxeParameter, Optional<ResultHolder>> bindings() {
     return bindings;
   }

@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.quickfix.typedialog;
 
-import com.intellij.openapi.ui.InputValidator;
-import com.intellij.openapi.util.NlsSafe;
+import consulo.ui.ex.InputValidator;
 
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
@@ -10,12 +9,12 @@ public class HaxeTypeQnameNameValidator implements InputValidator {
     private final static Predicate<String> qNameTest = Pattern.compile("([^<>:()\\[\\]])+(\\.[^<>:()\\[\\]]+)*").asMatchPredicate();
 
     @Override
-    public boolean checkInput(@NlsSafe String inputString) {
+    public boolean checkInput(String inputString) {
         return isValid(inputString);
     }
 
     @Override
-    public boolean canClose(@NlsSafe String inputString) {
+    public boolean canClose(String inputString) {
         return isValid(inputString);
     }
 

@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationEditorBase;
 import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
 import com.intellij.plugins.haxe.runner.debugger.javascript.DapAdapterStatusRow;
 import com.intellij.ui.components.ActionLink;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBTextField;
-import com.intellij.util.ui.UIUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBTextField;
+import consulo.ui.ex.awt.UIUtil;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -40,7 +39,7 @@ public class HaxeRuntimeRunConfigurationEditor extends DapExecutableRunConfigura
   private ActionLink openStoreLink;
   private final DapAdapterStatusRow adapterStatus;
 
-  public HaxeRuntimeRunConfigurationEditor(@NotNull Project project, @NotNull String executableHint, @Nullable AdapterPin debugAdapter) {
+  public HaxeRuntimeRunConfigurationEditor(Project project, String executableHint, @Nullable AdapterPin debugAdapter) {
     super(project);
     wireCommonChoosers();
     // secondary information, styled like the platform's context help text
@@ -74,18 +73,18 @@ public class HaxeRuntimeRunConfigurationEditor extends DapExecutableRunConfigura
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull HaxeRuntimeRunConfiguration configuration) {
+  protected void resetEditorFrom(HaxeRuntimeRunConfiguration configuration) {
     resetCommon(configuration);
     adapterStatus.update();
   }
 
   @Override
-  protected void applyEditorTo(@NotNull HaxeRuntimeRunConfiguration configuration) {
+  protected void applyEditorTo(HaxeRuntimeRunConfiguration configuration) {
     applyCommon(configuration);
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return panel;
   }
 }

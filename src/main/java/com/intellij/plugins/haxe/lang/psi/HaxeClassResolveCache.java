@@ -18,14 +18,13 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.project.Project;
-import com.intellij.psi.impl.AnyPsiChangeListener;
-import com.intellij.psi.impl.PsiManagerImpl;
-import com.intellij.util.containers.ContainerUtil;
-import com.intellij.util.messages.MessageBus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.project.Project;
+import consulo.language.psi.AnyPsiChangeListener;
+import consulo.language.impl.internal.psi.PsiManagerImpl;
+import consulo.util.collection.ContainerUtil;
+import consulo.component.messagebus.MessageBus;
+import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.ConcurrentMap;
 
@@ -57,7 +56,7 @@ public class HaxeClassResolveCache {
     myMap.clear();
   }
 
-  public void put(@NotNull HaxeClass haxeClass, @NotNull HaxeResolveResult result) {
+  public void put(HaxeClass haxeClass, HaxeResolveResult result) {
     myMap.put(haxeClass, result);
   }
 

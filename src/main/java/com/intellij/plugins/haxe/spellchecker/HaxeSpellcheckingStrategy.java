@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.spellchecker;
 
-import com.intellij.openapi.project.DumbAware;
-import com.intellij.openapi.util.registry.Registry;
+import consulo.application.dumb.DumbAware;
+import consulo.application.util.registry.Registry;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
@@ -12,7 +12,6 @@ import com.intellij.spellchecker.NamedElementTokenizer;
 import com.intellij.spellchecker.inspections.SpellCheckingInspection;
 import com.intellij.spellchecker.tokenizer.SpellcheckingStrategy;
 import com.intellij.spellchecker.tokenizer.Tokenizer;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
 
@@ -25,12 +24,12 @@ public class HaxeSpellcheckingStrategy extends SpellcheckingStrategy implements 
     private final DocCommentTokenizer myDocCommentTokenizer = new DocCommentTokenizer();
 
     @Override
-    public @NotNull Tokenizer getTokenizer(@NotNull PsiElement element, @NotNull Set<SpellCheckingInspection.SpellCheckingScope> scope) {
+    public Tokenizer getTokenizer(PsiElement element, Set<SpellCheckingInspection.SpellCheckingScope> scope) {
         return super.getTokenizer(element, scope);
     }
 
     @Override
-    public @NotNull Tokenizer getTokenizer(PsiElement element) {
+    public Tokenizer getTokenizer(PsiElement element) {
 
         if (element instanceof PsiMethod psiMethod && psiMethod.isConstructor()) return EMPTY_TOKENIZER;
 

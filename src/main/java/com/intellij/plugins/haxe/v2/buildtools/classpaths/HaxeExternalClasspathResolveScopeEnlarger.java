@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools.classpaths;
 
-import com.intellij.openapi.fileTypes.FileTypeRegistry;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.fileType.FileTypeRegistry;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.psi.ResolveScopeEnlarger;
-import com.intellij.psi.search.GlobalSearchScopesCore;
-import com.intellij.psi.search.SearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.ResolveScopeEnlarger;
+import consulo.language.psi.scope.GlobalSearchScopesCore;
+import consulo.content.scope.SearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -19,7 +18,7 @@ import java.util.List;
 public final class HaxeExternalClasspathResolveScopeEnlarger extends ResolveScopeEnlarger {
 
   @Override
-  public @Nullable SearchScope getAdditionalResolveScope(@NotNull VirtualFile file, @NotNull Project project) {
+  public @Nullable SearchScope getAdditionalResolveScope(VirtualFile file, Project project) {
     if (!FileTypeRegistry.getInstance().isFileOfType(file, HaxeFileType.INSTANCE)) return null;
     Module module = ProjectFileIndex.getInstance(project).getModuleForFile(file);
     if (module == null) return null;

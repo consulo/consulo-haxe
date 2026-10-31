@@ -17,29 +17,27 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
-import com.intellij.ide.IdeBundle;
-import com.intellij.ide.structureView.StructureViewModel;
-import com.intellij.ide.structureView.StructureViewModelBase;
-import com.intellij.ide.structureView.StructureViewTreeElement;
+import consulo.ide.IdeBundle;
+import consulo.fileEditor.structureView.StructureViewModel;
+import consulo.language.editor.structureView.StructureViewModelBase;
+import consulo.fileEditor.structureView.StructureViewTreeElement;
 import com.intellij.ide.structureView.impl.java.VisibilitySorter;
 import com.intellij.ide.util.treeView.smartTree.*;
-import com.intellij.openapi.editor.Editor;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.PlatformIcons;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.ide.impl.idea.util.PlatformIcons;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeStructureViewModel extends StructureViewModelBase implements StructureViewModel.ElementInfoProvider {
-  public HaxeStructureViewModel(@NotNull PsiFile psiFile, @Nullable Editor editor) {
+  public HaxeStructureViewModel(PsiFile psiFile, @Nullable Editor editor) {
     super(psiFile, editor, new HaxeStructureViewElement(psiFile));
     withSorters(Sorter.ALPHA_SORTER, VisibilitySorter.INSTANCE);
     withSuitableClasses(HaxeNamedComponent.class, HaxeClass.class);
@@ -50,7 +48,6 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
     return false;
   }
 
-  @NotNull
   @Override
   public Filter[] getFilters() {
     return new Filter[]{ourFieldsFilter};
@@ -69,7 +66,7 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
 
 
   private static final Filter ourFieldsFilter = new Filter() {
-    @NonNls public static final String ID = "SHOW_FIELDS";
+    public static final String ID = "SHOW_FIELDS";
 
     public boolean isVisible(TreeElement treeNode) {
       if (!(treeNode instanceof HaxeStructureViewElement structureViewElement)) return true;
@@ -86,7 +83,6 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
       return true;
     }
 
-    @NotNull
     public ActionPresentation getPresentation() {
       return new ActionPresentationData(
         HaxeBundle.message("action.structureview.show.fields"),
@@ -95,7 +91,6 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
       );
     }
 
-    @NotNull
     public String getName() {
       return ID;
     }

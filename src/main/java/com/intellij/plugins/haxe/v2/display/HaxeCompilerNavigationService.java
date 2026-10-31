@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
 import com.intellij.plugins.haxe.display.protocol.FindReferencesKind;
 import com.intellij.plugins.haxe.display.protocol.Location;
@@ -13,7 +13,6 @@ import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.DisplayCo
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.FilePayload;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.FileRequest;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.concurrent.Future;
@@ -39,11 +38,11 @@ public final class HaxeCompilerNavigationService {
 
   private final Project project;
 
-  public static HaxeCompilerNavigationService getInstance(@NotNull Project project) {
+  public static HaxeCompilerNavigationService getInstance(Project project) {
     return project.getService(HaxeCompilerNavigationService.class);
   }
 
-  public HaxeCompilerNavigationService(@NotNull Project project) {
+  public HaxeCompilerNavigationService(Project project) {
     this.project = project;
   }
 
@@ -52,7 +51,7 @@ public final class HaxeCompilerNavigationService {
    * {@link HaxeCompilerFeatureAvailability}). A false answer shows the
    * notification, once per project. Call in a read action; no network.
    */
-  public boolean ensureAvailable(@NotNull VirtualFile file) {
+  public boolean ensureAvailable(VirtualFile file) {
     boolean available = HaxeCompilerFeatureAvailability.isAvailable(project, file);
     if (!available) notifyUnavailableOnce();
     return available;
@@ -68,15 +67,13 @@ public final class HaxeCompilerNavigationService {
   }
 
   /** Every reference of the symbol at the offset, declaration excluded; empty when the server gives none. Background thread. */
-  @NotNull
-  public List<Location> references(@NotNull VirtualFile file, int offset, @NotNull FindReferencesKind kind) {
+  public List<Location> references(VirtualFile file, int offset, FindReferencesKind kind) {
     return request(file, offset, DisplayMethods.FIND_REFERENCES,
                    (connected, path, payload) -> connected.client().references(connected.args(), path, payload.serverOffset(), payload.contents(), kind));
   }
 
   /** The declarations of the symbol at the offset; empty when the server gives none. Background thread. */
-  @NotNull
-  public List<Location> definition(@NotNull VirtualFile file, int offset) {
+  public List<Location> definition(VirtualFile file, int offset) {
     return request(file, offset, DisplayMethods.GOTO_DEFINITION,
                    (connected, path, payload) -> connected.client().definition(connected.args(), path, payload.serverOffset(), payload.contents()));
   }
@@ -88,16 +85,14 @@ public final class HaxeCompilerNavigationService {
    * {@link HaxeCancelableFutures#ANSWER_TIMEOUT_MS}. Empty when the server
    * gives none or the wait runs out.
    */
-  @NotNull
-  public List<Location> definitionUnderReadLock(@NotNull VirtualFile file, int offset) {
+  public List<Location> definitionUnderReadLock(VirtualFile file, int offset) {
     Future<List<Location>> request = ApplicationManager.getApplication().executeOnPooledThread(() -> definition(file, offset));
     String label = "display/definition for " + file.getPath();
     List<Location> answer = HaxeCancelableFutures.awaitUnderReadLock(request, HaxeCancelableFutures.ANSWER_TIMEOUT_MS, label);
     return answer == null ? List.of() : answer;
   }
 
-  @NotNull
-  private List<Location> request(@NotNull VirtualFile file, int offset, @NotNull String method, @NotNull FileRequest<List<Location>> request) {
+  private List<Location> request(VirtualFile file, int offset, String method, FileRequest<List<Location>> request) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
     DisplayContext context = HaxeReadActions.compute(() -> displayService.contextFor(file));
     if (context == null) return List.of();

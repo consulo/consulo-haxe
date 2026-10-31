@@ -16,11 +16,10 @@
 package com.intellij.plugins.haxe.ide.refactoring.memberPushDown;
 
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.refactoring.RefactoringBundle;
-import com.intellij.usageView.UsageViewBundle;
-import com.intellij.usageView.UsageViewDescriptor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.editor.refactoring.RefactoringBundle;
+import consulo.usage.UsageViewBundle;
+import consulo.usage.UsageViewDescriptor;
 
 class PushDownUsageViewDescriptor implements UsageViewDescriptor {
   private final PsiClass myClass;
@@ -34,7 +33,6 @@ class PushDownUsageViewDescriptor implements UsageViewDescriptor {
     return myProcessedElementsHeader;
   }
 
-  @NotNull
   public PsiElement[] getElements() {
     return new PsiElement[]{myClass};
   }

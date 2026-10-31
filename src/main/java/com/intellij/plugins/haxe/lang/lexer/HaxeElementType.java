@@ -20,13 +20,11 @@ package com.intellij.plugins.haxe.lang.lexer;
 
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.metadata.HaxeMetadataLanguage;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 
 public class HaxeElementType extends IElementType {
 
-  public HaxeElementType(@NotNull @NonNls String debugName) {
+  public HaxeElementType(String debugName) {
     super(debugName, HaxeLanguage.INSTANCE);
   }
 

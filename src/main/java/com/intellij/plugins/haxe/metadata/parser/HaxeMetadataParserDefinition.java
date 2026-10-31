@@ -15,27 +15,25 @@
  */
 package com.intellij.plugins.haxe.metadata.parser;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.ParserDefinition;
-import com.intellij.lang.PsiParser;
-import com.intellij.lexer.Lexer;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.language.parser.ParserDefinition;
+import consulo.language.parser.PsiParser;
+import consulo.language.lexer.Lexer;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataLexer;
 import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataTokenTypes;
-import com.intellij.psi.FileViewProvider;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.tree.IFileElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.file.FileViewProvider;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.ast.IFileElementType;
+import consulo.language.ast.TokenSet;
 
 public class HaxeMetadataParserDefinition implements ParserDefinition {
   public HaxeMetadataParserDefinition() {
   }
 
-  @NotNull
   @Override
   public Lexer createLexer(Project project) {
     return new HaxeMetadataLexer();
@@ -51,19 +49,16 @@ public class HaxeMetadataParserDefinition implements ParserDefinition {
     return HaxeTokenTypeSets.HAXE_FILE;
   }
 
-  @NotNull
   @Override
   public TokenSet getCommentTokens() {
     return TokenSet.EMPTY;
   }
 
-  @NotNull
   @Override
   public TokenSet getStringLiteralElements() {
     return TokenSet.EMPTY;
   }
 
-  @NotNull
   @Override
   public PsiElement createElement(ASTNode node) {
     return HaxeMetadataTokenTypes.Factory.createElement(node);
@@ -76,7 +71,6 @@ public class HaxeMetadataParserDefinition implements ParserDefinition {
 
   // Required to build for 16x versions.
   @Override
-  @NotNull
   public TokenSet getWhitespaceTokens() {
     return HaxeTokenTypeSets.WHITESPACES;
   }

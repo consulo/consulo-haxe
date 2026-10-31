@@ -17,38 +17,36 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.Language;
-import com.intellij.lang.PsiBuilder;
-import com.intellij.lang.PsiBuilderFactory;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.fileTypes.FileTypeManager;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.language.Language;
+import consulo.language.parser.PsiBuilder;
+import consulo.language.parser.PsiBuilderFactory;
+import consulo.application.ReadAction;
+import consulo.language.file.FileTypeManager;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.parser.HaxeParser;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpressionCodeFragment;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.FileViewProvider;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.SingleRootFileViewProvider;
-import com.intellij.psi.SmartPointerManager;
-import com.intellij.psi.SmartPsiElementPointer;
-import com.intellij.psi.impl.PsiManagerEx;
-import com.intellij.psi.impl.file.impl.FileManager;
-import com.intellij.psi.impl.source.tree.FileElement;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.tree.IFileElementType;
-import com.intellij.testFramework.LightVirtualFile;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.file.FileViewProvider;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiManager;
+import consulo.language.impl.file.SingleRootFileViewProvider;
+import consulo.language.psi.SmartPointerManager;
+import consulo.language.psi.SmartPsiElementPointer;
+import consulo.language.impl.internal.psi.PsiManagerEx;
+import consulo.language.impl.internal.file.FileManager;
+import consulo.language.impl.ast.FileElement;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.ast.IFileElementType;
+import consulo.language.file.light.LightVirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import static com.intellij.lang.parser.GeneratedParserUtilBase.*;
+import static consulo.language.impl.parser.GeneratedParserUtilBase.*;
 
 /**
  * @author: Fedor.Korotkov
@@ -71,14 +69,14 @@ public class HaxeExpressionCodeFragmentImpl extends HaxeFile implements HaxeExpr
   private final Set<String> myImportedTypeNames = new LinkedHashSet<>();
 
   public HaxeExpressionCodeFragmentImpl(Project project,
-                                        @NonNls String name,
+                                        String name,
                                         CharSequence text,
                                         boolean isPhysical) {
     super(new SingleRootFileViewProvider(PsiManager.getInstance(project),
                                          new LightVirtualFile(name, FileTypeManager.getInstance().getFileTypeByFileName(name), text),
                                          isPhysical) {
       @Override
-      public boolean supportsIncrementalReparse(@NotNull Language rootLanguage) {
+      public boolean supportsIncrementalReparse(Language rootLanguage) {
         return false;
       }
     });
@@ -101,7 +99,6 @@ public class HaxeExpressionCodeFragmentImpl extends HaxeFile implements HaxeExpr
     return element != null && element.isValid() ? element : null;
   }
 
-  @NotNull
   public FileViewProvider getViewProvider() {
     if (myViewProvider != null) return myViewProvider;
     return super.getViewProvider();
@@ -181,7 +178,7 @@ public class HaxeExpressionCodeFragmentImpl extends HaxeFile implements HaxeExpr
     }
 
     @Override
-    protected ASTNode doParseContents(@NotNull ASTNode chameleon, @NotNull PsiElement psi) {
+    protected ASTNode doParseContents(ASTNode chameleon, PsiElement psi) {
       final PsiBuilderFactory factory = PsiBuilderFactory.getInstance();
       final PsiBuilder psiBuilder = factory.createBuilder(psi.getProject(), chameleon);
       final PsiBuilder builder = adapt_builder_(HaxeTokenTypes.EXPRESSION, psiBuilder, new HaxeParser(), HaxeParser.EXTENDS_SETS_);

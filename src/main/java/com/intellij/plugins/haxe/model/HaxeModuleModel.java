@@ -4,12 +4,11 @@ import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.containers.ContainerUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ContainerUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -80,7 +79,7 @@ public class HaxeModuleModel implements HaxeCommonMembersModel {
   }
 
   @Override
-  public @NotNull PsiElement getBasePsi() {
+  public PsiElement getBasePsi() {
     return module;
   }
 
@@ -142,7 +141,7 @@ public class HaxeModuleModel implements HaxeCommonMembersModel {
     return null;
   }
   public List<HaxeClassModel> getClasses() {
-      List<@NotNull HaxeClassModel> list = new ArrayList<>();
+      List<HaxeClassModel> list = new ArrayList<>();
     List<HaxeNamedComponent> namedComponentsInModule = HaxeNamedSubComponentUtil.getNamedComponentsInModule(module);
     for (HaxeNamedComponent namedComponent : namedComponentsInModule) {
           if (namedComponent instanceof HaxeClass haxeClass) {
@@ -153,7 +152,6 @@ public class HaxeModuleModel implements HaxeCommonMembersModel {
   }
 
 
-  @NotNull
   public List<HaxeNamedComponent>getAllHaxeNamedComponents(HaxeComponentType componentType) {
     final List<HaxeNamedComponent> allNamedComponents = HaxeNamedSubComponentUtil.getNamedComponentsInModule(module);
     return HaxeNamedSubComponentUtil.filterNamedComponentsByType(allNamedComponents, componentType);

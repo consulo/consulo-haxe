@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.lang.parser;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.AbstractElementManipulator;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.AbstractElementManipulator;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 /**
  * Writes edits made inside a doc comment's injected code fragments back into
@@ -16,8 +15,8 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeDocCommentManipulator extends AbstractElementManipulator<HaxePsiDocCommentImpl> {
 
   @Override
-  public HaxePsiDocCommentImpl handleContentChange(@NotNull HaxePsiDocCommentImpl element,
-                                                   @NotNull TextRange range,
+  public HaxePsiDocCommentImpl handleContentChange(HaxePsiDocCommentImpl element,
+                                                   TextRange range,
                                                    String newContent) throws IncorrectOperationException {
     String oldText = element.getText();
     String newText = oldText.substring(0, range.getStartOffset()) + newContent + oldText.substring(range.getEndOffset());

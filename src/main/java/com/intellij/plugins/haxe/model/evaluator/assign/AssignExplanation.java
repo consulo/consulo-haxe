@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.model.evaluator.assign;
 
 import com.intellij.openapi.util.text.Strings;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.Getter;
 import org.jspecify.annotations.NonNull;
 

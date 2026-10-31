@@ -15,7 +15,7 @@
  */
 package com.intellij.plugins.haxe.metadata;
 
-import com.intellij.lang.Language;
+import consulo.language.Language;
 
 public class HaxeMetadataLanguage extends Language {
   public static final HaxeMetadataLanguage INSTANCE = new HaxeMetadataLanguage();

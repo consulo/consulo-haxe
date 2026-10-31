@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerManager;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeServerAssignment;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
-import com.intellij.util.execution.ParametersListUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.ParametersListUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,11 +43,10 @@ public final class HaxeCustomCommands {
    * declares its own, a plain hxp script decides in code) keep the literal,
    * making the unapplied variable visible instead of silently vanishing.
    */
-  @NotNull
-  public static String expandTarget(@NotNull Project project,
-                                    @NotNull VirtualFile file,
-                                    @NotNull HaxeBuildFileType type,
-                                    @NotNull String command) {
+  public static String expandTarget(Project project,
+                                    VirtualFile file,
+                                    HaxeBuildFileType type,
+                                    String command) {
     if (!command.contains(TARGET_VARIABLE)) return command;
     String targetFlag = HaxeBuildSystem.of(type).selectedTargetFlag(project, new HaxeBuildFile(file, type));
     return targetFlag == null ? command : command.replace(TARGET_VARIABLE, targetFlag);
@@ -62,10 +60,9 @@ public final class HaxeCustomCommands {
    * processes. With the server feature disabled, or the server failing to
    * start, the literal stays visible instead of silently vanishing.
    */
-  @NotNull
-  public static List<String> expandServerPort(@NotNull Project project,
-                                              @NotNull String containerId,
-                                              @NotNull List<String> command) {
+  public static List<String> expandServerPort(Project project,
+                                              String containerId,
+                                              List<String> command) {
     boolean wantsPort = command.stream().anyMatch(argument -> argument.contains(SERVER_PORT_VARIABLE));
     if (!wantsPort) return command;
     if (!HaxeBuildToolSettings.getInstance(project).isCompilationServerEnabled()) return command;
@@ -85,8 +82,7 @@ public final class HaxeCustomCommands {
    * the literal, making the unapplied variable visible instead of silently
    * vanishing.
    */
-  @NotNull
-  public static String expandRoots(@NotNull String text, @Nullable String moduleRoot, @Nullable String projectRoot) {
+  public static String expandRoots(String text, @Nullable String moduleRoot, @Nullable String projectRoot) {
     String expanded = text;
     if (moduleRoot != null) {
       expanded = expanded.replace(MODULE_ROOT_VARIABLE, moduleRoot);
@@ -103,8 +99,7 @@ public final class HaxeCustomCommands {
    * platform. A path containing whitespace is quoted, so the command still
    * splits into the same arguments.
    */
-  @NotNull
-  public static String expandTools(@NotNull Project project, @Nullable String environmentSdk, @NotNull String command) {
+  public static String expandTools(Project project, @Nullable String environmentSdk, String command) {
     String expanded = command;
     if (expanded.contains(HAXE_VARIABLE)) {
       String haxe = HaxeToolPathResolver.resolveHaxeExecutable(project, environmentSdk);
@@ -122,8 +117,7 @@ public final class HaxeCustomCommands {
    * SDK's haxe or haxelib, else the executable itself: a copied command then
    * follows the SDK instead of naming one installation's path.
    */
-  @NotNull
-  public static String toolVariableFor(@NotNull Project project, @Nullable String environmentSdk, @NotNull String executable) {
+  public static String toolVariableFor(Project project, @Nullable String environmentSdk, String executable) {
     if (executable.equals(HaxeToolPathResolver.resolveHaxeExecutable(project, environmentSdk))) return HAXE_VARIABLE;
     if (executable.equals(HaxeToolPathResolver.resolveHaxelibExecutable(project, environmentSdk))) return HAXELIB_VARIABLE;
     return executable;
@@ -136,8 +130,7 @@ public final class HaxeCustomCommands {
    * flags the target adds (such as {@code -64}) stay as they are; a null flag
    * (hxml, hxp scripts) leaves the command unchanged.
    */
-  @NotNull
-  public static List<String> withTargetVariable(@NotNull List<String> arguments, @Nullable String targetFlag) {
+  public static List<String> withTargetVariable(List<String> arguments, @Nullable String targetFlag) {
     if (targetFlag == null || arguments.size() < 2) return arguments;
     int index = arguments.subList(1, arguments.size()).indexOf(targetFlag);
     if (index < 0) return arguments;
@@ -147,10 +140,9 @@ public final class HaxeCustomCommands {
   }
 
   /** A typed command (its {@code ${target}} already expanded) as a runnable argv: tool and root variables expanded, then parsed. */
-  @NotNull
-  public static List<String> commandLine(@NotNull Project project,
+  public static List<String> commandLine(Project project,
                                          @Nullable String environmentSdk,
-                                         @NotNull String command,
+                                         String command,
                                          @Nullable String moduleRoot,
                                          @Nullable String projectRoot) {
     String withTools = expandTools(project, environmentSdk, command);
@@ -158,8 +150,7 @@ public final class HaxeCustomCommands {
   }
 
   /** The value as one command-line argument: wrapped in double quotes when it contains whitespace. */
-  @NotNull
-  static String quoted(@NotNull String value) {
+  static String quoted(String value) {
     return value.chars().anyMatch(Character::isWhitespace) ? "\"" + value + "\"" : value;
   }
 
@@ -168,7 +159,7 @@ public final class HaxeCustomCommands {
    * default, anything else expands the root variables.
    */
   @Nullable
-  public static String resolveWorkDirectory(@NotNull String workDirectory, @Nullable String fallback,
+  public static String resolveWorkDirectory(String workDirectory, @Nullable String fallback,
                                             @Nullable String moduleRoot, @Nullable String projectRoot) {
     if (StringUtil.isEmptyOrSpaces(workDirectory)) return fallback;
     return expandRoots(workDirectory, moduleRoot, projectRoot);

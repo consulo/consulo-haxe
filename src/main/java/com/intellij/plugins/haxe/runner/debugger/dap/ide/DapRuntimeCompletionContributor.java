@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.codeInsight.completion.CompletionContributor;
-import com.intellij.codeInsight.completion.CompletionParameters;
-import com.intellij.codeInsight.completion.CompletionResult;
-import com.intellij.codeInsight.completion.CompletionResultSet;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResult;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.application.AllIcons;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpressionCodeFragment;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.CompletionItem;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XDebuggerManager;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.XDebuggerManager;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.Icon;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Runtime-truth completion for the debugger's evaluate/watch fragments: asks
@@ -37,7 +36,7 @@ import org.jetbrains.annotations.NotNull;
 public class DapRuntimeCompletionContributor extends CompletionContributor {
 
   @Override
-  public void fillCompletionVariants(@NotNull CompletionParameters parameters, @NotNull CompletionResultSet result) {
+  public void fillCompletionVariants(CompletionParameters parameters, CompletionResultSet result) {
     if (!(parameters.getOriginalFile() instanceof HaxeExpressionCodeFragment)) {
       return; // debugger fragments only - never regular editors
     }

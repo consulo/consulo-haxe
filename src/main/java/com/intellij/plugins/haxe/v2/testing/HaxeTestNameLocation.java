@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.indexes.unified.HaxeClassNameUnifiedIndex;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildClasspaths;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
 import com.intellij.psi.PsiMethod;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -47,17 +46,17 @@ public final class HaxeTestNameLocation {
 
   /** The class or method the reported name points at, or null. */
   @Nullable
-  public static PsiElement resolve(@NotNull String reportedName,
-                                   @NotNull Project project,
-                                   @NotNull GlobalSearchScope scope) {
+  public static PsiElement resolve(String reportedName,
+                                   Project project,
+                                   GlobalSearchScope scope) {
     return resolve(reportedName, null, project, scope);
   }
 
   /** Resolves a {@link #PROTOCOL} hint's path: the reported name, tie-broken by its optional {@link #BUILD_HINT}. */
   @Nullable
-  public static PsiElement resolveHint(@NotNull String hintPath,
-                                       @NotNull Project project,
-                                       @NotNull GlobalSearchScope scope) {
+  public static PsiElement resolveHint(String hintPath,
+                                       Project project,
+                                       GlobalSearchScope scope) {
     int marker = hintPath.lastIndexOf(BUILD_HINT);
     if (marker < 0) return resolve(hintPath, null, project, scope);
     String buildFilePath = hintPath.substring(marker + BUILD_HINT.length());
@@ -72,10 +71,10 @@ public final class HaxeTestNameLocation {
    * classpaths.
    */
   @Nullable
-  public static PsiElement resolve(@NotNull String reportedName,
+  public static PsiElement resolve(String reportedName,
                                    @Nullable String buildFilePath,
-                                   @NotNull Project project,
-                                   @NotNull GlobalSearchScope scope) {
+                                   Project project,
+                                   GlobalSearchScope scope) {
     String name = StringUtil.trimLeading(reportedName, '.');
     List<String> classpathDirs = buildFilePath == null
                                  ? List.of()
@@ -94,10 +93,10 @@ public final class HaxeTestNameLocation {
   }
 
   @Nullable
-  private static HaxeClass resolveClass(@NotNull String teamcityName,
-                                        @NotNull List<String> classpathDirs,
-                                        @NotNull Project project,
-                                        @NotNull GlobalSearchScope scope) {
+  private static HaxeClass resolveClass(String teamcityName,
+                                        List<String> classpathDirs,
+                                        Project project,
+                                        GlobalSearchScope scope) {
     List<HaxeClass> candidates = classCandidates(teamcityName, project, scope);
     if (candidates.isEmpty()) return null;
     if (classpathDirs.isEmpty() || candidates.size() == 1) return candidates.getFirst();
@@ -107,10 +106,9 @@ public final class HaxeTestNameLocation {
       .orElse(candidates.getFirst());
   }
 
-  @NotNull
-  private static List<HaxeClass> classCandidates(@NotNull String teamcityName,
-                                                 @NotNull Project project,
-                                                 @NotNull GlobalSearchScope scope) {
+  private static List<HaxeClass> classCandidates(String teamcityName,
+                                                 Project project,
+                                                 GlobalSearchScope scope) {
     Set<HaxeClass> candidates = new LinkedHashSet<>();
     PsiManager psiManager = PsiManager.getInstance(project);
     for (String candidate : fqnCandidates(teamcityName)) {
@@ -127,7 +125,7 @@ public final class HaxeTestNameLocation {
     return List.copyOf(candidates);
   }
 
-  private static boolean underAny(@NotNull HaxeClass haxeClass, @NotNull List<String> classpathDirs) {
+  private static boolean underAny(HaxeClass haxeClass, List<String> classpathDirs) {
     PsiFile containingFile = haxeClass.getContainingFile();
     VirtualFile file = containingFile != null ? containingFile.getVirtualFile() : null;
     if (file == null) return false;
@@ -135,8 +133,7 @@ public final class HaxeTestNameLocation {
     return classpathDirs.stream().anyMatch(directory -> path.startsWith(directory + "/"));
   }
 
-  @NotNull
-  private static List<String> fqnCandidates(@NotNull String teamcityName) {
+  private static List<String> fqnCandidates(String teamcityName) {
     List<String> candidates = new ArrayList<>();
     candidates.add(teamcityName);
     String packagePart = StringUtil.getPackageName(teamcityName);
@@ -156,7 +153,7 @@ public final class HaxeTestNameLocation {
   }
 
   @Nullable
-  private static PsiMethod findMethod(@NotNull HaxeClass haxeClass, @NotNull String methodName) {
+  private static PsiMethod findMethod(HaxeClass haxeClass, String methodName) {
     for (PsiMethod method : haxeClass.getMethods()) {
       if (methodName.equals(method.getName())) return method;
     }

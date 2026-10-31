@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.components.StoragePathMacros;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.component.persist.StoragePathMacros;
+import consulo.project.Project;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -37,32 +36,31 @@ public final class HaxeToolWindowUiState implements PersistentStateComponent<Hax
 
   private State state = new State();
 
-  @NotNull
-  public static HaxeToolWindowUiState getInstance(@NotNull Project project) {
+  public static HaxeToolWindowUiState getInstance(Project project) {
     return project.getService(HaxeToolWindowUiState.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.expandedKeys == null) {
       state.expandedKeys = new ArrayList<>();
     }
     this.state = state;
   }
 
-  public boolean isHiding(@NotNull EmptyRows rows) {
+  public boolean isHiding(EmptyRows rows) {
     return switch (rows) {
       case MODULES -> state.hideEmptyModules;
       case NODES -> state.hideEmptyNodes;
     };
   }
 
-  public void setHiding(@NotNull EmptyRows rows, boolean hide) {
+  public void setHiding(EmptyRows rows, boolean hide) {
     switch (rows) {
       case MODULES -> state.hideEmptyModules = hide;
       case NODES -> state.hideEmptyNodes = hide;
@@ -70,12 +68,11 @@ public final class HaxeToolWindowUiState implements PersistentStateComponent<Hax
   }
 
   /** Empty when nothing was saved yet — the panel then applies its default expansion. */
-  @NotNull
   public Set<String> getExpandedKeys() {
     return Set.copyOf(state.expandedKeys);
   }
 
-  public void setExpandedKeys(@NotNull Collection<String> keys) {
+  public void setExpandedKeys(Collection<String> keys) {
     List<String> sorted = new ArrayList<>(keys);
     Collections.sort(sorted);
     state.expandedKeys = sorted;

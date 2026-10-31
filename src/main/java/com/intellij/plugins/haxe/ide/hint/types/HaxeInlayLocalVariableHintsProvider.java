@@ -1,21 +1,20 @@
 package com.intellij.plugins.haxe.ide.hint.types;
 
 import com.intellij.codeInsight.hints.declarative.*;
-import com.intellij.openapi.editor.Editor;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerInlayService;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 
 public class HaxeInlayLocalVariableHintsProvider implements InlayHintsProvider {
 
   @Nullable
   @Override
-  public InlayHintsCollector createCollector(@NotNull PsiFile file, @NotNull Editor editor) {
+  public InlayHintsCollector createCollector(PsiFile file, Editor editor) {
     if (HaxeCompilerInlayService.isActive(file.getProject())) return null;
     return new TypeCollector();
   }
@@ -23,14 +22,14 @@ public class HaxeInlayLocalVariableHintsProvider implements InlayHintsProvider {
   private static class TypeCollector extends HaxeSharedBypassCollector {
 
     @Override
-    public void collectFromElement(@NotNull PsiElement element, @NotNull InlayTreeSink sink) {
+    public void collectFromElement(PsiElement element, InlayTreeSink sink) {
       if (element instanceof HaxeLocalVarDeclaration varDeclaration) {
         handleLocalVarDeclarationHints(sink, varDeclaration);
       }
     }
 
 
-    private static void handleLocalVarDeclarationHints(@NotNull InlayTreeSink sink, @NotNull HaxeLocalVarDeclaration varDeclaration) {
+    private static void handleLocalVarDeclarationHints(InlayTreeSink sink, HaxeLocalVarDeclaration varDeclaration) {
       if (varDeclaration instanceof  HaxeSwitchCaseCaptureVar) return; // handled by HaxeInlayCaptureVariableHintsProvider
       HaxeTypeTag tag = varDeclaration.getTypeTag();
       if (tag == null) {

@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.editor;
 
-import com.intellij.openapi.fileEditor.FileEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.fileEditor.FileEditor;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeBuildToolFailures;
-import com.intellij.ui.EditorNotificationPanel;
+import consulo.ide.impl.idea.ui.EditorNotificationPanel;
 import com.intellij.ui.EditorNotificationProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.function.Function;
@@ -21,8 +20,8 @@ public final class HaxeBuildToolFailureNotificationProvider implements EditorNot
 
   @Override
   @Nullable
-  public Function<? super FileEditor, ? extends JComponent> collectNotificationData(@NotNull Project project,
-                                                                                   @NotNull VirtualFile file) {
+  public Function<? super FileEditor, ? extends JComponent> collectNotificationData(Project project,
+                                                                                   VirtualFile file) {
     String failure = HaxeBuildToolFailures.getInstance(project).lastFailure(file.getPath());
     if (failure == null) return null;
     return fileEditor -> new EditorNotificationPanel(fileEditor, EditorNotificationPanel.Status.Error).text(failure);

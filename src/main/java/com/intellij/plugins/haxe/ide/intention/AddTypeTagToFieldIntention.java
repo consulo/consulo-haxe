@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeLocalVarDeclaration;
@@ -16,12 +16,10 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 
@@ -32,21 +30,18 @@ public class AddTypeTagToFieldIntention extends BaseIntentionAction {
   public AddTypeTagToFieldIntention() {
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return getText();
   }
 
-  @NotNull
   @Override
   public String getText() {
     return HaxeBundle.message("haxe.quickfix.add.type.tag");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
 
 
@@ -62,7 +57,7 @@ public class AddTypeTagToFieldIntention extends BaseIntentionAction {
 
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
 
     HaxePsiField field = attemptToFindField(editor, file);;
     boolean isMissingTypeTag = field != null && field.getTypeTag() == null;

@@ -19,15 +19,14 @@
  */
 package com.intellij.plugins.haxe.ide.annotator;
 
-import com.intellij.codeInsight.daemon.impl.HighlightRangeExtension;
+import consulo.language.editor.HighlightRangeExtension;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
 
 public class HaxeHighlightRangeExtension implements HighlightRangeExtension {
 
   @Override
-  public boolean isForceHighlightParents(@NotNull PsiFile file) {
+  public boolean isForceHighlightParents(PsiFile file) {
     // XXX: Maybe more complex logic will be required if we only want this to be true when
     // doing semantic annotations.
     return (file.getLanguage().isKindOf(HaxeLanguage.INSTANCE));

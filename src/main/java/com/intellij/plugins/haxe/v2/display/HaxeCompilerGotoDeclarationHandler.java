@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.navigation.actions.GotoDeclarationHandler;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ide.impl.idea.codeInsight.navigation.actions.GotoDeclarationHandler;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.Location;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.DisplayContext;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,13 +65,12 @@ public final class HaxeCompilerGotoDeclarationHandler implements GotoDeclaration
 
   /** The context previews are built in; null while the generated-member preview is off or the file has none. */
   @Nullable
-  private static DisplayContext previewContextFor(@NotNull Project project, @NotNull VirtualFile file) {
+  private static DisplayContext previewContextFor(Project project, VirtualFile file) {
     if (!HaxeCompilerSettings.getInstance(project).usesGeneratedMemberPreview()) return null;
     return HaxeCompilerDisplayService.getInstance(project).contextFor(file);
   }
 
-  @NotNull
-  private static List<PsiElement> declarationsOf(@NotNull Project project, @NotNull List<Location> locations) {
+  private static List<PsiElement> declarationsOf(Project project, List<Location> locations) {
     List<PsiElement> declarations = new ArrayList<>();
     for (Location location : locations) {
       PsiFile psiFile = HaxeCompilerLocations.psiFileOf(project, location);
@@ -90,7 +88,7 @@ public final class HaxeCompilerGotoDeclarationHandler implements GotoDeclaration
   @Nullable
   static PsiElement blueprintMemberPreviewOf(@Nullable PsiElement resolved,
                                              @Nullable String memberName,
-                                             @NotNull DisplayContext context) {
+                                             DisplayContext context) {
     if (resolved == null) return null;
     PsiFile resolvedFile = resolved.getContainingFile();
     if (resolvedFile == null) return null;
@@ -107,7 +105,7 @@ public final class HaxeCompilerGotoDeclarationHandler implements GotoDeclaration
    * the reference sits outside a class member. Read action.
    */
   @Nullable
-  static PsiElement generatedDeclarationOf(@NotNull HaxeReference reference, @NotNull DisplayContext context) {
+  static PsiElement generatedDeclarationOf(HaxeReference reference, DisplayContext context) {
     String name = reference.getReferenceName();
     HaxeNamedComponent member = HaxeGeneratedPreviewSpot.enclosingMember(reference);
     if (name == null || member == null || reference.resolve() != null) return null;

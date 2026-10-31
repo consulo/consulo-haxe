@@ -18,21 +18,20 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.type;
 
-import com.intellij.ide.hierarchy.HierarchyBrowser;
-import com.intellij.ide.hierarchy.HierarchyProvider;
-import com.intellij.ide.hierarchy.TypeHierarchyBrowserBase;
-import com.intellij.openapi.actionSystem.DataContext;
+import consulo.language.editor.hierarchy.HierarchyBrowser;
+import consulo.language.editor.hierarchy.HierarchyProvider;
+import consulo.ide.impl.idea.ide.hierarchy.TypeHierarchyBrowserBase;
+import consulo.dataContext.DataContext;
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 
 /**
@@ -48,7 +47,7 @@ public class HaxeTypeHierarchyProvider implements HierarchyProvider {
 
   @Nullable
   @Override
-  public PsiElement getTarget(@NotNull DataContext context) {
+  public PsiElement getTarget(DataContext context) {
     HaxeClass clazz = HaxeHierarchyUtils.getContainingClass(
                                   context, false /* No anonymous classes */ );
     if (null == clazz) {
@@ -62,7 +61,6 @@ public class HaxeTypeHierarchyProvider implements HierarchyProvider {
     return clazz;
   }
 
-  @NotNull
   @Override
   public HierarchyBrowser createHierarchyBrowser(PsiElement element) {
     PsiClass psiClass = (PsiClass) element;
@@ -72,7 +70,7 @@ public class HaxeTypeHierarchyProvider implements HierarchyProvider {
   }
 
   @Override
-  public void browserActivated(@NotNull HierarchyBrowser hierarchyBrowser) {
+  public void browserActivated(HierarchyBrowser hierarchyBrowser) {
     final HaxeTypeHierarchyBrowser browser = (HaxeTypeHierarchyBrowser) hierarchyBrowser;
     final String typeName =
       browser.isInterface() ? TypeHierarchyBrowserBase.getSubtypesHierarchyType() : TypeHierarchyBrowserBase.getTypeHierarchyType();

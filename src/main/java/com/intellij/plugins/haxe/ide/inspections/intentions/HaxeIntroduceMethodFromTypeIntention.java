@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
-import com.intellij.codeInsight.intention.HighPriorityAction;
+import consulo.language.editor.intention.HighPriorityAction;
 import com.intellij.codeInspection.util.IntentionName;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
@@ -11,12 +11,11 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificFunctionReference;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.SmartPsiElementPointer;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.SmartPsiElementPointer;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.*;
 
@@ -27,7 +26,7 @@ public class HaxeIntroduceMethodFromTypeIntention
   extends HaxeUnresolvedSymbolIntentionBase<PsiElement>
   implements HighPriorityAction {
 
-  protected final @NotNull SmartPsiElementPointer<HaxeClass> myPsiTargetPointer;
+  protected final SmartPsiElementPointer<HaxeClass> myPsiTargetPointer;
 
   private final String methodName;
   private final String returnTypeText;
@@ -35,7 +34,7 @@ public class HaxeIntroduceMethodFromTypeIntention
 
   record ArgumentData(String name, String typeText, boolean optional, boolean rest, Collection<SmartPsiElementPointer<HaxeClass>> types){}
 
-  public HaxeIntroduceMethodFromTypeIntention(@NotNull SpecificFunctionReference functionReference, HaxeReferenceExpression referenceExpression, @NotNull HaxeClass targetClass) {
+  public HaxeIntroduceMethodFromTypeIntention(SpecificFunctionReference functionReference, HaxeReferenceExpression referenceExpression, HaxeClass targetClass) {
     super(referenceExpression);
     this.methodName = referenceExpression.getLastChild().getText();
     returnTypeText = functionReference.getReturnType().toPresentationString();
@@ -69,7 +68,7 @@ public class HaxeIntroduceMethodFromTypeIntention
 
 
   @Override
-  public @IntentionName @NotNull String getText() {
+  public @IntentionName String getText() {
     return HaxeBundle.message("haxe.intention.create.method", methodName);
   }
 
@@ -85,7 +84,7 @@ public class HaxeIntroduceMethodFromTypeIntention
   }
 
   @Override
-  protected PsiFile perform(@NotNull Project project, @NotNull PsiElement element, @NotNull Editor editor, boolean preview) {
+  protected PsiFile perform(Project project, PsiElement element, Editor editor, boolean preview) {
     PsiElement anchor = findInsertAfterElementForMethod(element, myPsiTargetPointer.getElement(), preview);
 
     PsiElement methodDeclaration = generateDeclaration(project).copy();
@@ -127,7 +126,7 @@ public class HaxeIntroduceMethodFromTypeIntention
   }
 
 
-  private PsiElement generateDeclaration(@NotNull Project project) {
+  private PsiElement generateDeclaration(Project project) {
     String returnType = returnTypeText;
     String returnStatement = defaultReturnStatement(returnType);
     String optionalStaticKeyword = needsToBeStatic() ? "static" : "";

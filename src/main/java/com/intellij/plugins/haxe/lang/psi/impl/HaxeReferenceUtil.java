@@ -9,14 +9,13 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.ResolveState;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiModificationTracker;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.resolve.ResolveState;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiModificationTracker;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.HashSet;
 import java.util.List;
@@ -170,7 +169,7 @@ public class HaxeReferenceUtil {
         return wrappedClass.createHolder();
     }
 
-    public static boolean isExtractorMatchReference(@NotNull PsiElement element) {
+    public static boolean isExtractorMatchReference(PsiElement element) {
         if(element.getParent() instanceof HaxeSwitchCaseExpr switchCaseExpr) {
             HaxeExtractorMatchExpression extractorExpression = PsiTreeUtil.getParentOfType(element, HaxeExtractorMatchExpression.class);
             if (extractorExpression != null) {
@@ -180,7 +179,7 @@ public class HaxeReferenceUtil {
         return false;
     }
 
-    public static boolean canBeQname(@NotNull HaxeReference reference) {
+    public static boolean canBeQname(HaxeReference reference) {
             PsiElement firstChild = reference.getFirstChild();
             // before attempting a Qname lookup, make sure reference does not contain callExpression, parenthesizedExpression
             // or other stuff that is not part of a Qname (it should only contain  reference, identifier or token)
@@ -201,7 +200,7 @@ public class HaxeReferenceUtil {
         return false;
     }
 
-    public static boolean textCanBeQname(@NotNull String text) {
+    public static boolean textCanBeQname(String text) {
         return qNamePattern.matcher(text).matches();
     }
 
@@ -211,7 +210,7 @@ public class HaxeReferenceUtil {
      * @param text
      * @return
      */
-    public static boolean textCanBeRefOfClassOrModule(@NotNull String text) {
+    public static boolean textCanBeRefOfClassOrModule(String text) {
         int indexOfDot = text.lastIndexOf(".");
         if(indexOfDot == -1) return true;
         char firstCharOfWord = text.charAt(indexOfDot + 1);

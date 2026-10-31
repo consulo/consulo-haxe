@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
 import com.intellij.plugins.haxe.display.protocol.MetadataEntry;
 import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
@@ -16,8 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The compiler's metadata registry ({@code display/metadata}): the built-in
@@ -36,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 @CustomLog
 public final class HaxeCompilerMetadataService {
 
-  private record Registry(@NotNull List<MetadataEntry> entries, @NotNull Set<String> bareNames) {
+  private record Registry(List<MetadataEntry> entries, Set<String> bareNames) {
   }
 
   private static final long FAILURE_COOLDOWN_MS = 30_000;
@@ -48,12 +47,11 @@ public final class HaxeCompilerMetadataService {
   // modules with different SDKs run several servers, each with its own registry
   private final Map<Integer, Registry> registries = new ConcurrentHashMap<>();
 
-  public HaxeCompilerMetadataService(@NotNull Project project) {
+  public HaxeCompilerMetadataService(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeCompilerMetadataService getInstance(@NotNull Project project) {
+  public static HaxeCompilerMetadataService getInstance(Project project) {
     return project.getService(HaxeCompilerMetadataService.class);
   }
 
@@ -62,14 +60,14 @@ public final class HaxeCompilerMetadataService {
    * hydrated yet. Cache-only; call in a read action.
    */
   @Nullable
-  public List<MetadataEntry> entries(@NotNull VirtualFile contextFile) {
+  public List<MetadataEntry> entries(VirtualFile contextFile) {
     Registry known = lookup(contextFile);
     return known != null ? known.entries() : null;
   }
 
   /** Registry names without their leading colon, or null while unavailable. */
   @Nullable
-  public Set<String> knownBareNames(@NotNull VirtualFile contextFile) {
+  public Set<String> knownBareNames(VirtualFile contextFile) {
     Registry known = lookup(contextFile);
     return known != null ? known.bareNames() : null;
   }
@@ -80,7 +78,7 @@ public final class HaxeCompilerMetadataService {
   }
 
   @Nullable
-  private Registry lookup(@NotNull VirtualFile contextFile) {
+  private Registry lookup(VirtualFile contextFile) {
     if (!HaxeCompilerSettings.getInstance(project).isCompilerDiagnosticsEnabled()) return null;
     if (DumbService.isDumb(project)) return null;
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
@@ -97,7 +95,7 @@ public final class HaxeCompilerMetadataService {
     return null;
   }
 
-  private void scheduleHydration(@NotNull HaxeCompilerDisplayService.DisplayContext context) {
+  private void scheduleHydration(HaxeCompilerDisplayService.DisplayContext context) {
     if (ApplicationManager.getApplication().isUnitTestMode()) return;
     if (!hydrating.compareAndSet(false, true)) return;
     ApplicationManager.getApplication().executeOnPooledThread(() -> {

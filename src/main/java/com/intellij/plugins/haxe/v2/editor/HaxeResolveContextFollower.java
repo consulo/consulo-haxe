@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.editor;
 
-import com.intellij.openapi.fileEditor.FileEditorManager;
-import com.intellij.openapi.fileEditor.FileEditorManagerEvent;
-import com.intellij.openapi.fileEditor.FileEditorManagerListener;
-import com.intellij.openapi.fileTypes.FileTypeRegistry;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.startup.StartupManager;
+import consulo.fileEditor.FileEditorManager;
+import consulo.fileEditor.event.FileEditorManagerEvent;
+import consulo.fileEditor.event.FileEditorManagerListener;
+import consulo.virtualFileSystem.fileType.FileTypeRegistry;
+import consulo.project.Project;
+import consulo.project.startup.StartupManager;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContexts;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Carries the resolve context across navigation: a Haxe file opened from
@@ -35,12 +34,12 @@ public final class HaxeResolveContextFollower implements FileEditorManagerListen
 
   private final Project project;
 
-  public HaxeResolveContextFollower(@NotNull Project project) {
+  public HaxeResolveContextFollower(Project project) {
     this.project = project;
   }
 
   @Override
-  public void selectionChanged(@NotNull FileEditorManagerEvent event) {
+  public void selectionChanged(FileEditorManagerEvent event) {
     VirtualFile to = event.getNewFile();
     VirtualFile from = event.getOldFile();
     if (to == null || from == null || from.equals(to) || !isHaxe(to)) return;
@@ -54,7 +53,7 @@ public final class HaxeResolveContextFollower implements FileEditorManagerListen
   }
 
   @Override
-  public void fileOpened(@NotNull FileEditorManager source, @NotNull VirtualFile file) {
+  public void fileOpened(FileEditorManager source, VirtualFile file) {
     if (!isHaxe(file)) return;
     VirtualFile from = file.getUserData(NAVIGATED_FROM);
     if (from != null) {
@@ -67,12 +66,12 @@ public final class HaxeResolveContextFollower implements FileEditorManagerListen
   }
 
   @Override
-  public void fileClosed(@NotNull FileEditorManager source, @NotNull VirtualFile file) {
+  public void fileClosed(FileEditorManager source, VirtualFile file) {
     file.putUserData(NAVIGATED_FROM, null);
     file.putUserData(OPENED, null);
   }
 
-  private void follow(@NotNull VirtualFile from, @NotNull VirtualFile to) {
+  private void follow(VirtualFile from, VirtualFile to) {
     // the tabs restored while the project opens are not navigation
     if (!StartupManager.getInstance(project).postStartupActivityPassed() || !isHaxe(from)) return;
     boolean changed = HaxeReadActions.compute(() -> HaxeResolveContexts.getInstance(project).follow(from, to));
@@ -81,7 +80,7 @@ public final class HaxeResolveContextFollower implements FileEditorManagerListen
     }
   }
 
-  private static boolean isHaxe(@NotNull VirtualFile file) {
+  private static boolean isHaxe(VirtualFile file) {
     return FileTypeRegistry.getInstance().isFileOfType(file, HaxeFileType.INSTANCE);
   }
 }

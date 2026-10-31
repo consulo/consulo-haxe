@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.newvfs.BulkFileListener;
-import com.intellij.openapi.vfs.newvfs.events.VFileContentChangeEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileCopyEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileCreateEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileDeleteEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileMoveEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFilePropertyChangeEvent;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.event.BulkFileListener;
+import consulo.virtualFileSystem.event.VFileContentChangeEvent;
+import consulo.virtualFileSystem.event.VFileCopyEvent;
+import consulo.virtualFileSystem.event.VFileCreateEvent;
+import consulo.virtualFileSystem.event.VFileDeleteEvent;
+import consulo.virtualFileSystem.event.VFileEvent;
+import consulo.virtualFileSystem.event.VFileMoveEvent;
+import consulo.virtualFileSystem.event.VFilePropertyChangeEvent;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -30,12 +29,12 @@ public final class HaxeBuildFileChangeListener implements BulkFileListener {
 
   private final Project project;
 
-  public HaxeBuildFileChangeListener(@NotNull Project project) {
+  public HaxeBuildFileChangeListener(Project project) {
     this.project = project;
   }
 
   @Override
-  public void after(@NotNull List<? extends @NotNull VFileEvent> events) {
+  public void after(List<? extends VFileEvent> events) {
     if (project.isDisposed()) return;
     HaxeBuildEventListener publisher = HaxeBuildEventListener.publisher(project);
     for (VFileEvent event : events) {
@@ -44,7 +43,7 @@ public final class HaxeBuildFileChangeListener implements BulkFileListener {
   }
 
   /** Publishes the build-file event a VFS event amounts to, if any. */
-  private void announce(@NotNull VFileEvent event, @NotNull HaxeBuildEventListener publisher) {
+  private void announce(VFileEvent event, HaxeBuildEventListener publisher) {
     switch (event) {
       case VFileContentChangeEvent change when concernsBuildFile(change) ->
         publisher.buildFileContentChanged(change.getPath());
@@ -60,10 +59,10 @@ public final class HaxeBuildFileChangeListener implements BulkFileListener {
   }
 
   /** A move or rename leaves the old path and arrives at the new one; either side may be a build file. */
-  private void announceRelocation(@NotNull String oldPath,
-                                  @NotNull String newPath,
-                                  @NotNull VirtualFile file,
-                                  @NotNull HaxeBuildEventListener publisher) {
+  private void announceRelocation(String oldPath,
+                                  String newPath,
+                                  VirtualFile file,
+                                  HaxeBuildEventListener publisher) {
     if (isWatchedPath(oldPath)) publisher.buildFileDeleted(oldPath);
     if (isWatchedPath(newPath) && isInContent(file)) publisher.buildFileAdded(newPath);
   }
@@ -72,7 +71,7 @@ public final class HaxeBuildFileChangeListener implements BulkFileListener {
    * Whether a save, creation, copy or deletion concerns a project build file.
    * A move or rename is judged per path instead.
    */
-  boolean concernsBuildFile(@NotNull VFileEvent event) {
+  boolean concernsBuildFile(VFileEvent event) {
     if (!isWatchedPath(event.getPath())) return false;
     return switch (event) {
       // a deleted file is in no content root any more; its path decided above
@@ -88,7 +87,7 @@ public final class HaxeBuildFileChangeListener implements BulkFileListener {
     return file != null && ProjectFileIndex.getInstance(project).isInContent(file);
   }
 
-  private static boolean isWatchedPath(@NotNull String path) {
+  private static boolean isWatchedPath(String path) {
     return HaxeBuildFileScanner.hasBuildFileExtension(path) && !path.contains(IDE_SETTINGS_FOLDER);
   }
 }

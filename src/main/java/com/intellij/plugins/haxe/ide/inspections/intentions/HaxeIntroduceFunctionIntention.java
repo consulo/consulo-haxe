@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import com.intellij.codeInspection.util.IntentionName;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeCallExpression;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import static com.intellij.plugins.haxe.ide.inspections.intentions.HaxeIntroduceUtil.findInsertBeforeElementFunction;
 
@@ -27,12 +26,12 @@ public class HaxeIntroduceFunctionIntention extends HaxeUnresolvedSymbolIntentio
   }
 
   @Override
-  public @IntentionName @NotNull String getText() {
+  public @IntentionName String getText() {
     return HaxeBundle.message("haxe.intention.create.local.function", methodName);
   }
 
   @Override
-  protected PsiFile perform(@NotNull Project project, @NotNull PsiElement element, @NotNull Editor editor, boolean preview) {
+  protected PsiFile perform(Project project, PsiElement element, Editor editor, boolean preview) {
     HaxeBlockStatement block = PsiTreeUtil.getParentOfType(element, HaxeBlockStatement.class);
     if (block != null) {
       PsiElement anchor = findInsertBeforeElementFunction(element, block);
@@ -44,7 +43,7 @@ public class HaxeIntroduceFunctionIntention extends HaxeUnresolvedSymbolIntentio
     return element.getContainingFile();
   }
 
-  private PsiElement generateDeclaration(@NotNull Project project) {
+  private PsiElement generateDeclaration(Project project) {
     HaxeCallExpression call = myPsiElementPointer.getElement();
     String returnType = callReturnTypeText(call);
     String function = """

@@ -19,7 +19,7 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.psi.PsiType;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by ebishton on 10/9/14.

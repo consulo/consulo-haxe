@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.openapi.application.QueryExecutorBase;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.util.query.QueryExecutorBase;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.project.Project;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.model.HaxeProjectModel;
@@ -14,14 +14,13 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedPreviewSpot;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedPreviewTarget;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.searches.DefinitionsScopedSearch;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.Processor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.search.DefinitionsScopedSearch;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.application.util.function.Processor;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -43,8 +42,8 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
   }
 
   @Override
-  public void processQuery(@NotNull DefinitionsScopedSearch.SearchParameters queryParameters,
-                           @NotNull Processor<? super PsiElement> consumer) {
+  public void processQuery(DefinitionsScopedSearch.SearchParameters queryParameters,
+                           Processor<? super PsiElement> consumer) {
     HaxeNamedComponent queried = queriedComponent(queryParameters.getElement());
     if (queried == null) return;
 
@@ -66,7 +65,7 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
 
   /** The search element arrives as the class, the member's whole declaration, or its component name. */
   @Nullable
-  private static HaxeNamedComponent queriedComponent(@NotNull PsiElement element) {
+  private static HaxeNamedComponent queriedComponent(PsiElement element) {
     if (element instanceof HaxeNamedComponent namedComponent) return namedComponent;
     if (element instanceof HaxeComponentName componentName
         && componentName.getParent() instanceof HaxeNamedComponent namedComponent) {
@@ -76,9 +75,9 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
   }
 
   /** Offers each target's {@code _std} override; false when the consumer stopped the search. */
-  private static boolean addStdImplementations(@NotNull HaxeClass externClass,
+  private static boolean addStdImplementations(HaxeClass externClass,
                                                @Nullable String memberName,
-                                               @NotNull Processor<? super PsiElement> consumer) {
+                                               Processor<? super PsiElement> consumer) {
     HaxeSourceRootModel sdkRoot = HaxeProjectModel.fromElement(externClass).getSdkRoot();
     if (sdkRoot.root == null) return true;
     PsiFile externPsiFile = externClass.getContainingFile();
@@ -109,8 +108,8 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
    * same-named type of another package never matches).
    */
   @Nullable
-  private static PsiElement implementationIn(@NotNull PsiManager psiManager,
-                                             @NotNull VirtualFile candidate,
+  private static PsiElement implementationIn(PsiManager psiManager,
+                                             VirtualFile candidate,
                                              @Nullable String externQName,
                                              @Nullable String memberName) {
     if (!(psiManager.findFile(candidate) instanceof HaxeFile haxeFile)) return null;
@@ -125,9 +124,9 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
     return null;
   }
 
-  private static void addGeneratedPreview(@NotNull HaxeClass externClass,
+  private static void addGeneratedPreview(HaxeClass externClass,
                                           @Nullable String memberName,
-                                          @NotNull Processor<? super PsiElement> consumer) {
+                                          Processor<? super PsiElement> consumer) {
     Project project = externClass.getProject();
     if (!HaxeCompilerSettings.getInstance(project).usesCompilerNavigation()) return;
     String dotPath = externClass.getQualifiedName();

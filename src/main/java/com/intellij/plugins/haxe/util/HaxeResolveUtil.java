@@ -19,18 +19,17 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.roots.ProjectRootManager;
-import com.intellij.openapi.util.NlsSafe;
-import com.intellij.openapi.util.Pair;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.Module;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.module.content.ProjectRootManager;
+import consulo.util.lang.Pair;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
@@ -47,17 +46,15 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.model.evaluator.HaxePatternMatchedType;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.tree.LeafPsiElement;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.Function;
+import consulo.language.impl.psi.LeafPsiElement;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import java.util.function.Function;
 import com.intellij.util.PathUtil;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.util.collection.ContainerUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
@@ -121,8 +118,7 @@ public class HaxeResolveUtil {
     return null;
   }
 
-  @NotNull
-  public static Pair<String, String> splitQName(@NotNull String qName) {
+  public static Pair<String, String> splitQName(String qName) {
     final int dotIndex = qName.lastIndexOf('.');
       final String packageName = dotIndex == -1 ? "" : qName.substring(0, dotIndex);
       final String className = dotIndex == -1 ? qName : qName.substring(dotIndex + 1);
@@ -130,11 +126,10 @@ public class HaxeResolveUtil {
       return Pair.create(packageName, className);
     }
 
-  public static String getSimpleName(@NotNull String qName) {
+  public static String getSimpleName(String qName) {
     return qName.contains(".") ? qName.substring(qName.lastIndexOf('.') + 1) : qName;
   }
 
-  @NotNull
   public static String joinQName(@Nullable String packageName, @Nullable String className) {
     String result = "";
     if (packageName != null && !packageName.isEmpty()) {
@@ -149,15 +144,11 @@ public class HaxeResolveUtil {
     return result;
   }
 
-  @NotNull
-  @NonNls
   public static String getPackageName(@Nullable final PsiFile file) {
     final HaxePackageStatement packageStatement = PsiTreeUtil.getStubChildOfType(file, HaxePackageStatement.class);
     return getPackageName(packageStatement);
   }
 
-  @NotNull
-  @NonNls
   public static String getPackageName(@Nullable HaxePackageStatement packageStatement) {
     HaxeReferenceExpression referenceExpression = packageStatement != null ? packageStatement.getReferenceExpression() : null;
     if (referenceExpression != null) {
@@ -203,7 +194,7 @@ public class HaxeResolveUtil {
    * main types, then plain main types, then the first remaining candidate.
    */
   @Nullable
-  private static HaxeClass selectVisibleCandidate(@NotNull String qName, @NotNull List<HaxeClass> candidates) {
+  private static HaxeClass selectVisibleCandidate(String qName, List<HaxeClass> candidates) {
     if (candidates.size() == 1) return candidates.getFirst();
 
     HaxeClass stdType = null;
@@ -232,7 +223,7 @@ public class HaxeResolveUtil {
     return candidates.getFirst();
   }
 
-  private static boolean isModuleQualifiedMatch(@NotNull String qName, @NotNull HaxeClass candidate, @Nullable String moduleName) {
+  private static boolean isModuleQualifiedMatch(String qName, HaxeClass candidate, @Nullable String moduleName) {
     int lastDot = qName.lastIndexOf('.');
     if (lastDot < 0 || moduleName == null) return false;
     String requestedType = qName.substring(lastDot + 1);
@@ -244,7 +235,7 @@ public class HaxeResolveUtil {
 
   /** The candidate's file name without its extension — a variant's suffix still attached ("String.go"). */
   @Nullable
-  private static String moduleFileNameOf(@NotNull HaxeClass haxeClass) {
+  private static String moduleFileNameOf(HaxeClass haxeClass) {
     PsiFile file = haxeClass.getContainingFile();
     if (file == null) return null;
     String fileName = file.getName();
@@ -252,8 +243,7 @@ public class HaxeResolveUtil {
     return dot < 0 ? fileName : fileName.substring(0, dot);
   }
 
-  @NotNull
-  public static GlobalSearchScope getScopeForElement(@NotNull PsiElement context) {
+  public static GlobalSearchScope getScopeForElement(PsiElement context) {
     final Project project = context.getProject();
     if (ApplicationManager.getApplication().isUnitTestMode()) {
       return GlobalSearchScope.allScope(project);
@@ -359,7 +349,6 @@ public class HaxeResolveUtil {
         element instanceof HaxeClass;
   }
 
-  @NotNull
   public static List<HaxeClass> findComponentDeclarations(@Nullable PsiFile file) {
     if (file == null) {
       return Collections.emptyList();
@@ -372,7 +361,7 @@ public class HaxeResolveUtil {
   }
 
   @Nullable
-  public static HaxeClass findComponentDeclaration(@Nullable PsiFile file, @NotNull String componentName) {
+  public static HaxeClass findComponentDeclaration(@Nullable PsiFile file, String componentName) {
     final List<HaxeClass> declarations = findComponentDeclarations(file);
     for (HaxeClass haxeClass : declarations) {
       final String name = haxeClass.getModel().getName();
@@ -383,7 +372,6 @@ public class HaxeResolveUtil {
     return null;
   }
 
-  @NotNull
   public static List<HaxeType> findExtendsList(@Nullable HaxeInheritList extendsList) {
     if(extendsList == null) return List.of();
     List<HaxeExtendsDeclaration> declarationList = extendsList.getExtendsDeclarationList();
@@ -396,7 +384,6 @@ public class HaxeResolveUtil {
     return findInheritTypes(declarationList);
   }
 
-  @NotNull
   private static List<HaxeType> findInheritTypes(@Nullable List<? extends HaxeInheritDeclaration> extendsList) {
     if (extendsList == null) {
       return Collections.emptyList();
@@ -441,7 +428,6 @@ public class HaxeResolveUtil {
    * @return - a fully resolved superclass which contains {@code element}.  If the element is not contained in a superclass,
    *           HaxeClassResolveResult.EMPTY is returned.
    */
-  @NotNull
   public static HaxeResolveResult getSuperclassResolveResult(@Nullable PsiElement element,
                                                              @Nullable PsiElement context,
                                                              @Nullable HaxeGenericSpecialization contextSpecialization) {
@@ -460,9 +446,8 @@ public class HaxeResolveUtil {
     return resolveSuperclass(elementClass, contextClass, contextSpecialization); //contextSpecialization);
   }
 
-  @NotNull
-  private static HaxeResolveResult resolveSuperclass(@NotNull HaxeClass elementClass,
-                                                     @NotNull HaxeClass contextClass,
+  private static HaxeResolveResult resolveSuperclass(HaxeClass elementClass,
+                                                     HaxeClass contextClass,
                                                      @Nullable HaxeGenericSpecialization contextSpecialization) {
     if (elementClass.equals(contextClass)) {
       return HaxeResolveResult.create(elementClass, contextSpecialization);
@@ -517,7 +502,6 @@ public class HaxeResolveUtil {
   }
 
   @Deprecated
-  @NotNull
   public static HaxeResolveResult getHaxeClassResolveResult(@Nullable PsiElement element) {
     return getHaxeClassResolveResult(element, null);
   }
@@ -529,7 +513,6 @@ public class HaxeResolveUtil {
    * @param specialization contianing generic (type parameter) information for the surrounding scope.
    * @return the found type and its specialization, or {@link HaxeResolveResult#EMPTY}.
    */
-  @NotNull
   public static HaxeResolveResult getHaxeClassResolveResult(@Nullable PsiElement element,
                                                             @Nullable HaxeGenericSpecialization specialization) {
     if (specialization == null) {
@@ -592,7 +575,6 @@ public class HaxeResolveUtil {
     }
   }
 
-  @NotNull
   private static HaxeResolveResult getHaxeClassResolveResultInternal(@Nullable PsiElement element,
                                                                      @Nullable HaxeGenericSpecialization specialization) {
     if (element instanceof HaxeType haxeType) {
@@ -780,13 +762,12 @@ public class HaxeResolveUtil {
    * nothing, and a usage search would rescan the enclosing method on every
    * read of the capture.
    */
-  private static boolean isSwitchCaseCapture(@NotNull HaxePsiField field) {
+  private static boolean isSwitchCaseCapture(HaxePsiField field) {
     return field instanceof HaxeSwitchCaseCapture || field instanceof HaxeSwitchCaseCaptureVar;
   }
 
   /** The type a local declared without type tag and initializer gets from how it is used. */
-  @NotNull
-  private static ResultHolder typeFromUsages(@NotNull HaxePsiField field) {
+  private static ResultHolder typeFromUsages(HaxePsiField field) {
     HaxeComponentName componentName = field.getComponentName();
     HaxeExpressionEvaluatorContext context = new HaxeExpressionEvaluatorContext(componentName);
     return HaxeExpressionEvaluator.searchReferencesForType(componentName, context, null, null);
@@ -858,13 +839,11 @@ public class HaxeResolveUtil {
     return result;
   }
 
-  @NotNull
   private static HaxeForStatement getParentForStatement(PsiElement iterator) {
     PsiElement keyValueIterator = iterator.getParent();
       return  (HaxeForStatement)keyValueIterator.getParent();
   }
 
-  @NotNull
   private static HaxeResolveResult getResolveMethodReturnType(HaxeGenericResolver resolver, HaxeClass haxeClass,
                                                               String MethodName, HaxeGenericSpecialization specialization) {
 
@@ -876,13 +855,11 @@ public class HaxeResolveUtil {
     return getHaxeClassResolveResult(methods.getFirst(),  specialization);
   }
 
-  @NotNull
   private static HaxeResolveResult resolveFieldType(HaxeGenericResolver resolver, HaxeClass haxeClass,
                                                     String FieldName, HaxeGenericSpecialization specialization) {
     return getHaxeClassResolveResult(haxeClass == null ? null : haxeClass.findHaxeFieldByName(FieldName, resolver), specialization);
   }
 
-  @NotNull
   public static HaxeResolveResult tryResolveType(HaxeType type,
                                                  PsiElement specializationContext,
                                                  HaxeGenericSpecialization specialization) {
@@ -925,7 +902,6 @@ public class HaxeResolveUtil {
   }
 
 
-  @NotNull
   public static HaxeResolveResult tryResolveClassByTypeTag(PsiElement element,
                                                            HaxeGenericSpecialization specialization) {
     final HaxeTypeTag typeTag = PsiTreeUtil.getStubChildOfType(element, HaxeTypeTag.class);
@@ -956,7 +932,6 @@ public class HaxeResolveUtil {
     return HaxeResolveResult.EMPTY;
   }
 
-  @NotNull
   public static HaxeResolveResult tryResolveClassByInferringMethodReturnType(@Nullable PsiElement element,
                                                                              HaxeGenericSpecialization specialization) {
     if (null == element) {
@@ -1001,8 +976,7 @@ public class HaxeResolveUtil {
     return tryResolveClassByTypeTag(returnType.getTypeOrAnonymous().getType(), specialization);
   }
 
-  @NotNull
-  public static List<HaxeClass> tryResolveClasses(@NotNull List<HaxeType> types) {
+  public static List<HaxeClass> tryResolveClasses(List<HaxeType> types) {
     final List<HaxeClass> result = new ArrayList<HaxeClass>();
     for (HaxeType haxeType : types) {
       PsiElement resolve = haxeType.getReferenceExpression().resolve();
@@ -1017,8 +991,7 @@ public class HaxeResolveUtil {
     }
     return result;
   }
-  @NotNull
-  public static List<HaxeClass> tryResolveClassesByQName(@NotNull List<HaxeType> types) {
+  public static List<HaxeClass> tryResolveClassesByQName(List<HaxeType> types) {
     final List<HaxeClass> result = new ArrayList<HaxeClass>();
     for (HaxeType haxeType : types) {
       final HaxeClass haxeClass = tryResolveClassByQName(haxeType);
@@ -1049,7 +1022,7 @@ public class HaxeResolveUtil {
     return result;
   }
 
-  private static PsiElement tryGetReferenceExpressionFromType(@NotNull PsiElement element) {
+  private static PsiElement tryGetReferenceExpressionFromType(PsiElement element) {
     if (element instanceof  HaxeType type) return type.getReferenceExpression();
     if (element instanceof  HaxeTypeOrAnonymous typeOrAnonymous) {
       if (typeOrAnonymous.getType() != null)  typeOrAnonymous.getType().getReferenceExpression();
@@ -1107,7 +1080,7 @@ public class HaxeResolveUtil {
   }
 
   @Nullable
-  private static String getQNameFromImportStatement(@NotNull PsiElement type) {
+  private static String getQNameFromImportStatement(PsiElement type) {
     HaxeImportStatement importStatement = StubPsiTreeUtil.getStubOrPsiParentOfType(type, HaxeImportStatement.class, false);
     if (importStatement != null) {
       HaxeReferenceExpression referenceExpression = importStatement.getReferenceExpression();
@@ -1124,7 +1097,7 @@ public class HaxeResolveUtil {
   }
 
   @Nullable
-  private static HaxeClass tryResolveClassByQNameWhenGetQNameFail(@NotNull PsiElement type) {
+  private static HaxeClass tryResolveClassByQNameWhenGetQNameFail(PsiElement type) {
     if (type instanceof HaxeType) {
       type = ((HaxeType)type).getReferenceExpression();
     }
@@ -1211,7 +1184,7 @@ public class HaxeResolveUtil {
     }
 
     @Nullable
-  public static PsiElement searchInSameFile(@NotNull HaxeFileModel file, @NotNull String name, boolean isType) {
+  public static PsiElement searchInSameFile(HaxeFileModel file, String name, boolean isType) {
     List<HaxeClassModel> models = file.getClassModels();
     if (!isType) {
       Optional<HaxeEnumValueModel> enumValueModel = models.stream().filter(model -> model instanceof HaxeEnumModel)
@@ -1227,8 +1200,7 @@ public class HaxeResolveUtil {
 
     return result != null ? result.getBasePsi() : null;
   }
-  @NotNull
-  public static List<PsiElement> searchInSameFileForEnumValues(@NotNull HaxeFileModel file, @NotNull String name) {
+  public static List<PsiElement> searchInSameFileForEnumValues(HaxeFileModel file, String name) {
     List<HaxeClassModel> models = file.getClassModels();
       return  models.stream().filter(model -> model instanceof HaxeEnumModel)
         .map(model -> ((HaxeEnumModel)model).getValue(name))
@@ -1238,7 +1210,6 @@ public class HaxeResolveUtil {
 
   }
 
-  @NotNull
   public static List<PsiElement> searchInImports(HaxeFileModel file, String name) {
     List<PsiElement> results = new ArrayList<>();
     results.addAll(searchInSpecifiedImports(file, name));
@@ -1246,7 +1217,6 @@ public class HaxeResolveUtil {
     return results;
   }
 
-  @NotNull
   public static List<PsiElement> searchInSpecifiedImports(HaxeFileModel file, String name) {
     List<PsiElement> results = new ArrayList<>();
     List<HaxeImportableModel> models = file.getOrderedImportAndUsingModels();
@@ -1274,7 +1244,6 @@ public class HaxeResolveUtil {
    * @param name The name of the Type that we are searching for.
    * @return List of PSI element for the Type, if found; empty list, otherwise.
    */
-  @NotNull
   private static List<PsiElement> searchInDirectoryImports(HaxeFileModel file, String name) {
     List<PsiElement> results = new ArrayList<>();
     walkDirectoryImports(file, (importModel) -> {
@@ -1293,7 +1262,7 @@ public class HaxeResolveUtil {
    * @param file the starting file
    * @param processor the function to call; it returns false to stop early, true to keep going.
    */
-  public static void walkDirectoryImports(HaxeFileModel file, @NotNull java.util.function.Function<HaxeFileModel, Boolean> processor) {
+  public static void walkDirectoryImports(HaxeFileModel file, java.util.function.Function<HaxeFileModel, Boolean> processor) {
     if (null == file) return;
     HaxeFile haxeFile = file.getFile();
 
@@ -1361,7 +1330,7 @@ public class HaxeResolveUtil {
     }
 
   @Nullable
-  public static PsiElement searchInSamePackage(@NotNull HaxeFileModel file, @NotNull String name, boolean checkForEnumValues, boolean expectedEnumIsConstructor) {
+  public static PsiElement searchInSamePackage(HaxeFileModel file, String name, boolean checkForEnumValues, boolean expectedEnumIsConstructor) {
     final HaxePackageModel packageModel = file.getPackageModel();
     if (packageModel != null) {
       List<HaxeModel> exposedMembers = packageModel.getModulesMainClass();
@@ -1425,7 +1394,7 @@ public class HaxeResolveUtil {
     if (file instanceof HaxeFile haxeFile) {
       HaxeModule module = PsiTreeUtil.getStubChildOfType(file, HaxeModule.class);
       if (module != null) {
-        @NotNull PsiElement[] moduleChildren = module.getChildren();
+        PsiElement[] moduleChildren = module.getChildren();
         HaxeClass classForType = null;
         for (PsiElement child : moduleChildren) {
           if (child instanceof HaxeClass && name.equals(((HaxeClass) child).getName())) {
@@ -1465,7 +1434,7 @@ public class HaxeResolveUtil {
         return usingStatement.getText();
       }
 
-      @NotNull PsiElement[] fileChildren = file.getChildren();
+      PsiElement[] fileChildren = file.getChildren();
       if (searchInSamePackage && fileChildren.length > 0) {
         final HaxeFileModel fileModel = HaxeFileModel.fromElement(fileChildren[0]);
         if (fileModel != null) {
@@ -1487,7 +1456,7 @@ public class HaxeResolveUtil {
   }
 
 
-  private static @Nullable HaxeImportStatement searchImportStatementForExposedMember(String name, @NotNull List<HaxeImportStatement> importStatements) {
+  private static @Nullable HaxeImportStatement searchImportStatementForExposedMember(String name, List<HaxeImportStatement> importStatements) {
       for (HaxeImportStatement impStatement : importStatements) {
           if (impStatement.getModel().exposeByName(name) != null) {
               return impStatement;
@@ -1607,17 +1576,15 @@ public class HaxeResolveUtil {
     return resultSet;
   }
 
-  @NotNull
   public static List<HaxeComponentName> getComponentNames(List<? extends HaxeNamedComponent> components) {
     return ContainerUtil.map(components, (Function<HaxeNamedComponent, HaxeComponentName>)HaxeNamedComponent::getComponentName);
   }
 
-  public static HashSet<HaxeClass> getBaseClassesSet(@NotNull HaxeClass clazz) {
+  public static HashSet<HaxeClass> getBaseClassesSet(HaxeClass clazz) {
     return getBaseClassesSet(clazz, new HashSet<HaxeClass>());
   }
 
-  @NotNull
-  public static HashSet<HaxeClass> getBaseClassesSet(@NotNull HaxeClass clazz, @NotNull HashSet<HaxeClass> outClasses) {
+  public static HashSet<HaxeClass> getBaseClassesSet(HaxeClass clazz, HashSet<HaxeClass> outClasses) {
     List<HaxeType> types = new ArrayList<HaxeType>();
     types.addAll(clazz.getHaxeExtendsList());
     types.addAll(clazz.getHaxeImplementsList());
@@ -1674,11 +1641,11 @@ public class HaxeResolveUtil {
     return false;
   }
 
-    public static PsiElement tryResolveModuleReference(@NotNull HaxeReference reference) {
+    public static PsiElement tryResolveModuleReference(HaxeReference reference) {
       return tryResolveModuleReference(reference, true);
     }
 
-  public static PsiElement tryResolveModuleReference(@NotNull HaxeReference reference, boolean allowRecursive) {
+  public static PsiElement tryResolveModuleReference(HaxeReference reference, boolean allowRecursive) {
     // if we only got a name its hard to tell if its a class or module we are accessing,
     // so we check if references is part of a chain and use that as hint.
     if (allowRecursive) {
@@ -1710,7 +1677,7 @@ public class HaxeResolveUtil {
   }
 
 
-  public static @NlsSafe String getReferenceTextFromStubOrPsi(@NonNull HaxeReference reference) {
+  public static String getReferenceTextFromStubOrPsi(@NonNull HaxeReference reference) {
     if(reference instanceof HaxeReferenceImpl haxeReference) {
       HaxeReferenceExpressionStub stub = haxeReference.getStub();
       if(stub != null) {
@@ -1720,7 +1687,6 @@ public class HaxeResolveUtil {
     return reference.getText();
   }
 
-  @NotNull
   public static HaxeResolveResult fullyResolveTypedef(@Nullable HaxeClass typedef, @Nullable HaxeGenericSpecialization specialization) {
     if (null == typedef) return HaxeResolveResult.EMPTY;
 

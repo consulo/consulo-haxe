@@ -17,14 +17,14 @@
  */
 package com.intellij.plugins.haxe.lang.psi.manipulators;
 
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.document.util.TextRange;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeRegularExpressionLiteral;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.AbstractElementManipulator;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.psi.AbstractElementManipulator;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.IncorrectOperationException;
 
 /**
  * Created by fedorkorotkov.

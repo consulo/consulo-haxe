@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.runner.nodejs;
 
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.openapi.project.Project;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.HaxeRuntimeRunConfiguration;
 import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A Node.js application run configuration: the node runtime with the
@@ -22,7 +21,7 @@ public class NodeRunConfiguration extends HaxeRuntimeRunConfiguration {
   }
 
   @Override
-  protected @NotNull String runtimeName() {
+  protected String runtimeName() {
     return "node";
   }
 
@@ -32,17 +31,17 @@ public class NodeRunConfiguration extends HaxeRuntimeRunConfiguration {
   }
 
   @Override
-  protected @NotNull String runtimeMissingMessage() {
+  protected String runtimeMissingMessage() {
     return HaxeDebuggerBundle.message("node.runner.runtime.missing");
   }
 
   @Override
-  protected @NotNull String executableHint() {
+  protected String executableHint() {
     return HaxeDebuggerBundle.message("node.runner.editor.executable.hint");
   }
 
   @Override
-  protected @NotNull AdapterPin debugAdapter() {
+  protected AdapterPin debugAdapter() {
     return AdapterPin.JS_DEBUG;
   }
 }

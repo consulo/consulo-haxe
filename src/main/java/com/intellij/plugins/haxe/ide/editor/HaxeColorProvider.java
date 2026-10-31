@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.ide.editor;
 
-import com.intellij.openapi.command.CommandProcessor;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.ElementColorProvider;
-import com.intellij.openapi.project.Project;
+import consulo.undoRedo.CommandProcessor;
+import consulo.document.Document;
+import consulo.language.psi.ElementColorProvider;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiToken;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.SmartPointerManager;
-import com.intellij.psi.SmartPsiElementPointer;
-import com.intellij.psi.impl.source.tree.LeafPsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.SmartPointerManager;
+import consulo.language.psi.SmartPsiElementPointer;
+import consulo.language.impl.psi.LeafPsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Color;
 import java.util.regex.Pattern;
@@ -32,13 +31,13 @@ public class HaxeColorProvider implements ElementColorProvider {
   private static final Key<SmartPsiElementPointer<PsiElement>> LIVE_LITERAL = Key.create("haxe.color.live.literal");
 
   @Override
-  public @Nullable Color getColorFrom(@NotNull PsiElement element) {
+  public @Nullable Color getColorFrom(PsiElement element) {
     if (!isColorLiteral(element)) return null;
     return new Color(Integer.parseInt(element.getText().substring(2), 16));
   }
 
   @Override
-  public void setColorTo(@NotNull PsiElement element, @NotNull Color color) {
+  public void setColorTo(PsiElement element, Color color) {
     PsiElement literal = liveLiteral(element);
     if (!(literal instanceof LeafPsiElement leaf)) return;
     Project project = leaf.getProject();
@@ -52,7 +51,7 @@ public class HaxeColorProvider implements ElementColorProvider {
 
   /** The literal as it is now, reached through the pointer the first pick left on the picker's element. */
   @Nullable
-  private static PsiElement liveLiteral(@NotNull PsiElement element) {
+  private static PsiElement liveLiteral(PsiElement element) {
     SmartPsiElementPointer<PsiElement> pointer = element.getUserData(LIVE_LITERAL);
     if (pointer == null) {
       if (!element.isValid()) return null;
@@ -63,7 +62,7 @@ public class HaxeColorProvider implements ElementColorProvider {
     return live != null && isColorLiteral(live) ? live : null;
   }
 
-  private static boolean isColorLiteral(@NotNull PsiElement element) {
+  private static boolean isColorLiteral(PsiElement element) {
     return element instanceof HaxePsiToken token
            && token.getTokenType() == LITHEX
            && COLOR_LITERAL.matcher(token.getText()).matches();

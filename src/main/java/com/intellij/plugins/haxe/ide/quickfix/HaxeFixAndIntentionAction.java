@@ -15,11 +15,9 @@
  */
 package com.intellij.plugins.haxe.ide.quickfix;
 
-import com.intellij.codeInspection.LocalQuickFixAndIntentionActionOnPsiElement;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 abstract public class HaxeFixAndIntentionAction extends LocalQuickFixAndIntentionActionOnPsiElement {
   protected HaxeFixAndIntentionAction(@Nullable PsiElement element) {
@@ -30,8 +28,6 @@ abstract public class HaxeFixAndIntentionAction extends LocalQuickFixAndIntentio
     super(startElement, endElement);
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return "semantic";

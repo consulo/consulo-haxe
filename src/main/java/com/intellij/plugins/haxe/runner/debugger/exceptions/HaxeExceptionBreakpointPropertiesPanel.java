@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.runner.debugger.exceptions;
 
-import com.intellij.ui.IdeBorderFactory;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.xdebugger.breakpoints.XBreakpoint;
-import com.intellij.xdebugger.breakpoints.ui.XBreakpointCustomPropertiesPanel;
+import consulo.ui.ex.awt.IdeBorderFactory;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.execution.debug.breakpoint.XBreakpoint;
+import consulo.execution.debug.breakpoint.ui.XBreakpointCustomPropertiesPanel;
 import java.awt.GridLayout;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The "Notifications" section of a Haxe exception breakpoint's editor,
@@ -33,12 +32,12 @@ final class HaxeExceptionBreakpointPropertiesPanel
   }
 
   @Override
-  public @NotNull JComponent getComponent() {
+  public JComponent getComponent() {
     return panel;
   }
 
   @Override
-  public void loadFrom(@NotNull XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
+  public void loadFrom(XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
     HaxeExceptionBreakpointProperties properties = breakpoint.getProperties();
     boolean typed = properties == null || properties.isTyped();
     panel.setVisible(!typed);
@@ -50,7 +49,7 @@ final class HaxeExceptionBreakpointPropertiesPanel
   }
 
   @Override
-  public void saveTo(@NotNull XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
+  public void saveTo(XBreakpoint<HaxeExceptionBreakpointProperties> breakpoint) {
     HaxeExceptionBreakpointProperties properties = breakpoint.getProperties();
     if (properties == null || properties.isTyped()) {
       return; // per-class breakpoints have no notification choices

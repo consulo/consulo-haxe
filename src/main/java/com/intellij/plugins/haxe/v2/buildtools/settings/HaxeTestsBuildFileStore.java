@@ -1,15 +1,13 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.util.PathUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,28 +38,26 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   private final @Nullable Project project;
   private State state = new State();
 
-  public HaxeTestsBuildFileStore(@NotNull Project project) {
+  public HaxeTestsBuildFileStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise load/get/set without a project; no events fire then. */
-  @TestOnly
   public HaxeTestsBuildFileStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeTestsBuildFileStore getInstance(@NotNull Project project) {
+  public static HaxeTestsBuildFileStore getInstance(Project project) {
     return project.getService(HaxeTestsBuildFileStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.testsFiles == null) {
       state.testsFiles = new ArrayList<>();
     }
@@ -73,14 +69,14 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   }
 
   /** A marked or excluded tests build file keeps its mark when it, or a folder above it, is moved or renamed; whether anything changed. */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     boolean changed = false;
     for (ContainerTestsFile entry : state.testsFiles) changed |= moveEntry(entry, oldPath, newPath);
     for (ContainerTestsFile entry : state.excludedFiles) changed |= moveEntry(entry, oldPath, newPath);
     return changed;
   }
 
-  private static boolean moveEntry(@NotNull ContainerTestsFile entry, @NotNull String oldPath, @NotNull String newPath) {
+  private static boolean moveEntry(ContainerTestsFile entry, String oldPath, String newPath) {
     if (entry.filePath == null) return false;
     String movedFile = HaxeStoredPaths.moved(entry.filePath, oldPath, newPath);
     boolean changed = !movedFile.equals(entry.filePath);
@@ -89,8 +85,7 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   }
 
   /** The container's marked tests build file paths (possibly none). */
-  @NotNull
-  public List<String> getTestsFilePaths(@NotNull String containerId) {
+  public List<String> getTestsFilePaths(String containerId) {
     return state.testsFiles.stream()
       .filter(entry -> containerId.equals(entry.containerId))
       .map(entry -> StringUtil.nullize(entry.filePath))
@@ -99,7 +94,6 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   }
 
   /** Every marked tests build file across all containers - the gutter markers resolve a source file's owner from these. */
-  @NotNull
   public List<String> getAllTestsFilePaths() {
     return state.testsFiles.stream()
       .map(entry -> StringUtil.nullize(entry.filePath))
@@ -109,7 +103,7 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   }
 
   /** Marks a tests build file in the container (clearing any exclusion); already-marked files stay marked once. */
-  public void markTestsFile(@NotNull String containerId, @NotNull String filePath) {
+  public void markTestsFile(String containerId, String filePath) {
     boolean marked = state.testsFiles.stream().anyMatch(entryFor(containerId, filePath));
     if (!marked) {
       state.testsFiles.add(newEntry(containerId, filePath));
@@ -123,7 +117,7 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
    * an exclusion is recorded, so a conventionally-named file (test.hxml)
    * stays out instead of reappearing as a suggestion.
    */
-  public void unmarkTestsFile(@NotNull String containerId, @NotNull String filePath) {
+  public void unmarkTestsFile(String containerId, String filePath) {
     state.testsFiles.removeIf(entryFor(containerId, filePath));
     boolean excluded = state.excludedFiles.stream().anyMatch(entryFor(containerId, filePath));
     if (!excluded) {
@@ -133,7 +127,6 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   }
 
   /** Every excluded path across all containers - the gutter markers skip these. */
-  @NotNull
   public List<String> getAllExcludedFilePaths() {
     return state.excludedFiles.stream()
       .map(entry -> StringUtil.nullize(entry.filePath))
@@ -149,10 +142,9 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
    * minus explicit EXCLUSIONS - what unmarking a conventional file records.
    * Candidate order is preserved.
    */
-  @NotNull
-  public List<String> resolveTestsFiles(@NotNull String containerId,
+  public List<String> resolveTestsFiles(String containerId,
                                         @Nullable String containerRoot,
-                                        @NotNull List<String> candidatePaths) {
+                                        List<String> candidatePaths) {
     List<String> marked = getTestsFilePaths(containerId);
     List<String> excluded = state.excludedFiles.stream()
       .filter(entry -> containerId.equals(entry.containerId))
@@ -171,16 +163,16 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
    * counts (a tests module), the directories above it do not (a checkout
    * under {@code D:/tests/app} is not all tests); null checks the whole path.
    */
-  public static boolean isConventionalTestsPath(@NotNull String path, @Nullable String containerRoot) {
+  public static boolean isConventionalTestsPath(String path, @Nullable String containerRoot) {
     return isConventionalTestsFileName(path) || isUnderTestsDirectory(path, containerRoot);
   }
 
-  private static boolean isConventionalTestsFileName(@NotNull String path) {
+  private static boolean isConventionalTestsFileName(String path) {
     String name = PathUtil.getFileName(path).toLowerCase(Locale.ROOT);
     return name.equals("test.hxml") || name.equals("tests.hxml");
   }
 
-  private static boolean isUnderTestsDirectory(@NotNull String path, @Nullable String containerRoot) {
+  private static boolean isUnderTestsDirectory(String path, @Nullable String containerRoot) {
     String parents = normalized(PathUtil.getParentPath(path));
     String aboveRoot = containerRoot == null ? "" : normalized(PathUtil.getParentPath(containerRoot));
     if (!aboveRoot.isEmpty() && parents.startsWith(aboveRoot + "/")) {
@@ -192,26 +184,23 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
     return false;
   }
 
-  @NotNull
-  private static String normalized(@NotNull String path) {
+  private static String normalized(String path) {
     return path.replace('\\', '/').toLowerCase(Locale.ROOT);
   }
 
   /** Matches the entry identified by the container/path pair. */
-  @NotNull
-  private static Predicate<ContainerTestsFile> entryFor(@NotNull String containerId, @NotNull String filePath) {
+  private static Predicate<ContainerTestsFile> entryFor(String containerId, String filePath) {
     return entry -> containerId.equals(entry.containerId) && filePath.equals(entry.filePath);
   }
 
-  @NotNull
-  private static ContainerTestsFile newEntry(@NotNull String containerId, @NotNull String filePath) {
+  private static ContainerTestsFile newEntry(String containerId, String filePath) {
     ContainerTestsFile entry = new ContainerTestsFile();
     entry.containerId = containerId;
     entry.filePath = filePath;
     return entry;
   }
 
-  private void notifyChanged(@NotNull String containerId) {
+  private void notifyChanged(String containerId) {
     HaxeBuildSettingsListener.publisher(project).testsMarkChanged(containerId);
   }
 }

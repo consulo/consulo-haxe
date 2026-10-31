@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.serializers;
 
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeImportStub;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.stubs.StubInputStream;
-import com.intellij.psi.stubs.StubOutputStream;
-import com.intellij.psi.stubs.StubSerializer;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
+import consulo.language.ast.IElementType;
+import consulo.index.io.StringRef;
 
 import java.io.IOException;
 
@@ -16,25 +15,24 @@ public class HaxeImportStubSerializer implements StubSerializer<HaxeImportStub> 
 
   private final IElementType myElementType;
 
-  public HaxeImportStubSerializer(@NotNull IElementType elementType) {
+  public HaxeImportStubSerializer(IElementType elementType) {
     myElementType = elementType;
   }
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return "haxe.import." + myElementType;
   }
 
   @Override
-  public void serialize(@NotNull HaxeImportStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+  public void serialize(HaxeImportStub stub, StubOutputStream dataStream) throws IOException {
     dataStream.writeName(stub.getImportPath());
     dataStream.writeBoolean(stub.hasWildcard());
     dataStream.writeName(stub.getAlias());
   }
 
-  @NotNull
   @Override
-  public HaxeImportStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+  public HaxeImportStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
     StringRef pathRef = dataStream.readName();
     boolean hasWildcard = dataStream.readBoolean();
     StringRef aliasRef = dataStream.readName();
@@ -44,7 +42,7 @@ public class HaxeImportStubSerializer implements StubSerializer<HaxeImportStub> 
   }
 
   @Override
-  public void indexStub(@NotNull HaxeImportStub stub, @NotNull IndexSink sink) {
+  public void indexStub(HaxeImportStub stub, IndexSink sink) {
     // NOOP
   }
 }

@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,17 +38,17 @@ public class HaxeMultilineCommentPostFormatProcessor extends HaxeTextPostFormatP
   private static final Pattern STARS_ONLY_LINE = Pattern.compile("^\\s*\\*\\**$");
 
   @Override
-  protected boolean enabled(@NotNull HaxeCodeStyleSettings settings) {
+  protected boolean enabled(HaxeCodeStyleSettings settings) {
     return settings.REINDENT_MULTILINE_COMMENTS;
   }
 
   @Override
-  protected boolean handles(@NotNull ASTNode node) {
+  protected boolean handles(ASTNode node) {
     return node.getElementType() == MML_COMMENT && node.textContains('\n');
   }
 
   @Override
-  protected @NotNull List<Replacement> replacements(@NotNull List<ASTNode> comments, @NotNull Pass pass) {
+  protected List<Replacement> replacements(List<ASTNode> comments, Pass pass) {
     CommonCodeStyleSettings.IndentOptions options = pass.indentOptions();
     boolean keepFirstColumn = pass.settings().getCommonSettings(HaxeLanguage.INSTANCE).KEEP_FIRST_COLUMN_COMMENT;
     String documentText = pass.text();

@@ -1,24 +1,22 @@
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import com.intellij.ide.DataManager;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.command.impl.StartMarkAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.ui.popup.JBPopupFactory;
+import consulo.dataContext.DataManager;
+import consulo.dataContext.DataContext;
+import consulo.application.ApplicationManager;
+import consulo.undoRedo.internal.StartMarkAction;
+import consulo.codeEditor.Editor;
+import consulo.ui.ex.popup.JBPopupFactory;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.model.HaxePropertyFamily;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiNameIdentifierOwner;
-import com.intellij.refactoring.rename.PsiElementRenameHandler;
-import com.intellij.refactoring.rename.inplace.InplaceRefactoring;
-import com.intellij.refactoring.rename.inplace.MemberInplaceRenameHandler;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiNameIdentifierOwner;
+import consulo.language.editor.refactoring.rename.PsiElementRenameHandler;
+import consulo.language.editor.refactoring.rename.inplace.InplaceRefactoring;
+import consulo.language.editor.refactoring.rename.inplace.MemberInplaceRenameHandler;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -35,11 +33,10 @@ import java.util.function.Consumer;
 /// dialog offers the same choice through [HaxePropertyAccessorRenamerFactory].
 public class HaxePropertyInplaceRenameHandler extends MemberInplaceRenameHandler {
   /** The popup's answer in tests, where no popup opens: true renames the whole family. Left unset, the rename fails rather than pick an answer silently. */
-  @TestOnly
   public static Boolean renameAccessorsInTests;
 
   @Override
-  protected boolean isAvailable(@Nullable PsiElement element, @NotNull Editor editor, @NotNull PsiFile file) {
+  protected boolean isAvailable(@Nullable PsiElement element, Editor editor, PsiFile file) {
     return editor.getSettings().isVariableInplaceRenameEnabled()
            && element instanceof PsiNameIdentifierOwner
            && HaxeRenameProcessor.canBeRenamed(element)
@@ -47,7 +44,7 @@ public class HaxePropertyInplaceRenameHandler extends MemberInplaceRenameHandler
   }
 
   @Override
-  public InplaceRefactoring doRename(@NotNull PsiElement elementToRename, @NotNull Editor editor, @Nullable DataContext dataContext) {
+  public InplaceRefactoring doRename(PsiElement elementToRename, Editor editor, @Nullable DataContext dataContext) {
     HaxeFieldDeclaration property = HaxePropertyFamily.propertyOf(elementToRename);
     // a template already running: the platform ends it and opens the dialog
     if (property == null || StartMarkAction.canStart(editor) != null) return super.doRename(elementToRename, editor, dataContext);
@@ -58,14 +55,14 @@ public class HaxePropertyInplaceRenameHandler extends MemberInplaceRenameHandler
     return null;
   }
 
-  private static void startRename(@NotNull PsiElement element, @NotNull Editor editor, @NotNull DataContext context, boolean withAccessors) {
+  private static void startRename(PsiElement element, Editor editor, DataContext context, boolean withAccessors) {
     HaxePropertyInplaceRenamer renamer = new HaxePropertyInplaceRenamer((PsiNameIdentifierOwner)element, editor, withAccessors);
     List<String> names = PsiElementRenameHandler.NAME_SUGGESTIONS.getData(context);
     if (!renamer.performInplaceRename(names)) performDialogRename(element, editor, context, renamer.initialName());
   }
 
   /** Asks whether the rename takes the whole family along. Tests answer through {@link #renameAccessorsInTests} instead of the popup. */
-  private static void askRenameScope(@NotNull Editor editor, String propertyName, boolean onProperty, @NotNull Consumer<Boolean> onAnswer) {
+  private static void askRenameScope(Editor editor, String propertyName, boolean onProperty, Consumer<Boolean> onAnswer) {
     if (ApplicationManager.getApplication().isUnitTestMode()) {
       onAnswer.accept(Objects.requireNonNull(renameAccessorsInTests, "renameAccessorsInTests answers in place of the popup"));
       return;

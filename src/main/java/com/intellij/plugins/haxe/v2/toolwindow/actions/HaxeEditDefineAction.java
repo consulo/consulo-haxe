@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineEffect;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.IdeDefineNode;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Tree context menu on an IDE define entry: edits its name/value. A REMOVE
@@ -15,12 +14,12 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class HaxeEditDefineAction extends HaxeSelectedNodeAction<IdeDefineNode> {
 
-  public HaxeEditDefineAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeEditDefineAction(HaxeToolWindowPanel panel) {
     super(panel, IdeDefineNode.class, HaxeBundle.message("haxe.toolwindow.edit.define"));
   }
 
   @Override
-  protected void perform(@NotNull Project project, @NotNull IdeDefineNode define) {
+  protected void perform(Project project, IdeDefineNode define) {
     String initial = define.value().isEmpty() ? define.name() : define.name() + "=" + define.value();
     DefinePrompt.DefineInput input = DefinePrompt.show(project, initial);
     if (input == null) return;

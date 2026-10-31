@@ -23,11 +23,10 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.resolver.ResolverEntry;
 import com.intellij.plugins.haxe.util.HaxeDebugUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -136,7 +135,6 @@ public class HaxeGenericSpecialization implements Cloneable {
 
   }
 
-  @NotNull
   public static HaxeGenericSpecialization fromGenericResolver(@Nullable PsiElement element, @Nullable HaxeGenericResolver resolver) {
     HaxeGenericSpecialization specialization = new HaxeGenericSpecialization();
     if (null != resolver) {
@@ -184,15 +182,14 @@ public class HaxeGenericSpecialization implements Cloneable {
     return specialization;
   }
 
-  public void put(@Nullable PsiElement element, @NotNull String genericName, @Nullable HaxeResolveResult resolveResult) {
+  public void put(@Nullable PsiElement element, String genericName, @Nullable HaxeResolveResult resolveResult) {
     map.put(getGenericKey(element, genericName), resolveResult);
   }
 
-  public boolean containsKey(@Nullable PsiElement element, @NotNull String genericName) {
+  public boolean containsKey(@Nullable PsiElement element, String genericName) {
     return map.containsKey(getGenericKey(element, genericName));
   }
 
-  @NotNull
   public HaxeGenericSpecialization filterInnerKeys() {
     HaxeGenericSpecialization filtered = new HaxeGenericSpecialization();
     for (String key : map.keySet()) {
@@ -204,17 +201,15 @@ public class HaxeGenericSpecialization implements Cloneable {
   }
 
   @Nullable
-  public HaxeResolveResult get(@Nullable PsiElement element, @NotNull String genericName) {
+  public HaxeResolveResult get(@Nullable PsiElement element, String genericName) {
     return map.get(getGenericKey(element, genericName));
   }
 
-  @NotNull
   public HaxeGenericSpecialization getInnerSpecialization(@Nullable PsiElement element) {
     final LinkedHashMap<String, HaxeResolveResult> result = getMapWithInnerSpecializations(element);
     return new HaxeGenericSpecialization(result);
   }
 
-  @NotNull
   private LinkedHashMap<String, HaxeResolveResult> getMapWithInnerSpecializations(@Nullable PsiElement element) {
     // We are no longer removing fully-qualified entries for the element.  Rather,
     // we are duplicating them without the FQDN in the key so that pieces of the
@@ -235,7 +230,7 @@ public class HaxeGenericSpecialization implements Cloneable {
     return result;
   }
 
-  public static String getGenericKey(@Nullable PsiElement element, @NotNull String genericName) {
+  public static String getGenericKey(@Nullable PsiElement element, String genericName) {
     final StringBuilder result = new StringBuilder();
     final HaxeNamedComponent namedComponent = StubPsiTreeUtil.getStubOrPsiParentOfType(element, HaxeNamedComponent.class, false);
     if (namedComponent instanceof HaxeClass haxeClass) {

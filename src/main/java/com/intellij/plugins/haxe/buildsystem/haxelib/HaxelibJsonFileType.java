@@ -3,7 +3,6 @@ package com.intellij.plugins.haxe.buildsystem.haxelib;
 import com.intellij.json.JsonFileType;
 import com.intellij.json.JsonLanguage;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
@@ -16,19 +15,16 @@ public class HaxelibJsonFileType extends JsonFileType {
     super(JsonLanguage.INSTANCE);
   }
 
-  @NotNull
   @Override
   public String getName() {
     return HaxeBundle.message("haxelib.project.file.name");
   }
 
-  @NotNull
   @Override
   public String getDescription() {
     return HaxeBundle.message("haxelib.project.file.description");
   }
 
-  @NotNull
   @Override
   public String getDefaultExtension() {
     return DEFAULT_EXTENSION;

@@ -1,18 +1,16 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.index.specialized;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubVersions;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.stubs.StringStubIndexExtension;
-import com.intellij.psi.stubs.StubIndex;
-import com.intellij.psi.stubs.StubIndexKey;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.Unmodifiable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.StringStubIndexExtension;
+import consulo.language.psi.stub.StubIndex;
+import consulo.language.psi.stub.StubIndexKey;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -32,7 +30,6 @@ public class HaxeConstructorStubIndex extends StringStubIndexExtension<HaxeMetho
         return HaxeStubVersions.STUB_VERSION;
     }
 
-    @NotNull
     @Override
     public StubIndexKey<String, HaxeMethod> getKey() {
         return KEY;
@@ -48,7 +45,7 @@ public class HaxeConstructorStubIndex extends StringStubIndexExtension<HaxeMetho
         return null;
     }
 
-    public static @NotNull @Unmodifiable Collection<HaxeMethod> getConstructors(@NotNull Project project, @Nullable GlobalSearchScope scope) {
+    public static Collection<HaxeMethod> getConstructors(Project project, @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
         Collection<String> allKeys = StubIndex.getInstance().getAllKeys(KEY, project);
         return allKeys.stream()

@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.profiler;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -36,13 +35,13 @@ public interface HaxeTelemetryCapture {
    * session to its profiler entry and phrases the nothing-arrived notice.
    */
   @Nullable
-  Handle start(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
-               HaxeProfilableRunConfiguration.@NotNull Lane lane);
+  Handle start(Project project, String displayName, Path sessionFile,
+               HaxeProfilableRunConfiguration.Lane lane);
 
   /** Null-safe form of {@link #start}: null without the profiler module too. */
   @Nullable
-  static Handle startCapture(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
-                             HaxeProfilableRunConfiguration.@NotNull Lane lane) {
+  static Handle startCapture(Project project, String displayName, Path sessionFile,
+                             HaxeProfilableRunConfiguration.Lane lane) {
     HaxeTelemetryCapture capture = getInstance();
     return capture == null ? null : capture.start(project, displayName, sessionFile, lane);
   }

@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectFileIndex;
-import com.intellij.openapi.fileTypes.FileTypeRegistry;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileVisitor;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.virtualFileSystem.fileType.FileTypeRegistry;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.util.VirtualFileVisitor;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,8 +26,7 @@ public final class HaxeTestClasses {
   private HaxeTestClasses() {
   }
 
-  @NotNull
-  public static List<String> inFile(@NotNull PsiFile file, @NotNull HaxeTestFramework framework) {
+  public static List<String> inFile(PsiFile file, HaxeTestFramework framework) {
     List<String> references = new ArrayList<>();
     for (HaxeClass haxeClass : PsiTreeUtil.findChildrenOfType(file, HaxeClass.class)) {
       if (!framework.isTestClass(haxeClass)) continue;
@@ -44,8 +42,7 @@ public final class HaxeTestClasses {
    * the same run. A classpath outside the project content - a shared
    * {@code -cp ../lib}, a haxelib dev path - is walked as-is.
    */
-  @NotNull
-  public static List<String> underDirectory(@NotNull Project project, @NotNull VirtualFile directory, @NotNull HaxeTestFramework framework) {
+  public static List<String> underDirectory(Project project, VirtualFile directory, HaxeTestFramework framework) {
     List<String> references = new ArrayList<>();
     PsiManager psiManager = PsiManager.getInstance(project);
     ProjectFileIndex fileIndex = ProjectFileIndex.getInstance(project);
@@ -63,15 +60,15 @@ public final class HaxeTestClasses {
   }
 
   /** Ignored names (.git, build output patterns) are skipped outside the content as the index skips them inside. */
-  private static boolean isVisited(@NotNull VirtualFile child) {
+  private static boolean isVisited(VirtualFile child) {
     return !FileTypeRegistry.getInstance().isFileIgnored(child);
   }
 
   /** Adds the suites of one Haxe file to {@code into}; always continues the iteration. */
-  private static boolean collectSuites(@NotNull PsiManager psiManager,
-                                       @NotNull VirtualFile file,
-                                       @NotNull HaxeTestFramework framework,
-                                       @NotNull List<String> into) {
+  private static boolean collectSuites(PsiManager psiManager,
+                                       VirtualFile file,
+                                       HaxeTestFramework framework,
+                                       List<String> into) {
     if (file.isDirectory() || file.getFileType() != HaxeFileType.INSTANCE) return true;
     PsiFile psiFile = psiManager.findFile(file);
     if (psiFile != null) into.addAll(inFile(psiFile, framework));
@@ -84,7 +81,7 @@ public final class HaxeTestClasses {
    * modules — it needs the module in the path ({@code pack.Module.Class}).
    */
   @Nullable
-  public static String templateReference(@NotNull HaxeClass haxeClass) {
+  public static String templateReference(HaxeClass haxeClass) {
     String qualifiedName = haxeClass.getQualifiedName();
     String className = haxeClass.getName();
     if (qualifiedName == null || className == null) return null;

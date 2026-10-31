@@ -17,14 +17,13 @@ package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeGlobalUsingModel extends HaxeUsingModel {
 
   // package access only.
-  HaxeGlobalUsingModel(@NotNull PsiElement baseElement) {
+  HaxeGlobalUsingModel(PsiElement baseElement) {
     super(baseElement);
   }
 

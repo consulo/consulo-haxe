@@ -20,29 +20,29 @@ package com.intellij.plugins.haxe.haxelib;
 
 import com.intellij.ide.highlighter.XmlFileType;
 import com.intellij.notification.NotificationGroupManager;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.Application;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.ui.NotificationType;
+import consulo.disposer.Disposable;
+import consulo.application.Application;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectTracker;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.progress.Task;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.ProgressManager;
+import consulo.application.progress.Task;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
 import com.intellij.openapi.roots.*;
-import com.intellij.openapi.roots.ex.ProjectRootManagerEx;
-import com.intellij.openapi.roots.libraries.Library;
-import com.intellij.openapi.roots.libraries.LibraryTable;
-import com.intellij.openapi.roots.libraries.LibraryTablesRegistrar;
-import com.intellij.openapi.util.Computable;
-import com.intellij.openapi.util.Disposer;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
+import consulo.module.content.internal.ProjectRootManagerEx;
+import consulo.content.library.Library;
+import consulo.content.library.LibraryTable;
+import consulo.content.library.LibraryTablesRegistrar;
+import consulo.application.util.function.Computable;
+import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.model.HXMLProjectModel;
@@ -55,12 +55,11 @@ import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.ide.projectStructure.autoimport.HaxelibAutoImport;
 import com.intellij.plugins.haxe.util.*;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
 import com.intellij.psi.xml.XmlFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.io.LocalFileFinder;
 
 import java.io.File;
@@ -110,13 +109,12 @@ public class HaxelibProjectUpdater {
     myProjects = new ProjectMap();
   }
 
-  @NotNull
   static HaxelibProjectUpdater getInstance() {
     return INSTANCE;
   }
 
   /** Whether the legacy engine serves the project: it tracks projects with V1 (HAXE_MODULE) modules and equips their libraries itself. */
-  public static boolean tracksProject(@NotNull Project project) {
+  public static boolean tracksProject(Project project) {
     return getInstance().findProjectTracker(project) != null;
   }
 
@@ -127,7 +125,7 @@ public class HaxelibProjectUpdater {
    *
    * @param project that is being opened.
    */
-  public void openProject(@NotNull Project project) {
+  public void openProject(Project project) {
     ProjectTracker tracker = myProjects.add(project);
     tracker.setDirty(true);
     myQueue.add(tracker);
@@ -172,7 +170,7 @@ public class HaxelibProjectUpdater {
    * @return the appropriate HaxelibLibraryCacheManager.
    */
   @Nullable
-  public ProjectLibraryCacheManager getLibraryCacheManager(@NotNull Module module) {
+  public ProjectLibraryCacheManager getLibraryCacheManager(Module module) {
     return getLibraryCacheManager(module.getProject());
   }
 
@@ -187,7 +185,7 @@ public class HaxelibProjectUpdater {
    * @return the appropriate HaxelibLibraryCacheManager.
    */
   @Nullable
-  public ProjectLibraryCacheManager getLibraryCacheManager(@NotNull Project project) {
+  public ProjectLibraryCacheManager getLibraryCacheManager(Project project) {
     ProjectTracker tracker = myProjects.get(project);
     return null == tracker ? null : tracker.getLibraryManager();
   }
@@ -203,7 +201,7 @@ public class HaxelibProjectUpdater {
    * @return the HaxelibLibraryCache for the module, if found; null, otherwise.
    */
   @Nullable
-  public static ModuleLibraryCache getLibraryCache(@NotNull Module module) {
+  public static ModuleLibraryCache getLibraryCache(Module module) {
     ProjectLibraryCacheManager mgr = HaxelibProjectUpdater.getInstance().getLibraryCacheManager(module);
     return mgr != null ? mgr.getLibraryManager(module) : null;
   }
@@ -255,7 +253,7 @@ public class HaxelibProjectUpdater {
    * @return the Library, if found; null, otherwise.
    */
   @Nullable
-  private Library lookupLibrary(@NotNull Iterator<Library> iter, @NotNull HaxeLibraryReference ref) {
+  private Library lookupLibrary(Iterator<Library> iter, HaxeLibraryReference ref) {
     Library found = null;
     while (null == found && iter.hasNext()) {
       Library toTest = iter.next();
@@ -274,7 +272,7 @@ public class HaxelibProjectUpdater {
    * @return the Library, if found; null, otherwise.
    */
   @Nullable
-  private Library lookupProjectLibrary(@NotNull LibraryTable table, @NotNull HaxeLibraryReference ref) {
+  private Library lookupProjectLibrary(LibraryTable table, HaxeLibraryReference ref) {
     return lookupLibrary(table.getLibraryIterator(), ref);
   }
 
@@ -287,7 +285,7 @@ public class HaxelibProjectUpdater {
    * @return the Library, if found; null, otherwise.
    */
   @Nullable
-  private Library lookupModelLibrary(@NotNull LibraryTable.ModifiableModel table, @NotNull HaxeLibraryReference ref) {
+  private Library lookupModelLibrary(LibraryTable.ModifiableModel table, HaxeLibraryReference ref) {
     return lookupLibrary(table.getLibraryIterator(), ref);
   }
 
@@ -298,9 +296,9 @@ public class HaxelibProjectUpdater {
    * @param libraryTableModel - The (modifiable model of the) table to remove them from.
    * @param timeLog - Debugging time log.
    */
-  private void removeLibraries(@NotNull final HaxeLibraryList toRemove,
-                               @NotNull final LibraryTable.ModifiableModel libraryTableModel,
-                               @NotNull final HaxeDebugTimeLog timeLog) {
+  private void removeLibraries(final HaxeLibraryList toRemove,
+                               final LibraryTable.ModifiableModel libraryTableModel,
+                               final HaxeDebugTimeLog timeLog) {
     timeLog.stamp("Removing libraries.");
     toRemove.iterate(new HaxeLibraryList.Lambda() {
       @Override
@@ -331,12 +329,12 @@ public class HaxelibProjectUpdater {
    * @param libraryTableModel - the library table for that module
    * @param timeLog - Debugging info and timer.
    */
-  private void addLibraries(@NotNull final HaxeLibraryList toAdd,
-                            @NotNull final HaxeLibraryList projectLibraries,
-                            @NotNull final LibraryTable projectTable,
-                            @NotNull final ModifiableRootModel moduleModel,
-                            @NotNull final LibraryTable.ModifiableModel libraryTableModel,
-                            @NotNull final HaxeDebugTimeLog timeLog) {
+  private void addLibraries(final HaxeLibraryList toAdd,
+                            final HaxeLibraryList projectLibraries,
+                            final LibraryTable projectTable,
+                            final ModifiableRootModel moduleModel,
+                            final LibraryTable.ModifiableModel libraryTableModel,
+                            final HaxeDebugTimeLog timeLog) {
     timeLog.stamp("Locating libraries and adding dependencies.");
     toAdd.iterate(new HaxeLibraryList.Lambda() {
       @Override
@@ -516,7 +514,7 @@ public class HaxelibProjectUpdater {
    * @param timeLog     where to log timing results
    * @param forceUpdate
    */
-  private void syncOneModule(@NotNull final ProjectTracker tracker, @NotNull Module module, @NotNull HaxeDebugTimeLog timeLog,
+  private void syncOneModule(final ProjectTracker tracker, Module module, HaxeDebugTimeLog timeLog,
                              boolean forceUpdate) {
     if (!module.isDisposed() && !tracker.getProject().isDisposed()) {
       Project project = tracker.getProject();
@@ -566,8 +564,8 @@ public class HaxelibProjectUpdater {
     }
   }
 
-  private static void syncHxml(@NotNull Module module,
-                               @NotNull HaxeDebugTimeLog timeLog,
+  private static void syncHxml(Module module,
+                               HaxeDebugTimeLog timeLog,
                                Project project,
                                HaxeLibraryList haxelibExternalItems,
                                ModuleLibraryCache libManager, HaxeModuleSettings settings) {
@@ -615,8 +613,8 @@ public class HaxelibProjectUpdater {
     }
   }
 
-  private static void syncOpenFLModule(@NotNull Module module,
-                                @NotNull HaxeDebugTimeLog timeLog,
+  private static void syncOpenFLModule(Module module,
+                                HaxeDebugTimeLog timeLog,
                                 Project project,
                                 HaxeLibraryList haxelibExternalItems,
                                 ModuleLibraryCache libManager,
@@ -702,8 +700,8 @@ public class HaxelibProjectUpdater {
     // TODO: Add classpaths from the xml file and the CL to the module sources.
   }
 
-  private static void syncNMMLModule(@NotNull Module module,
-                                     @NotNull HaxeDebugTimeLog timeLog,
+  private static void syncNMMLModule(Module module,
+                                     HaxeDebugTimeLog timeLog,
                                      Project project,
                                      HaxeLibraryList haxelibExternalItems,
                                      ModuleLibraryCache libManager,
@@ -770,7 +768,7 @@ public class HaxelibProjectUpdater {
   }
 
 
-  public void synchronizeClasspaths(@NotNull ProjectTracker tracker) {
+  public void synchronizeClasspaths(ProjectTracker tracker) {
     ProgressManager progressManager = ProgressManager.getInstance();
     progressManager.executeProcessUnderProgress(()-> syncProjectClasspath(tracker, true), progressManager.getProgressIndicator());
     progressManager.executeProcessUnderProgress(()-> syncModuleClasspaths(tracker, true), progressManager.getProgressIndicator());
@@ -794,8 +792,7 @@ public class HaxelibProjectUpdater {
    * @param tracker for the project being updated.
    * @return a HaxeClasspath representing the libraries specified at the project level.
    */
-  @NotNull
-  private HaxeLibraryList getProjectLibraryList(@NotNull ProjectTracker tracker) {
+  private HaxeLibraryList getProjectLibraryList(ProjectTracker tracker) {
     ProjectLibraryListCache cache = tracker.getCache();
     HaxeLibraryList projectLibraries;
     HaxeConfiguration buildConfig = HaxeConfiguration.CUSTOM; // Only properties available.
@@ -817,8 +814,7 @@ public class HaxelibProjectUpdater {
    * @return a list of libraries that list depends upon.  May include entries
    * from list itself, if there are cross-dependencies.
    */
-  @NotNull
-  private HaxeLibraryList collectDependencies(@NotNull HaxeLibraryList list) {
+  private HaxeLibraryList collectDependencies(HaxeLibraryList list) {
     final HaxeLibraryList dependencies = new HaxeLibraryList(list.getOwner());
     list.iterate(new HaxeLibraryList.Lambda() {
       @Override
@@ -837,8 +833,7 @@ public class HaxelibProjectUpdater {
    *
    * @param list
    */
-  @NotNull
-  private void markAsManaged(@NotNull HaxeLibraryList list) {
+  private void markAsManaged(HaxeLibraryList list) {
     list.iterate(new HaxeLibraryList.Lambda() {
       @Override
       public boolean processEntry(HaxeLibraryReference entry) {
@@ -855,8 +850,7 @@ public class HaxelibProjectUpdater {
    * @param classpath classpath to match.
    * @return a list of libraries whose directory entries match entries from the classpath.
    */
-  @NotNull
-  private HaxeLibraryList findLibsMatchingClasspath(@NotNull final HaxeLibraryList libs, @NotNull final HaxeClasspath classpath) {
+  private HaxeLibraryList findLibsMatchingClasspath(final HaxeLibraryList libs, final HaxeClasspath classpath) {
     final HaxeLibraryList matchingLibs = new HaxeLibraryList(libs.getOwner());
     libs.iterate(new HaxeLibraryList.Lambda() {
       @Override
@@ -878,12 +872,11 @@ public class HaxelibProjectUpdater {
    * @param newLibrariesToAdd the resultant list of libraries to add to currentList
    * @param oldLibrariesToRemove the resultant list of libraries to remove from currentList.
    */
-  @NotNull
-  private void syncLibraryLists(@NotNull Sdk sdk,
-                                @NotNull HaxeLibraryList currentList,
-                                @NotNull HaxeLibraryList externallyRequired,
-                   /*modifies*/ @NotNull HaxeLibraryList newLibrariesToAdd,
-                   /*modifies*/ @NotNull HaxeLibraryList oldLibrariesToRemove,
+  private void syncLibraryLists(Sdk sdk,
+                                HaxeLibraryList currentList,
+                                HaxeLibraryList externallyRequired,
+                   /*modifies*/ HaxeLibraryList newLibrariesToAdd,
+                   /*modifies*/ HaxeLibraryList oldLibrariesToRemove,
                                 boolean forceUpdate
   ) {
 
@@ -944,8 +937,7 @@ public class HaxelibProjectUpdater {
    *
    * @param tracker for the project being updated.
    */
-  @NotNull
-  private void syncProjectClasspath(@NotNull ProjectTracker tracker, boolean forceUpdate) {
+  private void syncProjectClasspath(ProjectTracker tracker, boolean forceUpdate) {
     Sdk sdk = HaxelibSdkUtils.lookupSdk(tracker.getProject());
     boolean isHaxeSDK = sdk.getSdkType().equals(HaxeSdkType.getInstance());
 
@@ -988,7 +980,7 @@ public class HaxelibProjectUpdater {
    * @param toRemove libraries that need to be removed from the project.
    * @param toAdd libraries that need to be added to the project.
    */
-  private void updateProject(@NotNull final ProjectTracker tracker,
+  private void updateProject(final ProjectTracker tracker,
                              final @Nullable HaxeLibraryList toRemove,
                              final @Nullable HaxeLibraryList toAdd) {
     if (null == toRemove && null == toAdd) {
@@ -1109,7 +1101,7 @@ public class HaxelibProjectUpdater {
     private boolean hxmlIsSet;
     private boolean propertiesIsSet;
 
-    public ProjectLibraryListCache(@NotNull Sdk sdk) {
+    public ProjectLibraryListCache(Sdk sdk) {
       this.sdk = sdk;
       clear();
     }
@@ -1138,7 +1130,6 @@ public class HaxelibProjectUpdater {
       return false;
     }
 
-    @NotNull
     public HaxeLibraryList getListFor(HaxeConfiguration buildConfig) {
       switch(buildConfig) {
         case NMML:
@@ -1167,22 +1158,18 @@ public class HaxelibProjectUpdater {
     }
 
 
-    @NotNull
     public HaxeLibraryList getNmmlList() {
   return nmmlList != null ? nmmlList : new HaxeLibraryList(sdk);
     }
 
-    @NotNull
     public HaxeLibraryList getOpenFLList() {
       return openFLList != null ? openFLList : new HaxeLibraryList(sdk);
     }
 
-    @NotNull
     public HaxeLibraryList getHxmlList() {
       return hxmlList != null ? hxmlList : new HaxeLibraryList(sdk);
     }
 
-    @NotNull
     public HaxeLibraryList getPropertiesList() {
       return propertiesList != null ? propertiesList : new HaxeLibraryList(sdk);
     }
@@ -1256,7 +1243,6 @@ public class HaxelibProjectUpdater {
     /**
      * Get the settings cache.
      */
-    @NotNull
     public HaxelibProjectUpdater.ProjectLibraryListCache getCache() {
       return myCache;
     }
@@ -1264,7 +1250,6 @@ public class HaxelibProjectUpdater {
     /**
      * Get the library classpath cache.
      */
-    @NotNull
     public ProjectLibraryCacheManager getLibraryManager() {
       return myLibraryCacheManager;
     }
@@ -1365,12 +1350,10 @@ public class HaxelibProjectUpdater {
      * Get the project we are tracking.  Note that the project may
      * not still be open at the moment that this is retrieved.
      */
-    @NotNull
     public Project getProject() {
       return myProject;
     }
 
-    @NotNull
     public String toString() {
       return "ProjectTracker:" + myProject.getName();
     }
@@ -1432,8 +1415,7 @@ public class HaxelibProjectUpdater {
      * @return a new ProjectTracker for the project added, or the existing
      *         ProjectTracker for an existing project.
      */
-    @NotNull
-    public ProjectTracker add(@NotNull Project project) {
+    public ProjectTracker add(Project project) {
       ProjectTracker tracker;
 
       synchronized (this) {
@@ -1465,7 +1447,7 @@ public class HaxelibProjectUpdater {
     }
 
     @Nullable
-    public ProjectTracker get(@NotNull Project project) {
+    public ProjectTracker get(Project project) {
       ProjectTracker tracker;
       synchronized(this) {
         tracker = myMap.get(project.getName());
@@ -1473,7 +1455,7 @@ public class HaxelibProjectUpdater {
       return tracker;
     }
 
-    public boolean iterate(@NotNull Lambda<ProjectTracker> lambda) {
+    public boolean iterate(Lambda<ProjectTracker> lambda) {
       synchronized(this) {
          for(ProjectTracker tracker : myMap.values()) {
            if (!lambda.process(tracker)) {
@@ -1524,7 +1506,7 @@ public class HaxelibProjectUpdater {
      * @param tracker for the project that needs to be updated.
      * @return true if the project was added to the update queue.
      */
-    public boolean add(@NotNull ProjectTracker tracker) {
+    public boolean add(ProjectTracker tracker) {
       boolean ret = false;
       // XXX: Something seems wrong about skipping the currently updating project.
       //      What if a project change happens while the project is already running?
@@ -1550,7 +1532,7 @@ public class HaxelibProjectUpdater {
      * @param tracker project to remove
      * @return true if the project was removed; false otherwise, or if it wasn't queued.
      */
-    public boolean remove(@NotNull ProjectTracker tracker) {
+    public boolean remove(ProjectTracker tracker) {
       boolean removed = false;
 
       synchronized(updateSyncToken) {
@@ -1616,7 +1598,7 @@ public class HaxelibProjectUpdater {
         ApplicationManager.getApplication().invokeLater(() -> ProgressManager.getInstance()
                 .run(new Task.Backgroundable(project, title, false) {
             @Override
-            public void run(@NotNull ProgressIndicator indicator) {
+            public void run(ProgressIndicator indicator) {
               doUpdateWork();
             }
           }));

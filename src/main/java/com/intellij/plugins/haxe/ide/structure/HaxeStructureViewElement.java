@@ -17,23 +17,22 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
-import com.intellij.ide.structureView.StructureViewTreeElement;
+import consulo.fileEditor.structureView.StructureViewTreeElement;
 import com.intellij.ide.structureView.impl.java.AccessLevelProvider;
-import com.intellij.ide.util.treeView.smartTree.SortableTreeElement;
-import com.intellij.ide.util.treeView.smartTree.TreeElement;
-import com.intellij.navigation.ItemPresentation;
-import com.intellij.navigation.NavigationItem;
+import consulo.fileEditor.structureView.tree.SortableTreeElement;
+import consulo.fileEditor.structureView.tree.TreeElement;
+import consulo.navigation.ItemPresentation;
+import consulo.navigation.NavigationItem;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.util.PsiUtil;
-import com.intellij.util.OpenSourceUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.OpenSourceUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,14 +69,13 @@ public class HaxeStructureViewElement implements StructureViewTreeElement, Acces
     return myElement instanceof NavigationItem && ((NavigationItem)myElement).canNavigateToSource();
   }
 
-  //FIXME override @NotNull with a @Nullable!
+  //FIXME override with a @Nullable!
   @Nullable
   @Override
   public ItemPresentation getPresentation() {
     return myElement instanceof NavigationItem ? ((NavigationItem)myElement).getPresentation() : null;
   }
 
-  @NotNull
   @Override
   public TreeElement[] getChildren() {
     if (!myElement.isValid()) {
@@ -121,7 +119,6 @@ public class HaxeStructureViewElement implements StructureViewTreeElement, Acces
     return 0;
   }
 
-  @NotNull
   @Override
   public String getAlphaSortKey() {
     final String result = myElement instanceof NavigationItem ? ((NavigationItem)myElement).getName() : null;

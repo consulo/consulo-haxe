@@ -6,12 +6,11 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeIterationProtocol;
 import com.intellij.plugins.haxe.model.evaluator.HaxeSwitchSubjectTypeCache;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiParameter;
-import com.intellij.psi.util.CachedValuesManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -22,7 +21,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
 
   private final HaxeEnumArgumentExtractor extractor;
 
-  public HaxeEnumExtractorModel(@NotNull HaxeEnumArgumentExtractor extractor) {
+  public HaxeEnumExtractorModel(HaxeEnumArgumentExtractor extractor) {
     this.extractor = extractor;
   }
 
@@ -105,7 +104,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
     return resolver != null ?  resolver : new HaxeGenericResolver();
   }
 
-  private @NotNull PsiElement[] getChildrenCached() {
+  private PsiElement[] getChildrenCached() {
     return CachedValuesManager.getProjectPsiDependentCache(extractor, HaxeEnumExtractorModel::computeChildren);
   }
 
@@ -117,8 +116,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
     return extractor.getEnumValueReference().getReferenceExpression().resolve();
   }
 
-  @NotNull
-  public ResultHolder resolveExtractedValueType(@NotNull HaxeEnumExtractedValueReference extractedValue) {
+  public ResultHolder resolveExtractedValueType(HaxeEnumExtractedValueReference extractedValue) {
 
     HaxeEnumValueModel enumValueModel = getEnumValueModel();
     if (enumValueModel instanceof HaxeEnumValueConstructorModel) {
@@ -136,7 +134,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
     return createUnknown(extractedValue);
   }
 
-  private HaxeExpression findSwitchExpressionType(@NotNull HaxeEnumExtractedValueReference extractedValue) {
+  private HaxeExpression findSwitchExpressionType(HaxeEnumExtractedValueReference extractedValue) {
     HaxeSwitchStatement switchStatement = PsiTreeUtil.getParentOfType(extractedValue, HaxeSwitchStatement.class);
     if (switchStatement == null) return null;
 
@@ -149,7 +147,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
     return switchStatementExpression;
   }
 
-  private ResultHolder getTypeForExtractedValue(@NotNull HaxeEnumExtractedValueReference extractedValue, HaxeExpression switchStatement, ResultHolder switchType) {
+  private ResultHolder getTypeForExtractedValue(HaxeEnumExtractedValueReference extractedValue, HaxeExpression switchStatement, ResultHolder switchType) {
     SpecificHaxeClassReference switchTypeClass = null;
     if(switchType.isEnumValueType()) {
       switchTypeClass = switchType.getEnumValueType().getEnumClass();
@@ -264,7 +262,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
   }
   private record ExtractorHierarchyElement(HierarchyType type, Object key, HaxeModel model){}
 
-  private static List<ExtractorHierarchyElement> getExtractorHierarchy(@NotNull HaxeEnumExtractedValueReference extractedValueRef) {
+  private static List<ExtractorHierarchyElement> getExtractorHierarchy(HaxeEnumExtractedValueReference extractedValueRef) {
     PsiElement element = extractedValueRef;
     PsiElement argumentListElement = null;
     List<ExtractorHierarchyElement> parentsToResolve = new ArrayList<>();
@@ -282,7 +280,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
       }
 
       if(parent instanceof HaxeSwitchCaseExprArray caseExprArray) {
-        @NotNull PsiElement[] children = caseExprArray.getChildren();
+        PsiElement[] children = caseExprArray.getChildren();
         int index = List.of(children).indexOf(element);
         parentsToResolve.add(new ExtractorHierarchyElement(HierarchyType.ARRAY_LITERAL, index, null));
       }
@@ -323,7 +321,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
   }
 
 
-  private static ResultHolder createUnknown(@NotNull HaxeEnumExtractedValueReference extractedValue) {
+  private static ResultHolder createUnknown(HaxeEnumExtractedValueReference extractedValue) {
     return SpecificHaxeClassReference.getUnknown(extractedValue).createHolder();
   }
 
@@ -333,7 +331,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
   }
 
   @Override
-  public @NotNull PsiElement getBasePsi() {
+  public PsiElement getBasePsi() {
     return extractor;
   }
 

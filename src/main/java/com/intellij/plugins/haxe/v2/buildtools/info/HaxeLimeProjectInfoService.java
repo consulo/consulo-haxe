@@ -4,15 +4,15 @@ import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildtools.LimeProjects;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.CapturingProcessHandler;
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.openapi.Disposable;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.CapturingProcessHandler;
+import consulo.process.local.ProcessOutput;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
@@ -25,9 +25,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.util.HaxePluginPaths;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
@@ -70,9 +68,9 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   private static final long DISPLAY_FAILURE_COOLDOWN_MS = 30_000;
 
   /** One display run's outcome per project file: the arguments, or the time the run failed. */
-  private record CachedDisplayArguments(long fileStamp, @NotNull String targetFlag, @Nullable List<String> arguments, long failedAtMs) {
+  private record CachedDisplayArguments(long fileStamp, String targetFlag, @Nullable List<String> arguments, long failedAtMs) {
 
-    boolean matches(long stamp, @NotNull String target) {
+    boolean matches(long stamp, String target) {
       return fileStamp == stamp && targetFlag.equals(target);
     }
 
@@ -86,14 +84,13 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   private final HaxeBuildToolFailures failures;
   private final Map<String, CachedDisplayArguments> displayArguments = new ConcurrentHashMap<>();
 
-  public HaxeLimeProjectInfoService(@NotNull Project project) {
+  public HaxeLimeProjectInfoService(Project project) {
     this.project = project;
     this.failures = HaxeBuildToolFailures.getInstance(project);
     this.cache = new HaxeProjectInfoCache<>(project, "Haxe lime display", null);
   }
 
-  @NotNull
-  public static HaxeLimeProjectInfoService getInstance(@NotNull Project project) {
+  public static HaxeLimeProjectInfoService getInstance(Project project) {
     return project.getService(HaxeLimeProjectInfoService.class);
   }
 
@@ -105,10 +102,10 @@ public final class HaxeLimeProjectInfoService implements Disposable {
    * one long-lived instance). Safe to call from read actions.
    */
   @Nullable
-  public HaxeBuildFileInfo getCachedOrSchedule(@NotNull HaxeBuildFile buildFile,
-                                               @NotNull String targetFlag,
+  public HaxeBuildFileInfo getCachedOrSchedule(HaxeBuildFile buildFile,
+                                               String targetFlag,
                                                @Nullable String preferredSdkName,
-                                               @NotNull Runnable onUpdated) {
+                                               Runnable onUpdated) {
     // evaluation executes project code: hxp scripts run via haxe --run, and
     // the lime/openfl display fallback runs the tool from the project's
     // local .haxelib - consumers fall back to declared XML values
@@ -136,14 +133,13 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   }
 
   /** Blocks until the evaluations queued so far have run; their tool runs in the project file's folder. */
-  @TestOnly
   public void awaitEvaluationsForTests() throws Exception {
     // one evaluation runs the parser tool, then lime display, each bounded by the timeout
     cache.awaitQueuedEvaluations(2L * DISPLAY_TIMEOUT_MS);
   }
 
   /** Drops every cached evaluation of one build file (all targets/toolchains) and its display arguments, forcing a re-run on the next ask. */
-  public void invalidate(@NotNull String filePath) {
+  public void invalidate(String filePath) {
     cache.invalidate(filePath);
     displayArguments.remove(filePath);
   }
@@ -163,10 +159,10 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   // TODO: keyed on the project file's stamp only - an edited library include.xml
   //  takes effect on Reload Haxe Project or Purge Caches, not by itself
   @Nullable
-  public List<String> displayArguments(@NotNull String directory,
-                                       @NotNull String fileName,
-                                       @NotNull String tool,
-                                       @NotNull String targetFlag,
+  public List<String> displayArguments(String directory,
+                                       String fileName,
+                                       String tool,
+                                       String targetFlag,
                                        long fileStamp,
                                        @Nullable String sdkName) {
     if (!HaxeProjectTrust.checkForBackgroundEvaluation(project)) return null;
@@ -184,11 +180,10 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   }
 
   /** {@code settled} = the parser tool succeeded, or no tool is bundled (legacy is the best available). */
-  @NotNull
-  private Outcome<HaxeBuildFileInfo> evaluate(@NotNull Key key,
-                                              @NotNull String haxePath,
-                                              @NotNull String tool,
-                                              @NotNull String fileName,
+  private Outcome<HaxeBuildFileInfo> evaluate(Key key,
+                                              String haxePath,
+                                              String tool,
+                                              String fileName,
                                               @Nullable String workDirectory) {
     Path parserJar = bundledParserJar();
     HaxeBuildFileInfo info = null;
@@ -214,10 +209,10 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   // --- bundled parser tool path ---
 
   @Nullable
-  private HaxeBuildFileInfo runParserTool(@NotNull Path parserJar,
-                                          @NotNull Key key,
+  private HaxeBuildFileInfo runParserTool(Path parserJar,
+                                          Key key,
                                           @Nullable String workDirectory,
-                                          @NotNull String haxePath) {
+                                          String haxePath) {
     // the tool derives the target's own defines from --target, as lime does
     List<String> command = List.of(
       javaExecutable(),
@@ -246,7 +241,7 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   }
 
   @Nullable
-  static HaxeBuildFileInfo parseToolOutput(@NotNull String stdout, @NotNull String targetFlag) {
+  static HaxeBuildFileInfo parseToolOutput(String stdout, String targetFlag) {
     try {
       LimeParserOutput parsed = PARSER_OUTPUT_MAPPER.readValue(StringUtil.trimTrailing(stdout), LimeParserOutput.class);
 
@@ -269,7 +264,6 @@ public final class HaxeLimeProjectInfoService implements Disposable {
     }
   }
 
-  @NotNull
   private static String javaExecutable() {
     return Path.of(System.getProperty("java.home"), "bin", HaxeSdkUtilBase.getExecutableName("java")).toString();
   }
@@ -284,9 +278,9 @@ public final class HaxeLimeProjectInfoService implements Disposable {
 
   /** {@code recordFailure}: without a bundled tool the display run is the only evaluation, so its failure is the one shown. */
   @Nullable
-  private HaxeBuildFileInfo runDisplay(@NotNull Key key,
-                                       @NotNull String tool,
-                                       @NotNull String fileName,
+  private HaxeBuildFileInfo runDisplay(Key key,
+                                       String tool,
+                                       String fileName,
                                        @Nullable String workDirectory,
                                        boolean recordFailure) {
     GeneralCommandLine commandLine = LimeProjects.displayCommandLine(key.haxelibPath(), tool, workDirectory, fileName, key.targetFlag());
@@ -311,8 +305,7 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   /// the bundled project parser. The hxml's own output flag
   /// (`-cpp bin/android/obj`) names the intermediate compile folder, which would
   /// make a mobile build look like a C++ executable that can be launched.
-  @NotNull
-  static HaxeBuildFileInfo parseDisplayOutput(@NotNull String stdout, @NotNull String targetFlag, @NotNull String projectXml) {
+  static HaxeBuildFileInfo parseDisplayOutput(String stdout, String targetFlag, String projectXml) {
     HaxeTarget target = LimeProjects.targetFor(targetFlag);
     String appPath = LimeProjects.appPath(projectXml);
     String declaredAppFile = StringUtil.notNullize(ProjectXmlParser.parseAppFile(projectXml));
@@ -323,8 +316,7 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   }
 
   /** The project file's text read from disk (the executor thread must not touch the VirtualFile); empty when unreadable, so lime's defaults apply. */
-  @NotNull
-  private static String projectFileContent(@NotNull String filePath) {
+  private static String projectFileContent(String filePath) {
     try {
       return Files.readString(Path.of(filePath));
     }

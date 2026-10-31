@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.resolve;
 
-import com.intellij.codeInspection.ProblemsHolder;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.inspection.ProblemsHolder;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.actions.HaxeStaticMemberAddImportIntentionAction;
 import com.intellij.plugins.haxe.ide.actions.HaxeTypeAddImportIntentionAction;
@@ -17,11 +17,10 @@ import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
 import com.intellij.plugins.haxe.model.HaxeMemberModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiElementVisitor;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,12 +36,12 @@ import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 public class HaxeUnresolvedTypeInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     HaxeProblemReporter reporter = HaxeProblemReporter.of(holder, getDefaultLevel().getSeverity());
     List<TextRange> reportedRanges = new ArrayList<>();
     return new PsiElementVisitor() {
       @Override
-      public void visitElement(@NotNull PsiElement element) {
+      public void visitElement(PsiElement element) {
         if (AnnotatorUtil.shouldSkip(element)) return;
 
         if (element instanceof HaxeType type) {
@@ -60,8 +59,8 @@ public class HaxeUnresolvedTypeInspection extends HaxeInspection {
     };
   }
 
-  private static void report(@NotNull HaxeReferenceExpression expression, @NotNull HaxeProblemReporter reporter,
-                             @NotNull List<TextRange> reportedRanges) {
+  private static void report(HaxeReferenceExpression expression, HaxeProblemReporter reporter,
+                             List<TextRange> reportedRanges) {
     final GlobalSearchScope scope = HaxeResolveUtil.getScopeForElement(expression);
     List<HaxeMemberModel> members = new ArrayList<>();
     List<HaxeComponent> classes = new ArrayList<>(HaxeClassNameUnifiedIndex.getByNameFiltered(expression.getText(), expression.getProject(), scope));
@@ -100,9 +99,9 @@ public class HaxeUnresolvedTypeInspection extends HaxeInspection {
     return type != null && type.isType(metadataTypeName);
   }
 
-  private static List<HaxeMemberModel> findStaticMembers(@NotNull String memberName,
-                                                         @NotNull Project project,
-                                                         @NotNull GlobalSearchScope scope,
+  private static List<HaxeMemberModel> findStaticMembers(String memberName,
+                                                         Project project,
+                                                         GlobalSearchScope scope,
                                                          boolean includeMethods,
                                                          boolean includeFields) {
     List<HaxeMemberModel> results = new ArrayList<>();

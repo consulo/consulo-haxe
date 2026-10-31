@@ -18,14 +18,13 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.introduceVariable;
 
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
 import com.intellij.plugins.haxe.util.HaxeSuggestedNames;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -154,7 +153,7 @@ public class HaxeIntroduceOperation {
   }
 
   /** Sets the suggested names together with their description, under which the chosen name is remembered. */
-  public void setSuggestion(@NotNull HaxeSuggestedNames suggestion) {
+  public void setSuggestion(HaxeSuggestedNames suggestion) {
     mySuggestion = suggestion;
     mySuggestedNames = suggestion.names();
   }

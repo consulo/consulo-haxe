@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -18,7 +17,7 @@ public final class HaxeForwardingProcessInput extends OutputStream {
 
   private final Supplier<@Nullable OutputStream> running;
 
-  public HaxeForwardingProcessInput(@NotNull Supplier<@Nullable OutputStream> running) {
+  public HaxeForwardingProcessInput(Supplier<@Nullable OutputStream> running) {
     this.running = running;
   }
 
@@ -29,7 +28,7 @@ public final class HaxeForwardingProcessInput extends OutputStream {
   }
 
   @Override
-  public void write(byte @NotNull [] bytes, int offset, int length) throws IOException {
+  public void write(byte [] bytes, int offset, int length) throws IOException {
     OutputStream input = running.get();
     if (input != null) input.write(bytes, offset, length);
   }

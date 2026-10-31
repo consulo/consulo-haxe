@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.externalizer;
 
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
-import com.intellij.util.io.DataExternalizer;
-import com.intellij.util.io.IOUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.index.io.data.DataExternalizer;
+import consulo.index.io.data.IOUtil;
 
 import java.io.DataInput;
 import java.io.DataOutput;
@@ -17,7 +16,7 @@ public class HaxeFqnExternalizer implements DataExternalizer<FullyQualifiedInfo>
     public static final HaxeFqnExternalizer INSTANCE =  new HaxeFqnExternalizer();
     
     @Override
-    public void save(@NotNull DataOutput out, FullyQualifiedInfo value) throws IOException {
+    public void save(DataOutput out, FullyQualifiedInfo value) throws IOException {
         IOUtil.writeUTF(out, value.getPackageName());
         IOUtil.writeUTF(out, nullToEmpty(value.getModuleName()));
         IOUtil.writeUTF(out, nullToEmpty(value.getClassName()));
@@ -26,7 +25,7 @@ public class HaxeFqnExternalizer implements DataExternalizer<FullyQualifiedInfo>
     }
 
     @Override
-    public FullyQualifiedInfo read(@NotNull DataInput in) throws IOException {
+    public FullyQualifiedInfo read(DataInput in) throws IOException {
         String packageName = IOUtil.readUTF(in);
         String moduleName = emptyToNull(IOUtil.readUTF(in));
         String className = emptyToNull(IOUtil.readUTF(in));

@@ -1,14 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -46,11 +44,11 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
      * parameter key; a blank or missing value keeps the default derived from
      * the build file.
      */
-    record Create(@NotNull String kindId, @NotNull Map<String, String> parameters, boolean injectDebugArguments) implements Launch {
+    record Create(String kindId, Map<String, String> parameters, boolean injectDebugArguments) implements Launch {
     }
 
     /** An existing configuration, by its name in the run dropdown. */
-    record Existing(@NotNull String configurationName, boolean injectDebugArguments) implements Launch {
+    record Existing(String configurationName, boolean injectDebugArguments) implements Launch {
     }
   }
 
@@ -59,22 +57,21 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
    * directory. A null {@code launch} is a plain action: its command runs in a
    * console. {@code runBefore} names the actions that run first, in order.
    */
-  public record CustomAction(@NotNull String name, @NotNull String command, @NotNull String workDirectory,
-                             @Nullable Launch launch, @NotNull List<ActionReference> runBefore) {
+  public record CustomAction(String name, String command, String workDirectory,
+                             @Nullable Launch launch, List<ActionReference> runBefore) {
     public CustomAction {
       runBefore = List.copyOf(runBefore);
     }
 
-    public CustomAction(@NotNull String name, @NotNull String command, @NotNull String workDirectory, @Nullable Launch launch) {
+    public CustomAction(String name, String command, String workDirectory, @Nullable Launch launch) {
       this(name, command, workDirectory, launch, List.of());
     }
 
-    public CustomAction(@NotNull String name, @NotNull String command, @NotNull String workDirectory) {
+    public CustomAction(String name, String command, String workDirectory) {
       this(name, command, workDirectory, null);
     }
 
-    @NotNull
-    public CustomAction withName(@NotNull String newName) {
+    public CustomAction withName(String newName) {
       return new CustomAction(newName, command, workDirectory, launch, runBefore);
     }
   }
@@ -84,10 +81,9 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
    * {@code buildFile}, or of the referring action's own file when that is
    * null - so moving a build file leaves its own references intact.
    */
-  public record ActionReference(@Nullable String buildFile, @NotNull String action) {
+  public record ActionReference(@Nullable String buildFile, String action) {
     /** The reference with its build file filled in, read from an action of {@code ownerId}. */
-    @NotNull
-    public ActionReference qualifiedFor(@NotNull String ownerId) {
+    public ActionReference qualifiedFor(String ownerId) {
       return buildFile != null ? this : new ActionReference(ownerId, action);
     }
   }
@@ -126,28 +122,26 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   private State state = new State();
   private final @Nullable Project project;
 
-  public HaxeCustomActionsStore(@NotNull Project project) {
+  public HaxeCustomActionsStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise the store without a project; no events fire then. */
-  @TestOnly
   public HaxeCustomActionsStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeCustomActionsStore getInstance(@NotNull Project project) {
+  public static HaxeCustomActionsStore getInstance(Project project) {
     return project.getService(HaxeCustomActionsStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.containers == null) {
       state.containers = new ArrayList<>();
     }
@@ -156,7 +150,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   // Stored lists can carry foreign objects after a format change (type erasure) - drop them.
-  private static void sanitizeActions(@NotNull ContainerActions container) {
+  private static void sanitizeActions(ContainerActions container) {
     if (container.actions == null) {
       container.actions = new ArrayList<>();
       return;
@@ -175,8 +169,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   /** The build file's custom actions in creation order. */
-  @NotNull
-  public List<CustomAction> getActions(@NotNull String ownerId) {
+  public List<CustomAction> getActions(String ownerId) {
     ContainerActions container = find(ownerId);
     if (container == null) return List.of();
     return container.actions.stream()
@@ -187,14 +180,14 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
 
   /** The build file's custom action by name, or null. */
   @Nullable
-  public CustomAction findAction(@NotNull String ownerId, @NotNull String name) {
+  public CustomAction findAction(String ownerId, String name) {
     return getActions(ownerId).stream()
       .filter(action -> action.name().equals(name))
       .findFirst()
       .orElse(null);
   }
 
-  public void addAction(@NotNull String ownerId, @NotNull CustomAction action) {
+  public void addAction(String ownerId, CustomAction action) {
     ContainerActions container = getOrCreate(ownerId);
     container.actions.removeIf(existing -> action.name().equals(existing.name));
     container.actions.add(toState(action));
@@ -202,7 +195,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   /** Replaces the action named {@code oldName}, keeping its position. */
-  public void updateAction(@NotNull String ownerId, @NotNull String oldName, @NotNull CustomAction action) {
+  public void updateAction(String ownerId, String oldName, CustomAction action) {
     ContainerActions container = getOrCreate(ownerId);
     for (int i = 0; i < container.actions.size(); i++) {
       if (oldName.equals(container.actions.get(i).name)) {
@@ -215,7 +208,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
     HaxeBuildSettingsListener.publisher(project).customActionsChanged(ownerId);
   }
 
-  public void removeAction(@NotNull String ownerId, @NotNull String name) {
+  public void removeAction(String ownerId, String name) {
     ContainerActions container = find(ownerId);
     if (container != null) {
       container.actions.removeIf(action -> name.equals(action.name));
@@ -224,8 +217,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   /** The custom actions, of any build file, that run {@code action} of {@code buildFile} before themselves. */
-  @NotNull
-  public List<ActionReference> dependents(@NotNull String buildFile, @NotNull String action) {
+  public List<ActionReference> dependents(String buildFile, String action) {
     List<ActionReference> dependents = new ArrayList<>();
     for (ContainerActions container : state.containers) {
       for (ActionState actionState : container.actions) {
@@ -237,7 +229,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   /** Points every run-before reference, from any build file, to {@code oldName} of {@code buildFile} at {@code newName}. */
-  public void renameReferences(@NotNull String buildFile, @NotNull String oldName, @NotNull String newName) {
+  public void renameReferences(String buildFile, String oldName, String newName) {
     for (ContainerActions container : state.containers) {
       for (ActionState actionState : container.actions) {
         for (RunBeforeState reference : actionState.runBefore) {
@@ -249,7 +241,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   /** Drops every run-before reference, from any build file, to {@code action} of {@code buildFile}. */
-  public void dropReferences(@NotNull String buildFile, @NotNull String action) {
+  public void dropReferences(String buildFile, String action) {
     for (ContainerActions container : state.containers) {
       for (ActionState actionState : container.actions) {
         actionState.runBefore.removeIf(reference -> names(container.ownerId, reference, buildFile, action));
@@ -263,7 +255,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
    * naming them keep pointing at it, when it or a folder above it is moved
    * or renamed; whether anything changed.
    */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     boolean changed = false;
     for (ContainerActions container : state.containers) {
       if (container.ownerId != null) {
@@ -284,8 +276,8 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   /** Whether a stored reference of an action in {@code ownerId} names {@code action} of {@code buildFile}. */
-  private static boolean names(@Nullable String ownerId, @NotNull RunBeforeState reference, @NotNull String buildFile,
-                               @NotNull String action) {
+  private static boolean names(@Nullable String ownerId, RunBeforeState reference, String buildFile,
+                               String action) {
     String referenced = reference.buildFile.isEmpty() ? ownerId : reference.buildFile;
     return action.equals(reference.action) && buildFile.equals(referenced);
   }
@@ -298,7 +290,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
    * references loop back to an action already on the way.
    */
   @Nullable
-  public List<ActionReference> runBeforeChain(@NotNull String buildFile, @NotNull String actionName) {
+  public List<ActionReference> runBeforeChain(String buildFile, String actionName) {
     List<ActionReference> order = new ArrayList<>();
     if (!collectRunBefore(new ActionReference(buildFile, actionName), new HashSet<>(), order)) return null;
     return List.copyOf(order.subList(0, order.size() - 1));
@@ -309,14 +301,14 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
 
   /** The refusal for {@code candidate} (its build file filled in) running before {@code action} of {@code buildFile}; null when it may. */
   @Nullable
-  public RunBeforeRefusal refusal(@NotNull ActionReference candidate, @NotNull String buildFile, @NotNull String action) {
+  public RunBeforeRefusal refusal(ActionReference candidate, String buildFile, String action) {
     List<ActionReference> chain = runBeforeChain(Objects.requireNonNull(candidate.buildFile()), candidate.action());
     if (chain == null) return RunBeforeRefusal.LOOPS;
     return chain.contains(new ActionReference(buildFile, action)) ? RunBeforeRefusal.RUNS_IT_FIRST : null;
   }
 
   /** Adds {@code node}'s run-before actions, then {@code node}; false when a reference loops back onto {@code onPath}. */
-  private boolean collectRunBefore(@NotNull ActionReference node, @NotNull Set<ActionReference> onPath, @NotNull List<ActionReference> order) {
+  private boolean collectRunBefore(ActionReference node, Set<ActionReference> onPath, List<ActionReference> order) {
     if (onPath.contains(node)) return false;
     if (order.contains(node)) return true;
     onPath.add(node);
@@ -329,36 +321,31 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   /** What {@code node} runs first, each build file filled in; nothing for a built-in or unknown action. */
-  @NotNull
-  private List<ActionReference> runBeforeOf(@NotNull ActionReference node) {
+  private List<ActionReference> runBeforeOf(ActionReference node) {
     String buildFile = Objects.requireNonNull(node.buildFile());
     CustomAction action = findAction(buildFile, node.action());
     return action == null ? List.of() : qualified(action.runBefore(), buildFile);
   }
 
-  @NotNull
-  private static List<ActionReference> qualified(@NotNull List<ActionReference> references, @NotNull String ownerId) {
+  private static List<ActionReference> qualified(List<ActionReference> references, String ownerId) {
     return references.stream()
       .map(reference -> reference.qualifiedFor(ownerId))
       .toList();
   }
 
-  @NotNull
-  private static CustomAction toAction(@NotNull ActionState actionState) {
+  private static CustomAction toAction(ActionState actionState) {
     String command = StringUtil.notNullize(actionState.command);
     String workDirectory = StringUtil.notNullize(actionState.workDirectory);
     return new CustomAction(actionState.name, command, workDirectory, toLaunch(actionState), referencesOf(actionState));
   }
 
-  @NotNull
-  private static List<ActionReference> referencesOf(@NotNull ActionState actionState) {
+  private static List<ActionReference> referencesOf(ActionState actionState) {
     return actionState.runBefore.stream()
       .map(reference -> new ActionReference(StringUtil.nullize(reference.buildFile), reference.action))
       .toList();
   }
 
   // the entries a run-before list may hold; anything else came from an older format
-  @NotNull
   private static List<RunBeforeState> cleanedReferences(@Nullable List<?> stored) {
     List<RunBeforeState> cleaned = new ArrayList<>();
     if (stored == null) return cleaned;
@@ -371,8 +358,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
     return cleaned;
   }
 
-  @NotNull
-  private static RunBeforeState referenceState(@NotNull ActionReference reference) {
+  private static RunBeforeState referenceState(ActionReference reference) {
     RunBeforeState state = new RunBeforeState();
     state.buildFile = StringUtil.notNullize(reference.buildFile());
     state.action = reference.action();
@@ -380,7 +366,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   @Nullable
-  private static Launch toLaunch(@NotNull ActionState actionState) {
+  private static Launch toLaunch(ActionState actionState) {
     if (!StringUtil.isEmptyOrSpaces(actionState.runConfiguration)) {
       return new Launch.Existing(actionState.runConfiguration, actionState.injectDebugArguments);
     }
@@ -394,8 +380,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
     return new Launch.Create(actionState.launchKind, Map.copyOf(parameters), actionState.injectDebugArguments);
   }
 
-  @NotNull
-  private static ActionState toState(@NotNull CustomAction action) {
+  private static ActionState toState(CustomAction action) {
     ActionState actionState = new ActionState();
     actionState.name = action.name();
     actionState.command = action.command();
@@ -416,8 +401,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
     return actionState;
   }
 
-  @NotNull
-  private static LaunchParameterState parameterState(@NotNull String key, @NotNull String value) {
+  private static LaunchParameterState parameterState(String key, String value) {
     LaunchParameterState parameter = new LaunchParameterState();
     parameter.key = key;
     parameter.value = value;
@@ -425,15 +409,14 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   }
 
   @Nullable
-  private ContainerActions find(@NotNull String ownerId) {
+  private ContainerActions find(String ownerId) {
     return state.containers.stream()
       .filter(container -> ownerId.equals(container.ownerId))
       .findFirst()
       .orElse(null);
   }
 
-  @NotNull
-  private ContainerActions getOrCreate(@NotNull String ownerId) {
+  private ContainerActions getOrCreate(String ownerId) {
     ContainerActions container = find(ownerId);
     if (container == null) {
       container = new ContainerActions();

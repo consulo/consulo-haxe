@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.configurations.PathEnvironmentVariableUtil;
-import com.intellij.openapi.project.Project;
+import consulo.process.PathEnvironmentVariableUtil;
+import consulo.project.Project;
 import com.intellij.openapi.projectRoots.ProjectJdkTable;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.content.bundle.Sdk;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkData;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -34,8 +33,7 @@ public final class HaxeToolPathResolver {
    * environment SDK; null names the project default), otherwise the bare
    * executable name for a PATH lookup.
    */
-  @NotNull
-  public static String resolveHaxeExecutable(@NotNull Project project, @Nullable String preferredSdkName) {
+  public static String resolveHaxeExecutable(Project project, @Nullable String preferredSdkName) {
     Sdk sdk = findSdk(project, preferredSdkName);
     if (sdk != null && sdk.getHomePath() != null) {
       String compilerPath = HaxeSdkUtilBase.getCompilerPathByFolderPath(sdk.getHomePath());
@@ -53,8 +51,7 @@ public final class HaxeToolPathResolver {
    * resolves through here, so installs, the installed-library list and
    * {@code haxelib path} agree on the haxelib.
    */
-  @NotNull
-  public static String resolveHaxelibExecutable(@NotNull Project project, @Nullable String preferredSdkName) {
+  public static String resolveHaxelibExecutable(Project project, @Nullable String preferredSdkName) {
     return resolveRuntimeOrBareName(HaxeRuntimeTool.HAXELIB, project, preferredSdkName);
   }
 
@@ -63,8 +60,7 @@ public final class HaxeToolPathResolver {
    * the bare name only as the last resort (run configurations validate the
    * file exists, so a bare name must have been genuinely unresolvable).
    */
-  @NotNull
-  public static String resolveNekoExecutable(@NotNull Project project, @Nullable String preferredSdkName) {
+  public static String resolveNekoExecutable(Project project, @Nullable String preferredSdkName) {
     return resolveRuntimeOrBareName(HaxeRuntimeTool.NEKO, project, preferredSdkName);
   }
 
@@ -74,12 +70,11 @@ public final class HaxeToolPathResolver {
    * reports the missing runtime instead of failing on a bare name).
    */
   @Nullable
-  public static String resolveNodeExecutable(@NotNull Project project, @Nullable String preferredSdkName) {
+  public static String resolveNodeExecutable(Project project, @Nullable String preferredSdkName) {
     return resolveRuntime(HaxeRuntimeTool.NODE, project, preferredSdkName);
   }
 
-  @NotNull
-  private static String resolveRuntimeOrBareName(@NotNull HaxeRuntimeTool tool, @NotNull Project project, @Nullable String preferredSdkName) {
+  private static String resolveRuntimeOrBareName(HaxeRuntimeTool tool, Project project, @Nullable String preferredSdkName) {
     String resolved = resolveRuntime(tool, project, preferredSdkName);
     return resolved != null ? resolved : tool.executableName();
   }
@@ -91,7 +86,7 @@ public final class HaxeToolPathResolver {
    * typo silently running a different copy from the SDK or PATH.
    */
   @Nullable
-  private static String resolveRuntime(@NotNull HaxeRuntimeTool tool, @NotNull Project project, @Nullable String preferredSdkName) {
+  private static String resolveRuntime(HaxeRuntimeTool tool, Project project, @Nullable String preferredSdkName) {
     String configured = tool.override(project);
     if (!configured.isBlank()) {
       String resolved = tool.executableOrInDirectory(configured);
@@ -107,7 +102,7 @@ public final class HaxeToolPathResolver {
    * no canonical executable name, so there is no PATH fallback.
    */
   @Nullable
-  public static String resolveFlashPlayerExecutable(@NotNull Project project, @Nullable String preferredSdkName) {
+  public static String resolveFlashPlayerExecutable(Project project, @Nullable String preferredSdkName) {
     String configured = HaxeBuildToolSettings.getInstance(project).getFlashPlayerPath();
     if (!configured.isEmpty()) {
       return configured;
@@ -127,7 +122,7 @@ public final class HaxeToolPathResolver {
    * handle a vanished entry themselves.
    */
   @Nullable
-  public static String resolveFlexSdkName(@NotNull Project project, @Nullable String preferredSdkName) {
+  public static String resolveFlexSdkName(Project project, @Nullable String preferredSdkName) {
     String configured = HaxeBuildToolSettings.getInstance(project).getFlexSdkName();
     if (!configured.isEmpty()) {
       return configured;
@@ -144,8 +139,7 @@ public final class HaxeToolPathResolver {
    * configuration's own selection when non-blank, else
    * {@link #resolveFlexSdkName}; empty when neither resolves.
    */
-  @NotNull
-  public static String flexSdkNameOrEmpty(@NotNull Project project, @Nullable String override) {
+  public static String flexSdkNameOrEmpty(Project project, @Nullable String override) {
     if (override != null && !override.isBlank()) {
       return override;
     }
@@ -169,7 +163,6 @@ public final class HaxeToolPathResolver {
    * row. Display-only: computed against the panel's CURRENT selection, which
    * may not be applied yet.
    */
-  @NotNull
   public static InheritedRuntimeDefaults inheritedRuntimeDefaults(@Nullable String sdkName) {
     Sdk sdk = sdkName != null ? ProjectJdkTable.getInstance().findJdk(sdkName) : null;
     if (sdk == null) {
@@ -191,7 +184,7 @@ public final class HaxeToolPathResolver {
 
   /** The executable a PATH lookup picks (absolute), or null. */
   @Nullable
-  public static String pathDetectedExecutable(@NotNull String executableName) {
+  public static String pathDetectedExecutable(String executableName) {
     File onPath = PathEnvironmentVariableUtil.findInPath(HaxeSdkUtilBase.getExecutableName(executableName));
     return onPath != null ? onPath.getAbsolutePath() : null;
   }
@@ -203,7 +196,7 @@ public final class HaxeToolPathResolver {
    * air builds consume); null when neither yields an existing executable.
    */
   @Nullable
-  public static String resolveAdlExecutable(@NotNull Project project) {
+  public static String resolveAdlExecutable(Project project) {
     String flexSdkName = resolveFlexSdkName(project, null);
     Sdk sdk = flexSdkName == null ? null : ProjectJdkTable.getInstance().findJdk(flexSdkName);
     if (sdk != null && sdk.getHomePath() != null) {
@@ -223,14 +216,13 @@ public final class HaxeToolPathResolver {
   }
 
   /** Where a Flex/AIR SDK keeps its adl, whether or not it exists. */
-  @NotNull
-  public static Path adlInSdk(@NotNull String sdkHome) {
+  public static Path adlInSdk(String sdkHome) {
     return Path.of(sdkHome, "bin", HaxeSdkUtilBase.getExecutableName("adl"));
   }
 
   /** The named SDK when registered, else {@link #findConfiguredSdk}. */
   @Nullable
-  public static Sdk findSdk(@NotNull Project project, @Nullable String preferredSdkName) {
+  public static Sdk findSdk(Project project, @Nullable String preferredSdkName) {
     if (preferredSdkName != null) {
       Sdk preferred = ProjectJdkTable.getInstance().findJdk(preferredSdkName);
       if (preferred != null) {
@@ -248,7 +240,7 @@ public final class HaxeToolPathResolver {
    * what will actually be USED.
    */
   @Nullable
-  public static Sdk resolveSdk(@NotNull Project project, @NotNull String containerId) {
+  public static Sdk resolveSdk(Project project, String containerId) {
     return findSdk(project, HaxeEnvironmentStore.getInstance(project).getSdkName(containerId));
   }
 
@@ -261,7 +253,7 @@ public final class HaxeToolPathResolver {
    * {@link #resolveSdk}.
    */
   @Nullable
-  public static String effectiveSdkName(@NotNull Project project, @NotNull String containerId) {
+  public static String effectiveSdkName(Project project, String containerId) {
     String environmentSdk = HaxeEnvironmentStore.getInstance(project).getSdkName(containerId);
     if (environmentSdk != null && ProjectJdkTable.getInstance().findJdk(environmentSdk) != null) {
       return environmentSdk;
@@ -272,7 +264,7 @@ public final class HaxeToolPathResolver {
 
   /** The SDK selected in Build Tools | Haxe, or the first registered Haxe SDK, or null. */
   @Nullable
-  public static Sdk findConfiguredSdk(@NotNull Project project) {
+  public static Sdk findConfiguredSdk(Project project) {
     String sdkName = HaxeBuildToolSettings.getInstance(project).getSdkName();
     if (sdkName != null) {
       Sdk sdk = ProjectJdkTable.getInstance().findJdk(sdkName);

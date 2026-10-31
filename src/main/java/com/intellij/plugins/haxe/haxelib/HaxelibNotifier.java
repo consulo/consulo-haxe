@@ -1,33 +1,32 @@
 package com.intellij.plugins.haxe.haxelib;
 
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.filters.TextConsoleBuilderFactory;
-import com.intellij.execution.process.KillableColoredProcessHandler;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.ui.ConsoleView;
-import com.intellij.execution.ui.ConsoleViewContentType;
-import com.intellij.notification.Notification;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.ui.console.TextConsoleBuilderFactory;
+import consulo.ide.impl.idea.execution.process.KillableColoredProcessHandler;
+import consulo.process.event.ProcessEvent;
+import consulo.process.event.ProcessListener;
+import consulo.execution.ui.console.ConsoleView;
+import consulo.execution.ui.console.ConsoleViewContentType;
+import consulo.project.ui.notification.Notification;
 import com.intellij.notification.NotificationGroupManager;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.progress.Task;
-import com.intellij.openapi.project.Project;
+import consulo.ui.NotificationType;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.module.Module;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.ProgressManager;
+import consulo.application.progress.Task;
+import consulo.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.wm.ToolWindow;
-import com.intellij.openapi.wm.ToolWindowManager;
+import consulo.content.bundle.Sdk;
+import consulo.ui.ex.toolWindow.ToolWindow;
+import consulo.project.ui.wm.ToolWindowManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.toolWindow.HaxelibConsoleWindowFactory;
-import com.intellij.ui.content.Content;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.content.Content;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
@@ -39,7 +38,7 @@ import static com.intellij.plugins.haxe.haxelib.HaxelibCommandUtils.getHaxelibPa
 public class HaxelibNotifier {
 
 
-  public static void notifyMissingLibrary(@NotNull Module module, @NotNull String libName, @Nullable String version) {
+  public static void notifyMissingLibrary(Module module, String libName, @Nullable String version) {
 
     // do not create notification for empty string
     if (libName.isBlank()) return;
@@ -55,7 +54,7 @@ public class HaxelibNotifier {
       .setContent(message)
       .notify(module.getProject());
   }
-  public static void notifyMissingLibrarySuggestInstall(@NotNull Module module, @NotNull String libName, @Nullable String version) {
+  public static void notifyMissingLibrarySuggestInstall(Module module, String libName, @Nullable String version) {
 
     // do not create notification for empty string
     if (libName.isBlank()) return;
@@ -72,7 +71,7 @@ public class HaxelibNotifier {
       .setContent(message)
       .notify(module.getProject());
   }
-  private static void notifyMissingLibraryList(@NotNull Module module, List<HaxelibUtil.MissingLibInfo> list) {
+  private static void notifyMissingLibraryList(Module module, List<HaxelibUtil.MissingLibInfo> list) {
     String libNames = list.stream()
       .map(info -> info.name() + Optional.ofNullable(info.version()).map(s -> ":"+s).orElse(""))
       .collect(Collectors.joining(", "));
@@ -107,7 +106,7 @@ public class HaxelibNotifier {
   private static AnAction installAllAction(Module module, List<HaxelibUtil.MissingLibInfo> list, Notification notification) {
     return new AnAction(HaxeBundle.message("haxe.haxelib.libraries.missing.install")) {
       @Override
-      public void actionPerformed(@NotNull AnActionEvent e) {
+      public void actionPerformed(AnActionEvent e) {
         notification.expire();
         attemptToInstallMultipleHaxeLibrary(module, list, notification);
       }
@@ -115,23 +114,22 @@ public class HaxelibNotifier {
   }
 
 
-  @NotNull
-  private static AnAction installLibAction(@NotNull Module module,
-                                           @NotNull String libName,
+  private static AnAction installLibAction(Module module,
+                                           String libName,
                                            @Nullable String version,
                                            Notification notification) {
     String nameAndVersion = version == null ? libName : libName + " " + version;
     return new AnAction(HaxeBundle.message("haxe.haxelib.library.missing.install", nameAndVersion)) {
       @Override
-      public void actionPerformed(@NotNull AnActionEvent e) {
+      public void actionPerformed(AnActionEvent e) {
         notification.expire();
         attemptToInstallHaxeLibrary(module, libName, version, notification, true);
       }
     };
   }
 
-  private static CompletableFuture<Boolean> attemptToInstallHaxeLibrary(@NotNull Module module,
-                                                                        @NotNull String libName,
+  private static CompletableFuture<Boolean> attemptToInstallHaxeLibrary(Module module,
+                                                                        String libName,
                                                                         @Nullable String libVersion,
                                                                         @Nullable Notification notification,
                                                                         boolean updateAfterCompletion
@@ -159,7 +157,7 @@ public class HaxelibNotifier {
           new KillableColoredProcessHandler(commandLine.createProcess(), commandLine.getCommandLineString());
         handler.addProcessListener(new ProcessListener() {
           @Override
-          public void processTerminated(@NotNull ProcessEvent event) {
+          public void processTerminated(ProcessEvent event) {
             consoleView.print("Process ended, Exit code " + event.getExitCode(), ConsoleViewContentType.LOG_INFO_OUTPUT);
             future.complete(true);
            if(updateAfterCompletion){
@@ -189,7 +187,7 @@ public class HaxelibNotifier {
     final Project project = module.getProject();
     ProgressManager.getInstance().run(new Task.Backgroundable(project, "Installing libraries") {
       @Override
-      public void run(@NotNull ProgressIndicator indicator) {
+      public void run(ProgressIndicator indicator) {
         for (CompletableFuture<Boolean> future : futures) {
           try {
             future.get();
@@ -204,7 +202,7 @@ public class HaxelibNotifier {
   }
 
 
-  private static GeneralCommandLine getCommandForLibInstall(@NotNull Module module, String libName, String libVersion) {
+  private static GeneralCommandLine getCommandForLibInstall(Module module, String libName, String libVersion) {
     final Sdk sdk = HaxelibSdkUtils.lookupSdk(module.getProject());
     String workDir = ProjectUtil.guessModuleDir(module).getPath();
     String haxelibPath = getHaxelibPath(sdk);
@@ -226,7 +224,7 @@ public class HaxelibNotifier {
   }
 
 
-  public static void notifyMissingLibraries(@NotNull Module module, List<HaxelibUtil.MissingLibInfo> missingList) {
+  public static void notifyMissingLibraries(Module module, List<HaxelibUtil.MissingLibInfo> missingList) {
     if (missingList.size() == 1) {
       HaxelibUtil.MissingLibInfo info = missingList.get(0);
       if (info.installable()) {
@@ -242,7 +240,7 @@ public class HaxelibNotifier {
   }
 
 
-  private static void onComplete(boolean success, @NotNull Module module, String libName, String libVersion) {
+  private static void onComplete(boolean success, Module module, String libName, String libVersion) {
     Project project = module.getProject();
     if (!success) {
 
@@ -263,7 +261,7 @@ public class HaxelibNotifier {
     }
   }
 
-  private static void updateLibs(@NotNull Module module, Project project) {
+  private static void updateLibs(Module module, Project project) {
     HaxelibCacheManager.getInstance(module).reload();
 
     HaxelibProjectUpdater instance = HaxelibProjectUpdater.INSTANCE;

@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.profiler.bridge.tracy;
 
-import com.intellij.openapi.options.UnnamedConfigurable;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.configurable.UnnamedConfigurable;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationTypeBase;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The "hxcpp Tracy" entry of the IU Run-with-Profiler executor: builds the
@@ -28,38 +27,37 @@ public class HaxeHxcppTracyProfilerConfigurationType
   private static final String PROTOCOL_ATTRIBUTE = "protocolVersion";
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return ID;
   }
 
   @Override
-  public @NotNull String getDisplayName() {
+  public String getDisplayName() {
     return HaxeProfilerBundle.message("haxe.profiler.hxcpp.tracy.configuration.name");
   }
 
   /** The user-visible name of a protocol version ("76 (Tracy 0.13)"), for the settings dropdown and the capture notification. */
-  @NotNull
-  static String protocolLabel(@NotNull TracyProtocolVersion version) {
+  static String protocolLabel(TracyProtocolVersion version) {
     return HaxeProfilerBundle.message("haxe.profiler.tracy.protocol.version", version.wire(), version.tracyRelease());
   }
 
   @Override
-  protected @NotNull HaxeProfilableRunConfiguration.Lane lane() {
+  protected HaxeProfilableRunConfiguration.Lane lane() {
     return HaxeProfilableRunConfiguration.Lane.HXCPP;
   }
 
   @Override
-  protected @NotNull String stateElementName() {
+  protected String stateElementName() {
     return "haxeHxcppTracyProfiler";
   }
 
   @Override
-  public @NotNull HaxeHxcppTracyProfilerConfigurationState getTemplateState() {
+  public HaxeHxcppTracyProfilerConfigurationState getTemplateState() {
     return new HaxeHxcppTracyProfilerConfigurationState(getDisplayName());
   }
 
   @Override
-  public @NotNull HaxeHxcppTracyProfilerConfigurationState copyState(@NotNull HaxeHxcppTracyProfilerConfigurationState state) {
+  public HaxeHxcppTracyProfilerConfigurationState copyState(HaxeHxcppTracyProfilerConfigurationState state) {
     HaxeHxcppTracyProfilerConfigurationState copy = new HaxeHxcppTracyProfilerConfigurationState(state.getDisplayName());
     copy.setCompressionLevel(state.getCompressionLevel());
     copy.setCaptureMemory(state.isCaptureMemory());
@@ -69,7 +67,7 @@ public class HaxeHxcppTracyProfilerConfigurationType
   }
 
   @Override
-  protected void readSettings(@NotNull HaxeHxcppTracyProfilerConfigurationState state, @NotNull Element element) {
+  protected void readSettings(HaxeHxcppTracyProfilerConfigurationState state, Element element) {
     String level = element.getAttributeValue(COMPRESSION_ATTRIBUTE);
     state.setCompressionLevel(StringUtil.parseInt(level, state.getCompressionLevel()));
     // memory capture defaults ON, process CPU (elevated launch) OFF
@@ -79,7 +77,7 @@ public class HaxeHxcppTracyProfilerConfigurationType
   }
 
   @Override
-  protected void writeSettings(@NotNull HaxeHxcppTracyProfilerConfigurationState state, @NotNull Element element) {
+  protected void writeSettings(HaxeHxcppTracyProfilerConfigurationState state, Element element) {
     element.setAttribute(COMPRESSION_ATTRIBUTE, String.valueOf(state.getCompressionLevel()));
     element.setAttribute(CAPTURE_MEMORY_ATTRIBUTE, String.valueOf(state.isCaptureMemory()));
     element.setAttribute(COLLECT_PROCESS_CPU_ATTRIBUTE, String.valueOf(state.isCollectProcessCpu()));
@@ -96,7 +94,7 @@ public class HaxeHxcppTracyProfilerConfigurationType
   }
 
   @Override
-  public @NotNull UnnamedConfigurable createConfigurable(@NotNull HaxeHxcppTracyProfilerConfigurationState state) {
+  public UnnamedConfigurable createConfigurable(HaxeHxcppTracyProfilerConfigurationState state) {
     return new HaxeHxcppTracyProfilerConfigurable(state);
   }
 }

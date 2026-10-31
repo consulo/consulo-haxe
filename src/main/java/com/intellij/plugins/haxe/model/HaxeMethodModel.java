@@ -19,7 +19,7 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.progress.ProcessCanceledException;
+import consulo.component.ProcessCanceledException;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeMethodPsiMixinImpl;
@@ -31,11 +31,10 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.EqualsAndHashCode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -69,7 +68,6 @@ public class HaxeMethodModel extends HaxeMemberModel implements HaxeExposableMod
     return haxeMethod;
   }
 
-  @NotNull
   public List<HaxeMethodModel> getOverloadsFromMeta() {
     if (haxeMethod.hasCompileTimeMetadata(HaxeMetadataCompileTimeMeta.OVERLOAD)) {
       return extractOverloadsForMethod().stream()
@@ -280,7 +278,6 @@ public class HaxeMethodModel extends HaxeMemberModel implements HaxeExposableMod
     return getDeclaringClass();
   }
 
-  @NotNull
   public List<HaxeGenericParamModel> getGenericParams() {
     final List<HaxeGenericParamModel> out = new ArrayList<>();
     if (haxeMethod.getGenericParam() != null) {
@@ -296,7 +293,6 @@ public class HaxeMethodModel extends HaxeMemberModel implements HaxeExposableMod
    * @param parentResolver - To resolve parent names to type constraints.
    * @return A resolver that has all of the types that this method declares/uses.
    */
-  @NotNull
   public HaxeGenericResolver getGenericResolver(HaxeGenericResolver parentResolver) {
     HaxeGenericResolver resolver = new HaxeGenericResolver();
     if (haxeMethod.getGenericParam() != null) {
@@ -325,7 +321,7 @@ public class HaxeMethodModel extends HaxeMemberModel implements HaxeExposableMod
   }
 
   @Nullable
-  public HaxeModel getParameterWithName(@NotNull String paramName) {
+  public HaxeModel getParameterWithName(String paramName) {
     for (HaxeParameterModel parameter : getParameters()) {
       if (paramName.equals(parameter.getName())) {
         return parameter;

@@ -4,7 +4,6 @@ import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.util.function.Supplier;
@@ -19,7 +18,7 @@ public class HaxeClassLookupData {
     public final String name;
     public final Icon icon;
 
-    public HaxeClassLookupData(@NotNull HaxeClassModel model) {
+    public HaxeClassLookupData(HaxeClassModel model) {
         this.qualifiedInfo = model.getQualifiedInfo();
         this.name = model.getName();
         this.type = model.haxeClass.getComponentType();
@@ -27,7 +26,7 @@ public class HaxeClassLookupData {
         this.classModel = model;
     }
 
-    public HaxeClassLookupData(@NotNull HaxeComponentIndexData indexData, @NotNull Supplier<HaxeClassModel> supplier) {
+    public HaxeClassLookupData(HaxeComponentIndexData indexData, Supplier<HaxeClassModel> supplier) {
         this.qualifiedInfo = indexData.getFqn();
         this.name = indexData.getName();
         this.type = indexData.getType();
@@ -36,10 +35,10 @@ public class HaxeClassLookupData {
     }
 
     /** Compiler-catalog entries: no index data exists, only the FQN and a lazy blueprint model. */
-    public HaxeClassLookupData(@NotNull FullyQualifiedInfo qualifiedInfo,
-                               @NotNull String name,
-                               @NotNull HaxeComponentType type,
-                               @NotNull Supplier<HaxeClassModel> supplier) {
+    public HaxeClassLookupData(FullyQualifiedInfo qualifiedInfo,
+                               String name,
+                               HaxeComponentType type,
+                               Supplier<HaxeClassModel> supplier) {
         this.qualifiedInfo = qualifiedInfo;
         this.name = name;
         this.type = type;

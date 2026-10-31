@@ -8,8 +8,7 @@ import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeSyntaxMigrationFixe
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import java.util.HashMap;
 import java.util.Map;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Decides, on a best-effort basis, whether a compiler WARNING is shown. A
@@ -51,9 +50,9 @@ public final class HaxeDiagnosticMessageFilter {
   }
 
   /** Whether to render the diagnostic for a module at {@code level}; anything unrecognized shows. */
-  public static boolean shouldShow(@NotNull HaxeLanguageLevel level,
+  public static boolean shouldShow(HaxeLanguageLevel level,
                                    @Nullable InitializeResult.SemVer haxeVersion,
-                                   @NotNull Diagnostic diagnostic) {
+                                   Diagnostic diagnostic) {
     if (diagnostic.severity() != DiagnosticSeverity.WARNING) return true;
     if (!isDeprecationWarning(diagnostic, haxeVersion)) return true;
 
@@ -63,7 +62,7 @@ public final class HaxeDiagnosticMessageFilter {
 
   /** The level that introduced the deprecation's replacement, by specific code (haxe 5) first and message fragment second; null when unknown. */
   @Nullable
-  private static HaxeLanguageLevel replacementLevelOf(@NotNull Diagnostic diagnostic) {
+  private static HaxeLanguageLevel replacementLevelOf(Diagnostic diagnostic) {
     if (diagnostic.code() != null) {
       HaxeLanguageLevel byCode = CODE_RULES.get(diagnostic.code());
       if (byCode != null) return byCode;
@@ -85,7 +84,7 @@ public final class HaxeDiagnosticMessageFilter {
    * 4 reports syntax deprecations as generic compiler warnings, so there the
    * message decides.
    */
-  public static boolean isDeprecationWarning(@NotNull Diagnostic diagnostic,
+  public static boolean isDeprecationWarning(Diagnostic diagnostic,
                                              @Nullable InitializeResult.SemVer haxeVersion) {
     if (diagnostic.code() != null) return diagnostic.code().startsWith(DEPRECATION_CODE_PREFIX);
     if (haxeVersion != null && haxeVersion.major() >= 5) return false;

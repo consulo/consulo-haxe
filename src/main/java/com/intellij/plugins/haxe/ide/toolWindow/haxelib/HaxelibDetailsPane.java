@@ -2,9 +2,9 @@ package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
 import com.intellij.plugins.haxe.haxelib.HaxelibLibraryInfo;
 import com.intellij.plugins.haxe.haxelib.HaxelibLocalDocs.GitCheckout;
-import com.intellij.ui.BrowserHyperlinkListener;
-import com.intellij.ui.components.JBScrollPane;
-import com.intellij.ui.components.JBTabbedPane;
+import consulo.ui.ex.awt.BrowserHyperlinkListener;
+import consulo.ui.ex.awt.JBScrollPane;
+import consulo.ui.ex.awt.JBTabbedPane;
 import com.intellij.util.ui.HTMLEditorKitBuilder;
 import java.net.URL;
 import java.util.List;
@@ -12,9 +12,7 @@ import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.JEditorPane;
 import javax.swing.text.html.HTMLDocument;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The details half of the explorer: one tab per local documentation file of
@@ -28,34 +26,33 @@ import org.jetbrains.annotations.Nullable;
 final class HaxelibDetailsPane {
 
   /** One pre-rendered documentation tab; base resolves the document's relative image paths. */
-  record DocTab(@Nls @NotNull String title, @NotNull String html, @Nullable URL base) {
+  record DocTab(String title, String html, @Nullable URL base) {
   }
 
   private final JBTabbedPane tabs = new JBTabbedPane();
-  private final @Nls String overviewTitle;
+  private final String overviewTitle;
 
-  HaxelibDetailsPane(@Nls @NotNull String overviewTitle) {
+  HaxelibDetailsPane(String overviewTitle) {
     this.overviewTitle = overviewTitle;
   }
 
-  @NotNull
   JComponent getComponent() {
     return tabs;
   }
 
   /** One message-only tab — the empty-selection, loading and error states. */
-  void showMessage(@Nls @NotNull String message) {
+  void showMessage(String message) {
     tabs.removeAll();
     tabs.addTab(overviewTitle, htmlPane(HaxelibOverviewHtml.message(message), null));
   }
 
-  void showLibrary(@NotNull String name,
-                   @NotNull Set<String> installedVersions,
+  void showLibrary(String name,
+                   Set<String> installedVersions,
                    @Nullable String selectedVersion,
                    @Nullable String devPath,
                    @Nullable GitCheckout gitCheckout,
                    @Nullable HaxelibLibraryInfo info,
-                   @NotNull List<DocTab> docs) {
+                   List<DocTab> docs) {
     tabs.removeAll();
     for (DocTab doc : docs) {
       tabs.addTab(doc.title(), htmlPane(doc.html(), doc.base()));
@@ -66,8 +63,7 @@ final class HaxelibDetailsPane {
     tabs.setSelectedIndex(0);
   }
 
-  @NotNull
-  private static JComponent htmlPane(@NotNull String html, @Nullable URL base) {
+  private static JComponent htmlPane(String html, @Nullable URL base) {
     JEditorPane pane = new JEditorPane();
     pane.setEditorKit(new HTMLEditorKitBuilder().build());
     pane.setEditable(false);

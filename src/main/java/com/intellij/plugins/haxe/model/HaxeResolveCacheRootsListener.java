@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ModuleRootEvent;
-import com.intellij.openapi.roots.ModuleRootListener;
-import org.jetbrains.annotations.NotNull;
+import consulo.project.Project;
+import consulo.module.content.layer.event.ModuleRootEvent;
+import consulo.module.content.layer.event.ModuleRootListener;
 
 /**
  * A module's roots or libraries changed (the library sync drops and adds
@@ -16,12 +15,12 @@ public final class HaxeResolveCacheRootsListener implements ModuleRootListener {
 
   private final Project project;
 
-  public HaxeResolveCacheRootsListener(@NotNull Project project) {
+  public HaxeResolveCacheRootsListener(Project project) {
     this.project = project;
   }
 
   @Override
-  public void rootsChanged(@NotNull ModuleRootEvent event) {
+  public void rootsChanged(ModuleRootEvent event) {
     HaxeResolveCaches.clear(project);
   }
 }

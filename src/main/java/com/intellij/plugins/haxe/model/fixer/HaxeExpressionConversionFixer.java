@@ -19,9 +19,8 @@ import com.intellij.plugins.haxe.lang.psi.HaxeParenthesizedExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeTypeCheckExpr;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,11 +32,10 @@ public class HaxeExpressionConversionFixer extends HaxeFixer {
   PsiElement expression;
   String replacement;
 
-  @NotNull
   public static List<HaxeExpressionConversionFixer> createStdTypeFixers(
     @Nullable PsiElement expression,
-    @NotNull SpecificTypeReference sourceType,
-    @NotNull SpecificTypeReference targetType) {
+    SpecificTypeReference sourceType,
+    SpecificTypeReference targetType) {
 
     if (null == expression) return Collections.emptyList();
 
@@ -75,8 +73,8 @@ public class HaxeExpressionConversionFixer extends HaxeFixer {
 
 
   public HaxeExpressionConversionFixer(@Nullable String text,
-                                       @NotNull PsiElement expression,
-                                       @NotNull String replacement) {
+                                       PsiElement expression,
+                                       String replacement) {
     super(text == null ? "HaxeExpressionConversionFixer" : text);
     this.expression = expression;
     this.replacement = replacement;

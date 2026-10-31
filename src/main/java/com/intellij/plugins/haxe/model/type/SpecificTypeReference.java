@@ -19,7 +19,7 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
+import consulo.application.progress.ProgressIndicatorProvider;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeDummyASTNode;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxePsiCompositeElementImpl;
@@ -28,12 +28,11 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.model.evaluator.HaxeIterationProtocol;
 import com.intellij.plugins.haxe.model.evaluator.assign.HaxeTypeCompatible;
 import com.intellij.plugins.haxe.util.HaxeProjectUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.psi.util.PsiUtilCore;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiUtilCore;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -79,16 +78,16 @@ public abstract class SpecificTypeReference {
    */
   final public PsiElement context;
 
-  public SpecificTypeReference(@NotNull PsiElement context) {
+  public SpecificTypeReference(PsiElement context) {
     this.context = context;
   }
 
-  public static SpecificHaxeClassReference createArray(@NotNull ResultHolder elementType, PsiElement context) {
+  public static SpecificHaxeClassReference createArray(ResultHolder elementType, PsiElement context) {
     final HaxeClassReference classReference = getStdClassReference(ARRAY, context);
     return SpecificHaxeClassReference.withGenerics(classReference, new ResultHolder[]{elementType}, null);
   }
 
-  public static SpecificHaxeClassReference createMap(@NotNull ResultHolder keyType, @NotNull ResultHolder valueType, final PsiElement context) {
+  public static SpecificHaxeClassReference createMap(ResultHolder keyType, ResultHolder valueType, final PsiElement context) {
     // The code for this function *should* be 'return getExpectedMapType(keyType, valueType);'.  It is not; because the compiler
     // doesn't *really* map to the other types, though it is documented as such.  A 'trace' of an inferred type *will* output
     // the expected target map type (StringMap, IntMap, etc.).  However, with any map of an inferred target type,
@@ -112,7 +111,7 @@ public abstract class SpecificTypeReference {
     return new HaxePsiCompositeElementImpl(new HaxeDummyASTNode(UNKNOWN, HaxeProjectUtil.getLikelyCurrentProject()));
   }
 
-  public static SpecificTypeReference getExpectedMapType(@NotNull ResultHolder keyType, @NotNull ResultHolder valueType) {
+  public static SpecificTypeReference getExpectedMapType(ResultHolder keyType, ResultHolder valueType) {
     // Maps are created as specific types, using these rules (from Map.hx constructor documentation):
     //   [Map new()] becomes a constructor call to one of the specialization types in
     //   the output. The rules for that are as follows:
@@ -164,62 +163,62 @@ public abstract class SpecificTypeReference {
 
   }
 
-  public static SpecificHaxeClassReference getStdClass(@NotNull String mapClass, @NotNull PsiElement context, @NotNull ResultHolder[] specifics) {
+  public static SpecificHaxeClassReference getStdClass(String mapClass, PsiElement context, ResultHolder[] specifics) {
     final HaxeClassReference classReference = getStdClassReference(mapClass, context);
     return SpecificHaxeClassReference.withGenerics(classReference, specifics, null);
   }
 
-  public static SpecificHaxeClassReference getVoid(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getVoid(PsiElement context) {
     return primitive(VOID, context);
   }
 
-  public static SpecificHaxeClassReference getBool(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getBool(PsiElement context) {
     return primitive(BOOL, context);
   }
 
-  public static SpecificHaxeClassReference getInt(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getInt(PsiElement context) {
     return primitive(INT, context);
   }
-  public static SpecificHaxeClassReference getFloat(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getFloat(PsiElement context) {
     return primitive(FLOAT, context);
   }
 
-  public static SpecificHaxeClassReference getInt(@NotNull PsiElement context, int value) {
+  public static SpecificHaxeClassReference getInt(PsiElement context, int value) {
     return primitive(INT, context, value);
   }
 
-  public static SpecificHaxeClassReference getDynamic(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getDynamic(PsiElement context) {
     return primitive(DYNAMIC, context);
   }
 
-  public static SpecificHaxeClassReference getAny(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getAny(PsiElement context) {
     return primitive(ANY, context);
   }
 
-  public static SpecificHaxeClassReference getString(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getString(PsiElement context) {
     HaxeClassReference ref = getStdClassReference(STRING, context);
     return SpecificHaxeClassReference.withoutGenerics(ref);
   }
-  public static SpecificHaxeClassReference getString(@NotNull PsiElement context, String value) {
+  public static SpecificHaxeClassReference getString(PsiElement context, String value) {
     return primitive(SpecificTypeReference.STRING, context, value);
   }
 
 
-  public static SpecificHaxeClassReference getEnumValue(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getEnumValue(PsiElement context) {
     HaxeClassReference ref = getStdClassReference(ENUM_VALUE, context);
     return SpecificHaxeClassReference.withoutGenerics(ref);
   }
 
-  public static SpecificHaxeClassReference getEnum(@NotNull PsiElement context, @NotNull SpecificHaxeClassReference enumType) {
+  public static SpecificHaxeClassReference getEnum(PsiElement context, SpecificHaxeClassReference enumType) {
     HaxeClassReference ref = getStdClassReference(ENUM, context);
     return SpecificHaxeClassReference.withGenerics(ref, new ResultHolder[]{enumType.createHolder()});
   }
 
-  public static SpecificHaxeClassReference getUnknown(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getUnknown(PsiElement context) {
     return SpecificHaxeClassReference.withoutGenerics(getUnknownClassReference(context));
   }
 
-  public static SpecificHaxeClassReference getInvalid(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getInvalid(PsiElement context) {
     return SpecificHaxeClassReference.withoutGenerics(HaxeClassReference.createNoModelClassReference(INVALID, context));
   }
 
@@ -234,7 +233,7 @@ public abstract class SpecificTypeReference {
    * structural Iterator&lt;Int&gt; typedef; extension methods declared for IntIterator only apply
    * to the nominal type. Falls back to Iterator&lt;Int&gt; if the SDK std is incomplete.
    */
-  public static SpecificHaxeClassReference getIntIterator(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getIntIterator(PsiElement context) {
     final HaxeClassModel model = getStdTypeModel(INT_ITERATOR, context);
     if (model != null) {
       return SpecificHaxeClassReference.withoutGenerics(new HaxeClassReference(model, context));
@@ -242,19 +241,19 @@ public abstract class SpecificTypeReference {
     return getIterator(getInt(context));
   }
 
-  public static SpecificHaxeClassReference getFunction(@NotNull PsiElement context) {
+  public static SpecificHaxeClassReference getFunction(PsiElement context) {
     return primitive("haxe.Constraints.Function", context);  // Not simply FUNCTION, because it's a class inside of the Constraints file.
   }
 
-  public static SpecificHaxeClassReference primitive(String name, @NotNull PsiElement context) {
+  public static SpecificHaxeClassReference primitive(String name, PsiElement context) {
     return SpecificHaxeClassReference.withoutGenerics(getStdClassReference(name, context));
   }
 
-  public static SpecificHaxeClassReference primitive(String name, @NotNull PsiElement context, Object constant) {
+  public static SpecificHaxeClassReference primitive(String name, PsiElement context, Object constant) {
     return SpecificHaxeClassReference.withoutGenerics(getStdClassReference(name, context), constant);
   }
 
-  public static SpecificHaxeClassReference getNull(@NotNull PsiElement context, @NotNull ResultHolder specific) {
+  public static SpecificHaxeClassReference getNull(PsiElement context, ResultHolder specific) {
     return SpecificHaxeClassReference.withGenerics(getStdClassReference(NULL, context), new ResultHolder[]{specific});
   }
 
@@ -531,7 +530,6 @@ public abstract class SpecificTypeReference {
     return HaxeTypeLiteralsUtils.getIntValue(getConstant());
   }
 
-  @NotNull
   final public PsiElement getElementContext() {
     return context;
   }
@@ -553,7 +551,7 @@ public abstract class SpecificTypeReference {
    * expanded (by identity), so a recursive type appends {@link #CACHE_KEY_CYCLE}
    * instead of expanding forever.
    */
-  abstract public void appendCacheKey(@NotNull StringBuilder out, @NotNull Set<SpecificTypeReference> walkPath);
+  abstract public void appendCacheKey(StringBuilder out, Set<SpecificTypeReference> walkPath);
 
   /** Marks a type re-encountered on the current walk path; the walk cuts instead of recursing. */
   protected static final String CACHE_KEY_CYCLE = "@cycle";
@@ -583,7 +581,6 @@ public abstract class SpecificTypeReference {
   }
 
 
-  @NotNull
   private static HaxeClassReference getStdClassReference(String className, PsiElement context) {
     final HaxeClassModel model = getStdTypeModel(className, context);
     HaxeClassReference classReference;
@@ -600,8 +597,7 @@ public abstract class SpecificTypeReference {
     return HaxeProjectModel.fromElement(context).getStdPackage().getClassModel(name);
   }
 
-  @NotNull
-  private static HaxeClassReference getUnknownClassReference(@NotNull PsiElement context) {
+  private static HaxeClassReference getUnknownClassReference(PsiElement context) {
     ProgressIndicatorProvider.checkCanceled();
     PsiUtilCore.ensureValid(context);
     return new HaxeClassReference(UNKNOWN, HaxeClass.createUnknownClass(context).getModel(), context);
@@ -623,8 +619,8 @@ public abstract class SpecificTypeReference {
     if (!isSameType(other)) return false;
     if (this instanceof SpecificHaxeClassReference thisClass
         && other instanceof SpecificHaxeClassReference otherClass) {
-      @NotNull ResultHolder[] thisSpecifics = thisClass.getSpecifics();
-      @NotNull ResultHolder[] otherSpecifics = otherClass.getSpecifics();
+      ResultHolder[] thisSpecifics = thisClass.getSpecifics();
+      ResultHolder[] otherSpecifics = otherClass.getSpecifics();
       if (thisSpecifics.length != otherSpecifics.length) return false;
       for (int i = 0; i < thisSpecifics.length; i++) {
         ResultHolder thisSpecific = thisSpecifics[i];
@@ -637,7 +633,7 @@ public abstract class SpecificTypeReference {
     return true;
   }
 
-  public boolean isSameType(@NotNull SpecificTypeReference other) {
+  public boolean isSameType(SpecificTypeReference other) {
     if (!this.getClass().equals(other.getClass())) {
       return false;
     }
@@ -702,7 +698,7 @@ public abstract class SpecificTypeReference {
   public List<ResultHolder> getTypeParameters() {
     List<ResultHolder> typeParams = new ArrayList<>();
     if (this instanceof SpecificHaxeClassReference classReference) {
-      @NotNull ResultHolder[] specifics = classReference.getSpecifics();
+      ResultHolder[] specifics = classReference.getSpecifics();
       for (ResultHolder specific : specifics) {
         if (specific.isTypeParameter()){
           typeParams.add(specific);
@@ -715,7 +711,7 @@ public abstract class SpecificTypeReference {
   }
 
   // context is important for recursion guards, make sure you dont use the same context for type and null-wrapped type
-  public SpecificHaxeClassReference wrapInNullType(@NotNull PsiElement context) {
+  public SpecificHaxeClassReference wrapInNullType(PsiElement context) {
     return SpecificHaxeClassReference.getNull(context, this.createHolder());
   }
 

@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.generation;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The body convention for generated member stubs, shared by Implement
@@ -19,12 +18,10 @@ public final class HaxeMemberStubs {
   }
 
   /** The stub body: one throwing {@code NotImplementedException} when the method must return a value, else an empty one. */
-  @NotNull
   public static String body(boolean returnsValue) {
     return returnsValue ? THROWING_BODY : EMPTY_BODY;
   }
 
-  @NotNull
   public static String bodyFor(@Nullable String returnTypeText) {
     return body(returnsValue(returnTypeText));
   }

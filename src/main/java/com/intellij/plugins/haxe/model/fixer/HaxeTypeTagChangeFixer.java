@@ -19,14 +19,13 @@
 package com.intellij.plugins.haxe.model.fixer;
 
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeTypeTag;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
 
 import java.util.function.Supplier;
 
@@ -36,22 +35,22 @@ public class HaxeTypeTagChangeFixer extends HaxeFixer {
   private final Supplier<String> typeText;
 
   /** The type is rendered when the fix runs. */
-  public HaxeTypeTagChangeFixer(@NotNull String text, @NotNull HaxeTypeTag typeTag, @NotNull SpecificTypeReference result) {
+  public HaxeTypeTagChangeFixer(String text, HaxeTypeTag typeTag, SpecificTypeReference result) {
     this(text, typeTag, result::toStringWithoutConstant);
   }
 
-  public HaxeTypeTagChangeFixer(@NotNull String text, @NotNull HaxeTypeTag typeTag, @NotNull String typeText) {
+  public HaxeTypeTagChangeFixer(String text, HaxeTypeTag typeTag, String typeText) {
     this(text, typeTag, () -> typeText);
   }
 
-  private HaxeTypeTagChangeFixer(@NotNull String text, @NotNull HaxeTypeTag typeTag, @NotNull Supplier<String> typeText) {
+  private HaxeTypeTagChangeFixer(String text, HaxeTypeTag typeTag, Supplier<String> typeText) {
     super(text);
     this.typeTag = typeTag;
     this.typeText = typeText;
   }
 
   @Override
-  public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile original) {
+  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile original) {
     TextRange range = typeTag.getTextRange();
     editor.getDocument().replaceString(range.getStartOffset(), range.getEndOffset(), createTypeTagString());
     return IntentionPreviewInfo.DIFF;
@@ -62,7 +61,7 @@ public class HaxeTypeTagChangeFixer extends HaxeFixer {
     HaxeDocumentModel.fromElement(typeTag).replaceElementText(typeTag, createTypeTagString());
   }
 
-  private @NotNull String createTypeTagString() {
+  private String createTypeTagString() {
     return ":" + typeText.get();
   }
 }

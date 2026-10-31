@@ -15,32 +15,31 @@
  */
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.navigation.ItemPresentation;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.navigation.ItemPresentation;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeExposableModel;
 import com.intellij.plugins.haxe.model.HaxeModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
 public class HaxeLookupElementFactory {
-  public static LookupElementBuilder create(@NotNull HaxeModel model) {
+  public static LookupElementBuilder create(HaxeModel model) {
     return create(model, null, true);
   }
 
   @Nullable
-  public static LookupElementBuilder create(@NotNull HaxeModel model, @Nullable String alias) {
+  public static LookupElementBuilder create(HaxeModel model, @Nullable String alias) {
     return create(model, alias, true);
   }
-  public static LookupElementBuilder create(@NotNull HaxeModel model, @Nullable String alias, boolean showAliasText) {
+  public static LookupElementBuilder create(HaxeModel model, @Nullable String alias, boolean showAliasText) {
     PsiElement basePsi = model.getBasePsi();
     ItemPresentation presentation = null;
     if(basePsi instanceof HaxeModule haxeModule) {
@@ -88,7 +87,7 @@ public class HaxeLookupElementFactory {
     return lookupElement;
   }
 
-  public static LookupElementBuilder create(@NotNull HaxeNamedComponent namedComponent, @Nullable String alias) {
+  public static LookupElementBuilder create(HaxeNamedComponent namedComponent, @Nullable String alias) {
 
     String name = StringUtil.defaultIfEmpty(alias, namedComponent.getName());
     String presentableText = null;
@@ -122,7 +121,7 @@ public class HaxeLookupElementFactory {
   }
 
   @Nullable
-  private static String getParentPath(@NotNull HaxeModel model) {
+  private static String getParentPath(HaxeModel model) {
     final HaxeExposableModel parent = model.getExhibitor();
     if (parent != null) {
       final FullyQualifiedInfo qualifiedInfo = parent.getQualifiedInfo();

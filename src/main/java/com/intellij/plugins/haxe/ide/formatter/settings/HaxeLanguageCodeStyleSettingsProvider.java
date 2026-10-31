@@ -18,22 +18,21 @@
  */
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
-import com.intellij.application.options.IndentOptionsEditor;
+import consulo.language.codeStyle.setting.IndentOptionsEditor;
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.psi.codeStyle.*;
 import org.intellij.lang.annotations.Language;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import static com.intellij.psi.codeStyle.CodeStyleSettingsCustomizable.WrappingOrBraceOption.*;
-import static com.intellij.psi.codeStyle.CodeStyleSettingsCustomizable.BlankLinesOption.*;
-import static com.intellij.psi.codeStyle.CodeStyleSettingsCustomizable.SpacingOption.*;
+import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.WrappingOrBraceOption.*;
+import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.BlankLinesOption.*;
+import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.SpacingOption.*;
 
 /**
  * @author: Fedor.Korotkov
@@ -111,14 +110,13 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
     return true;
   }
 
-  @NotNull
   @Override
-  public com.intellij.lang.Language getLanguage() {
+  public consulo.language.Language getLanguage() {
     return HaxeLanguage.INSTANCE;
   }
 
   @Override
-  public String getCodeSample(@NotNull SettingsType settingsType) {
+  public String getCodeSample(SettingsType settingsType) {
     return switch (settingsType) {
       case SPACING_SETTINGS -> SPACING_CODE_SAMPLE;
       case WRAPPING_AND_BRACES_SETTINGS -> WRAPPING_CODE_SAMPLE;
@@ -129,12 +127,12 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
   }
 
   @Override
-  public @NotNull CodeStyleConfigurable createConfigurable(@NotNull CodeStyleSettings baseSettings, @NotNull CodeStyleSettings modelSettings) {
+  public CodeStyleConfigurable createConfigurable(CodeStyleSettings baseSettings, CodeStyleSettings modelSettings) {
     return new HaxeCodeStyleConfigurable(baseSettings, modelSettings);
   }
 
   @Override
-  public @Nullable CustomCodeStyleSettings createCustomSettings(@NotNull CodeStyleSettings settings) {
+  public @Nullable CustomCodeStyleSettings createCustomSettings(CodeStyleSettings settings) {
     return new HaxeCodeStyleSettings(settings);
   }
 
@@ -144,7 +142,7 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
    * so there are no leading asterisks and no tags to remove.
    */
   @Override
-  public DocCommentSettings getDocCommentSettings(@NotNull CodeStyleSettings rootSettings) {
+  public DocCommentSettings getDocCommentSettings(CodeStyleSettings rootSettings) {
     return new DocCommentSettings() {
       private final HaxeCodeStyleSettings haxe = rootSettings.getCustomSettings(HaxeCodeStyleSettings.class);
 
@@ -175,7 +173,7 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
   }
 
   @Override
-  public void customizeSettings(@NotNull CodeStyleSettingsCustomizable consumer, @NotNull SettingsType settingsType) {
+  public void customizeSettings(CodeStyleSettingsCustomizable consumer, SettingsType settingsType) {
     if (settingsType == SettingsType.SPACING_SETTINGS) {
       consumer.showStandardOptions(SPACE_BEFORE_METHOD_CALL_PARENTHESES.name(),
                                    SPACE_BEFORE_METHOD_PARENTHESES.name(),
@@ -295,7 +293,7 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
   }
 
   /** Shows the options in table order, which is the order the tab lists them in. */
-  private static void showCustomOptions(@NotNull CodeStyleSettingsCustomizable consumer, List<CustomOption> options) {
+  private static void showCustomOptions(CodeStyleSettingsCustomizable consumer, List<CustomOption> options) {
     for (CustomOption option : options) {
       String title = HaxeCodeStyleBundle.message(option.titleKey());
       consumer.showCustomOption(HaxeCodeStyleSettings.class, option.field(), title, option.group().get());
@@ -303,7 +301,7 @@ public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSett
   }
 
   /** Where each construct's non-block body goes (hxformat's sameLine.*Body), a combo box per construct. */
-  private static void showBodyPlacements(@NotNull CodeStyleSettingsCustomizable consumer) {
+  private static void showBodyPlacements(CodeStyleSettingsCustomizable consumer) {
     String group = HaxeCodeStyleBundle.message("haxe.codestyle.wrapping.bodies.group");
     String[] names = {
       HaxeCodeStyleBundle.message("haxe.codestyle.wrapping.body.default"),

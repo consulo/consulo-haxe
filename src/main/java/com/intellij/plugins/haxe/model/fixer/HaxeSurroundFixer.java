@@ -15,17 +15,16 @@
  */
 package com.intellij.plugins.haxe.model.fixer;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.StripSpaces;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 import org.apache.commons.text.translate.CharSequenceTranslator;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
@@ -44,21 +43,21 @@ public class HaxeSurroundFixer extends HaxeFixer {
   final HaxeElementType oldRight;
   final CharSequenceTranslator charSequenceTranslator;
 
-  public HaxeSurroundFixer(@NotNull String text, @NotNull PsiElement el, @NotNull HaxeElementType left, @NotNull HaxeElementType right) {
+  public HaxeSurroundFixer(String text, PsiElement el, HaxeElementType left, HaxeElementType right) {
     this(text, el, el.getTextRange(), left, right);
   }
 
-  public HaxeSurroundFixer(@NotNull String text, @NotNull PsiElement el, @NotNull TextRange range, @NotNull HaxeElementType left, @NotNull HaxeElementType right) {
+  public HaxeSurroundFixer(String text, PsiElement el, TextRange range, HaxeElementType left, HaxeElementType right) {
     this(text, el, range, left, right, null, null);
   }
 
-  public HaxeSurroundFixer(@NotNull String text, @NotNull PsiElement el, @NotNull TextRange range,
-                           @NotNull HaxeElementType left, @NotNull HaxeElementType right,
+  public HaxeSurroundFixer(String text, PsiElement el, TextRange range,
+                           HaxeElementType left, HaxeElementType right,
                            @Nullable HaxeElementType oldLeft, @Nullable HaxeElementType oldRight) {
     this(text, el, range, left, right, oldLeft, oldRight,  null);
   }
-  public HaxeSurroundFixer(@NotNull String text, @NotNull PsiElement el, @NotNull TextRange range,
-                           @NotNull HaxeElementType left, @NotNull HaxeElementType right,
+  public HaxeSurroundFixer(String text, PsiElement el, TextRange range,
+                           HaxeElementType left, HaxeElementType right,
                            @Nullable HaxeElementType oldLeft, @Nullable HaxeElementType oldRight,
                            @Nullable CharSequenceTranslator charSequenceTranslator) {
     super(text);

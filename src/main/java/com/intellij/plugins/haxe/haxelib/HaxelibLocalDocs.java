@@ -7,8 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Locates an installed library version's local files in the haxelib
@@ -26,7 +25,7 @@ public final class HaxelibLocalDocs {
 
   /** The directory holding the installed version's files, or null when it cannot be resolved. */
   @Nullable
-  public static Path versionDirectory(@NotNull Path repoRoot, @NotNull String name, @NotNull String version) {
+  public static Path versionDirectory(Path repoRoot, String name, String version) {
     Path libraryRoot = repoRoot.resolve(name);
     if (HaxelibSemVer.DEV.equals(version)) {
       return devDirectory(libraryRoot);
@@ -36,7 +35,7 @@ public final class HaxelibLocalDocs {
   }
 
   @Nullable
-  private static Path devDirectory(@NotNull Path libraryRoot) {
+  private static Path devDirectory(Path libraryRoot) {
     Path pointer = libraryRoot.resolve(HaxelibRepositoryLayout.DEV_POINTER_FILE_NAME);
     try {
       String target = Files.readString(pointer).trim();
@@ -53,8 +52,7 @@ public final class HaxelibLocalDocs {
    * any case, {@code .md}/{@code .txt}/bare), one per base name in display
    * order.
    */
-  @NotNull
-  public static List<Path> docFiles(@NotNull Path versionDirectory) {
+  public static List<Path> docFiles(Path versionDirectory) {
     List<Path> found = new ArrayList<>();
     try (var entries = Files.list(versionDirectory)) {
       List<Path> files = entries.filter(Files::isRegularFile).toList();
@@ -71,7 +69,7 @@ public final class HaxelibLocalDocs {
     return found;
   }
 
-  private static boolean matchesBaseName(@NotNull Path file, @NotNull String base) {
+  private static boolean matchesBaseName(Path file, String base) {
     String fileName = file.getFileName().toString().toLowerCase(Locale.ROOT);
     return fileName.equals(base) || fileName.equals(base + ".md") || fileName.equals(base + ".txt");
   }
@@ -82,7 +80,6 @@ public final class HaxelibLocalDocs {
   public record GitCheckout(@Nullable String branch, @Nullable String commit, @Nullable String remoteUrl) {
 
     /** The short human form: {@code main @ 559b24c9a3}, either part alone when the other is missing. */
-    @NotNull
     public String display() {
       String shortCommit = commit == null ? null : HaxelibGitSpec.shortRef(commit);
       if (branch == null) return shortCommit == null ? "" : shortCommit;
@@ -107,7 +104,7 @@ public final class HaxelibLocalDocs {
 
   /** Where the library's dev pseudo-version points (the {@code .dev} file's directory), or null. */
   @Nullable
-  public static String devPath(@NotNull Path repoRoot, @NotNull String name) {
+  public static String devPath(Path repoRoot, String name) {
     Path directory = devDirectory(repoRoot.resolve(name));
     return directory == null ? null : directory.toString();
   }
@@ -118,7 +115,7 @@ public final class HaxelibLocalDocs {
    * git, so it works without a git installation and executes nothing.
    */
   @Nullable
-  public static GitCheckout gitCheckout(@NotNull Path repoRoot, @NotNull String name) {
+  public static GitCheckout gitCheckout(Path repoRoot, String name) {
     Path gitDir = gitMetadataDirectory(repoRoot.resolve(name).resolve(HaxelibSemVer.GIT_SCM));
     if (gitDir == null) return null;
     String head = readTrimmed(gitDir.resolve("HEAD"));
@@ -143,7 +140,7 @@ public final class HaxelibLocalDocs {
 
   /** The origin remote's url from the clone's {@code .git/config}, or null. */
   @Nullable
-  private static String originUrl(@NotNull Path gitDir) {
+  private static String originUrl(Path gitDir) {
     try {
       boolean inOrigin = false;
       for (String rawLine : Files.readAllLines(gitDir.resolve("config"))) {
@@ -166,7 +163,7 @@ public final class HaxelibLocalDocs {
 
   /** {@code .git} is a directory in a plain clone, but a pointer FILE ({@code gitdir: <path>}) in worktrees. */
   @Nullable
-  private static Path gitMetadataDirectory(@NotNull Path checkoutDir) {
+  private static Path gitMetadataDirectory(Path checkoutDir) {
     Path dotGit = checkoutDir.resolve(".git");
     if (Files.isDirectory(dotGit)) return dotGit;
     String pointer = readTrimmed(dotGit);
@@ -176,7 +173,7 @@ public final class HaxelibLocalDocs {
   }
 
   @Nullable
-  private static String packedRefCommit(@NotNull Path gitDir, @NotNull String ref) {
+  private static String packedRefCommit(Path gitDir, String ref) {
     try {
       // packed-refs lines are "<hash> <ref>" (peeled "^<hash>" lines excluded by the space match)
       return Files.readAllLines(gitDir.resolve("packed-refs")).stream()
@@ -191,7 +188,7 @@ public final class HaxelibLocalDocs {
   }
 
   @Nullable
-  private static String readTrimmed(@NotNull Path file) {
+  private static String readTrimmed(Path file) {
     try {
       String content = Files.readString(file).trim();
       return content.isEmpty() ? null : content;

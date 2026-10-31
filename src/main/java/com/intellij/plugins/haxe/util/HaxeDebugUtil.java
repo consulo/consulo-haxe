@@ -15,14 +15,12 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -63,7 +61,6 @@ public class HaxeDebugUtil {
    *
    * @param newSetting whether to enable or disable caching.
    */
-  @TestOnly
   public static void disableCaching(boolean newSetting) {
     disabledManually = newSetting;
   }
@@ -74,7 +71,7 @@ public class HaxeDebugUtil {
    * @param klass class to search for
    * @return the number of times the class appears in the stack.
    */
-  public static int countStackAppearances(@NotNull Class klass) {
+  public static int countStackAppearances(Class klass) {
     return countStackAppearances(klass, null);
   }
 
@@ -86,7 +83,7 @@ public class HaxeDebugUtil {
    * @return a count of the number of times that the class and method combination appears
    * on the stack.
    */
-  public static int countStackAppearances(@NotNull Class klass, @Nullable String method) {
+  public static int countStackAppearances(Class klass, @Nullable String method) {
     int count = 0;
 
     String klassName = klass.getName();
@@ -106,7 +103,7 @@ public class HaxeDebugUtil {
    * @param klass Class name to look for.
    * @return true, if the class is on the stack (some member function is being executed); false, otherwise.
    */
-  public static boolean appearsOnStack(@NotNull Class klass) {
+  public static boolean appearsOnStack(Class klass) {
     String klassName = klass.getName();
     // StackWalker stops at the first match; an Exception would capture the whole stack first
     return StackWalker.getInstance().walk(frames -> frames.anyMatch(frame -> frame.getClassName().equals(klassName)));

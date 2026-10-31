@@ -4,8 +4,7 @@ import com.intellij.plugins.haxe.profiler.hxt.HxtLiveSession;
 import com.intellij.plugins.haxe.profiler.hxt.HxtZoneStore;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -19,7 +18,6 @@ interface HaxeChartLiveReader {
   HaxeChartData reload(boolean force) throws IOException;
 
   /** The thread's tree for the window [fromUs, toUs]. */
-  @NotNull
   FlameNode treeFor(HaxeChartData data, int threadId, long fromUs, long toUs);
 
   /** How often the live chart polls the file. */
@@ -40,7 +38,7 @@ interface HaxeChartLiveReader {
       }
 
       @Override
-      public @NotNull FlameNode treeFor(HaxeChartData data, int threadId, long fromUs, long toUs) {
+      public FlameNode treeFor(HaxeChartData data, int threadId, long fromUs, long toUs) {
         HaxeSnapshotChartData samples = (HaxeSnapshotChartData)data;
         return ProfilerTimeline.flameTree(samples.snapshot(), threadId, HaxeChartData.MAX_DEPTH, fromUs, toUs);
       }
@@ -75,7 +73,7 @@ interface HaxeChartLiveReader {
       }
 
       @Override
-      public @NotNull FlameNode treeFor(HaxeChartData data, int threadId, long fromUs, long toUs) {
+      public FlameNode treeFor(HaxeChartData data, int threadId, long fromUs, long toUs) {
         return data.treeFor(threadId, fromUs, toUs, data.durationUs() / HaxeChartWindowLoader.RESOLUTION);
       }
 

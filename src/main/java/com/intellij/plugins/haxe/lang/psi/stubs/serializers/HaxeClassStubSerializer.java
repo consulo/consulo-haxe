@@ -8,9 +8,8 @@ import com.intellij.plugins.haxe.lang.psi.stubs.index.specialized.HaxeTypedefInh
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.stubs.*;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
+import consulo.index.io.StringRef;
 
 import java.io.IOException;
 
@@ -23,13 +22,13 @@ public class HaxeClassStubSerializer implements StubSerializer<HaxeClassStub> {
     }
 
     @Override
-    public @NotNull String getExternalId() {
+    public String getExternalId() {
         return "haxe.class." + myElementType;
     }
 
 
     @Override
-    public void indexStub(@NotNull HaxeClassStub stub, @NotNull IndexSink sink) {
+    public void indexStub(HaxeClassStub stub, IndexSink sink) {
         if (HaxeIndexUtil.fileBelongToPlatformSpecificStd(stub)) {
             return;
         }
@@ -72,7 +71,7 @@ public class HaxeClassStubSerializer implements StubSerializer<HaxeClassStub> {
     }
 
     @Override
-    public void serialize(@NotNull HaxeClassStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+    public void serialize(HaxeClassStub stub, StubOutputStream dataStream) throws IOException {
         dataStream.writeName(stub.getName());
         dataStream.writeName(stub.getFullyQualifiedName());
         dataStream.writeVarInt(stub.getComponentTypeKey());
@@ -88,9 +87,8 @@ public class HaxeClassStubSerializer implements StubSerializer<HaxeClassStub> {
 
     }
 
-    @NotNull
     @Override
-    public HaxeClassStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+    public HaxeClassStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
         StringRef nameRef = dataStream.readName();
         StringRef qualifiedNameRef = dataStream.readName();
         int componentTypeKey = dataStream.readVarInt();

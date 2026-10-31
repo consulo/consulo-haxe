@@ -17,16 +17,14 @@
  */
 package com.intellij.plugins.haxe.model.fixer;
 
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.quickfix.HaxeFixAndIntentionAction;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeMissingSemicolonFixer extends HaxeFixAndIntentionAction {
 
@@ -35,24 +33,21 @@ public class HaxeMissingSemicolonFixer extends HaxeFixAndIntentionAction {
     super(element);
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return HaxeBundle.message("haxe.quickfix.missing.semi.colon");
   }
 
   @Override
-  public void invoke(@NotNull Project project,
-                     @NotNull PsiFile file,
+  public void invoke(Project project,
+                     PsiFile file,
                      @Nullable Editor editor,
-                     @NotNull PsiElement startElement,
-                     @NotNull PsiElement endElement) {
+                     PsiElement startElement,
+                     PsiElement endElement) {
 
     new HaxeDocumentModel(editor.getDocument(), file).addTextAfterElement(startElement, ";");
   }
 
-  @NotNull
   @Override
   public String getText() {
     return HaxeBundle.message("haxe.quickfix.missing.semi.colon");

@@ -16,36 +16,35 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
 import com.intellij.codeInsight.generation.OverrideImplementExploreUtil;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
+import consulo.document.Document;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
 import com.intellij.openapi.roots.PackageIndex;
-import com.intellij.openapi.roots.ProjectRootManager;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.util.Condition;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.content.ProjectRootManager;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.util.lang.function.Condition;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.ide.refactoring.memberPullUp.PullUpProcessor;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeInheritList;
 import com.intellij.psi.*;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.scope.GlobalSearchScope;
 import com.intellij.psi.util.*;
-import com.intellij.refactoring.listeners.RefactoringEventData;
-import com.intellij.refactoring.listeners.RefactoringEventListener;
-import com.intellij.refactoring.ui.ConflictsDialog;
-import com.intellij.refactoring.util.DocCommentPolicy;
+import consulo.language.editor.refactoring.event.RefactoringEventData;
+import consulo.language.editor.refactoring.event.RefactoringEventListener;
+import consulo.language.editor.refactoring.ui.ConflictsDialog;
+import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
 import com.intellij.util.CommonJavaRefactoringUtil;
-import com.intellij.util.Function;
-import com.intellij.util.IncorrectOperationException;
-import com.intellij.util.containers.MultiMap;
+import java.util.function.Function;
+import consulo.language.util.IncorrectOperationException;
+import consulo.util.collection.MultiMap;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -161,7 +160,7 @@ public class ExtractSuperClassUtil {
       PsiMethod constructor = (PsiMethod)superclass.add(factory.createConstructor());
       PsiParameterList paramList = constructor.getParameterList();
       PsiParameter[] baseParams = baseConstructor.getParameterList().getParameters();
-      @NonNls StringBuilder superCallText = new StringBuilder();
+      StringBuilder superCallText = new StringBuilder();
       superCallText.append("super(");
       final PsiClass baseClass = baseConstructor.getContainingClass();
       log.assertTrue(baseClass != null, "Assertion failed");
@@ -197,7 +196,7 @@ public class ExtractSuperClassUtil {
           PsiExpression expression = ((PsiExpressionStatement)first).getExpression();
           if (expression instanceof PsiMethodCallExpression) {
             PsiReferenceExpression calledMethod = ((PsiMethodCallExpression)expression).getMethodExpression();
-            @NonNls String text = calledMethod.getText();
+            String text = calledMethod.getText();
             if ("super".equals(text)) {
               PsiMethod baseConstructor = (PsiMethod)calledMethod.resolve();
               if (baseConstructor != null) {

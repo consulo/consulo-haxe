@@ -17,10 +17,8 @@
  */
 package com.intellij.plugins.haxe;
 
-import com.intellij.AbstractBundle;
+import consulo.component.util.localize.AbstractBundle;
 import com.intellij.DynamicBundle;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.PropertyKey;
 
 import java.lang.ref.Reference;
 import java.lang.ref.SoftReference;
@@ -29,14 +27,13 @@ import java.util.ResourceBundle;
 public class HaxeProjectBundle extends DynamicBundle {
   private static Reference<ResourceBundle> ourBundle;
 
-  @NonNls
   private static final String BUNDLE = "messages.HaxeProjectBundle";
 
   public HaxeProjectBundle() {
     super(BUNDLE);
   }
 
-  public static String message(@PropertyKey(resourceBundle = BUNDLE) String key, Object... params) {
+  public static String message(String key, Object... params) {
     return AbstractBundle.message(getBundle(), key, params);
   }
 

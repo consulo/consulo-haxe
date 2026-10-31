@@ -18,16 +18,15 @@
  */
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.lang.annotation.AnnotationBuilder;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -43,12 +42,12 @@ public class HaxeExpressionEvaluatorContext {
   private HaxeScope<ResultHolder> scope = new HaxeScope<ResultHolder>();
   public final PsiElement root;
 
-  public HaxeExpressionEvaluatorContext(@NotNull PsiElement body) {
+  public HaxeExpressionEvaluatorContext(PsiElement body) {
     this.root = body;
     this.holder = null;
     beginScope();
   }
-  public HaxeExpressionEvaluatorContext(@NotNull PsiElement body, @Nullable AnnotationHolder holder) {
+  public HaxeExpressionEvaluatorContext(PsiElement body, @Nullable AnnotationHolder holder) {
     this.root = body;
     this.holder = holder;
     beginScope();
@@ -114,7 +113,6 @@ public class HaxeExpressionEvaluatorContext {
   }
 
 
-  @NotNull
   public void addError(PsiElement element, String error, HaxeFixer... fixers) {
     if (holder == null) return;
     AnnotationBuilder builder = holder.newAnnotation(HighlightSeverity.ERROR, error).range(element);
@@ -124,7 +122,6 @@ public class HaxeExpressionEvaluatorContext {
     builder.create();
   }
 
-  @NotNull
   public void addWarning(PsiElement element, String error, HaxeFixer... fixers) {
     if (holder == null) return ;
     AnnotationBuilder builder = holder.newAnnotation(HighlightSeverity.WARNING, error).range(element);
@@ -140,7 +137,6 @@ public class HaxeExpressionEvaluatorContext {
 
 
 
-  @NotNull
   public void addUnreachable(PsiElement element) {
     if (holder == null) return ;
     holder.newSilentAnnotation(HighlightSeverity.INFORMATION)

@@ -17,9 +17,9 @@
  */
 package com.intellij.plugins.haxe.lang.psi.indexes.utils;
 
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.util.indexing.DefaultFileTypeSpecificInputFilter;
+import consulo.language.psi.stub.DefaultFileTypeSpecificInputFilter;
 
 public class HaxeSdkInputFilter extends DefaultFileTypeSpecificInputFilter {
     public static HaxeSdkInputFilter INSTANCE = new HaxeSdkInputFilter();

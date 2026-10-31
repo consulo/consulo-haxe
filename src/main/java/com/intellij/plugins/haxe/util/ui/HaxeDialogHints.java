@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.util.ui;
 
-import com.intellij.util.ui.UIUtil;
+import consulo.ui.ex.awt.UIUtil;
 import javax.swing.JTextPane;
 import java.awt.Dimension;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Styling for the gray hint panes under a dialog's fields. A JTextPane (not a
@@ -14,7 +13,7 @@ public final class HaxeDialogHints {
   private HaxeDialogHints() {
   }
 
-  public static void style(@NotNull JTextPane hint) {
+  public static void style(JTextPane hint) {
     hint.setForeground(UIUtil.getContextHelpForeground());
     hint.setFont(UIUtil.getLabelFont(UIUtil.FontSize.SMALL));
     hint.setBorder(null);
@@ -25,7 +24,7 @@ public final class HaxeDialogHints {
    * (scaled pixels). Until laid out, a text pane reports one unwrapped line,
    * so a row that gets no spare height would clip the rest.
    */
-  public static void fitHeight(@NotNull JTextPane hint, int width) {
+  public static void fitHeight(JTextPane hint, int width) {
     hint.setSize(width, Short.MAX_VALUE);
     hint.setPreferredSize(new Dimension(width, hint.getPreferredSize().height));
   }

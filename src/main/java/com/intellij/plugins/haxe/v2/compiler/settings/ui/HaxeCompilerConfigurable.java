@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.compiler.settings.ui;
 
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.options.Configurable;
-import com.intellij.openapi.options.SearchableConfigurable;
-import com.intellij.openapi.project.Project;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.configurable.Configurable;
+import consulo.configurable.SearchableConfigurable;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
@@ -12,8 +12,7 @@ import com.intellij.plugins.haxe.v2.buildtools.server.HaxeDisplayProcessManager;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
 import com.intellij.plugins.haxe.v2.compiler.settings.ui.HaxeCompilerSettingsPanel.ModuleSdk;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Arrays;
@@ -31,12 +30,12 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
   private final Project project;
   private HaxeCompilerSettingsPanel panel;
 
-  public HaxeCompilerConfigurable(@NotNull Project project) {
+  public HaxeCompilerConfigurable(Project project) {
     this.project = project;
   }
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return ID;
   }
 
@@ -76,7 +75,7 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
            || connectionModesModified(settings);
   }
 
-  private boolean connectionModesModified(@NotNull HaxeCompilerSettings settings) {
+  private boolean connectionModesModified(HaxeCompilerSettings settings) {
     return Arrays.stream(HaxeServerGeneration.values())
       .anyMatch(generation -> panel.getDisplayConnectionMode(generation) != settings.getDisplayConnectionMode(generation));
   }
@@ -135,12 +134,10 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
     panel = null;
   }
 
-  @NotNull
   private HaxeCompilerSettings getSettings() {
     return HaxeCompilerSettings.getInstance(project);
   }
 
-  @NotNull
   private List<String> getModuleNames() {
     return Arrays.stream(ModuleManager.getInstance(project).getModules())
       .map(Module::getName)
@@ -149,7 +146,6 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
   }
 
   /** Each module's SDK as the page shows it: the level its compiler implies. */
-  @NotNull
   private List<ModuleSdk> moduleSdks() {
     return getModuleNames().stream()
       .map(name -> new ModuleSdk(name, HaxeLanguageLevelUtil.fromCompiler(project, name)))
@@ -162,16 +158,14 @@ public final class HaxeCompilerConfigurable implements SearchableConfigurable, C
   // table rows, so isModified compares against the shown subset and apply
   // carries the unlisted entries forward instead of wiping them.
 
-  @NotNull
-  private Map<String, HaxeLanguageLevel> shownOverrides(@NotNull HaxeCompilerSettings settings) {
+  private Map<String, HaxeLanguageLevel> shownOverrides(HaxeCompilerSettings settings) {
     Map<String, HaxeLanguageLevel> shown = new HashMap<>(settings.getContainerLanguageLevelOverrides());
     shown.keySet().retainAll(getModuleNames());
     return shown;
   }
 
-  @NotNull
-  private Map<String, HaxeLanguageLevel> withUnlistedOverrides(@NotNull HaxeCompilerSettings settings,
-                                                               @NotNull Map<String, HaxeLanguageLevel> tableOverrides) {
+  private Map<String, HaxeLanguageLevel> withUnlistedOverrides(HaxeCompilerSettings settings,
+                                                               Map<String, HaxeLanguageLevel> tableOverrides) {
     Map<String, HaxeLanguageLevel> merged = new HashMap<>(settings.getContainerLanguageLevelOverrides());
     merged.keySet().removeAll(getModuleNames());
     merged.putAll(tableOverrides);

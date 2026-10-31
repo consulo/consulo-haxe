@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.type;
 
-import com.intellij.psi.stubs.StubBase;
+import consulo.language.psi.stub.StubBase;
 
 /**
  * Conviniece interface making it easier access to stub elements without the need to cast objects to types that extends StubBasedPsiElement

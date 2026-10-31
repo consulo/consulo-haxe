@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.ide.injection;
 
-import com.intellij.codeInsight.completion.CompletionContributor;
-import com.intellij.codeInsight.completion.CompletionParameters;
-import com.intellij.codeInsight.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * No completion runs inside a doc comment's injected code fences - they are
@@ -16,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeDocFenceCompletionBlocker extends CompletionContributor {
 
   @Override
-  public void fillCompletionVariants(@NotNull CompletionParameters parameters, @NotNull CompletionResultSet result) {
+  public void fillCompletionVariants(CompletionParameters parameters, CompletionResultSet result) {
     if (AnnotatorUtil.isInDocCodeFragment(parameters.getPosition())) {
       result.stopHere();
     }

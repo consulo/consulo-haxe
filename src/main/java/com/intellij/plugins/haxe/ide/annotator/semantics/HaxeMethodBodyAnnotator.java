@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
 import com.intellij.plugins.haxe.ide.annotator.HaxeSemanticAnnotatorConfig;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.model.HaxeGenericParamModel;
@@ -10,9 +10,8 @@ import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 @CustomLog
 public class HaxeMethodBodyAnnotator implements Annotator {
@@ -24,7 +23,7 @@ public class HaxeMethodBodyAnnotator implements Annotator {
    * @param holder  the container which receives annotations created by the plugin.
    */
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkip(element)) return;
 
     if (element instanceof HaxeMethod haxeMethod) {
@@ -41,7 +40,6 @@ public class HaxeMethodBodyAnnotator implements Annotator {
     HaxeTypeResolver.getPsiElementType(method.getBodyPsi(), holder, generateConstraintResolver(method));
   }
 
-  @NotNull
   private static HaxeGenericResolver generateConstraintResolver(HaxeMethodModel method) {
     HaxeGenericResolver resolver = new HaxeGenericResolver();
     for (HaxeGenericParamModel param : method.getGenericParams()) {

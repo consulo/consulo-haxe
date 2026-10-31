@@ -19,23 +19,22 @@
 package com.intellij.plugins.haxe.ide.completion.hxml;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.patterns.PatternCondition;
-import com.intellij.patterns.PsiElementPattern;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.document.Document;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.pattern.PatternCondition;
+import consulo.language.pattern.PsiElementPattern;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
 import com.intellij.plugins.haxe.hxml.psi.HXMLTypes;
 import com.intellij.plugins.haxe.ide.HXMLCompletionItem;
 import com.intellij.plugins.haxe.util.HaxeCompletionCache;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.util.ProcessingContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +42,7 @@ import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 
 /**
  * Created by as3boyan on 10.08.14.
@@ -58,12 +57,11 @@ public class HXMLCompilerArgumentsCompletionContributor extends CompletionContri
   public static final Pattern HAXE4_PATTERN = Pattern.compile("(-((?<short>([a-z_0-9]+)),\\s))?--(?<long>[a-z-_0-9]+)[\\s](?<param><[^>]+>)?\\s*(?<param2>\\[.*\\])?\\s+[\\t\\s]+(?<description>[^\\r\\n]+)", Pattern.CASE_INSENSITIVE);
 
   /** The arguments one compiler's {@code --help} lists, in their single-dash ({@code -cp}) and double-dash ({@code --macro}) forms. */
-  private record CompilerArguments(@NotNull List<HXMLCompletionItem> singleDash, @NotNull List<HXMLCompletionItem> doubleDash) {
+  private record CompilerArguments(List<HXMLCompletionItem> singleDash, List<HXMLCompletionItem> doubleDash) {
   }
 
   /** The arguments the compiler of the file's module lists; none until its help listing is read. */
-  @NotNull
-  private static CompilerArguments compilerArguments(@NotNull CompletionParameters parameters) {
+  private static CompilerArguments compilerArguments(CompletionParameters parameters) {
     VirtualFile file = parameters.getOriginalFile().getVirtualFile();
     Project project = parameters.getEditor().getProject();
     Module module = ModuleUtil.findModuleForFile(file, project);
@@ -158,7 +156,7 @@ public class HXMLCompilerArgumentsCompletionContributor extends CompletionContri
   public static PsiElementPattern.Capture<PsiElement> emptyLinePattern() {
     return psiElement().with(new PatternCondition<PsiElement>("emptyLine") {
       @Override
-      public boolean accepts(@NotNull PsiElement element, ProcessingContext context) {
+      public boolean accepts(PsiElement element, ProcessingContext context) {
         PsiDocumentManager docMgr = PsiDocumentManager.getInstance(element.getProject());
         Document document = docMgr.getDocument(element.getContainingFile().getOriginalFile());
 
@@ -179,7 +177,7 @@ public class HXMLCompilerArgumentsCompletionContributor extends CompletionContri
                     .and(emptyLinePattern()),
             new CompletionProvider<>() {
               @Override
-              protected void addCompletions(@NotNull CompletionParameters parameters, ProcessingContext context, @NotNull CompletionResultSet set) {
+              protected void addCompletions(CompletionParameters parameters, ProcessingContext context, CompletionResultSet set) {
                 CompilerArguments arguments = compilerArguments(parameters);
 
                 for (HXMLCompletionItem argument : arguments.doubleDash()) {
@@ -204,7 +202,7 @@ public class HXMLCompilerArgumentsCompletionContributor extends CompletionContri
     extend(CompletionType.BASIC, psiElement(HXMLTypes.KEY_TOKEN).withLanguage(HXMLLanguage.INSTANCE),
            new CompletionProvider<>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters, ProcessingContext context, @NotNull CompletionResultSet set)
+             protected void addCompletions(CompletionParameters parameters, ProcessingContext context, CompletionResultSet set)
              {
                CompilerArguments arguments = compilerArguments(parameters);
 

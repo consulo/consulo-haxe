@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.data;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.project.Project;
+import consulo.disposer.Disposable;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeLiveCaptures;
 import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeCallChartTab;
 import com.intellij.plugins.haxe.profiler.hxt.HxtSessionTranslator;
@@ -14,8 +14,7 @@ import com.intellij.profiler.api.BaseCallStackElement;
 import com.intellij.profiler.api.CallTreeBuildingData;
 import com.intellij.profiler.api.MultipleCallTreesProfilerData;
 import com.intellij.profiler.model.ThreadInfo;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 import java.io.BufferedInputStream;
@@ -58,13 +57,11 @@ public final class HaxeSamplingProfilerData extends HaxeChartedProfilerData {
   }
 
   /** The parsed capture; the gutter hints aggregate their line times from it. */
-  @NotNull
   public ProfilerSnapshot snapshot() {
     return snapshot;
   }
 
-  @NotNull
-  public static HaxeSamplingProfilerData from(@NotNull ProfilerSnapshot snapshot, @Nullable Path sourceFile) {
+  public static HaxeSamplingProfilerData from(ProfilerSnapshot snapshot, @Nullable Path sourceFile) {
     Map<Integer, ThreadInfo> threads = new HashMap<>();
     for (ProfilerThread thread : snapshot.threads()) {
       threads.put(thread.id(), new HaxeProfilerThreadInfo(thread.name(), String.valueOf(thread.id())));
@@ -101,7 +98,6 @@ public final class HaxeSamplingProfilerData extends HaxeChartedProfilerData {
     return Math.max(1_000_000L / Math.max(snapshot.samplesPerSecond(), 1), 1);
   }
 
-  @NotNull
   private static HaxeCallStackElement toElement(StackFrame frame, @Nullable Path sourceFile) {
     return new HaxeCallStackElement(frame.symbol(), frame.file(), frame.line(), sourceFile);
   }
@@ -127,8 +123,8 @@ public final class HaxeSamplingProfilerData extends HaxeChartedProfilerData {
   }
 
   @Override
-  protected @NotNull JComponent createCallChart(@NotNull Project project, HaxeLiveCaptures.@Nullable Entry live,
-                                                @NotNull Disposable parent) {
+  protected JComponent createCallChart(Project project, HaxeLiveCaptures.@Nullable Entry live,
+                                                Disposable parent) {
     return live != null
            ? HaxeCallChartTab.createLive(project, snapshot, sourceFile, live, parent)
            : HaxeCallChartTab.create(project, snapshot, sourceFile);
@@ -136,7 +132,7 @@ public final class HaxeSamplingProfilerData extends HaxeChartedProfilerData {
 
   /** Live captures only come from v1 (.hxtsession) receivers. */
   @Override
-  protected @NotNull HaxeChartedProfilerData reparse(@NotNull Path completedFile) throws IOException {
+  protected HaxeChartedProfilerData reparse(Path completedFile) throws IOException {
     try (InputStream in = new BufferedInputStream(Files.newInputStream(completedFile))) {
       return from(HxtSessionTranslator.translate(in), completedFile);
     }

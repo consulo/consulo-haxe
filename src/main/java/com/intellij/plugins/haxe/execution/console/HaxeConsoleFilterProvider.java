@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.execution.console;
 
-import com.intellij.execution.filters.ConsoleFilterProviderEx;
+import consulo.execution.ui.console.ConsoleFilterProviderEx;
 import com.intellij.execution.filters.Filter;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.config.HaxeProjectSettings;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,12 +17,12 @@ import java.util.List;
 public class HaxeConsoleFilterProvider implements ConsoleFilterProviderEx {
 
   @Override
-  public Filter @NotNull [] getDefaultFilters(@NotNull Project project) {
+  public Filter [] getDefaultFilters(Project project) {
     return getDefaultFilters(project, GlobalSearchScope.allScope(project));
   }
 
   @Override
-  public Filter @NotNull [] getDefaultFilters(@NotNull Project project, @NotNull GlobalSearchScope scope) {
+  public Filter [] getDefaultFilters(Project project, GlobalSearchScope scope) {
     List<Filter> filters = new ArrayList<>();
 
     if (HaxeProjectSettings.getInstance(project).getDetectCodeReferencesInConsole()) {

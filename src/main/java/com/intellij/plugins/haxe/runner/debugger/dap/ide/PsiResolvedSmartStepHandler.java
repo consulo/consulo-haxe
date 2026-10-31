@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.application.ReadAction;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeCallExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
@@ -10,14 +10,13 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerSupportUtils;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.xdebugger.XSourcePosition;
+import consulo.language.psi.PsiElement;
+import consulo.execution.debug.XSourcePosition;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Smart step into for DAP backends with IDE-resolved targets: on a line
@@ -52,7 +51,7 @@ class PsiResolvedSmartStepHandler extends DapSmartStepHandlerBase<PsiResolvedSma
   }
 
   @Override
-  public @NotNull List<Variant> computeSmartStepVariants(@NotNull XSourcePosition position) {
+  public List<Variant> computeSmartStepVariants(XSourcePosition position) {
     return ReadAction.nonBlocking(() -> resolveVariants(position)).executeSynchronously();
   }
 
@@ -95,7 +94,7 @@ class PsiResolvedSmartStepHandler extends DapSmartStepHandlerBase<PsiResolvedSma
   }
 
   @Override
-  public void startStepInto(@NotNull Variant variant) {
+  public void startStepInto(Variant variant) {
     process.stepIntoFunction(variant.className, variant.functionName, variant.occurrence);
   }
 

@@ -30,9 +30,8 @@ import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.model.HaxeAbstractClassModel;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -99,8 +98,7 @@ public class HaxeAbstractForwardUtil {
     return forwardingFields;
   }
 
-  @NotNull
-  private static Set<String> parseForwardingFieldsNames(@NotNull HaxeMetadataContent content) {
+  private static Set<String> parseForwardingFieldsNames(HaxeMetadataContent content) {
     Set<String> names = new HashSet<String>();
     List<HaxeExpression> expressions = HaxeMetadataUtils.getCompileTimeExpressions(content);
     for (HaxeExpression expression : expressions) {

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.project.Project;
+import consulo.application.progress.ProgressIndicator;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.hashlink.HaxeHlDumpParserProvider;
 import com.intellij.plugins.haxe.profiler.bridge.hxcpp.HaxeHxcppDumpParserProvider;
@@ -15,8 +15,7 @@ import com.intellij.profiler.api.ProfilerError;
 import com.intellij.profiler.api.ProfilerState;
 import com.intellij.profiler.api.ProfilerTargetProcess;
 import com.intellij.profiler.api.configurations.ProfilerConfigurationState;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.util.List;
@@ -49,13 +48,13 @@ final class HaxeIuProfilerProcess extends FileBasedProfilerProcess<HaxeIuProfile
     }
 
     @Override
-    public @NotNull String getFullName() {
+    public String getFullName() {
       return name;
     }
   }
 
-  HaxeIuProfilerProcess(@NotNull Project project, @NotNull String displayName,
-                        @NotNull File dumpFile, @NotNull String configurationTypeId) {
+  HaxeIuProfilerProcess(Project project, String displayName,
+                        File dumpFile, String configurationTypeId) {
     super(project, new Target(displayName), dumpFile);
     this.configurationTypeId = configurationTypeId;
     this.attachedTimestamp = System.currentTimeMillis();
@@ -71,12 +70,12 @@ final class HaxeIuProfilerProcess extends FileBasedProfilerProcess<HaxeIuProfile
     onTargetProcessTerminated();
   }
 
-  void captureFailed(@NotNull String reason) {
+  void captureFailed(String reason) {
     changeStateAndNotifyAsync(new ProfilerError(reason));
   }
 
   @Override
-  public @NotNull ProfilerConfigurationState getProfilerConfiguration() {
+  public ProfilerConfigurationState getProfilerConfiguration() {
     return HaxeProfilerConfigurations.stateFor(configurationTypeId);
   }
 
@@ -97,7 +96,7 @@ final class HaxeIuProfilerProcess extends FileBasedProfilerProcess<HaxeIuProfile
   }
 
   @Override
-  protected @NotNull ProfilerState readPreparedDump(@NotNull File dump, @NotNull ProgressIndicator indicator) {
+  protected ProfilerState readPreparedDump(File dump, ProgressIndicator indicator) {
     ProfilerDumpParserProvider provider = providerFor(dump);
     if (provider == null) {
       return new ProfilerError(HaxeProfilerBundle.message("haxe.profiler.parse.failed", dump.getName()));

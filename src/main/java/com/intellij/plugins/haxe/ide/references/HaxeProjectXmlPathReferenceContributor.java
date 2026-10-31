@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.patterns.ElementPattern;
+import consulo.language.pattern.ElementPattern;
 import com.intellij.patterns.XmlPatterns;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeProjectXmlFiles;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.PsiReferenceContributor;
-import com.intellij.psi.PsiReferenceProvider;
-import com.intellij.psi.PsiReferenceRegistrar;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.PsiReferenceContributor;
+import consulo.language.psi.PsiReferenceProvider;
+import consulo.language.psi.PsiReferenceRegistrar;
+import consulo.language.psi.util.PsiTreeUtil;
 import com.intellij.psi.xml.XmlAttribute;
 import com.intellij.psi.xml.XmlAttributeValue;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.util.ProcessingContext;
 
 
 /// Makes the path attributes of a Lime, OpenFL or NME project file, or of a
@@ -28,13 +27,13 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeProjectXmlPathReferenceContributor extends PsiReferenceContributor {
 
   @Override
-  public void registerReferenceProviders(@NotNull PsiReferenceRegistrar registrar) {
+  public void registerReferenceProviders(PsiReferenceRegistrar registrar) {
     ElementPattern<XmlAttributeValue> pathValues =
       XmlPatterns.xmlAttributeValue(ProjectXmlVocabulary.PATH_ATTRIBUTE, ProjectXmlVocabulary.NAME_ATTRIBUTE);
     registrar.registerReferenceProvider(pathValues, new PathReferenceProvider());
   }
 
-  private static boolean isPathAttribute(@NotNull XmlAttributeValue value) {
+  private static boolean isPathAttribute(XmlAttributeValue value) {
     XmlAttribute attribute = PsiTreeUtil.getParentOfType(value, XmlAttribute.class);
     return attribute != null && ProjectXmlVocabulary.isPathAttribute(attribute);
   }
@@ -42,7 +41,7 @@ public class HaxeProjectXmlPathReferenceContributor extends PsiReferenceContribu
   private static final class PathReferenceProvider extends PsiReferenceProvider {
 
     @Override
-    public PsiReference @NotNull [] getReferencesByElement(@NotNull PsiElement element, @NotNull ProcessingContext context) {
+    public PsiReference [] getReferencesByElement(PsiElement element, ProcessingContext context) {
       XmlAttributeValue value = (XmlAttributeValue)element;
       if (!isPathAttribute(value) || !HaxeProjectXmlFiles.isProjectOrLibraryIncludeXml(value.getContainingFile())) return PsiReference.EMPTY_ARRAY;
       String path = value.getValue().trim();

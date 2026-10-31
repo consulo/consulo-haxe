@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
 import com.intellij.plugins.haxe.v2.buildtools.*;
@@ -15,8 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The compile behind a selection run (gutter marker or context menu: one or
@@ -37,12 +36,11 @@ import org.jetbrains.annotations.Nullable;
 final class HaxeTestSingleRuns {
 
   /** The selection a run narrows to: one or more suite classes, or one test method of a single suite. */
-  record SingleRun(@NotNull List<String> testClasses, @Nullable String testMethod) {
+  record SingleRun(List<String> testClasses, @Nullable String testMethod) {
     boolean singleTest() {
       return testMethod != null;
     }
 
-    @NotNull
     String firstClass() {
       return testClasses.getFirst();
     }
@@ -65,11 +63,11 @@ final class HaxeTestSingleRuns {
    * resolved. Call in a read action.
    */
   @Nullable
-  static HaxeCompileCommands.Resolved resolveCompile(@NotNull Project project,
-                                                     @NotNull VirtualFile buildFile,
-                                                     @NotNull HaxeTestFramework framework,
-                                                     @NotNull String extraArguments,
-                                                     @NotNull SingleRun singleRun) {
+  static HaxeCompileCommands.Resolved resolveCompile(Project project,
+                                                     VirtualFile buildFile,
+                                                     HaxeTestFramework framework,
+                                                     String extraArguments,
+                                                     SingleRun singleRun) {
     String buildAction = HaxeBuildSystem.of(HaxeBuildFileType.HXML).defaultBuildActionName();
     HaxeCompileCommands.Resolved resolved = HaxeCompileCommands.resolveAction(project, buildFile.getPath(), buildAction, extraArguments);
     if (resolved == null) return null;
@@ -95,10 +93,10 @@ final class HaxeTestSingleRuns {
    * sections (the compile IS the run) or when generation state is missing.
    */
   @Nullable
-  static Path artifact(@NotNull VirtualFile buildFile,
-                       @NotNull HaxeTestFramework framework,
-                       @NotNull SingleRun singleRun,
-                       @NotNull HaxeTarget target) {
+  static Path artifact(VirtualFile buildFile,
+                       HaxeTestFramework framework,
+                       SingleRun singleRun,
+                       HaxeTarget target) {
     Path generated = generatedDirectory(buildFile.getPath(), framework, singleRun);
     return generated == null ? null : outputFor(generated, target);
   }
@@ -106,8 +104,7 @@ final class HaxeTestSingleRuns {
   // Strips the section's entry point (--main/-x) and redirects its target
   // flag's output into the generated directory; everything else (classpaths,
   // defines, libs) passes through untouched.
-  @NotNull
-  private static List<String> swapEntryPoint(@NotNull List<String> sectionArguments, @NotNull Path generated) {
+  private static List<String> swapEntryPoint(List<String> sectionArguments, Path generated) {
     List<String> swapped = new ArrayList<>(sectionArguments.size());
     for (int i = 0; i < sectionArguments.size(); i++) {
       String argument = sectionArguments.get(i);
@@ -136,8 +133,7 @@ final class HaxeTestSingleRuns {
   }
 
   /** The redirected output path per target kind (directory-producing targets get a subdirectory). */
-  @NotNull
-  private static Path outputFor(@NotNull Path generated, @NotNull HaxeTarget target) {
+  private static Path outputFor(Path generated, HaxeTarget target) {
     Path out = generated.resolve("out");
     return switch (target) {
       case HL -> out.resolve("single.hl");
@@ -163,9 +159,9 @@ final class HaxeTestSingleRuns {
    * the write fails.
    */
   @Nullable
-  static Path generatedDirectory(@NotNull String buildFilePath,
-                                 @NotNull HaxeTestFramework framework,
-                                 @NotNull SingleRun singleRun) {
+  static Path generatedDirectory(String buildFilePath,
+                                 HaxeTestFramework framework,
+                                 SingleRun singleRun) {
     String templateName = framework.singleRunTemplate(singleRun.singleTest());
     if (templateName == null) return null;
     String source = substitutedTemplate(framework, templateName, singleRun);
@@ -190,9 +186,9 @@ final class HaxeTestSingleRuns {
   }
 
   @Nullable
-  private static String substitutedTemplate(@NotNull HaxeTestFramework framework,
-                                            @NotNull String templateName,
-                                            @NotNull SingleRun singleRun) {
+  private static String substitutedTemplate(HaxeTestFramework framework,
+                                            String templateName,
+                                            SingleRun singleRun) {
     String resource = templateResource(framework, templateName);
     try (InputStream stream = HaxeTestSingleRuns.class.getResourceAsStream(resource)) {
       if (stream == null) {
@@ -219,21 +215,19 @@ final class HaxeTestSingleRuns {
   }
 
   /** Every selected suite spelled through {@code form} ({@code %s} = the class), joined by {@code separator}. */
-  @NotNull
-  private static String joinSuites(@NotNull SingleRun singleRun, @NotNull String form, @NotNull String separator) {
+  private static String joinSuites(SingleRun singleRun, String form, String separator) {
     return singleRun.testClasses().stream()
       .map(form::formatted)
       .collect(Collectors.joining(separator));
   }
 
   /** Whether the framework ships a template for this selection shape (a single test needs its own). */
-  static boolean templateAvailable(@NotNull HaxeTestFramework framework, @NotNull SingleRun singleRun) {
+  static boolean templateAvailable(HaxeTestFramework framework, SingleRun singleRun) {
     String templateName = framework.singleRunTemplate(singleRun.singleTest());
     return templateName != null && HaxeTestSingleRuns.class.getResource(templateResource(framework, templateName)) != null;
   }
 
-  @NotNull
-  private static String templateResource(@NotNull HaxeTestFramework framework, @NotNull String templateName) {
+  private static String templateResource(HaxeTestFramework framework, String templateName) {
     return "/testFrameworks/" + framework.libraryName() + "/" + templateName;
   }
 

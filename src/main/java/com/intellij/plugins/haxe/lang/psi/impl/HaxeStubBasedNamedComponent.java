@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.find.findUsages.PsiElement2UsageTargetAdapter;
-import com.intellij.lang.ASTNode;
-import com.intellij.navigation.ItemPresentation;
-import com.intellij.openapi.util.Pair;
+import consulo.ide.impl.find.PsiElement2UsageTargetAdapter;
+import consulo.language.ast.ASTNode;
+import consulo.navigation.ItemPresentation;
+import consulo.util.lang.Pair;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -19,20 +19,18 @@ import com.intellij.plugins.haxe.util.HaxeDebugUtil;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiNamedElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.impl.source.SourceTreeToPsiMap;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiNamedElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.impl.psi.SourceTreeToPsiMap;
 import com.intellij.psi.impl.source.tree.ChildRole;
-import com.intellij.psi.impl.source.tree.LeafPsiElement;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.impl.psi.LeafPsiElement;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Set;
@@ -45,11 +43,11 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
 
   private HaxeComponentType componentType = null;
 
-  public HaxeStubBasedNamedComponent(@NotNull ASTNode node) {
+  public HaxeStubBasedNamedComponent(ASTNode node) {
     super(node);
   }
 
-  public HaxeStubBasedNamedComponent(@NotNull T stub, @NotNull IElementType nodeType) {
+  public HaxeStubBasedNamedComponent(T stub, IElementType nodeType) {
     super(stub, nodeType);
   }
 
@@ -70,7 +68,6 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
 
   @Override
   @Nullable
-  @NonNls
   public String getName() {
     // Try to get name from stub first — avoids PSI tree traversal
     T stub = getGreenStub();
@@ -91,7 +88,7 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
   }
 
   @Override
-  public PsiElement setName(@NonNls @NotNull String name) throws IncorrectOperationException {
+  public PsiElement setName(String name) throws IncorrectOperationException {
     final HaxeComponentName componentName = getComponentName();
     if (componentName != null) {
       componentName.setName(name);
@@ -104,7 +101,6 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
    * the component while rename works on the name element, and in-place
    * rename needs both to report the same scope.
    */
-  @NotNull
   @Override
   public SearchScope getUseScope() {
     final HaxeComponentName componentName = getComponentName();
@@ -118,7 +114,6 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
   }
 
   @Override
-  @NotNull
   public ItemPresentation getPresentation() {
     return new ItemPresentation() {
       @Override

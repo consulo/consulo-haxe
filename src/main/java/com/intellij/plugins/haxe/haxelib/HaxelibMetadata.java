@@ -16,13 +16,12 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import com.google.gson.*;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
 
 import com.intellij.plugins.haxe.util.HaxeFileUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -95,12 +94,12 @@ public class HaxelibMetadata {
   }
 
   /** Parses in-memory content — fetched haxelib.json or test json. */
-  public HaxelibMetadata(@NotNull String json) {
+  public HaxelibMetadata(String json) {
     root = parse(json);
     path = "";
   }
 
-  private HaxelibMetadata(@NotNull VirtualFile jsonFile) {
+  private HaxelibMetadata(VirtualFile jsonFile) {
     try {
       root = parse(new String(jsonFile.contentsToByteArray()));
     } catch (IOException e) {
@@ -109,8 +108,7 @@ public class HaxelibMetadata {
     path = jsonFile.getParent().getPath();
   }
 
-  @NotNull
-  public static HaxelibMetadata load(@NotNull VirtualFile libRoot) {
+  public static HaxelibMetadata load(VirtualFile libRoot) {
     String mdfile = HaxeFileUtil.joinPath(libRoot.getUrl(), "haxelib.json");
     VirtualFile metadatafile = VirtualFileManager.getInstance().findFileByUrl(mdfile);
     if (null == metadatafile || !metadatafile.exists()) {

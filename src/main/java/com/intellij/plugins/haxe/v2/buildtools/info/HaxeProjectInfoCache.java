@@ -1,13 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools.info;
 
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
+import consulo.process.local.ProcessOutput;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Set;
@@ -39,7 +37,7 @@ final class HaxeProjectInfoCache<V> {
   /** The callback of a caller that only follows the event; one shared instance, so a key registers it once. */
   static final Runnable NO_CALLBACK = () -> { };
 
-  record Key(@NotNull String filePath, @NotNull String targetFlag, @NotNull String haxelibPath) {
+  record Key(String filePath, String targetFlag, String haxelibPath) {
   }
 
   /** One evaluation's result; {@code settled} = final for the file revision, never re-attempted. */
@@ -61,7 +59,7 @@ final class HaxeProjectInfoCache<V> {
   private final Map<Key, Set<Runnable>> pendingCallbacks = new ConcurrentHashMap<>();
   private final ExecutorService executor;
 
-  HaxeProjectInfoCache(@NotNull Project project, @NotNull String executorName, @Nullable Consumer<V> onEvict) {
+  HaxeProjectInfoCache(Project project, String executorName, @Nullable Consumer<V> onEvict) {
     this.project = project;
     this.onEvict = onEvict != null ? onEvict : ignored -> { };
     this.executor = AppExecutorUtil.createBoundedApplicationPoolExecutor(executorName, 1);
@@ -74,10 +72,10 @@ final class HaxeProjectInfoCache<V> {
    * callbacks are kept by identity.
    */
   @Nullable
-  V getCachedOrSchedule(@NotNull Key key,
+  V getCachedOrSchedule(Key key,
                         long stamp,
-                        @NotNull Supplier<Outcome<V>> evaluation,
-                        @NotNull Runnable onUpdated) {
+                        Supplier<Outcome<V>> evaluation,
+                        Runnable onUpdated) {
 
     CacheValue<V> cached = cache.get(key);
     boolean fresh = cached != null && cached.modificationStamp() == stamp;
@@ -92,7 +90,7 @@ final class HaxeProjectInfoCache<V> {
   }
 
   /** Drops every cached evaluation of one build file (all targets/toolchains), forcing a re-run on the next ask. */
-  void invalidate(@NotNull String filePath) {
+  void invalidate(String filePath) {
     cache.entrySet().removeIf(entry -> {
       boolean matches = entry.getKey().filePath().equals(filePath);
       if (matches) {
@@ -113,16 +111,15 @@ final class HaxeProjectInfoCache<V> {
   }
 
   /** Blocks until the evaluations queued so far have run; the executor runs them one at a time, in order. */
-  @TestOnly
   void awaitQueuedEvaluations(long timeoutMillis) throws Exception {
     executor.submit(() -> { }).get(timeoutMillis, TimeUnit.MILLISECONDS);
   }
 
-  private void schedule(@NotNull Key key,
+  private void schedule(Key key,
                         long stamp,
                         int previousAttempts,
-                        @NotNull Supplier<Outcome<V>> evaluation,
-                        @NotNull Runnable onUpdated) {
+                        Supplier<Outcome<V>> evaluation,
+                        Runnable onUpdated) {
     pendingCallbacks.computeIfAbsent(key, ignored -> new CopyOnWriteArraySet<>()).add(onUpdated);
     if (!inFlight.add(key)) {
       // an evaluation is already running; it fires the callback registered above
@@ -159,8 +156,7 @@ final class HaxeProjectInfoCache<V> {
   }
 
   /** The first stderr line of a failed tool run, or its exit code - log material. */
-  @NotNull
-  static String firstErrorLine(@NotNull ProcessOutput output) {
+  static String firstErrorLine(ProcessOutput output) {
     return output.getStderr().lines().findFirst().orElse("exit code " + output.getExitCode());
   }
 }

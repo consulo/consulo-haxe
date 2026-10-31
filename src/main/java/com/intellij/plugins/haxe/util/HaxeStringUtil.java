@@ -18,9 +18,8 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.Pair;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.lang.Pair;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -34,7 +33,7 @@ public class HaxeStringUtil {
   public static final String ELLIPSES = "...";
 
   /**
-   * @see com.intellij.openapi.util.text.StringUtil#getWordsWithOffset
+   * @see consulo.util.lang.StringUtil#getWordsWithOffset
    */
   public static List<Pair<String, Integer>> getWordsWithOffset(String s) {
     List<Pair<String, Integer>> res = new ArrayList<Pair<String, Integer>>();
@@ -97,7 +96,6 @@ public class HaxeStringUtil {
    * @param c Character to split on.
    * @return A List containing the constituent strings.
    */
-  @NotNull
   public static List<String> split(String s, char c) {
     ArrayList<String> list = new ArrayList<>();
 

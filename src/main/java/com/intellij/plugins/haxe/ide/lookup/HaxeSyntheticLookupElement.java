@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.completion.InsertionContext;
+import consulo.language.editor.completion.lookup.InsertionContext;
 import com.intellij.codeInsight.completion.JavaCompletionUtil;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
 import com.intellij.plugins.haxe.lang.psi.fakes.HaxeFakePsiElement;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
@@ -37,7 +36,6 @@ public class HaxeSyntheticLookupElement extends LookupElement  implements HaxeLo
   }
 
 
-  @NotNull
   @Override
   public String getLookupString() {
     return presentableText;
@@ -57,14 +55,13 @@ public class HaxeSyntheticLookupElement extends LookupElement  implements HaxeLo
 
 
   @Override
-  public void handleInsert(@NotNull InsertionContext context) {
+  public void handleInsert(InsertionContext context) {
       if(insertParentheses) {
         JavaCompletionUtil.insertParentheses(context, this, false, true);
       }
   }
 
 
-  @NotNull
   @Override
   public Object getObject() {
     return psiElement;

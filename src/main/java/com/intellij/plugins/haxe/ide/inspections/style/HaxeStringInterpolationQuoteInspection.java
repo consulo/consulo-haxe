@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.style;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.model.fixer.HaxeSurroundFixer;
@@ -15,12 +14,12 @@ import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 public class HaxeStringInterpolationQuoteInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeStringLiteralExpression.class, HaxeStringInterpolationQuoteInspection::check);
   }
 
 
-  public static void check(@NotNull HaxeStringLiteralExpression psi, @NotNull HaxeProblemReporter reporter) {
+  public static void check(HaxeStringLiteralExpression psi, HaxeProblemReporter reporter) {
     if (isSingleQuotesRequired(psi)) {
       reporter.problem(HighlightSeverity.WARNING,
                        HaxeBundle.message(

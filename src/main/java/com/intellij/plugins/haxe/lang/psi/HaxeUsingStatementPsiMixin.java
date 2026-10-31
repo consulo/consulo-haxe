@@ -16,9 +16,7 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.plugins.haxe.model.HaxeUsingModel;
-import org.jetbrains.annotations.NotNull;
 
 public interface HaxeUsingStatementPsiMixin extends HaxeStatementPsiMixin {
-  @NotNull
   HaxeUsingModel getModel();
 }

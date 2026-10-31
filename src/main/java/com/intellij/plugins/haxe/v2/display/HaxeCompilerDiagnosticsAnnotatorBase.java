@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.ExternalAnnotator;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.ExternalAnnotator;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.display.protocol.Diagnostic;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiFile;
 import lombok.CustomLog;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Base class of the compiler-diagnostics external annotators. An annotator
@@ -27,18 +26,18 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
   extends ExternalAnnotator<HaxeDiagnosticsFetcher.Request, List<Diagnostic>> {
 
   /** Whether this annotator's own toggle is on; it counts only under the master switch. */
-  protected abstract boolean isFeatureEnabled(@NotNull HaxeCompilerSettings settings);
+  protected abstract boolean isFeatureEnabled(HaxeCompilerSettings settings);
 
   /** Whether this annotator renders the diagnostic in {@code file}. */
-  protected abstract boolean handles(@NotNull PsiFile file, @NotNull Diagnostic diagnostic);
+  protected abstract boolean handles(PsiFile file, Diagnostic diagnostic);
 
   /** Creates the annotation for a handled diagnostic at its document range. */
-  protected abstract void annotate(@NotNull AnnotationHolder holder, @NotNull PsiFile file, @NotNull Document document,
-                                   @NotNull Diagnostic diagnostic, @NotNull TextRange range);
+  protected abstract void annotate(AnnotationHolder holder, PsiFile file, Document document,
+                                   Diagnostic diagnostic, TextRange range);
 
   @Override
   @Nullable
-  public final HaxeDiagnosticsFetcher.Request collectInformation(@NotNull PsiFile file, @NotNull Editor editor, boolean hasErrors) {
+  public final HaxeDiagnosticsFetcher.Request collectInformation(PsiFile file, Editor editor, boolean hasErrors) {
     boolean enabled = isEnabled(file);
     if (log.isDebugEnabled()) {
       log.debug(getClass().getSimpleName() + " pass for " + file.getName() + ": enabled=" + enabled);
@@ -49,7 +48,7 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
   /** Batch (Inspect Code) entry, reached through the paired inspection. */
   @Override
   @Nullable
-  public final HaxeDiagnosticsFetcher.Request collectInformation(@NotNull PsiFile file) {
+  public final HaxeDiagnosticsFetcher.Request collectInformation(PsiFile file) {
     return isEnabled(file) ? HaxeDiagnosticsFetcher.collect(file) : null;
   }
 
@@ -60,7 +59,7 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
   }
 
   @Override
-  public final void apply(@NotNull PsiFile file, @Nullable List<Diagnostic> diagnostics, @NotNull AnnotationHolder holder) {
+  public final void apply(PsiFile file, @Nullable List<Diagnostic> diagnostics, AnnotationHolder holder) {
     if (diagnostics == null) return;
     Document document = file.getViewProvider().getDocument();
     if (document == null) return;
@@ -78,7 +77,7 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
     }
   }
 
-  private boolean isEnabled(@NotNull PsiFile file) {
+  private boolean isEnabled(PsiFile file) {
     HaxeCompilerSettings settings = HaxeCompilerSettings.getInstance(file.getProject());
     return settings.isCompilerDiagnosticsEnabled() && isFeatureEnabled(settings);
   }

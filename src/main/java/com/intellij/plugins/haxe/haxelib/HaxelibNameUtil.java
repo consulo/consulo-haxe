@@ -18,9 +18,8 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.util.text.StringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.lang.StringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -74,7 +73,7 @@ public final class HaxelibNameUtil {
    * @return the class name, or an empty string, if not found.
    */
   @Nullable
-  public static String parseHaxelibNameFromPath(@NotNull String classpathUrl) {
+  public static String parseHaxelibNameFromPath(String classpathUrl) {
 
     // TODO: Jettison this or fix it for the case where the path has extra directories attached to the end.
 

@@ -1,20 +1,18 @@
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.daemon.DaemonBundle;
-import com.intellij.codeInsight.daemon.LineMarkerInfo;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.editor.markup.GutterIconRenderer;
+import consulo.language.editor.DaemonBundle;
+import consulo.language.editor.gutter.LineMarkerInfo;
+import consulo.application.AllIcons;
+import consulo.codeEditor.markup.GutterIconRenderer;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ContainerUtil;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.List;
@@ -65,12 +63,12 @@ public class HaxeLineMarkerUtil {
             HaxeLineMarkerMemberNavigator haxeLineMarkerMemberNavigator = new HaxeLineMarkerMemberNavigator(HaxeComponentType.METHOD, methodName, true, false, !overrides && !fromAbstract) {
 
                 @Override
-                protected @NotNull String getTabTitle() {
+                protected String getTabTitle() {
                     return DaemonBundle.message("navigation.findUsages.title.super.method", componentName);
                 }
 
                 @Override
-                protected @Nls @NotNull String getPopupTitle(int itemCount) {
+                protected String getPopupTitle(int itemCount) {
                     return DaemonBundle.message("navigation.title.super.method", componentName);
                 }
             };
@@ -88,7 +86,7 @@ public class HaxeLineMarkerUtil {
         return null;
     }
 
-    private static @NotNull String overrideTooltipProvider(PsiElement psiElement, String componentName, boolean overrides) {
+    private static String overrideTooltipProvider(PsiElement psiElement, String componentName, boolean overrides) {
         final HaxeClass superHaxeClass = PsiTreeUtil.getStubOrPsiParentOfType(psiElement, HaxeClass.class);
         if (superHaxeClass == null) return "null";
         if (overrides) {
@@ -125,12 +123,12 @@ public class HaxeLineMarkerUtil {
             HaxeLineMarkerMemberNavigator haxeLineMarkerMemberNavigator = new HaxeLineMarkerMemberNavigator(HaxeComponentType.METHOD, methodName, false, true, isInterface) {
 
                 @Override
-                protected @NotNull String getTabTitle() {
+                protected String getTabTitle() {
                     return HaxeBundle.message("haxe.line.marker.implementations.of", componentName);
                 }
 
                 @Override
-                protected @Nls @NotNull String getPopupTitle(int itemCount) {
+                protected String getPopupTitle(int itemCount) {
                     return isInterface ?
                             DaemonBundle.message("navigation.title.implementation.method", componentName, componentCount) :
                             DaemonBundle.message("navigation.title.overrider.method", componentName, componentCount);
@@ -169,12 +167,12 @@ public class HaxeLineMarkerUtil {
         HaxeLineMarkerTypeNavigator lineMarkerTypeNavigator = new HaxeLineMarkerTypeNavigator(HaxeComponentType.CLASS, declarationName, true, false, false) {
 
             @Override
-            protected @NotNull String getTabTitle() {
+            protected String getTabTitle() {
                 return HaxeBundle.message("haxe.line.marker.subclasses.of", componentName);
             }
 
             @Override
-            protected @Nls @NotNull String getPopupTitle(int itemCount) {
+            protected String getPopupTitle(int itemCount) {
                 return DaemonBundle.message("navigation.title.subclass", componentName, itemCount, "");
             }
         };
@@ -210,12 +208,12 @@ public class HaxeLineMarkerUtil {
         HaxeLineMarkerTypeNavigator lineMarkerTypeNavigator = new HaxeLineMarkerTypeNavigator(HaxeComponentType.CLASS, declarationName, searchSuper, !searchSuper, true) {
 
             @Override
-            protected @NotNull String getTabTitle() {
+            protected String getTabTitle() {
                 return HaxeBundle.message("haxe.line.marker.subclasses.of", componentName);
             }
 
             @Override
-            protected @Nls @NotNull String getPopupTitle(int itemCount) {
+            protected String getPopupTitle(int itemCount) {
                 return DaemonBundle.message("navigation.title.subclass", componentName, itemCount, "");
             }
         };
@@ -229,7 +227,7 @@ public class HaxeLineMarkerUtil {
     }
 
 
-    public static boolean componentNameMatches(@NotNull HaxeNamedComponent haxeNamedComponent, @NotNull String componentName) {
+    public static boolean componentNameMatches(HaxeNamedComponent haxeNamedComponent, String componentName) {
         HaxeComponentName psi = haxeNamedComponent.getComponentName();
         return psi != null && psi.textMatches(componentName);
     }

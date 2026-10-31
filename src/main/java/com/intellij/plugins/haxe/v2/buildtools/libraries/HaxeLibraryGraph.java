@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -26,7 +25,7 @@ import java.util.Map;
 public final class HaxeLibraryGraph {
 
   /** A dependency a haxelib.json declares: the name and the version it requires, null when any version does. */
-  public record Requirement(@NotNull String name, @Nullable String version) {
+  public record Requirement(String name, @Nullable String version) {
   }
 
   /**
@@ -35,10 +34,10 @@ public final class HaxeLibraryGraph {
    * requires, the defines its extraParams.hxml sets, and the folder that
    * haxelib.json sits in (null when none was found).
    */
-  public record Library(@NotNull String name,
+  public record Library(String name,
                         @Nullable String version,
-                        @NotNull List<Requirement> requires,
-                        @NotNull List<HaxeDefine> extraDefines,
+                        List<Requirement> requires,
+                        List<HaxeDefine> extraDefines,
                         @Nullable String root) {
   }
 
@@ -48,8 +47,7 @@ public final class HaxeLibraryGraph {
   private volatile Map<String, Map<String, List<String>>> closures = Map.of();
   private volatile boolean synced;
 
-  @NotNull
-  public static HaxeLibraryGraph getInstance(@NotNull Project project) {
+  public static HaxeLibraryGraph getInstance(Project project) {
     return project.getService(HaxeLibraryGraph.class);
   }
 
@@ -60,7 +58,7 @@ public final class HaxeLibraryGraph {
 
   /** The resolved library of the name, whatever its case; null when no sync resolved it. */
   @Nullable
-  public Library library(@NotNull String name) {
+  public Library library(String name) {
     return libraries.get(HaxeLibDependency.key(name));
   }
 
@@ -69,14 +67,13 @@ public final class HaxeLibraryGraph {
    * first, in {@code haxelib path} order; empty before a sync or for a
    * library the container does not declare.
    */
-  @NotNull
-  public List<String> closureOf(@NotNull String containerId, @NotNull String declaredLibrary) {
+  public List<String> closureOf(String containerId, String declaredLibrary) {
     Map<String, List<String>> byDeclared = closures.getOrDefault(containerId, Map.of());
     return byDeclared.getOrDefault(HaxeLibDependency.key(declaredLibrary), List.of());
   }
 
   /** Replaces the whole picture with a sync's result; keys may come in any case. */
-  public void replaceAll(@NotNull Map<String, Library> byName, @NotNull Map<String, Map<String, List<String>>> closuresByContainer) {
+  public void replaceAll(Map<String, Library> byName, Map<String, Map<String, List<String>>> closuresByContainer) {
     Map<String, Library> normalizedLibraries = new HashMap<>();
     byName.forEach((name, library) -> normalizedLibraries.put(HaxeLibDependency.key(name), library));
     Map<String, Map<String, List<String>>> normalizedClosures = new HashMap<>();

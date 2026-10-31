@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.openapi.fileChooser.FileChooserDescriptor;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
+import consulo.fileChooser.FileChooserDescriptor;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions.Debugger;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider.Task;
-import com.intellij.ui.DocumentAdapter;
-import com.intellij.ui.components.JBCheckBox;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBTextField;
+import consulo.ui.ex.awt.event.DocumentAdapter;
+import consulo.ui.ex.awt.JBCheckBox;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBTextField;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import com.intellij.util.ui.UIUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.UIUtil;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -44,7 +43,7 @@ final class HaxeActionBeforeRunDialog extends DialogWrapper {
   private JBLabel injectDebugPreview;
   private JBLabel derivedNote;
 
-  HaxeActionBeforeRunDialog(@NotNull Project project, @NotNull Task task, @NotNull Debugger debugger, boolean derived) {
+  HaxeActionBeforeRunDialog(Project project, Task task, Debugger debugger, boolean derived) {
     super(project);
     this.project = project;
     this.task = task;
@@ -57,7 +56,7 @@ final class HaxeActionBeforeRunDialog extends DialogWrapper {
     fileField.addBrowseFolderListener(project, descriptor);
     fileField.getTextField().getDocument().addDocumentListener(new DocumentAdapter() {
       @Override
-      protected void textChanged(@NotNull DocumentEvent e) {
+      protected void textChanged(DocumentEvent e) {
         refillActionCombo(null);
         refreshDebugPreview();
       }
@@ -112,7 +111,7 @@ final class HaxeActionBeforeRunDialog extends DialogWrapper {
 
   /** The file's debug additions (from its type, selected target and the debugger), or null without a file. */
   @Nullable
-  private List<String> debugAdditionsFor(@NotNull String path) {
+  private List<String> debugAdditionsFor(String path) {
     if (path.isEmpty()) return null;
     return HaxeActionBeforeRunTaskProvider.debugAdditions(project, path, debugger);
   }

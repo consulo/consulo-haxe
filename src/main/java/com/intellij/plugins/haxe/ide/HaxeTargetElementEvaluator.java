@@ -18,16 +18,15 @@ package com.intellij.plugins.haxe.ide;
 
 import com.intellij.codeInsight.TargetElementEvaluatorEx2;
 import com.intellij.codeInsight.TargetElementUtil;
-import com.intellij.openapi.editor.Editor;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedPreviewTarget;
-import com.intellij.pom.PomTargetPsiElement;
+import consulo.language.pom.PomTargetPsiElement;
 import com.intellij.psi.*;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeTargetElementEvaluator extends TargetElementEvaluatorEx2 {
   @Nullable
@@ -57,7 +56,7 @@ public class HaxeTargetElementEvaluator extends TargetElementEvaluatorEx2 {
 
   @Nullable
   @Override
-  public PsiElement getElementByReference(@NotNull PsiReference ref, int flags) {
+  public PsiElement getElementByReference(PsiReference ref, int flags) {
     return ref.resolve();
   }
 
@@ -69,7 +68,7 @@ public class HaxeTargetElementEvaluator extends TargetElementEvaluatorEx2 {
    */
   @Nullable
   @Override
-  public PsiElement getGotoDeclarationTarget(@NotNull PsiElement element, @Nullable PsiElement navElement) {
+  public PsiElement getGotoDeclarationTarget(PsiElement element, @Nullable PsiElement navElement) {
     boolean previewWrapper = element instanceof PomTargetPsiElement wrapper && wrapper.getTarget() instanceof HaxeGeneratedPreviewTarget;
     return previewWrapper ? element : super.getGotoDeclarationTarget(element, navElement);
   }

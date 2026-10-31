@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.config.sdk;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.WriteAction;
-import com.intellij.openapi.project.Project;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.WriteAction;
+import consulo.project.Project;
 import com.intellij.openapi.projectRoots.ProjectJdkTable;
-import com.intellij.openapi.projectRoots.Sdk;
+import consulo.content.bundle.Sdk;
 import com.intellij.openapi.startup.ProjectActivity;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.util.collection.ContainerUtil;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -25,7 +24,7 @@ public class HaxeSdkFormatUpgrade implements ProjectActivity {
 
   @Nullable
   @Override
-  public Object execute(@NotNull Project project, @NotNull Continuation<? super Unit> continuation) {
+  public Object execute(Project project, Continuation<? super Unit> continuation) {
     if (!HaxeReadActions.compute(HaxeSdkFormatUpgrade::sdksInOldFormat).isEmpty()) {
       ApplicationManager.getApplication().invokeLater(HaxeSdkFormatUpgrade::rewriteSdksInOldFormat, ModalityState.nonModal());
     }

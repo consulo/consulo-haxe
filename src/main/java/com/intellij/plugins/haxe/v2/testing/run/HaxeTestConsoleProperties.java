@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.Executor;
-import com.intellij.execution.testframework.TestConsoleProperties;
-import com.intellij.execution.testframework.sm.SMCustomMessagesParsing;
-import com.intellij.execution.testframework.sm.runner.OutputToGeneralTestEventsConverter;
-import com.intellij.execution.testframework.sm.runner.SMTRunnerConsoleProperties;
-import com.intellij.execution.testframework.sm.runner.SMTestLocator;
-import org.jetbrains.annotations.NotNull;
+import consulo.execution.executor.Executor;
+import consulo.execution.test.TestConsoleProperties;
+import consulo.execution.test.sm.SMCustomMessagesParsing;
+import consulo.execution.test.sm.runner.OutputToGeneralTestEventsConverter;
+import consulo.execution.test.sm.runner.SMTRunnerConsoleProperties;
+import consulo.execution.test.sm.runner.SMTestLocator;
 
 /**
  * Console properties for Haxe unit-test runs: the {@link HaxeTestLocator} for
@@ -16,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class HaxeTestConsoleProperties extends SMTRunnerConsoleProperties implements SMCustomMessagesParsing {
 
-  public HaxeTestConsoleProperties(@NotNull HaxeTestRunConfiguration configuration, @NotNull Executor executor) {
+  public HaxeTestConsoleProperties(HaxeTestRunConfiguration configuration, Executor executor) {
     super(configuration, HaxeTestRunConfiguration.TEST_FRAMEWORK_NAME, executor);
   }
 
@@ -26,8 +25,8 @@ public final class HaxeTestConsoleProperties extends SMTRunnerConsoleProperties 
   }
 
   @Override
-  public OutputToGeneralTestEventsConverter createTestEventsConverter(@NotNull String testFrameworkName,
-                                                                      @NotNull TestConsoleProperties consoleProperties) {
+  public OutputToGeneralTestEventsConverter createTestEventsConverter(String testFrameworkName,
+                                                                      TestConsoleProperties consoleProperties) {
     return new HaxeTestEventsConverter(testFrameworkName, consoleProperties);
   }
 }

@@ -1,19 +1,19 @@
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lexer.FlexLexer;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.lexer.FlexLexer;
+import consulo.language.ast.IElementType;
 import java.util.*;
 import java.lang.reflect.Field;
 import org.jetbrains.annotations.NotNull;
 import com.intellij.plugins.haxe.lang.lexer.HaxeConditionalCompilationLexerSupport;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.diagnostic.Logger;
+import consulo.project.Project;
+import consulo.logging.Logger;
 import com.intellij.openapi.diagnostic.LogLevel;
 
 %%
 %{
-    static final Logger log = com.intellij.openapi.diagnostic.Logger.getInstance(_HaxeLexer.class);
+    static final Logger log = consulo.logging.Logger.getInstance(_HaxeLexer.class);
          static {      // Take this out when finished debugging.
              log.setLevel(LogLevel.DEBUG);
          }
@@ -392,7 +392,7 @@ CONDITIONAL_ERROR="#error"[^\r\n]*
 
 <YYINITIAL, CC_BLOCK, LONG_TEMPLATE_ENTRY, METADATA> {
 
-{WHITE_SPACE_CHAR}+                       { return emitToken( com.intellij.psi.TokenType.WHITE_SPACE);}
+{WHITE_SPACE_CHAR}+                       { return emitToken( consulo.language.ast.TokenType.WHITE_SPACE);}
 
 {CONDITIONAL_LINE}                        { return emitToken( MSL_COMMENT); }
 {CONDITIONAL_ERROR}                       { return emitToken( CONDITIONAL_ERROR); }
@@ -621,7 +621,7 @@ CONDITIONAL_ERROR="#error"[^\r\n]*
 
 
 <XML_CONTENT> {
-{WHITE_SPACE_CHAR}+                       { return emitToken(com.intellij.psi.TokenType.WHITE_SPACE);}
+{WHITE_SPACE_CHAR}+                       { return emitToken(consulo.language.ast.TokenType.WHITE_SPACE);}
 // space between < and tag name is not allowed so we do not have to worry about that here when creating patterns.
 // (space before a "<" in XML literals will make the compiler return Error: Unterminated markup literal)
 
@@ -720,7 +720,7 @@ CONDITIONAL_ERROR="#error"[^\r\n]*
 // Parses the *condition* in a compiler conditional construct (e.g. #if <condition> ...)
 <COMPILER_CONDITIONAL> {
 
-{WHITE_SPACE_CHAR}+                       { return conditionAppend(com.intellij.psi.TokenType.WHITE_SPACE);}
+{WHITE_SPACE_CHAR}+                       { return conditionAppend(consulo.language.ast.TokenType.WHITE_SPACE);}
 
 "true"                                    { return conditionAppend( KTRUE ); }
 "false"                                   { return conditionAppend( KFALSE ); }
@@ -788,9 +788,9 @@ CONDITIONAL_ERROR="#error"[^\r\n]*
 {REGULAR_APOS_STRING_PART}                { return conditionAppend( REGULAR_STRING_PART ); }
 }
 
-<QUO_STRING, APOS_STRING, SHORT_TEMPLATE_ENTRY, LONG_TEMPLATE_ENTRY, CC_BLOCK, METADATA, XML_CONTENT> .  { return emitToken( com.intellij.psi.TokenType.BAD_CHARACTER ); }
+<QUO_STRING, APOS_STRING, SHORT_TEMPLATE_ENTRY, LONG_TEMPLATE_ENTRY, CC_BLOCK, METADATA, XML_CONTENT> .  { return emitToken( consulo.language.ast.TokenType.BAD_CHARACTER ); }
 
 .                                         {
                                             yybegin(YYINITIAL);
-                                            return emitToken( com.intellij.psi.TokenType.BAD_CHARACTER );
+                                            return emitToken( consulo.language.ast.TokenType.BAD_CHARACTER );
                                           }

@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.lang.psi.stubs;
 
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.vfs.AsyncFileListener;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.newvfs.events.VFileContentChangeEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
+import consulo.virtualFileSystem.event.AsyncFileListener;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.event.VFileContentChangeEvent;
+import consulo.virtualFileSystem.event.VFileEvent;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.List;
@@ -30,7 +29,7 @@ public class HaxeStubableFileService implements AsyncFileListener {
   private static final String CONDITIONAL_COMPILATION_MARKER = "#if";
 
   /** Stubbed files skip the file-based indexes: their stub indexes cover them. */
-  public static boolean skipFilebasedIndex(@NotNull HaxeFile haxeFile) {
+  public static boolean skipFilebasedIndex(HaxeFile haxeFile) {
     return isStubable(haxeFile);
   }
 
@@ -40,7 +39,7 @@ public class HaxeStubableFileService implements AsyncFileListener {
     return cached != null ? cached : evaluateStubable(file);
   }
 
-  public static boolean isStubable(@NotNull HaxeFile haxeFile) {
+  public static boolean isStubable(HaxeFile haxeFile) {
     VirtualFile file = haxeFile.getVirtualFile();
     if (file == null) return false;
     Boolean cached = file.getUserData(CAN_CREATE_STUB_KEY);
@@ -48,7 +47,7 @@ public class HaxeStubableFileService implements AsyncFileListener {
   }
 
   /** Idempotent, so concurrent evaluation of one file needs no lock. */
-  private static boolean evaluateStubable(@NotNull VirtualFile file) {
+  private static boolean evaluateStubable(VirtualFile file) {
     try {
       return cache(file, isStubableText(VfsUtilCore.loadText(file)));
     }
@@ -58,11 +57,11 @@ public class HaxeStubableFileService implements AsyncFileListener {
     }
   }
 
-  private static boolean isStubableText(@NotNull String text) {
+  private static boolean isStubableText(String text) {
     return !text.contains(CONDITIONAL_COMPILATION_MARKER);
   }
 
-  private static boolean cache(@NotNull VirtualFile file, boolean stubable) {
+  private static boolean cache(VirtualFile file, boolean stubable) {
     file.putUserData(CAN_CREATE_STUB_KEY, stubable);
     return stubable;
   }
@@ -72,7 +71,7 @@ public class HaxeStubableFileService implements AsyncFileListener {
   }
 
   @Override
-  public @Nullable ChangeApplier prepareChange(@NotNull List<? extends @NotNull VFileEvent> events) {
+  public @Nullable ChangeApplier prepareChange(List<? extends VFileEvent> events) {
     return new ChangeApplier() {
       @Override
       public void beforeVfsChange() {

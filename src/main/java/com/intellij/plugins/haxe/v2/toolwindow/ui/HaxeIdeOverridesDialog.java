@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.v2.toolwindow.ui;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.ui.InputValidatorEx;
-import com.intellij.openapi.ui.ValidationInfo;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.ui.ex.InputValidatorEx;
+import consulo.ui.ex.awt.ValidationInfo;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants.CustomTargetProblem;
@@ -13,15 +13,14 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineEffect;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineOverride;
-import com.intellij.ui.TableUtil;
-import com.intellij.ui.ToolbarDecorator;
+import consulo.ui.ex.awt.util.TableUtil;
+import consulo.ui.ex.awt.ToolbarDecorator;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import com.intellij.ui.table.TableView;
-import com.intellij.util.ui.ColumnInfo;
-import com.intellij.util.ui.JBUI;
-import com.intellij.util.ui.ListTableModel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.table.TableView;
+import consulo.ui.ex.awt.ColumnInfo;
+import consulo.ui.ex.awt.JBUI;
+import consulo.ui.ex.awt.table.ListTableModel;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -63,9 +62,9 @@ public final class HaxeIdeOverridesDialog extends DialogWrapper {
   private ListTableModel<DefineRow> tableModel;
   private TableView<DefineRow> table;
 
-  public HaxeIdeOverridesDialog(@NotNull Project project,
-                                @NotNull HaxeBuildFile buildFile,
-                                @NotNull Set<String> buildDefineNames,
+  public HaxeIdeOverridesDialog(Project project,
+                                HaxeBuildFile buildFile,
+                                Set<String> buildDefineNames,
                                 boolean customTargetApplicable) {
     super(project);
     this.project = project;
@@ -92,7 +91,7 @@ public final class HaxeIdeOverridesDialog extends DialogWrapper {
   }
 
   @Override
-  protected @NotNull JComponent createCenterPanel() {
+  protected JComponent createCenterPanel() {
     panel.setPreferredSize(JBUI.size(560, 360));
     return panel;
   }
@@ -147,7 +146,7 @@ public final class HaxeIdeOverridesDialog extends DialogWrapper {
 
   /** The error for an entered custom target; null when it is blank (clears the target) or a name the compiler accepts. */
   @Nullable
-  private static String customTargetError(@NotNull String entered) {
+  private static String customTargetError(String entered) {
     String name = entered.trim();
     CustomTargetProblem problem = name.isEmpty() ? null : HaxeModuleVariants.customTargetProblem(name);
     if (problem == null) return null;
@@ -245,8 +244,7 @@ public final class HaxeIdeOverridesDialog extends DialogWrapper {
   }
 
   /** Add / Override / Remove, resolved against the build file's own defines. */
-  @NotNull
-  private String effectText(@NotNull DefineRow row, @Nullable DefineEffect effect) {
+  private String effectText(DefineRow row, @Nullable DefineEffect effect) {
     if (effect == DefineEffect.REMOVE) {
       return HaxeBundle.message("haxe.ide.overrides.effect.remove");
     }

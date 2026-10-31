@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +20,6 @@ final class HaxeTestReporterArgs {
   }
 
   /** The root-suite-name define, or nothing without a name. */
-  @NotNull
   static List<String> suiteNameDefine(@Nullable String suiteName) {
     return suiteName == null ? List.of() : List.of("-D", SUITE_NAME_DEFINE + "=" + suiteName);
   }
@@ -32,10 +30,9 @@ final class HaxeTestReporterArgs {
    * without an extracted classpath — there is then nothing to inject and the
    * run keeps the framework's console output only.
    */
-  @NotNull
   static List<String> macroReporterArgs(@Nullable String suiteName,
                                         @Nullable String reporterClasspath,
-                                        @NotNull String macroInit) {
+                                        String macroInit) {
     if (reporterClasspath == null) return List.of();
     List<String> arguments = new ArrayList<>(suiteNameDefine(suiteName));
     arguments.add("-cp");

@@ -18,11 +18,10 @@ package com.intellij.plugins.haxe.model;
 import com.intellij.plugins.haxe.lang.psi.HaxeExternClassDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeExternClassDeclarationBody;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiCompositeElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeExternClassModel extends HaxeClassModel {
-  public HaxeExternClassModel(@NotNull HaxeExternClassDeclaration haxeClass) {
+  public HaxeExternClassModel(HaxeExternClassDeclaration haxeClass) {
     super(haxeClass);
   }
 

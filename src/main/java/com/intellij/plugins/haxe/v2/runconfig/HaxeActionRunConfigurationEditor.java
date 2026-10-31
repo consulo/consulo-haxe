@@ -1,24 +1,23 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.application.ReadAction;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeKnownBuildFiles;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
-import com.intellij.ui.components.JBTextField;
+import consulo.ui.ex.awt.JBTextField;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
 import com.intellij.util.PathUtil;
-import com.intellij.util.ui.FormBuilder;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.util.FormBuilder;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Arrays;
@@ -41,7 +40,7 @@ public final class HaxeActionRunConfigurationEditor extends SettingsEditor<HaxeA
   private final ComboBox<String> actionCombo = new ComboBox<>();
   private final JBTextField argumentsField = new JBTextField();
 
-  public HaxeActionRunConfigurationEditor(@NotNull Project project) {
+  public HaxeActionRunConfigurationEditor(Project project) {
     this.project = project;
     moduleCombo.setRenderer(BuilderKt.textListCellRenderer("", name -> name));
     fileCombo.setRenderer(BuilderKt.textListCellRenderer("", PathUtil::getFileName));
@@ -52,7 +51,7 @@ public final class HaxeActionRunConfigurationEditor extends SettingsEditor<HaxeA
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull HaxeActionRunConfiguration configuration) {
+  protected void resetEditorFrom(HaxeActionRunConfiguration configuration) {
     DefaultComboBoxModel<String> moduleModel = new DefaultComboBoxModel<>();
     Arrays.stream(ModuleManager.getInstance(project).getModules())
       .map(Module::getName)
@@ -74,7 +73,7 @@ public final class HaxeActionRunConfigurationEditor extends SettingsEditor<HaxeA
   }
 
   @Override
-  protected void applyEditorTo(@NotNull HaxeActionRunConfiguration configuration) {
+  protected void applyEditorTo(HaxeActionRunConfiguration configuration) {
     configuration.setBuildFilePath((String)fileCombo.getSelectedItem());
     Object action = actionCombo.getEditor().getItem();
     configuration.setActionName(action == null ? "" : action.toString().trim());
@@ -82,7 +81,7 @@ public final class HaxeActionRunConfigurationEditor extends SettingsEditor<HaxeA
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return FormBuilder.createFormBuilder()
       .addLabeledComponent(HaxeBundle.message("haxe.action.editor.module"), moduleCombo)
       .addLabeledComponent(HaxeBundle.message("haxe.action.editor.build.file"), fileCombo)
@@ -92,7 +91,7 @@ public final class HaxeActionRunConfigurationEditor extends SettingsEditor<HaxeA
   }
 
   @Nullable
-  private String owningModuleName(@NotNull String buildFilePath) {
+  private String owningModuleName(String buildFilePath) {
     if (buildFilePath.isEmpty()) return null;
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(buildFilePath);
     if (file == null) return null;
@@ -118,7 +117,6 @@ public final class HaxeActionRunConfigurationEditor extends SettingsEditor<HaxeA
   }
 
   /** The chosen module's known build files (detected + manually added - hidden), or every known build file. */
-  @NotNull
   private Set<String> collectBuildFilePaths(@Nullable String moduleName) {
     // the scan walks module roots - EDT has no implicit read access
     List<HaxeBuildFile> known = ReadAction.computeBlocking(() -> knownBuildFiles(moduleName));
@@ -128,7 +126,6 @@ public final class HaxeActionRunConfigurationEditor extends SettingsEditor<HaxeA
       .collect(Collectors.toCollection(LinkedHashSet::new));
   }
 
-  @NotNull
   private List<HaxeBuildFile> knownBuildFiles(@Nullable String moduleName) {
     if (moduleName == null) return HaxeKnownBuildFiles.all(project);
     Module module = ModuleManager.getInstance(project).findModuleByName(moduleName);

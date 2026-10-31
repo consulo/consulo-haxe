@@ -6,8 +6,7 @@ import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -32,7 +31,7 @@ public final class HaxeStreamSwitch {
   }
 
   /** Whether the switch is a stream switch of a parser-builder class. */
-  public static boolean isStreamSwitch(@NotNull HaxeSwitchStatement switchStatement) {
+  public static boolean isStreamSwitch(HaxeSwitchStatement switchStatement) {
     if (!(switchStatement.getExpression() instanceof HaxeReferenceExpression subject) || !subject.textMatches(STREAM_FIELD)) return false;
     HaxeClassModel owner = HaxeClassModel.fromElement(switchStatement);
     return owner != null && owner.getImplementsList().stream().anyMatch(type -> isClass(type, PARSER_BUILDER));
@@ -40,7 +39,7 @@ public final class HaxeStreamSwitch {
 
   /** The token list the patterns match ({@code Array<Token>} for the parser's token type); null when the class does not extend hxparse.Parser. */
   @Nullable
-  public static ResultHolder tokenListType(@NotNull HaxeSwitchStatement switchStatement) {
+  public static ResultHolder tokenListType(HaxeSwitchStatement switchStatement) {
     HaxeType parserType = parserSuperType(HaxeClassModel.fromElement(switchStatement));
     ResultHolder token = parserType == null ? null : typeArgument(parserType, TOKEN_ARGUMENT);
     if (token == null || token.isUnknown()) return null;
@@ -60,13 +59,13 @@ public final class HaxeStreamSwitch {
     return null;
   }
 
-  private static boolean isClass(@NotNull HaxeType type, @NotNull String qualifiedName) {
+  private static boolean isClass(HaxeType type, String qualifiedName) {
     HaxeClass resolved = HaxeResolveUtil.tryResolveClassByQName(type);
     return resolved != null && qualifiedName.equals(resolved.getQualifiedName());
   }
 
   @Nullable
-  private static ResultHolder typeArgument(@NotNull HaxeType type, int index) {
+  private static ResultHolder typeArgument(HaxeType type, int index) {
     HaxeTypeParam typeParam = type.getTypeParam();
     List<HaxeTypeListPart> arguments = typeParam == null ? List.of() : typeParam.getTypeList();
     if (arguments.size() <= index) return null;

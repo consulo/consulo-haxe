@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.flushChanges;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.reformatAndAdjustIndent;
@@ -14,7 +13,7 @@ import static com.intellij.plugins.haxe.ide.completion.KeywordCompletionData.*;
 
 public class HaxeMacroCompletionUtil {
 
-  public static @NotNull LookupElement reificationLookupElement(MacroCompletionData data) {
+  public static LookupElement reificationLookupElement(MacroCompletionData data) {
 
     String displayName = data.getDisplayName();
     String displayDescription = data.getDisplayDescription();

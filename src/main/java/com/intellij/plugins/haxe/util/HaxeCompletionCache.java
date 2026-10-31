@@ -18,13 +18,12 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.module.Module;
+import consulo.application.ApplicationManager;
+import consulo.module.Module;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
 import com.intellij.plugins.haxe.haxelib.HaxelibCommandUtils;
 import com.intellij.plugins.haxe.ide.HXMLCompletionItem;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,9 +53,9 @@ public final class HaxeCompletionCache {
   private final List<HXMLCompletionItem> defines;
   private final List<String> compilerHelp;
 
-  private HaxeCompletionCache(@NotNull List<HXMLCompletionItem> metaTags,
-                              @NotNull List<HXMLCompletionItem> defines,
-                              @NotNull List<String> compilerHelp) {
+  private HaxeCompletionCache(List<HXMLCompletionItem> metaTags,
+                              List<HXMLCompletionItem> defines,
+                              List<String> compilerHelp) {
     this.metaTags = metaTags;
     this.defines = defines;
     this.compilerHelp = compilerHelp;
@@ -81,8 +80,7 @@ public final class HaxeCompletionCache {
    * allowed, so the first request reads them on a pooled thread and later
    * requests get them.
    */
-  @NotNull
-  public static HaxeCompletionCache getInstance(@NotNull Module module) {
+  public static HaxeCompletionCache getInstance(Module module) {
     if (ApplicationManager.getApplication().isUnitTestMode()) return EMPTY;
     String haxePath = HaxeHelpUtil.getHaxePath(module);
     HaxeCompletionCache cached = INSTANCES.get(haxePath);
@@ -95,7 +93,7 @@ public final class HaxeCompletionCache {
     return EMPTY;
   }
 
-  private static void loadInBackground(@NotNull String haxePath, @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
+  private static void loadInBackground(String haxePath, @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     try {
       INSTANCES.put(haxePath, load(haxePath, haxeSdkData));
     }
@@ -104,8 +102,7 @@ public final class HaxeCompletionCache {
     }
   }
 
-  @NotNull
-  private static HaxeCompletionCache load(@NotNull String haxePath, @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
+  private static HaxeCompletionCache load(String haxePath, @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     List<HXMLCompletionItem> metaTags = probe(haxePath, "--help-metas", META_TAG_PATTERN, haxeSdkData);
     List<HXMLCompletionItem> defines = probe(haxePath, "--help-defines", DEFINE_PATTERN, haxeSdkData);
     List<String> help = helpListing(haxePath, "--help", haxeSdkData);
@@ -114,8 +111,7 @@ public final class HaxeCompletionCache {
   }
 
   /** The items of one help listing: each line the pattern matches, as (name, description). */
-  @NotNull
-  private static List<HXMLCompletionItem> probe(@NotNull String haxePath, @NotNull String helpFlag, @NotNull Pattern linePattern,
+  private static List<HXMLCompletionItem> probe(String haxePath, String helpFlag, Pattern linePattern,
                                                 @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     List<String> lines = helpListing(haxePath, helpFlag, haxeSdkData);
     List<HXMLCompletionItem> items = new ArrayList<>();
@@ -129,8 +125,7 @@ public final class HaxeCompletionCache {
   }
 
   /** The output of one help flag; haxe 3 prints {@code --help} on stderr, so both streams count. */
-  @NotNull
-  private static List<String> helpListing(@NotNull String haxePath, @NotNull String helpFlag,
+  private static List<String> helpListing(String haxePath, String helpFlag,
                                           @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     return HaxelibCommandUtils.getProcessStdout(new ArrayList<>(List.of(haxePath, helpFlag)), haxeSdkData);
   }

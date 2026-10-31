@@ -19,21 +19,20 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeExpressionCodeFragmentImpl;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.psi.*;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.impl.PsiFileFactoryImpl;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.testFramework.LightVirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.impl.internal.psi.PsiFileFactoryImpl;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.file.light.LightVirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -168,12 +167,10 @@ public class HaxeElementGenerator {
     final HaxeFile dummyFile = createDummyFile(myProject, "package " + path + ";");
     return PsiTreeUtil.getStubChildOfType(dummyFile, HaxePackageStatement.class);
   }
-  @NotNull
   public static PsiElement createSemi(Project myProject) {
     final HaxeFile dummyFile =  createDummyFile(myProject, "package;");
     return dummyFile.getLastChild().getLastChild();
   }
-  @NotNull
   public static PsiElement createComma(Project myProject) {
     final HaxeFile dummyFile =  createDummyFile(myProject, "var a,b;");
     HaxeModuleFieldDeclaration childOfType = PsiTreeUtil.findChildOfType(dummyFile, HaxeModuleFieldDeclaration.class);
@@ -250,27 +247,27 @@ public class HaxeElementGenerator {
     return HaxeElementGenerator.createDummyFile(myProject, meta).getChildren()[0];
   }
 
-  public static PsiElement createNewLine(@NotNull Project project) {
+  public static PsiElement createNewLine(Project project) {
     return PsiParserFacade.getInstance(project).createWhiteSpaceFromText("\n").copy();
   }
 
-  public static PsiElement createClass(@NotNull Project project, String name) {
+  public static PsiElement createClass(Project project, String name) {
       return createTypeFromText(project, "class " + name + "{\n}");
   }
 
-  public static PsiElement createInterface(@NotNull Project project, String name) {
+  public static PsiElement createInterface(Project project, String name) {
     return createTypeFromText(project, "interface " + name + "{\n}");
   }
 
-  public static PsiElement createEnum(@NotNull Project project, String name) {
+  public static PsiElement createEnum(Project project, String name) {
     return createTypeFromText(project, "enum " + name + "{\n}");
   }
 
-  public static PsiElement createAbstract(@NotNull Project project, String name) {
+  public static PsiElement createAbstract(Project project, String name) {
     return createTypeFromText(project, "abstract " + name + " {\n}");
   }
 
-  public static HaxeEnumValueDeclaration createEnumValueDeclaration(@NotNull Project project, String name) {
+  public static HaxeEnumValueDeclaration createEnumValueDeclaration(Project project, String name) {
     PsiElement typeFromText = createTypeFromText(project, "enum TmpEnum {" + name + ";}");
     return PsiTreeUtil.findChildOfType(typeFromText, HaxeEnumValueDeclaration.class);
   }

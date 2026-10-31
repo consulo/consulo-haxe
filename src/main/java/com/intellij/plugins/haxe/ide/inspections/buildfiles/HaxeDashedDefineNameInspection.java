@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.ide.inspections.buildfiles;
 
-import com.intellij.codeInspection.LocalInspectionTool;
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.LocalInspectionTool;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.modcommand.ModPsiUpdater;
 import com.intellij.modcommand.PsiUpdateModCommandQuickFix;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
@@ -16,16 +16,15 @@ import com.intellij.plugins.haxe.hxml.psi.HXMLValue;
 import com.intellij.plugins.haxe.hxml.psi.HXMLVisitor;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeProjectXmlFiles;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiElementVisitor;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiFileFactory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiFileFactory;
 import com.intellij.psi.XmlElementVisitor;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
 import com.intellij.psi.xml.XmlAttribute;
 import com.intellij.psi.xml.XmlAttributeValue;
 import com.intellij.psi.xml.XmlTag;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 import java.util.Objects;
@@ -44,14 +43,14 @@ import java.util.regex.Pattern;
 public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     PsiFile file = holder.getFile();
     if (file instanceof HXMLFile) return new HxmlDefineVisitor(holder);
     if (HaxeProjectXmlFiles.isProjectXml(file)) return new ProjectXmlDefineVisitor(holder);
     return PsiElementVisitor.EMPTY_VISITOR;
   }
 
-  private static void checkName(@NotNull ProblemsHolder holder, @NotNull PsiElement element, @NotNull TextRange nameRange) {
+  private static void checkName(ProblemsHolder holder, PsiElement element, TextRange nameRange) {
     String name = nameRange.substring(element.getText());
     if (name.indexOf('-') < 0) return;
     String compilerName = HaxeDefine.compilerName(name);
@@ -61,8 +60,7 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
 
   /// The name's range inside a `-D` value: it ends at the `=value` part or at
   /// whitespace (the lexer keeps a trailing comment inside the value token).
-  @NotNull
-  private static TextRange hxmlNameRange(@NotNull String defineValue) {
+  private static TextRange hxmlNameRange(String defineValue) {
     int end = StringUtil.indexOfAny(defineValue, "= \t");
     return TextRange.from(0, end < 0 ? defineValue.length() : end);
   }
@@ -70,12 +68,12 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
   private static final class HxmlDefineVisitor extends HXMLVisitor {
     private final ProblemsHolder holder;
 
-    private HxmlDefineVisitor(@NotNull ProblemsHolder holder) {
+    private HxmlDefineVisitor(ProblemsHolder holder) {
       this.holder = holder;
     }
 
     @Override
-    public void visitDefine(@NotNull HXMLDefine define) {
+    public void visitDefine(HXMLDefine define) {
       HXMLValue value = define.getValue();
       if (value != null) checkName(holder, value, hxmlNameRange(value.getText()));
     }
@@ -84,12 +82,12 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
   private static final class ProjectXmlDefineVisitor extends XmlElementVisitor {
     private final ProblemsHolder holder;
 
-    private ProjectXmlDefineVisitor(@NotNull ProblemsHolder holder) {
+    private ProjectXmlDefineVisitor(ProblemsHolder holder) {
       this.holder = holder;
     }
 
     @Override
-    public void visitXmlTag(@NotNull XmlTag tag) {
+    public void visitXmlTag(XmlTag tag) {
       if (!ProjectXmlVocabulary.DEFINE_ELEMENTS.contains(tag.getLocalName().toLowerCase(Locale.ROOT))) return;
       XmlAttributeValue name = HaxeXmlAttributeValues.nameAttributeValue(tag);
       if (name == null) return;
@@ -103,22 +101,22 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
 
     private final String compilerName;
 
-    private ReplaceWithCompilerNameFix(@NotNull String compilerName) {
+    private ReplaceWithCompilerNameFix(String compilerName) {
       this.compilerName = compilerName;
     }
 
     @Override
-    public @NotNull String getName() {
+    public String getName() {
       return HaxeBundle.message("haxe.inspections.dashed.define.fix", compilerName);
     }
 
     @Override
-    public @NotNull String getFamilyName() {
+    public String getFamilyName() {
       return HaxeBundle.message("haxe.inspections.dashed.define.fix.family");
     }
 
     @Override
-    protected void applyFix(@NotNull Project project, @NotNull PsiElement element, @NotNull ModPsiUpdater updater) {
+    protected void applyFix(Project project, PsiElement element, ModPsiUpdater updater) {
       switch (element) {
         case HXMLValue value -> replaceHxmlValue(value);
         case XmlAttributeValue value -> renameAttribute(value);
@@ -126,7 +124,7 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
       }
     }
 
-    private static void renameAttribute(@NotNull XmlAttributeValue value) {
+    private static void renameAttribute(XmlAttributeValue value) {
       if (!(value.getParent() instanceof XmlAttribute attribute)) return;
       String name = value.getValue();
       String compilerName = HaxeDefine.compilerName(name);
@@ -135,12 +133,12 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
     }
 
     /** Only {@code <define>} feeds Lime's condition defines; a {@code <haxedef>} reaches the compiler alone. */
-    private static boolean isConditionDefine(@NotNull XmlAttribute attribute) {
+    private static boolean isConditionDefine(XmlAttribute attribute) {
       XmlTag tag = attribute.getParent();
       return tag != null && CONDITION_DEFINE_TAG.equalsIgnoreCase(tag.getLocalName());
     }
 
-    private static void renameConditionReferences(@NotNull PsiFile file, @NotNull String name, @NotNull String compilerName) {
+    private static void renameConditionReferences(PsiFile file, String name, String compilerName) {
       // the name as a whole condition token: bounded by the value's ends, whitespace or the || separator
       Pattern conditionToken = Pattern.compile("(?<![^\\s|])" + Pattern.quote(name) + "(?![^\\s|])");
       // the name directly after a ${ opener, followed by the closing }, whitespace or a comparison operator
@@ -156,7 +154,7 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
       }
     }
 
-    private static void replaceHxmlValue(@NotNull HXMLValue value) {
+    private static void replaceHxmlValue(HXMLValue value) {
       String text = value.getText();
       TextRange nameRange = hxmlNameRange(text);
       String renamed = HaxeDefine.compilerName(nameRange.substring(text)) + text.substring(nameRange.getEndOffset());
@@ -164,8 +162,7 @@ public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
     }
 
     /// A VALUE element parsed from the `-D` line of a throwaway hxml file.
-    @NotNull
-    private static HXMLValue hxmlValue(@NotNull Project project, @NotNull String text) {
+    private static HXMLValue hxmlValue(Project project, String text) {
       PsiFile file = PsiFileFactory.getInstance(project).createFileFromText("define.hxml", HXMLLanguage.INSTANCE, "-D " + text);
       return Objects.requireNonNull(PsiTreeUtil.findChildOfType(file, HXMLValue.class));
     }

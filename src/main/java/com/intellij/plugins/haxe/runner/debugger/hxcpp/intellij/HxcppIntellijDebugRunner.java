@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugRunnerBase;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
 import java.io.IOException;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug runner for the HXCPP (IntelliJ debug server) configuration. Keys on
@@ -21,7 +20,6 @@ import org.jetbrains.annotations.NotNull;
 public class HxcppIntellijDebugRunner extends DapDebugRunnerBase<HxcppIntellijRunConfiguration, HxcppIntellijBackend> {
   public static final String RUNNER_ID = "HxcppIntellijDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;

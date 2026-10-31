@@ -18,15 +18,14 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
-import com.intellij.openapi.vfs.VirtualFileSystem;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
+import consulo.virtualFileSystem.VirtualFileSystem;
 import com.intellij.plugins.haxe.util.HaxeDebugUtil;
-import com.intellij.util.io.URLUtil;
+import consulo.util.io.URLUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 
 /**
@@ -40,7 +39,7 @@ public class HaxeClasspathEntry {
   String myUrl;
   boolean myIsManagedEntry;
 
-  public HaxeClasspathEntry(@Nullable String name, @NotNull String url) {
+  public HaxeClasspathEntry(@Nullable String name, String url) {
     myName = name;
     myUrl = url;
 
@@ -76,7 +75,6 @@ public class HaxeClasspathEntry {
     return myName;
   }
 
-  @NotNull
   public String getUrl() {
     return myUrl;
   }

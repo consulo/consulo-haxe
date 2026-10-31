@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerProcessUi;
 import com.intellij.plugins.haxe.profiler.bridge.hashlink.HaxeHlProfilerConfigurationType;
 import com.intellij.plugins.haxe.profiler.bridge.hxcpp.HaxeHxcppProfilerConfigurationType;
 import com.intellij.plugins.haxe.profiler.bridge.tracy.HaxeHxcppTracyProfilerConfigurationType;
 import com.intellij.profiler.ProfilerToolWindowManager;
 import com.intellij.profiler.ToolWindowActivationProperties;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -22,13 +21,13 @@ import java.nio.file.Path;
 public class HaxeIuProfilerProcessUi implements HaxeProfilerProcessUi {
 
   @Override
-  public @Nullable Session attached(@NotNull Project project, @NotNull String displayName, @NotNull Path dumpFile) {
+  public @Nullable Session attached(Project project, String displayName, Path dumpFile) {
     return open(project, displayName, dumpFile, typeIdByExtension(dumpFile));
   }
 
   /** Direct entry for the bridge captures, which know their configuration type exactly. */
-  public static Session open(@NotNull Project project, @NotNull String displayName,
-                             @NotNull Path dumpFile, @NotNull String configurationTypeId) {
+  public static Session open(Project project, String displayName,
+                             Path dumpFile, String configurationTypeId) {
     HaxeIuProfilerProcess process = new HaxeIuProfilerProcess(project, displayName, dumpFile.toFile(), configurationTypeId);
     process.markAttached();
     ToolWindowActivationProperties properties = new ToolWindowActivationProperties(false, true, () -> true);
@@ -41,7 +40,7 @@ public class HaxeIuProfilerProcessUi implements HaxeProfilerProcessUi {
       }
 
       @Override
-      public void failed(@NotNull String reason) {
+      public void failed(String reason) {
         process.captureFailed(reason);
       }
     };

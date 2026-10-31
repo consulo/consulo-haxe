@@ -20,11 +20,10 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeVisitor;
-import org.jetbrains.annotations.NotNull;
 
 public class HaxePsiVisitor extends HaxeVisitor {
 
-  public void visitParameterList(@NotNull HaxeParameterListPsiMixinImpl o) {
+  public void visitParameterList(HaxeParameterListPsiMixinImpl o) {
     visitPsiCompositeElement(o);
   }
 

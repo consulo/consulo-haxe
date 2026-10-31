@@ -8,11 +8,11 @@ import com.intellij.diagram.DiagramProvider;
 import com.intellij.diagram.DiagramRelationshipInfo;
 import com.intellij.diagram.DiagramRelationshipInfoAdapter;
 import com.intellij.diagram.presentation.DiagramLineType;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.progress.ProgressIndicator;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.ModificationTracker;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.progress.ProgressIndicator;
+import consulo.project.Project;
+import consulo.component.util.ModificationTracker;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
@@ -25,8 +25,7 @@ import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibrarySync;
 import com.intellij.plugins.haxe.v2.diagram.HaxeLibraryDiagramElement.Define;
 import com.intellij.plugins.haxe.v2.diagram.HaxeLibraryIncludeFiles.LibraryInclude;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -67,9 +66,9 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   private static final DiagramRelationshipInfo INCLUDES = relationship("INCLUDES", DiagramLineType.DASHED, null);
 
   /** The version an arrow carries, in the diagram's default color. */
-  private record VersionLabel(@NotNull String text) implements DiagramRelationshipInfo.Label {
+  private record VersionLabel(String text) implements DiagramRelationshipInfo.Label {
     @Override
-    public @NotNull String getText() {
+    public String getText() {
       return text;
     }
 
@@ -80,7 +79,7 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   }
 
   /** What one refresh reads under the read lock: the root's include tree (null for a library root), the library walk and the libraries' include files. */
-  private record Sources(@Nullable HxmlIncludeTree tree, @NotNull HaxeLibraryHierarchy hierarchy, @NotNull List<LibraryInclude> includes) {
+  private record Sources(@Nullable HxmlIncludeTree tree, HaxeLibraryHierarchy hierarchy, List<LibraryInclude> includes) {
   }
 
   private final @Nullable HaxeLibraryDiagramElement root;
@@ -93,8 +92,8 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   /** By node key: the defines each file's box lists, read with the sources so drawing a box reads no file. */
   private final Map<String, List<Define>> fileDefines = new LinkedHashMap<>();
 
-  HaxeLibraryDiagramDataModel(@NotNull Project project,
-                              @NotNull DiagramProvider<HaxeLibraryDiagramElement> provider,
+  HaxeLibraryDiagramDataModel(Project project,
+                              DiagramProvider<HaxeLibraryDiagramElement> provider,
                               @Nullable HaxeLibraryDiagramElement root) {
     super(project, provider);
     this.root = root;
@@ -132,22 +131,22 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   }
 
   @Override
-  public @NotNull ModificationTracker getModificationTracker() {
+  public ModificationTracker getModificationTracker() {
     return myModificationTracker;
   }
 
   @Override
-  public @NotNull Collection<? extends DiagramNode<HaxeLibraryDiagramElement>> getNodes() {
+  public Collection<? extends DiagramNode<HaxeLibraryDiagramElement>> getNodes() {
     return nodes.values();
   }
 
   @Override
-  public @NotNull Collection<? extends DiagramEdge<HaxeLibraryDiagramElement>> getEdges() {
+  public Collection<? extends DiagramEdge<HaxeLibraryDiagramElement>> getEdges() {
     return edges;
   }
 
   @Override
-  public @NotNull String getNodeName(@NotNull DiagramNode<HaxeLibraryDiagramElement> node) {
+  public String getNodeName(DiagramNode<HaxeLibraryDiagramElement> node) {
     return node.getIdentifyingElement().key();
   }
 
@@ -162,7 +161,7 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
    * takes from a library's file - or null for a library's box.
    */
   @Nullable
-  List<Define> fileDefines(@NotNull HaxeLibraryDiagramElement element) {
+  List<Define> fileDefines(HaxeLibraryDiagramElement element) {
     return fileDefines.get(nodeKey(element));
   }
 
@@ -172,7 +171,7 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
    * first and {@link #refreshDataModel} picks them up.
    */
   @Override
-  public @NotNull CompletableFuture<Void> refreshDataModelAsync(@NotNull ProgressIndicator indicator) {
+  public CompletableFuture<Void> refreshDataModelAsync(ProgressIndicator indicator) {
     if (root != null) prefetchedSources.set(HaxeReadActions.compute(this::sources));
     return super.refreshDataModelAsync(indicator);
   }
@@ -206,13 +205,11 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   }
 
   /** The sources a background refresh read, else read now: the first build runs inside the editor's write action, where file reads are allowed. */
-  @NotNull
   private Sources currentSources() {
     Sources prefetched = prefetchedSources.getAndSet(null);
     return prefetched != null ? prefetched : HaxeReadActions.compute(this::sources);
   }
 
-  @NotNull
   private Sources sources() {
     if (!root.isBuildFile()) {
       return new Sources(null, HaxeLibraryHierarchy.of(graph, List.of(new HaxeLibDependency(root.key(), null))), List.of());
@@ -224,14 +221,13 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   }
 
   /** The files the build's libraries add to it: extraParams.hxml always, include files when its tool merges them. Read action. */
-  @NotNull
-  private List<LibraryInclude> libraryIncludes(@NotNull HaxeLibraryHierarchy hierarchy) {
+  private List<LibraryInclude> libraryIncludes(HaxeLibraryHierarchy hierarchy) {
     HaxeBuildFileInfo mergingBuild = HaxeLibraryDiagramSources.mergingBuildInfo(getProject(), root.key());
     return HaxeLibraryIncludeFiles.walk(hierarchy.nodes(), library -> HaxeLibraryDiagramSources.libraryRoot(graph, library), mergingBuild);
   }
 
   /** A dashed arrow from each library to each file it adds to the build, and arrows on to the libraries that file brings in. */
-  private void addLibraryIncludes(@NotNull List<LibraryInclude> includes) {
+  private void addLibraryIncludes(List<LibraryInclude> includes) {
     for (LibraryInclude include : includes) {
       HaxeLibraryDiagramNode libraryNode = nodes.get(nodeKey(HaxeLibraryDiagramElement.library(include.library())));
       if (libraryNode == null) continue;
@@ -246,7 +242,7 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   }
 
   /** Arrows from a file to the libraries its own lines declare, and a node plus a dashed arrow for every file it includes. */
-  private void addFileEdges(@NotNull HxmlIncludeTree tree, @NotNull HaxeLibraryDiagramNode fileNode) {
+  private void addFileEdges(HxmlIncludeTree tree, HaxeLibraryDiagramNode fileNode) {
     fileDefines.put(nodeKey(fileNode.getIdentifyingElement()), definesOf(tree.own().defines()));
     for (HaxeLibDependency declared : tree.own().libraries()) {
       addLibraryEdge(fileNode, declared.name(), DECLARES, declared.version());
@@ -258,17 +254,16 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
     }
   }
 
-  @NotNull
-  private HaxeLibraryDiagramNode addNode(@NotNull HaxeLibraryDiagramElement element) {
+  private HaxeLibraryDiagramNode addNode(HaxeLibraryDiagramElement element) {
     HaxeLibraryDiagramNode node = new HaxeLibraryDiagramNode(getProvider(), graph, element);
     nodes.put(nodeKey(element), node);
     return node;
   }
 
   /** An arrow to the library of that name, which gets a node when the walk did not reach it; a pinned version labels the arrow. */
-  private void addLibraryEdge(@NotNull HaxeLibraryDiagramNode from,
-                              @NotNull String toLibrary,
-                              @NotNull String relationshipName,
+  private void addLibraryEdge(HaxeLibraryDiagramNode from,
+                              String toLibrary,
+                              String relationshipName,
                               @Nullable String pinnedVersion) {
     HaxeLibraryDiagramElement element = HaxeLibraryDiagramElement.library(toLibrary);
     HaxeLibraryDiagramNode to = nodes.get(nodeKey(element));
@@ -277,22 +272,19 @@ final class HaxeLibraryDiagramDataModel extends DiagramDataModel<HaxeLibraryDiag
   }
 
   /** An arrow with a delta head, labelled above its middle when a version is pinned; absent labels stay null, never empty. */
-  @NotNull
-  private static DiagramRelationshipInfo relationship(@NotNull String name, @NotNull DiagramLineType lineType, @Nullable String label) {
+  private static DiagramRelationshipInfo relationship(String name, DiagramLineType lineType, @Nullable String label) {
     DiagramRelationshipInfo.Label center = label == null ? null : new VersionLabel(label);
     return new DiagramRelationshipInfoAdapter(name, lineType, 1, DiagramRelationshipInfo.NONE, DiagramRelationshipInfo.DELTA,
                                               center, null, null, null, null, null);
   }
 
-  @NotNull
-  private static List<Define> definesOf(@NotNull List<HaxeDefine> defines) {
+  private static List<Define> definesOf(List<HaxeDefine> defines) {
     return defines.stream()
       .map(define -> new Define(define.name(), define.value()))
       .toList();
   }
 
-  @NotNull
-  private static String nodeKey(@NotNull HaxeLibraryDiagramElement element) {
+  private static String nodeKey(HaxeLibraryDiagramElement element) {
     return element.kind() + ":" + element.key().toLowerCase(Locale.ROOT);
   }
 

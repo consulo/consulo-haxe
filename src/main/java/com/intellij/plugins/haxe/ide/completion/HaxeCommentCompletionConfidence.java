@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.CompletionConfidence;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.ThreeState;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.completion.CompletionConfidence;
+import consulo.codeEditor.Editor;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.util.lang.ThreeState;
 
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.inComment;
 
@@ -13,9 +12,9 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPatte
 public class HaxeCommentCompletionConfidence extends CompletionConfidence {
 
   @Override
-  public @NotNull ThreeState shouldSkipAutopopup(@NotNull Editor editor,
-                                                 @NotNull PsiElement contextElement,
-                                                 @NotNull PsiFile psiFile,
+  public ThreeState shouldSkipAutopopup(Editor editor,
+                                                 PsiElement contextElement,
+                                                 PsiFile psiFile,
                                                  int offset) {
     return inComment.accepts(contextElement) ? ThreeState.YES : ThreeState.UNSURE;
   }

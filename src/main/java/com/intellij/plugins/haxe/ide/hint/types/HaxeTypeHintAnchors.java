@@ -6,11 +6,10 @@ import com.intellij.codeInsight.hints.declarative.InlineInlayPosition;
 import com.intellij.codeInsight.hints.declarative.PresentationTreeBuilder;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Where a type hint goes and how it reads, for every declaration kind the
@@ -25,7 +24,7 @@ public final class HaxeTypeHintAnchors {
 
   /** The name element of a covered declaration kind; null for any other element. */
   @Nullable
-  public static HaxeComponentName componentNameOf(@NotNull PsiElement declaration) {
+  public static HaxeComponentName componentNameOf(PsiElement declaration) {
     return switch (declaration) {
       case HaxeParameter parameter -> parameter.getComponentName();
       case HaxeLocalVarDeclaration local -> local.getComponentName();
@@ -46,7 +45,7 @@ public final class HaxeTypeHintAnchors {
    * function's parameter list, otherwise the name; -1 for an element the hints
    * do not cover or a function missing its closing parenthesis.
    */
-  public static int anchorOf(@NotNull PsiElement declaration) {
+  public static int anchorOf(PsiElement declaration) {
     return switch (declaration) {
       case HaxeFieldDeclaration field when field.getPropertyDeclaration() != null -> field.getPropertyDeclaration().getTextRange().getEndOffset();
       case HaxeMethodDeclaration method -> afterParameterList(method.getParameterList());
@@ -57,7 +56,7 @@ public final class HaxeTypeHintAnchors {
   }
 
   /** Adds a ": Type" hint at the offset; typeText writes the type's parts, clickable ones with their navigation. */
-  public static void addTypeHint(@NotNull InlayTreeSink sink, int offset, @NotNull Function1<PresentationTreeBuilder, Unit> typeText) {
+  public static void addTypeHint(InlayTreeSink sink, int offset, Function1<PresentationTreeBuilder, Unit> typeText) {
     InlineInlayPosition position = new InlineInlayPosition(offset, true, 0);
     sink.addPresentation(position, null, null, HintFormat.Companion.getDefault(), builder -> {
       builder.text(":", null);
@@ -66,7 +65,7 @@ public final class HaxeTypeHintAnchors {
     });
   }
 
-  private static int afterName(@NotNull PsiElement declaration) {
+  private static int afterName(PsiElement declaration) {
     HaxeComponentName name = componentNameOf(declaration);
     return name != null ? name.getTextRange().getEndOffset() : -1;
   }

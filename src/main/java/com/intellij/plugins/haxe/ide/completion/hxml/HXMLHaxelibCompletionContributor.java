@@ -18,31 +18,30 @@
 package com.intellij.plugins.haxe.ide.completion.hxml;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.codeInsight.lookup.LookupElementWeigher;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtil;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.patterns.PlatformPatterns;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.language.editor.completion.lookup.LookupElementWeigher;
+import consulo.module.Module;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
 import com.intellij.plugins.haxe.haxelib.HaxelibCacheManager;
 import com.intellij.plugins.haxe.hxml.psi.HXMLLib;
 import com.intellij.plugins.haxe.hxml.psi.HXMLValue;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.ProcessingContext;
+import consulo.language.psi.PsiElement;
+import consulo.language.util.ProcessingContext;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
-import static com.intellij.patterns.StandardPatterns.not;
-import static com.intellij.patterns.StandardPatterns.string;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
+import static consulo.language.pattern.StandardPatterns.not;
+import static consulo.language.pattern.StandardPatterns.string;
 
 /**
  * Created by as3boyan on 15.11.14.
@@ -78,14 +77,13 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
   }
 
 
-  @NotNull
   private CompletionProvider<CompletionParameters> getNameProvider() {
 
     return new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
+      protected void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+                                    CompletionResultSet result) {
 
         //VirtualFile file = parameters.getEditor().getVirtualFile();
         VirtualFile file = parameters.getOriginalFile().getVirtualFile();
@@ -119,9 +117,9 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
   private CompletionProvider<CompletionParameters> getVersionProvider() {
     return new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
+      protected void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+                                    CompletionResultSet result) {
 
         //VirtualFile file = parameters.getEditor().getVirtualFile();   // TODO use this when Android studio switches to 2023.x
         VirtualFile file = parameters.getOriginalFile().getVirtualFile();
@@ -168,9 +166,8 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
 
   private static @NonNull CompletionResultSet reverseSort(@NonNull CompletionResultSet result) {
     LookupElementWeigher lookupElementWeigher = new LookupElementWeigher("ReverseHaxelibVersionWeigher", true, false) {
-      @NotNull
       @Override
-      public Comparable weigh(@NotNull LookupElement element) {
+      public Comparable weigh(LookupElement element) {
         return element.getLookupString();
       }
     };

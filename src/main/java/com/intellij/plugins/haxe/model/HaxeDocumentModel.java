@@ -18,16 +18,15 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.RangeMarker;
-import com.intellij.openapi.util.TextRange;
+import consulo.document.Document;
+import consulo.document.RangeMarker;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.util.HaxeCharUtils;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CodeStyleManager;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeDocumentModel {
   private Document document;
@@ -38,12 +37,12 @@ public class HaxeDocumentModel {
     this.file = file;
   }
 
-  public HaxeDocumentModel(@NotNull PsiElement aElementInDocument) {
+  public HaxeDocumentModel(PsiElement aElementInDocument) {
     this(PsiDocumentManager.getInstance(aElementInDocument.getProject()).getDocument(aElementInDocument.getContainingFile()),
          aElementInDocument.getContainingFile());
   }
 
-  static public HaxeDocumentModel fromElement(@NotNull PsiElement aElementInDocument) {
+  static public HaxeDocumentModel fromElement(PsiElement aElementInDocument) {
     return new HaxeDocumentModel(aElementInDocument);
   }
 
@@ -150,7 +149,7 @@ public class HaxeDocumentModel {
    * @param range Range of text or PsiElements to replace.
    * @param text Replacement text (may be null).
    */
-  public void replaceAndFormat(@NotNull final TextRange range, @Nullable String text) {
+  public void replaceAndFormat(final TextRange range, @Nullable String text) {
     if (null == text) {
       text = "";
     }

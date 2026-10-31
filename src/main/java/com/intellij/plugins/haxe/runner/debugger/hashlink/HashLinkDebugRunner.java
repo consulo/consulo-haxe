@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.openapi.module.Module;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.module.Module;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugRunnerBase;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug runner for the dedicated HashLink configuration (experimental).
@@ -25,7 +24,6 @@ import org.jetbrains.annotations.NotNull;
 public class HashLinkDebugRunner extends DapDebugRunnerBase<HashLinkRunConfiguration, HashLinkBackend> {
   public static final String RUNNER_ID = "HashLinkDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;

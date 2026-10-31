@@ -28,9 +28,8 @@ import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressi
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionEvaluation;
 import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionUtil;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.logging.Logger;
@@ -40,7 +39,7 @@ import static com.intellij.plugins.haxe.util.HaxeMetadataUtil.getMethodsWithMeta
 public class HaxeAbstractClassModel extends HaxeClassModel {
   private static final Logger LOG = Logger.getLogger("#HaxeAbstractClassModel");
 
-  public HaxeAbstractClassModel(@NotNull HaxeAbstractTypeDeclaration haxeClass) {
+  public HaxeAbstractClassModel(HaxeAbstractTypeDeclaration haxeClass) {
     super(haxeClass);
   }
 
@@ -132,7 +131,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     return allEmpty;
   }
 
-  public List<SpecificTypeReference> getDirectCastToTypes(@NotNull HaxeGenericResolver resolver) {
+  public List<SpecificTypeReference> getDirectCastToTypes(HaxeGenericResolver resolver) {
     List<HaxeFunctionType> functionTypes = getDirectCastToPsiFunctionTypes();
     List<HaxeType> classTypes = getDirectCastToPsiTypes();
     List<HaxeClass> anonymousTypes = getDirectCastToPsiAnonymousType();
@@ -161,7 +160,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
 
   }
 
-  public List<SpecificTypeReference> getDirectCastFromTypes(@NotNull HaxeGenericResolver resolver) {
+  public List<SpecificTypeReference> getDirectCastFromTypes(HaxeGenericResolver resolver) {
     List<HaxeFunctionType> functionTypes = getDirectCastFromPsiFunctionTypes();
     List<HaxeType> classTypes = getDirectCastFromPsiTypes();
     List<HaxeClass> anonymousTypes = getDirectCastFromPsiAnonymousType();
@@ -192,7 +191,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
   /**
    * <code>@to</code> methods can be either static with input argument (<code>this type -> new type</code>) or member method  (<code> () -> new Type</code>)
    */
-  public List<SpecificTypeReference> getImplicitCastToTypes(SpecificHaxeClassReference classReference, @NotNull HaxeGenericResolver resolver) {
+  public List<SpecificTypeReference> getImplicitCastToTypes(SpecificHaxeClassReference classReference, HaxeGenericResolver resolver) {
     List<SpecificTypeReference>  typeList = new ArrayList<>();
     List<HaxeMethodModel> castToMethods = getMethodsWithMetadata(haxeClass.getModel(), HaxeMeta.TO, HaxeMeta.COMPILE_TIME, resolver);
     for (HaxeMethodModel method : castToMethods) {
@@ -224,7 +223,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     return typeList;
   }
 
-  public Map<SpecificFunctionReference, SpecificTypeReference> getImplicitCastToFunctionAndTypes(SpecificHaxeClassReference classReference, @NotNull HaxeGenericResolver resolver) {
+  public Map<SpecificFunctionReference, SpecificTypeReference> getImplicitCastToFunctionAndTypes(SpecificHaxeClassReference classReference, HaxeGenericResolver resolver) {
     Map<SpecificFunctionReference, SpecificTypeReference>  functionAndType = new HashMap<>();
     List<HaxeMethodModel> castToMethods = getMethodsWithMetadata(haxeClass.getModel(), HaxeMeta.TO, HaxeMeta.COMPILE_TIME, resolver);
     for (HaxeMethodModel method : castToMethods) {
@@ -325,7 +324,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     return functionAndType;
   }
 
-  private @NotNull List<HaxeType> getDirectCastToPsiTypes() {
+  private List<HaxeType> getDirectCastToPsiTypes() {
     //TODO cache
     List<HaxeType> types = new LinkedList<>();
     if (haxeClass instanceof HaxeAbstractTypeDeclaration abstractClass) {
@@ -339,7 +338,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     }
     return types;
   }
-  private @NotNull List<HaxeClass> getDirectCastToPsiAnonymousType() {
+  private List<HaxeClass> getDirectCastToPsiAnonymousType() {
     //TODO cache
     List<HaxeClass> types = new LinkedList<>();
     if (haxeClass instanceof HaxeAbstractTypeDeclaration abstractClass) {
@@ -353,7 +352,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     }
     return types;
   }
-  private @NotNull List<HaxeFunctionType> getDirectCastToPsiFunctionTypes() {
+  private List<HaxeFunctionType> getDirectCastToPsiFunctionTypes() {
     //TODO cache
     List<HaxeFunctionType> types = new LinkedList<>();
     if (haxeClass instanceof HaxeAbstractTypeDeclaration abstractClass) {
@@ -366,7 +365,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     }
     return types;
   }
-  private @NotNull List<HaxeType> getDirectCastFromPsiTypes() {
+  private List<HaxeType> getDirectCastFromPsiTypes() {
     //TODO mlo: cache
     List<HaxeType> types = new LinkedList<>();
     if (haxeClass instanceof HaxeAbstractTypeDeclaration abstractClass) {
@@ -380,7 +379,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     }
     return types;
   }
-  private @NotNull List<HaxeClass> getDirectCastFromPsiAnonymousType() {
+  private List<HaxeClass> getDirectCastFromPsiAnonymousType() {
     //TODO mlo: cache
     List<HaxeClass> types = new LinkedList<>();
     if (haxeClass instanceof HaxeAbstractTypeDeclaration abstractClass) {
@@ -396,7 +395,7 @@ public class HaxeAbstractClassModel extends HaxeClassModel {
     }
     return types;
   }
-  private @NotNull List<HaxeFunctionType> getDirectCastFromPsiFunctionTypes() {
+  private List<HaxeFunctionType> getDirectCastFromPsiFunctionTypes() {
     //TODO mlo: cache
     List<HaxeFunctionType> types = new LinkedList<>();
     if (haxeClass instanceof HaxeAbstractTypeDeclaration abstractClass) {

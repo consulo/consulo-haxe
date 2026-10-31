@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.execution.console;
 
 import com.intellij.execution.filters.Filter;
-import com.intellij.execution.filters.HyperlinkInfo;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.ui.console.HyperlinkInfo;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.scope.GlobalSearchScope;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Links the {@code path line N} span of a Haxe stack frame to the file. Serves
@@ -17,13 +16,13 @@ public final class HaxeStackTraceFilter implements Filter {
   private final Project project;
   private final GlobalSearchScope scope;
 
-  public HaxeStackTraceFilter(@NotNull Project project, @NotNull GlobalSearchScope scope) {
+  public HaxeStackTraceFilter(Project project, GlobalSearchScope scope) {
     this.project = project;
     this.scope = scope;
   }
 
   @Override
-  public @Nullable Result applyFilter(@NotNull String text, int entireLength) {
+  public @Nullable Result applyFilter(String text, int entireLength) {
     HaxeStackFrameLine frame = HaxeStackFrameLine.parse(text);
     if (frame == null) return null;
     VirtualFile file = HaxeStackFrameFiles.find(project, scope, frame.path());

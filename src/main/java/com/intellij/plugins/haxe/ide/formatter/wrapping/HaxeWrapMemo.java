@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Kind;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Thresholds;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.util.PsiModificationTracker;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.psi.PsiModificationTracker;
 
 import java.util.function.Supplier;
 
@@ -37,7 +36,7 @@ final class HaxeWrapMemo {
                 Thresholds additive, Thresholds logic, HaxeLiteralItemRules.AllThresholds literals,
                 int multiVarSplitWidth, int multiVarFillItemLength) {
 
-    static Inputs of(@NotNull PsiFile file, @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe) {
+    static Inputs of(PsiFile file, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
       long psiModificationCount = PsiModificationTracker.getInstance(file.getProject()).getModificationCount();
       int margin = common.getRootSettings().getRightMargin(HaxeLanguage.INSTANCE);
       return new Inputs(psiModificationCount, file.getModificationStamp(), margin, HaxeJoinedLine.tabSize(common),
@@ -51,8 +50,8 @@ final class HaxeWrapMemo {
   }
 
   /** The node's cached value under the key, recomputed when its inputs have changed. */
-  static <T> T cached(@NotNull ASTNode node, @NotNull Key<Entry<T>> key,
-                      @NotNull CommonCodeStyleSettings common, @NotNull HaxeCodeStyleSettings haxe, @NotNull Supplier<T> compute) {
+  static <T> T cached(ASTNode node, Key<Entry<T>> key,
+                      CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe, Supplier<T> compute) {
     PsiElement psi = node.getPsi();
     PsiFile file = psi.getContainingFile();
     if (file == null) return compute.get();

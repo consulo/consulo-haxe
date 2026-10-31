@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.Location;
-import com.intellij.execution.PsiLocation;
-import com.intellij.execution.testframework.sm.runner.SMTestLocator;
-import com.intellij.openapi.project.Project;
+import consulo.execution.action.Location;
+import consulo.execution.action.PsiLocation;
+import consulo.execution.test.sm.runner.SMTestLocator;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFramework;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFrameworks;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.List;
 
@@ -28,10 +27,10 @@ public final class HaxeTestLocator implements SMTestLocator {
   }
 
   @Override
-  public @NotNull List<Location> getLocation(@NotNull String protocol,
-                                             @NotNull String path,
-                                             @NotNull Project project,
-                                             @NotNull GlobalSearchScope scope) {
+  public List<Location> getLocation(String protocol,
+                                             String path,
+                                             Project project,
+                                             GlobalSearchScope scope) {
     for (HaxeTestFramework framework : HaxeTestFrameworks.ALL) {
       PsiElement resolved = framework.resolveTestLocation(project, scope, protocol, path);
       if (resolved != null) {

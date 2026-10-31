@@ -1,19 +1,19 @@
 package com.intellij.plugins.haxe.v2.editor;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileTypes.FileTypeRegistry;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.popup.JBPopupFactory;
-import com.intellij.openapi.ui.popup.ListPopup;
-import com.intellij.openapi.ui.popup.PopupStep;
-import com.intellij.openapi.ui.popup.util.BaseListPopupStep;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.wm.StatusBar;
-import com.intellij.openapi.wm.StatusBarWidget;
-import com.intellij.openapi.wm.impl.status.EditorBasedStatusBarPopup;
+import consulo.application.AllIcons;
+import consulo.language.editor.CommonDataKeys;
+import consulo.dataContext.DataContext;
+import consulo.document.Document;
+import consulo.virtualFileSystem.fileType.FileTypeRegistry;
+import consulo.project.Project;
+import consulo.ui.ex.popup.JBPopupFactory;
+import consulo.ui.ex.popup.ListPopup;
+import consulo.ui.ex.popup.PopupStep;
+import consulo.ui.ex.popup.BaseListPopupStep;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.project.ui.wm.StatusBar;
+import consulo.project.ui.wm.StatusBarWidget;
+import consulo.ide.impl.idea.openapi.wm.impl.status.EditorBasedStatusBarPopup;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
@@ -25,10 +25,9 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListene
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeResolveContextListener;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeResolveContextStore;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerCaches;
-import com.intellij.util.messages.MessageBusConnection;
+import consulo.component.messagebus.MessageBusConnection;
 import kotlinx.coroutines.CoroutineScope;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.Icon;
 import java.util.ArrayList;
@@ -47,25 +46,25 @@ public final class HaxeResolveContextWidget extends EditorBasedStatusBarPopup {
   public static final String ID = "HaxeResolveContext";
 
   /** A popup row: a context to pin, or the automatic choice ({@code context} null). */
-  private record Choice(@Nullable HaxeResolveContext context, @NotNull String text) {
+  private record Choice(@Nullable HaxeResolveContext context, String text) {
   }
 
-  public HaxeResolveContextWidget(@NotNull Project project, @NotNull CoroutineScope scope) {
+  public HaxeResolveContextWidget(Project project, CoroutineScope scope) {
     super(project, false, scope);
   }
 
   @Override
-  public @NotNull String ID() {
+  public String ID() {
     return ID;
   }
 
   @Override
-  protected @NotNull StatusBarWidget createInstance(@NotNull Project project) {
+  protected StatusBarWidget createInstance(Project project) {
     return new HaxeResolveContextWidget(project, getScope());
   }
 
   @Override
-  public void install(@NotNull StatusBar statusBar) {
+  public void install(StatusBar statusBar) {
     super.install(statusBar);
     // a context choice or a build setting (active file, target, section) changes the answer
     MessageBusConnection connection = getProject().getMessageBus().connect(this);
@@ -82,15 +81,14 @@ public final class HaxeResolveContextWidget extends EditorBasedStatusBarPopup {
   }
 
   @Override
-  protected @NotNull WidgetState getWidgetState(@Nullable VirtualFile file) {
+  protected WidgetState getWidgetState(@Nullable VirtualFile file) {
     if (file == null || !FileTypeRegistry.getInstance().isFileOfType(file, HaxeFileType.INSTANCE)) {
       return WidgetState.HIDDEN;
     }
     return HaxeReadActions.compute(() -> stateFor(file));
   }
 
-  @NotNull
-  private WidgetState stateFor(@NotNull VirtualFile file) {
+  private WidgetState stateFor(VirtualFile file) {
     HaxeResolveContexts contexts = HaxeResolveContexts.getInstance(getProject());
     List<HaxeResolveContext> reaching = contexts.contextsReaching(file);
     HaxeResolveContext current = contexts.contextFor(file);
@@ -107,15 +105,14 @@ public final class HaxeResolveContextWidget extends EditorBasedStatusBarPopup {
     return state;
   }
 
-  @NotNull
-  private static String tooltipFor(@NotNull VirtualFile file, @NotNull HaxeResolveContexts contexts, boolean pinned, int reaching) {
+  private static String tooltipFor(VirtualFile file, HaxeResolveContexts contexts, boolean pinned, int reaching) {
     if (pinned) return HaxeBundle.message("haxe.resolve.context.widget.tooltip.pinned");
     if (contexts.isFollowed(file)) return HaxeBundle.message("haxe.resolve.context.widget.tooltip.followed");
     return HaxeBundle.message("haxe.resolve.context.widget.tooltip.auto", reaching);
   }
 
   @Override
-  protected @Nullable ListPopup createPopup(@NotNull DataContext context) {
+  protected @Nullable ListPopup createPopup(DataContext context) {
     VirtualFile file = CommonDataKeys.VIRTUAL_FILE.getData(context);
     if (file == null) return null;
     List<Choice> choices = HaxeReadActions.compute(() -> choicesFor(file));
@@ -125,8 +122,7 @@ public final class HaxeResolveContextWidget extends EditorBasedStatusBarPopup {
   }
 
   /** The builds containing the file, then "Select automatically" while a pin or a followed context applies. */
-  @NotNull
-  private List<Choice> choicesFor(@NotNull VirtualFile file) {
+  private List<Choice> choicesFor(VirtualFile file) {
     HaxeResolveContexts contexts = HaxeResolveContexts.getInstance(getProject());
     List<Choice> choices = new ArrayList<>();
     for (HaxeResolveContext context : contexts.contextsReaching(file)) {
@@ -138,7 +134,7 @@ public final class HaxeResolveContextWidget extends EditorBasedStatusBarPopup {
     return choices;
   }
 
-  private void apply(@NotNull VirtualFile file, @NotNull Choice choice) {
+  private void apply(VirtualFile file, Choice choice) {
     HaxeResolveContextStore store = HaxeResolveContextStore.getInstance(getProject());
     if (choice.context() == null) {
       store.unpin(file);
@@ -155,14 +151,14 @@ public final class HaxeResolveContextWidget extends EditorBasedStatusBarPopup {
     private final VirtualFile file;
     private final HaxeResolveContext current;
 
-    ChoiceStep(@NotNull VirtualFile file, @NotNull List<Choice> choices, @Nullable HaxeResolveContext current) {
+    ChoiceStep(VirtualFile file, List<Choice> choices, @Nullable HaxeResolveContext current) {
       super(HaxeBundle.message("haxe.resolve.context.popup.title"), choices);
       this.file = file;
       this.current = current;
     }
 
     @Override
-    public @NotNull String getTextFor(Choice value) {
+    public String getTextFor(Choice value) {
       return value.text();
     }
 

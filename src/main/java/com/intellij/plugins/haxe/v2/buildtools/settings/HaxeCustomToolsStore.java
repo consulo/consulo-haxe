@@ -1,14 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +23,7 @@ import java.util.List;
 public final class HaxeCustomToolsStore implements PersistentStateComponent<HaxeCustomToolsStore.State> {
 
   /** {@code workDirectory} may carry root variables; blank means the container root. */
-  public record CustomTool(@NotNull String name, @NotNull String command, @NotNull String workDirectory) {
+  public record CustomTool(String name, String command, String workDirectory) {
   }
 
   public static final class State {
@@ -46,28 +44,26 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
   private State state = new State();
   private final @Nullable Project project;
 
-  public HaxeCustomToolsStore(@NotNull Project project) {
+  public HaxeCustomToolsStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise the store without a project; no events fire then. */
-  @TestOnly
   public HaxeCustomToolsStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeCustomToolsStore getInstance(@NotNull Project project) {
+  public static HaxeCustomToolsStore getInstance(Project project) {
     return project.getService(HaxeCustomToolsStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.containers == null) {
       state.containers = new ArrayList<>();
     }
@@ -76,7 +72,7 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
   }
 
   // Stored lists can carry foreign objects after a format change (type erasure) - drop them.
-  private static void sanitizeTools(@NotNull ContainerTools container) {
+  private static void sanitizeTools(ContainerTools container) {
     if (container.tools == null) {
       container.tools = new ArrayList<>();
       return;
@@ -91,8 +87,7 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
   }
 
   /** The container's custom tools in creation order. */
-  @NotNull
-  public List<CustomTool> getTools(@NotNull String ownerId) {
+  public List<CustomTool> getTools(String ownerId) {
     ContainerTools container = find(ownerId);
     if (container == null) return List.of();
     return container.tools.stream()
@@ -103,14 +98,14 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
 
   /** The container's custom tool by name, or null. */
   @Nullable
-  public CustomTool findTool(@NotNull String ownerId, @NotNull String name) {
+  public CustomTool findTool(String ownerId, String name) {
     return getTools(ownerId).stream()
       .filter(tool -> tool.name().equals(name))
       .findFirst()
       .orElse(null);
   }
 
-  public void addTool(@NotNull String ownerId, @NotNull CustomTool tool) {
+  public void addTool(String ownerId, CustomTool tool) {
     ContainerTools container = getOrCreate(ownerId);
     container.tools.removeIf(existing -> tool.name().equals(existing.name));
     container.tools.add(toState(tool));
@@ -118,7 +113,7 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
   }
 
   /** Replaces the tool named {@code oldName}, keeping its position. */
-  public void updateTool(@NotNull String ownerId, @NotNull String oldName, @NotNull CustomTool tool) {
+  public void updateTool(String ownerId, String oldName, CustomTool tool) {
     ContainerTools container = getOrCreate(ownerId);
     for (int i = 0; i < container.tools.size(); i++) {
       if (oldName.equals(container.tools.get(i).name)) {
@@ -131,7 +126,7 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
     HaxeBuildSettingsListener.publisher(project).customToolsChanged(ownerId);
   }
 
-  public void removeTool(@NotNull String ownerId, @NotNull String name) {
+  public void removeTool(String ownerId, String name) {
     ContainerTools container = find(ownerId);
     if (container != null) {
       container.tools.removeIf(tool -> name.equals(tool.name));
@@ -139,14 +134,12 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
     HaxeBuildSettingsListener.publisher(project).customToolsChanged(ownerId);
   }
 
-  @NotNull
-  private static CustomTool toTool(@NotNull ToolState toolState) {
+  private static CustomTool toTool(ToolState toolState) {
     String command = StringUtil.notNullize(toolState.command);
     return new CustomTool(toolState.name, command, StringUtil.notNullize(toolState.workDirectory));
   }
 
-  @NotNull
-  private static ToolState toState(@NotNull CustomTool tool) {
+  private static ToolState toState(CustomTool tool) {
     ToolState toolState = new ToolState();
     toolState.name = tool.name();
     toolState.command = tool.command();
@@ -155,15 +148,14 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
   }
 
   @Nullable
-  private ContainerTools find(@NotNull String ownerId) {
+  private ContainerTools find(String ownerId) {
     return state.containers.stream()
       .filter(container -> ownerId.equals(container.ownerId))
       .findFirst()
       .orElse(null);
   }
 
-  @NotNull
-  private ContainerTools getOrCreate(@NotNull String ownerId) {
+  private ContainerTools getOrCreate(String ownerId) {
     ContainerTools container = find(ownerId);
     if (container == null) {
       container = new ContainerTools();

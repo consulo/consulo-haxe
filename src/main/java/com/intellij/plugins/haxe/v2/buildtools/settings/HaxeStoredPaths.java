@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,14 +12,13 @@ public final class HaxeStoredPaths {
   }
 
   /** {@code path} after {@code oldPath} moved to {@code newPath}: the new path for the file itself or one below it, else unchanged. */
-  @NotNull
-  public static String moved(@NotNull String path, @NotNull String oldPath, @NotNull String newPath) {
+  public static String moved(String path, String oldPath, String newPath) {
     if (path.equals(oldPath)) return newPath;
     return path.startsWith(oldPath + "/") ? newPath + path.substring(oldPath.length()) : path;
   }
 
   /** Re-keys a path-keyed map in place; whether any key moved. */
-  public static <V> boolean moveKeys(@NotNull Map<String, V> byPath, @NotNull String oldPath, @NotNull String newPath) {
+  public static <V> boolean moveKeys(Map<String, V> byPath, String oldPath, String newPath) {
     List<String> affected = new ArrayList<>();
     for (String path : byPath.keySet()) {
       if (!moved(path, oldPath, newPath).equals(path)) affected.add(path);
@@ -32,7 +30,7 @@ public final class HaxeStoredPaths {
   }
 
   /** Re-points the path values of a map in place; whether any moved. */
-  public static boolean moveValues(@NotNull Map<String, String> byKey, @NotNull String oldPath, @NotNull String newPath) {
+  public static boolean moveValues(Map<String, String> byKey, String oldPath, String newPath) {
     boolean changed = false;
     for (Map.Entry<String, String> entry : byKey.entrySet()) {
       String movedPath = moved(entry.getValue(), oldPath, newPath);
@@ -45,7 +43,7 @@ public final class HaxeStoredPaths {
   }
 
   /** Rewrites the paths of a list in place; whether any moved. */
-  public static boolean moveAll(@NotNull List<String> paths, @NotNull String oldPath, @NotNull String newPath) {
+  public static boolean moveAll(List<String> paths, String oldPath, String newPath) {
     boolean changed = false;
     for (int i = 0; i < paths.size(); i++) {
       String movedPath = moved(paths.get(i), oldPath, newPath);

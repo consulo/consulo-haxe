@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.PathEnvironmentVariableUtil;
-import com.intellij.execution.configurations.PtyCommandLine;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.PathEnvironmentVariableUtil;
+import consulo.ide.impl.idea.execution.configurations.PtyCommandLine;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -28,10 +27,9 @@ public final class HaxeToolCommandLines {
   private HaxeToolCommandLines() {
   }
 
-  @NotNull
-  public static GeneralCommandLine interactive(@NotNull Project project,
-                                               @NotNull String containerId,
-                                               @NotNull List<String> command,
+  public static GeneralCommandLine interactive(Project project,
+                                               String containerId,
+                                               List<String> command,
                                                @Nullable String workDirectory) {
     Path workingDirectory = workDirectory == null ? null : Path.of(workDirectory);
     // the pty hard-wraps output at its column count, and the console view is no terminal
@@ -47,10 +45,9 @@ public final class HaxeToolCommandLines {
    * resolution and tool environment as {@link #interactive}, as a plain pipe
    * so stdin can be fed and stdout captured.
    */
-  @NotNull
-  public static GeneralCommandLine captured(@NotNull Project project,
-                                            @NotNull String containerId,
-                                            @NotNull List<String> command,
+  public static GeneralCommandLine captured(Project project,
+                                            String containerId,
+                                            List<String> command,
                                             @Nullable String workDirectory) {
     Path workingDirectory = workDirectory == null ? null : Path.of(workDirectory);
     GeneralCommandLine commandLine = new GeneralCommandLine(withResolvedExecutable(command))
@@ -60,10 +57,9 @@ public final class HaxeToolCommandLines {
     return withContainerSdkOnPath(project, containerId, commandLine);
   }
 
-  @NotNull
-  private static GeneralCommandLine withContainerSdkOnPath(@NotNull Project project,
-                                                           @NotNull String containerId,
-                                                           @NotNull GeneralCommandLine commandLine) {
+  private static GeneralCommandLine withContainerSdkOnPath(Project project,
+                                                           String containerId,
+                                                           GeneralCommandLine commandLine) {
     return HaxeToolEnvironment.withSdkOnPath(commandLine, HaxeToolPathResolver.resolveSdk(project, containerId));
   }
 
@@ -73,8 +69,7 @@ public final class HaxeToolCommandLines {
    * extensions and fails with error=2. Resolved here, at launch, so building
    * the tool window's model does not stat every PATH entry per command.
    */
-  @NotNull
-  private static List<String> withResolvedExecutable(@NotNull List<String> command) {
+  private static List<String> withResolvedExecutable(List<String> command) {
     if (command.isEmpty()) return command;
     List<String> resolved = new ArrayList<>(command);
     resolved.set(0, PathEnvironmentVariableUtil.findExecutableInWindowsPath(command.getFirst()));

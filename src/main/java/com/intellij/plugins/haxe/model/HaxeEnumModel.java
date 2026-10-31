@@ -15,13 +15,12 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.stream.Stream;
 
 public interface HaxeEnumModel {
-  HaxeEnumValueModel getValue(@NotNull String name);
+  HaxeEnumValueModel getValue(String name);
 
   List<HaxeEnumValueModel> getValues();
 

@@ -18,10 +18,10 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.lang.CodeDocumentationAwareCommenter;
+import consulo.language.CodeDocumentationAwareCommenter;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.psi.PsiComment;
+import consulo.language.ast.IElementType;
 
 /**
  * @author: Fedor.Korotkov

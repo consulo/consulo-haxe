@@ -2,11 +2,10 @@ package com.intellij.plugins.haxe.model.evaluator;
 
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.search.LocalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.scope.LocalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 //TODO find optimal way to do SearchScope (test LocalSearchScope vs RangeLocalSearchScope )
 // if it lags  try adding checkCanceled() to custom scope class
@@ -51,7 +50,7 @@ public class HaxeExpressionEvaluatorSearchUtil {
         return PsiTreeUtil.getParentOfType(parent, HaxeSwitchCaseBlock.class, HaxeBlockStatement.class, HaxeMethod.class);
     }
 
-    private static @NotNull LocalSearchScope createScope(PsiElement block) {
+    private static LocalSearchScope createScope(PsiElement block) {
         return new LocalSearchScope(block);
     }
 }

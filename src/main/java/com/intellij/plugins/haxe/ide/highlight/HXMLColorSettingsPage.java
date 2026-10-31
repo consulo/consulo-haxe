@@ -17,14 +17,13 @@
  */
 package com.intellij.plugins.haxe.ide.highlight;
 
-import com.intellij.openapi.editor.colors.TextAttributesKey;
-import com.intellij.openapi.fileTypes.SyntaxHighlighter;
-import com.intellij.openapi.options.colors.AttributesDescriptor;
-import com.intellij.openapi.options.colors.ColorDescriptor;
-import com.intellij.openapi.options.colors.ColorSettingsPage;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.language.editor.highlight.SyntaxHighlighter;
+import consulo.colorScheme.setting.AttributesDescriptor;
+import consulo.colorScheme.setting.ColorDescriptor;
+import consulo.language.editor.colorScheme.setting.ColorSettingsPage;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Map;
@@ -44,13 +43,11 @@ public class HXMLColorSettingsPage implements ColorSettingsPage {
     return HaxeIcons.HAXE_LOGO;
   }
 
-  @NotNull
   @Override
   public SyntaxHighlighter getHighlighter() {
     return new HXMLSyntaxHighlighter();
   }
 
-  @NotNull
   @Override
   public String getDemoText() {
     return "build-each2.hxml\n" +
@@ -74,19 +71,16 @@ public class HXMLColorSettingsPage implements ColorSettingsPage {
     return null;
   }
 
-  @NotNull
   @Override
   public AttributesDescriptor[] getAttributeDescriptors() {
     return DESCRIPTORS;
   }
 
-  @NotNull
   @Override
   public ColorDescriptor[] getColorDescriptors() {
     return ColorDescriptor.EMPTY_ARRAY;
   }
 
-  @NotNull
   @Override
   public String getDisplayName() {
     return "HXML";

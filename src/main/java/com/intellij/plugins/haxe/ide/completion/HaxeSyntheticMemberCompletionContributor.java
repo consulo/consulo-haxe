@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.openapi.project.Project;
-import com.intellij.patterns.PsiElementPattern;
+import consulo.project.Project;
+import consulo.language.pattern.PsiElementPattern;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.fakes.HaxeSyntheticDeclarations;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.util.ProcessingContext;
 
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.identifierInNewExpression;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInReferenceChain;
 import static com.intellij.plugins.haxe.ide.lookup.HaxeMemberLookupElement.createSynteticMember;
@@ -28,9 +27,9 @@ public class HaxeSyntheticMemberCompletionContributor extends CompletionContribu
   public HaxeSyntheticMemberCompletionContributor() {
     extend(CompletionType.BASIC, ELEMENT_CAPTURE, new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
-                                    @NotNull ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+      protected void addCompletions(CompletionParameters parameters,
+                                    ProcessingContext context,
+                                    CompletionResultSet result) {
         boolean newExpression = identifierInNewExpression.accepts(parameters.getOriginalPosition());
         boolean inChain = isInReferenceChain(parameters.getPosition());
         if (!newExpression && !inChain) {
@@ -40,7 +39,7 @@ public class HaxeSyntheticMemberCompletionContributor extends CompletionContribu
     });
   }
 
-  private static void addSyntheticMembers(@NotNull CompletionResultSet result, @NotNull Project project) {
+  private static void addSyntheticMembers(CompletionResultSet result, Project project) {
     result.addAllElements(createSynteticMember(HaxeSyntheticDeclarations.traceMethod(project).getComponentName()));
     for (HaxeMethod method : HaxeSyntheticDeclarations.targetSyntaxMethods(project)) {
       result.addAllElements(createSynteticMember(method.getComponentName()));

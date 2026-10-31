@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.buildsystem.hxml;
 
-import com.intellij.lang.Language;
+import consulo.language.Language;
 import com.intellij.plugins.haxe.HaxeBundle;
 
 public class HXMLLanguage extends Language {

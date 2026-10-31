@@ -1,22 +1,21 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.KillableColoredProcessHandler;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.process.ProcessOutputType;
-import com.intellij.execution.process.ProcessOutputTypes;
-import com.intellij.openapi.project.Project;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.ide.impl.idea.execution.process.KillableColoredProcessHandler;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.process.ProcessOutputType;
+import consulo.process.ProcessOutputTypes;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.task.ProjectTaskRunner.Result;
 import com.intellij.task.TaskRunnerResults;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.concurrency.AsyncPromise;
 
 import java.io.OutputStream;
@@ -43,7 +42,7 @@ final class HaxeBuildChain extends ProcessHandler {
   private KillableColoredProcessHandler current;
   private boolean stopped;
 
-  HaxeBuildChain(@NotNull Project project, @NotNull List<String> containerIds, @NotNull AsyncPromise<Result> promise) {
+  HaxeBuildChain(Project project, List<String> containerIds, AsyncPromise<Result> promise) {
     this.project = project;
     this.containerIds = containerIds.iterator();
     this.promise = promise;
@@ -80,7 +79,7 @@ final class HaxeBuildChain extends ProcessHandler {
     startCommand(containerId, command, resolved.workDirectory());
   }
 
-  private void startCommand(@NotNull String containerId, @NotNull List<String> command, @Nullable String workDirectory) {
+  private void startCommand(String containerId, List<String> command, @Nullable String workDirectory) {
     KillableColoredProcessHandler handler;
     try {
       GeneralCommandLine commandLine = HaxeToolCommandLines.interactive(project, containerId, command, workDirectory);
@@ -100,11 +99,10 @@ final class HaxeBuildChain extends ProcessHandler {
     if (isStopped()) handler.killProcess();
   }
 
-  @NotNull
-  private ProcessListener forwardingListener(@NotNull String containerId) {
+  private ProcessListener forwardingListener(String containerId) {
     return new ProcessListener() {
       @Override
-      public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
+      public void onTextAvailable(ProcessEvent event, Key outputType) {
         // the handler's only system-typed output is its own command-line echo
         // on startNotify; the container-prefixed line above replaces it
         if (ProcessOutputType.isSystem(outputType)) return;
@@ -112,13 +110,13 @@ final class HaxeBuildChain extends ProcessHandler {
       }
 
       @Override
-      public void processTerminated(@NotNull ProcessEvent event) {
+      public void processTerminated(ProcessEvent event) {
         onCommandExit(containerId, event.getExitCode());
       }
     };
   }
 
-  private void onCommandExit(@NotNull String containerId, int exitCode) {
+  private void onCommandExit(String containerId, int exitCode) {
     boolean wasStopped;
     synchronized (lock) {
       current = null;
@@ -137,12 +135,12 @@ final class HaxeBuildChain extends ProcessHandler {
     }
   }
 
-  private void finish(@NotNull Result result, int exitCode) {
+  private void finish(Result result, int exitCode) {
     notifyProcessTerminated(exitCode);
     promise.setResult(result);
   }
 
-  private void printSystem(@NotNull String line) {
+  private void printSystem(String line) {
     notifyTextAvailable(line + "\n", ProcessOutputTypes.SYSTEM);
   }
 
@@ -183,7 +181,7 @@ final class HaxeBuildChain extends ProcessHandler {
 
   /** Console input reaches whichever command is running, so a tool's prompt can be answered. */
   @Override
-  public @NotNull OutputStream getProcessInput() {
+  public OutputStream getProcessInput() {
     return new HaxeForwardingProcessInput(this::runningInput);
   }
 

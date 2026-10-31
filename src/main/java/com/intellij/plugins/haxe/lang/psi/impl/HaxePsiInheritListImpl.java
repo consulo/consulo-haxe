@@ -18,16 +18,15 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
 import com.intellij.psi.*;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ArrayFactory;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ArrayFactory;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -52,7 +51,6 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
   HaxeInheritList[] EMPTY_ARRAY = new HaxeInheritList[0];
 
   ArrayFactory<HaxeInheritList> ARRAY_FACTORY = new ArrayFactory<HaxeInheritList>() {
-    @NotNull
     @Override
     public HaxeInheritList[] create(int count) {
       return count == 0 ? EMPTY_ARRAY : new HaxeInheritList[count];
@@ -69,7 +67,7 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
   }
 
 
-  public PsiClassType @NotNull [] getReferencedImplements() {
+  public PsiClassType [] getReferencedImplements() {
     List<HaxeType> typeList = getImplementTypes();
     List<HaxeClass> list = new ArrayList<>();
     for (HaxeType haxeType : typeList) {
@@ -81,7 +79,7 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
     return createPsiClassTypes(list.toArray(HaxeClass[]::new));
   }
 
-  public PsiClassType @NotNull [] getReferencedExtends() {
+  public PsiClassType [] getReferencedExtends() {
     List<HaxeType> typeList = getExtendsTypes();
 
     List<HaxeClass> list = new ArrayList<>();
@@ -115,7 +113,6 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
 
 
 
-  @NotNull
   @Override
   public PsiClassType[] getReferencedTypes() {
     log.debug("getReferencedTypes");
@@ -129,7 +126,6 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
     return types;
   }
 
-  @NotNull
   @Override
   public PsiJavaCodeReferenceElement[] getReferenceElements() {
     log.debug("getReferenceElements");
@@ -150,7 +146,6 @@ public abstract class HaxePsiInheritListImpl extends HaxeContainerStubPsiElement
     return null;
   }
 
-  @NotNull
   public List<HaxeType> getTypeList() {
     List<HaxeType> typeList = getExtendsTypes();
     typeList.addAll(getImplementTypes());

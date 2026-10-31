@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +23,7 @@ final class HaxeCoalescingRunner {
   private boolean running;
   private List<Runnable> pending;
 
-  HaxeCoalescingRunner(@NotNull Consumer<Runnable> startRun) {
+  HaxeCoalescingRunner(Consumer<Runnable> startRun) {
     this.startRun = startRun;
   }
 
@@ -42,11 +41,11 @@ final class HaxeCoalescingRunner {
     start(callbacks);
   }
 
-  private void start(@NotNull List<Runnable> callbacks) {
+  private void start(List<Runnable> callbacks) {
     startRun.accept(() -> finish(callbacks));
   }
 
-  private void finish(@NotNull List<Runnable> callbacks) {
+  private void finish(List<Runnable> callbacks) {
     callbacks.forEach(Runnable::run);
     List<Runnable> followUp;
     synchronized (this) {

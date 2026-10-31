@@ -16,15 +16,15 @@
  */
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.progress.ProcessCanceledException;
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.component.ProcessCanceledException;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.util.HaxeStringUtil;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiFileSystemItem;
-import com.intellij.psi.PsiManager;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiFileSystemItem;
+import consulo.language.psi.PsiManager;
 import lombok.CustomLog;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 @CustomLog
 public class HaxeSourceRootModel {

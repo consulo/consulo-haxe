@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.application.Application;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ReadAction;
+import consulo.application.Application;
+import consulo.application.ApplicationManager;
+import consulo.application.ReadAction;
 import java.util.function.Supplier;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Read-action helper for MIXED-context code paths. The platform splits the
@@ -21,7 +20,7 @@ public final class HaxeReadActions {
   }
 
   /** The computation's result under the read lock, via the form the current thread sanctions. */
-  public static <T> T compute(@NotNull Supplier<T> computation) {
+  public static <T> T compute(Supplier<T> computation) {
     Application application = ApplicationManager.getApplication();
     if (application.isReadAccessAllowed()) {
       return computation.get();

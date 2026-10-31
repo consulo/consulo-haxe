@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.ide.inspections.hierarchy;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
@@ -17,7 +16,7 @@ import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 public class HaxeMethodSignatureCompatibilityInspection extends HaxeInspection {
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeMethod.class, HaxeMethodSignatureCompatibilityInspection::checkSignatureAgainstAncestor);
   }
 
@@ -41,14 +40,14 @@ public class HaxeMethodSignatureCompatibilityInspection extends HaxeInspection {
   }
 
   public static boolean checkMethodsSignatureCompatibility(
-    @NotNull final HaxeMethodModel currentMethod,
-    @NotNull final HaxeMethodModel parentMethod ) {
+    final HaxeMethodModel currentMethod,
+    final HaxeMethodModel parentMethod ) {
     return checkMethodsSignatureCompatibility(currentMethod,parentMethod, null, false);
   }
 
   public static boolean checkMethodsSignatureCompatibility(
-    @NotNull final HaxeMethodModel currentMethod,
-    @NotNull final HaxeMethodModel parentMethod,
+    final HaxeMethodModel currentMethod,
+    final HaxeMethodModel parentMethod,
     final HaxeProblemReporter reporter,
     boolean shouldAnnotate) {
 

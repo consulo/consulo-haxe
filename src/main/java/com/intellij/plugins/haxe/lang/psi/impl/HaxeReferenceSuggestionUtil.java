@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.lookup.*;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.fakes.impl.HaxeFakeComponentBindMethod;
@@ -18,13 +18,12 @@ import com.intellij.plugins.haxe.util.HaxeAbstractForwardUtil;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.psi.JavaPsiFacade;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.ResolveState;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.resolve.ResolveState;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -278,7 +277,7 @@ public class HaxeReferenceSuggestionUtil {
             HaxeFakeComponentBindMethod bind = new HaxeFakeComponentBindMethod(identifier, method);
             variants.add(HaxeSyntheticLookupElements.bind(bind));
     }
-    private static void addFunctionBindSuggestion(List<HaxeLookupElement> variants, HaxePsiField haxeField, @NotNull SpecificFunctionReference functionReference, HaxeReferenceImpl haxeReference) {
+    private static void addFunctionBindSuggestion(List<HaxeLookupElement> variants, HaxePsiField haxeField, SpecificFunctionReference functionReference, HaxeReferenceImpl haxeReference) {
 
         PsiElement elementContext = functionReference.getElementContext();
         if(elementContext instanceof HaxeMethodDeclaration method) {
@@ -376,7 +375,7 @@ public class HaxeReferenceSuggestionUtil {
     }
 
     /** Whether the module declares a type of its own name in its package. */
-    private static boolean hasMainType(@NotNull FullyQualifiedInfo module, @NotNull Project project, @NotNull GlobalSearchScope scope) {
+    private static boolean hasMainType(FullyQualifiedInfo module, Project project, GlobalSearchScope scope) {
         String moduleName = module.getModuleName();
         if (moduleName == null) return false;
         return HaxeClassNameUnifiedIndex.getCompletionData(moduleName, project, scope).stream()
@@ -432,7 +431,7 @@ public class HaxeReferenceSuggestionUtil {
     return variants;
     }
 
-    private static  @NotNull List<HaxeUsingModel> findImportHxFileUsingModels(HaxeFileModel haxeFileModel) {
+    private static  List<HaxeUsingModel> findImportHxFileUsingModels(HaxeFileModel haxeFileModel) {
         final List<HaxeUsingModel> usingModels = new ArrayList<>();
         HaxeResolveUtil.walkDirectoryImports(haxeFileModel, (importModel) ->{
             usingModels.addAll(importModel.getUsingModels());

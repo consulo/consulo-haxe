@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFileSystemItem;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.PsiReferenceBase;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFileSystemItem;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiReferenceBase;
+import org.jspecify.annotations.Nullable;
 
 import java.util.regex.Pattern;
 
@@ -27,7 +26,7 @@ public class HaxeStringFilePathReference extends PsiReferenceBase<HaxeStringLite
 
   private final String value;
 
-  public HaxeStringFilePathReference(@NotNull HaxeStringLiteralExpression literal, @NotNull TextRange range, @NotNull String value) {
+  public HaxeStringFilePathReference(HaxeStringLiteralExpression literal, TextRange range, String value) {
     super(literal, range, true);
     this.value = value;
   }
@@ -44,7 +43,7 @@ public class HaxeStringFilePathReference extends PsiReferenceBase<HaxeStringLite
 
   /** The file (or directory) the path denotes, or null — the three-base lookup. */
   @Nullable
-  public static VirtualFile resolveFile(@NotNull PsiElement context, @NotNull String path) {
+  public static VirtualFile resolveFile(PsiElement context, String path) {
     String normalized = path.replace('\\', '/');
     if (normalized.isEmpty()) return null;
 
@@ -74,13 +73,13 @@ public class HaxeStringFilePathReference extends PsiReferenceBase<HaxeStringLite
    * bare word that happens to match a file never lights up as a link but
    * still completes on explicit request.
    */
-  public static boolean looksLikePath(@NotNull String value) {
+  public static boolean looksLikePath(String value) {
     return value.indexOf('/') >= 0 || value.indexOf('\\') >= 0 || NAME_WITH_EXTENSION.matcher(value).matches();
   }
 
   // a drive-letter prefix (C:/) or a leading slash - anything else is
   // treated as relative and never handed to the local file system root
-  static boolean looksAbsolute(@NotNull String path) {
+  static boolean looksAbsolute(String path) {
     String normalized = path.replace('\\', '/');
     if (normalized.startsWith("/")) return true;
     return normalized.length() > 2

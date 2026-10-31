@@ -1,14 +1,12 @@
 package com.intellij.plugins.haxe.runner.neko;
 
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.ConfigurationType;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.openapi.project.Project;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.ConfigurationType;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import icons.HaxeIcons;
 import javax.swing.Icon;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
 
 /** The Neko flavour of the Haxe run configuration group; {@link NekoRunner} keys on its configurations. */
 public class NekoConfigurationFactory extends ConfigurationFactory {
@@ -18,7 +16,6 @@ public class NekoConfigurationFactory extends ConfigurationFactory {
   }
 
   @Override
-  @NotNull
   public String getName() {
     return HaxeDebuggerBundle.message("neko.runner.configuration.name");
   }
@@ -29,12 +26,12 @@ public class NekoConfigurationFactory extends ConfigurationFactory {
   }
 
   @Override
-  public @NotNull RunConfiguration createTemplateConfiguration(@NotNull Project project) {
+  public RunConfiguration createTemplateConfiguration(Project project) {
     return new NekoRunConfiguration(HaxeDebuggerBundle.message("neko.runner.configuration.name"), project, this);
   }
 
   @Override
-  public @NotNull @NonNls String getId() {
+  public String getId() {
     // must not come from a localized bundle
     return "Neko Application";
   }

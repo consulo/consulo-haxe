@@ -17,15 +17,15 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.generation.ClassMember;
-import com.intellij.codeInsight.generation.MemberChooserObject;
-import com.intellij.codeInsight.generation.PsiElementMemberChooserObject;
-import com.intellij.navigation.ItemPresentation;
-import com.intellij.openapi.util.Iconable;
+import consulo.ide.impl.idea.codeInsight.generation.ClassMember;
+import consulo.ide.impl.idea.codeInsight.generation.MemberChooserObject;
+import consulo.ide.impl.idea.codeInsight.generation.PsiElementMemberChooserObject;
+import consulo.navigation.ItemPresentation;
+import consulo.component.util.Iconable;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov

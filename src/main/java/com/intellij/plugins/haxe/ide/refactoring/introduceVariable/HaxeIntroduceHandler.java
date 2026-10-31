@@ -18,22 +18,22 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.introduceVariable;
 
-import com.intellij.codeInsight.CodeInsightUtilCore;
-import com.intellij.codeInsight.template.TemplateBuilderImpl;
-import com.intellij.codeInsight.template.impl.TemplateManagerImpl;
-import com.intellij.codeInsight.template.impl.TemplateState;
-import com.intellij.injected.editor.EditorWindow;
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.command.CommandProcessor;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.editor.CaretModel;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.SelectionModel;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.CodeInsightUtilCore;
+import consulo.language.editor.impl.internal.template.TemplateBuilderImpl;
+import consulo.ide.impl.idea.codeInsight.template.impl.TemplateManagerImpl;
+import consulo.language.editor.template.TemplateState;
+import consulo.language.editor.inject.EditorWindow;
+import consulo.language.ast.ASTNode;
+import consulo.dataContext.DataContext;
+import consulo.application.ApplicationManager;
+import consulo.undoRedo.CommandProcessor;
+import consulo.language.editor.WriteCommandAction;
+import consulo.logging.Logger;
+import consulo.codeEditor.CaretModel;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.SelectionModel;
+import consulo.project.Project;
 import com.intellij.openapi.util.Pass;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
@@ -45,17 +45,16 @@ import com.intellij.plugins.haxe.util.HaxeNameKind;
 import com.intellij.plugins.haxe.util.HaxeNameSuggesterUtil;
 import com.intellij.plugins.haxe.util.HaxeSuggestedNames;
 import com.intellij.psi.*;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.refactoring.IntroduceTargetChooser;
-import com.intellij.refactoring.RefactoringActionHandler;
-import com.intellij.refactoring.introduce.inplace.InplaceVariableIntroducer;
-import com.intellij.refactoring.introduce.inplace.OccurrencesChooser;
-import com.intellij.refactoring.util.CommonRefactoringUtil;
-import com.intellij.util.Function;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.editor.refactoring.IntroduceTargetChooser;
+import consulo.language.editor.refactoring.action.RefactoringActionHandler;
+import consulo.language.editor.refactoring.introduce.inplace.InplaceVariableIntroducer;
+import consulo.language.editor.refactoring.introduce.inplace.OccurrencesChooser;
+import consulo.language.editor.refactoring.util.CommonRefactoringUtil;
+import java.util.function.Function;
 import org.intellij.lang.regexp.RegExpFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -65,7 +64,7 @@ import java.util.*;
 @SuppressWarnings("MethodMayBeStatic")
 public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
 
-  protected   @NotNull String getActionName() {
+  protected   String getActionName() {
     return "Introduce Variable";
   }
 
@@ -111,12 +110,12 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
 
   protected final String myDialogTitle;
 
-  public HaxeIntroduceHandler(@NotNull final String dialogTitle) {
+  public HaxeIntroduceHandler(final String dialogTitle) {
     myDialogTitle = dialogTitle;
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file, DataContext dataContext) {
+  public void invoke(Project project, Editor editor, PsiFile file, DataContext dataContext) {
 
     CommandProcessor.getInstance().executeCommand(project, () -> {
       performAction(new HaxeIntroduceOperation(project, editor, file, null, getActionName()));
@@ -131,7 +130,7 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
   }
 
   @Override
-  public void invoke(@NotNull Project project, @NotNull PsiElement[] elements, DataContext dataContext) {
+  public void invoke(Project project, PsiElement[] elements, DataContext dataContext) {
   }
 
   protected void performAction(HaxeIntroduceOperation operation) {
@@ -359,7 +358,7 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
   }
 
 
-  protected List<PsiElement> getOccurrences(PsiElement element, @NotNull final PsiElement expression) {
+  protected List<PsiElement> getOccurrences(PsiElement element, final PsiElement expression) {
     PsiElement context = element;
     HaxeComponentType type = null;
     do {
@@ -480,7 +479,6 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
     return createDeclaration(operation.getProject(), assignmentText, anchor);
   }
 
-  @NotNull
   private String toTypeText(HaxeTypeOrAnonymous toa) {
     String ret = null;
     if (null != toa.getAnonymousType()) {
@@ -496,7 +494,7 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
     return HaxeElementGenerator.createStatementFromText(project, text);
   }
 
-  private PsiElement performReplace(@NotNull final PsiElement declaration, final HaxeIntroduceOperation operation) {
+  private PsiElement performReplace(final PsiElement declaration, final HaxeIntroduceOperation operation) {
     final PsiElement expression = operation.getInitializer();
     final Project project = operation.getProject();
 
@@ -558,14 +556,14 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
     return null;
   }
 
-  protected void modifyDeclaration(@NotNull PsiElement declaration, HaxeIntroduceOperation operation) {
+  protected void modifyDeclaration(PsiElement declaration, HaxeIntroduceOperation operation) {
     final PsiElement newLineNode = PsiParserFacade.getInstance(declaration.getProject()).createWhiteSpaceFromText("\n");
     final PsiElement parent = declaration.getParent();
     parent.addAfter(newLineNode, declaration);
   }
 
   @Nullable
-  protected HaxeReference createExpression(Project project, @NotNull HaxeIntroduceOperation operation) {
+  protected HaxeReference createExpression(Project project, HaxeIntroduceOperation operation) {
     return HaxeElementGenerator.createReferenceFromText(project, operation.getName());
   }
 
@@ -612,9 +610,9 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
   }
 
   @Nullable
-  protected abstract PsiElement addDeclaration(@NotNull final PsiElement expression,
-                                               @NotNull final PsiElement declaration,
-                                               @NotNull HaxeIntroduceOperation operation);
+  protected abstract PsiElement addDeclaration(final PsiElement expression,
+                                               final PsiElement declaration,
+                                               HaxeIntroduceOperation operation);
 
 
   public static class HaxeInplaceVariableIntroducer extends InplaceVariableIntroducer<PsiElement> {

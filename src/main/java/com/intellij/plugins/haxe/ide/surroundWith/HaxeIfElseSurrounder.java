@@ -18,21 +18,19 @@
  */
 package com.intellij.plugins.haxe.ide.surroundWith;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeGuardedStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeIfStatement;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeStatementUtils;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeIfElseSurrounder extends HaxeManyStatementsSurrounder {
-  @NotNull
   @Override
   protected PsiElement doSurroundElements(PsiElement[] elements, PsiElement parent) {
     final HaxeIfStatement ifStatement =

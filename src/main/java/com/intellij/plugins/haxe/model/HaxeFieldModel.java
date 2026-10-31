@@ -24,17 +24,16 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFieldStub;
 import com.intellij.plugins.haxe.lang.util.HaxeExpressionUtil;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.StubBasedPsiElement;
-import com.intellij.util.ObjectUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.StubBasedPsiElement;
+import consulo.ide.impl.idea.util.ObjectUtils;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
 public class HaxeFieldModel extends HaxeMemberModel {
 
-  public HaxeFieldModel(@NotNull HaxePsiField element) {
+  public HaxeFieldModel(HaxePsiField element) {
     super(element);
   }
 
@@ -107,7 +106,6 @@ public class HaxeFieldModel extends HaxeMemberModel {
     return (list.size() > index) ? list.get(index) : null;
   }
 
-  @NotNull
   public HaxePsiField getPsiField() {
     return (HaxePsiField)getBasePsi();
   }
@@ -122,14 +120,12 @@ public class HaxeFieldModel extends HaxeMemberModel {
     return getAccessorPsi(1);
   }
 
-  @NotNull
   public HaxeAccessorType getSetterType() {
     HaxeFieldStub stub = getFieldStub();
     if (stub != null) return HaxeAccessorType.from(stub.getSetter());
     return HaxeAccessorType.fromPsi(getSetterPsi());
   }
 
-  @NotNull
   public HaxeAccessorType getGetterType() {
     HaxeFieldStub stub = getFieldStub();
     if (stub != null) return HaxeAccessorType.from(stub.getGetter());

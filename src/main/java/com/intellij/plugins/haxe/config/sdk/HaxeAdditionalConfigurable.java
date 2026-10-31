@@ -17,21 +17,21 @@
  */
 package com.intellij.plugins.haxe.config.sdk;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.options.ConfigurationException;
-import com.intellij.openapi.projectRoots.AdditionalDataConfigurable;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.projectRoots.SdkModificator;
-import com.intellij.openapi.util.Disposer;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.disposer.Disposable;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.ReadAction;
+import consulo.configurable.ConfigurationException;
+import consulo.content.bundle.AdditionalDataConfigurable;
+import consulo.content.bundle.Sdk;
+import consulo.content.bundle.SdkModificator;
+import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.config.sdk.ui.HaxeAdditionalConfigurablePanel;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeRuntimeTool;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;

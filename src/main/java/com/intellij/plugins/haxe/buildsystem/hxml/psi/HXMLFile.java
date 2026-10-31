@@ -17,21 +17,19 @@
  */
 package com.intellij.plugins.haxe.buildsystem.hxml.psi;
 
-import com.intellij.extapi.psi.PsiFileBase;
-import com.intellij.openapi.fileTypes.FileType;
+import consulo.language.impl.psi.PsiFileBase;
+import consulo.virtualFileSystem.fileType.FileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
-import com.intellij.psi.FileViewProvider;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.file.FileViewProvider;
 
 import javax.swing.*;
 
 public class HXMLFile extends PsiFileBase {
-  public HXMLFile(@NotNull FileViewProvider viewProvider) {
+  public HXMLFile(FileViewProvider viewProvider) {
     super(viewProvider, HXMLLanguage.INSTANCE);
   }
 
-  @NotNull
   @Override
   public FileType getFileType() {
     return HXMLFileType.INSTANCE;

@@ -4,12 +4,11 @@ import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiWhiteSpace;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +28,7 @@ final class HaxeConditionalRuns {
 
   /** The run's {@code #if} or {@code #elseif} directive, null for any other leaf before it. */
   @Nullable
-  static PsiElement directiveOf(@NotNull PsiElement runHead) {
+  static PsiElement directiveOf(PsiElement runHead) {
     PsiElement directive = PsiTreeUtil.prevLeaf(runHead);
     if (directive == null) return null;
     IElementType type = directive.getNode().getElementType();
@@ -38,7 +37,7 @@ final class HaxeConditionalRuns {
 
   /** The first leaf of the branch the run guards, skipping whitespace; null at the end of the file. */
   @Nullable
-  static PsiElement branchStart(@NotNull PsiElement runHead) {
+  static PsiElement branchStart(PsiElement runHead) {
     PsiElement leaf = PsiTreeUtil.nextLeaf(runHead);
     while (isConditionLeaf(leaf) || leaf instanceof PsiWhiteSpace) {
       leaf = PsiTreeUtil.nextLeaf(leaf);
@@ -47,8 +46,7 @@ final class HaxeConditionalRuns {
   }
 
   /** The head of the run this condition leaf belongs to. */
-  @NotNull
-  static PsiElement runHead(@NotNull PsiElement expression) {
+  static PsiElement runHead(PsiElement expression) {
     PsiElement head = expression;
     for (PsiElement leaf = PsiTreeUtil.prevLeaf(head); isConditionLeaf(leaf); leaf = PsiTreeUtil.prevLeaf(leaf)) {
       head = leaf;
@@ -57,8 +55,7 @@ final class HaxeConditionalRuns {
   }
 
   /** The condition's source text, all leaves of the run joined. */
-  @NotNull
-  static String runText(@NotNull PsiElement runHead) {
+  static String runText(PsiElement runHead) {
     StringBuilder text = new StringBuilder(runHead.getText());
     for (PsiElement leaf = PsiTreeUtil.nextLeaf(runHead); isConditionLeaf(leaf); leaf = PsiTreeUtil.nextLeaf(leaf)) {
       text.append(leaf.getText());
@@ -75,7 +72,7 @@ final class HaxeConditionalRuns {
    * {@code #if} outside an inactive region; an {@code #elseif} only while no
    * earlier branch of its chain was taken.
    */
-  static boolean wouldBeEvaluated(@NotNull PsiElement directive, @NotNull Map<String, String> definitions) {
+  static boolean wouldBeEvaluated(PsiElement directive, Map<String, String> definitions) {
     if (directive.getNode().getElementType() == PPIF) {
       return !inDeadRegion(directive);
     }
@@ -88,7 +85,7 @@ final class HaxeConditionalRuns {
    * evaluated only when the chain start sits in live code and none of those
    * conditions holds.
    */
-  private static boolean elseifWouldBeEvaluated(@NotNull PsiElement elseifDirective, @NotNull Map<String, String> definitions) {
+  private static boolean elseifWouldBeEvaluated(PsiElement elseifDirective, Map<String, String> definitions) {
     List<String> earlierConditions = new ArrayList<>();
     StringBuilder pendingCondition = null;
     int depth = 0;
@@ -120,7 +117,7 @@ final class HaxeConditionalRuns {
     return false;  // no opening #if found - malformed chain, stay silent
   }
 
-  private static boolean noEarlierBranchTaken(@NotNull List<String> earlierConditions, @NotNull Map<String, String> definitions) {
+  private static boolean noEarlierBranchTaken(List<String> earlierConditions, Map<String, String> definitions) {
     for (String conditionText : earlierConditions) {
       HaxeConditionalExpression earlier = HaxeConditionalExpression.fromCondition(conditionText);
       if (earlier == null) return false;           // cannot model the chain - stay silent
@@ -134,7 +131,7 @@ final class HaxeConditionalRuns {
    * preceding content is dead-branch material. Even a whitespace leaf counts
    * when it lives inside the dead blob (a whitespace-only region is one).
    */
-  private static boolean inDeadRegion(@NotNull PsiElement directive) {
+  private static boolean inDeadRegion(PsiElement directive) {
     for (PsiElement before = PsiTreeUtil.prevLeaf(directive); before != null; before = PsiTreeUtil.prevLeaf(before)) {
       if (before instanceof HaxeInactiveBody || AnnotatorUtil.isInInactiveBranch(before)) return true;
       if (!(before instanceof PsiWhiteSpace)) return false;

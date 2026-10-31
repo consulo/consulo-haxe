@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.conditional.settings;
 
-import com.intellij.codeInsight.daemon.DaemonCodeAnalyzer;
-import com.intellij.openapi.options.Configurable;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.project.ProjectManager;
+import consulo.language.editor.DaemonCodeAnalyzer;
+import consulo.configurable.Configurable;
+import consulo.project.Project;
+import consulo.project.ProjectManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.ui.JBIntSpinner;
-import com.intellij.util.ui.FormBuilder;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.util.FormBuilder;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -22,7 +21,7 @@ public class HaxeConditionalCompilationSettingsConfigurable implements Configura
     new JBIntSpinner(new HaxeConditionalCompilationSettings.State().dimIntensityPercent, 0, 100);
 
   @Override
-  public @Nls String getDisplayName() {
+  public String getDisplayName() {
     return HaxeBundle.message("haxe.settings.cc.name");
   }
 

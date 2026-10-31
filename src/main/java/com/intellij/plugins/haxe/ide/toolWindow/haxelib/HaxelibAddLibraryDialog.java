@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.fileChooser.FileChooserDescriptor;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.ui.ValidationInfo;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.fileChooser.FileChooserDescriptor;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.project.Project;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.ui.ex.awt.ValidationInfo;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.haxelib.HaxelibGitSpec;
 import com.intellij.plugins.haxe.haxelib.HaxelibMetadata;
 import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
-import com.intellij.ui.DocumentAdapter;
-import com.intellij.ui.components.JBRadioButton;
-import com.intellij.ui.components.JBTextField;
-import com.intellij.util.io.HttpRequests;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.event.DocumentAdapter;
+import consulo.ide.impl.idea.ui.components.JBRadioButton;
+import consulo.ui.ex.awt.JBTextField;
+import consulo.http.HttpRequests;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -56,7 +55,7 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
   // the last raw url a name fetch ran for - focus flips must not refetch
   private String fetchedNameUrl = "";
 
-  HaxelibAddLibraryDialog(@NotNull Project project) {
+  HaxelibAddLibraryDialog(Project project) {
     super(project);
     setTitle(HaxeBundle.message("haxelib.explorer.add.dialog.title"));
 
@@ -74,7 +73,7 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
 
     devDirectoryField.getTextField().getDocument().addDocumentListener(new DocumentAdapter() {
       @Override
-      protected void textChanged(@NotNull DocumentEvent e) {
+      protected void textChanged(DocumentEvent e) {
         fillNameFromDevDirectory();
       }
     });
@@ -129,7 +128,7 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
   }
 
   @Nullable
-  private static String fetchHaxelibJsonName(@NotNull String rawUrl) {
+  private static String fetchHaxelibJsonName(String rawUrl) {
     try {
       String content = HttpRequests.request(rawUrl)
         .connectTimeout(3000)
@@ -149,7 +148,7 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
   }
 
   @Override
-  protected @NotNull JComponent createCenterPanel() {
+  protected JComponent createCenterPanel() {
     panel.setPreferredSize(JBUI.size(480, -1));
     return panel;
   }
@@ -179,7 +178,7 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
     return null;
   }
 
-  private static boolean isExistingDirectory(@NotNull String text) {
+  private static boolean isExistingDirectory(String text) {
     if (text.isEmpty()) return false;
     try {
       return Files.isDirectory(Path.of(text));
@@ -189,7 +188,6 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
     }
   }
 
-  @NotNull
   String getLibraryName() {
     return nameField.getText().trim();
   }
@@ -198,12 +196,10 @@ final class HaxelibAddLibraryDialog extends DialogWrapper {
     return devRadio.isSelected();
   }
 
-  @NotNull
   String getDevDirectory() {
     return devDirectoryField.getText().trim();
   }
 
-  @NotNull
   String getGitUrl() {
     return gitUrlField.getText().trim();
   }

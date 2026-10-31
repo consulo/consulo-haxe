@@ -1,36 +1,35 @@
 package com.intellij.plugins.haxe.ide.documentation.providers;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.model.Pointer;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.util.text.HtmlBuilder;
-import com.intellij.openapi.util.text.HtmlChunk;
+import consulo.document.util.TextRange;
+import consulo.application.util.HtmlBuilder;
+import consulo.application.util.HtmlChunk;
 import com.intellij.openapi.util.text.Strings;
 import com.intellij.platform.backend.documentation.DocumentationResult;
 import com.intellij.platform.backend.documentation.DocumentationTarget;
 import com.intellij.platform.backend.presentation.TargetPresentation;
 import com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationRenderer;
 import com.intellij.plugins.haxe.ide.lookup.HaxeMetadataLookupElement;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
 class HaxeMetadataDocumentationTarget implements DocumentationTarget {
-    private final @NotNull PsiFile psiFile;
+    private final PsiFile psiFile;
     private final TextRange rangeInFile;
     private final HaxeMetadataLookupElement element;
     private final String name;
 
-    public HaxeMetadataDocumentationTarget(@NotNull PsiFile psiFile, @NotNull TextRange rangeInFile, @NotNull HaxeMetadataLookupElement element) {
+    public HaxeMetadataDocumentationTarget(PsiFile psiFile, TextRange rangeInFile, HaxeMetadataLookupElement element) {
         this.name = element.name;
 
         this.psiFile = psiFile;
         this.rangeInFile = rangeInFile;
         this.element = element;
     }
-    public HaxeMetadataDocumentationTarget(@NotNull PsiFile psiFile, @NotNull TextRange rangeInFile, String name) {
+    public HaxeMetadataDocumentationTarget(PsiFile psiFile, TextRange rangeInFile, String name) {
         this.name = name;
 
         this.psiFile = psiFile;
@@ -39,12 +38,12 @@ class HaxeMetadataDocumentationTarget implements DocumentationTarget {
     }
 
     @Override
-    public @NotNull TargetPresentation computePresentation() {
+    public TargetPresentation computePresentation() {
         return TargetPresentation.builder("").presentation();
     }
 
     @Override
-    public @NotNull Pointer<? extends DocumentationTarget> createPointer() {
+    public Pointer<? extends DocumentationTarget> createPointer() {
         if(element != null) {
             return Pointer.fileRangePointer(psiFile, rangeInFile, (psiFile1, rangeInFile1) -> new HaxeMetadataDocumentationTarget(psiFile1, rangeInFile1, element));
         }else {
@@ -73,11 +72,11 @@ class HaxeMetadataDocumentationTarget implements DocumentationTarget {
                 .toString();
     }
 
-    private static @NotNull HtmlChunk createPlatformFooter(HaxeMetadataDocumentations.MetadataInfo info) {
+    private static HtmlChunk createPlatformFooter(HaxeMetadataDocumentations.MetadataInfo info) {
         return HtmlChunk.span().addText("Platforms: " + Strings.join(info.getPlatforms(),",")).italic();
     }
 
-    private static @NotNull HtmlChunk renderArgs(List<String> arguments) {
+    private static HtmlChunk renderArgs(List<String> arguments) {
         if(arguments.isEmpty()) return HtmlChunk.empty();
         return HtmlChunk.span().addText(" ( "+Strings.join(arguments, ", ")+" )").italic();
     }

@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.compiler.settings;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Where completion and resolve get their symbols: from the IDE's static
@@ -27,12 +26,10 @@ public enum HaxeCompletionMode {
   }
 
   /** Stable identifier used for persistence. */
-  @NotNull
   public String getId() {
     return id;
   }
 
-  @NotNull
   public String getPresentableText() {
     return HaxeBundle.message(presentableKey);
   }
@@ -41,7 +38,6 @@ public enum HaxeCompletionMode {
     return this != IDE_ONLY;
   }
 
-  @NotNull
   public static HaxeCompletionMode fromId(@Nullable String id) {
     for (HaxeCompletionMode mode : values()) {
       if (mode.id.equals(id)) return mode;

@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,8 +23,7 @@ public final class HaxeCaptureFiles {
    * session while the stable name keeps pinned tabs and same-named files
    * from other projects working.
    */
-  @NotNull
-  public static Path perCaptureSessionPath(@NotNull Path base) {
+  public static Path perCaptureSessionPath(Path base) {
     Path captures = base.resolveSibling("captures");
     String stamp = LocalDateTime.now().format(CAPTURE_STAMP);
     Path directory = captures.resolve(stamp);

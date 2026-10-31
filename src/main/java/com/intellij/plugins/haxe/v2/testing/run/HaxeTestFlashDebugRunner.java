@@ -1,29 +1,28 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunProfile;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RunnerSettings;
-import com.intellij.execution.executors.DefaultDebugExecutor;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunProfile;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RunnerSettings;
+import consulo.execution.debug.DefaultDebugExecutor;
 import com.intellij.execution.process.NopProcessHandler;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.execution.runners.GenericProgramRunner;
-import com.intellij.execution.testframework.sm.SMTestRunnerConnectionUtil;
-import com.intellij.execution.testframework.sm.runner.SMTRunnerConsoleProperties;
-import com.intellij.execution.testframework.ui.BaseTestsOutputConsoleView;
-import com.intellij.execution.ui.RunContentDescriptor;
-import com.intellij.openapi.application.ReadAction;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.runner.GenericProgramRunner;
+import consulo.execution.test.sm.SMTestRunnerConnectionUtil;
+import consulo.execution.test.sm.runner.SMTRunnerConsoleProperties;
+import consulo.execution.test.ui.BaseTestsOutputConsoleView;
+import consulo.execution.ui.RunContentDescriptor;
+import consulo.application.ReadAction;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.module.Module;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.runner.debugger.flash.HaxeFlashDebuggingUtil;
 import com.intellij.plugins.haxe.runner.debugger.flash.FlexPluginGate;
 import com.intellij.plugins.haxe.v2.testing.run.HaxeTestLaunchPlanner.Plan;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug executor for flash-family unit-test configurations — registered ahead
@@ -43,20 +42,19 @@ public class HaxeTestFlashDebugRunner extends GenericProgramRunner<RunnerSetting
 
   public static final String RUNNER_ID = "HaxeTestFlashDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;
   }
 
   @Override
-  public boolean canRun(@NotNull String executorId, @NotNull RunProfile profile) {
+  public boolean canRun(String executorId, RunProfile profile) {
     return DefaultDebugExecutor.EXECUTOR_ID.equals(executorId)
            && profile instanceof HaxeTestRunConfiguration configuration
            && launchesFlash(configuration);
   }
 
-  private static boolean launchesFlash(@NotNull HaxeTestRunConfiguration configuration) {
+  private static boolean launchesFlash(HaxeTestRunConfiguration configuration) {
     String buildFilePath = configuration.getBuildFilePath();
     if (StringUtil.isEmptyOrSpaces(buildFilePath)) return false;
     // runner selection happens on the EDT and on background threads alike
@@ -65,7 +63,7 @@ public class HaxeTestFlashDebugRunner extends GenericProgramRunner<RunnerSetting
   }
 
   @Override
-  protected RunContentDescriptor doExecute(@NotNull RunProfileState state, @NotNull ExecutionEnvironment environment)
+  protected RunContentDescriptor doExecute(RunProfileState state, ExecutionEnvironment environment)
     throws ExecutionException {
     HaxeTestRunConfiguration configuration = (HaxeTestRunConfiguration)environment.getRunProfile();
     String flexSdkName = FlexPluginGate.requireFlexSdkName(configuration.getProject());

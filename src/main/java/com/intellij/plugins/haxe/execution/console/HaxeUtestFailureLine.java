@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.execution.console;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -12,7 +11,7 @@ import java.util.regex.Pattern;
  * "bogus"} - path, colon, line, colon, message - and this is the file and
  * line it names plus where that span sits in the text.
  */
-record HaxeUtestFailureLine(@NotNull String path, int line, int pathStart, int lineEnd) {
+record HaxeUtestFailureLine(String path, int line, int pathStart, int lineEnd) {
 
   // "<path>.hx:<line>: <message>" at the start of the line (a drive letter allowed in
   // the path); a compiler message's ": characters 4-9" / ": lines 4-9" tail is excluded,
@@ -21,7 +20,7 @@ record HaxeUtestFailureLine(@NotNull String path, int line, int pathStart, int l
     Pattern.compile("^\\s*(?<path>(?:\\w:)?[^:]+?\\.hx):(?<line>\\d+):\\s+(?!(?:characters|lines)\\s+\\d+-\\d+)\\S");
 
   @Nullable
-  static HaxeUtestFailureLine parse(@NotNull String text) {
+  static HaxeUtestFailureLine parse(String text) {
     Matcher matcher = UTEST_FAILURE.matcher(text);
     if (!matcher.find()) return null;
     int line = Integer.parseInt(matcher.group("line"));

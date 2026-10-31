@@ -1,18 +1,18 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.actionSystem.ActionManager;
-import com.intellij.openapi.actionSystem.ActionToolbar;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.options.ShowSettingsUtil;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.util.Disposer;
+import consulo.application.AllIcons;
+import consulo.disposer.Disposable;
+import consulo.ui.ex.action.ActionManager;
+import consulo.ui.ex.action.ActionToolbar;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.DefaultActionGroup;
+import consulo.application.ApplicationManager;
+import consulo.logging.Logger;
+import consulo.ide.setting.ShowSettingsUtil;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.ide.impl.idea.openapi.util.Disposer;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeLiveCaptures;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeCallStackElement;
@@ -20,12 +20,11 @@ import com.intellij.plugins.haxe.profiler.hxt.HxtZoneStore;
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
 import com.intellij.plugins.haxe.profiler.model.ProfilerThread;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
-import com.intellij.ui.OnePixelSplitter;
-import com.intellij.ui.components.JBScrollPane;
+import consulo.ui.ex.awt.OnePixelSplitter;
+import consulo.ui.ex.awt.JBScrollPane;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import com.intellij.util.ui.components.BorderLayoutPanel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.BorderLayoutPanel;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.event.ActionListener;
 import java.io.IOException;
@@ -89,13 +88,11 @@ public final class HaxeCallChartTab {
     showSelectedThread();
   }
 
-  @NotNull
-  public static JComponent create(@NotNull Project project, @NotNull ProfilerSnapshot snapshot, @Nullable Path captureFile) {
+  public static JComponent create(Project project, ProfilerSnapshot snapshot, @Nullable Path captureFile) {
     return new HaxeCallChartTab(project, new HaxeSnapshotChartData(snapshot, captureFile)).component();
   }
 
-  @NotNull
-  public static JComponent create(@NotNull Project project, @NotNull HxtZoneStore store) {
+  public static JComponent create(Project project, HxtZoneStore store) {
     return new HaxeCallChartTab(project, new HaxeZoneChartData(store)).component();
   }
 
@@ -104,19 +101,17 @@ public final class HaxeCallChartTab {
    * session file, follows the tail until the user moves the view, and
    * refreshes once more when the capture completes.
    */
-  @NotNull
-  public static JComponent createLive(@NotNull Project project, @NotNull ProfilerSnapshot initial,
-                                      @NotNull Path sessionFile, HaxeLiveCaptures.@NotNull Entry live,
-                                      @NotNull Disposable parent) {
+  public static JComponent createLive(Project project, ProfilerSnapshot initial,
+                                      Path sessionFile, HaxeLiveCaptures.Entry live,
+                                      Disposable parent) {
     HaxeCallChartTab tab = new HaxeCallChartTab(project, new HaxeSnapshotChartData(initial, sessionFile));
     tab.followLive(HaxeChartLiveReader.forSamples(sessionFile), live, parent);
     return tab.component();
   }
 
   /** The live form for a still-streaming zone capture: reopens the store as its file grows. */
-  @NotNull
-  public static JComponent createLiveZones(@NotNull Project project, @NotNull HxtZoneStore initial,
-                                           HaxeLiveCaptures.@NotNull Entry live, @NotNull Disposable parent) {
+  public static JComponent createLiveZones(Project project, HxtZoneStore initial,
+                                           HaxeLiveCaptures.Entry live, Disposable parent) {
     HaxeCallChartTab tab = new HaxeCallChartTab(project, new HaxeZoneChartData(initial));
     tab.followLive(HaxeChartLiveReader.forZones(initial.file()), live, parent);
     return tab.component();

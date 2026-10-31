@@ -1,20 +1,19 @@
 package com.intellij.plugins.haxe.ide.annotator;
 
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.openapi.project.DumbAware;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.application.dumb.DumbAware;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.ast.IElementType;
 
 import java.util.Map;
 import java.util.Objects;
@@ -38,7 +37,7 @@ public class HaxeStaleConditionalBranchAnnotator implements Annotator, DumbAware
   private static final Key<Map<String, String>> RELEX_REQUESTED_FOR = Key.create("haxe.cc.relex.requested.for");
 
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (!(element instanceof PsiComment comment)) return;
     if (comment.getTokenType() != HaxeTokenTypeSets.PPEXPRESSION) return;
     if (HaxeConditionalRuns.runHead(comment) != comment) return;
@@ -52,9 +51,9 @@ public class HaxeStaleConditionalBranchAnnotator implements Annotator, DumbAware
   }
 
   /** Whether the branch the run guards should be live under the defines but was lexed dead, or the reverse. */
-  private static boolean branchDisagrees(@NotNull PsiElement runHead,
-                                         @NotNull PsiElement directive,
-                                         @NotNull Map<String, String> definitions) {
+  private static boolean branchDisagrees(PsiElement runHead,
+                                         PsiElement directive,
+                                         Map<String, String> definitions) {
     HaxeConditionalExpression condition = HaxeConditionalExpression.fromCondition(HaxeConditionalRuns.runText(runHead));
     if (condition == null) return false;
     PsiElement branchStart = HaxeConditionalRuns.branchStart(runHead);
@@ -65,12 +64,12 @@ public class HaxeStaleConditionalBranchAnnotator implements Annotator, DumbAware
     return shouldBeLive == lexedDead;
   }
 
-  private static boolean isDirective(@NotNull PsiElement leaf) {
+  private static boolean isDirective(PsiElement leaf) {
     IElementType type = leaf.getNode().getElementType();
     return type == PPELSEIF || type == PPELSE || type == PPEND;
   }
 
-  private static void requestRelex(@NotNull PsiFile file, @NotNull Map<String, String> definitions) {
+  private static void requestRelex(PsiFile file, Map<String, String> definitions) {
     VirtualFile virtualFile = HaxeDefineContextService.physicalFileOf(file);
     if (virtualFile == null) return;
     if (Objects.equals(virtualFile.getUserData(RELEX_REQUESTED_FOR), definitions)) return;

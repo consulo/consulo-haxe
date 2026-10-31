@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.profiler;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -31,12 +30,12 @@ public interface HaxeJsProfilerCapture {
    * either may be null (an external URL run has no local scripts).
    */
   @Nullable
-  Handle start(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
+  Handle start(Project project, String displayName, Path sessionFile,
                int debugPort, int samplingIntervalUs, @Nullable Path contentRoot, @Nullable String baseUrl);
 
   /** Null-safe form of {@link #start}: null without the profiler module too. */
   @Nullable
-  static Handle startCapture(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
+  static Handle startCapture(Project project, String displayName, Path sessionFile,
                              int debugPort, int samplingIntervalUs, @Nullable Path contentRoot, @Nullable String baseUrl) {
     HaxeJsProfilerCapture capture = getInstance();
     return capture == null ? null

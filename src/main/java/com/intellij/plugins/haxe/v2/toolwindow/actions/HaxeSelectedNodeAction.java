@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.Icon;
 
@@ -19,12 +18,12 @@ abstract class HaxeSelectedNodeAction<N> extends DumbAwareAction {
   protected final HaxeToolWindowPanel panel;
   private final Class<N> nodeType;
 
-  protected HaxeSelectedNodeAction(@NotNull HaxeToolWindowPanel panel, @NotNull Class<N> nodeType, @Nullable String text) {
+  protected HaxeSelectedNodeAction(HaxeToolWindowPanel panel, Class<N> nodeType, @Nullable String text) {
     this(panel, nodeType, text, null);
   }
 
-  protected HaxeSelectedNodeAction(@NotNull HaxeToolWindowPanel panel,
-                                   @NotNull Class<N> nodeType,
+  protected HaxeSelectedNodeAction(HaxeToolWindowPanel panel,
+                                   Class<N> nodeType,
                                    @Nullable String text,
                                    @Nullable Icon icon) {
     super(text, null, icon);
@@ -33,11 +32,11 @@ abstract class HaxeSelectedNodeAction<N> extends DumbAwareAction {
   }
 
   /** Whether the action applies to the selected row of its kind; every row by default. */
-  protected boolean applies(@NotNull N node) {
+  protected boolean applies(N node) {
     return true;
   }
 
-  protected abstract void perform(@NotNull Project project, @NotNull N node);
+  protected abstract void perform(Project project, N node);
 
   /** The selection the action reads: the selected row itself; an action on a row's ancestor reads that instead. */
   @Nullable
@@ -55,7 +54,7 @@ abstract class HaxeSelectedNodeAction<N> extends DumbAwareAction {
   }
 
   @Override
-  public final void actionPerformed(@NotNull AnActionEvent e) {
+  public final void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     N node = selectedNode();
     if (project == null || node == null) return;
@@ -63,12 +62,12 @@ abstract class HaxeSelectedNodeAction<N> extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     e.getPresentation().setEnabledAndVisible(selectedNode() != null);
   }
 
   @Override
-  public final @NotNull ActionUpdateThread getActionUpdateThread() {
+  public final ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

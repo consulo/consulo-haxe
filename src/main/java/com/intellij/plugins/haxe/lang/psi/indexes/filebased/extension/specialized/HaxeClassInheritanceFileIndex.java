@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.specialized;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeSdkInputFilter;
@@ -8,13 +8,12 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIn
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.externalizer.HaxeComponentListExternalizer;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeClassInheritanceIndexer;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
 import com.intellij.util.indexing.*;
-import com.intellij.util.io.DataExternalizer;
-import com.intellij.util.io.EnumeratorStringDescriptor;
-import com.intellij.util.io.KeyDescriptor;
-import org.jetbrains.annotations.NotNull;
+import consulo.index.io.data.DataExternalizer;
+import consulo.index.io.EnumeratorStringDescriptor;
+import consulo.index.io.KeyDescriptor;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -26,7 +25,7 @@ public class HaxeClassInheritanceFileIndex extends  FileBasedIndexExtension<Stri
     private static final int INDEX_VERSION = HaxeIndexUtil.BASE_INDEX_VERSION;
 
     @Override
-    public @NotNull ID<String, List<HaxeComponentIndexData>> getName() {
+    public ID<String, List<HaxeComponentIndexData>> getName() {
         return INDEX;
     }
 
@@ -36,22 +35,22 @@ public class HaxeClassInheritanceFileIndex extends  FileBasedIndexExtension<Stri
     }
 
     @Override
-    public FileBasedIndex.@NotNull InputFilter getInputFilter() {
+    public FileBasedIndex.InputFilter getInputFilter() {
         return HaxeSdkInputFilter.INSTANCE;
     }
 
     @Override
-    public @NotNull KeyDescriptor<String> getKeyDescriptor() {
+    public KeyDescriptor<String> getKeyDescriptor() {
         return EnumeratorStringDescriptor.INSTANCE;
     }
 
     @Override
-    public @NotNull DataIndexer<String, List<HaxeComponentIndexData>, FileContent> getIndexer() {
+    public DataIndexer<String, List<HaxeComponentIndexData>, FileContent> getIndexer() {
         return new HaxeClassInheritanceIndexer();
     }
 
     @Override
-    public @NotNull DataExternalizer<List<HaxeComponentIndexData>> getValueExternalizer() {
+    public DataExternalizer<List<HaxeComponentIndexData>> getValueExternalizer() {
         return new HaxeComponentListExternalizer();
     }
 
@@ -60,7 +59,7 @@ public class HaxeClassInheritanceFileIndex extends  FileBasedIndexExtension<Stri
         return true;
     }
 
-    public static Collection<HaxeClass> getBySuper(@NotNull String name, @NotNull Project project, GlobalSearchScope searchScope) {
+    public static Collection<HaxeClass> getBySuper(String name, Project project, GlobalSearchScope searchScope) {
 
         List<HaxeClass> results = new ArrayList<>();
 

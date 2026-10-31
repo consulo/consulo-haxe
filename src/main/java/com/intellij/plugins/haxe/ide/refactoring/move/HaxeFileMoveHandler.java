@@ -24,14 +24,12 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxePackageStatement;
 import com.intellij.plugins.haxe.model.HaxeFileModel;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiDirectory;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.refactoring.move.moveFilesOrDirectories.MoveFileHandler;
-import com.intellij.usageView.UsageInfo;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Unmodifiable;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.editor.refactoring.move.MoveFileHandler;
+import consulo.usage.UsageInfo;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 import java.util.Map;
@@ -62,7 +60,7 @@ public class HaxeFileMoveHandler extends MoveFileHandler {
 
 // 2025.x
   @Override
-  public void retargetUsages(@Unmodifiable @NotNull List<? extends UsageInfo> list, @NotNull Map<PsiElement, PsiElement> map) {}
+  public void retargetUsages(List<? extends UsageInfo> list, Map<PsiElement, PsiElement> map) {}
 
   @Override
   public void updateMovedFile(PsiFile file) throws IncorrectOperationException {

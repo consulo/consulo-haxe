@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.process.ProcessOutputTypes;
+import consulo.process.ExecutionException;
+import consulo.process.event.ProcessEvent;
+import consulo.process.ProcessHandler;
+import consulo.process.event.ProcessListener;
+import consulo.process.ProcessOutputTypes;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.ThrowableComputable;
+import consulo.application.util.function.ThrowableComputable;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeForwardingProcessInput;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.OutputStream;
 import java.util.Deque;
@@ -24,13 +23,13 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 public final class HaxeChainedProcessHandler extends ProcessHandler {
 
   /** One command of the chain: the line announcing it and how to start it. */
-  public record Step(@NotNull String header, @NotNull ThrowableComputable<ProcessHandler, ExecutionException> start) {
+  public record Step(String header, ThrowableComputable<ProcessHandler, ExecutionException> start) {
   }
 
   private final Deque<Step> remaining;
   private volatile ProcessHandler current;
 
-  public HaxeChainedProcessHandler(@NotNull List<Step> steps) {
+  public HaxeChainedProcessHandler(List<Step> steps) {
     remaining = new ConcurrentLinkedDeque<>(steps);
   }
 
@@ -96,7 +95,7 @@ public final class HaxeChainedProcessHandler extends ProcessHandler {
 
   /** Console input reaches whichever step is running; the console takes this stream once, before the first step starts. */
   @Override
-  public @NotNull OutputStream getProcessInput() {
+  public OutputStream getProcessInput() {
     return new HaxeForwardingProcessInput(this::runningInput);
   }
 
@@ -109,12 +108,12 @@ public final class HaxeChainedProcessHandler extends ProcessHandler {
   /** Forwards a step's output and moves on when it ends. */
   private final class StepListener implements ProcessListener {
     @Override
-    public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
+    public void onTextAvailable(ProcessEvent event, Key outputType) {
       notifyTextAvailable(event.getText(), outputType);
     }
 
     @Override
-    public void processTerminated(@NotNull ProcessEvent event) {
+    public void processTerminated(ProcessEvent event) {
       stepFinished(event.getExitCode());
     }
   }

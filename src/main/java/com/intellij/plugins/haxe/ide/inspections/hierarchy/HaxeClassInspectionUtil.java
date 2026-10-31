@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.ide.inspections.hierarchy;
 
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
-import com.intellij.lang.annotation.HighlightSeverity;
-import com.intellij.openapi.fileEditor.FileEditorManager;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.fileEditor.FileEditorManager;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.generation.OverrideImplementMethodFix;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import java.util.*;
 import static com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil.hasMacroForCodeGeneration;
 import static java.util.function.Predicate.not;
@@ -156,7 +155,7 @@ public final class HaxeClassInspectionUtil {
     }
   }
 
-  private static @NotNull Optional<HaxeMethodModel> findInterfaceDeclarationForMethod(HaxeMethodModel intMethod, List<HaxeMethodModel> implementedMethods) {
+  private static Optional<HaxeMethodModel> findInterfaceDeclarationForMethod(HaxeMethodModel intMethod, List<HaxeMethodModel> implementedMethods) {
     return implementedMethods.stream()
             .filter(method -> intMethod.getName().equals(method.getName()))
             .findFirst();
@@ -166,14 +165,13 @@ public final class HaxeClassInspectionUtil {
     return intReference.getHaxeClassModel().getMethods(null);
   }
 
-  private static @NotNull List<HaxeMethodModel> getAllMethodsExcludingAbstractAndInterfaces(HaxeClassModel clazz) {
+  private static List<HaxeMethodModel> getAllMethodsExcludingAbstractAndInterfaces(HaxeClassModel clazz) {
     return clazz.haxeClass.getHaxeMethodsAll(HaxeComponentType.INTERFACE).stream()
             .map(HaxeMethodPsiMixin::getModel)
             .filter(not(HaxeMethodModel::isAbstract))
             .toList();
   }
 
-  @NotNull
   static HaxeFixer implementMissingMethodsFix(HaxeClassModel clazz, List<HaxeMethodModel> missingMethods) {
     String popupText = HaxeBundle.message("haxe.quickfix.implement.methods");
     return new HaxeFixer(popupText) {

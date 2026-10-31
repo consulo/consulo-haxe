@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.compiler.settings;
 
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The two generations of haxe server flags. Haxe 3 listens with
@@ -24,18 +23,15 @@ public enum HaxeServerGeneration {
   }
 
   /** The generation of a haxe of the level; the new flags came with 4.0. */
-  @NotNull
-  public static HaxeServerGeneration of(@NotNull HaxeLanguageLevel level) {
+  public static HaxeServerGeneration of(HaxeLanguageLevel level) {
     return level.isAtLeast(HaxeLanguageLevel.HAXE_4_0) ? HAXE_4 : HAXE_3;
   }
 
   /** The flag a server starts with to listen, on a port or on stdio. */
-  @NotNull
   public String listenFlag() {
     return listenFlag;
   }
 
-  @NotNull
   public String getPresentableText() {
     return HaxeBundle.message(presentableKey);
   }

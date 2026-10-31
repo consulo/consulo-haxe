@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.index;
 
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubVersions;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.stubs.StringStubIndexExtension;
-import com.intellij.psi.stubs.StubIndex;
-import com.intellij.psi.stubs.StubIndexKey;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.StringStubIndexExtension;
+import consulo.language.psi.stub.StubIndex;
+import consulo.language.psi.stub.StubIndexKey;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -23,15 +22,13 @@ public class HaxeStaticMethodNameStubIndex extends StringStubIndexExtension<Haxe
         return HaxeStubVersions.STUB_VERSION;
     }
 
-    @NotNull
     @Override
     public StubIndexKey<String, HaxeMethod> getKey() {
         return KEY;
     }
 
-    @NotNull
-    public static Collection<HaxeMethod> getByName(@NotNull String name,
-                                                   @NotNull Project project,
+    public static Collection<HaxeMethod> getByName(String name,
+                                                   Project project,
                                                    @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
         GlobalSearchScope searchScope = scope != null ? scope : GlobalSearchScope.allScope(project);

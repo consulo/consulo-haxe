@@ -2,11 +2,11 @@ package com.intellij.plugins.haxe.ide.refactoring;
 
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
-import com.intellij.psi.PsiComment;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.PsiMember;
 import com.intellij.psi.impl.source.JavaDummyHolder;
-import com.intellij.psi.impl.source.tree.LazyParseablePsiElement;
+import consulo.language.impl.psi.LazyParseablePsiElement;
 
 import java.util.ArrayList;
 import java.util.Collections;

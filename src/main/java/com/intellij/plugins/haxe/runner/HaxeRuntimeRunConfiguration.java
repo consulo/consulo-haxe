@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.runner;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
+import consulo.process.ExecutionException;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
 import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
-import com.intellij.util.execution.ParametersListUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.ParametersListUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,7 +32,6 @@ public abstract class HaxeRuntimeRunConfiguration extends DapExecutableRunConfig
   }
 
   /** The runtime's bare executable name: {@code neko}, {@code node}. */
-  @NotNull
   protected abstract String runtimeName();
 
   /** The runtime as the shared precedence finds it; null, or a path to nothing, when there is none. */
@@ -41,11 +39,9 @@ public abstract class HaxeRuntimeRunConfiguration extends DapExecutableRunConfig
   protected abstract String locateRuntime();
 
   /** Why a launch cannot start without the runtime, and where to configure it. */
-  @NotNull
   protected abstract String runtimeMissingMessage();
 
   /** The editor's hint under the executable field. */
-  @NotNull
   protected abstract String executableHint();
 
   /** The DAP adapter the Debug executor needs, offered for download in the editor; null for a runtime debugged without one. */
@@ -55,7 +51,7 @@ public abstract class HaxeRuntimeRunConfiguration extends DapExecutableRunConfig
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new HaxeRuntimeRunConfigurationEditor(getProject(), executableHint(), debugAdapter());
   }
 

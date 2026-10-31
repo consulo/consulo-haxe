@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.runner.debugger;
 
-import com.intellij.openapi.options.SearchableConfigurable;
-import com.intellij.openapi.project.Project;
+import consulo.configurable.SearchableConfigurable;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugProcess;
-import com.intellij.xdebugger.XDebugSession;
-import com.intellij.xdebugger.XDebuggerManager;
+import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.XDebuggerManager;
 import javax.swing.JComponent;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Settings → Build, Execution, Deployment → Debugger → Haxe: the home of the
@@ -30,7 +29,7 @@ public final class HaxeDebuggerSettingsConfigurable implements SearchableConfigu
   }
 
   @Override
-  public @NotNull String getId() {
+  public String getId() {
     return "haxe.debugger.settings";
   }
 

@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationEditorBase;
 import com.intellij.plugins.haxe.runner.debugger.hxcpp.HaxelibStatusRow;
 import com.intellij.plugins.haxe.util.ui.HaxeDialogHints;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions;
 import com.intellij.ui.components.ActionLink;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBTextField;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBTextField;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Settings UI for an HXCPP (vshaxe debug server) run configuration: the
@@ -71,7 +70,7 @@ public class HxcppVshaxeRunConfigurationEditor
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull HxcppVshaxeRunConfiguration configuration) {
+  protected void resetEditorFrom(HxcppVshaxeRunConfiguration configuration) {
     resetCommon(configuration);
     debugHostField.setText(configuration.getDebugHost());
     debugPortField.setText(configuration.getDebugPort());
@@ -79,14 +78,14 @@ public class HxcppVshaxeRunConfigurationEditor
   }
 
   @Override
-  protected void applyEditorTo(@NotNull HxcppVshaxeRunConfiguration configuration) {
+  protected void applyEditorTo(HxcppVshaxeRunConfiguration configuration) {
     applyCommon(configuration);
     configuration.setDebugHost(debugHostField.getText());
     configuration.setDebugPort(debugPortField.getText());
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return panel;
   }
 }

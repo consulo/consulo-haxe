@@ -20,25 +20,24 @@ package com.intellij.plugins.haxe.ide.hierarchy;
 
 import com.intellij.codeInsight.TargetElementUtil;
 import com.intellij.codeInsight.TargetElementUtilBase;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.CommonDataKeys;
+import consulo.dataContext.DataContext;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.lang.psi.impl.AnonymousHaxeTypeImpl;
 import com.intellij.psi.*;
-import com.intellij.psi.impl.source.resolve.reference.impl.PsiMultiReference;
-import com.intellij.psi.impl.source.tree.LeafPsiElement;
-import com.intellij.psi.scope.PsiScopeProcessor;
-import com.intellij.psi.util.CachedValueProvider;
-import com.intellij.psi.util.CachedValuesManager;
+import consulo.language.psi.PsiMultiReference;
+import consulo.language.impl.psi.LeafPsiElement;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
 import com.intellij.psi.util.MethodSignatureUtil;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 import org.apache.commons.lang3.NotImplementedException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,7 +68,7 @@ public class HaxeHierarchyUtils {
    * @return A PSI class element, or null if not found.
    */
   @Nullable
-  public static HaxeClass findReferencedClassForId(@NotNull LeafPsiElement id) {
+  public static HaxeClass findReferencedClassForId(LeafPsiElement id) {
     if (null == id) {
       return null;
     }
@@ -102,7 +101,7 @@ public class HaxeHierarchyUtils {
    * @param psiRoot - File to search.
    * @return An array of found classes, or an empty array if none.
    */
-  public static HaxeClass[] getClassArray(@NotNull HaxeFile psiRoot) {
+  public static HaxeClass[] getClassArray(HaxeFile psiRoot) {
     List<HaxeClass> list = getClassList(psiRoot);
     HaxeClass[] targetArray = new HaxeClass[list.size()];
     return (list.toArray(targetArray));
@@ -114,8 +113,7 @@ public class HaxeHierarchyUtils {
    * @param psiRoot - File to search.
    * @return A List of found classes, or an empty array if none.
    */
-  @NotNull
-  public static List<HaxeClass> getClassList(@NotNull HaxeFile psiRoot) {
+  public static List<HaxeClass> getClassList(HaxeFile psiRoot) {
     return PsiTreeUtil.getStubChildrenOfTypeAsList(psiRoot.getModule(), HaxeClass.class);
   }
 
@@ -128,7 +126,7 @@ public class HaxeHierarchyUtils {
    * @return The PSI element representing the containing class.
    */
   @Nullable
-  public static AbstractHaxePsiClass getContainingClass(@NotNull DataContext context, boolean allowAnonymous) {
+  public static AbstractHaxePsiClass getContainingClass(DataContext context, boolean allowAnonymous) {
     if (log.isDebugEnabled()) {
       log.debug("getContainingClass " + context);
     }
@@ -201,7 +199,7 @@ public class HaxeHierarchyUtils {
    * @return The PSI node representing the file element.
    */
   @Nullable
-  public static HaxeFile getContainingFile(@NotNull DataContext context) {
+  public static HaxeFile getContainingFile(DataContext context) {
     if (log.isDebugEnabled()) {
       log.debug("getContainingFile " + context);
     }
@@ -227,7 +225,7 @@ public class HaxeHierarchyUtils {
    * @return The PSI element at the caret position.
    */
   @Nullable
-  public static PsiElement getPsiElement(@NotNull DataContext context) {
+  public static PsiElement getPsiElement(DataContext context) {
     if (log.isDebugEnabled()) {
       log.debug("getPsiElement " + context);
     }
@@ -265,7 +263,7 @@ public class HaxeHierarchyUtils {
   }
 
   @Nullable
-  public static PsiElement getReferencedElement(@NotNull DataContext context) {
+  public static PsiElement getReferencedElement(DataContext context) {
     PsiElement element = null;
 
     final Editor editor = CommonDataKeys.EDITOR.getData(context);
@@ -287,7 +285,7 @@ public class HaxeHierarchyUtils {
    *         null otherwise.
    */
   @Nullable
-  public static HaxeMethod getTargetMethod(@NotNull DataContext context) {
+  public static HaxeMethod getTargetMethod(DataContext context) {
 
     if (log.isDebugEnabled()) {
       log.debug("getTargetMethod " + context);
@@ -367,7 +365,7 @@ public class HaxeHierarchyUtils {
    * @return The associated class, if any.  null if not found.
    */
   @Nullable
-  public static HaxeClass resolveClassReference(@NotNull HaxeReference element) {
+  public static HaxeClass resolveClassReference(HaxeReference element) {
     HaxeResolveResult result = element.resolveHaxeClass();
     return result.getHaxeClass();
   }
@@ -409,7 +407,7 @@ public class HaxeHierarchyUtils {
            || method.hasModifierProperty(PsiModifier.STATIC);
   }
 
-  public static List<HaxeComponentName> findMembersByWalkingTree(@NotNull PsiElement element) {
+  public static List<HaxeComponentName> findMembersByWalkingTree(PsiElement element) {
     List<HaxeComponentName> members = new ArrayList<>();
     CollectMembersScopeProcessor processor = new CollectMembersScopeProcessor(members);
     PsiTreeUtil.treeWalkUp(processor, element, element.getContainingFile(), new ResolveState());
@@ -424,21 +422,21 @@ public class HaxeHierarchyUtils {
     }
 
     @Override
-    public boolean execute(@NotNull PsiElement element, ResolveState state) {
+    public boolean execute(PsiElement element, ResolveState state) {
       addNormalEmbers(element);
       addEnumObjectLiterals(element);
       addMembersFromSwitchCase(element);
       return true;
     }
 
-    private void addEnumObjectLiterals(@NotNull PsiElement element) {
+    private void addEnumObjectLiterals(PsiElement element) {
       if (element.getParent() instanceof HaxeEnumObjectLiteralElement) {
         //TODO
         //result.add(element);
       }
     }
 
-    private void addNormalEmbers(@NotNull PsiElement element) {
+    private void addNormalEmbers(PsiElement element) {
       HaxeComponentName componentName = null;
       if (element instanceof HaxeComponentName haxeComponentName ) {
         componentName = haxeComponentName;

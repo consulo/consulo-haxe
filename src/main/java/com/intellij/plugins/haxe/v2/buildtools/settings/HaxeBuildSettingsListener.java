@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
-import com.intellij.util.messages.Topic;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.component.messagebus.Topic;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EventListener;
 
@@ -41,37 +40,37 @@ public interface HaxeBuildSettingsListener extends EventListener {
     anySettingChanged();
   }
 
-  default void targetSelected(@NotNull String buildFilePath) {
+  default void targetSelected(String buildFilePath) {
     anySettingChanged();
   }
 
-  default void sectionSelected(@NotNull String buildFilePath) {
+  default void sectionSelected(String buildFilePath) {
     anySettingChanged();
   }
 
-  default void environmentChanged(@NotNull String containerId, @NotNull EnvironmentAspect aspect) {
+  default void environmentChanged(String containerId, EnvironmentAspect aspect) {
     anySettingChanged();
   }
 
   /** A build file's IDE overrides changed: its define entries or its custom target. */
-  default void ideOverridesChanged(@NotNull String buildFilePath) {
+  default void ideOverridesChanged(String buildFilePath) {
     anySettingChanged();
   }
 
-  default void testsMarkChanged(@NotNull String containerId) {
+  default void testsMarkChanged(String containerId) {
     anySettingChanged();
   }
 
-  default void workDirectoryChanged(@NotNull String buildFilePath) {
+  default void workDirectoryChanged(String buildFilePath) {
     anySettingChanged();
   }
 
   /** The custom actions of a build file changed; only the views that show them derive from it. */
-  default void customActionsChanged(@NotNull String buildFilePath) {
+  default void customActionsChanged(String buildFilePath) {
     anySettingChanged();
   }
 
-  default void customToolsChanged(@NotNull String containerId) {
+  default void customToolsChanged(String containerId) {
     anySettingChanged();
   }
 
@@ -85,8 +84,7 @@ public interface HaxeBuildSettingsListener extends EventListener {
   }
 
   /** A listener reacting the same way to every choice. */
-  @NotNull
-  static HaxeBuildSettingsListener onAny(@NotNull Runnable reaction) {
+  static HaxeBuildSettingsListener onAny(Runnable reaction) {
     return new HaxeBuildSettingsListener() {
       @Override
       public void anySettingChanged() {
@@ -96,7 +94,6 @@ public interface HaxeBuildSettingsListener extends EventListener {
   }
 
   /** The project's publisher; {@link #NONE} without a project. */
-  @NotNull
   static HaxeBuildSettingsListener publisher(@Nullable Project project) {
     return project == null ? NONE : project.getMessageBus().syncPublisher(TOPIC);
   }

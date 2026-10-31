@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.profiler.bridge.data;
 
-import com.intellij.ide.util.EditSourceUtil;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.psi.util.EditSourceUtil;
+import consulo.ui.ModalityState;
+import consulo.application.ReadAction;
+import consulo.document.Document;
+import consulo.project.Project;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
@@ -14,20 +14,19 @@ import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.pom.Navigatable;
+import consulo.navigation.Navigatable;
 import com.intellij.profiler.api.BaseCallStackElement;
-import com.intellij.psi.NavigatablePsiElement;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.search.FilenameIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.OpenSourceUtil;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.NavigatablePsiElement;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.search.FilenameIndex;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.ui.ex.OpenSourceUtil;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.Comparator;
@@ -62,11 +61,11 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
   private final int line;
   private final @Nullable Path capture;
 
-  public HaxeCallStackElement(@NotNull String symbol, @Nullable String file, int line) {
+  public HaxeCallStackElement(String symbol, @Nullable String file, int line) {
     this(symbol, file, line, null);
   }
 
-  public HaxeCallStackElement(@NotNull String symbol, @Nullable String file, int line, @Nullable Path capture) {
+  public HaxeCallStackElement(String symbol, @Nullable String file, int line, @Nullable Path capture) {
     this.symbol = symbol;
     this.file = file;
     this.line = line;
@@ -74,7 +73,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
   }
 
   @Override
-  public @NotNull String fullName() {
+  public String fullName() {
     return symbol;
   }
 
@@ -89,7 +88,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
   }
 
   @Override
-  public NavigatablePsiElement @NotNull [] calcNavigatables(@NotNull Project project) {
+  public NavigatablePsiElement [] calcNavigatables(Project project) {
     // the IU profiler calls this from either kind of thread
     return HaxeReadActions.compute(() -> resolve(project));
   }
@@ -101,7 +100,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
    * the EDT only performs the final PSI-free navigation. Repeat clicks on
    * the same frame coalesce into one computation.
    */
-  public static void navigateToFrame(@NotNull Project project, @NotNull StackFrame frame, @Nullable Path capture) {
+  public static void navigateToFrame(Project project, StackFrame frame, @Nullable Path capture) {
     HaxeCallStackElement element = new HaxeCallStackElement(frame.symbol(), frame.file(), frame.line(), capture);
     ReadAction.nonBlocking(() -> element.descriptor(project))
       .inSmartMode(project)
@@ -119,7 +118,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
     return navigatables.length > 0 ? EditSourceUtil.getDescriptor(navigatables[0]) : null;
   }
 
-  private NavigatablePsiElement @NotNull [] resolve(Project project) {
+  private NavigatablePsiElement [] resolve(Project project) {
     NavigatablePsiElement atPosition = hasLocalPosition() ? resolveByPosition(project) : null;
     if (atPosition != null) {
       return new NavigatablePsiElement[]{atPosition};
@@ -137,7 +136,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
    * Hits the resolver and indexes; call under a read action.
    */
   @Nullable
-  public static NavigatablePsiElement declarationOf(@NotNull Project project, @NotNull String symbol, @Nullable Path capture) {
+  public static NavigatablePsiElement declarationOf(Project project, String symbol, @Nullable Path capture) {
     PsiManager psiManager = PsiManager.getInstance(project);
     GlobalSearchScope scope = GlobalSearchScope.allScope(project);
     // qualified-name segments: pack.Class.method, closures with trailing numeric segments
@@ -195,7 +194,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
    * written captures folder) are skipped.
    */
   @Nullable
-  private VirtualFile findUnderCaptureAncestors(@NotNull String relativePath) {
+  private VirtualFile findUnderCaptureAncestors(String relativePath) {
     if (capture == null) return null;
     for (Path ancestor = capture.getParent(); ancestor != null; ancestor = ancestor.getParent()) {
       VirtualFile directory = LocalFileSystem.getInstance().findFileByNioFile(ancestor);
@@ -208,8 +207,8 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
 
   /** The class a profiler symbol's prefix names: by its runtime name (no module segment), else by its source spelling. */
   @Nullable
-  private static HaxeClass runtimeClass(@NotNull Project project, @NotNull String className,
-                                        @NotNull PsiManager psiManager, @NotNull GlobalSearchScope scope,
+  private static HaxeClass runtimeClass(Project project, String className,
+                                        PsiManager psiManager, GlobalSearchScope scope,
                                         @Nullable Path capture) {
     List<HaxeClass> byRuntimeName = HaxeQnameResolveUtil.findClassesByRuntimeName(className, project);
     if (!byRuntimeName.isEmpty()) return nearest(byRuntimeName, HaxeCallStackElement::pathOf, capture);
@@ -217,7 +216,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
   }
 
   /** The candidate sharing the most leading path segments with the capture; the first one when there is no capture. */
-  private static <T> T nearest(@NotNull List<T> candidates, @NotNull Function<T, String> pathOf, @Nullable Path capture) {
+  private static <T> T nearest(List<T> candidates, Function<T, String> pathOf, @Nullable Path capture) {
     if (capture == null || candidates.size() == 1) return candidates.getFirst();
     String anchor = capture.toString().replace('\\', '/');
     return candidates.stream()
@@ -226,7 +225,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
   }
 
   /** The number of leading path segments two slash-separated paths share. */
-  private static int sharedSegments(@NotNull String path, @NotNull String anchor) {
+  private static int sharedSegments(String path, String anchor) {
     String[] left = path.replace('\\', '/').split("/");
     String[] right = anchor.split("/");
     int shared = 0;
@@ -236,7 +235,7 @@ public final class HaxeCallStackElement extends BaseCallStackElement {
     return shared;
   }
 
-  private static String pathOf(@NotNull HaxeClass haxeClass) {
+  private static String pathOf(HaxeClass haxeClass) {
     PsiFile psiFile = haxeClass.getContainingFile();
     VirtualFile virtualFile = psiFile == null ? null : psiFile.getVirtualFile();
     return virtualFile == null ? "" : virtualFile.getPath();

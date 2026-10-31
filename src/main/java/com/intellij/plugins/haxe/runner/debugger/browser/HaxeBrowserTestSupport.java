@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.ide.browsers.WebBrowser;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.process.ExecutionException;
+import consulo.webBrowser.WebBrowser;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.runner.debugger.browser.BrowserRunConfiguration.BrowserFamily;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The browser backend behind BROWSER-hosted test runs (lime/openfl html5):
@@ -25,8 +24,7 @@ public final class HaxeBrowserTestSupport {
   }
 
   /** The backend serving {@code webRoot}; shared by the run host and the debug session. */
-  @NotNull
-  public static BrowserDebugBackend createBackend(@NotNull Project project, @NotNull Path webRoot)
+  public static BrowserDebugBackend createBackend(Project project, Path webRoot)
     throws ExecutionException {
     // the plan never checks existence (it also answers configuration
     // validation, which runs before any compile); by launch time the
@@ -47,8 +45,7 @@ public final class HaxeBrowserTestSupport {
   }
 
   /** The RUN lane's process: orchestrates the backend and ends on the reporters' completion sentinel. */
-  @NotNull
-  public static BrowserTestRunHost createRunHost(@NotNull Project project, @NotNull Path webRoot)
+  public static BrowserTestRunHost createRunHost(Project project, Path webRoot)
     throws ExecutionException {
     return new BrowserTestRunHost(createBackend(project, webRoot));
   }

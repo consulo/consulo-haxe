@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.model.evaluator.callexpression;
 
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
+import consulo.application.progress.ProgressIndicatorProvider;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
@@ -9,10 +9,9 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,16 +22,15 @@ import static java.util.function.Predicate.not;
 public class HaxeCallExpressionUtil {
 
 
-  public static HaxeCallExpressionContext createContextForMethodCall(@NotNull List<SpecificTypeReference> arguments,
-                                                                     @NotNull HaxeMethodModel methodModel,
+  public static HaxeCallExpressionContext createContextForMethodCall(List<SpecificTypeReference> arguments,
+                                                                     HaxeMethodModel methodModel,
                                                                      @Nullable HaxeGenericResolver resolver
   ) {
     return createContextForMethodCall(arguments,methodModel,resolver, null);
   }
 
-  @NotNull
-  public static HaxeCallExpressionContext createContextForMethodCall(@NotNull List<SpecificTypeReference> arguments,
-                                                                              @NotNull HaxeMethodModel methodModel,
+  public static HaxeCallExpressionContext createContextForMethodCall(List<SpecificTypeReference> arguments,
+                                                                              HaxeMethodModel methodModel,
                                                                               @Nullable HaxeGenericResolver resolver,
                                                                               @Nullable SpecificHaxeClassReference callie
   ) {
@@ -58,10 +56,9 @@ public class HaxeCallExpressionUtil {
     return evaluation;
   }
 
-  @NotNull
-  public static HaxeCallExpressionContextContainer createContextForMethodCall(@NotNull HaxeCallExpression callExpression,
+  public static HaxeCallExpressionContextContainer createContextForMethodCall(HaxeCallExpression callExpression,
                                                                               @Nullable SpecificTypeReference assignHint,
-                                                                              @NotNull HaxeMethod method) {
+                                                                              HaxeMethod method) {
     HaxeMethodModel methodModel = method.getModel();
 
     List<HaxeMethodModel> methodModels = new ArrayList<>();
@@ -78,9 +75,8 @@ public class HaxeCallExpressionUtil {
 
   }
 
-  @NotNull
-  public static HaxeCallExpressionContextContainer createContextForMethodCall(@NotNull HaxeCallExpression callExpression,
-                                                                              @NotNull HaxeMethod method) {
+  public static HaxeCallExpressionContextContainer createContextForMethodCall(HaxeCallExpression callExpression,
+                                                                              HaxeMethod method) {
     return createContextForMethodCall(callExpression, null, method);
   }
 
@@ -91,9 +87,8 @@ public class HaxeCallExpressionUtil {
    * evaluating that argument would recurse into the very question being
    * asked - the hole removes the re-entry instead of guarding it.
    */
-  @NotNull
-  public static HaxeCallExpressionContextContainer createContextForMethodCall(@NotNull HaxeCallExpression callExpression,
-                                                                              @NotNull HaxeMethod method,
+  public static HaxeCallExpressionContextContainer createContextForMethodCall(HaxeCallExpression callExpression,
+                                                                              HaxeMethod method,
                                                                               int holeArgumentIndex) {
     HaxeMethodModel methodModel = method.getModel();
 
@@ -108,20 +103,18 @@ public class HaxeCallExpressionUtil {
     return HaxeCallExpressionContextContainer.create(list);
   }
 
-  @NotNull
-  private static HaxeCallExpressionContext createContextForMethodCall(@NotNull HaxeCallExpression callExpression,
+  private static HaxeCallExpressionContext createContextForMethodCall(HaxeCallExpression callExpression,
                                                                       @Nullable SpecificTypeReference assignHint,
-                                                                      @NotNull HaxeMethod methodPsi,
-                                                                      @NotNull HaxeMethodModel methodModel
+                                                                      HaxeMethod methodPsi,
+                                                                      HaxeMethodModel methodModel
   ) {
     return createContextForMethodCall(callExpression, assignHint, methodPsi, methodModel, -1);
   }
 
-  @NotNull
-  private static HaxeCallExpressionContext createContextForMethodCall(@NotNull HaxeCallExpression callExpression,
+  private static HaxeCallExpressionContext createContextForMethodCall(HaxeCallExpression callExpression,
                                                                      @Nullable SpecificTypeReference assignHint,
-                                                                    @NotNull HaxeMethod methodPsi,
-                                                                    @NotNull HaxeMethodModel methodModel,
+                                                                    HaxeMethod methodPsi,
+                                                                    HaxeMethodModel methodModel,
                                                                     int holeArgumentIndex
   ) {
     ProgressIndicatorProvider.checkCanceled();
@@ -175,7 +168,7 @@ public class HaxeCallExpressionUtil {
   }
 
   /** The call sits, at any depth, inside an {@code EnumValue.match(...)} call, whose arguments may be enum-constructor patterns. */
-  private static boolean isInEnumValueMatchArgument(@NotNull HaxeCallExpression callExpression) {
+  private static boolean isInEnumValueMatchArgument(HaxeCallExpression callExpression) {
     HaxeCallExpression parent = PsiTreeUtil.getParentOfType(callExpression, HaxeCallExpression.class);
     while (parent != null) {
       if (EnumValueMatchUtil.isPatternMatcherCall(parent)) return true;
@@ -199,9 +192,8 @@ public class HaxeCallExpressionUtil {
     return assignHint;
   }
 
-  @NotNull
-  public static HaxeCallExpressionContext createContextForFunctionCall(@NotNull HaxeCallExpression callExpression,
-                                                                       @NotNull SpecificFunctionReference function) {
+  public static HaxeCallExpressionContext createContextForFunctionCall(HaxeCallExpression callExpression,
+                                                                       SpecificFunctionReference function) {
     return createContextForFunctionCall(callExpression, function, -1);
   }
 
@@ -210,9 +202,8 @@ public class HaxeCallExpressionUtil {
    * not evaluated (its type is what the query exists to determine) but still
    * occupies its slot for parameter alignment.
    */
-  @NotNull
-  public static HaxeCallExpressionContext createContextForFunctionCall(@NotNull HaxeCallExpression callExpression,
-                                                                       @NotNull SpecificFunctionReference function,
+  public static HaxeCallExpressionContext createContextForFunctionCall(HaxeCallExpression callExpression,
+                                                                       SpecificFunctionReference function,
                                                                        int holeArgumentIndex) {
     ProgressIndicatorProvider.checkCanceled();
 
@@ -234,7 +225,7 @@ public class HaxeCallExpressionUtil {
     return evaluation;
   }
 
-  public static boolean isBindCall(@NotNull HaxeCallExpression callExpression) {
+  public static boolean isBindCall(HaxeCallExpression callExpression) {
     HaxeExpression expression = callExpression.getExpression();
     if (expression != null && expression.getLastChild().textMatches("bind")) {
       HaxeReference left = HaxeResolveUtil.getLeftReference(expression);
@@ -248,7 +239,7 @@ public class HaxeCallExpressionUtil {
 
   // NOTE: Abstract types can have overloads for constructors as long as they are inlined
   // to ensure we got the right overload we do a resolve on new expression (resolves to constructor)
-  private static List<HaxeMethodModel> getConstructorsModelForNewExpression(@NotNull HaxeNewExpression newExpression) {
+  private static List<HaxeMethodModel> getConstructorsModelForNewExpression(HaxeNewExpression newExpression) {
     PsiElement constructor = newExpression.resolve();
     if(constructor instanceof  HaxeConstructorDeclaration declaration) {
       List<HaxeMethodModel> methodModels = new ArrayList<>();
@@ -274,8 +265,7 @@ public class HaxeCallExpressionUtil {
     return List.of();
   }
 
-  @NotNull
-  public static HaxeCallExpressionContextContainer createContextForConstructorCall(@NotNull HaxeNewExpression newExpression) {
+  public static HaxeCallExpressionContextContainer createContextForConstructorCall(HaxeNewExpression newExpression) {
     List<HaxeMethodModel> methodModels = getConstructorsModelForNewExpression(newExpression);
     List<HaxeCallExpressionContext> list = new ArrayList<>();
     for (HaxeMethodModel methodModel : methodModels) {
@@ -287,7 +277,7 @@ public class HaxeCallExpressionUtil {
 
   }
 
-  public static HaxeCallExpressionContextContainer createContextForConstructorCall(@NotNull HaxeNewExpression newExpression, HaxeMethodModel methodModel) {
+  public static HaxeCallExpressionContextContainer createContextForConstructorCall(HaxeNewExpression newExpression, HaxeMethodModel methodModel) {
     List<HaxeMethodModel> methodModels =  new ArrayList<>(methodModel.getOverloadsFromMeta());
     methodModels.add(methodModel);
     List<HaxeCallExpressionContext> list = new ArrayList<>();
@@ -299,8 +289,7 @@ public class HaxeCallExpressionUtil {
     return HaxeCallExpressionContextContainer.create(list);
   }
 
-  @NotNull
-  public static HaxeCallExpressionContextContainer createContextForConstructorCall(@NotNull HaxeNewExpression newExpression, @Nullable ResultHolder assignHint) {
+  public static HaxeCallExpressionContextContainer createContextForConstructorCall(HaxeNewExpression newExpression, @Nullable ResultHolder assignHint) {
     return createContextForConstructorCall(newExpression, assignHint, -1);
   }
 
@@ -309,8 +298,7 @@ public class HaxeCallExpressionUtil {
    * not evaluated (its type is what the query exists to determine) but still
    * occupies its slot for parameter alignment.
    */
-  @NotNull
-  public static HaxeCallExpressionContextContainer createContextForConstructorCall(@NotNull HaxeNewExpression newExpression,
+  public static HaxeCallExpressionContextContainer createContextForConstructorCall(HaxeNewExpression newExpression,
                                                                                    @Nullable ResultHolder assignHint,
                                                                                    int holeArgumentIndex) {
     List<HaxeMethodModel> methodModels = getConstructorsModelForNewExpression(newExpression);
@@ -323,11 +311,11 @@ public class HaxeCallExpressionUtil {
     return HaxeCallExpressionContextContainer.create(list);
 
   }
-  public static HaxeCallExpressionContext createContextForConstructorCall(@NotNull HaxeNewExpression newExpression, HaxeMethodModel methodModel, @Nullable ResultHolder assignHint) {
+  public static HaxeCallExpressionContext createContextForConstructorCall(HaxeNewExpression newExpression, HaxeMethodModel methodModel, @Nullable ResultHolder assignHint) {
     return createContextForConstructorCall(newExpression, methodModel, assignHint, -1);
   }
 
-  private static HaxeCallExpressionContext createContextForConstructorCall(@NotNull HaxeNewExpression newExpression,
+  private static HaxeCallExpressionContext createContextForConstructorCall(HaxeNewExpression newExpression,
                                                                            HaxeMethodModel methodModel,
                                                                            @Nullable ResultHolder assignHint,
                                                                            int holeArgumentIndex) {
@@ -383,7 +371,7 @@ public class HaxeCallExpressionUtil {
   }
 
 
-  private static List<CallExpressionParameterModel> getParameterList(@NotNull SpecificFunctionReference function) {
+  private static List<CallExpressionParameterModel> getParameterList(SpecificFunctionReference function) {
     return function.getArguments().stream()
             .filter(not(HaxeArgument::isVoid))
             .map(CallExpressionParameterModel::fromFunctionArgument)
@@ -391,17 +379,17 @@ public class HaxeCallExpressionUtil {
   }
 
 
-  private static @NotNull List<CallExpressionParameterModel> getParameterList(HaxeMethodModel methodModel) {
+  private static List<CallExpressionParameterModel> getParameterList(HaxeMethodModel methodModel) {
     return methodModel.getParameters().stream()
       .map(CallExpressionParameterModel::fromParameter)
       .toList();
   }
 
-  private static @NotNull List<CallExpressionArgumentModel> getArgumentList(@NotNull HaxeCallExpression callExpression) {
+  private static List<CallExpressionArgumentModel> getArgumentList(HaxeCallExpression callExpression) {
     return getArgumentList(callExpression, -1);
   }
 
-  private static @NotNull List<CallExpressionArgumentModel> getArgumentList(@NotNull HaxeCallExpression callExpression,
+  private static List<CallExpressionArgumentModel> getArgumentList(HaxeCallExpression callExpression,
                                                                             int holeArgumentIndex) {
     List<CallExpressionArgumentModel> argumentList = new ArrayList<>();
     HaxeCallExpressionList expressionListPsi = callExpression.getExpressionList();
@@ -434,7 +422,7 @@ public class HaxeCallExpressionUtil {
     }
     return argumentList;
   }
-  private static @NotNull List<CallExpressionArgumentModel> getArgumentList(@NotNull HaxeNewExpression newExpression,
+  private static List<CallExpressionArgumentModel> getArgumentList(HaxeNewExpression newExpression,
                                                                             int holeArgumentIndex) {
     List<CallExpressionArgumentModel> argumentList = new ArrayList<>();
       List<HaxeExpression> expressions = newExpression.getExpressionList();
@@ -455,7 +443,7 @@ public class HaxeCallExpressionUtil {
     return argumentList;
   }
 
-  private static @NotNull List<CallExpressionArgumentModel> getArgumentList(@NotNull List<SpecificTypeReference> types) {
+  private static List<CallExpressionArgumentModel> getArgumentList(List<SpecificTypeReference> types) {
     List<CallExpressionArgumentModel> argumentList = new ArrayList<>();
     for (SpecificTypeReference type : types) {
       ProgressIndicatorProvider.checkCanceled();
@@ -465,9 +453,9 @@ public class HaxeCallExpressionUtil {
     return argumentList;
   }
 
-  private static @NotNull HaxeGenericResolver translateResolverToMethodDeclaringClass(HaxeGenericResolver callExpressionResolver,
+  private static HaxeGenericResolver translateResolverToMethodDeclaringClass(HaxeGenericResolver callExpressionResolver,
                                                                                       SpecificHaxeClassReference callie,
-                                                                                      @NotNull HaxeMethod method) {
+                                                                                      HaxeMethod method) {
     if (callie == null) return  callExpressionResolver;
     if (callie.getHaxeClass() == null) return  callExpressionResolver;
 
@@ -480,17 +468,15 @@ public class HaxeCallExpressionUtil {
   }
 
 
-  @NotNull
-  public static SpecificTypeReference tryGetCallieType(@NotNull HaxeCallExpression callExpression) {
+  public static SpecificTypeReference tryGetCallieType(HaxeCallExpression callExpression) {
     return tryGetCallieType(callExpression, null, false);
   }
-  @NotNull
-  public static SpecificTypeReference tryGetCallieType(@NotNull HaxeCallExpression callExpression,  @Nullable HaxeMethod method, boolean extensionMethod) {
+  public static SpecificTypeReference tryGetCallieType(HaxeCallExpression callExpression,  @Nullable HaxeMethod method, boolean extensionMethod) {
 
 
     HaxeExpression expression = callExpression.getExpression();
     if (expression != null) {
-      @NotNull PsiElement[] children = expression.getChildren();
+      PsiElement[] children = expression.getChildren();
       // if we got more than one child we are a chain and need to resolve the chain to know correct class
       if (children.length > 1) {
         PsiElement child = children[children.length - 2];

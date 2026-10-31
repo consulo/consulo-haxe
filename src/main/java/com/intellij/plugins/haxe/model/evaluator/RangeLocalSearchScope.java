@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiElement;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.search.scope.RangeBasedLocalSearchScope;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +16,7 @@ public class RangeLocalSearchScope extends RangeBasedLocalSearchScope {
 
     public RangeLocalSearchScope(PsiElement element, PsiElement parent) {
         super("", true);
-        List<? super @NotNull PsiElement> list = new ArrayList<>();
+        List<? super PsiElement> list = new ArrayList<>();
         int start = element.getTextRange().getEndOffset();
         int end = parent.getTextRange().getEndOffset();
 
@@ -28,12 +27,12 @@ public class RangeLocalSearchScope extends RangeBasedLocalSearchScope {
     }
 
     @Override
-    public @NotNull TextRange @NotNull [] getRanges(@NotNull VirtualFile file) {
+    public TextRange [] getRanges(VirtualFile file) {
         return ranges;
     }
 
     @Override
-    protected @NotNull PsiElement @NotNull [] getPsiElements() {
+    protected PsiElement [] getPsiElements() {
          return elements;
     }
 }

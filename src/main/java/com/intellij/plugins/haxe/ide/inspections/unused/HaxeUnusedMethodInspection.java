@@ -9,13 +9,12 @@ import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeMainClasses;
 import com.intellij.plugins.haxe.v2.display.HaxeUsageSearch;
 import com.intellij.psi.*;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.search.searches.ReferencesSearch;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.content.scope.SearchScope;
+import consulo.language.psi.search.ReferencesSearch;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -28,13 +27,13 @@ public class HaxeUnusedMethodInspection extends LocalInspectionTool {
 
     @Nullable
     @Override
-    public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull InspectionManager manager, boolean isOnTheFly) {
+    public ProblemDescriptor[] checkFile(PsiFile file, InspectionManager manager, boolean isOnTheFly) {
         if (!(file instanceof HaxeFile)) return null;
         List<HaxeMethodDeclaration> unusedMethodDeclarations = new ArrayList<>();
         new HaxeAnnotatingVisitor() {
 
             @Override
-            public void visitMethodDeclaration(@NotNull HaxeMethodDeclaration methodDeclaration) {
+            public void visitMethodDeclaration(HaxeMethodDeclaration methodDeclaration) {
                 if (methodDeclaration.isPublic()) return;
                 if (methodDeclaration.isOverride()) return;
                 if (implementsAbstractParentMethod(methodDeclaration)) return;
@@ -95,19 +94,19 @@ public class HaxeUnusedMethodInspection extends LocalInspectionTool {
     // from an abstract class parent, so such impls slip past the isOverride() guard. The call
     // site in the parent resolves only to the abstract declaration, making ReferencesSearch
     // return no hits for the concrete impl.
-    private static boolean implementsAbstractParentMethod(@NotNull HaxeMethodDeclaration methodDeclaration) {
+    private static boolean implementsAbstractParentMethod(HaxeMethodDeclaration methodDeclaration) {
         HaxeMethodModel parent = methodDeclaration.getModel().getParentMethod(null);
         return parent != null && parent.isAbstract();
     }
 
     /** The static main of a class a build starts from: the compiler calls it, no source does. */
-    private static boolean isProgramEntryPoint(@NotNull HaxeMethodDeclaration methodDeclaration) {
+    private static boolean isProgramEntryPoint(HaxeMethodDeclaration methodDeclaration) {
         if (!methodDeclaration.getModel().isStaticMain()) return false;
         HaxeClass declaringClass = PsiTreeUtil.getParentOfType(methodDeclaration, HaxeClass.class);
         return declaringClass != null && HaxeMainClasses.isEntryClass(declaringClass);
     }
 
-    private static boolean isGetterOrSetter(@NotNull HaxeMethodDeclaration methodDeclaration) {
+    private static boolean isGetterOrSetter(HaxeMethodDeclaration methodDeclaration) {
         String name = methodDeclaration.getModel().getName();
         if(name.startsWith("get_") || name.startsWith("set_")) {
             String propertyName = name.substring(4);

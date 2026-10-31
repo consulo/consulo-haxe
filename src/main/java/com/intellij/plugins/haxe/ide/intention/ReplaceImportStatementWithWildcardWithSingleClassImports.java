@@ -18,19 +18,18 @@
  */
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.IntentionAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.IntentionAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.model.HaxeModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeImportUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 import java.util.Objects;
@@ -40,20 +39,18 @@ import java.util.stream.Collectors;
  * Created by as3boyan on 04.10.14.
  */
 public class ReplaceImportStatementWithWildcardWithSingleClassImports implements IntentionAction {
-  @NotNull
   @Override
   public String getText() {
     return "Replace with single class imports";
   }
 
-  @NotNull
   @Override
   public String getFamilyName() {
     return getText();
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     PsiElement elementAt = file.findElementAt(editor.getCaretModel().getOffset());
     HaxeImportStatement importStatement = PsiTreeUtil.getParentOfType(elementAt, HaxeImportStatement.class);
 
@@ -64,7 +61,7 @@ public class ReplaceImportStatementWithWildcardWithSingleClassImports implements
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     PsiElement elementAt = file.findElementAt(editor.getCaretModel().getOffset());
     HaxeImportStatement importStatement = PsiTreeUtil.getParentOfType(elementAt, HaxeImportStatement.class);
 

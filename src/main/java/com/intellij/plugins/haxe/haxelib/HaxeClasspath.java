@@ -20,7 +20,6 @@ package com.intellij.plugins.haxe.haxelib;
 
 
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
@@ -222,7 +221,7 @@ public class HaxeClasspath {
    *
    * @param otherPath with entries to remove
    */
-  public void removeAll(@NotNull HaxeClasspath otherPath) {
+  public void removeAll(HaxeClasspath otherPath) {
     synchronized(this) {
       synchronized (otherPath) {
         myOrderedEntries.removeAll(otherPath.myOrderedEntries);
@@ -236,7 +235,7 @@ public class HaxeClasspath {
    *
    * @param entries to remove.
    */
-  public void removeAll(@NotNull Collection<HaxeClasspathEntry> entries) {
+  public void removeAll(Collection<HaxeClasspathEntry> entries) {
     synchronized(this) {
       if (entries.isEmpty() || myOrderedEntries.isEmpty()) {
         return;

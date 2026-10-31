@@ -1,23 +1,22 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.Disposable;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectAware;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectId;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectListener;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectReloadContext;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemRefreshStatus;
 import com.intellij.openapi.externalSystem.autoimport.ExternalSystemSettingsFilesModificationContext;
-import com.intellij.openapi.externalSystem.model.ProjectSystemId;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Disposer;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.ide.impl.idea.openapi.externalSystem.model.ProjectSystemId;
+import consulo.project.Project;
+import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildFilesStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
-import com.intellij.util.messages.MessageBusConnection;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.component.messagebus.MessageBusConnection;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.List;
@@ -43,19 +42,19 @@ public final class HaxeBuildFilesProjectAware implements ExternalSystemProjectAw
   // deleted. Only events for paths in the last collected set count.
   private volatile @Nullable Set<String> lastCollected;
 
-  public HaxeBuildFilesProjectAware(@NotNull Project project) {
+  public HaxeBuildFilesProjectAware(Project project) {
     this.project = project;
     this.projectId = new ExternalSystemProjectId(SYSTEM_ID, project.getName());
   }
 
   @Override
-  public @NotNull ExternalSystemProjectId getProjectId() {
+  public ExternalSystemProjectId getProjectId() {
     return projectId;
   }
 
   // the tracker also asks from VFS listeners that run while the project is being disposed
   @Override
-  public @NotNull Set<String> getSettingsFiles() {
+  public Set<String> getSettingsFiles() {
     if (project.isDisposed()) return Set.of();
     return HaxeReadActions.compute(() -> {
       Set<String> files = new HashSet<>();
@@ -75,18 +74,18 @@ public final class HaxeBuildFilesProjectAware implements ExternalSystemProjectAw
    * absorbed instead of marking the project modified.
    */
   @Override
-  public boolean isIgnoredSettingsFileEvent(@NotNull String path, @NotNull ExternalSystemSettingsFilesModificationContext context) {
+  public boolean isIgnoredSettingsFileEvent(String path, ExternalSystemSettingsFilesModificationContext context) {
     return ExternalSystemProjectAware.super.isIgnoredSettingsFileEvent(path, context) || !isWatched(path);
   }
 
   /** Whether the last collected settings files contain the path; everything counts until the first collection. */
-  boolean isWatched(@NotNull String path) {
+  boolean isWatched(String path) {
     Set<String> collected = lastCollected;
     return collected == null || collected.contains(FileUtil.toSystemIndependentName(path));
   }
 
   @Override
-  public void reloadProject(@NotNull ExternalSystemProjectReloadContext context) {
+  public void reloadProject(ExternalSystemProjectReloadContext context) {
     listeners.forEach(ExternalSystemProjectListener::onProjectReloadStart);
     HaxeProjectSync.sync(project,
                          () -> listeners.forEach(listener -> listener.onProjectReloadFinish(ExternalSystemRefreshStatus.SUCCESS)));
@@ -100,7 +99,7 @@ public final class HaxeBuildFilesProjectAware implements ExternalSystemProjectAw
    * registered, removed or moved.
    */
   @Override
-  public void subscribe(@NotNull ExternalSystemProjectListener listener, @NotNull Disposable parentDisposable) {
+  public void subscribe(ExternalSystemProjectListener listener, Disposable parentDisposable) {
     listeners.add(listener);
     Disposer.register(parentDisposable, () -> listeners.remove(listener));
     MessageBusConnection connection = project.getMessageBus().connect(parentDisposable);

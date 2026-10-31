@@ -20,7 +20,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -36,15 +36,13 @@ import com.intellij.psi.*;
 import com.intellij.psi.impl.PsiImplUtil;
 import com.intellij.psi.impl.PsiSuperMethodImplUtil;
 import com.intellij.psi.javadoc.PsiDocComment;
-import com.intellij.psi.tree.IElementType;
+import consulo.language.ast.IElementType;
 import com.intellij.psi.util.MethodSignature;
 import com.intellij.psi.util.MethodSignatureBackedByPsiMethod;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -71,8 +69,6 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
   }
 
   @Override
-  @NotNull
-  @NonNls
   public String getName() {
     final String name = super.getName();
 
@@ -157,7 +153,6 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
     return null;
   }
 
-  @NotNull
   @Override
   public PsiReferenceList getThrowsList() {
     HaxeThrowStatement ts = getThrowStatement();
@@ -269,7 +264,6 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
     return PsiImplUtil.hasTypeParameters(this);
   }
 
-  @NotNull
   @Override
   public PsiTypeParameter[] getTypeParameters() {
     // Type parameters are those inside of the type designation (e.g.
@@ -283,9 +277,8 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
     return PsiTreeUtil.getStubOrPsiParentOfType(this, HaxeClass.class);
   }
 
-  @NotNull
   @Override
-  public MethodSignature getSignature(@NotNull PsiSubstitutor substitutor) {
+  public MethodSignature getSignature(PsiSubstitutor substitutor) {
     // XXX: PsiMethod uses a cache for substitutors.
     return MethodSignatureBackedByPsiMethod.create(this, substitutor);
   }
@@ -297,25 +290,21 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
     return componentName != null ? componentName.getIdentifier() : null;
   }
 
-  @NotNull
   @Override
   public PsiMethod[] findSuperMethods() {
     return HaxeMethodUtils.findSuperMethods(this);
   }
 
-  @NotNull
   @Override
   public PsiMethod[] findSuperMethods(boolean checkAccess) {
     return HaxeMethodUtils.findSuperMethods(this);
   }
 
-  @NotNull
   @Override
   public PsiMethod[] findSuperMethods(PsiClass parentClass) {
     return HaxeMethodUtils.findSuperMethods(this, parentClass);
   }
 
-  @NotNull
   @Override
   public List<MethodSignatureBackedByPsiMethod> findSuperMethodSignaturesIncludingStatic(boolean checkAccess) {
     return HaxeMethodUtils.findSuperMethodSignaturesIncludingStatic(this);
@@ -328,7 +317,6 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
     return HaxeMethodUtils.findDeepestSuperMethod(this);
   }
 
-  @NotNull
   @Override
   public PsiMethod[] findDeepestSuperMethods() {
     return HaxeMethodUtils.findDeepestSuperMethods(this);
@@ -349,7 +337,6 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
   }
 
 
-  @NotNull
   @Override
   public HaxeModifierList getModifierList() {
     //
@@ -412,17 +399,15 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
   }
 
   @Override
-  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant String name) {
     return this.getModifierList().hasModifierProperty(name);
   }
 
-  @NotNull
   @Override
   public HierarchicalMethodSignature getHierarchicalMethodSignature() {
     return PsiSuperMethodImplUtil.getHierarchicalMethodSignature(this);
   }
 
-  @NotNull
   @Override
   public PsiParameterList getParameterList() {
     final HaxeParameterList list = PsiTreeUtil.getStubChildOfType(this, HaxeParameterList.class);

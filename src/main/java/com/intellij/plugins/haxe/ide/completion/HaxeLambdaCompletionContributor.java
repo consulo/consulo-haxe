@@ -1,18 +1,17 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.CompletionContributor;
-import com.intellij.codeInsight.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
 import com.intellij.codeInsight.completion.CompletionProvider;
-import com.intellij.codeInsight.completion.CompletionResultSet;
-import com.intellij.codeInsight.completion.CompletionType;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionType;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompletionMode;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.ProcessingContext;
 
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.inImportOrUsing;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.isSimpleIdentifier;
@@ -30,9 +29,9 @@ public class HaxeLambdaCompletionContributor extends CompletionContributor {
   public HaxeLambdaCompletionContributor() {
     CompletionProvider<CompletionParameters> provider = new CompletionProvider<>() {
       @Override
-      protected void addCompletions(@NotNull CompletionParameters parameters,
-                                    @NotNull ProcessingContext context,
-                                    @NotNull CompletionResultSet result) {
+      protected void addCompletions(CompletionParameters parameters,
+                                    ProcessingContext context,
+                                    CompletionResultSet result) {
         addLambdas(parameters, result);
       }
     };
@@ -40,7 +39,7 @@ public class HaxeLambdaCompletionContributor extends CompletionContributor {
     extend(CompletionType.SMART, isSimpleIdentifier.andNot(inImportOrUsing), provider);
   }
 
-  private static void addLambdas(@NotNull CompletionParameters parameters, @NotNull CompletionResultSet result) {
+  private static void addLambdas(CompletionParameters parameters, CompletionResultSet result) {
     PsiElement position = parameters.getPosition();
     if (HaxeCompilerSettings.getInstance(position.getProject()).getEffectiveCompletionMode() == HaxeCompletionMode.COMPILER_ONLY) return;
     HaxeReferenceExpression reference = PsiTreeUtil.getParentOfType(position, HaxeReferenceExpression.class);

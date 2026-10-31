@@ -17,10 +17,10 @@
  */
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
-import com.intellij.application.options.TabbedLanguageCodeStylePanel;
+import consulo.language.codeStyle.ui.setting.TabbedLanguageCodeStylePanel;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.hxformat.HxformatCodeStylePanel;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CodeStyleSettings;
 
 /**
  * @author: Fedor.Korotkov

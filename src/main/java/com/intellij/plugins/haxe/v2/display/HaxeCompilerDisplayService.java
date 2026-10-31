@@ -7,15 +7,15 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.*;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeNmeProjectInfoService;
-import com.intellij.openapi.Disposable;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.ProjectRootModificationTracker;
-import com.intellij.openapi.util.SimpleModificationTracker;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.document.Document;
+import consulo.document.FileDocumentManager;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.project.content.ProjectRootModificationTracker;
+import consulo.component.util.SimpleModificationTracker;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.client.HaxeDisplayClient;
 import com.intellij.plugins.haxe.display.client.HaxeVersionProbe;
 import com.intellij.plugins.haxe.display.client.JsonRpcDisplayClient;
@@ -29,7 +29,7 @@ import com.intellij.plugins.haxe.display.transport.DisplayChannel;
 import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
 import com.intellij.plugins.haxe.display.transport.DisplayResponse;
 import com.intellij.plugins.haxe.display.transport.HaxeDisplayTransport;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
 import com.intellij.plugins.haxe.v2.buildtools.*;
@@ -37,18 +37,17 @@ import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContext;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContexts;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiModificationTracker;
-import com.intellij.util.messages.MessageBusConnection;
-import com.intellij.util.PsiErrorElementUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiModificationTracker;
+import consulo.component.messagebus.MessageBusConnection;
+import consulo.language.editor.PsiErrorElementUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /// Connects editor features to the compilation server's display protocol.
 /// It derives the build context of a haxe source file, turns it into the
@@ -79,15 +78,15 @@ public final class HaxeCompilerDisplayService implements Disposable {
   public record DisplayContext(@Nullable List<String> args,
                                @Nullable LimeDisplaySpec lime,
                                @Nullable String sdkName,
-                               @NotNull HaxeDisplayConfiguration.OverrideArguments overrides,
-                               @NotNull String containerId) {
+                               HaxeDisplayConfiguration.OverrideArguments overrides,
+                               String containerId) {
   }
 
   /** The inputs of a {@code lime display} run, captured under the read lock and run later in the background. */
-  public record LimeDisplaySpec(@NotNull String directory,
-                                @NotNull String fileName,
-                                @NotNull String tool,
-                                @NotNull String targetFlag,
+  public record LimeDisplaySpec(String directory,
+                                String fileName,
+                                String tool,
+                                String targetFlag,
                                 long fileStamp) {
   }
 
@@ -95,9 +94,9 @@ public final class HaxeCompilerDisplayService implements Disposable {
   private enum DisplayProtocol { JSON_RPC, HAXE_3 }
 
   /** The methods and haxe version a running server reported on initialize, and its protocol; kept per port. */
-  private record Capability(@NotNull Set<String> methods,
+  private record Capability(Set<String> methods,
                             @Nullable InitializeResult.SemVer haxeVersion,
-                            @NotNull DisplayProtocol protocol) {
+                            DisplayProtocol protocol) {
   }
 
   /**
@@ -106,14 +105,14 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * state (capabilities, unsaved files) is kept for: the shared server's port,
    * or the loopback port a dedicated display process connected to.
    */
-  record Connected(@NotNull HaxeDisplayClient client, @NotNull List<String> args, int port) {
+  record Connected(HaxeDisplayClient client, List<String> args, int port) {
   }
 
   /**
    * The server behind a client, the identity its per-server state is keyed on,
    * and the console entry its request metrics count under.
    */
-  private record Endpoint(@NotNull DisplayChannel channel, int id, @NotNull String metricsId) {
+  private record Endpoint(DisplayChannel channel, int id, String metricsId) {
   }
 
   /** The read timeout of a whole-context compile (warm-up, inlay types, dump) on a cold server; a single display answer keeps the client's default. */
@@ -143,7 +142,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
   /** Bumped by every build setting, build event and resolve-context choice a display context derives from. */
   private final SimpleModificationTracker contextInputs = new SimpleModificationTracker();
 
-  public HaxeCompilerDisplayService(@NotNull Project project) {
+  public HaxeCompilerDisplayService(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);
     connection.subscribe(HaxeBuildSettingsListener.TOPIC, HaxeBuildSettingsListener.onAny(contextInputs::incModificationCount));
@@ -155,12 +154,10 @@ public final class HaxeCompilerDisplayService implements Disposable {
   public void dispose() {
   }
 
-  @NotNull
-  public static HaxeCompilerDisplayService getInstance(@NotNull Project project) {
+  public static HaxeCompilerDisplayService getInstance(Project project) {
     return project.getService(HaxeCompilerDisplayService.class);
   }
 
-  @NotNull
   public Project getProject() {
     return project;
   }
@@ -171,7 +168,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * dedicated mode, else the compilation server's port; -1 while nothing
    * runs. Starts nothing, so it may run under the read lock.
    */
-  int runningEndpointIdFor(@NotNull DisplayContext context) {
+  int runningEndpointIdFor(DisplayContext context) {
     HaxeServerGeneration generation = HaxeServerGenerations.known(project, context.sdkName());
     HaxeServerAssignment assignment = HaxeServerAssignment.forContainer(project, context.containerId());
     if (HaxeCompilerSettings.getInstance(project).usesDedicatedDisplayProcess(generation)) {
@@ -188,7 +185,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * mixed-version project asks per context.
    */
   @Nullable
-  public InitializeResult.SemVer connectedHaxeVersion(@NotNull DisplayContext context) {
+  public InitializeResult.SemVer connectedHaxeVersion(DisplayContext context) {
     Capability known = knownCapabilityOf(context);
     return known != null ? known.haxeVersion() : null;
   }
@@ -198,14 +195,14 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * runs and its initialize answer did not list it. False while that is
    * unknown; starts nothing, so it may run under the read lock.
    */
-  boolean lacksMethod(@NotNull DisplayContext context, @NotNull String method) {
+  boolean lacksMethod(DisplayContext context, String method) {
     Capability known = knownCapabilityOf(context);
     return known != null && !known.methods().contains(method);
   }
 
   /** What the context's running server answered on initialize; null while none runs or it has not answered. */
   @Nullable
-  private Capability knownCapabilityOf(@NotNull DisplayContext context) {
+  private Capability knownCapabilityOf(DisplayContext context) {
     int endpointId = runningEndpointIdFor(context);
     return endpointId > 0 ? capabilities.get(endpointId) : null;
   }
@@ -221,7 +218,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * walks the build files.
    */
   @Nullable
-  public DisplayContext contextFor(@NotNull VirtualFile file) {
+  public DisplayContext contextFor(VirtualFile file) {
     long inputsStamp = contextInputsStamp();
     CachedContext cached = contextCache.get(file);
     if (cached != null && cached.inputsStamp() == inputsStamp) return cached.context();
@@ -255,13 +252,13 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * as {@link #contextFor(VirtualFile)}.
    */
   @Nullable
-  public DisplayContext contextFor(@NotNull Module module) {
+  public DisplayContext contextFor(Module module) {
     HaxeBuildFile buildFile = HaxeResolveContexts.getInstance(project).defaultBuildFileFor(module);
     return buildFile == null ? null : contextOfBuildFile(buildFile.file());
   }
 
   @Nullable
-  private DisplayContext contextOfBuildFile(@NotNull VirtualFile buildFile) {
+  private DisplayContext contextOfBuildFile(VirtualFile buildFile) {
     if (buildFile.getParent() == null) return null;
     HaxeBuildFileType type = HaxeBuildFileScanner.detectType(project, buildFile);
     // a plain hxp script generates its compiler args in code - nothing to derive statically
@@ -304,8 +301,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * {@code --connect} builds. Diagnostics would also answer for the first
    * section instead of the one selected in the tool window.
    */
-  @NotNull
-  private List<String> hxmlContextArgs(@NotNull VirtualFile buildFile, @NotNull String directory) {
+  private List<String> hxmlContextArgs(VirtualFile buildFile, String directory) {
     List<String> byReference = List.of(HxmlArguments.CWD_FLAG, directory, HaxeBuildWorkDirectories.fileArgument(buildFile, directory));
     return List.copyOf(HxmlProjects.scopeToSelectedSection(project, buildFile, byReference));
   }
@@ -317,11 +313,11 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * appears shortly after the project opens.
    */
   @Nullable
-  private DisplayContext nmeContext(@NotNull VirtualFile buildFile,
-                                    @NotNull String directory,
+  private DisplayContext nmeContext(VirtualFile buildFile,
+                                    String directory,
                                     @Nullable String sdkName,
-                                    @NotNull HaxeDisplayConfiguration.OverrideArguments overrides,
-                                    @NotNull String containerId) {
+                                    HaxeDisplayConfiguration.OverrideArguments overrides,
+                                    String containerId) {
     String targetFlag = NmeProjects.selectedTargetFlag(project, buildFile);
     HaxeNmeProjectInfoService.Evaluation evaluation = HaxeNmeProjectInfoService.getInstance(project)
       .getCachedOrSchedule(new HaxeBuildFile(buildFile, HaxeBuildFileType.NMML), targetFlag, sdkName);
@@ -340,8 +336,8 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * background thread.
    */
   @Nullable
-  public List<FileDiagnostics> diagnostics(@NotNull DisplayContext context,
-                                           @NotNull String filePath,
+  public List<FileDiagnostics> diagnostics(DisplayContext context,
+                                           String filePath,
                                            @Nullable String contents) {
     Connected connected = connectFor(context, DisplayMethods.DIAGNOSTICS);
     if (connected == null) return null;
@@ -365,8 +361,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * errors, so this runs one (a define override can, for example, make a
    * library fail to compile).
    */
-  @NotNull
-  private static String explainRequestFailure(@NotNull Connected connected, @NotNull DisplayRequestException failure) {
+  private static String explainRequestFailure(Connected connected, DisplayRequestException failure) {
     String message = StringUtil.notNullize(failure.getMessage());
     if (!failure.isUnexplained()) {
       return message;
@@ -381,8 +376,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
   }
 
   /** The user-facing text for a context compile that reported errors. */
-  @NotNull
-  private static String contextCompileFailure(@NotNull DisplayResponse compiled) {
+  private static String contextCompileFailure(DisplayResponse compiled) {
     return HaxeBundle.message("haxe.display.context.compile.failed", compiled.payload().strip());
   }
 
@@ -393,7 +387,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * background thread.
    */
   @Nullable
-  public List<FileDiagnostics> projectDiagnostics(@NotNull DisplayContext context) {
+  public List<FileDiagnostics> projectDiagnostics(DisplayContext context) {
     Connected connected = connectFor(context, DisplayMethods.DIAGNOSTICS);
     if (connected == null) return null;
     try {
@@ -411,13 +405,12 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * Reading cached compiler results is still fine. Cached per PSI
    * modification; call in a read action.
    */
-  public static boolean isSyntaxClean(@NotNull Project project, @NotNull VirtualFile file) {
+  public static boolean isSyntaxClean(Project project, VirtualFile file) {
     return !PsiErrorElementUtil.hasErrors(project, file);
   }
 
   /** A stable string identifying a context's argument source; the other compiler services use it as a cache key. */
-  @NotNull
-  static String contextKey(@NotNull DisplayContext context) {
+  static String contextKey(DisplayContext context) {
     String base;
     if (context.args() != null) {
       base = String.join(" ", context.args());
@@ -433,7 +426,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
   // --- args resolution ---
 
   @Nullable
-  private List<String> resolveArgs(@NotNull DisplayContext context) {
+  private List<String> resolveArgs(DisplayContext context) {
     List<String> base;
     if (context.args() != null) {
       base = context.args();
@@ -447,7 +440,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
 
   /** The lime-family context's arguments from the info service's display cache; null while the tool fails or the project is untrusted. */
   @Nullable
-  private List<String> limeArguments(@NotNull LimeDisplaySpec spec, @Nullable String sdkName) {
+  private List<String> limeArguments(LimeDisplaySpec spec, @Nullable String sdkName) {
     return HaxeLimeProjectInfoService.getInstance(project)
       .displayArguments(spec.directory(), spec.fileName(), spec.tool(), spec.targetFlag(), spec.fileStamp(), sdkName);
   }
@@ -463,7 +456,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * Background threads only.
    */
   @Nullable
-  Connected connectFor(@NotNull DisplayContext context, @NotNull String method) {
+  Connected connectFor(DisplayContext context, String method) {
     if (!mayUseServer()) return null;
     List<String> args = resolveArgs(context);
     if (args == null) return null;
@@ -487,7 +480,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * it has bound its port, and those retried attempts are no failures of it.
    */
   @Nullable
-  private Capability capabilityOf(@NotNull Endpoint endpoint, @NotNull List<String> args, @Nullable String sdkName) {
+  private Capability capabilityOf(Endpoint endpoint, List<String> args, @Nullable String sdkName) {
     DisplayProtocol protocol = protocolOf(endpoint, sdkName);
     if (protocol == null) return null;
     HaxeDisplayClient client = handshakeClientFor(endpoint, protocol);
@@ -504,7 +497,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * does. Null when the server does not answer.
    */
   @Nullable
-  private DisplayProtocol protocolOf(@NotNull Endpoint endpoint, @Nullable String sdkName) {
+  private DisplayProtocol protocolOf(Endpoint endpoint, @Nullable String sdkName) {
     HaxeLanguageLevel level = HaxeLanguageLevelUtil.fromSdkName(project, sdkName);
     if (level != null) return level.isAtLeast(HaxeLanguageLevel.HAXE_4_0) ? DisplayProtocol.JSON_RPC : DisplayProtocol.HAXE_3;
     DisplayChannel channel = endpoint.channel();
@@ -512,22 +505,19 @@ public final class HaxeCompilerDisplayService implements Disposable {
   }
 
   /** The protocol of a server whose {@code -version} answered the version; haxe 5 answers none and speaks JSON-RPC. */
-  @NotNull
   private static DisplayProtocol protocolOf(@Nullable InitializeResult.SemVer version) {
     return version != null && version.major() < 4 ? DisplayProtocol.HAXE_3 : DisplayProtocol.JSON_RPC;
   }
 
   /** A client for the endpoint in the protocol, whose requests count toward the server's console metrics. */
-  @NotNull
-  private HaxeDisplayClient clientFor(@NotNull Endpoint endpoint, @NotNull DisplayProtocol protocol) {
+  private HaxeDisplayClient clientFor(Endpoint endpoint, DisplayProtocol protocol) {
     HaxeDisplayClient client = handshakeClientFor(endpoint, protocol);
     client.setObserver(HaxeServerMetrics.getInstance(project).observerFor(endpoint.metricsId()));
     return client;
   }
 
   /** A client for the endpoint in the protocol whose requests no metrics see. */
-  @NotNull
-  private static HaxeDisplayClient handshakeClientFor(@NotNull Endpoint endpoint, @NotNull DisplayProtocol protocol) {
+  private static HaxeDisplayClient handshakeClientFor(Endpoint endpoint, DisplayProtocol protocol) {
     return switch (protocol) {
       case JSON_RPC -> new JsonRpcDisplayClient(endpoint.channel());
       case HAXE_3 -> new Haxe3DisplayClient(endpoint.channel());
@@ -552,7 +542,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * falls back to the compilation server, so the feature stays available.
    */
   @Nullable
-  private Endpoint endpointFor(@NotNull DisplayContext context) {
+  private Endpoint endpointFor(DisplayContext context) {
     HaxeServerAssignment assignment = HaxeServerAssignment.forContainer(project, context.containerId());
     HaxeServerGeneration generation = HaxeServerGenerations.of(project, context.sdkName());
     if (HaxeCompilerSettings.getInstance(project).usesDedicatedDisplayProcess(generation)) {
@@ -574,7 +564,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * the request failed.
    */
   @Nullable
-  private static <T> T withStartupRetry(@NotNull DisplayChannel channel, @NotNull StartupRequest<T> request) {
+  private static <T> T withStartupRetry(DisplayChannel channel, StartupRequest<T> request) {
     long deadline = System.currentTimeMillis() + STARTUP_RETRY_MS;
     while (true) {
       try {
@@ -606,7 +596,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * build context shows in the tool window even while compiler diagnostics
    * are off. Background threads only.
    */
-  boolean ensureContextCompiled(@NotNull Connected connected, @NotNull String contextKey, @NotNull String containerId) {
+  boolean ensureContextCompiled(Connected connected, String contextKey, String containerId) {
     if (compiledContexts.contains(contextKey)) return true;
     HaxeContextFailures failures = HaxeContextFailures.getInstance(project);
     try {
@@ -635,7 +625,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * (before 4.3.5) gets a {@code --no-output} compile, which does run them.
    */
   @Nullable
-  private String typeContext(@NotNull Connected connected) throws DisplayRequestException {
+  private String typeContext(Connected connected) throws DisplayRequestException {
     Capability known = capabilities.get(connected.port());
     if (known == null || !known.methods().contains(DisplayMethods.DIAGNOSTICS)) {
       DisplayResponse compiled = compileContext(connected);
@@ -646,8 +636,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
   }
 
   /** The error-severity diagnostics of a project-wide request, one {@code file:line: message} per line; warnings are left out. */
-  @NotNull
-  static String contextErrors(@NotNull List<FileDiagnostics> results) {
+  static String contextErrors(List<FileDiagnostics> results) {
     List<String> lines = new ArrayList<>();
     for (FileDiagnostics fileDiagnostics : results) {
       for (Diagnostic diagnostic : fileDiagnostics.diagnostics()) {
@@ -660,8 +649,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
   }
 
   /** A plain {@code --no-output} compile of the connected context through the server. */
-  @NotNull
-  private static DisplayResponse compileContext(@NotNull Connected connected) throws DisplayRequestException {
+  private static DisplayResponse compileContext(Connected connected) throws DisplayRequestException {
     List<String> compileArgs = new ArrayList<>(connected.args());
     compileArgs.add(HxmlFileParser.NO_OUTPUT_FLAG);
     return connected.client().exchange(compileArgs, CONTEXT_COMPILE_TIMEOUT_MS);
@@ -675,7 +663,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * since that module would otherwise keep answering for text the editor no
    * longer has ({@link HaxeServerUnsavedFiles}).
    */
-  void prepareFile(@NotNull Connected connected, @NotNull String filePath, @Nullable String contents)
+  void prepareFile(Connected connected, String filePath, @Nullable String contents)
     throws DisplayRequestException {
     boolean sendsText = contents != null;
     if (unsavedFiles.needsInvalidate(connected.port(), filePath, sendsText)) {
@@ -705,12 +693,11 @@ public final class HaxeCompilerDisplayService implements Disposable {
   /** The call of a per-file request, on a prepared connection. */
   @FunctionalInterface
   interface FileRequest<R> {
-    R send(@NotNull Connected connected, @NotNull String filePath, @NotNull FilePayload payload) throws DisplayRequestException;
+    R send(Connected connected, String filePath, FilePayload payload) throws DisplayRequestException;
   }
 
   /** The payload of a request about the file at the offset. Call in a read action. */
-  @NotNull
-  static FilePayload payloadOf(@NotNull VirtualFile file, int offset) {
+  static FilePayload payloadOf(VirtualFile file, int offset) {
     String contents = unsavedContents(file);
     return new FilePayload(contents, HaxeServerOffsets.serverOffset(file, offset, contents));
   }
@@ -722,11 +709,11 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * read lock.
    */
   @Nullable
-  <R> R send(@NotNull DisplayContext context,
-             @NotNull String method,
-             @NotNull String filePath,
-             @NotNull FilePayload payload,
-             @NotNull FileRequest<R> request) {
+  <R> R send(DisplayContext context,
+             String method,
+             String filePath,
+             FilePayload payload,
+             FileRequest<R> request) {
     Connected connected = connectFor(context, method);
     if (connected == null) return null;
     try {
@@ -743,7 +730,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * original, and a light file, such as a generated-code preview, has none.
    */
   @Nullable
-  static VirtualFile physicalFileOf(@NotNull PsiElement element) {
+  static VirtualFile physicalFileOf(PsiElement element) {
     return HaxeDefineContextService.physicalFileOf(element.getContainingFile());
   }
 
@@ -753,7 +740,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * server, since the compiler otherwise reads the saved file. Read action.
    */
   @Nullable
-  static String unsavedContents(@NotNull VirtualFile file) {
+  static String unsavedContents(VirtualFile file) {
     FileDocumentManager documents = FileDocumentManager.getInstance();
     Document document = documents.getCachedDocument(file);
     return document != null && documents.isDocumentUnsaved(document) ? document.getText() : null;

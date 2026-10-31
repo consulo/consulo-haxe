@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.project.Project;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibInstaller;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibMutations;
 import com.intellij.ui.components.ActionLink;
-import com.intellij.ui.components.JBLabel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBLabel;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Run-configuration editor row showing whether a debug-server haxelib is
@@ -27,8 +26,8 @@ public final class HaxelibStatusRow {
   private final JBLabel statusLabel;
   private final ActionLink installLink;
 
-  public HaxelibStatusRow(@NotNull Project project, @NotNull String libName,
-                          @NotNull JBLabel statusLabel, @NotNull ActionLink installLink) {
+  public HaxelibStatusRow(Project project, String libName,
+                          JBLabel statusLabel, ActionLink installLink) {
     this.project = project;
     this.libName = libName;
     this.statusLabel = statusLabel;
@@ -82,7 +81,7 @@ public final class HaxelibStatusRow {
   // its own modality state is the non-modal one and the update would wait
   // until the dialog closes. The label update touches no model, so it may
   // run under any modality.
-  private void onEditorModality(@NotNull Runnable update) {
+  private void onEditorModality(Runnable update) {
     ApplicationManager.getApplication().invokeLater(update, ModalityState.any());
   }
 }

@@ -1,27 +1,26 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.CompletionParameters;
-import com.intellij.codeInsight.completion.CompletionResultSet;
-import com.intellij.codeInsight.completion.InsertHandler;
-import com.intellij.codeInsight.completion.PrioritizedLookupElement;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.codeInsight.template.Expression;
-import com.intellij.codeInsight.template.ExpressionContext;
-import com.intellij.codeInsight.template.Result;
-import com.intellij.codeInsight.template.Template;
-import com.intellij.codeInsight.template.TemplateManager;
-import com.intellij.codeInsight.template.TextResult;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.EditorFactory;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.lookup.InsertHandler;
+import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.language.editor.template.Expression;
+import consulo.language.editor.template.ExpressionContext;
+import consulo.language.editor.template.Result;
+import consulo.language.editor.template.Template;
+import consulo.language.editor.template.TemplateManager;
+import consulo.language.editor.template.TextResult;
+import consulo.application.AllIcons;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.EditorFactory;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeNameSuggesterUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -53,7 +52,7 @@ public final class HaxeLambdaLookups {
   }
 
   /** Adds the lambda lookups for the shape, unless a lambda template is being filled in at the caret. */
-  public static void addTo(@NotNull CompletionResultSet result, @NotNull HaxeLambdaShape shape, @NotNull CompletionParameters parameters) {
+  public static void addTo(CompletionResultSet result, HaxeLambdaShape shape, CompletionParameters parameters) {
     if (isLambdaTemplateActive(parameters.getPosition().getProject(), parameters.getEditor().getDocument())) return;
     List<List<String>> names = suggestedNames(shape, parameters.getPosition());
     result.addElement(PrioritizedLookupElement.withPriority(arrowFunction(shape, names), LAMBDA_PRIORITY));
@@ -61,7 +60,7 @@ public final class HaxeLambdaLookups {
   }
 
   /** Whether an editor of the document is filling in a lambda template. */
-  public static boolean isLambdaTemplateActive(@NotNull Project project, @NotNull Document document) {
+  public static boolean isLambdaTemplateActive(Project project, Document document) {
     TemplateManager templates = TemplateManager.getInstance(project);
     for (Editor editor : EditorFactory.getInstance().getEditors(document, project)) {
       Template active = templates.getActiveTemplate(editor);
@@ -71,8 +70,7 @@ public final class HaxeLambdaLookups {
   }
 
   /** The suggested names of every parameter, best first; a parameter avoids the names the earlier parameters lead with. */
-  @NotNull
-  private static List<List<String>> suggestedNames(@NotNull HaxeLambdaShape shape, @NotNull PsiElement context) {
+  private static List<List<String>> suggestedNames(HaxeLambdaShape shape, PsiElement context) {
     List<List<String>> names = new ArrayList<>();
     Set<String> taken = new HashSet<>();
     for (HaxeLambdaShape.Parameter parameter : shape.parameters()) {
@@ -85,8 +83,7 @@ public final class HaxeLambdaLookups {
   }
 
   /** {@code i -> }, or {@code (a, b) -> } for any other parameter count. */
-  @NotNull
-  private static LookupElement arrowFunction(@NotNull HaxeLambdaShape shape, @NotNull List<List<String>> names) {
+  private static LookupElement arrowFunction(HaxeLambdaShape shape, List<List<String>> names) {
     List<String> defaults = defaults(names);
     boolean bare = defaults.size() == 1;
     String presentable = (bare ? defaults.getFirst() : parenthesized(defaults)) + " ->";
@@ -95,8 +92,7 @@ public final class HaxeLambdaLookups {
   }
 
   /** {@code function(a, b) { }} with the caret inside, after a {@code return} when the function has a result. */
-  @NotNull
-  private static LookupElement functionLiteral(@NotNull HaxeLambdaShape shape, @NotNull List<List<String>> names) {
+  private static LookupElement functionLiteral(HaxeLambdaShape shape, List<List<String>> names) {
     List<String> defaults = defaults(names);
     String presentable = "function" + parenthesized(defaults) + " {}";
     String body = shape.returnsVoid() ? "$END$" : "return $END$;";
@@ -104,13 +100,11 @@ public final class HaxeLambdaLookups {
     return lookup(presentable, template, names, true);
   }
 
-  @NotNull
-  private static List<String> defaults(@NotNull List<List<String>> names) {
+  private static List<String> defaults(List<List<String>> names) {
     return names.stream().map(List::getFirst).toList();
   }
 
-  @NotNull
-  private static LookupElement lookup(@NotNull String presentable, @NotNull String template, @NotNull List<List<String>> names, boolean reformat) {
+  private static LookupElement lookup(String presentable, String template, List<List<String>> names, boolean reformat) {
     return LookupElementBuilder.create(presentable)
       .withIcon(AllIcons.Nodes.Lambda)
       .withTailText(" " + HaxeBundle.message("haxe.completion.lambda.tail"), true)
@@ -118,8 +112,7 @@ public final class HaxeLambdaLookups {
   }
 
   /** Replaces the inserted lookup text with the template; every parameter stop offers its names. */
-  @NotNull
-  private static InsertHandler<LookupElement> templateInsert(@NotNull String templateText, @NotNull List<List<String>> names, boolean reformat) {
+  private static InsertHandler<LookupElement> templateInsert(String templateText, List<List<String>> names, boolean reformat) {
     return (context, item) -> {
       context.getDocument().deleteString(context.getStartOffset(), context.getTailOffset());
       context.commitDocument();
@@ -138,7 +131,7 @@ public final class HaxeLambdaLookups {
   private static final class ParameterNames extends Expression {
     private final List<String> suggestions;
 
-    ParameterNames(@NotNull List<String> suggestions) {
+    ParameterNames(List<String> suggestions) {
       this.suggestions = suggestions;
     }
 
@@ -155,12 +148,10 @@ public final class HaxeLambdaLookups {
     }
   }
 
-  @NotNull
-  private static String parenthesized(@NotNull List<String> names) {
+  private static String parenthesized(List<String> names) {
     return names.stream().collect(Collectors.joining(", ", "(", ")"));
   }
 
-  @NotNull
   private static String parenthesizedPlaceholders(int count) {
     return IntStream.range(0, count)
       .mapToObj(HaxeLambdaLookups::placeholder)
@@ -168,12 +159,10 @@ public final class HaxeLambdaLookups {
   }
 
   /** The template text that marks a parameter's stop, such as {@code $PARAM0$}. */
-  @NotNull
   private static String placeholder(int index) {
     return "$" + variableName(index) + "$";
   }
 
-  @NotNull
   private static String variableName(int index) {
     return "PARAM" + index;
   }

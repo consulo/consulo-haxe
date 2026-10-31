@@ -15,12 +15,11 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.project.ex.ProjectManagerEx;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ProjectRootManager;
+import consulo.project.Project;
+import consulo.project.internal.ProjectManagerEx;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.ProjectRootManager;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
-import org.jetbrains.annotations.NotNull;
 
 public class HaxeProjectUtil {
   private HaxeProjectUtil() {} // Static interface only.
@@ -30,8 +29,8 @@ public class HaxeProjectUtil {
    * checks for the SDK type.
    *
    * This should only be used when no other information (e.g. {@link Project},
-   * {@link com.intellij.openapi.module.Module},
-   * {@link com.intellij.psi.PsiElement}, or {@link com.intellij.lang.ASTNode})
+   * {@link consulo.module.Module},
+   * {@link consulo.language.psi.PsiElement}, or {@link consulo.language.ast.ASTNode})
    * is available to give the project information.
    *
    * XXX: We *could* check the module types to see if any of them use a Haxe SDK.
@@ -39,7 +38,6 @@ public class HaxeProjectUtil {
    * @return the first open project using a Haxe SDK; the first open project if none
    *         do; the default project if none are open.
    */
-  @NotNull
   public static Project getLikelyCurrentProject() {
     Project[] projects = ProjectManagerEx.getInstance().getOpenProjects();
     for (Project project : projects) {

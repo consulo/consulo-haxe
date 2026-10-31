@@ -1,22 +1,20 @@
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.daemon.GutterIconNavigationHandler;
+import consulo.language.editor.gutter.GutterIconNavigationHandler;
 import com.intellij.codeInsight.navigation.PsiTargetNavigator;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.project.Project;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeInheritanceDefinitionsUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.NavigatablePsiElement;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.NavigatablePsiElement;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
 
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
@@ -68,15 +66,12 @@ abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHand
     }
 
 
-    @NotNull
     protected abstract String getTabTitle();
 
-    @Nls
-    @NotNull
     protected abstract String getPopupTitle(int itemCount);
 
 
-    private @NotNull List<HaxeNamedComponent> findRelatedComponents(HaxeClass haxeClass) {
+    private List<HaxeNamedComponent> findRelatedComponents(HaxeClass haxeClass) {
         List<HaxeNamedComponent> relatedComponents = new ArrayList<>();
         if (searchSub) relatedComponents.addAll(findRelatedSubComponents(haxeClass, componentName));
         if (searchSuper) relatedComponents.addAll(findRelatedSuperComponents(haxeClass, componentName, searchInterfaces));
@@ -87,7 +82,6 @@ abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHand
         return HaxeResolveUtil.getComponentNames(relatedComponents).toArray(NavigatablePsiElement[]::new);
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> findRelatedSubComponents(HaxeClass haxeClass, String componentName) {
         final Collection<HaxeClass> subClasses = HaxeInheritanceDefinitionsUtil.getItemsByQNameFirstLevelChildrenOnly(haxeClass);
 
@@ -99,7 +93,6 @@ abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHand
 
     }
 
-    @NotNull
     private static List<HaxeNamedComponent> findRelatedSuperComponents(HaxeClass haxeClass, String componentName, boolean searchInterfaces) {
         boolean componentIsInInterface = haxeClass.getModel().isInterface();
         final List<HaxeClass> supers = new ArrayList<>();
@@ -117,7 +110,7 @@ abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHand
     }
 
     private static final RecursionGuard<HaxeClass> hierarchyRecursionGuard = RecursionManager.createGuard("hierarchyRecursionGuard");
-    private static @NotNull List<HaxeClass> collectHierarchy(HaxeClass haxeClass, boolean searchInterfaces) {
+    private static List<HaxeClass> collectHierarchy(HaxeClass haxeClass, boolean searchInterfaces) {
         List<HaxeClass>  combined = new ArrayList<>();
         combined.addAll(HaxeResolveUtil.tryResolveClassesByQName(searchInterfaces ? haxeClass.getHaxeImplementsList() : haxeClass.getHaxeExtendsList()));
 

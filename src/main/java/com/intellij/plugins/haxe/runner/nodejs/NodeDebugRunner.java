@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.runner.nodejs;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
 import com.intellij.plugins.haxe.runner.nodejs.NodeDebugBackend;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugRunnerBase;
-import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Path;
 
@@ -18,7 +17,6 @@ import java.nio.file.Path;
 public class NodeDebugRunner extends DapDebugRunnerBase<NodeRunConfiguration, NodeDebugBackend> {
   public static final String RUNNER_ID = "HaxeNodeDebugRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;

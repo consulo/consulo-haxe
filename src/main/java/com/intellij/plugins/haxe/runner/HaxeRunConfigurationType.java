@@ -18,8 +18,8 @@
  */
 package com.intellij.plugins.haxe.runner;
 
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.ConfigurationType;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.ConfigurationType;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.runner.debugger.flash.AirConfigurationFactory;
 import com.intellij.plugins.haxe.runner.debugger.flash.FlashConfigurationFactory;
@@ -32,9 +32,8 @@ import com.intellij.plugins.haxe.runner.neko.NekoConfigurationFactory;
 import com.intellij.plugins.haxe.runner.nodejs.NodeConfigurationFactory;
 import com.intellij.plugins.haxe.runner.debugger.browser.BrowserConfigurationFactory;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeActionConfigurationFactory;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.util.collection.ContainerUtil;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
@@ -102,7 +101,6 @@ public class HaxeRunConfigurationType implements ConfigurationType {
     return HaxeIcons.HAXE_LOGO;
   }
 
-  @NotNull
   public String getId() {
     return "HaxeApplicationRunConfiguration";
   }

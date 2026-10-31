@@ -3,13 +3,12 @@ package com.intellij.plugins.haxe.lang.psi.stubs.serializers;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.stubs.index.specialized.HaxeImportHxStubIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFileStub;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.stubs.StubInputStream;
-import com.intellij.psi.stubs.StubOutputStream;
-import com.intellij.psi.stubs.StubSerializer;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
+import consulo.index.io.StringRef;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
@@ -17,24 +16,23 @@ import java.io.IOException;
 public class HaxeFileStubSerializer implements StubSerializer<HaxeFileStub> {
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return "haxe.file";
   }
 
   @Override
-  public void serialize(@NotNull HaxeFileStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+  public void serialize(HaxeFileStub stub, StubOutputStream dataStream) throws IOException {
     dataStream.writeName(stub.getFileName());
   }
 
-  @NotNull
   @Override
-  public HaxeFileStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+  public HaxeFileStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
     StringRef stringRef = dataStream.readName();
     return new HaxeFileStub(null, stringRef.getString());
   }
 
   @Override
-  public void indexStub(@NonNull HaxeFileStub stub, @NotNull IndexSink sink) {
+  public void indexStub(@NonNull HaxeFileStub stub, IndexSink sink) {
     if (HaxeFile.isImportHx(stub.getFileName())) {
       sink.occurrence(HaxeImportHxStubIndex.KEY, stub.getPackageName());
     }

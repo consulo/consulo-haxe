@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 
 public class HaxeCastUtil {
   static public String getCastText(PsiElement elementToCast, SpecificTypeReference fromType, SpecificTypeReference toType) {

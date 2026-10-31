@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner.debugger.javascript;
 
-import com.intellij.icons.AllIcons;
+import consulo.application.AllIcons;
 import com.intellij.ide.HelpTooltipKt;
-import com.intellij.ide.actions.RevealFileAction;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.util.text.HtmlChunk;
+import consulo.ide.impl.idea.ide.actions.RevealFileAction;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.util.HtmlChunk;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.ui.components.ActionLink;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.util.ui.UIUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.UIUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -36,11 +35,11 @@ public final class DapAdapterStatusRow {
   private final Supplier<@Nullable AdapterPin> pin;
   private final Runnable onDownloaded;
 
-  public DapAdapterStatusRow(@NotNull JBLabel statusLabel,
-                             @NotNull ActionLink downloadLink,
-                             @NotNull ActionLink openStoreLink,
-                             @NotNull Supplier<@Nullable AdapterPin> pin,
-                             @NotNull Runnable onDownloaded) {
+  public DapAdapterStatusRow(JBLabel statusLabel,
+                             ActionLink downloadLink,
+                             ActionLink openStoreLink,
+                             Supplier<@Nullable AdapterPin> pin,
+                             Runnable onDownloaded) {
     this.statusLabel = statusLabel;
     this.downloadLink = downloadLink;
     this.openStoreLink = openStoreLink;
@@ -99,7 +98,7 @@ public final class DapAdapterStatusRow {
 
   /** Downloads and verifies the pin; the failure's message, or null. */
   @Nullable
-  private static String fetch(@NotNull AdapterPin pin) {
+  private static String fetch(AdapterPin pin) {
     try {
       AdapterStores.open().resolveEntry(pin);
       return null;

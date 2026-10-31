@@ -4,10 +4,9 @@ import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Response;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Variable;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.*;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.responses.*;
-import com.intellij.xdebugger.XSourcePosition;
-import com.intellij.xdebugger.evaluation.XDebuggerEvaluator;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.evaluation.XDebuggerEvaluator;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Watches/hover/Evaluate-dialog support: the expression goes to the server's
@@ -26,7 +25,7 @@ final class DapDebuggerEvaluator extends XDebuggerEvaluator {
   }
 
   @Override
-  public void evaluate(@NotNull String expression, @NotNull XEvaluationCallback callback,
+  public void evaluate(String expression, XEvaluationCallback callback,
                        @Nullable XSourcePosition expressionPosition) {
     process.onRequestThread(() -> {
       String qualified = process.backend().qualifyExpression(

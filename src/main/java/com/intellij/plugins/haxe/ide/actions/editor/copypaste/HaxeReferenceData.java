@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.actions.editor.copypaste;
 
 import com.intellij.codeInsight.editorActions.ReferenceData;
-import org.jetbrains.annotations.NonNls;
 
 import java.awt.datatransfer.DataFlavor;
 import java.io.Serializable;
 
 public class HaxeReferenceData extends ReferenceData implements Cloneable, Serializable {
-    public static @NonNls DataFlavor ourFlavor;
+    public static DataFlavor ourFlavor;
 
     public final boolean isStatic;
     public final boolean isExtensionMethod;

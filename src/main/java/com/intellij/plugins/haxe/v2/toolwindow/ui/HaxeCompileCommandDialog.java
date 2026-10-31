@@ -1,19 +1,18 @@
 package com.intellij.plugins.haxe.v2.toolwindow.ui;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.ComboBox;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComboBox;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.ui.HaxeDialogHints;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore.CompileCommand;
-import com.intellij.ui.components.JBTextField;
+import consulo.ui.ex.awt.JBTextField;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
 import com.intellij.util.PathUtil;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.List;
@@ -42,10 +41,10 @@ public final class HaxeCompileCommandDialog extends DialogWrapper {
   private JBTextField argumentsField;
   private JTextPane hintArea;
 
-  public HaxeCompileCommandDialog(@NotNull Project project,
-                                  @NotNull String containerId,
-                                  @NotNull List<String> candidateFilePaths,
-                                  @NotNull Map<String, List<String>> actionNamesByFile,
+  public HaxeCompileCommandDialog(Project project,
+                                  String containerId,
+                                  List<String> candidateFilePaths,
+                                  Map<String, List<String>> actionNamesByFile,
                                   @Nullable String defaultFilePath) {
     super(project);
     this.project = project;
@@ -63,23 +62,21 @@ public final class HaxeCompileCommandDialog extends DialogWrapper {
   }
 
   @Override
-  protected @NotNull JComponent createCenterPanel() {
+  protected JComponent createCenterPanel() {
     panel.setPreferredSize(JBUI.size(480, -1));
     return panel;
   }
 
-  @NotNull
   private static String defaultItemText(@Nullable String defaultFilePath) {
     if (defaultFilePath == null) return HaxeBundle.message("haxe.compile.command.dialog.default.none");
     return HaxeBundle.message("haxe.compile.command.dialog.default", PathUtil.getFileName(defaultFilePath));
   }
 
-  @NotNull
-  private static String fileItemText(@NotNull String item) {
+  private static String fileItemText(String item) {
     return SKIP_ITEM.equals(item) ? HaxeBundle.message("haxe.compile.command.dialog.none") : PathUtil.getFileName(item);
   }
 
-  private void fillFields(@NotNull List<String> candidateFilePaths) {
+  private void fillFields(List<String> candidateFilePaths) {
     DefaultComboBoxModel<String> fileModel = new DefaultComboBoxModel<>();
     fileModel.addElement(null);
     fileModel.addElement(SKIP_ITEM);
@@ -100,7 +97,7 @@ public final class HaxeCompileCommandDialog extends DialogWrapper {
 
   /** The file item the stored state selects: skip, the command's file, or the default. */
   @Nullable
-  private String selectedFileItem(@NotNull HaxeEnvironmentStore store, @Nullable CompileCommand stored) {
+  private String selectedFileItem(HaxeEnvironmentStore store, @Nullable CompileCommand stored) {
     if (store.isBuildSkipped(containerId)) return SKIP_ITEM;
     return stored == null ? null : stored.buildFilePath();
   }

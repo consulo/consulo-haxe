@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.js;
 
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.project.Project;
+import consulo.logging.Logger;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeJsProfilerCapture;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerProcessUi;
@@ -11,8 +11,7 @@ import com.intellij.plugins.haxe.profiler.bridge.HaxeIuProfilerProcessUi;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeLiveCaptures;
 import com.intellij.plugins.haxe.profiler.js.CpuProfileSessionBuilder;
 import com.intellij.plugins.haxe.profiler.js.JsSourceMap;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
@@ -71,7 +70,7 @@ public class HaxeIuJsProfilerCapture implements HaxeJsProfilerCapture {
   private static final int LIVE_OPEN_BYTES = 4096;
 
   @Override
-  public @Nullable Handle start(@NotNull Project project, @NotNull String displayName, @NotNull Path sessionFile,
+  public @Nullable Handle start(Project project, String displayName, Path sessionFile,
                                 int debugPort, int samplingIntervalUs, @Nullable Path contentRoot, @Nullable String baseUrl) {
     return new Capture(project, displayName, sessionFile, debugPort, samplingIntervalUs, contentRoot, baseUrl);
   }
@@ -154,7 +153,7 @@ public class HaxeIuJsProfilerCapture implements HaxeJsProfilerCapture {
     }
 
     /** The parsed source map beside a served script, cached per url; null when there is none or it is unreachable. */
-    private @Nullable JsSourceMap sourceMapFor(@NotNull String scriptUrl) {
+    private @Nullable JsSourceMap sourceMapFor(String scriptUrl) {
       return scriptSourceMaps.computeIfAbsent(scriptUrl, this::loadSourceMap).orElse(null);
     }
 

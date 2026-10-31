@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Recomputes test configurations' persisted before-run compile steps when a
@@ -17,7 +16,7 @@ public final class HaxeTestCompileStepResync implements HaxeBuildEventListener, 
 
   private final Project project;
 
-  public HaxeTestCompileStepResync(@NotNull Project project) {
+  public HaxeTestCompileStepResync(Project project) {
     this.project = project;
   }
 

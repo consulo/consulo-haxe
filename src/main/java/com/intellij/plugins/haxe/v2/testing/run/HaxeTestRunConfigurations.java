@@ -1,24 +1,23 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.BeforeRunTask;
-import com.intellij.execution.Executor;
-import com.intellij.execution.RunManager;
-import com.intellij.execution.RunnerAndConfigurationSettings;
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.executors.DefaultRunExecutor;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleUtilCore;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.execution.BeforeRunTask;
+import consulo.execution.executor.Executor;
+import consulo.execution.RunManager;
+import consulo.execution.RunnerAndConfigurationSettings;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.execution.executor.DefaultRunExecutor;
+import consulo.ui.ModalityState;
+import consulo.application.ReadAction;
+import consulo.module.Module;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeConfigurationLaunches;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildClasspaths;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,9 +34,8 @@ public final class HaxeTestRunConfigurations {
   private HaxeTestRunConfigurations() {
   }
 
-  @NotNull
-  private static RunnerAndConfigurationSettings findOrCreate(@NotNull Project project,
-                                                             @NotNull String buildFilePath,
+  private static RunnerAndConfigurationSettings findOrCreate(Project project,
+                                                             String buildFilePath,
                                                              @Nullable String testClass,
                                                              @Nullable String testMethod) {
     RunManager runManager = RunManager.getInstance(project);
@@ -68,10 +66,10 @@ public final class HaxeTestRunConfigurations {
     return settings;
   }
 
-  private static boolean runsSelection(@NotNull RunnerAndConfigurationSettings candidate,
-                                       @NotNull String buildFilePath,
-                                       @NotNull String testClass,
-                                       @NotNull String testMethod) {
+  private static boolean runsSelection(RunnerAndConfigurationSettings candidate,
+                                       String buildFilePath,
+                                       String testClass,
+                                       String testMethod) {
     return candidate.getConfiguration() instanceof HaxeTestRunConfiguration configuration
            && configuration.getBuildFilePath().equals(buildFilePath)
            && configuration.getTestClass().equals(testClass)
@@ -79,48 +77,48 @@ public final class HaxeTestRunConfigurations {
   }
 
   /** Runs the build file's tests under the Run executor, selecting the configuration in the dropdown. */
-  public static void run(@NotNull Project project, @NotNull String buildFilePath) {
+  public static void run(Project project, String buildFilePath) {
     launch(project, buildFilePath, null, null, DefaultRunExecutor.getRunExecutorInstance());
   }
 
   /** Runs the build file's tests under the Debug executor - only meaningful when {@link #isDebugSupported}. */
-  public static void debug(@NotNull Project project, @NotNull String buildFilePath) {
+  public static void debug(Project project, String buildFilePath) {
     launch(project, buildFilePath, null, null, DefaultDebugExecutor.getDebugExecutorInstance());
   }
 
   /** Runs one suite class (or one of its tests, when {@code testMethod} is set) from a gutter marker. */
-  public static void runSingle(@NotNull Project project,
-                               @NotNull String buildFilePath,
-                               @NotNull String testClass,
+  public static void runSingle(Project project,
+                               String buildFilePath,
+                               String testClass,
                                @Nullable String testMethod) {
     launch(project, buildFilePath, testClass, testMethod, DefaultRunExecutor.getRunExecutorInstance());
   }
 
   /** Debugs one suite class (or one of its tests) from a gutter marker - only meaningful when {@link #isDebugSupported}. */
-  public static void debugSingle(@NotNull Project project,
-                                 @NotNull String buildFilePath,
-                                 @NotNull String testClass,
+  public static void debugSingle(Project project,
+                                 String buildFilePath,
+                                 String testClass,
                                  @Nullable String testMethod) {
     launch(project, buildFilePath, testClass, testMethod, DefaultDebugExecutor.getDebugExecutorInstance());
   }
 
-  private static void launch(@NotNull Project project,
-                             @NotNull String buildFilePath,
+  private static void launch(Project project,
+                             String buildFilePath,
                              @Nullable String testClass,
                              @Nullable String testMethod,
-                             @NotNull Executor executor) {
+                             Executor executor) {
     RunnerAndConfigurationSettings settings = findOrCreate(project, buildFilePath, testClass, testMethod);
     HaxeConfigurationLaunches.runSelected(project, settings, executor);
   }
 
   /** Whether the tests build's target has a debug lane (see {@code HaxeDebugSupport.supportsTestDebug}). */
-  public static boolean isDebugSupported(@NotNull Project project, @NotNull String buildFilePath) {
+  public static boolean isDebugSupported(Project project, String buildFilePath) {
     return HaxeTestLaunchPlanner.isDebuggableTarget(project, buildFilePath);
   }
 
   /** The configuration's tests build file's module, resolved inside a read action; null when unresolvable. */
   @Nullable
-  static Module buildFileModule(@NotNull HaxeTestRunConfiguration configuration) {
+  static Module buildFileModule(HaxeTestRunConfiguration configuration) {
     String buildFilePath = configuration.getBuildFilePath();
     if (StringUtil.isEmptyOrSpaces(buildFilePath)) return null;
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(buildFilePath);
@@ -129,8 +127,7 @@ public final class HaxeTestRunConfigurations {
   }
 
   /** The tests build's classpath roots, scoping breakpoint binding and frame resolution to THIS build's files. */
-  @NotNull
-  static List<String> sourceDirectories(@NotNull HaxeTestRunConfiguration configuration) {
+  static List<String> sourceDirectories(HaxeTestRunConfiguration configuration) {
     String buildFilePath = configuration.getBuildFilePath();
     if (StringUtil.isEmptyOrSpaces(buildFilePath)) return List.of();
     return ReadAction.computeBlocking(
@@ -154,7 +151,7 @@ public final class HaxeTestRunConfigurations {
    * burst (a Reload publishes several) ends in one recompute: a newer
    * submission cancels the ones still pending or running.
    */
-  public static void resyncCompileSteps(@NotNull Project project) {
+  public static void resyncCompileSteps(Project project) {
     ReadAction.nonBlocking(() -> compileStepUpdates(project))
       .coalesceBy(ALL_CONFIGURATIONS_RESYNC, project)
       .expireWith(project)
@@ -163,8 +160,7 @@ public final class HaxeTestRunConfigurations {
   }
 
   /** One deferred compile-step application per test configuration, computed under the caller's read action. */
-  @NotNull
-  private static List<Runnable> compileStepUpdates(@NotNull Project project) {
+  private static List<Runnable> compileStepUpdates(Project project) {
     List<Runnable> applications = new ArrayList<>();
     for (RunnerAndConfigurationSettings settings : RunManager.getInstance(project).getAllSettings()) {
       if (settings.getConfiguration() instanceof HaxeTestRunConfiguration configuration) {
@@ -183,7 +179,7 @@ public final class HaxeTestRunConfigurations {
    * synchronously: the dialog shows no step-derived field, and the
    * before-run task re-derives its arguments at launch.
    */
-  public static void resyncCompileStepAsync(@NotNull HaxeTestRunConfiguration configuration) {
+  public static void resyncCompileStepAsync(HaxeTestRunConfiguration configuration) {
     Project project = configuration.getProject();
     ReadAction.nonBlocking(configuration::computedCompileStep)
       .coalesceBy(ONE_CONFIGURATION_RESYNC, configuration)

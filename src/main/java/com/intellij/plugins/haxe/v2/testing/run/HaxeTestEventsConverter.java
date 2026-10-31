@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.process.ProcessOutputType;
-import com.intellij.execution.testframework.TestConsoleProperties;
-import com.intellij.execution.testframework.sm.runner.OutputToGeneralTestEventsConverter;
+import consulo.process.ProcessOutputType;
+import consulo.execution.test.TestConsoleProperties;
+import consulo.execution.test.sm.runner.OutputToGeneralTestEventsConverter;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestNameLocation;
 import com.intellij.util.PathUtil;
 import jetbrains.buildServer.messages.serviceMessages.ServiceMessageVisitor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.text.ParseException;
 import java.util.HashMap;
@@ -54,19 +53,19 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
    * iteration order is TARGET-DEPENDENT - interp prints {@code name} first, HL
    * prints it last - so nothing may assume an attribute order.
    */
-  private record TcEvent(@NotNull String kind, @NotNull Map<String, String> attributes) {
+  private record TcEvent(String kind, Map<String, String> attributes) {
     @Nullable
     String name() {
       return attributes.get("name");
     }
 
-    boolean is(@NotNull String expectedKind) {
+    boolean is(String expectedKind) {
       return kind.equals(expectedKind);
     }
   }
 
   @Nullable
-  private static TcEvent parseEvent(@NotNull String trimmed) {
+  private static TcEvent parseEvent(String trimmed) {
     Matcher event = EVENT_SHAPE.matcher(trimmed);
     if (!event.matches()) return null;
     Map<String, String> attributes = new LinkedHashMap<>();
@@ -103,7 +102,7 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
   // same-named classes in sibling projects resolve to THIS build's sources
   private final @Nullable String testsBuildFilePath;
 
-  public HaxeTestEventsConverter(@NotNull String testFrameworkName, @NotNull TestConsoleProperties consoleProperties) {
+  public HaxeTestEventsConverter(String testFrameworkName, TestConsoleProperties consoleProperties) {
     super(testFrameworkName, consoleProperties);
     this.testsBuildFilePath = buildFilePath(consoleProperties);
     // trace position prefixes are relative to where the compile ran: the tests build file's directory
@@ -112,13 +111,13 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
   }
 
   @Nullable
-  private static String buildFilePath(@NotNull TestConsoleProperties consoleProperties) {
+  private static String buildFilePath(TestConsoleProperties consoleProperties) {
     if (!(consoleProperties.getConfiguration() instanceof HaxeTestRunConfiguration configuration)) return null;
     return StringUtil.nullize(configuration.getBuildFilePath(), true);
   }
 
   @Override
-  protected void processConsistentText(@NotNull String text, @NotNull Key<?> outputType) {
+  protected void processConsistentText(String text, Key<?> outputType) {
     // stdout only: compiler diagnostics arrive on stderr with the same
     // `file.hx:12:` prefix shape and must not be pinned to a test. Output
     // printed WHILE a live-reported test runs already attaches through its
@@ -137,9 +136,9 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
   }
 
   @Override
-  protected boolean processServiceMessages(@NotNull String text,
-                                           @NotNull Key<?> outputType,
-                                           @NotNull ServiceMessageVisitor visitor) throws ParseException {
+  protected boolean processServiceMessages(String text,
+                                           Key<?> outputType,
+                                           ServiceMessageVisitor visitor) throws ParseException {
     TcEvent event = parseEvent(text.trim());
     if (event == null) {
       return super.processServiceMessages(text, outputType, visitor);
@@ -193,7 +192,7 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
   }
 
   /** Whether the event repeats a test or suite the live reporter already completed - utest's end-of-run batch. */
-  private boolean isBatchReplay(@NotNull TcEvent event, @Nullable String normalizedName) {
+  private boolean isBatchReplay(TcEvent event, @Nullable String normalizedName) {
     if (normalizedName == null) return false;
     boolean testEvent = event.is("testStarted") || event.is("testFailed")
       || event.is("testIgnored") || event.is("testFinished");
@@ -208,9 +207,9 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
     return name == null ? null : StringUtil.trimLeading(name, '.');
   }
 
-  private void flushPendingOutput(@NotNull String testName,
-                                  @NotNull Key<?> outputType,
-                                  @NotNull ServiceMessageVisitor visitor) throws ParseException {
+  private void flushPendingOutput(String testName,
+                                  Key<?> outputType,
+                                  ServiceMessageVisitor visitor) throws ParseException {
     // the attributor's names never carry the leading dot - normalize the
     // lookup only, the emitted event must repeat the reporter's exact name
     StringBuilder buffered = pendingOutput.remove(normalize(testName));
@@ -220,8 +219,7 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
   }
 
   // TeamCity attribute-value escaping: https://www.jetbrains.com/help/teamcity/service-messages.html
-  @NotNull
-  private static String escapeValue(@NotNull String value) {
+  private static String escapeValue(String value) {
     return value.replace("|", "||")
       .replace("'", "|'")
       .replace("\n", "|n")
@@ -239,8 +237,7 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
    * failure classes in the letters pass through untouched — their details
    * already carry the full text.
    */
-  @NotNull
-  static String rewriteWarningOnlyMessage(@NotNull String text) {
+  static String rewriteWarningOnlyMessage(String text) {
     TcEvent event = parseEvent(text.trim());
     if (event == null || !event.is("testFailed")) return text;
     String name = event.name();
@@ -266,8 +263,7 @@ public class HaxeTestEventsConverter extends OutputToGeneralTestEventsConverter 
    * resolves to THIS build's sources. Non-matching text passes through
    * untouched — reporter-emitted hints (buddy, tink) carry their own files.
    */
-  @NotNull
-  static String injectLocationHint(@NotNull String text, @Nullable String buildFilePath) {
+  static String injectLocationHint(String text, @Nullable String buildFilePath) {
     String trimmed = text.trim();
     TcEvent event = parseEvent(trimmed);
     boolean started = event != null && (event.is("testStarted") || event.is("testSuiteStarted"));

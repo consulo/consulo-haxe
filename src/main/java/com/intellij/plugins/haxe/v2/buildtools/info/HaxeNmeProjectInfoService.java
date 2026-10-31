@@ -5,14 +5,14 @@ import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import com.intellij.plugins.haxe.v2.buildtools.NmeProjects;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.CapturingProcessHandler;
-import com.intellij.execution.process.ProcessOutput;
-import com.intellij.openapi.Disposable;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.local.CapturingProcessHandler;
+import consulo.process.local.ProcessOutput;
+import consulo.disposer.Disposable;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.project.Project;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
@@ -21,9 +21,7 @@ import com.intellij.plugins.haxe.v2.buildtools.info.HaxeProjectInfoCache.Outcome
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -64,24 +62,23 @@ public final class HaxeNmeProjectInfoService implements Disposable {
    * prepared directory (generated ApplicationMain, boot classpath, asset
    * resources), which lives until the evaluation is replaced or invalidated.
    */
-  public record Evaluation(@NotNull HaxeBuildFileInfo info, @NotNull String hxmlContent) {
+  public record Evaluation(HaxeBuildFileInfo info, String hxmlContent) {
   }
 
-  private record PreparedRun(@NotNull Evaluation evaluation, @NotNull Path preparedDir) {
+  private record PreparedRun(Evaluation evaluation, Path preparedDir) {
   }
 
   private final Project project;
   private final HaxeProjectInfoCache<PreparedRun> cache;
   private final HaxeBuildToolFailures failures;
 
-  public HaxeNmeProjectInfoService(@NotNull Project project) {
+  public HaxeNmeProjectInfoService(Project project) {
     this.project = project;
     this.failures = HaxeBuildToolFailures.getInstance(project);
     this.cache = new HaxeProjectInfoCache<>(project, "Haxe nme prepare", HaxeNmeProjectInfoService::deletePreparedDir);
   }
 
-  @NotNull
-  public static HaxeNmeProjectInfoService getInstance(@NotNull Project project) {
+  public static HaxeNmeProjectInfoService getInstance(Project project) {
     return project.getService(HaxeNmeProjectInfoService.class);
   }
 
@@ -92,8 +89,8 @@ public final class HaxeNmeProjectInfoService implements Disposable {
    * from read actions.
    */
   @Nullable
-  public Evaluation getCachedOrSchedule(@NotNull HaxeBuildFile buildFile,
-                                        @NotNull String targetFlag,
+  public Evaluation getCachedOrSchedule(HaxeBuildFile buildFile,
+                                        String targetFlag,
                                         @Nullable String preferredSdkName) {
     return getCachedOrSchedule(buildFile, targetFlag, preferredSdkName, HaxeProjectInfoCache.NO_CALLBACK);
   }
@@ -105,10 +102,10 @@ public final class HaxeNmeProjectInfoService implements Disposable {
    * instance.
    */
   @Nullable
-  public Evaluation getCachedOrSchedule(@NotNull HaxeBuildFile buildFile,
-                                        @NotNull String targetFlag,
+  public Evaluation getCachedOrSchedule(HaxeBuildFile buildFile,
+                                        String targetFlag,
                                         @Nullable String preferredSdkName,
-                                        @NotNull Runnable onUpdated) {
+                                        Runnable onUpdated) {
     // prepare runs the nme tool from the project's local .haxelib and
     // evaluates the project build description - project code
     if (!HaxeProjectTrust.checkForBackgroundEvaluation(project)) {
@@ -139,11 +136,10 @@ public final class HaxeNmeProjectInfoService implements Disposable {
    * {@link #getCachedOrSchedule(HaxeBuildFile, String, String, Runnable)}.
    * Call in a read action.
    */
-  @NotNull
-  public HaxeBuildFileInfo effectiveInfo(@NotNull HaxeBuildFile buildFile,
-                                         @NotNull HaxeBuildFileInfo raw,
+  public HaxeBuildFileInfo effectiveInfo(HaxeBuildFile buildFile,
+                                         HaxeBuildFileInfo raw,
                                          @Nullable String preferredSdkName,
-                                         @NotNull Runnable onUpdated) {
+                                         Runnable onUpdated) {
     VirtualFile file = buildFile.file();
     HaxeBuildFileInfo withArtifact = NmeProjects.withTargetArtifact(project, file, raw);
 
@@ -162,18 +158,16 @@ public final class HaxeNmeProjectInfoService implements Disposable {
   }
 
   /** Blocks until the preparations queued so far have run; their tool runs in the project file's folder. */
-  @TestOnly
   public void awaitPreparationsForTests() throws Exception {
     cache.awaitQueuedEvaluations(PREPARE_TIMEOUT_MS);
   }
 
   /** Drops every cached evaluation of one build file (all targets/toolchains), forcing a re-run on the next ask. */
-  public void invalidate(@NotNull String filePath) {
+  public void invalidate(String filePath) {
     cache.invalidate(filePath);
   }
 
-  @NotNull
-  private Outcome<PreparedRun> evaluate(@NotNull Key key, @NotNull String fileName, @Nullable String workDirectory) {
+  private Outcome<PreparedRun> evaluate(Key key, String fileName, @Nullable String workDirectory) {
     PreparedRun run = runPrepare(key, fileName, workDirectory);
     return new Outcome<>(run, run != null);
   }
@@ -186,8 +180,8 @@ public final class HaxeNmeProjectInfoService implements Disposable {
    * cleans up immediately.
    */
   @Nullable
-  private PreparedRun runPrepare(@NotNull Key key,
-                                 @NotNull String fileName,
+  private PreparedRun runPrepare(Key key,
+                                 String fileName,
                                  @Nullable String workDirectory) {
     Path tempBin = null;
     PreparedRun run = null;
@@ -222,9 +216,9 @@ public final class HaxeNmeProjectInfoService implements Disposable {
   }
 
   @Nullable
-  private static Evaluation parsePreparedBuildFile(@NotNull String stdout,
+  private static Evaluation parsePreparedBuildFile(String stdout,
                                                    @Nullable String workDirectory,
-                                                   @NotNull String fileName) throws Exception {
+                                                   String fileName) throws Exception {
     String buildFilePath = stdout.lines()
       .filter(line -> line.startsWith(BUILD_FILE_MARKER))
       .map(line -> line.substring(BUILD_FILE_MARKER.length()).trim())
@@ -249,14 +243,13 @@ public final class HaxeNmeProjectInfoService implements Disposable {
     return new Evaluation(parsed.withLibraries(libraries), content);
   }
 
-  private static void deletePreparedDir(@NotNull PreparedRun run) {
+  private static void deletePreparedDir(PreparedRun run) {
     FileUtil.delete(run.preparedDir().toFile());
   }
 
   /** The hxml's explicit -lib entries plus the identities its haxelib-repo classpaths encode. */
-  @NotNull
-  private static List<HaxeLibDependency> withDerivedLibraries(@NotNull List<HaxeLibDependency> declared,
-                                                              @NotNull List<String> classpaths) {
+  private static List<HaxeLibDependency> withDerivedLibraries(List<HaxeLibDependency> declared,
+                                                              List<String> classpaths) {
     Map<String, HaxeLibDependency> byName = new LinkedHashMap<>();
     for (HaxeLibDependency library : declared) {
       byName.putIfAbsent(library.name(), library);
@@ -271,7 +264,7 @@ public final class HaxeNmeProjectInfoService implements Disposable {
   }
 
   @Nullable
-  private static HaxeLibDependency libraryOfRepoClasspath(@NotNull String classpath) {
+  private static HaxeLibDependency libraryOfRepoClasspath(String classpath) {
     // either path separator
     String[] segments = classpath.split("[/\\\\]");
     for (int i = 1; i < segments.length; i++) {

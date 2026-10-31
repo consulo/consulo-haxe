@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
@@ -22,8 +22,7 @@ import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowModelBuilder.Enviro
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowModelBuilder.FileEntry;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowModelBuilder.IdeOverridesData;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.tree.DefaultMutableTreeNode;
 import java.util.List;
@@ -46,14 +45,13 @@ final class HaxeToolWindowTreeBuilder {
   private final Project project;
   private final boolean hideEmptyNodes;
 
-  HaxeToolWindowTreeBuilder(@NotNull Project project, boolean hideEmptyNodes) {
+  HaxeToolWindowTreeBuilder(Project project, boolean hideEmptyNodes) {
     this.project = project;
     this.hideEmptyNodes = hideEmptyNodes;
   }
 
   /** {@code installedLibraries} null = the haxelib lookup failed: install state unknown, shown as installed. */
-  @NotNull
-  DefaultMutableTreeNode buildRoot(@NotNull List<ContainerEntry> containers,
+  DefaultMutableTreeNode buildRoot(List<ContainerEntry> containers,
                                    @Nullable Map<String, InstalledLibrary> installedLibraries) {
     DefaultMutableTreeNode root = new DefaultMutableTreeNode();
     DefaultMutableTreeNode projectNode = new DefaultMutableTreeNode(new ProjectNode(project.getName()));
@@ -73,8 +71,8 @@ final class HaxeToolWindowTreeBuilder {
   }
 
   /** A container's groups: Compilation, Environment, Build and - when it has any - Tools. */
-  private void addContainerGroups(@NotNull DefaultMutableTreeNode parent,
-                                  @NotNull ContainerEntry container,
+  private void addContainerGroups(DefaultMutableTreeNode parent,
+                                  ContainerEntry container,
                                   @Nullable Map<String, InstalledLibrary> installedLibraries) {
     parent.add(compilationGroupNode(container));
     parent.add(environmentNode(container));
@@ -84,8 +82,7 @@ final class HaxeToolWindowTreeBuilder {
     }
   }
 
-  @NotNull
-  private static DefaultMutableTreeNode compilationGroupNode(@NotNull ContainerEntry container) {
+  private static DefaultMutableTreeNode compilationGroupNode(ContainerEntry container) {
     DefaultMutableTreeNode compilationNode = new DefaultMutableTreeNode(new CompilationGroupNode(container.id()));
     compilationNode.add(new DefaultMutableTreeNode(container.compileCommand()));
     compilationNode.add(new DefaultMutableTreeNode(container.server()));
@@ -94,8 +91,7 @@ final class HaxeToolWindowTreeBuilder {
     return compilationNode;
   }
 
-  @NotNull
-  private static DefaultMutableTreeNode environmentNode(@NotNull ContainerEntry container) {
+  private static DefaultMutableTreeNode environmentNode(ContainerEntry container) {
     EnvironmentData environment = container.environment();
     DefaultMutableTreeNode environmentNode = new DefaultMutableTreeNode(new EnvironmentNode(container.id()));
 
@@ -107,8 +103,7 @@ final class HaxeToolWindowTreeBuilder {
     return environmentNode;
   }
 
-  @NotNull
-  private DefaultMutableTreeNode buildGroupNode(@NotNull ContainerEntry container,
+  private DefaultMutableTreeNode buildGroupNode(ContainerEntry container,
                                                 @Nullable Map<String, InstalledLibrary> installedLibraries) {
     DefaultMutableTreeNode buildNode =
       new DefaultMutableTreeNode(new BuildGroupNode(container.id(), container.files().size()));
@@ -118,8 +113,7 @@ final class HaxeToolWindowTreeBuilder {
     return buildNode;
   }
 
-  @NotNull
-  private static DefaultMutableTreeNode toolsGroupNode(@NotNull ContainerEntry container) {
+  private static DefaultMutableTreeNode toolsGroupNode(ContainerEntry container) {
     DefaultMutableTreeNode toolsNode =
       new DefaultMutableTreeNode(new ToolsGroupNode(container.id(), container.tools().size()));
     for (ToolNode tool : container.tools()) {
@@ -128,8 +122,7 @@ final class HaxeToolWindowTreeBuilder {
     return toolsNode;
   }
 
-  @NotNull
-  private static BuildFileRow fileRow(@NotNull ContainerEntry container, @NotNull FileEntry fileEntry) {
+  private static BuildFileRow fileRow(ContainerEntry container, FileEntry fileEntry) {
     String path = fileEntry.buildFile().file().getPath();
     boolean active = path.equals(container.activePath());
     boolean tests = container.testsPaths().contains(path);
@@ -139,9 +132,8 @@ final class HaxeToolWindowTreeBuilder {
                             fileEntry.toolFailure());
   }
 
-  @NotNull
-  private DefaultMutableTreeNode fileNode(@NotNull FileEntry entry,
-                                          @NotNull BuildFileRow row,
+  private DefaultMutableTreeNode fileNode(FileEntry entry,
+                                          BuildFileRow row,
                                           @Nullable Map<String, InstalledLibrary> installedLibraries) {
     HaxeBuildFile buildFile = entry.buildFile();
     DefaultMutableTreeNode fileNode = new DefaultMutableTreeNode(row);
@@ -165,8 +157,7 @@ final class HaxeToolWindowTreeBuilder {
     return fileNode;
   }
 
-  @NotNull
-  private TargetNode targetNode(@NotNull FileEntry entry) {
+  private TargetNode targetNode(FileEntry entry) {
     HaxeBuildFile buildFile = entry.buildFile();
     if (!HaxeTargetOptions.isTargetSelectable(buildFile.type())) {
       return new TargetNode(buildFile, declaredTargetDisplay(entry.info()), false);
@@ -176,8 +167,7 @@ final class HaxeToolWindowTreeBuilder {
   }
 
   /** The target the build file selects: a stock target's name, "Custom (go)" for a custom target, else "(not specified)". */
-  @NotNull
-  private static String declaredTargetDisplay(@NotNull HaxeBuildFileInfo info) {
+  private static String declaredTargetDisplay(HaxeBuildFileInfo info) {
     HaxeTarget target = info.target();
     if (target != null) return target.toString();
     String customTarget = info.customTargetName();
@@ -185,8 +175,7 @@ final class HaxeToolWindowTreeBuilder {
     return HaxeBundle.message("haxe.toolwindow.node.target.unspecified");
   }
 
-  @NotNull
-  private static DefaultMutableTreeNode definesGroupNode(@NotNull FileEntry entry) {
+  private static DefaultMutableTreeNode definesGroupNode(FileEntry entry) {
     List<HaxeDefine> defines = entry.info().defines();
     DefaultMutableTreeNode definesNode = new DefaultMutableTreeNode(new GroupNode(GroupKind.DEFINES, defines.size()));
     for (HaxeDefine define : defines) {
@@ -196,8 +185,7 @@ final class HaxeToolWindowTreeBuilder {
   }
 
   /** The build file's IDE overrides: its define entries, then - for an hxml - its custom target. */
-  @NotNull
-  private DefaultMutableTreeNode ideOverridesNode(@NotNull FileEntry entry) {
+  private DefaultMutableTreeNode ideOverridesNode(FileEntry entry) {
     HaxeBuildFile buildFile = entry.buildFile();
     IdeOverridesData overrides = entry.ideOverrides();
     Set<String> buildDefineNames = entry.info().defines().stream()
@@ -224,14 +212,13 @@ final class HaxeToolWindowTreeBuilder {
   }
 
   /** Adds a grouping row, unless empty rows are hidden and it has no children. */
-  private void addUnlessEmpty(@NotNull DefaultMutableTreeNode parent, @NotNull DefaultMutableTreeNode group) {
+  private void addUnlessEmpty(DefaultMutableTreeNode parent, DefaultMutableTreeNode group) {
     if (hideEmptyNodes && group.getChildCount() == 0) return;
     parent.add(group);
   }
 
   /** The declared libraries, each with the dependencies the sync's graph knows below it. */
-  @NotNull
-  private DefaultMutableTreeNode librariesGroupNode(@NotNull FileEntry entry,
+  private DefaultMutableTreeNode librariesGroupNode(FileEntry entry,
                                                     @Nullable Map<String, InstalledLibrary> installedLibraries) {
     List<HaxeLibDependency> libraries = entry.info().libraries();
     DefaultMutableTreeNode librariesNode = new DefaultMutableTreeNode(new GroupNode(GroupKind.LIBRARIES, libraries.size()));
@@ -244,11 +231,10 @@ final class HaxeToolWindowTreeBuilder {
   }
 
   /** The library's row with its transitive dependencies below it; a library already on the path above is not repeated. */
-  @NotNull
-  private static DefaultMutableTreeNode libraryTreeNode(@NotNull LibraryNode row,
-                                                        @NotNull HaxeLibraryGraph graph,
+  private static DefaultMutableTreeNode libraryTreeNode(LibraryNode row,
+                                                        HaxeLibraryGraph graph,
                                                         @Nullable Map<String, InstalledLibrary> installedLibraries,
-                                                        @NotNull Set<String> ancestry) {
+                                                        Set<String> ancestry) {
     DefaultMutableTreeNode node = new DefaultMutableTreeNode(row);
     HaxeLibraryGraph.Library library = graph.library(row.name());
     String key = HaxeLibDependency.key(row.name());
@@ -262,17 +248,15 @@ final class HaxeToolWindowTreeBuilder {
     return node;
   }
 
-  @NotNull
-  private static LibraryNode libraryNode(@NotNull HaxeBuildFile buildFile,
-                                         @NotNull HaxeLibDependency library,
+  private static LibraryNode libraryNode(HaxeBuildFile buildFile,
+                                         HaxeLibDependency library,
                                          @Nullable Map<String, InstalledLibrary> installedLibraries,
                                          @Nullable String requiredBy) {
     LibraryStatus status = HaxeInstalledLibraries.status(installedLibraries, library);
     return new LibraryNode(buildFile, library.name(), library.version(), status.selectedVersion(), status.installed(), requiredBy);
   }
 
-  @NotNull
-  private DefaultMutableTreeNode actionsGroupNode(@NotNull FileEntry entry) {
+  private DefaultMutableTreeNode actionsGroupNode(FileEntry entry) {
     List<HaxeLaunchKind> launchKinds = HaxeProgramLaunches.launchKinds(project, entry.info(), entry.buildFile());
     int count = entry.actions().size() + launchKinds.size();
     String launchOutput = HaxeProgramLaunches.launchOutput(entry.info());
@@ -289,8 +273,7 @@ final class HaxeToolWindowTreeBuilder {
   }
 
   /** The tests build file's own category, keeping test runs out of the crowded Actions group. */
-  @NotNull
-  private static DefaultMutableTreeNode testsGroupNode(@NotNull FileEntry entry) {
+  private static DefaultMutableTreeNode testsGroupNode(FileEntry entry) {
     String path = entry.buildFile().file().getPath();
     DefaultMutableTreeNode testsNode = new DefaultMutableTreeNode(new TestsGroupNode());
     testsNode.add(new DefaultMutableTreeNode(new TestRunNode(path)));

@@ -17,11 +17,11 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lexer.FlexAdapter;
-import com.intellij.openapi.project.Project;
+import consulo.language.lexer.FlexAdapter;
+import consulo.project.Project;
 import java.util.Map;
 import java.util.function.Supplier;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeFlexLexer extends FlexAdapter {
   /**

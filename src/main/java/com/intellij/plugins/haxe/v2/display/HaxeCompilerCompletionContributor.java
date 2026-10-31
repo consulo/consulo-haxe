@@ -1,14 +1,14 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.completion.CompletionContributor;
-import com.intellij.codeInsight.completion.CompletionParameters;
-import com.intellij.codeInsight.completion.CompletionResultSet;
-import com.intellij.codeInsight.completion.InsertionContext;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.lookup.InsertionContext;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.document.Document;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.CompletionItem;
 import com.intellij.plugins.haxe.display.protocol.CompletionList;
 import com.intellij.plugins.haxe.display.protocol.ImportStatus;
@@ -20,8 +20,7 @@ import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompletionMode;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.Icon;
 
@@ -45,7 +44,7 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
 
 
   @Override
-  public void fillCompletionVariants(@NotNull CompletionParameters parameters, @NotNull CompletionResultSet result) {
+  public void fillCompletionVariants(CompletionParameters parameters, CompletionResultSet result) {
     Project project = parameters.getPosition().getProject();
     if (HaxeCompilerSettings.getInstance(project).getEffectiveCompletionMode() != HaxeCompletionMode.COMPILER_ONLY) return;
     result.stopHere();
@@ -84,7 +83,7 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
    * module's import instead of at the caret.
    */
   @Nullable
-  static String replacedText(@NotNull CharSequence text, @Nullable Range replaceRange, int offset) {
+  static String replacedText(CharSequence text, @Nullable Range replaceRange, int offset) {
     if (replaceRange == null) return null;
     Position start = replaceRange.start();
     if (start.line() < 0 || start.character() < 0) return null;
@@ -95,8 +94,7 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
   }
 
   /** What the item inserts and is matched by: its dot path after a dotted prefix, when it has one; its name otherwise. */
-  @NotNull
-  static String lookupString(@NotNull CompletionItem item, boolean dottedPrefix) {
+  static String lookupString(CompletionItem item, boolean dottedPrefix) {
     String dotPath = dottedPrefix ? item.dotPath() : null;
     return dotPath == null || dotPath.isEmpty() ? item.name() : dotPath;
   }
@@ -106,8 +104,7 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
    * qualifies it, otherwise as its import status requires. Every other item
    * is inserted by name.
    */
-  @NotNull
-  static TypeInsertion typeInsertion(@NotNull CompletionItem item, boolean qualifiedPosition) {
+  static TypeInsertion typeInsertion(CompletionItem item, boolean qualifiedPosition) {
     ImportStatus importStatus = item.importStatus();
     if (!item.isType() || qualifiedPosition || importStatus == null) return TypeInsertion.NAME;
     return switch (importStatus) {
@@ -136,14 +133,14 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
   }
 
   /** Imports the inserted type by its qualified path, as the IDE's own completion does. */
-  private static void addImport(@NotNull InsertionContext context, @NotNull CompletionItem item) {
+  private static void addImport(InsertionContext context, CompletionItem item) {
     if (item.detail() == null || item.detail().isEmpty()) return;
     context.commitDocument();
     HaxeAddImportHelper.addImport(item.detail(), context.getFile());
   }
 
   /** Replaces the inserted name with the type's qualified path, the only name that reaches a shadowed type. */
-  private static void insertQualifiedPath(@NotNull InsertionContext context, @NotNull CompletionItem item) {
+  private static void insertQualifiedPath(InsertionContext context, CompletionItem item) {
     if (item.detail() == null || item.detail().isEmpty()) return;
     context.getDocument().replaceString(context.getStartOffset(), context.getTailOffset(), item.detail());
   }

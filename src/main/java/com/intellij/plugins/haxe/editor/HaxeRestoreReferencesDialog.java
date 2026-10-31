@@ -17,24 +17,24 @@
  */
 package com.intellij.plugins.haxe.editor;
 
-import com.intellij.CommonBundle;
+import consulo.application.CommonBundle;
 import com.intellij.ide.util.FQNameCellRenderer;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.openapi.ui.VerticalFlowLayout;
+import consulo.project.Project;
+import consulo.ui.ex.awt.DialogWrapper;
+import consulo.ui.ex.awt.VerticalFlowLayout;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.ui.ScrollPaneFactory;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBList;
-import com.intellij.util.ui.UIUtil;
+import consulo.ui.ex.awt.ScrollPaneFactory;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBList;
+import consulo.ui.ex.awt.UIUtil;
 
 import javax.swing.*;
 
 import java.awt.*;
 import java.util.List;
 
-import static com.intellij.util.ui.UIUtil.ComponentStyle.SMALL;
-import static com.intellij.util.ui.UIUtil.FontColor.BRIGHTER;
+import static consulo.ui.ex.awt.UIUtil.ComponentStyle.SMALL;
+import static consulo.ui.ex.awt.UIUtil.FontColor.BRIGHTER;
 
 /**
  * Created by as3boyan on 09.10.14.

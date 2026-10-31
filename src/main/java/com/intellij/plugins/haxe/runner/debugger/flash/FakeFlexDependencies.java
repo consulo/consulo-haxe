@@ -24,8 +24,7 @@ import com.intellij.flex.model.bc.ComponentSet;
 import com.intellij.flex.model.bc.LinkageType;
 
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by todd on 7/10/13.
@@ -47,20 +46,17 @@ public class FakeFlexDependencies implements Dependencies {
     return NO_DEPENDENCIES;
   }
 
-  @NotNull
   public LinkageType getFrameworkLinkage()
   {
     log.info("FakeFlexDependencies::getFrameworkLinkage");
     return null;
   }
 
-  @NotNull
   public String getTargetPlayer() {
     log.info("FakeFlexDependencies::getTargetPlayer");
     return null;
   }
 
-  @NotNull
   public ComponentSet getComponentSet()
   {
     log.info("FakeFlexDependencies::getComponentSet");

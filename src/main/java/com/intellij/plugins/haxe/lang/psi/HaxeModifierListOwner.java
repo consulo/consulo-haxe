@@ -19,9 +19,7 @@ package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.psi.PsiModifier;
 import com.intellij.psi.PsiModifierListOwner;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by ebishton on 10/2/14.
@@ -33,5 +31,5 @@ public interface HaxeModifierListOwner extends PsiModifierListOwner {
   HaxeModifierList getModifierList();
 
   @Override
-  boolean hasModifierProperty(@PsiModifier.ModifierConstant @NonNls @NotNull String name);
+  boolean hasModifierProperty(@PsiModifier.ModifierConstant String name);
 }

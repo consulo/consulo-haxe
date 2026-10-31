@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.ui.TitledSeparator;
-import com.intellij.ui.components.fields.IntegerField;
-import com.intellij.util.ui.FormBuilder;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.ui.ex.awt.TitledSeparator;
+import consulo.ui.ex.awt.IntegerField;
+import consulo.ui.util.FormBuilder;
 import org.intellij.lang.annotations.Language;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JPanel;
 import java.util.List;
@@ -118,7 +117,7 @@ public class HaxeWrapRulesCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  public void apply(@NotNull CodeStyleSettings settings) {
+  public void apply(CodeStyleSettings settings) {
     HaxeCodeStyleSettings haxe = haxeSettings(settings);
     options.forEach(option -> option.set().accept(haxe, option.field().getValue()));
   }
@@ -130,7 +129,7 @@ public class HaxeWrapRulesCodeStylePanel extends HaxeOptionsPreviewPanelBase {
   }
 
   @Override
-  protected void resetImpl(@NotNull CodeStyleSettings settings) {
+  protected void resetImpl(CodeStyleSettings settings) {
     HaxeCodeStyleSettings haxe = haxeSettings(settings);
     options.forEach(option -> option.field().setValue(option.get().applyAsInt(haxe)));
   }

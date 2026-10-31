@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.factories;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubFilterUtil;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeComponentNameStub;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.stubs.StubElement;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.stub.StubElement;
 import com.intellij.psi.stubs.StubElementFactory;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.BiFunction;
@@ -20,15 +19,15 @@ public class HaxeComponentNameStubFactory implements StubElementFactory<HaxeComp
   private final HaxeElementType myElementType;
   private final BiFunction<HaxeComponentNameStub, HaxeElementType, ? extends HaxeComponentName> myPsiCreator;
 
-  public HaxeComponentNameStubFactory(@NotNull HaxeElementType elementType,
-                                      @NotNull BiFunction<HaxeComponentNameStub, HaxeElementType, ? extends HaxeComponentName> psiCreator) {
+  public HaxeComponentNameStubFactory(HaxeElementType elementType,
+                                      BiFunction<HaxeComponentNameStub, HaxeElementType, ? extends HaxeComponentName> psiCreator) {
     myElementType = elementType;
     myPsiCreator = psiCreator;
   }
 
 
   @Override
-  public HaxeComponentName createPsi(@NotNull HaxeComponentNameStub stub) {
+  public HaxeComponentName createPsi(HaxeComponentNameStub stub) {
     return myPsiCreator.apply(stub, myElementType);
   }
 

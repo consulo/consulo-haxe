@@ -1,13 +1,11 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.daemon.DaemonCodeAnalyzer;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.DaemonCodeAnalyzer;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.model.HaxeResolveCaches;
-import com.intellij.psi.PsiManager;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiManager;
 
 /**
  * The single entry point for clearing everything derived from the
@@ -30,7 +28,7 @@ public final class HaxeCompilerCaches {
    * services empty first, the PSI drop removes results derived from them, and
    * the restart recomputes from scratch. Call on the EDT.
    */
-  public static void clearAndRehighlight(@NotNull Project project, @NotNull @NonNls String reason) {
+  public static void clearAndRehighlight(Project project, String reason) {
     HaxeCompilerDisplayService.getInstance(project).clearCaches();
 
     HaxeCompilerTypeCatalogService.getInstance(project).clearCaches();
@@ -54,7 +52,7 @@ public final class HaxeCompilerCaches {
    * with an explicit non-modal state, because a post from a pooled thread
    * without one runs write-unsafe. It is skipped once the project is disposed.
    */
-  public static void restartHighlightingLater(@NotNull Project project, @NotNull @NonNls String reason) {
+  public static void restartHighlightingLater(Project project, String reason) {
     Runnable restart = () -> DaemonCodeAnalyzer.getInstance(project).restart(reason);
     ApplicationManager.getApplication().invokeLater(restart, ModalityState.nonModal(), project.getDisposed());
   }
@@ -67,7 +65,7 @@ public final class HaxeCompilerCaches {
    * CachedValues and the inlay passes follow the PSI modification count,
    * which only the PSI cache drop moves.
    */
-  public static void dropPsiCachesAndRestartLater(@NotNull Project project, @NotNull @NonNls String reason) {
+  public static void dropPsiCachesAndRestartLater(Project project, String reason) {
     Runnable restart = () -> {
       HaxeResolveCaches.clear(project);
       PsiManager.getInstance(project).dropPsiCaches();

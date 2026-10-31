@@ -1,25 +1,24 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.ide.util.EditSourceUtil;
+import consulo.language.psi.util.EditSourceUtil;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.CommonDataKeys;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.language.editor.CommonDataKeys;
+import consulo.application.ReadAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.DisplayContext;
-import com.intellij.pom.Navigatable;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.OpenSourceUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.navigation.Navigatable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.ui.ex.OpenSourceUtil;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Opens the generated-code preview of the file under the caret or selection:
@@ -32,21 +31,21 @@ import org.jetbrains.annotations.Nullable;
 public final class HaxeShowPostMacroFileAction extends AnAction {
 
   /** What one invocation previews: the element the target stands for, and where the preview opens. */
-  private record Preview(@NotNull PsiElement previewed, @NotNull DisplayContext context, @NotNull HaxeGeneratedPreviewSpot spot) {
+  private record Preview(PsiElement previewed, DisplayContext context, HaxeGeneratedPreviewSpot spot) {
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.BGT;
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     e.getPresentation().setEnabledAndVisible(previewableFile(e) != null);
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Preview preview = ReadAction.computeBlocking(() -> previewAt(e));
     if (preview == null) return;
     PsiElement target = HaxeGeneratedPreviewTarget.createElement(preview.previewed(), preview.context(), preview.spot());
@@ -56,7 +55,7 @@ public final class HaxeShowPostMacroFileAction extends AnAction {
 
   /** The Haxe source the event names when a build macro reaches it and the compiler can serve it; null otherwise. Read action. */
   @Nullable
-  private static HaxeFile previewableFile(@NotNull AnActionEvent e) {
+  private static HaxeFile previewableFile(AnActionEvent e) {
     Project project = e.getProject();
     if (project == null || !(e.getData(CommonDataKeys.PSI_FILE) instanceof HaxeFile file)) return null;
     VirtualFile virtualFile = file.getVirtualFile();
@@ -66,7 +65,7 @@ public final class HaxeShowPostMacroFileAction extends AnAction {
   }
 
   /** Whether a build macro rewrites a class of the file. */
-  static boolean reachesBuildMacro(@NotNull HaxeFile file) {
+  static boolean reachesBuildMacro(HaxeFile file) {
     for (HaxeClass haxeClass : file.getClassList()) {
       if (AnnotatorUtil.hasMacroForCodeGeneration(haxeClass.getModel())) return true;
     }
@@ -75,7 +74,7 @@ public final class HaxeShowPostMacroFileAction extends AnAction {
 
   /** The preview for the caret's class and member, else for the file's first class; null when there is nothing to preview. */
   @Nullable
-  private static Preview previewAt(@NotNull AnActionEvent e) {
+  private static Preview previewAt(AnActionEvent e) {
     HaxeFile file = previewableFile(e);
     if (file == null) return null;
     VirtualFile virtualFile = file.getVirtualFile();

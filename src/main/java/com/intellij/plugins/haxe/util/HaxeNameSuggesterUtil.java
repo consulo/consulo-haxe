@@ -24,9 +24,8 @@ import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -53,12 +52,11 @@ public class HaxeNameSuggesterUtil {
    * not given. The names avoid those in use around {@code context} and those
    * in {@code alsoUsed}.
    */
-  @NotNull
   public static HaxeSuggestedNames suggest(@Nullable PsiElement initializer,
                                            @Nullable ResultHolder type,
-                                           @NotNull HaxeNameKind kind,
+                                           HaxeNameKind kind,
                                            @Nullable PsiElement context,
-                                           @NotNull Set<String> alsoUsed) {
+                                           Set<String> alsoUsed) {
     ResultHolder valueType = type != null ? type : typeOf(initializer);
     List<String> raw = new ArrayList<>();
     raw.addAll(HaxeExpressionNames.ofExpression(initializer));
@@ -81,12 +79,11 @@ public class HaxeNameSuggesterUtil {
    * Names for a value known only by the name its declaration gives it, if
    * any, and the simple name of its type, as a lambda parameter is known.
    */
-  @NotNull
   public static List<String> suggestForType(@Nullable String declaredName,
                                             @Nullable String typeName,
                                             boolean isFunction,
                                             @Nullable PsiElement context,
-                                            @NotNull Set<String> alsoUsed) {
+                                            Set<String> alsoUsed) {
     List<String> raw = new ArrayList<>();
     if (declaredName != null && !declaredName.isEmpty()) raw.add(declaredName);
     raw.addAll(HaxeTypeNames.ofTypeName(typeName, isFunction));
@@ -96,14 +93,12 @@ public class HaxeNameSuggesterUtil {
   }
 
   /** Names built from the given raw names: each cased for the kind and offered with its tails, avoiding {@code alsoUsed}. */
-  @NotNull
-  public static List<String> suggestFrom(@NotNull List<String> rawNames, @NotNull HaxeNameKind kind, @NotNull Set<String> alsoUsed) {
+  public static List<String> suggestFrom(List<String> rawNames, HaxeNameKind kind, Set<String> alsoUsed) {
     return uniqueAgainst(casedVariants(rawNames, kind), takenNames(null, alsoUsed));
   }
 
   /** The whole name in each casing the kind uses, avoiding {@code alsoUsed}. */
-  @NotNull
-  public static List<String> recased(@NotNull String name, @NotNull HaxeNameKind kind, @NotNull Set<String> alsoUsed) {
+  public static List<String> recased(String name, HaxeNameKind kind, Set<String> alsoUsed) {
     if (!HaxeNamesValidator.isIdentifier(name)) return List.of();
     return uniqueAgainst(kind.recased(name), takenNames(null, alsoUsed));
   }
@@ -113,8 +108,7 @@ public class HaxeNameSuggesterUtil {
    * the same in the kind's alternate casing. Raw names that are not valid
    * Haxe identifiers are dropped.
    */
-  @NotNull
-  private static List<String> casedVariants(@NotNull List<String> raw, @NotNull HaxeNameKind kind) {
+  private static List<String> casedVariants(List<String> raw, HaxeNameKind kind) {
     List<String> identifiers = raw.stream().filter(HaxeNamesValidator::isIdentifier).toList();
     Set<String> names = new LinkedHashSet<>();
     for (String name : identifiers) names.addAll(kind.variantsOf(name));
@@ -128,8 +122,7 @@ public class HaxeNameSuggesterUtil {
     return HaxeTypeResolver.getPsiElementType(initializer, new HaxeGenericResolver());
   }
 
-  @NotNull
-  private static Set<String> takenNames(@Nullable PsiElement context, @NotNull Set<String> alsoUsed) {
+  private static Set<String> takenNames(@Nullable PsiElement context, Set<String> alsoUsed) {
     Set<String> taken = new HashSet<>(HaxeRefactoringUtil.collectKeywords());
     taken.addAll(alsoUsed);
     if (context != null) taken.addAll(HaxeRefactoringUtil.collectUsedNames(context));
@@ -137,8 +130,7 @@ public class HaxeNameSuggesterUtil {
   }
 
   /** A generic name, by kind of expression, for an expression that suggests no name itself and has no known type. */
-  @NotNull
-  private static String defaultNameFor(@NotNull PsiElement expression) {
+  private static String defaultNameFor(PsiElement expression) {
     return switch (expression) {
       case HaxeSwitchCaseExpr ignored -> "result";
       case HaxeTernaryExpression ignored -> "result";
@@ -161,8 +153,7 @@ public class HaxeNameSuggesterUtil {
   }
 
   /** Each candidate with the smallest numeric suffix that keeps it out of {@code taken}. */
-  @NotNull
-  private static List<String> uniqueAgainst(@NotNull Collection<String> candidates, @NotNull Set<String> taken) {
+  private static List<String> uniqueAgainst(Collection<String> candidates, Set<String> taken) {
     final List<String> result = new ArrayList<>();
     for (String candidate : candidates) {
       int index = 0;

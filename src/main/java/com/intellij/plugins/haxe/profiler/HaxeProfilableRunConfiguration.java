@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler;
 
-import org.jetbrains.annotations.NotNull;
 
 /**
  * A run configuration a Haxe profiler executor can launch. The gate is
@@ -20,7 +19,6 @@ public interface HaxeProfilableRunConfiguration {
     JS
   }
 
-  @NotNull
   Lane profilingLane();
 
   boolean isProfilingReady();

@@ -16,21 +16,19 @@
  */
 package com.intellij.plugins.haxe.ide.intention;
 
-import com.intellij.codeInsight.intention.impl.BaseIntentionAction;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
+import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.language.editor.WriteCommandAction;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.fixer.HaxeSurroundFixer;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Switches a string literal between single and double quotes. One instance
@@ -45,15 +43,13 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
     setText(getFamilyName());
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return HaxeBundle.message("haxe.intention.convert.quotes.family");
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     HaxeStringLiteralExpression expression = stringLiteralAt(editor, file);
     if (expression == null) return false;
     setText(labelFor(expression));
@@ -61,7 +57,7 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
   }
 
   @Override
-  public void invoke(@NotNull final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     HaxeStringLiteralExpression expression = stringLiteralAt(editor, file);
     if (expression == null) return;
     String commandName = HaxeBundle.message("haxe.intention.convert.quotes.command");
@@ -69,8 +65,7 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
   }
 
   /** The label says what the switch does to a {@code $}: the two quote kinds differ in exactly that. */
-  @NotNull
-  private static String labelFor(@NotNull HaxeStringLiteralExpression expression) {
+  private static String labelFor(HaxeStringLiteralExpression expression) {
     if (isWrappedWithDoubleQuotes(expression)) {
       return hasDollar(expression)
              ? HaxeBundle.message("haxe.quickfix.convert.to.single.quotes.interpolating")
@@ -83,7 +78,7 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
 
   /** The string literal at the caret of a Haxe file, or null. */
   @Nullable
-  static HaxeStringLiteralExpression stringLiteralAt(@NotNull Editor editor, @NotNull PsiFile file) {
+  static HaxeStringLiteralExpression stringLiteralAt(Editor editor, PsiFile file) {
     if (file.getLanguage() != HaxeLanguage.INSTANCE) return null;
     PsiElement place = file.findElementAt(editor.getCaretModel().getOffset());
     return PsiTreeUtil.getParentOfType(place, HaxeStringLiteralExpression.class);
@@ -99,7 +94,7 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
     return expression.getText().indexOf('$') >= 0;
   }
 
-  static boolean isWrappedWithDoubleQuotes(@NotNull HaxeStringLiteralExpression expression) {
+  static boolean isWrappedWithDoubleQuotes(HaxeStringLiteralExpression expression) {
     PsiElement opening = expression.getFirstChild();
     return opening != null && opening.textMatches(DOUBLE_QUOTES);
   }

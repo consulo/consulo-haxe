@@ -7,8 +7,7 @@ import com.intellij.plugins.haxe.profiler.model.TimelineEvent;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
 import com.intellij.plugins.haxe.profiler.tracy.TracySession;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Image;
 import java.util.ArrayList;
@@ -49,11 +48,11 @@ interface HaxeChartData {
   }
 
   /** One entry of a frame's time breakdown. */
-  record FrameSlice(@NotNull String name, long totalUs) {
+  record FrameSlice(String name, long totalUs) {
   }
 
   /** A GC lane's spans plus how the detail view describes ONE of them. */
-  record GcSpans(@NotNull List<UsSpan> spans, @NotNull String spanKindKey, @Nullable Function<UsSpan, String> spanInfo) {
+  record GcSpans(List<UsSpan> spans, String spanKindKey, @Nullable Function<UsSpan, String> spanInfo) {
   }
 
   List<ProfilerThread> threads();

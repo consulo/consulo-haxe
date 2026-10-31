@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.inspections.duplicates;
 
-import com.intellij.codeInspection.ProblemsHolder;
+import consulo.language.editor.inspection.ProblemsHolder;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
-import com.intellij.psi.PsiElementVisitor;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElementVisitor;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import java.util.HashMap;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 
@@ -19,7 +18,7 @@ public class HaxeParameterNameDuplicatedInspection extends HaxeInspection {
   public static final String DEFAULT_ARG_NAME = "_";
 
   @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
     return checkVisitor(holder, HaxeMethod.class, HaxeParameterNameDuplicatedInspection::checkDuplicatedParameterNames);
   }
 

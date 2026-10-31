@@ -6,8 +6,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -48,7 +47,7 @@ public class HaxeTypeUtils {
         return false;
     }
 
-    public static boolean hasNoGenericsOrTheOnlyGenericTypeisItSelf(@NotNull ResultHolder selfType, @NotNull ResultHolder currentType) {
+    public static boolean hasNoGenericsOrTheOnlyGenericTypeisItSelf(ResultHolder selfType, ResultHolder currentType) {
         if (currentType.isUnknown()) return  false;
         // plain typeParameter OK
         if (currentType.isTypeParameter() && !currentType.isTypeParameterWithConstraints() ) return true;
@@ -140,7 +139,7 @@ public class HaxeTypeUtils {
         return false;
     }
 
-    public record MapKeyValueTypes(@NotNull ResultHolder key, @NotNull ResultHolder value) {}
+    public record MapKeyValueTypes(ResultHolder key, ResultHolder value) {}
 
     /**
      * The key and value types of a map type: the parameters of its array-access
@@ -171,7 +170,7 @@ public class HaxeTypeUtils {
     }
 
     @Nullable
-    private static HaxeMethodModel findMapsArrayAccessOrSetter(@NotNull HaxeClass haxeClass, @NotNull HaxeGenericResolver resolver) {
+    private static HaxeMethodModel findMapsArrayAccessOrSetter(HaxeClass haxeClass, HaxeGenericResolver resolver) {
         HaxeNamedComponent arrayAccessSetter = haxeClass.findArrayAccessSetter(resolver);
         if (arrayAccessSetter instanceof HaxeMethodDeclaration declaration) return declaration.getModel();
 
@@ -180,7 +179,7 @@ public class HaxeTypeUtils {
         return setMember instanceof HaxeMethodModel methodModel ? methodModel : null;
     }
 
-    private static boolean implementsIMap(@NotNull HaxeClass haxeClass) {
+    private static boolean implementsIMap(HaxeClass haxeClass) {
         if (IMAP.equals(haxeClass.getFullyQualifiedName())) return true;
         return haxeClass.getHaxeImplementsList().stream()
           .map(type -> type.getReferenceExpression().resolveHaxeClass().getHaxeClass())

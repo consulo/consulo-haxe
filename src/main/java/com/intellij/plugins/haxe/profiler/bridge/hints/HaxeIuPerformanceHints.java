@@ -1,23 +1,22 @@
 package com.intellij.plugins.haxe.profiler.bridge.hints;
 
-import com.intellij.ide.util.PropertiesComponent;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.extensions.ExtensionPointName;
-import com.intellij.openapi.fileEditor.FileEditorManager;
-import com.intellij.openapi.fileEditor.FileEditorManagerEvent;
-import com.intellij.openapi.fileEditor.FileEditorManagerListener;
-import com.intellij.openapi.fileEditor.TextEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.ide.impl.idea.ide.util.PropertiesComponent;
+import consulo.application.ApplicationManager;
+import consulo.logging.Logger;
+import consulo.codeEditor.Editor;
+import consulo.component.extension.ExtensionPointName;
+import consulo.fileEditor.FileEditorManager;
+import consulo.fileEditor.event.FileEditorManagerEvent;
+import consulo.fileEditor.event.FileEditorManagerListener;
+import consulo.fileEditor.TextEditor;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeTracyProfilerData;
 import com.intellij.profiler.PerformanceHintsManagerListener;
 import com.intellij.profiler.api.ProfilerData;
-import com.intellij.util.messages.MessageBusConnection;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.component.messagebus.MessageBusConnection;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -71,7 +70,7 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
   }
 
   @Override
-  public void onProfilerDumpOpen(@NotNull ProfilerData data, @NotNull Project project, @NotNull Object tab) {
+  public void onProfilerDumpOpen(ProfilerData data, Project project, Object tab) {
     ApplicationManager.getApplication().executeOnPooledThread(() -> {
       HaxeLineTimes lineTimes = lineTimesOf(data, project);
       if (lineTimes == null) return;
@@ -84,7 +83,7 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
   }
 
   @Override
-  public void onProfilerDumpClosed(@NotNull Project project, @NotNull Object tab) {
+  public void onProfilerDumpClosed(Project project, Object tab) {
     TabCapture removed = byTab.remove(tab);
     if (removed != null && activeByProject.get(project) == removed.lineTimes()) {
       activeByProject.remove(project);
@@ -93,7 +92,7 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
   }
 
   @Override
-  public void onProfilerDumpSelectionChange(@NotNull Project project, @NotNull Object tab, boolean selected) {
+  public void onProfilerDumpSelectionChange(Project project, Object tab, boolean selected) {
     TabCapture capture = byTab.get(tab);
     if (selected && capture != null && activeByProject.get(project) != capture.lineTimes()) {
       activate(project, capture.lineTimes());
@@ -107,8 +106,8 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
    * {@code onProfilerDumpOpen} only once per tab — this is its completion
    * counterpart, called by the data classes' completion rebuild.
    */
-  public static void captureDataReplaced(@NotNull Project project, @NotNull ProfilerData replaced,
-                                         @NotNull ProfilerData replacement) {
+  public static void captureDataReplaced(Project project, ProfilerData replaced,
+                                         ProfilerData replacement) {
     HaxeIuPerformanceHints instance = getInstance();
     if (instance != null) {
       instance.dataReplaced(project, replaced, replacement);
@@ -136,7 +135,7 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
   }
 
   @Override
-  public void onEventSelectionChange(@NotNull Project project, @NotNull Object tab, @NotNull String event) {
+  public void onEventSelectionChange(Project project, Object tab, String event) {
   }
 
   @Nullable
@@ -158,7 +157,7 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
   }
 
   /** Whether the active capture has times for this file — drives the gutter action's visibility. */
-  boolean hasHintsFor(@NotNull Project project, @NotNull VirtualFile file) {
+  boolean hasHintsFor(Project project, VirtualFile file) {
     HaxeLineTimes active = activeByProject.get(project);
     if (active == null) return false;
     Map<Integer, HaxeLineTimes.LineTime> lines = active.forEditorPath(file.getPath());
@@ -194,7 +193,7 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
     MessageBusConnection connection = project.getMessageBus().connect();
     connection.subscribe(FileEditorManagerListener.FILE_EDITOR_MANAGER, new FileEditorManagerListener() {
       @Override
-      public void selectionChanged(@NotNull FileEditorManagerEvent event) {
+      public void selectionChanged(FileEditorManagerEvent event) {
         HaxeLineTimes active = activeByProject.get(project);
         if (active != null && event.getNewEditor() instanceof TextEditor textEditor && event.getNewFile() != null) {
           annotate(textEditor.getEditor(), event.getNewFile(), active);

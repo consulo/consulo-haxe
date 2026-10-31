@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.ide.surroundWith;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeDoWhileStatement;
@@ -26,8 +26,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeGuardedStatement;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeStatementUtils;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 import java.util.List;
 
@@ -35,7 +34,6 @@ import java.util.List;
  * @author: Fedor.Korotkov
  */
 public class HaxeDoWhileSurrounder extends HaxeManyStatementsSurrounder {
-  @NotNull
   @Override
   protected PsiElement doSurroundElements(PsiElement[] elements, PsiElement parent) {
     final HaxeDoWhileStatement whileStatement =

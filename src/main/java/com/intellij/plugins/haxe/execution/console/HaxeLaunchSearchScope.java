@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.execution.console;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.search.DelegatingGlobalSearchScope;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.scope.DelegatingGlobalSearchScope;
+import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.List;
 
@@ -19,7 +18,7 @@ public final class HaxeLaunchSearchScope extends DelegatingGlobalSearchScope {
 
   private final List<VirtualFile> preferredDirectories;
 
-  public HaxeLaunchSearchScope(@NotNull Project project, @NotNull List<VirtualFile> preferredDirectories) {
+  public HaxeLaunchSearchScope(Project project, List<VirtualFile> preferredDirectories) {
     super(GlobalSearchScope.allScope(project));
     this.preferredDirectories = List.copyOf(preferredDirectories);
   }
@@ -30,8 +29,7 @@ public final class HaxeLaunchSearchScope extends DelegatingGlobalSearchScope {
    * wrapped in a lazy {@link DelegatingGlobalSearchScope}, so the wrappers are
    * unwrapped until this class appears.
    */
-  @NotNull
-  public static List<VirtualFile> preferredDirectoriesOf(@NotNull GlobalSearchScope scope) {
+  public static List<VirtualFile> preferredDirectoriesOf(GlobalSearchScope scope) {
     GlobalSearchScope current = scope;
     while (!(current instanceof HaxeLaunchSearchScope) && current instanceof DelegatingGlobalSearchScope delegating) {
       current = delegating.getDelegate();

@@ -1,32 +1,32 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.build.BuildDescriptor;
-import com.intellij.build.BuildViewManager;
-import com.intellij.build.DefaultBuildDescriptor;
-import com.intellij.build.process.BuildProcessHandler;
-import com.intellij.build.progress.BuildProgress;
-import com.intellij.build.progress.BuildProgressDescriptor;
-import com.intellij.execution.BeforeRunTask;
-import com.intellij.execution.BeforeRunTaskProvider;
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.executors.DefaultDebugExecutor;
-import com.intellij.execution.process.KillableColoredProcessHandler;
-import com.intellij.execution.process.ProcessEvent;
-import com.intellij.execution.process.ProcessListener;
-import com.intellij.execution.process.ProcessOutputType;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.notification.NotificationAction;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.components.PersistentStateComponent;
-import com.intellij.openapi.project.Project;
+import consulo.build.ui.BuildDescriptor;
+import consulo.build.ui.BuildViewManager;
+import consulo.build.ui.DefaultBuildDescriptor;
+import consulo.build.ui.process.BuildProcessHandler;
+import consulo.build.ui.progress.BuildProgress;
+import consulo.build.ui.progress.BuildProgressDescriptor;
+import consulo.execution.BeforeRunTask;
+import consulo.execution.BeforeRunTaskProvider;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.debug.DefaultDebugExecutor;
+import consulo.ide.impl.idea.execution.process.KillableColoredProcessHandler;
+import consulo.process.event.ProcessEvent;
+import consulo.process.event.ProcessListener;
+import consulo.process.ProcessOutputType;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.ide.impl.idea.notification.NotificationAction;
+import consulo.ui.NotificationType;
+import consulo.ui.ex.action.AnAction;
+import consulo.dataContext.DataContext;
+import consulo.application.ReadAction;
+import consulo.component.persist.PersistentStateComponent;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
@@ -47,10 +47,9 @@ import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfiguration;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.openapi.util.UserDataHolder;
 import com.intellij.util.PathUtil;
-import com.intellij.util.xmlb.XmlSerializerUtil;
+import consulo.util.xml.serializer.XmlSerializerUtil;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.concurrency.Promise;
 import org.jetbrains.concurrency.Promises;
 
@@ -95,12 +94,12 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
     }
 
     @Override
-    public @NotNull State getState() {
+    public State getState() {
       return state;
     }
 
     @Override
-    public void loadState(@NotNull State state) {
+    public void loadState(State state) {
       this.state = state;
     }
 
@@ -183,14 +182,14 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
   }
 
   @Override
-  public @Nullable Task createTask(@NotNull RunConfiguration configuration) {
+  public @Nullable Task createTask(RunConfiguration configuration) {
     return new Task();
   }
 
   @Override
-  public @NotNull Promise<Boolean> configureTask(@NotNull DataContext context,
-                                                 @NotNull RunConfiguration configuration,
-                                                 @NotNull Task task) {
+  public Promise<Boolean> configureTask(DataContext context,
+                                                 RunConfiguration configuration,
+                                                 Task task) {
     Debugger debugger = debuggerOf(configuration);
     // a test configuration's step is derived from its tests file and filter: the dialog shows it read-only, an edit would be resynced away
     boolean derived = configuration instanceof HaxeTestRunConfiguration;
@@ -199,10 +198,10 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
   }
 
   @Override
-  public boolean executeTask(@NotNull DataContext context,
-                             @NotNull RunConfiguration configuration,
-                             @NotNull ExecutionEnvironment environment,
-                             @NotNull Task task) {
+  public boolean executeTask(DataContext context,
+                             RunConfiguration configuration,
+                             ExecutionEnvironment environment,
+                             Task task) {
     Project project = configuration.getProject();
     // the platform does not block run configurations in an untrusted project;
     // the action, test and interp configurations ask in getState, and this
@@ -240,7 +239,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
   }
 
   /** Runs the actions the task's action runs before itself, each in the Build tool window; false at the first failure or an unusable chain (notified). */
-  private static boolean runBeforeActions(@NotNull Project project, @NotNull Task task) {
+  private static boolean runBeforeActions(Project project, Task task) {
     String buildFilePath = task.getBuildFilePath();
     String actionName = task.getActionName();
     HaxeCompileCommands.RunBefore runBefore =
@@ -263,9 +262,9 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
 
   /** The compile to run, or null when it does not resolve (the user was notified). */
   @Nullable
-  private static HaxeCompileCommands.Resolved resolveCompile(@NotNull Project project,
-                                                            @NotNull RunConfiguration configuration,
-                                                            @NotNull Task task,
+  private static HaxeCompileCommands.Resolved resolveCompile(Project project,
+                                                            RunConfiguration configuration,
+                                                            Task task,
                                                             boolean templateCompile) {
     HaxeCompileCommands.Resolved resolved;
     if (templateCompile) {
@@ -297,12 +296,12 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
    * build lacks its server lib (the user was notified).
    */
   @Nullable
-  private static List<String> compileCommand(@NotNull Project project,
-                                             @NotNull RunConfiguration configuration,
-                                             @NotNull Executor executor,
-                                             @NotNull Task task,
+  private static List<String> compileCommand(Project project,
+                                             RunConfiguration configuration,
+                                             Executor executor,
+                                             Task task,
                                              boolean templateCompile,
-                                             @NotNull HaxeCompileCommands.Resolved resolved) {
+                                             HaxeCompileCommands.Resolved resolved) {
     List<String> command = new ArrayList<>(baseCommand(project, task, templateCompile, resolved));
     boolean debug = DefaultDebugExecutor.EXECUTOR_ID.equals(executor.getId());
     if (debug && task.isInjectDebugArguments()) {
@@ -332,11 +331,11 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
    * (activated on start) - it runs before the launch, and without visible
    * output a native build's minutes of compilation look like a hang.
    */
-  private static boolean runInBuildView(@NotNull Project project,
-                                        @NotNull String containerId,
-                                        @NotNull List<String> command,
-                                        @NotNull String workDirectory,
-                                        @NotNull String title) {
+  private static boolean runInBuildView(Project project,
+                                        String containerId,
+                                        List<String> command,
+                                        String workDirectory,
+                                        String title) {
     KillableColoredProcessHandler handler;
     try {
       GeneralCommandLine commandLine = HaxeToolCommandLines.interactive(project, containerId, command, workDirectory);
@@ -363,7 +362,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
     // printing it manually doubles the line
     handler.addProcessListener(new ProcessListener() {
       @Override
-      public void onTextAvailable(@NotNull ProcessEvent event, @NotNull Key outputType) {
+      public void onTextAvailable(ProcessEvent event, Key outputType) {
         ProcessOutputType type = outputType instanceof ProcessOutputType outputKind ? outputKind : ProcessOutputType.STDOUT;
         progress.output(event.getText(), type);
       }
@@ -388,12 +387,12 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
     private final KillableColoredProcessHandler delegate;
     private final String executionName;
 
-    CompileProcessHandler(@NotNull KillableColoredProcessHandler delegate, @NotNull String executionName) {
+    CompileProcessHandler(KillableColoredProcessHandler delegate, String executionName) {
       this.delegate = delegate;
       this.executionName = executionName;
       delegate.addProcessListener(new ProcessListener() {
         @Override
-        public void processTerminated(@NotNull ProcessEvent event) {
+        public void processTerminated(ProcessEvent event) {
           notifyProcessTerminated(event.getExitCode());
         }
       });
@@ -427,38 +426,35 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
     }
   }
 
-  @NotNull
-  private static BuildProgressDescriptor descriptorFor(@NotNull String title,
-                                                       @NotNull DefaultBuildDescriptor buildDescriptor) {
+  private static BuildProgressDescriptor descriptorFor(String title,
+                                                       DefaultBuildDescriptor buildDescriptor) {
     return new BuildProgressDescriptor() {
       @Override
-      public @NotNull String getTitle() {
+      public String getTitle() {
         return title;
       }
 
       @Override
-      public @NotNull BuildDescriptor getBuildDescriptor() {
+      public BuildDescriptor getBuildDescriptor() {
         return buildDescriptor;
       }
     };
   }
 
   /** The compile command; a section-scoped suite run narrows it to the selected section, template compiles keep it whole. */
-  @NotNull
-  private static List<String> baseCommand(@NotNull Project project,
-                                          @NotNull Task task,
+  private static List<String> baseCommand(Project project,
+                                          Task task,
                                           boolean templateCompile,
-                                          @NotNull HaxeCompileCommands.Resolved resolved) {
+                                          HaxeCompileCommands.Resolved resolved) {
     if (templateCompile || !task.isSectionScoped()) return resolved.command();
     return ReadAction.nonBlocking(() -> sectionScopedCommand(project, task.getBuildFilePath(), resolved.command()))
       .executeSynchronously();
   }
 
   /** The resolved command scoped to the hxml's selected {@code --next} section; unchanged for non-hxml files. */
-  @NotNull
-  private static List<String> sectionScopedCommand(@NotNull Project project,
-                                                   @NotNull String buildFilePath,
-                                                   @NotNull List<String> command) {
+  private static List<String> sectionScopedCommand(Project project,
+                                                   String buildFilePath,
+                                                   List<String> command) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null || buildFile.type() != HaxeBuildFileType.HXML) return command;
     return HxmlProjects.scopeToSelectedSection(project, buildFile.file(), command);
@@ -469,8 +465,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
    * empty without one — debug runners scope breakpoint binding and frame
    * resolution with them (the configuration itself only knows the artifact).
    */
-  @NotNull
-  public static List<String> buildStepSourceDirectories(@NotNull RunConfiguration configuration) {
+  public static List<String> buildStepSourceDirectories(RunConfiguration configuration) {
     String buildFilePath = buildStepFilePath(configuration);
     if (buildFilePath == null) return List.of();
     return HaxeReadActions.compute(
@@ -479,7 +474,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
 
   /** The build file of the configuration's Haxe build step, or null without one. */
   @Nullable
-  public static String buildStepFilePath(@NotNull RunConfiguration configuration) {
+  public static String buildStepFilePath(RunConfiguration configuration) {
     return configuration.getBeforeRunTasks().stream()
       .filter(Task.class::isInstance)
       .map(task -> ((Task)task).getBuildFilePath())
@@ -496,7 +491,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
    * or for a build that links no executable this machine runs.
    */
   @Nullable
-  public static Path builtExecutable(@NotNull RunConfiguration configuration) {
+  public static Path builtExecutable(RunConfiguration configuration) {
     String path = buildStepFilePath(configuration);
     if (path == null) return null;
     Project project = configuration.getProject();
@@ -514,10 +509,10 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
    * non-profiling launch.
    */
   @Nullable
-  private static List<String> profilingAdditions(@NotNull Project project,
-                                                 @NotNull RunConfiguration configuration,
-                                                 @NotNull Executor executor,
-                                                 @NotNull Task task) {
+  private static List<String> profilingAdditions(Project project,
+                                                 RunConfiguration configuration,
+                                                 Executor executor,
+                                                 Task task) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, task.getBuildFilePath());
     if (buildFile == null) return null;
     List<String> plain = plainProfilingAdditions(configuration, executor);
@@ -526,7 +521,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
 
   /** The profiler's additions in plain haxe spelling; null when the executor is no profiler of the configuration's lane. */
   @Nullable
-  private static List<String> plainProfilingAdditions(@NotNull RunConfiguration configuration, @NotNull Executor executor) {
+  private static List<String> plainProfilingAdditions(RunConfiguration configuration, Executor executor) {
     if (configuration instanceof HxcppIntellijRunConfiguration hxcpp) {
       Path dumpPath = hxcpp.expectedDumpPath();
       if (dumpPath == null) return null;
@@ -545,8 +540,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
    * without a dedicated debugger (HashLink, browser, AIR, HXCPP (IntelliJ),
    * tests) takes the default additions.
    */
-  @NotNull
-  static Debugger debuggerOf(@NotNull RunConfiguration configuration) {
+  static Debugger debuggerOf(RunConfiguration configuration) {
     return switch (configuration) {
       case HxcppVshaxeRunConfiguration _ -> Debugger.HXCPP_VSHAXE;
       case LegacyHxcppRunConfiguration _ -> Debugger.HXCPP_LEGACY;
@@ -557,7 +551,7 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
 
   /** The build system's debug compile additions for the file's current selection and the debugger, or null when it has none. */
   @Nullable
-  static List<String> debugAdditions(@NotNull Project project, @NotNull String buildFilePath, @NotNull Debugger debugger) {
+  static List<String> debugAdditions(Project project, String buildFilePath, Debugger debugger) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null) return null;
     return HaxeReadActions.compute(
@@ -566,9 +560,9 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
 
   /** Debug additions for a single-run compile: always the plain haxe spelling for the selected target (see the call site). */
   @Nullable
-  private static List<String> singleRunDebugAdditions(@NotNull Project project,
-                                                      @NotNull String buildFilePath,
-                                                      @NotNull Debugger debugger) {
+  private static List<String> singleRunDebugAdditions(Project project,
+                                                      String buildFilePath,
+                                                      Debugger debugger) {
     HaxeBuildFile buildFile = HaxeBuildFileScanner.findBuildFile(project, buildFilePath);
     if (buildFile == null) return null;
     return ReadAction.nonBlocking(() -> {
@@ -585,9 +579,9 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
    * action fetches the lib (published on lib.haxe.org). True when the
    * additions need no server lib or it is already present.
    */
-  private static boolean ensureHxcppDebugServerInstalled(@NotNull Project project,
-                                                         @NotNull List<String> additions,
-                                                         @NotNull Debugger debugger) {
+  private static boolean ensureHxcppDebugServerInstalled(Project project,
+                                                         List<String> additions,
+                                                         Debugger debugger) {
     String serverLib = debugger.hxcppServerLib();
     if (serverLib == null) return true;
     // covers every spelling: haxe's "-lib X", lime's "--haxelib=X", nme's "--library X"
@@ -602,25 +596,24 @@ public final class HaxeActionBeforeRunTaskProvider extends BeforeRunTaskProvider
     return false;
   }
 
-  @NotNull
-  private static AnAction installDebugServerAction(@NotNull Project project, @NotNull String serverLib) {
+  private static AnAction installDebugServerAction(Project project, String serverLib) {
     String text = HaxeDebuggerBundle.message("haxe.before.run.debug.server.install");
     return NotificationAction.createSimpleExpiring(text, () -> installDebugServerInBackground(project, serverLib));
   }
 
-  private static void installDebugServerInBackground(@NotNull Project project, @NotNull String serverLib) {
+  private static void installDebugServerInBackground(Project project, String serverLib) {
     String progressTitle = HaxeDebuggerBundle.message("haxe.before.run.debug.server.installing", serverLib);
     String failureTitle = HaxeDebuggerBundle.message("haxe.before.run.debug.server.install.failed", serverLib);
     HaxelibMutations.Mutation install = indicator -> HaxelibInstaller.install(project, serverLib, null, null);
     HaxelibMutations.queue(project, progressTitle, failureTitle, install, () -> notifyDebugServerInstalled(project, serverLib));
   }
 
-  private static void notifyDebugServerInstalled(@NotNull Project project, @NotNull String serverLib) {
+  private static void notifyDebugServerInstalled(Project project, String serverLib) {
     String message = HaxeDebuggerBundle.message("haxe.before.run.debug.server.installed", serverLib);
     HaxeCommandNotifications.notify(project, message, NotificationType.INFORMATION);
   }
 
-  private static void notifyFailure(@NotNull Project project, @NotNull String message) {
+  private static void notifyFailure(Project project, String message) {
     String title = HaxeDebuggerBundle.message("haxe.before.run.name");
     HaxeCommandNotifications.notify(project, title, message, NotificationType.ERROR);
   }

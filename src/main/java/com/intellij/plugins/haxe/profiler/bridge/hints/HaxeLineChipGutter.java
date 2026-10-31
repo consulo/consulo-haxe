@@ -1,30 +1,29 @@
 package com.intellij.plugins.haxe.profiler.bridge.hints;
 
-import com.intellij.openapi.actionSystem.ActionGroup;
-import com.intellij.openapi.actionSystem.ActionManager;
-import com.intellij.openapi.actionSystem.ActionPlaces;
-import com.intellij.openapi.actionSystem.ActionPopupMenu;
-import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.actionSystem.IdeActions;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.TextAnnotationGutterProvider;
-import com.intellij.openapi.editor.VisualPosition;
+import consulo.ui.ex.action.ActionGroup;
+import consulo.ui.ex.action.ActionManager;
+import consulo.ui.ex.action.ActionPlaces;
+import consulo.ui.ex.action.ActionPopupMenu;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.IdeActions;
+import consulo.application.ApplicationManager;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.TextAnnotationGutterProvider;
+import consulo.codeEditor.VisualPosition;
 import com.intellij.openapi.editor.colors.ColorKey;
-import com.intellij.openapi.editor.colors.EditorFontType;
-import com.intellij.openapi.editor.ex.EditorEx;
-import com.intellij.openapi.editor.ex.EditorGutterComponentEx;
-import com.intellij.openapi.ui.popup.JBPopup;
-import com.intellij.openapi.ui.popup.JBPopupFactory;
+import consulo.colorScheme.EditorFontType;
+import consulo.codeEditor.EditorEx;
+import consulo.codeEditor.EditorGutterComponentEx;
+import consulo.ui.ex.popup.JBPopup;
+import consulo.ui.ex.popup.JBPopupFactory;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerFormats;
-import com.intellij.ui.JBColor;
-import com.intellij.ui.awt.RelativePoint;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.util.ui.JBUI;
-import com.intellij.xml.util.XmlStringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.JBColor;
+import consulo.ui.ex.RelativePoint;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBUI;
+import consulo.util.lang.xml.XmlStringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Color;
 import java.awt.Container;
@@ -75,12 +74,12 @@ final class HaxeLineChipGutter {
   }
 
   /** One editor's installed chips; uninstall removes both the overlay and the reserved column. */
-  record Installed(@NotNull WidthHolder widthHolder,
-                   @NotNull JComponent overlay,
-                   @NotNull EditorGutterComponentEx gutter,
-                   @NotNull ComponentListener relayout) {
+  record Installed(WidthHolder widthHolder,
+                   JComponent overlay,
+                   EditorGutterComponentEx gutter,
+                   ComponentListener relayout) {
 
-    void uninstall(@NotNull Editor editor) {
+    void uninstall(Editor editor) {
       gutter.removeComponentListener(relayout);
       gutter.remove(overlay);
       widthHolder.closingInternally = true;
@@ -95,8 +94,8 @@ final class HaxeLineChipGutter {
    * "Close Annotations" removed the column (never on {@link Installed#uninstall}).
    */
   @Nullable
-  static Installed install(@NotNull Editor editor, @NotNull Map<Integer, HaxeLineTimes.LineTime> lines,
-                           long sessionUs, @NotNull Runnable closedExternally) {
+  static Installed install(Editor editor, Map<Integer, HaxeLineTimes.LineTime> lines,
+                           long sessionUs, Runnable closedExternally) {
     if (!(editor instanceof EditorEx editorEx)) return null;
     EditorGutterComponentEx gutter = editorEx.getGutterComponentEx();
 

@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions.Debugger;
 import java.util.List;
 import java.util.Objects;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The per-build-system traits behind one interface, so callers never switch on
@@ -29,8 +28,7 @@ public interface HaxeBuildSystem {
   List<String> DESKTOP_CPP_TARGETS = List.of("windows", "linux", "mac", "cpp");
 
   /** The build system serving the file type. */
-  @NotNull
-  static HaxeBuildSystem of(@NotNull HaxeBuildFileType type) {
+  static HaxeBuildSystem of(HaxeBuildFileType type) {
     return switch (type) {
       case HXML -> HxmlBuildSystem.INSTANCE;
       case OPENFL, LIME, HXP_PROJECT -> LimeBuildSystem.INSTANCE;
@@ -40,7 +38,6 @@ public interface HaxeBuildSystem {
   }
 
   /** The default build action's NAME - the stored identifier a resolve-by-name uses (not the localized label). */
-  @NotNull
   String defaultBuildActionName();
 
   /**
@@ -48,7 +45,6 @@ public interface HaxeBuildSystem {
    * these). Configurations store and resolve actions by these names, so they
    * are never localized.
    */
-  @NotNull
   List<String> defaultActionNames();
 
   /**
@@ -56,29 +52,26 @@ public interface HaxeBuildSystem {
    * {@link #defaultActionNames} plus those the file's own content enables (an
    * hxml building C++ gets Clean).
    */
-  @NotNull
-  default List<String> actionNames(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  default List<String> actionNames(Project project, HaxeBuildFile buildFile) {
     return defaultActionNames();
   }
 
   /** Where a built-in action runs; null runs it in the build file's work directory. */
   @Nullable
-  default String actionWorkDirectory(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull String actionName) {
+  default String actionWorkDirectory(Project project, HaxeBuildFile buildFile, String actionName) {
     return null;
   }
 
   /** A named built-in action's command; null when the name is not one of the built-ins. */
   @Nullable
-  List<String> actionCommand(@NotNull Project project, @Nullable String environmentSdk, @NotNull HaxeBuildFile buildFile,
-                             @NotNull String actionName);
+  List<String> actionCommand(Project project, @Nullable String environmentSdk, HaxeBuildFile buildFile,
+                             String actionName);
 
   /** The short form a tree row shows for a built-in action: the tool, the action and the target flags. */
-  @NotNull
-  String presentableCommand(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull String actionName);
+  String presentableCommand(Project project, HaxeBuildFile buildFile, String actionName);
 
   /** The command compiling the file with the default build action. */
-  @NotNull
-  default List<String> defaultCommand(@NotNull Project project, @Nullable String environmentSdk, @NotNull HaxeBuildFile buildFile) {
+  default List<String> defaultCommand(Project project, @Nullable String environmentSdk, HaxeBuildFile buildFile) {
     return Objects.requireNonNull(actionCommand(project, environmentSdk, buildFile, defaultBuildActionName()));
   }
 
@@ -88,7 +81,7 @@ public interface HaxeBuildSystem {
    * hxp script decides in code).
    */
   @Nullable
-  default String selectedTargetFlag(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  default String selectedTargetFlag(Project project, HaxeBuildFile buildFile) {
     return null;
   }
 
@@ -99,15 +92,14 @@ public interface HaxeBuildSystem {
    * Call inside a read action.
    */
   @Nullable
-  HaxeTarget launchTarget(@NotNull Project project, @NotNull HaxeBuildFile buildFile);
+  HaxeTarget launchTarget(Project project, HaxeBuildFile buildFile);
 
   /**
    * Plain hxml arguments ({@code -D}, {@code -cp}, {@code --macro}) in the
    * spelling this build system's tool forwards into the build it generates;
    * unchanged for a build the compiler takes directly.
    */
-  @NotNull
-  default List<String> forwardedArguments(@NotNull List<String> haxeArguments) {
+  default List<String> forwardedArguments(List<String> haxeArguments) {
     return haxeArguments;
   }
 
@@ -123,5 +115,5 @@ public interface HaxeBuildSystem {
    * debugger support yet. Call inside a read action.
    */
   @Nullable
-  List<String> debugCompileAdditions(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull Debugger debugger);
+  List<String> debugCompileAdditions(Project project, HaxeBuildFile buildFile, Debugger debugger);
 }

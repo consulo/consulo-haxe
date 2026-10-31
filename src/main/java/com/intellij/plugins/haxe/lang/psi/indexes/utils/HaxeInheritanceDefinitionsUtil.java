@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.utils;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.progress.ProcessCanceledException;
-import com.intellij.openapi.project.Project;
+import consulo.application.ReadAction;
+import consulo.component.ProcessCanceledException;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.psi.PsiClassType;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.search.searches.DefinitionsScopedSearch;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.search.DefinitionsScopedSearch;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -55,7 +54,7 @@ public class HaxeInheritanceDefinitionsUtil {
     }
   }
 
-  private static @NotNull Collection<HaxeClass> _getItemsByQNameFirstLevelChildrenOnly(HaxeClass haxeClass, Project project) {
+  private static Collection<HaxeClass> _getItemsByQNameFirstLevelChildrenOnly(HaxeClass haxeClass, Project project) {
     GlobalSearchScope scope = GlobalSearchScope.projectScope(project);
 
     return DefinitionsScopedSearch.search(haxeClass, scope, false)
@@ -68,7 +67,7 @@ public class HaxeInheritanceDefinitionsUtil {
       ).findAll();
   }
 
-  private static @NotNull List<HaxeClass> _getItemsByQNameIncludingSubChildren(HaxeClass haxeClass) {
+  private static List<HaxeClass> _getItemsByQNameIncludingSubChildren(HaxeClass haxeClass) {
     final List<HaxeClass> result = new ArrayList<HaxeClass>();
     DefinitionsScopedSearch.search(haxeClass).allowParallelProcessing().forEach(element -> {
       if (element instanceof HaxeClass) {

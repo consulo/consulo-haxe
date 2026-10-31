@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 
 import com.intellij.plugins.haxe.ide.hierarchy.type.HaxeTypeHierarchyNodeDescriptor;
 import com.intellij.psi.PsiClass;

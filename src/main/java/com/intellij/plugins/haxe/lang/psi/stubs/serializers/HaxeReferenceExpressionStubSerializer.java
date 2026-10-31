@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.serializers;
 
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeReferenceExpressionStub;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.stubs.StubInputStream;
-import com.intellij.psi.stubs.StubOutputStream;
-import com.intellij.psi.stubs.StubSerializer;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
+import consulo.language.ast.IElementType;
+import consulo.index.io.StringRef;
 
 import java.io.IOException;
 
@@ -16,28 +15,27 @@ public class HaxeReferenceExpressionStubSerializer implements StubSerializer<Hax
 
   private final IElementType myElementType;
 
-  public HaxeReferenceExpressionStubSerializer(@NotNull IElementType elementType) {
+  public HaxeReferenceExpressionStubSerializer(IElementType elementType) {
     myElementType = elementType;
   }
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return "haxe.reference." + myElementType;
   }
 
   @Override
-  public void serialize(@NotNull HaxeReferenceExpressionStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+  public void serialize(HaxeReferenceExpressionStub stub, StubOutputStream dataStream) throws IOException {
     dataStream.writeName(stub.getText());
   }
 
-  @NotNull
   @Override
-  public HaxeReferenceExpressionStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+  public HaxeReferenceExpressionStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
     StringRef text = dataStream.readName();
     return new HaxeReferenceExpressionStub(parentStub, myElementType, text.getString());
   }
 
   @Override
-  public void indexStub(@NotNull HaxeReferenceExpressionStub stub, @NotNull IndexSink sink) {
+  public void indexStub(HaxeReferenceExpressionStub stub, IndexSink sink) {
   }
 }

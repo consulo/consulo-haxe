@@ -9,7 +9,6 @@ import org.commonmark.ext.gfm.tables.TableRow;
 import org.commonmark.node.*;
 import org.commonmark.parser.Parser;
 import org.commonmark.parser.PostProcessor;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -203,7 +202,7 @@ class HaxeDocumentationTagsVisitor extends AbstractVisitor {
 
 
 
-    private @NotNull TableRow findAndCreateReturnRow(Text text, String content) {
+    private TableRow findAndCreateReturnRow(Text text, String content) {
         TableRow parameterRow = new TableRow();
 
         TableCell argumentCell = new TableCell();
@@ -234,7 +233,7 @@ class HaxeDocumentationTagsVisitor extends AbstractVisitor {
         return parameterRow;
     }
 
-    private @NotNull TableRow findAndCreateParameterRoEventRow(Text text, String content) {
+    private TableRow findAndCreateParameterRoEventRow(Text text, String content) {
         TableRow parameterRow = new TableRow();
         Matcher matcher = parameterContentPattern.matcher(content.trim());
         if (matcher.find()) {
@@ -287,7 +286,7 @@ class HaxeDocumentationTagsVisitor extends AbstractVisitor {
         return false;
     }
 
-    private @NotNull ListItem findAndCreateListItem(Text text, String content, boolean blank) {
+    private ListItem findAndCreateListItem(Text text, String content, boolean blank) {
         ListItem listItem = new ListItem();
         // add rest of text from text node with tag
         if (!blank) {
@@ -370,7 +369,7 @@ class HaxeDocumentationTagsVisitor extends AbstractVisitor {
         return null;
     }
 
-    private static @NotNull Emphasis createEmphasis(String content) {
+    private static Emphasis createEmphasis(String content) {
         Emphasis emphasis = new Emphasis();
         emphasis.appendChild(new Text(content));
         return emphasis;

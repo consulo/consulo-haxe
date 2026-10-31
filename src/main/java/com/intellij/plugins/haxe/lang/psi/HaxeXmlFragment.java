@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 
 public interface HaxeXmlFragment extends HaxePsiCompositeElement {
 }

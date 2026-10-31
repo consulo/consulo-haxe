@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -11,9 +10,8 @@ import java.util.List;
 public final class HaxeDetectedTools {
 
   /** A detected tool: the bundle key of its row name, the haxelib running it, its modes, the config file announcing it. */
-  record Spec(@NotNull String nameKey, @NotNull String haxelib, @NotNull List<String> modes, @NotNull String configName) {
+  record Spec(String nameKey, String haxelib, List<String> modes, String configName) {
 
-    @NotNull
     String name() {
       return HaxeBundle.message(nameKey);
     }
@@ -28,14 +26,12 @@ public final class HaxeDetectedTools {
   }
 
   /** The tools whose config file sits in the container root. */
-  @NotNull
-  static List<Spec> in(@NotNull VirtualFile rootDir) {
+  static List<Spec> in(VirtualFile rootDir) {
     return SPECS.stream().filter(spec -> rootDir.findChild(spec.configName()) != null).toList();
   }
 
   /** The row names of the tools detected in the container root; a custom tool of the container may not take one of them. */
-  @NotNull
-  public static List<String> namesIn(@NotNull VirtualFile rootDir) {
+  public static List<String> namesIn(VirtualFile rootDir) {
     return in(rootDir).stream().map(Spec::name).toList();
   }
 }

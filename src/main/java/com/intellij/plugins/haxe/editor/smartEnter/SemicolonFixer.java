@@ -18,16 +18,15 @@
  */
 package com.intellij.plugins.haxe.editor.smartEnter;
 
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Created by as3boyan on 07.10.14.
@@ -40,7 +39,7 @@ public class SemicolonFixer implements Fixer {
     }
   }
 
-  private static boolean fixReturn(@NotNull Editor editor, @Nullable PsiElement psiElement) {
+  private static boolean fixReturn(Editor editor, @Nullable PsiElement psiElement) {
     if (!(psiElement instanceof HaxeReturnStatement)) {
       return false;
     }
@@ -78,7 +77,7 @@ public class SemicolonFixer implements Fixer {
     return false;
   }
 
-  private static boolean fixAfterLastValidElement(@NotNull Editor editor, @Nullable PsiElement psiElement) {
+  private static boolean fixAfterLastValidElement(Editor editor, @Nullable PsiElement psiElement) {
     if (psiElement == null ||
         !(psiElement instanceof HaxeExpression) &&
         !(psiElement instanceof HaxeImportStatement) &&

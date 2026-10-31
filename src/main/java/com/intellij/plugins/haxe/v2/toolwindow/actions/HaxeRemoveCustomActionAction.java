@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.MessageDialogBuilder;
-import com.intellij.openapi.ui.Messages;
+import consulo.project.Project;
+import consulo.ide.impl.idea.openapi.ui.MessageDialogBuilder;
+import consulo.ui.ex.awt.Messages;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeActionReferences;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeCustomActionsStore;
@@ -12,7 +12,6 @@ import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.actions.HaxeCustomActionRemoval.Decisions;
 import com.intellij.plugins.haxe.v2.toolwindow.actions.HaxeCustomActionRemoval.References;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNode;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -26,17 +25,17 @@ import java.util.stream.Collectors;
  */
 public final class HaxeRemoveCustomActionAction extends HaxeSelectedNodeAction<ActionNode> {
 
-  public HaxeRemoveCustomActionAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeRemoveCustomActionAction(HaxeToolWindowPanel panel) {
     super(panel, ActionNode.class, HaxeBundle.message("haxe.toolwindow.remove.action"));
   }
 
   @Override
-  protected boolean applies(@NotNull ActionNode actionNode) {
+  protected boolean applies(ActionNode actionNode) {
     return actionNode.custom();
   }
 
   @Override
-  protected void perform(@NotNull Project project, @NotNull ActionNode actionNode) {
+  protected void perform(Project project, ActionNode actionNode) {
     HaxeCustomActionsStore store = HaxeCustomActionsStore.getInstance(project);
     Decisions decisions = new DialogDecisions(project, actionNode.ownerId());
     if (!HaxeCustomActionRemoval.remove(store, actionNode.ownerId(), actionNode.name(), decisions)) return;
@@ -44,10 +43,10 @@ public final class HaxeRemoveCustomActionAction extends HaxeSelectedNodeAction<A
   }
 
   /** The two questions as dialogs: Yes/No for the removal, then "Remove There Too" / "Keep as Missing" / Cancel for the references. */
-  private record DialogDecisions(@NotNull Project project, @NotNull String ownerId) implements Decisions {
+  private record DialogDecisions(Project project, String ownerId) implements Decisions {
 
     @Override
-    public boolean confirmRemoval(@NotNull String name) {
+    public boolean confirmRemoval(String name) {
       String question = HaxeBundle.message("haxe.toolwindow.remove.action.confirm", name);
       return MessageDialogBuilder.yesNo(title(), question)
         .icon(Messages.getQuestionIcon())
@@ -55,7 +54,7 @@ public final class HaxeRemoveCustomActionAction extends HaxeSelectedNodeAction<A
     }
 
     @Override
-    public @NotNull References references(@NotNull String name, @NotNull List<ActionReference> dependents) {
+    public References references(String name, List<ActionReference> dependents) {
       String dependentLabels = dependents.stream()
         .map(reference -> HaxeActionReferences.label(project, ownerId, reference))
         .collect(Collectors.joining(", "));

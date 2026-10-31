@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.model;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.search.FilenameIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import org.jetbrains.annotations.NotNull;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.language.psi.search.FilenameIndex;
+import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.Collection;
 import java.util.Map;
@@ -24,16 +23,16 @@ public final class HaxeFilenameCandidateCache {
   private final Project project;
   private final Map<String, Collection<VirtualFile>> byName = new ConcurrentHashMap<>();
 
-  public HaxeFilenameCandidateCache(@NotNull Project project) {
+  public HaxeFilenameCandidateCache(Project project) {
     this.project = project;
   }
 
-  public static HaxeFilenameCandidateCache getInstance(@NotNull Project project) {
+  public static HaxeFilenameCandidateCache getInstance(Project project) {
     return project.getService(HaxeFilenameCandidateCache.class);
   }
 
   /** All files with this name in project+library scope; empty means a definitive miss. */
-  public @NotNull Collection<VirtualFile> candidatesFor(@NotNull String fileName) {
+  public Collection<VirtualFile> candidatesFor(String fileName) {
     return byName.computeIfAbsent(fileName, name ->
       FilenameIndex.getVirtualFilesByName(name, GlobalSearchScope.allScope(project)));
   }

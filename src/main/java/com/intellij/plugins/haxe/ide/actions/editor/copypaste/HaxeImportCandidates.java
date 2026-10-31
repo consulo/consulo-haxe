@@ -9,7 +9,6 @@ import com.intellij.plugins.haxe.model.HaxeImportModel;
 import com.intellij.plugins.haxe.model.HaxeImportableModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeUsingModel;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -38,8 +37,7 @@ final class HaxeImportCandidates {
   }
 
   /** One scan of the file's imports and usings (import.hx included) - a handful of resolutions per copy. */
-  @NotNull
-  static HaxeImportCandidates of(@NotNull HaxeFile file) {
+  static HaxeImportCandidates of(HaxeFile file) {
     boolean staticImports = false;
     Set<String> usingMethods = new HashSet<>();
     for (HaxeImportableModel importable : file.getModel().getOrderedImportAndUsingModels()) {
@@ -62,7 +60,7 @@ final class HaxeImportCandidates {
     }
   }
 
-  boolean mayNeedImport(@NotNull HaxeReferenceExpression reference) {
+  boolean mayNeedImport(HaxeReferenceExpression reference) {
     String name = reference.getReferenceName();
     if (name == null || name.isEmpty()) return false;
     boolean typeName = Character.isUpperCase(name.charAt(0));

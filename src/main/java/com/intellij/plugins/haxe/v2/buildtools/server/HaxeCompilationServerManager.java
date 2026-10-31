@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.notification.NotificationType;
+import consulo.process.ExecutionException;
+import consulo.ui.NotificationType;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.server.ServerMemory;
 import com.intellij.plugins.haxe.display.transport.DisplayChannel;
@@ -13,10 +13,9 @@ import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
 import com.intellij.plugins.haxe.display.transport.HaxeDisplayTransport;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
-import com.intellij.util.net.NetUtils;
+import consulo.ide.impl.idea.util.net.NetUtils;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -37,18 +36,16 @@ public final class HaxeCompilationServerManager extends HaxeServerProcessManager
   /** The managed server always runs on the local machine; every client connects to loopback. */
   public static final String SERVER_HOST = "127.0.0.1";
 
-  public HaxeCompilationServerManager(@NotNull Project project) {
+  public HaxeCompilationServerManager(Project project) {
     super(project);
   }
 
-  @NotNull
-  public static HaxeCompilationServerManager getInstance(@NotNull Project project) {
+  public static HaxeCompilationServerManager getInstance(Project project) {
     return project.getService(HaxeCompilationServerManager.class);
   }
 
   /** The id of the server instance serving the container; see {@link HaxeServerAssignment#forContainer}. */
-  @NotNull
-  public static String serverIdFor(@NotNull Project project, @NotNull String containerId) {
+  public static String serverIdFor(Project project, String containerId) {
     return HaxeServerAssignment.forContainer(project, containerId).id();
   }
 
@@ -58,7 +55,7 @@ public final class HaxeCompilationServerManager extends HaxeServerProcessManager
    * callers then compile without --connect. Process creation must stay off
    * the EDT.
    */
-  public synchronized int ensureRunning(@NotNull HaxeServerAssignment assignment) {
+  public synchronized int ensureRunning(HaxeServerAssignment assignment) {
     if (!mayStart()) {
       return -1;
     }
@@ -79,14 +76,14 @@ public final class HaxeCompilationServerManager extends HaxeServerProcessManager
   }
 
   /** The given instance's port while it runs, or -1. */
-  public synchronized int runningPort(@NotNull String id) {
+  public synchronized int runningPort(String id) {
     HaxeServerProcess process = processes.get(id);
     return process != null && process.isAlive() ? process.port : -1;
   }
 
   @Override
   @Nullable
-  public ServerMemory fetchMemory(@NotNull String id) throws DisplayRequestException {
+  public ServerMemory fetchMemory(String id) throws DisplayRequestException {
     int port = runningPort(id);
     if (port <= 0) throw new DisplayRequestException("compilation server " + id + " is not running");
     DisplayChannel channel = HaxeDisplayTransport.socketPerRequest(SERVER_HOST, port);
@@ -94,13 +91,13 @@ public final class HaxeCompilationServerManager extends HaxeServerProcessManager
   }
 
   @Nullable
-  private synchronized String sdkNameOf(@NotNull String id) {
+  private synchronized String sdkNameOf(String id) {
     HaxeServerProcess process = processes.get(id);
     return process == null ? null : process.sdkName;
   }
 
   @Override
-  protected int startLocked(@NotNull HaxeServerProcess process) {
+  protected int startLocked(HaxeServerProcess process) {
     HaxeBuildToolSettings settings = HaxeBuildToolSettings.getInstance(project);
     try {
       int chosenPort = choosePortLocked(settings, process);
@@ -133,20 +130,18 @@ public final class HaxeCompilationServerManager extends HaxeServerProcessManager
 
   /** Drops the stopped server's failures and request statistics, so a fresh server starts clean. */
   @Override
-  protected void clearDerivedState(@NotNull String id) {
+  protected void clearDerivedState(String id) {
     HaxeContextFailures.getInstance(project).clearForServer(id);
     HaxeServerMetrics.getInstance(project).clear(id);
   }
 
   @Override
-  @NotNull
   protected String terminatedMessage(int exitCode) {
     return HaxeBundle.message("haxe.compilation.server.terminated", exitCode);
   }
 
   /** The SDK's name when known, else the configured SDK's, else the executable's file name. */
-  @NotNull
-  static String displayNameFor(@NotNull Project project, @Nullable String preferredSdkName, @NotNull String executablePath) {
+  static String displayNameFor(Project project, @Nullable String preferredSdkName, String executablePath) {
     if (preferredSdkName != null) {
       return preferredSdkName;
     }
@@ -154,7 +149,7 @@ public final class HaxeCompilationServerManager extends HaxeServerProcessManager
     return configured != null ? configured.getName() : Path.of(executablePath).getFileName().toString();
   }
 
-  private void notifyStartFailed(@NotNull String detail) {
+  private void notifyStartFailed(String detail) {
     String message = HaxeBundle.message("haxe.compilation.server.start.failed");
     HaxeCommandNotifications.notify(project, message, detail, NotificationType.WARNING);
   }

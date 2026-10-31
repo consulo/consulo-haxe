@@ -16,21 +16,20 @@
  */
 package com.intellij.plugins.haxe.lang.util;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
 
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiReference;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +42,7 @@ public class HaxeExpressionUtil {
     new ThreadLocal<>().withInitial(()->new ArrayList<>());
 
   @Nullable
-  public static IElementType getOperationType(@NotNull HaxeExpression expression) {
+  public static IElementType getOperationType(HaxeExpression expression) {
     final ASTNode token = expression.getNode().findChildByType(HaxeTokenTypeSets.UNARY_OPERATORS);
     if (token != null) return token.getElementType();
     return null;
@@ -57,19 +56,19 @@ public class HaxeExpressionUtil {
     return false;
   }
 
-  public static boolean isOnAssignmentLeftHand(@NotNull HaxeExpression expr) {
+  public static boolean isOnAssignmentLeftHand(HaxeExpression expr) {
     final PsiElement parent = PsiTreeUtil.skipParentsOfType(expr, HaxeParenthesizedExpression.class);
     return parent instanceof HaxeAssignExpression &&
            PsiTreeUtil.isAncestor(((HaxeAssignExpression)parent).getExpressionList().get(0), expr, false);
   }
 
-  public static boolean isAccessedForWriting(@NotNull HaxeExpression expr) {
+  public static boolean isAccessedForWriting(HaxeExpression expr) {
     if (isOnAssignmentLeftHand(expr)) return true;
     final PsiElement parent = UsefulPsiTreeUtil.skipParenthesizedExprUp(expr.getParent());
     return isIncrementDecrementOperation(parent);
   }
 
-  public static boolean isAccessedForReading(@NotNull HaxeExpression expr) {
+  public static boolean isAccessedForReading(HaxeExpression expr) {
     final PsiElement parent = PsiTreeUtil.skipParentsOfType(expr, HaxeParenthesizedExpression.class);
     return !(parent instanceof HaxeAssignExpression) ||
            !PsiTreeUtil.isAncestor(((HaxeAssignExpression)parent).getExpressionList().get(0), expr, false) ||
@@ -78,7 +77,7 @@ public class HaxeExpressionUtil {
 
   /** The operator token type of an assignment ({@code OASSIGN} for a plain {@code =}, the compound types otherwise), or null in broken code. */
   @Nullable
-  public static IElementType getAssignOperationElementType(@NotNull HaxeAssignExpression element) {
+  public static IElementType getAssignOperationElementType(HaxeAssignExpression element) {
     final ASTNode token = element.getAssignOperation().getNode().findChildByType(HaxeTokenTypeSets.ASSIGN_OPERATORS);
     if (token != null) return token.getElementType();
     return null;
@@ -89,7 +88,7 @@ public class HaxeExpressionUtil {
            || expr instanceof HaxeArrayAccessExpression;
   }
 
-  public static boolean isInWriteOperation(@NotNull HaxeReferenceExpression referenceExpression) {
+  public static boolean isInWriteOperation(HaxeReferenceExpression referenceExpression) {
     PsiElement parent = referenceExpression.getParent();
     if (parent instanceof HaxeAssignExpression assignExpression) {
       //  left write / right read
@@ -102,7 +101,7 @@ public class HaxeExpressionUtil {
     }
     return false;
   }
-  public static boolean isInReadOperation(@NotNull HaxeReferenceExpression referenceExpression) {
+  public static boolean isInReadOperation(HaxeReferenceExpression referenceExpression) {
     PsiElement parent = referenceExpression.getParent();
     if (parent instanceof HaxeAssignExpression assignExpression) {
       //  left write / right read
@@ -351,7 +350,6 @@ public class HaxeExpressionUtil {
     return null == firstType ? ConstantClass.NOT_CONSTANT : firstType;
   }
 
-  @NotNull
   private static ConstantClass classifyCallExpression(HaxeCallExpression callExpr) {
     // According to Simn: Some functions are optimized in the compiler if they
     // have static arguments: Type.enumIndex, String.fromCharCode,

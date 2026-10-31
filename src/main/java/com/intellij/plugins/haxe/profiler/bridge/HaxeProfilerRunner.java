@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.ExecutionResult;
-import com.intellij.execution.configurations.RunProfile;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RunnerSettings;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.execution.runners.GenericProgramRunner;
+import consulo.process.ExecutionException;
+import consulo.execution.ExecutionResult;
+import consulo.execution.configuration.RunProfile;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RunnerSettings;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.runner.GenericProgramRunner;
 import com.intellij.execution.ui.ExecutionUiService;
-import com.intellij.execution.ui.RunContentDescriptor;
+import consulo.execution.ui.RunContentDescriptor;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.profiler.api.configurations.ProfilerConfigurationState;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Runs a Haxe profilable configuration under the IU "Run with Profiler"
@@ -25,14 +24,13 @@ public class HaxeProfilerRunner extends GenericProgramRunner<RunnerSettings> {
 
   public static final String RUNNER_ID = "HaxeHlProfilerRunner";
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;
   }
 
   @Override
-  public boolean canRun(@NotNull String executorId, @NotNull RunProfile profile) {
+  public boolean canRun(String executorId, RunProfile profile) {
     if (!(profile instanceof HaxeProfilableRunConfiguration configuration) || !configuration.isProfilingReady()) {
       return false;
     }
@@ -42,7 +40,7 @@ public class HaxeProfilerRunner extends GenericProgramRunner<RunnerSettings> {
   }
 
   @Override
-  protected RunContentDescriptor doExecute(@NotNull RunProfileState state, @NotNull ExecutionEnvironment environment)
+  protected RunContentDescriptor doExecute(RunProfileState state, ExecutionEnvironment environment)
     throws ExecutionException {
     // the state is already the profiling one - the configuration's getState
     // saw the profiler executor through HaxeProfilerExecutorSupport

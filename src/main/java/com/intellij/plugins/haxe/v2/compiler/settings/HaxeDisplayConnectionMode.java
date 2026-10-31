@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.compiler.settings;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * How the IDE reaches the compiler for display requests (completion,
@@ -29,14 +28,12 @@ public enum HaxeDisplayConnectionMode {
   }
 
   /** Stable identifier used for persistence. */
-  @NotNull
   public String getId() {
     return id;
   }
 
   /** The mode as the flags a server of the generation starts with. */
-  @NotNull
-  public String getPresentableText(@NotNull HaxeServerGeneration generation) {
+  public String getPresentableText(HaxeServerGeneration generation) {
     String key = switch (generation) {
       case HAXE_3 -> this == SHARED_SERVER ? "haxe.compiler.connection.wait.port" : "haxe.compiler.connection.wait.stdio";
       case HAXE_4 -> this == SHARED_SERVER ? "haxe.compiler.connection.server.listen" : "haxe.compiler.connection.server.connect";
@@ -44,7 +41,6 @@ public enum HaxeDisplayConnectionMode {
     return HaxeBundle.message(key);
   }
 
-  @NotNull
   public static HaxeDisplayConnectionMode fromId(@Nullable String id) {
     for (HaxeDisplayConnectionMode mode : values()) {
       if (mode.id.equals(id)) return mode;

@@ -20,7 +20,7 @@ package com.intellij.plugins.haxe.model.fixer;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.type.HaxeCastUtil;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 
 public class HaxeCastFixer extends HaxeFixer {
   PsiElement element;

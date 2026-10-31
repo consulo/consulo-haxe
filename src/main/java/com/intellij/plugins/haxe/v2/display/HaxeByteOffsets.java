@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Maps the compiler's byte offsets into a file to offsets in the editor's
@@ -15,8 +14,7 @@ final class HaxeByteOffsets {
     this.textOffsetByByte = textOffsetByByte;
   }
 
-  @NotNull
-  static HaxeByteOffsets of(byte @NotNull [] bytes) {
+  static HaxeByteOffsets of(byte [] bytes) {
     int[] table = new int[bytes.length + 1];
     int textOffset = 0;
     int at = 0;

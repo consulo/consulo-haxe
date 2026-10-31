@@ -17,16 +17,15 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.diagnostic.Logger;
-import org.jetbrains.annotations.NotNull;
+import consulo.logging.Logger;
 
 public class HaxeDebugLogUtil {
 
-  public static @NotNull Logger getLogger(String name) {
-    return com.intellij.openapi.diagnostic.Logger.getInstance(name);
+  public static Logger getLogger(String name) {
+    return consulo.logging.Logger.getInstance(name);
   }
-  public static @NotNull Logger getLogger(Class clazz) {
-    return com.intellij.openapi.diagnostic.Logger.getInstance(clazz);
+  public static Logger getLogger(Class clazz) {
+    return consulo.logging.Logger.getInstance(clazz);
   }
   public static void traceAs(Logger logger, StackTraceElement frame, Object message) {
     traceAs(logger, frame, message, null);

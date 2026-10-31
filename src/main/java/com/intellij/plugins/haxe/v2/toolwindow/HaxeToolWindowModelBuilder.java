@@ -3,14 +3,14 @@ package com.intellij.plugins.haxe.v2.toolwindow;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeBuildToolFailures;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeEffectiveBuildFileInfo;
 import com.intellij.plugins.haxe.v2.buildtools.server.*;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.Project;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.project.Project;
 import com.intellij.openapi.projectRoots.ProjectJdkTable;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.module.content.ModuleRootManager;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFrameworks;
 import com.intellij.plugins.haxe.v2.buildsystem.*;
@@ -24,9 +24,8 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeDisplayConnectionMode;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.*;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.*;
-import com.intellij.util.execution.ParametersListUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.ParametersListUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,7 +48,7 @@ final class HaxeToolWindowModelBuilder {
 
   private final Project project;
 
-  HaxeToolWindowModelBuilder(@NotNull Project project) {
+  HaxeToolWindowModelBuilder(Project project) {
     this.project = project;
   }
 
@@ -103,7 +102,6 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** Builds the container model the tree renders. Call under a read action. */
-  @NotNull
   List<ContainerEntry> build() {
     List<RawContainer> rawContainers = collectRawContainers();
 
@@ -131,7 +129,7 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** Whether the user attached anything to the container: environment overrides, custom actions or custom tools. */
-  private boolean hasUserConfiguration(@NotNull String containerId) {
+  private boolean hasUserConfiguration(String containerId) {
     return HaxeEnvironmentStore.getInstance(project).hasUserOverrides(containerId)
            || !HaxeCustomActionsStore.getInstance(project).getActions(containerId).isEmpty()
            || !HaxeCustomToolsStore.getInstance(project).getTools(containerId).isEmpty();
@@ -144,8 +142,7 @@ final class HaxeToolWindowModelBuilder {
    * haxelib forwards that directory to the tool (the HAXELIB_RUN cwd convention).
    * A custom tool runs in its stored work directory, the container root when blank.
    */
-  @NotNull
-  private List<ToolNode> containerTools(@NotNull RawContainer raw) {
+  private List<ToolNode> containerTools(RawContainer raw) {
     VirtualFile rootDir = HaxeContainers.containerRootDir(project, raw.id());
     if (rootDir == null) return List.of();
 
@@ -170,15 +167,13 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** The row's gray tail names the config file the tool was detected from, not the full command. */
-  @NotNull
-  private static ToolNode detectedTool(@NotNull String containerId, @NotNull String name, @NotNull List<String> command,
-                                       @NotNull String configName, @NotNull String workDirectory) {
+  private static ToolNode detectedTool(String containerId, String name, List<String> command,
+                                       String configName, String workDirectory) {
     return new ToolNode(containerId, name, command, workDirectory, configName, false);
   }
 
   /** Source roots relative to the container root; without any, the whole container directory. */
-  @NotNull
-  private List<String> sourceArguments(@NotNull RawContainer raw, @NotNull VirtualFile rootDir) {
+  private List<String> sourceArguments(RawContainer raw, VirtualFile rootDir) {
     Module module = raw.projectRoot() ? HaxeContainers.projectRootModule(project)
                                       : ModuleManager.getInstance(project).findModuleByName(raw.id());
     if (module == null) return List.of(".");
@@ -191,8 +186,7 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** The container's tests build files - the framework gating and store resolution live in {@link HaxeTestFrameworks#testsBuildPaths}. */
-  @NotNull
-  private List<String> resolveTestsPaths(@NotNull RawContainer raw) {
+  private List<String> resolveTestsPaths(RawContainer raw) {
     Map<String, List<HaxeBuildFileInfo.HaxeLibDependency>> librariesByPath = new LinkedHashMap<>();
     for (var entry : raw.files()) {
       librariesByPath.put(entry.buildFile().file().getPath(), entry.info().libraries());
@@ -200,7 +194,6 @@ final class HaxeToolWindowModelBuilder {
     return HaxeTestFrameworks.testsBuildPaths(project, raw.id(), librariesByPath);
   }
 
-  @NotNull
   private List<RawContainer> collectRawContainers() {
     List<RawContainer> rawContainers = new ArrayList<>();
 
@@ -230,8 +223,7 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** Combines auto-detected files with manual additions, drops hidden ones, and parses each file. */
-  @NotNull
-  private List<FileEntry> mergeAndInspect(@NotNull String containerId, @NotNull List<HaxeBuildFile> detected) {
+  private List<FileEntry> mergeAndInspect(String containerId, List<HaxeBuildFile> detected) {
     Set<String> manualPaths = new LinkedHashSet<>(HaxeBuildFilesStore.getInstance(project).getAddedPaths(containerId));
 
     return HaxeKnownBuildFiles.mergeWithStore(project, containerId, detected).stream()
@@ -240,9 +232,8 @@ final class HaxeToolWindowModelBuilder {
       .toList();
   }
 
-  @NotNull
-  private FileEntry fileEntry(@NotNull String containerId, @NotNull HaxeBuildFile buildFile,
-                              @NotNull Set<String> manualPaths) {
+  private FileEntry fileEntry(String containerId, HaxeBuildFile buildFile,
+                              Set<String> manualPaths) {
     List<String> sections = multiSectionContents(buildFile);
     List<String> sectionIds = sections.isEmpty()
                               ? List.of()
@@ -261,8 +252,7 @@ final class HaxeToolWindowModelBuilder {
                          selectedSection, ideOverrides);
   }
 
-  @NotNull
-  private IdeOverridesData ideOverridesData(@NotNull HaxeBuildFile buildFile, @NotNull HaxeBuildFileInfo info) {
+  private IdeOverridesData ideOverridesData(HaxeBuildFile buildFile, HaxeBuildFileInfo info) {
     HaxeIdeOverridesStore store = HaxeIdeOverridesStore.getInstance(project);
     String path = buildFile.file().getPath();
     boolean customTargetApplicable = buildFile.type() == HaxeBuildFileType.HXML;
@@ -272,7 +262,7 @@ final class HaxeToolWindowModelBuilder {
 
   /** The target an hxml selects itself, by name; null for other build types and for an hxml selecting none. */
   @Nullable
-  private String ownTargetOfHxml(@NotNull HaxeBuildFile buildFile, @NotNull HaxeBuildFileInfo info) {
+  private String ownTargetOfHxml(HaxeBuildFile buildFile, HaxeBuildFileInfo info) {
     if (buildFile.type() != HaxeBuildFileType.HXML) return null;
     if (!HaxeIdeOverrides.buildSelectsTarget(project, buildFile)) return null;
     if (info.target() != null) return info.target().toString();
@@ -281,8 +271,7 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** The {@code --next} sections of a multi-section hxml; empty for single-section files and other build types. */
-  @NotNull
-  private List<String> multiSectionContents(@NotNull HaxeBuildFile buildFile) {
+  private List<String> multiSectionContents(HaxeBuildFile buildFile) {
     if (buildFile.type() != HaxeBuildFileType.HXML) return List.of();
     List<String> sections = HaxeBuildFileInspector.sectionContents(project, buildFile.file());
     return sections.size() < 2 ? List.of() : sections;
@@ -296,8 +285,7 @@ final class HaxeToolWindowModelBuilder {
    * sections - target, output, main class - is the separate (gray)
    * descriptor list.
    */
-  @NotNull
-  private static List<String> sectionLabels(@NotNull List<String> sectionIds) {
+  private static List<String> sectionLabels(List<String> sectionIds) {
     List<String> labels = new ArrayList<>();
     for (int i = 0; i < sectionIds.size(); i++) {
       String id = sectionIds.get(i);
@@ -316,9 +304,8 @@ final class HaxeToolWindowModelBuilder {
    * unless they name their own: a default action its build system's, a custom
    * action its stored one.
    */
-  @NotNull
-  private List<ActionNode> buildFileActions(@NotNull String containerId,
-                                            @NotNull HaxeBuildFile buildFile,
+  private List<ActionNode> buildFileActions(String containerId,
+                                            HaxeBuildFile buildFile,
                                             @Nullable String launchOutput) {
     List<ActionNode> actions = new ArrayList<>();
     String ownerId = buildFile.file().getPath();
@@ -344,9 +331,9 @@ final class HaxeToolWindowModelBuilder {
     return actions;
   }
 
-  private void addDefaultActions(@NotNull List<ActionNode> actions,
-                                 @NotNull String ownerId,
-                                 @NotNull HaxeBuildFile buildFile,
+  private void addDefaultActions(List<ActionNode> actions,
+                                 String ownerId,
+                                 HaxeBuildFile buildFile,
                                  @Nullable String environmentSdk,
                                  @Nullable String workDirectory) {
     HaxeBuildSystem buildSystem = HaxeBuildSystem.of(buildFile.type());
@@ -365,10 +352,9 @@ final class HaxeToolWindowModelBuilder {
    * designated action of that file as override) plus extra arguments. Without a
    * command set, the row shows the container's default command, marked as such.
    */
-  @NotNull
-  private EnvCompileCommandNode compileCommandNode(@NotNull String containerId,
-                                                   @NotNull List<FileEntry> files,
-                                                   @NotNull List<String> testsPaths) {
+  private EnvCompileCommandNode compileCommandNode(String containerId,
+                                                   List<FileEntry> files,
+                                                   List<String> testsPaths) {
     List<String> candidatePaths = files.stream()
       .map(entry -> entry.buildFile().file().getPath())
       .toList();
@@ -428,23 +414,21 @@ final class HaxeToolWindowModelBuilder {
     return findAction(chosen.actions(), HaxeBuildSystem.of(buildFile.type()).defaultBuildActionName());
   }
 
-  @NotNull
-  private static List<String> actionNames(@NotNull FileEntry entry) {
+  private static List<String> actionNames(FileEntry entry) {
     return entry.actions().stream()
       .map(ActionNode::name)
       .toList();
   }
 
   @Nullable
-  private static ActionNode findAction(@NotNull List<ActionNode> actions, @NotNull String name) {
+  private static ActionNode findAction(List<ActionNode> actions, String name) {
     return actions.stream()
       .filter(action -> action.name().equals(name))
       .findFirst()
       .orElse(null);
   }
 
-  @NotNull
-  private EnvironmentData buildEnvironmentData(@NotNull String containerId) {
+  private EnvironmentData buildEnvironmentData(String containerId) {
     HaxeEnvironmentStore environmentStore = HaxeEnvironmentStore.getInstance(project);
 
     String sdkName = environmentStore.getSdkName(containerId);
@@ -469,8 +453,7 @@ final class HaxeToolWindowModelBuilder {
     return new EnvironmentData(sdkDisplay, sdkMissing, levelDisplay);
   }
 
-  @NotNull
-  private CompilationServerNode compilationServerNode(@NotNull String containerId, boolean connectEligible) {
+  private CompilationServerNode compilationServerNode(String containerId, boolean connectEligible) {
     boolean projectEnabled = HaxeBuildToolSettings.getInstance(project).isCompilationServerEnabled();
     boolean moduleUses = HaxeEnvironmentStore.getInstance(project).isUsingCompilationServer(containerId);
     // per-module SDKs mean per-SDK server instances - this row reports the one
@@ -503,8 +486,7 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** The container's server-instance row: its SDK's shared server, or one dedicated to the container. */
-  @NotNull
-  private ServerInstanceNode serverInstanceNode(@NotNull String containerId) {
+  private ServerInstanceNode serverInstanceNode(String containerId) {
     boolean dedicated = HaxeEnvironmentStore.getInstance(project).isUsingDedicatedServer(containerId);
     return new ServerInstanceNode(containerId, HaxeServerSharing.of(dedicated));
   }
@@ -514,8 +496,7 @@ final class HaxeToolWindowModelBuilder {
    * generation; off while the compilation server does not serve the
    * container.
    */
-  @NotNull
-  private ConnectionModeNode connectionModeNode(@NotNull String containerId, @NotNull CompilationServerNode server) {
+  private ConnectionModeNode connectionModeNode(String containerId, CompilationServerNode server) {
     String sdkName = HaxeEnvironmentStore.getInstance(project).getSdkName(containerId);
     HaxeServerGeneration generation = HaxeServerGenerations.known(project, sdkName);
     if (!servesRequests(server)) {
@@ -526,7 +507,7 @@ final class HaxeToolWindowModelBuilder {
   }
 
   /** Whether the compilation server serves the container's compiler requests: the server row reads "on". */
-  private boolean servesRequests(@NotNull CompilationServerNode server) {
+  private boolean servesRequests(CompilationServerNode server) {
     if (!HaxeProjectTrust.isTrusted(project)) return false;
     return server.projectEnabled() && server.moduleUses() && server.connectEligible();
   }

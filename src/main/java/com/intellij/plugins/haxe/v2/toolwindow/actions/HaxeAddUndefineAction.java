@@ -1,13 +1,12 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Context menu on a build file's IDE Overrides or Defines row: adds a REMOVE
@@ -17,13 +16,13 @@ public final class HaxeAddUndefineAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeAddUndefineAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeAddUndefineAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.add.undefine"));
     this.panel = panel;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     String buildFilePath = HaxeAddDefineAction.selectedOverridesBuildFilePath(panel);
     if (project == null || buildFilePath == null) return;
@@ -35,12 +34,12 @@ public final class HaxeAddUndefineAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     e.getPresentation().setEnabledAndVisible(HaxeAddDefineAction.selectedOverridesBuildFilePath(panel) != null);
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

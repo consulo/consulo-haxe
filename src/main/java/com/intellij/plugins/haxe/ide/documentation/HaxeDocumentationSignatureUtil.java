@@ -18,15 +18,13 @@
 package com.intellij.plugins.haxe.ide.documentation;
 
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeDocumentationSignatureUtil {
 
-  @NotNull
   public static String getInterfaceSignature(HaxeInterfaceDeclaration declaration) {
     return getPsiText(declaration.getPrivateKeyWord())
            + "interface " +
@@ -35,7 +33,6 @@ public class HaxeDocumentationSignatureUtil {
            separateToLines(declaration.getInheritList());
   }
 
-  @NotNull
   public static String getExternInterfaceSignature(HaxeExternInterfaceDeclaration declaration) {
     return getPsiText(declaration.getExternKeyWord()) +
            getPsiText(declaration.getPrivateKeyWord())
@@ -53,7 +50,6 @@ public class HaxeDocumentationSignatureUtil {
     return stringBuilder.toString();
   }
 
-  @NotNull
   public static String getEnumSignature(HaxeEnumDeclaration declaration) {
     return getPsiText(declaration.getExternKeyWord())
            + getPsiText(declaration.getPrivateKeyWord())
@@ -63,7 +59,6 @@ public class HaxeDocumentationSignatureUtil {
   }
 
 
-  @NotNull
   public static String getAbstractSignature(HaxeAbstractTypeDeclaration declaration) {
     return getPsiText(declaration.getPrivateKeyWord()) +
            getPsiText(declaration.getAbstractClassType()) +
@@ -73,7 +68,6 @@ public class HaxeDocumentationSignatureUtil {
     //TODO  TO & FROM list
   }
 
-  @NotNull
   public static String getClassSignature(HaxeClassDeclaration declaration) {
     return (getPsiText(declaration.getClassModifierList())) +
            "class " +
@@ -82,7 +76,6 @@ public class HaxeDocumentationSignatureUtil {
            separateToLines(declaration.getInheritList());
   }
 
-  @NotNull
   public static String getExternClassSignature(HaxeExternClassDeclaration declaration) {
     return (getPsiText(declaration.getExternClassModifierList())) +
            "class " +
@@ -91,7 +84,6 @@ public class HaxeDocumentationSignatureUtil {
            separateToLines(declaration.getInheritList());
   }
 
-  @NotNull
   public static String getTypeDefSignature(HaxeTypedefDeclaration declaration) {
     return getPsiText(declaration.getExternKeyWord())
            + getPsiText(declaration.getPrivateKeyWord())

@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.util.io.FileUtilRt;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VfsUtilCore;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.util.io.FileUtil;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.plugins.haxe.buildsystem.hxp.HxpFileType;
 import com.intellij.plugins.haxe.haxelib.HaxelibRepositoryLayout;
@@ -14,8 +13,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
 import com.intellij.plugins.haxe.v2.buildsystem.ProjectXmlParser;
 import com.intellij.plugins.haxe.v2.buildtools.LimeProjects;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.ArrayDeque;
@@ -42,17 +40,16 @@ import java.util.stream.Collectors;
 final class HaxeLibraryIncludeFiles {
 
   /** One file a library adds to the build, the libraries it brings into the build and the defines the build takes from it. */
-  record LibraryInclude(@NotNull String library,
-                        @NotNull VirtualFile file,
-                        @NotNull List<HaxeLibDependency> declares,
-                        @NotNull List<HaxeDefine> defines) {
+  record LibraryInclude(String library,
+                        VirtualFile file,
+                        List<HaxeLibDependency> declares,
+                        List<HaxeDefine> defines) {
   }
 
   /** The library and define names a build's evaluation uses. */
-  private record BuildUse(@NotNull Set<String> libraries, @NotNull Set<String> defines) {
+  private record BuildUse(Set<String> libraries, Set<String> defines) {
 
-    @NotNull
-    static BuildUse of(@NotNull HaxeBuildFileInfo build) {
+    static BuildUse of(HaxeBuildFileInfo build) {
       Set<String> libraries = build.libraries().stream()
         .map(HaxeLibDependency::key)
         .collect(Collectors.toSet());
@@ -72,9 +69,8 @@ final class HaxeLibraryIncludeFiles {
    * {@code mergingBuild} is what a build whose tool merges include files uses,
    * null for any other build. Read action.
    */
-  @NotNull
-  static List<LibraryInclude> walk(@NotNull Collection<String> libraries,
-                                   @NotNull Function<String, VirtualFile> rootOf,
+  static List<LibraryInclude> walk(Collection<String> libraries,
+                                   Function<String, VirtualFile> rootOf,
                                    @Nullable HaxeBuildFileInfo mergingBuild) {
     BuildUse use = mergingBuild == null ? null : BuildUse.of(mergingBuild);
     List<LibraryInclude> includes = new ArrayList<>();
@@ -99,7 +95,7 @@ final class HaxeLibraryIncludeFiles {
    * other file.
    */
   @Nullable
-  static String titleOf(@NotNull String path) {
+  static String titleOf(String path) {
     List<String> segments = StringUtil.split(FileUtil.toSystemIndependentName(path), "/");
     if (segments.size() < 2 || !isLibraryFileName(segments.getLast())) return null;
     int folder = segments.size() - 2;
@@ -107,13 +103,12 @@ final class HaxeLibraryIncludeFiles {
     return segments.get(folder) + "/" + segments.getLast();
   }
 
-  private static boolean isLibraryFileName(@NotNull String fileName) {
+  private static boolean isLibraryFileName(String fileName) {
     return ProjectXmlVocabulary.isLibraryIncludeFileName(fileName) || HaxelibRepositoryLayout.EXTRA_PARAMS_FILE_NAME.equals(fileName);
   }
 
   /** The library's extraParams.hxml, then the include file a merging build takes from it; whichever exist. */
-  @NotNull
-  private static List<LibraryInclude> includesOf(@NotNull String library, @NotNull VirtualFile root, @Nullable BuildUse use) {
+  private static List<LibraryInclude> includesOf(String library, VirtualFile root, @Nullable BuildUse use) {
     List<LibraryInclude> includes = new ArrayList<>(2);
     VirtualFile extraParams = root.findChild(HaxelibRepositoryLayout.EXTRA_PARAMS_FILE_NAME);
     if (extraParams != null && !extraParams.isDirectory()) {
@@ -127,16 +122,14 @@ final class HaxeLibraryIncludeFiles {
   }
 
   // haxelib adds every line whenever the library is used: nothing to filter
-  @NotNull
-  private static LibraryInclude extraParamsInclude(@NotNull String library, @NotNull VirtualFile file) {
+  private static LibraryInclude extraParamsInclude(String library, VirtualFile file) {
     HaxeBuildFileInfo declared = HxmlFileParser.parse(textOf(file));
     List<HaxeLibDependency> declares = declared.libraries().stream().distinct().toList();
     List<HaxeDefine> defines = declared.defines().stream().distinct().toList();
     return new LibraryInclude(library, file, declares, defines);
   }
 
-  @NotNull
-  private static LibraryInclude toolInclude(@NotNull String library, @NotNull VirtualFile file, @NotNull BuildUse use) {
+  private static LibraryInclude toolInclude(String library, VirtualFile file, BuildUse use) {
     HaxeBuildFileInfo declared = parseToolInclude(file);
     List<HaxeLibDependency> declares = declared.libraries().stream()
       .filter(dependency -> use.libraries().contains(dependency.key()))
@@ -151,22 +144,19 @@ final class HaxeLibraryIncludeFiles {
   }
 
   // a version spelled with a tool variable (${lime-version}) is only known to the build's evaluation
-  @NotNull
-  private static HaxeLibDependency withoutVariableVersion(@NotNull HaxeLibDependency dependency) {
+  private static HaxeLibDependency withoutVariableVersion(HaxeLibDependency dependency) {
     String version = dependency.version();
     return version != null && version.contains("${") ? new HaxeLibDependency(dependency.name(), null) : dependency;
   }
 
-  @NotNull
-  private static HaxeBuildFileInfo parseToolInclude(@NotNull VirtualFile file) {
+  private static HaxeBuildFileInfo parseToolInclude(VirtualFile file) {
     // TODO: read the libraries an include.hxp declares; they are Haxe code, the box lists none
     if (FileUtilRt.extensionEquals(file.getName(), HxpFileType.DEFAULT_EXTENSION)) return HaxeBuildFileInfo.EMPTY;
     return ProjectXmlParser.parse(textOf(file));
   }
 
   /** The file's text; empty when it cannot be read. */
-  @NotNull
-  private static String textOf(@NotNull VirtualFile file) {
+  private static String textOf(VirtualFile file) {
     try {
       return VfsUtilCore.loadText(file);
     }

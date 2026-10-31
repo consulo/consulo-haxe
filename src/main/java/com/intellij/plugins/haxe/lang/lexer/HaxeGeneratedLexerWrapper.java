@@ -17,13 +17,13 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.psi.tree.IElementType;
+import consulo.project.Project;
+import consulo.language.ast.IElementType;
 
 import java.io.IOException;
 import java.util.Map;
 import java.util.function.Supplier;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * This class exists solely to add hooks to the generated _HaxeLexer.  A better

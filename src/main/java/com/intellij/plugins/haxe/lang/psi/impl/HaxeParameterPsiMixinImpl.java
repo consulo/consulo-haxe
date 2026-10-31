@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.*;
 
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeMethodStub;
@@ -26,13 +26,11 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeParameterStub;
 import com.intellij.plugins.haxe.model.HaxeModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.psi.*;
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.IncorrectOperationException;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import consulo.language.util.IncorrectOperationException;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
@@ -45,16 +43,15 @@ public abstract class HaxeParameterPsiMixinImpl extends HaxeStubBasedNamedCompon
 
   private HaxeParameterModel _model;
 
-  public HaxeParameterPsiMixinImpl(@NotNull ASTNode node) {
+  public HaxeParameterPsiMixinImpl(ASTNode node) {
     super(node);
   }
 
-  public HaxeParameterPsiMixinImpl(@NotNull HaxeParameterStub stub, @NotNull IElementType type) {
+  public HaxeParameterPsiMixinImpl(HaxeParameterStub stub, IElementType type) {
     super(stub, type);
   }
 
   @Override
-  @NotNull
   public PsiElement getDeclarationScope() {
     // Lifted, lock, stock, and barrel from PsiParameterImpl.java
     // which was for the Java language.
@@ -121,7 +118,6 @@ public abstract class HaxeParameterPsiMixinImpl extends HaxeStubBasedNamedCompon
     return null;
   }
 
-  @NotNull
   @Override
   public PsiType getType() {
     // The Haxe language variable type (int, float, etc.), not the psi token type.
@@ -162,7 +158,6 @@ public abstract class HaxeParameterPsiMixinImpl extends HaxeStubBasedNamedCompon
     return componentName != null ? componentName.getIdentifier() : null;
   }
 
-  @NotNull
   @Override
   public HaxeModifierList getModifierList() {
     HaxeParameterStub stub = getGreenStub();
@@ -215,7 +210,7 @@ public abstract class HaxeParameterPsiMixinImpl extends HaxeStubBasedNamedCompon
   }
 
   @Override
-  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant @NonNls @NotNull String name) {
+  public boolean hasModifierProperty(@HaxePsiModifier.ModifierConstant String name) {
     return getModifierList().hasModifierProperty(name);
   }
 

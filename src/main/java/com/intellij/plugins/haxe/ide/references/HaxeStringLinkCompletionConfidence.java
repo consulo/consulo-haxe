@@ -1,14 +1,13 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.codeInsight.completion.CompletionConfidence;
-import com.intellij.openapi.editor.Editor;
+import consulo.language.editor.completion.CompletionConfidence;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.ThreeState;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.lang.ThreeState;
 
 import java.util.regex.Pattern;
 
@@ -34,9 +33,9 @@ public class HaxeStringLinkCompletionConfidence extends CompletionConfidence {
   private static final Pattern QNAME_TWO_DOTS = Pattern.compile("[A-Za-z_]\\w*\\.\\w+\\.[\\w.]*");
 
   @Override
-  public @NotNull ThreeState shouldSkipAutopopup(@NotNull Editor editor,
-                                                 @NotNull PsiElement contextElement,
-                                                 @NotNull PsiFile psiFile,
+  public ThreeState shouldSkipAutopopup(Editor editor,
+                                                 PsiElement contextElement,
+                                                 PsiFile psiFile,
                                                  int offset) {
     HaxeStringLiteralExpression literal = PsiTreeUtil.getParentOfType(contextElement, HaxeStringLiteralExpression.class, false);
     if (literal == null) return ThreeState.UNSURE;

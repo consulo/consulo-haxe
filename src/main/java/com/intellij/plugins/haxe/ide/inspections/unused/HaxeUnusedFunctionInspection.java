@@ -6,11 +6,10 @@ import com.intellij.plugins.haxe.ide.annotator.HaxeAnnotatingVisitor;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorSearchUtil;
 import com.intellij.plugins.haxe.v2.display.HaxeUsageSearch;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.SearchScope;
-import com.intellij.util.ArrayUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.content.scope.SearchScope;
+import consulo.util.collection.ArrayUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +21,7 @@ public class HaxeUnusedFunctionInspection extends LocalInspectionTool {
 
     @Nullable
     @Override
-    public ProblemDescriptor[] checkFile(@NotNull PsiFile file, @NotNull InspectionManager manager, boolean isOnTheFly) {
+    public ProblemDescriptor[] checkFile(PsiFile file, InspectionManager manager, boolean isOnTheFly) {
         if (!(file instanceof HaxeFile)) return null;
         HaxeCompilerSettings settings = HaxeCompilerSettings.getInstance(file.getProject());
         // the compiler's removable-code annotator owns unused-code analysis while its toggle is on
@@ -32,7 +31,7 @@ public class HaxeUnusedFunctionInspection extends LocalInspectionTool {
 
 
             @Override
-            public void visitLocalFunctionDeclaration(@NotNull HaxeLocalFunctionDeclaration functionDeclaration) {
+            public void visitLocalFunctionDeclaration(HaxeLocalFunctionDeclaration functionDeclaration) {
                 SearchScope searchScope = HaxeExpressionEvaluatorSearchUtil.getSmallestPossibleSearchScope(functionDeclaration, null);
                 if (!HaxeUsageSearch.isConsideredUsed(functionDeclaration, searchScope)) {
                     localFunctionDeclarations.add(functionDeclaration);

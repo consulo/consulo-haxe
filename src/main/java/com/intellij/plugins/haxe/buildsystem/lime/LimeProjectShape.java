@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.buildsystem.lime;
 
-import com.intellij.openapi.util.io.FileUtilRt;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.psi.xml.XmlTag;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 import java.util.Set;
@@ -26,20 +25,19 @@ public record LimeProjectShape(boolean projectRoot, boolean extensionRoot, boole
   public static final LimeProjectShape NONE = new LimeProjectShape(false, false, false, false, false);
   private static final String OPENFL_LIBRARY = "openfl";
 
-  public static boolean hasFileExtension(@NotNull String fileName) {
+  public static boolean hasFileExtension(String fileName) {
     return FILE_EXTENSIONS.contains(FileUtilRt.getExtension(fileName).toLowerCase(Locale.ROOT));
   }
 
   /** The shape of a parsed document: the root and every element below it, however nested. */
-  @NotNull
-  public static LimeProjectShape of(@NotNull XmlTag root) {
+  public static LimeProjectShape of(XmlTag root) {
     Builder builder = new Builder();
     builder.root(root.getLocalName());
     collect(root, builder);
     return builder.build();
   }
 
-  private static void collect(@NotNull XmlTag tag, @NotNull Builder builder) {
+  private static void collect(XmlTag tag, Builder builder) {
     for (XmlTag child : tag.getSubTags()) {
       builder.element(child.getLocalName());
       builder.library(child.getLocalName(), child.getAttributeValue(ProjectXmlVocabulary.NAME_ATTRIBUTE));
@@ -81,24 +79,23 @@ public record LimeProjectShape(boolean projectRoot, boolean extensionRoot, boole
     private boolean openflLib;
     private boolean sources;
 
-    public void root(@NotNull String elementName) {
+    public void root(String elementName) {
       projectRoot = ProjectXmlVocabulary.ROOT_ELEMENT.equalsIgnoreCase(elementName);
       extensionRoot = ProjectXmlVocabulary.EXTENSION_ROOT_ELEMENT.equalsIgnoreCase(elementName);
     }
 
     /** An element below the root. */
-    public void element(@NotNull String elementName) {
+    public void element(String elementName) {
       String name = elementName.toLowerCase(Locale.ROOT);
       haxelib |= ProjectXmlVocabulary.LIBRARY_ELEMENT.equals(name);
       sources |= ProjectXmlVocabulary.SOURCE_ELEMENTS.contains(name);
     }
 
     /** The {@code name} attribute of an element below the root; only a library element's counts. */
-    public void library(@NotNull String elementName, @Nullable String libraryName) {
+    public void library(String elementName, @Nullable String libraryName) {
       openflLib |= ProjectXmlVocabulary.LIBRARY_ELEMENT.equalsIgnoreCase(elementName) && OPENFL_LIBRARY.equalsIgnoreCase(libraryName);
     }
 
-    @NotNull
     public LimeProjectShape build() {
       return new LimeProjectShape(projectRoot, extensionRoot, haxelib, openflLib, sources);
     }

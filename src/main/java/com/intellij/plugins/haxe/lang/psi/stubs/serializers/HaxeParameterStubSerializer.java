@@ -6,14 +6,13 @@ import com.intellij.plugins.haxe.lang.psi.stubs.index.fqn.HaxeFullyQualifiedPara
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeParameterStub;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeModel;
-import com.intellij.psi.stubs.IndexSink;
-import com.intellij.psi.stubs.StubElement;
-import com.intellij.psi.stubs.StubInputStream;
-import com.intellij.psi.stubs.StubOutputStream;
-import com.intellij.psi.stubs.StubSerializer;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.util.io.StringRef;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
+import consulo.language.ast.IElementType;
+import consulo.index.io.StringRef;
 
 import java.io.IOException;
 
@@ -21,24 +20,23 @@ public class HaxeParameterStubSerializer implements StubSerializer<HaxeParameter
 
   private final IElementType myElementType;
 
-  public HaxeParameterStubSerializer(@NotNull IElementType elementType) {
+  public HaxeParameterStubSerializer(IElementType elementType) {
     myElementType = elementType;
   }
 
   @Override
-  public @NotNull String getExternalId() {
+  public String getExternalId() {
     return "haxe.parameter." + myElementType;
   }
 
   @Override
-  public void serialize(@NotNull HaxeParameterStub stub, @NotNull StubOutputStream dataStream) throws IOException {
+  public void serialize(HaxeParameterStub stub, StubOutputStream dataStream) throws IOException {
     dataStream.writeName(stub.getName());
     dataStream.writeVarInt(stub.getFlags());
   }
 
-  @NotNull
   @Override
-  public HaxeParameterStub deserialize(@NotNull StubInputStream dataStream, StubElement parentStub) throws IOException {
+  public HaxeParameterStub deserialize(StubInputStream dataStream, StubElement parentStub) throws IOException {
     StringRef nameRef = dataStream.readName();
     int flags = dataStream.readVarInt();
     String name = nameRef != null ? nameRef.getString() : null;
@@ -46,7 +44,7 @@ public class HaxeParameterStubSerializer implements StubSerializer<HaxeParameter
   }
 
   @Override
-  public void indexStub(@NotNull HaxeParameterStub stub, @NotNull IndexSink sink) {
+  public void indexStub(HaxeParameterStub stub, IndexSink sink) {
     if (HaxeIndexUtil.fileBelongToPlatformSpecificStd(stub)) {
       return;
     }

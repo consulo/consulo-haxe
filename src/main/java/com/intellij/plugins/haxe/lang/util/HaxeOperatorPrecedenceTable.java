@@ -15,9 +15,8 @@
  */
 package com.intellij.plugins.haxe.lang.util;
 
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 
@@ -70,7 +69,7 @@ public class HaxeOperatorPrecedenceTable {
    * @param stackop o2 (on top of the operator stack)
    * @return true if o1 is of lesser precedence; false, if o1 is of higher precedence.
    */
-  public static boolean shuntingYardCompare(@NotNull IElementType inputop, @NotNull IElementType stackop)
+  public static boolean shuntingYardCompare(IElementType inputop, IElementType stackop)
       throws OperatorNotFoundException {
     Descriptor id = operators.get(inputop);
     Descriptor sd = operators.get(stackop);
@@ -83,7 +82,7 @@ public class HaxeOperatorPrecedenceTable {
   }
 
   @Nullable
-  public static Arity getArity(@NotNull IElementType op) {
+  public static Arity getArity(IElementType op) {
     Descriptor id = operators.get(op);
     return null == id ? null : id.arity;
   }

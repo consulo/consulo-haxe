@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.injection;
 
-import com.intellij.codeInspection.InspectionSuppressor;
-import com.intellij.codeInspection.SuppressQuickFix;
+import consulo.language.editor.inspection.InspectionSuppressor;
+import consulo.language.editor.inspection.SuppressQuickFix;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDiagnosticsBatchInspections;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
 
@@ -27,13 +26,13 @@ public class HaxeStaticAnalysisSuppressor implements InspectionSuppressor {
     HaxeCompilerDiagnosticsBatchInspections.REMOVABLE_CODE_SHORT_NAME);
 
   @Override
-  public boolean isSuppressedFor(@NotNull PsiElement element, @NotNull String toolId) {
+  public boolean isSuppressedFor(PsiElement element, String toolId) {
     if (AnnotatorUtil.isInAnalysisExemptCode(element)) return true;
     return !COMPILER_BACKED_TOOLS.contains(toolId) && AnnotatorUtil.isStaticAnalysisSuppressed(element);
   }
 
   @Override
-  public SuppressQuickFix @NotNull [] getSuppressActions(@Nullable PsiElement element, @NotNull String toolId) {
+  public SuppressQuickFix [] getSuppressActions(@Nullable PsiElement element, String toolId) {
     return SuppressQuickFix.EMPTY_ARRAY;
   }
 }

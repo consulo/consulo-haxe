@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import com.intellij.execution.BeforeRunTask;
-import com.intellij.execution.RunManager;
-import com.intellij.execution.RunnerAndConfigurationSettings;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.newvfs.BulkFileListener;
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
+import consulo.execution.BeforeRunTask;
+import consulo.execution.RunManager;
+import consulo.execution.RunnerAndConfigurationSettings;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.project.Project;
+import consulo.virtualFileSystem.event.BulkFileListener;
+import consulo.virtualFileSystem.event.VFileEvent;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildFileMoveTracker.Move;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildFileMoveTracker;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeStoredPaths;
 import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfiguration;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -25,12 +24,12 @@ public final class HaxeRunConfigurationBuildFileTracker implements BulkFileListe
 
   private final Project project;
 
-  public HaxeRunConfigurationBuildFileTracker(@NotNull Project project) {
+  public HaxeRunConfigurationBuildFileTracker(Project project) {
     this.project = project;
   }
 
   @Override
-  public void after(@NotNull List<? extends @NotNull VFileEvent> events) {
+  public void after(List<? extends VFileEvent> events) {
     if (project.isDisposed()) return;
     List<Move> moves = HaxeBuildFileMoveTracker.movesIn(events);
     if (moves.isEmpty()) return;
@@ -41,7 +40,7 @@ public final class HaxeRunConfigurationBuildFileTracker implements BulkFileListe
     }
   }
 
-  private static void follow(@NotNull RunConfiguration configuration, @NotNull Move move) {
+  private static void follow(RunConfiguration configuration, Move move) {
     if (configuration instanceof HaxeActionRunConfiguration action) {
       action.setBuildFilePath(HaxeStoredPaths.moved(action.getBuildFilePath(), move.oldPath(), move.newPath()));
     }

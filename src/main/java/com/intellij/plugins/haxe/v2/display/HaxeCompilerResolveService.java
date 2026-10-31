@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.SimpleModificationTracker;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.component.util.SimpleModificationTracker;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
 import com.intellij.plugins.haxe.display.protocol.server.HaxeServerContext;
@@ -26,17 +26,15 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The compiler-backed last resort of {@code HaxeResolver}. When static
@@ -66,7 +64,7 @@ import org.jetbrains.annotations.TestOnly;
 @CustomLog
 public final class HaxeCompilerResolveService {
 
-  private record BlueprintKey(@NotNull String contextKey, @NotNull String dotPath) {
+  private record BlueprintKey(String contextKey, String dotPath) {
   }
 
   /**
@@ -112,12 +110,11 @@ public final class HaxeCompilerResolveService {
   private final Map<HaxeReference, FallbackAnswer> answers = new ConcurrentHashMap<>();
   private volatile long answersStamp;
 
-  public HaxeCompilerResolveService(@NotNull Project project) {
+  public HaxeCompilerResolveService(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeCompilerResolveService getInstance(@NotNull Project project) {
+  public static HaxeCompilerResolveService getInstance(Project project) {
     return project.getService(HaxeCompilerResolveService.class);
   }
 
@@ -132,7 +129,7 @@ public final class HaxeCompilerResolveService {
    * resolves statically even when the member is generated.
    */
   @Nullable
-  public List<? extends PsiElement> tryResolve(@NotNull HaxeReference reference) {
+  public List<? extends PsiElement> tryResolve(HaxeReference reference) {
     if (!(reference instanceof HaxeReferenceExpression expression)) return null;
     if (!HaxeCompilerSettings.getInstance(project).isCompilerIdeFeaturesEnabled()) return null;
     if (!HaxeBuildToolSettings.getInstance(project).isCompilationServerEnabled()) return null;
@@ -152,7 +149,7 @@ public final class HaxeCompilerResolveService {
   }
 
   /** Answers of an older stamp are dropped wholesale; a stale reference key would otherwise outlive its PSI. */
-  private void remember(@NotNull HaxeReference reference, @NotNull FallbackAnswer answer) {
+  private void remember(HaxeReference reference, FallbackAnswer answer) {
     if (answer.inputsStamp() != answersStamp) {
       answers.clear();
       answersStamp = answer.inputsStamp();
@@ -167,7 +164,7 @@ public final class HaxeCompilerResolveService {
 
   /** The generated member the reference names, from its class's blueprint; null when there is none (yet). */
   @Nullable
-  private List<? extends PsiElement> lookUpGeneratedMember(@NotNull HaxeReferenceExpression expression) {
+  private List<? extends PsiElement> lookUpGeneratedMember(HaxeReferenceExpression expression) {
     String name = expression.getReferenceName();
     if (name == null || name.isEmpty()) return null;
 
@@ -199,7 +196,7 @@ public final class HaxeCompilerResolveService {
 
   /** The class whose blueprint can hold the referenced member. */
   @Nullable
-  private static HaxeClass targetClassOf(@NotNull HaxeReferenceExpression expression) {
+  private static HaxeClass targetClassOf(HaxeReferenceExpression expression) {
     if (expression.getFirstChild() instanceof HaxeReference receiver) {
       HaxeResolveResult receiverResult = receiver.resolveHaxeClass();
       return receiverResult != null ? receiverResult.getHaxeClass() : null;
@@ -213,7 +210,7 @@ public final class HaxeCompilerResolveService {
    * schedules hydration and returns null. Call in a read action.
    */
   @Nullable
-  public TypeBlueprint blueprintForType(@NotNull VirtualFile contextFile, @Nullable String dotPath) {
+  public TypeBlueprint blueprintForType(VirtualFile contextFile, @Nullable String dotPath) {
     if (!HaxeCompilerSettings.getInstance(project).usesCompilerCompletion()) return null;
     if (DumbService.isDumb(project)) return null;
     BlueprintLookup lookup = blueprintLookup(contextFile, dotPath);
@@ -227,7 +224,7 @@ public final class HaxeCompilerResolveService {
    * Call in a read action.
    */
   @Nullable
-  public HaxeClassModel blueprintClass(@NotNull HaxeCompilerDisplayService.DisplayContext context, @NotNull String dotPath) {
+  public HaxeClassModel blueprintClass(HaxeCompilerDisplayService.DisplayContext context, String dotPath) {
     if (!HaxeCompilerSettings.getInstance(project).usesCompilerCompletion()) return null;
     BlueprintKey key = new BlueprintKey(HaxeCompilerDisplayService.contextKey(context), dotPath);
     TypeBlueprint blueprint = blueprints.get(key);
@@ -238,11 +235,11 @@ public final class HaxeCompilerResolveService {
     return renderedClassModel(key, blueprint);
   }
 
-  private record BlueprintLookup(@NotNull BlueprintKey key, @NotNull TypeBlueprint blueprint) {
+  private record BlueprintLookup(BlueprintKey key, TypeBlueprint blueprint) {
   }
 
   @Nullable
-  private BlueprintLookup blueprintLookup(@NotNull VirtualFile contextFile, @Nullable String dotPath) {
+  private BlueprintLookup blueprintLookup(VirtualFile contextFile, @Nullable String dotPath) {
     if (dotPath == null || dotPath.isEmpty() || STD_TYPES_DECLARATIONS.contains(dotPath)) return null;
     if (namesTypeParameter(dotPath)) return null;
     HaxeCompilerDisplayService.DisplayContext context = HaxeCompilerDisplayService.getInstance(project).contextFor(contextFile);
@@ -281,7 +278,7 @@ public final class HaxeCompilerResolveService {
    * lands on a readable declaration.
    */
   @Nullable
-  private PsiElement blueprintMember(@NotNull BlueprintKey key, @NotNull TypeBlueprint blueprint, @NotNull String name) {
+  private PsiElement blueprintMember(BlueprintKey key, TypeBlueprint blueprint, String name) {
     HaxeClassModel renderedClass = renderedClassModel(key, blueprint);
     if (renderedClass == null) return null;
     HaxeBaseMemberModel member = renderedClass.getMember(name, null);
@@ -289,7 +286,7 @@ public final class HaxeCompilerResolveService {
   }
 
   @Nullable
-  private HaxeClassModel renderedClassModel(@NotNull BlueprintKey key, @NotNull TypeBlueprint blueprint) {
+  private HaxeClassModel renderedClassModel(BlueprintKey key, TypeBlueprint blueprint) {
     HaxeFile file = blueprintFiles.computeIfAbsent(key, k -> buildBlueprintFile(k, blueprint));
     HaxeModule module = file.getModule();
     if (module == null) return null;
@@ -297,8 +294,7 @@ public final class HaxeCompilerResolveService {
     return model.getClass(StringUtil.getShortName(key.dotPath()));
   }
 
-  @NotNull
-  private HaxeFile buildBlueprintFile(@NotNull BlueprintKey key, @NotNull TypeBlueprint blueprint) {
+  private HaxeFile buildBlueprintFile(BlueprintKey key, TypeBlueprint blueprint) {
     String typeName = StringUtil.getShortName(key.dotPath());
     String header = """
       /**
@@ -321,7 +317,7 @@ public final class HaxeCompilerResolveService {
     return file;
   }
 
-  private static void appendMember(@NotNull StringBuilder text, @NotNull TypeBlueprint.Member member, boolean isStatic) {
+  private static void appendMember(StringBuilder text, TypeBlueprint.Member member, boolean isStatic) {
     text.append("\tpublic ");
     if (isStatic) text.append("static ");
     JsonTypeRef type = member.type();
@@ -341,8 +337,7 @@ public final class HaxeCompilerResolveService {
    * Synchronous hydration for the gated live-integration tests (production
    * hydration stays background-scheduled and never runs in unit-test mode).
    */
-  @TestOnly
-  public void hydrateNowForTests(@NotNull HaxeCompilerDisplayService.DisplayContext context, @NotNull String dotPath) {
+  public void hydrateNowForTests(HaxeCompilerDisplayService.DisplayContext context, String dotPath) {
     BlueprintKey key = new BlueprintKey(HaxeCompilerDisplayService.contextKey(context), dotPath);
     TypeBlueprint blueprint = hydrate(key, context);
     if (blueprint != null) {
@@ -351,7 +346,7 @@ public final class HaxeCompilerResolveService {
     }
   }
 
-  private void scheduleHydration(@NotNull BlueprintKey key, @NotNull HaxeCompilerDisplayService.DisplayContext context) {
+  private void scheduleHydration(BlueprintKey key, HaxeCompilerDisplayService.DisplayContext context) {
     // fixture tests have no server to hydrate from; never spawn the attempt
     if (ApplicationManager.getApplication().isUnitTestMode()) return;
     Long failed = failedAt.get(key);
@@ -384,7 +379,7 @@ public final class HaxeCompilerResolveService {
   }
 
   @Nullable
-  private TypeBlueprint hydrate(@NotNull BlueprintKey key, @NotNull HaxeCompilerDisplayService.DisplayContext context) {
+  private TypeBlueprint hydrate(BlueprintKey key, HaxeCompilerDisplayService.DisplayContext context) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
     HaxeCompilerDisplayService.Connected connected = displayService.connectFor(context, DisplayMethods.SERVER_TYPE);
     if (connected == null) return null;
@@ -407,7 +402,7 @@ public final class HaxeCompilerResolveService {
    * qualifies a parameter as {@code Owner:T} or {@code Owner#method:T}, and
    * no module declares it, so the server has no blueprint to answer with.
    */
-  static boolean namesTypeParameter(@NotNull String dotPath) {
+  static boolean namesTypeParameter(String dotPath) {
     return dotPath.indexOf(':') >= 0 || dotPath.indexOf('#') >= 0;
   }
 
@@ -417,8 +412,7 @@ public final class HaxeCompilerResolveService {
    * Haxe requires package names to start lowercase and module names
    * uppercase, so an uppercase second-to-last segment names the module.
    */
-  @NotNull
-  static String modulePathOf(@NotNull String dotPath) {
+  static String modulePathOf(String dotPath) {
     String owner = StringUtil.getPackageName(dotPath);
     if (owner.isEmpty()) return dotPath;
     String ownerName = StringUtil.getShortName(owner);
@@ -433,9 +427,9 @@ public final class HaxeCompilerResolveService {
    * server/type itself tells whether the type lives there.
    */
   @Nullable
-  private TypeBlueprint blueprintFromAnyContext(@NotNull HaxeCompilerDisplayService.Connected connected,
-                                                @NotNull String modulePath,
-                                                @NotNull String typeName) throws DisplayRequestException {
+  private TypeBlueprint blueprintFromAnyContext(HaxeCompilerDisplayService.Connected connected,
+                                                String modulePath,
+                                                String typeName) throws DisplayRequestException {
     List<String> candidates = new ArrayList<>();
     for (HaxeServerContext context : connected.client().contexts(connected.args())) {
       try {

@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.model.evaluator.assign;
 
-import com.intellij.openapi.progress.ProgressIndicatorProvider;
-import com.intellij.openapi.util.RecursionGuard;
-import com.intellij.openapi.util.RecursionManager;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.application.util.RecursionGuard;
+import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
@@ -73,7 +72,7 @@ public class HaxeTypeCompatible {
      *  Check is arguments matches parameters but makes sure generics can be inherited from parameter type.
      *  - ignores any constraints on argument type (if type parameter then we try to inherit from parameter type)
      */
-    static public HaxeAssignEvaluation evaluateAssignToFromForNewAndCallExpression(@NotNull ResultHolder to, @NotNull ResultHolder from) {
+    static public HaxeAssignEvaluation evaluateAssignToFromForNewAndCallExpression(ResultHolder to, ResultHolder from) {
         return canAssignToFromEvaluation(to, from, CALL_EXPRESSION_SETTINGS, null);
     }
 
@@ -88,11 +87,11 @@ public class HaxeTypeCompatible {
         return canAssignToFromEvaluation(to, from, settings, null).result;
     }
 
-    static public HaxeAssignEvaluation evaluateAssignToFrom(@NotNull ResultHolder to, @NotNull ResultHolder from) {
+    static public HaxeAssignEvaluation evaluateAssignToFrom(ResultHolder to, ResultHolder from) {
         return canAssignToFromEvaluation(to, from, false, true, true);
     }
 
-    static public HaxeAssignEvaluation evaluateAssignToFrom(@NotNull ResultHolder to, @NotNull ResultHolder from, boolean checkDirectCasts, boolean checkImplicitCasts) {
+    static public HaxeAssignEvaluation evaluateAssignToFrom(ResultHolder to, ResultHolder from, boolean checkDirectCasts, boolean checkImplicitCasts) {
         return canAssignToFromEvaluation(to, from, false, checkDirectCasts, checkImplicitCasts);
     }
 
@@ -124,12 +123,12 @@ public class HaxeTypeCompatible {
      * Evaluates strict assign operations (ex. typeParameters/generics).
      * Used for typeParameters and situations where implicit and implicit direct casts are not allowed
      */
-    private static HaxeAssignEvaluation canAssignToFromStrictEvaluation(HaxeAssignEvaluation context, @NotNull ResultHolder to, @NotNull ResultHolder from) {
+    private static HaxeAssignEvaluation canAssignToFromStrictEvaluation(HaxeAssignEvaluation context, ResultHolder to, ResultHolder from) {
         // Note: There's a hack in abstract canAssign that allow  assign when abstracts underlying type is Dynamic and it got direct "from Dynamic" cast
         return canAssignToFromEvaluation(to, from, DEFAULT_STRICT_SETTINGS, context);
     }
 
-    private static HaxeAssignEvaluation canAssignToFromStrictEvaluation(HaxeAssignEvaluation context, @NotNull ResultHolder to, @NotNull ResultHolder from, boolean ignoreFromConstraints, boolean implicitTypeMustMatchUnderlying) {
+    private static HaxeAssignEvaluation canAssignToFromStrictEvaluation(HaxeAssignEvaluation context, ResultHolder to, ResultHolder from, boolean ignoreFromConstraints, boolean implicitTypeMustMatchUnderlying) {
         // Note: There's a hack in abstract canAssign that allow  assign when abstracts underlying type is Dynamic and it got direct "from Dynamic" cast
         AssignEvaluationSettings settings = new AssignEvaluationSettings(true, true, false, false,  ignoreFromConstraints, implicitTypeMustMatchUnderlying);
         return canAssignToFromEvaluation(to, from, settings, context);
@@ -145,7 +144,7 @@ public class HaxeTypeCompatible {
      * - checking if anonymous structures can be assigned (comparing members)
      * - checking if abstracts can be  direct or implicit casted to and from other types
      */
-    static public HaxeAssignEvaluation canAssignToFromEvaluation(@NotNull ResultHolder to, @NotNull ResultHolder from,
+    static public HaxeAssignEvaluation canAssignToFromEvaluation(ResultHolder to, ResultHolder from,
                                                                  boolean strictBasicCheck,
                                                                  boolean checkDirectCasts,
                                                                  boolean checkImplicitCasts,
@@ -154,7 +153,7 @@ public class HaxeTypeCompatible {
         return canAssignToFromEvaluation(to, from, strictBasicCheck, checkDirectCasts, checkImplicitCasts, contravariance, null);
     }
 
-    static public HaxeAssignEvaluation canAssignToFromEvaluation(@NotNull ResultHolder to, @NotNull ResultHolder from,
+    static public HaxeAssignEvaluation canAssignToFromEvaluation(ResultHolder to, ResultHolder from,
                                                                  boolean strictBasicCheck,
                                                                  boolean checkDirectCasts,
                                                                  boolean checkImplicitCasts) {
@@ -164,7 +163,7 @@ public class HaxeTypeCompatible {
 
     private static final RecursionGuard<Object> canAssignRecursionGuard = RecursionManager.createGuard("canAssignRecursionGuard");
 
-    static public HaxeAssignEvaluation canAssignToFromEvaluation(@NotNull ResultHolder to, @NotNull ResultHolder from,
+    static public HaxeAssignEvaluation canAssignToFromEvaluation(ResultHolder to, ResultHolder from,
                                                                  boolean strictBasicCheck,
                                                                  boolean checkDirectCasts,
                                                                  boolean checkImplicitCasts,
@@ -174,7 +173,7 @@ public class HaxeTypeCompatible {
         AssignEvaluationSettings settings = new AssignEvaluationSettings(strictBasicCheck, checkDirectCasts, checkImplicitCasts, contravariance, false, false);
         return canAssignToFromEvaluation(to,from, settings, parent);
     }
-    static public HaxeAssignEvaluation canAssignToFromEvaluation(@NotNull ResultHolder to, @NotNull ResultHolder from,
+    static public HaxeAssignEvaluation canAssignToFromEvaluation(ResultHolder to, ResultHolder from,
                                                                  AssignEvaluationSettings settings,
                                                                  @Nullable HaxeAssignEvaluation parent
     ) {

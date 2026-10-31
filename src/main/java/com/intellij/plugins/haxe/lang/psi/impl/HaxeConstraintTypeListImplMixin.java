@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeAnonymousTypeModel;
 import com.intellij.plugins.haxe.model.HaxeConstraintTypeListModel;
@@ -9,8 +9,7 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.psi.PsiClass;
 import com.intellij.psi.PsiIdentifier;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -20,11 +19,10 @@ import java.util.Objects;
 // start by cleaning up AbstractHaxePsiClass, move methods and instead use interfaces.
 
 public abstract class HaxeConstraintTypeListImplMixin extends AbstractHaxePsiClass  implements HaxeAnonymousType {
-  public HaxeConstraintTypeListImplMixin(@NotNull ASTNode node) {
+  public HaxeConstraintTypeListImplMixin(ASTNode node) {
     super(node);
   }
 
-  @NotNull
   @Override
   public List<HaxeType> getHaxeExtendsList() {
     // TODO fix
@@ -34,7 +32,6 @@ public abstract class HaxeConstraintTypeListImplMixin extends AbstractHaxePsiCla
   }
 
   @Override
-  @NotNull
   public PsiClass[] getSupers() {
     HaxeAnonymousTypeModel model = (HaxeAnonymousTypeModel) getModel();
     return model.getExtendsTypes().stream()
@@ -61,7 +58,6 @@ public abstract class HaxeConstraintTypeListImplMixin extends AbstractHaxePsiCla
   public PsiIdentifier getNameIdentifier() {
     //TODO fix
     return new HaxeIdentifierImpl(new HaxeDummyASTNode("Tmp Name TODO", HaxeConstraintTypeListImplMixin.this.getProject())) {
-      @NotNull
       @Override
       public Project getProject() {
         return ((HaxeDummyASTNode)getNode()).getProject();
@@ -74,13 +70,11 @@ public abstract class HaxeConstraintTypeListImplMixin extends AbstractHaxePsiCla
     return true;
   }
 
-  @NotNull
   public List<HaxeAnonymousTypeBody> getAnonymousTypeBodyList() {
     return List.of();
   }
 
-  @NotNull
- public List<HaxeType> getTypeList() {
+  public List<HaxeType> getTypeList() {
     return List.of();
   }
 

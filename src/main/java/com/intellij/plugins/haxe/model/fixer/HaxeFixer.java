@@ -18,16 +18,14 @@
  */
 package com.intellij.plugins.haxe.model.fixer;
 
-import com.intellij.codeInsight.intention.IntentionAction;
+import consulo.language.editor.intention.IntentionAction;
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.codeInspection.LocalQuickFix;
-import com.intellij.codeInspection.ProblemDescriptor;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.Nls;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.IncorrectOperationException;
 
 /**
  * Both an intention (annotator path) and a local quick fix (inspection path):
@@ -41,7 +39,7 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
 
   private static class CallbackFixer extends HaxeFixer {
     final private IntentionCallback callback;
-    CallbackFixer(@NotNull String text, @NotNull IntentionCallback cb) {
+    CallbackFixer(String text, IntentionCallback cb) {
       super(text);
       this.callback = cb;
     }
@@ -57,31 +55,27 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
     this.text = text;
   }
 
-  public static HaxeFixer create(@NotNull String text, @NotNull IntentionCallback cb) {
+  public static HaxeFixer create(String text, IntentionCallback cb) {
     return new CallbackFixer(text, cb);
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getText() {
     return this.text;
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getFamilyName() {
     return "semantic";
   }
 
   @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
     return true;
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
     run();
   }
 
@@ -90,15 +84,13 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
     return true;
   }
 
-  @Nls
-  @NotNull
   @Override
   public String getName() {
     return getText();
   }
 
   @Override
-  public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
     run();
   }
 
@@ -108,7 +100,7 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
    * override the IntentionAction-side generatePreview.
    */
   @Override
-  public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull ProblemDescriptor previewDescriptor) {
+  public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
     return IntentionPreviewInfo.EMPTY;
   }
 

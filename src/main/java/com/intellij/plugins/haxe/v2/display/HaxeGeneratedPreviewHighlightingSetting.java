@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.daemon.impl.analysis.DefaultHighlightingSettingProvider;
-import com.intellij.codeInsight.daemon.impl.analysis.FileHighlightingSetting;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.editor.DefaultHighlightingSettingProvider;
+import consulo.language.editor.FileHighlightingSetting;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Runs generated-code previews at the "Syntax" highlighting level. Annotators
@@ -18,7 +17,7 @@ public class HaxeGeneratedPreviewHighlightingSetting extends DefaultHighlighting
 
   @Override
   @Nullable
-  public FileHighlightingSetting getDefaultSetting(@NotNull Project project, @NotNull VirtualFile file) {
+  public FileHighlightingSetting getDefaultSetting(Project project, VirtualFile file) {
     return HaxeGeneratedCodePreview.isPreview(file) ? FileHighlightingSetting.SKIP_INSPECTION : null;
   }
 }

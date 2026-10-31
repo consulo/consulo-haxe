@@ -1,14 +1,14 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ReadAction;
+import consulo.disposer.Disposable;
+import consulo.application.ApplicationManager;
+import consulo.application.ReadAction;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.document.Document;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
 import com.intellij.plugins.haxe.display.protocol.HoverInfo;
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
@@ -19,15 +19,14 @@ import com.intellij.plugins.haxe.ide.hint.types.HaxeTypeHintAnchors;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.Connected;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.DisplayContext;
-import com.intellij.psi.PsiDocumentManager;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.concurrency.AppExecutorUtil;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.application.util.concurrent.AppExecutorUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -99,17 +98,17 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   /** Where to hover for a declaration (offset and line of its name) and the range a valid answer must report. */
-  record Target(@NotNull PsiElement element, int offset, int line, @NotNull Range expectedRange) {
+  record Target(PsiElement element, int offset, int line, Range expectedRange) {
   }
 
   /** One file's declarations to ask about, with everything the requests need from the read lock. */
-  record Batch(@NotNull VirtualFile file,
-               @NotNull Document document,
-               @NotNull DisplayContext context,
+  record Batch(VirtualFile file,
+               Document document,
+               DisplayContext context,
                @Nullable String contents,
                long documentStamp,
                boolean shiftsByLine,
-               @NotNull List<Target> targets) {
+               List<Target> targets) {
 
     /** Whether the file was edited since the batch was collected; a volatile read, so it needs no lock. */
     boolean isStale() {
@@ -141,11 +140,11 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   private final AtomicLong hoverMillis = new AtomicLong();
   private final AtomicLong maxHoverMillis = new AtomicLong();
 
-  public HaxeCompilerHoverTypes(@NotNull Project project) {
+  public HaxeCompilerHoverTypes(Project project) {
     this.project = project;
   }
 
-  public static HaxeCompilerHoverTypes getInstance(@NotNull Project project) {
+  public static HaxeCompilerHoverTypes getInstance(Project project) {
     return project.getService(HaxeCompilerHoverTypes.class);
   }
 
@@ -155,13 +154,13 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   /** Whether the hover answers for the declaration: a covered kind with a real name and without a type tag; a constructor has no type to show. */
-  public static boolean covers(@NotNull PsiElement declaration) {
+  public static boolean covers(PsiElement declaration) {
     HaxeComponentName name = HaxeTypeHintAnchors.componentNameOf(declaration);
     return name != null && !isWildcard(name) && !hasTypeTag(declaration) && !isConstructor(declaration);
   }
 
   /** Whether the declaration sits in a function body rather than on the class. */
-  public static boolean isLocal(@NotNull PsiElement declaration) {
+  public static boolean isLocal(PsiElement declaration) {
     return switch (declaration) {
       case HaxeFieldDeclaration _ -> false;
       case HaxeMethodDeclaration _ -> false;
@@ -177,7 +176,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
    * for a batch of the scope. Read action; never waits.
    */
   @Nullable
-  public JsonTypeRef wireTypeOf(@NotNull PsiElement declaration, @NotNull Scope scope) {
+  public JsonTypeRef wireTypeOf(PsiElement declaration, Scope scope) {
     lookups.incrementAndGet();
     Answer answer = answers.get(declaration);
     PsiFile file = declaration.getContainingFile();
@@ -193,7 +192,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   // --- batches: queued by a lookup, collected under a read action, run off it ---
 
   /** Queues one batch for the file unless one is queued already; the batch asks about every declaration of the scope without a current answer. */
-  private void queueBatch(@NotNull PsiFile psiFile, @NotNull Scope scope) {
+  private void queueBatch(PsiFile psiFile, Scope scope) {
     // fixture tests have no server to ask; never spawn the attempt
     if (ApplicationManager.getApplication().isUnitTestMode()) return;
     VirtualFile file = HaxeCompilerDisplayService.physicalFileOf(psiFile);
@@ -201,7 +200,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
     executor.execute(() -> runBatch(file, scope));
   }
 
-  private void runBatch(@NotNull VirtualFile file, @NotNull Scope scope) {
+  private void runBatch(VirtualFile file, Scope scope) {
     int stored;
     try {
       stored = project.isDisposed() ? 0 : collectAndPrefetch(file, scope);
@@ -213,7 +212,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
     }
   }
 
-  private int collectAndPrefetch(@NotNull VirtualFile file, @NotNull Scope scope) {
+  private int collectAndPrefetch(VirtualFile file, Scope scope) {
     Batch batch = ReadAction.nonBlocking(() -> pendingBatch(file, scope))
       .withDocumentsCommitted(project)
       .executeSynchronously();
@@ -226,7 +225,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
    * serve the file. Read action.
    */
   @Nullable
-  Batch pendingBatch(@NotNull VirtualFile file, @NotNull Scope scope) {
+  Batch pendingBatch(VirtualFile file, Scope scope) {
     if (DumbService.isDumb(project)) return null;
     if (!HaxeCompilerFeatureAvailability.isAvailable(project, file)) return null;
     PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
@@ -250,14 +249,13 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   /** The stamp of the file's current text: its document's, or the file's own while no document exists. */
-  private long textStampOf(@NotNull PsiFile file) {
+  private long textStampOf(PsiFile file) {
     Document document = PsiDocumentManager.getInstance(project).getCachedDocument(file);
     return document != null ? document.getModificationStamp() : file.getModificationStamp();
   }
 
   /** Every covered declaration of the scope that has a name, in document order. Read action. */
-  @NotNull
-  static List<Target> targetsOf(@NotNull PsiFile file, @NotNull Document document, @NotNull Scope scope) {
+  static List<Target> targetsOf(PsiFile file, Document document, Scope scope) {
     Collection<PsiElement> declarations = PsiTreeUtil.findChildrenOfAnyType(
       file, HaxeParameter.class, HaxeLocalVarDeclaration.class, HaxeSwitchCaseCapture.class, HaxeFieldDeclaration.class,
       HaxeEnumExtractedValueReference.class, HaxeMethodDeclaration.class, HaxeLocalFunctionDeclaration.class,
@@ -277,7 +275,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
    * ({@link #hoverEach}); the number of answers stored. Background thread, no
    * read lock.
    */
-  int prefetch(@NotNull Batch batch) {
+  int prefetch(Batch batch) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
     Connected connected = displayService.connectFor(batch.context(), DisplayMethods.HOVER);
     if (connected == null) return 0;
@@ -306,7 +304,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
    * file (the stored answers stay, the next lookup queues the rest) and at a
    * transport failure (the next lookup retries).
    */
-  int hoverEach(@NotNull Batch batch, @NotNull TargetHover hover) {
+  int hoverEach(Batch batch, TargetHover hover) {
     int stored = 0;
     int answered = 0;
     int failed = 0;
@@ -336,7 +334,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   @Nullable
-  private HoverInfo hoverAt(@NotNull Connected connected, @NotNull Batch batch, @NotNull Target target) throws DisplayRequestException {
+  private HoverInfo hoverAt(Connected connected, Batch batch, Target target) throws DisplayRequestException {
     int offset = HaxeServerOffsets.serverOffset(target.offset(), target.line(), batch.shiftsByLine());
     return timed(() -> connected.client().hover(connected.args(), batch.file().getPath(), offset, batch.contents()));
   }
@@ -345,7 +343,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   @FunctionalInterface
   interface TargetHover {
     @Nullable
-    HoverInfo at(@NotNull Target target) throws DisplayRequestException;
+    HoverInfo at(Target target) throws DisplayRequestException;
   }
 
   @FunctionalInterface
@@ -354,7 +352,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   @Nullable
-  private HoverInfo timed(@NotNull Hover hover) throws DisplayRequestException {
+  private HoverInfo timed(Hover hover) throws DisplayRequestException {
     long started = System.currentTimeMillis();
     try {
       return hover.send();
@@ -368,7 +366,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
 
   /** The hovered type when the answer is about the target's name; null (counted) when it is about something else or nothing. */
   @Nullable
-  private JsonTypeRef acceptedType(@NotNull Target target, @Nullable HoverInfo hover) {
+  private JsonTypeRef acceptedType(Target target, @Nullable HoverInfo hover) {
     if (hover == null) return null;
     if (!target.expectedRange().equals(hover.range())) {
       rejectedRanges.incrementAndGet();
@@ -378,12 +376,12 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   /** Whether batches on the file wait for a change: its requests failed on this text and build context. */
-  boolean isSuspended(@NotNull VirtualFile file, long documentStamp) {
+  boolean isSuspended(VirtualFile file, long documentStamp) {
     FailureMark mark = failedFiles.get(file);
     return mark != null && mark.documentStamp() == documentStamp && mark.inputsStamp() == contextInputsStamp();
   }
 
-  private void markFailed(@NotNull VirtualFile file, long documentStamp, @NotNull String reason) {
+  private void markFailed(VirtualFile file, long documentStamp, String reason) {
     FailureMark previous = failedFiles.put(file, new FailureMark(documentStamp, contextInputsStamp()));
     if (previous == null || previous.documentStamp() != documentStamp) {
       log.info("compiler hover types suspended for " + file.getPath() + " until it or its build context changes: " + reason);
@@ -398,7 +396,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
 
   /** The declaration is hovered at its name, and the answer must be about that name. */
   @Nullable
-  private static Target targetOf(@NotNull PsiElement element, @NotNull Document document) {
+  private static Target targetOf(PsiElement element, Document document) {
     HaxeComponentName name = HaxeTypeHintAnchors.componentNameOf(element);
     if (name == null) return null;
     TextRange nameRange = name.getTextRange();
@@ -408,13 +406,12 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   /** The wire position of an offset: 0-based line and character, as hover answers report ranges. */
-  @NotNull
-  private static Position positionOf(@NotNull Document document, int offset) {
+  private static Position positionOf(Document document, int offset) {
     int line = document.getLineNumber(offset);
     return new Position(line, offset - document.getLineStartOffset(line));
   }
 
-  private static boolean hasTypeTag(@NotNull PsiElement declaration) {
+  private static boolean hasTypeTag(PsiElement declaration) {
     return switch (declaration) {
       case HaxeParameter parameter -> parameter.getTypeTag() != null;
       case HaxeLocalVarDeclaration local -> local.getTypeTag() != null;
@@ -426,17 +423,17 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   }
 
   // a wildcard names nothing to type, and the compiler fails a hover on one in a constructor pattern (EBinop(_))
-  private static boolean isWildcard(@NotNull HaxeComponentName name) {
+  private static boolean isWildcard(HaxeComponentName name) {
     return name.getIdentifier() instanceof HaxeUnnameIdentifier;
   }
 
-  private static boolean isConstructor(@NotNull PsiElement declaration) {
+  private static boolean isConstructor(PsiElement declaration) {
     return declaration instanceof HaxeMethodDeclaration method && "new".equals(method.getName());
   }
 
   /** The function declaring the parameter: a method, a local function or a function literal. */
   @Nullable
-  private static PsiElement functionOf(@NotNull HaxeParameter parameter) {
+  private static PsiElement functionOf(HaxeParameter parameter) {
     return PsiTreeUtil.getParentOfType(parameter, HaxeMethodDeclaration.class, HaxeLocalFunctionDeclaration.class, HaxeFunctionLiteral.class);
   }
 
@@ -445,7 +442,6 @@ public final class HaxeCompilerHoverTypes implements Disposable {
     failedFiles.clear();
   }
 
-  @NotNull
   public String statsSummary() {
     long count = hovers.get();
     long averageMillis = count == 0 ? 0 : hoverMillis.get() / count;

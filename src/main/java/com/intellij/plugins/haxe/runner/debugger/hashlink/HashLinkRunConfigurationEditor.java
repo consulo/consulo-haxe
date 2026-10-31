@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.application.options.ModulesComboBox;
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.module.ui.awt.ModulesComboBox;
+import consulo.fileChooser.FileChooserDescriptorFactory;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.ui.ex.awt.TextFieldWithBrowseButton;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
-import com.intellij.ui.components.JBCheckBox;
+import consulo.ui.ex.awt.JBCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Settings UI for a HashLink run configuration: module, compiled HashLink
@@ -50,7 +49,7 @@ public class HashLinkRunConfigurationEditor extends SettingsEditor<HashLinkRunCo
   }
 
   @Override
-  protected void resetEditorFrom(@NotNull HashLinkRunConfiguration configuration) {
+  protected void resetEditorFrom(HashLinkRunConfiguration configuration) {
     moduleCombo.fillModules(project);
     moduleCombo.setSelectedModule(configuration.getConfigurationModule().getModule());
     hlFileField.setText(FileUtil.toSystemDependentName(configuration.getHlFilePath()));
@@ -61,7 +60,7 @@ public class HashLinkRunConfigurationEditor extends SettingsEditor<HashLinkRunCo
   }
 
   @Override
-  protected void applyEditorTo(@NotNull HashLinkRunConfiguration configuration) {
+  protected void applyEditorTo(HashLinkRunConfiguration configuration) {
     configuration.setModule(moduleCombo.getSelectedModule());
     configuration.setHlFilePath(FileUtil.toSystemIndependentName(hlFileField.getText().trim()));
     configuration.setWorkingDirectory(FileUtil.toSystemIndependentName(workingDirectoryField.getText().trim()));
@@ -70,7 +69,7 @@ public class HashLinkRunConfigurationEditor extends SettingsEditor<HashLinkRunCo
   }
 
   @Override
-  protected @NotNull JComponent createEditor() {
+  protected JComponent createEditor() {
     return panel;
   }
 }

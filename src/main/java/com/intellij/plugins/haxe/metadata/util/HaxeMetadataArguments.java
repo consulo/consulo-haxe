@@ -7,10 +7,9 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,8 +28,7 @@ public final class HaxeMetadataArguments {
   }
 
   /** The declarations the metadata's arguments may name; empty for metadata without a fixed value domain. */
-  @NotNull
-  public static List<HaxeNamedComponent> candidates(@NotNull HaxeMetadataCompileTimeMeta meta, @NotNull PsiElement context) {
+  public static List<HaxeNamedComponent> candidates(HaxeMetadataCompileTimeMeta meta, PsiElement context) {
     if (meta.isType(HaxeMeta.NULL_SAFETY)) {
       HaxeClass modes = HaxeResolveUtil.findClassByQName(NULL_SAFETY_MODE_QNAME, context);
       return modes == null ? List.of() : membersOf(modes.getModel());
@@ -46,14 +44,13 @@ public final class HaxeMetadataArguments {
 
   /** The candidate declared under {@code name}, or null. */
   @Nullable
-  public static HaxeNamedComponent candidateNamed(@NotNull HaxeMetadataCompileTimeMeta meta, @NotNull PsiElement context, @NotNull String name) {
+  public static HaxeNamedComponent candidateNamed(HaxeMetadataCompileTimeMeta meta, PsiElement context, String name) {
     for (HaxeNamedComponent candidate : candidates(meta, context)) {
       if (name.equals(candidate.getName())) return candidate;
     }
     return null;
   }
 
-  @NotNull
   private static List<HaxeNamedComponent> membersOf(@Nullable HaxeClassModel model) {
     if (model == null) return List.of();
     List<HaxeNamedComponent> members = new ArrayList<>();
@@ -64,7 +61,6 @@ public final class HaxeMetadataArguments {
   }
 
   /** A {@code @:multiType(T)} argument names a type parameter of the abstract the metadata annotates. */
-  @NotNull
   private static List<HaxeNamedComponent> typeParametersOf(@Nullable HaxeAbstractTypeDeclaration declaration) {
     HaxeGenericParam param = declaration == null ? null : declaration.getGenericParam();
     return param == null ? List.of() : List.copyOf(param.getGenericListPartList());
@@ -76,7 +72,7 @@ public final class HaxeMetadataArguments {
    * sibling itself.
    */
   @Nullable
-  private static HaxeAbstractTypeDeclaration annotatedAbstract(@NotNull HaxeMetadataCompileTimeMeta meta) {
+  private static HaxeAbstractTypeDeclaration annotatedAbstract(HaxeMetadataCompileTimeMeta meta) {
     PsiElement metaParent = meta.getParent();
     HaxeModule module = PsiTreeUtil.getNextSiblingOfType(metaParent, HaxeModule.class);
     if (module != null) {

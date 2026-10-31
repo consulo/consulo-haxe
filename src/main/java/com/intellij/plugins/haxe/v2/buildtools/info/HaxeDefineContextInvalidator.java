@@ -1,26 +1,24 @@
 package com.intellij.plugins.haxe.v2.buildtools.info;
 
-import com.intellij.openapi.Disposable;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ModalityState;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.fileEditor.FileEditorManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.roots.impl.PushedFilePropertiesUpdater;
-import com.intellij.openapi.startup.StartupManager;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.disposer.Disposable;
+import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.application.ReadAction;
+import consulo.fileEditor.FileEditorManager;
+import consulo.project.Project;
+import consulo.module.content.PushedFilePropertiesUpdater;
+import consulo.project.startup.StartupManager;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContext;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContexts;
-import com.intellij.util.FileContentUtilCore;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import com.intellij.util.indexing.FileBasedIndex;
+import consulo.virtualFileSystem.internal.FileContentUtilCore;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import consulo.language.psi.stub.FileBasedIndex;
 import java.util.concurrent.TimeUnit;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,14 +40,13 @@ import java.util.function.Consumer;
 final class HaxeDefineContextInvalidator {
 
   /** Told the files of every invalidation; tests set it, since a reloaded tree alone does not prove one happened. */
-  @TestOnly
   static volatile @Nullable Consumer<List<VirtualFile>> invalidationObserver;
 
   private HaxeDefineContextInvalidator() {
   }
 
   /** Every conditional file. Pooled thread. */
-  static void invalidateConditionalFiles(@NotNull Project project) {
+  static void invalidateConditionalFiles(Project project) {
     List<VirtualFile> conditionalFiles = collectConditionalFiles(project);
     invalidateFiles(project, conditionalFiles);
     if (log.isDebugEnabled()) {
@@ -58,7 +55,7 @@ final class HaxeDefineContextInvalidator {
   }
 
   /** The conditional files lexed under one of the build files; the others keep their trees. Pooled thread. */
-  static void invalidateConditionalFilesOf(@NotNull Project project, @NotNull Set<String> buildFilePaths) {
+  static void invalidateConditionalFilesOf(Project project, Set<String> buildFilePaths) {
     List<VirtualFile> conditionalFiles = collectConditionalFiles(project);
     List<VirtualFile> files = ReadAction.nonBlocking(() -> inContextOf(project, conditionalFiles, buildFilePaths))
       .expireWith(HaxeDefineContextService.getInstance(project))
@@ -70,21 +67,20 @@ final class HaxeDefineContextInvalidator {
   }
 
   /** The files whose resolve context is one of the build files. Call in a read action. */
-  @NotNull
-  static List<VirtualFile> inContextOf(@NotNull Project project, @NotNull List<VirtualFile> files, @NotNull Set<String> buildFilePaths) {
+  static List<VirtualFile> inContextOf(Project project, List<VirtualFile> files, Set<String> buildFilePaths) {
     HaxeResolveContexts contexts = HaxeResolveContexts.getInstance(project);
     return files.stream()
       .filter(file -> isInContextOf(contexts, file, buildFilePaths))
       .toList();
   }
 
-  private static boolean isInContextOf(@NotNull HaxeResolveContexts contexts, @NotNull VirtualFile file, @NotNull Set<String> buildFilePaths) {
+  private static boolean isInContextOf(HaxeResolveContexts contexts, VirtualFile file, Set<String> buildFilePaths) {
     HaxeResolveContext context = contexts.contextFor(file);
     return context != null && buildFilePaths.contains(context.path());
   }
 
   /** One file's context changed (pin, unpin, navigation): that file alone is re-indexed and, when open, reparsed. Any thread. */
-  static void invalidateFile(@NotNull Project project, @NotNull VirtualFile file) {
+  static void invalidateFile(Project project, VirtualFile file) {
     AppExecutorUtil.getAppExecutorService().execute(() -> invalidateFiles(project, List.of(file)));
   }
 
@@ -97,7 +93,7 @@ final class HaxeDefineContextInvalidator {
    * where the invalidation is not write-safe, so the request retries every
    * second until startup has passed.
    */
-  private static void invalidateFiles(@NotNull Project project, @NotNull List<VirtualFile> files) {
+  private static void invalidateFiles(Project project, List<VirtualFile> files) {
     if (project.isDisposed()) return;
     if (!StartupManager.getInstance(project).postStartupActivityPassed()) {
       AppExecutorUtil.getAppScheduledExecutorService().schedule(() -> invalidateFiles(project, files), 1, TimeUnit.SECONDS);
@@ -117,8 +113,7 @@ final class HaxeDefineContextInvalidator {
   }
 
   /** Walks the indexable files without a lock — this is where an uncached stubable flag reads its file. */
-  @NotNull
-  private static List<VirtualFile> collectConditionalFiles(@NotNull Project project) {
+  private static List<VirtualFile> collectConditionalFiles(Project project) {
     List<VirtualFile> conditionalFiles = new ArrayList<>();
     FileBasedIndex.getInstance().iterateIndexableFiles(file -> {
       if (isHaxeFile(file) && !HaxeStubableFileService.isStubable(file)) conditionalFiles.add(file);
@@ -133,14 +128,14 @@ final class HaxeDefineContextInvalidator {
    * Runnable one is deprecated).
    */
   @Nullable
-  private static Void invalidate(@NotNull PushedFilePropertiesUpdater updater, @NotNull VirtualFile file) {
+  private static Void invalidate(PushedFilePropertiesUpdater updater, VirtualFile file) {
     if (file.isValid()) {
       updater.filePropertiesChanged(file, HaxeDefineContextInvalidator::isHaxeFile);
     }
     return null;
   }
 
-  private static void reparseOpenEditors(@NotNull Project project, @NotNull List<VirtualFile> conditionalFiles) {
+  private static void reparseOpenEditors(Project project, List<VirtualFile> conditionalFiles) {
     Set<VirtualFile> conditional = new HashSet<>(conditionalFiles);
     VirtualFile[] openFiles = FileEditorManager.getInstance(project).getOpenFiles();
     List<VirtualFile> openConditionalFiles = Arrays.stream(openFiles).filter(conditional::contains).toList();
@@ -149,7 +144,7 @@ final class HaxeDefineContextInvalidator {
     }
   }
 
-  private static boolean isHaxeFile(@NotNull VirtualFile file) {
+  private static boolean isHaxeFile(VirtualFile file) {
     return file.getFileType() == HaxeFileType.INSTANCE;
   }
 }

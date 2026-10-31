@@ -18,9 +18,9 @@
  */
 package com.intellij.plugins.haxe.ide.info;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeFunctionDescription {
   private static final TextRange ZERO_TEXT_RANGE = new TextRange(0, 0);

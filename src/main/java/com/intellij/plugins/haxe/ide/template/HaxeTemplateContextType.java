@@ -17,11 +17,10 @@
  */
 package com.intellij.plugins.haxe.ide.template;
 
-import com.intellij.codeInsight.template.TemplateActionContext;
-import com.intellij.codeInsight.template.TemplateContextType;
+import consulo.language.editor.template.context.TemplateActionContext;
+import consulo.language.editor.template.context.TemplateContextType;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * @author: Fedor.Korotkov
@@ -32,7 +31,7 @@ public class HaxeTemplateContextType extends TemplateContextType {
   }
 
   @Override
-  public boolean isInContext(@NotNull TemplateActionContext templateActionContext) {
+  public boolean isInContext(TemplateActionContext templateActionContext) {
     return templateActionContext.getFile().getLanguage() instanceof HaxeLanguage;
   }
 }

@@ -1,28 +1,27 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.configurations.RuntimeConfigurationWarning;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.RuntimeConfigurationWarning;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.project.Project;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HxcppExecutables;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
-import com.intellij.util.execution.ParametersListUtil;
+import consulo.process.cmd.ParametersListUtil;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import lombok.Getter;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Base for DAP-debugger configurations that run a compiled native executable:
@@ -85,7 +84,7 @@ public abstract class DapExecutableRunConfigurationBase extends DapRunConfigurat
   // Resolution stays inside the supplier: getState runs before before-launch
   // tasks, so an executable a build step produces may not exist yet.
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) throws ExecutionException {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
     return new DapCommandLineRunningState(env, this::createCommandLine);
   }
@@ -119,7 +118,6 @@ public abstract class DapExecutableRunConfigurationBase extends DapRunConfigurat
   }
 
   /** The executable as a missing-file message names it: the resolved path when there is one. */
-  @NotNull
   private String missingExecutableText(@Nullable Path executable) {
     if (executable != null) return executable.toString();
     return executablePath.isBlank() ? "<not set>" : executablePath;
@@ -150,7 +148,7 @@ public abstract class DapExecutableRunConfigurationBase extends DapRunConfigurat
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     readModule(element);
     executablePath = orEmpty(JDOMExternalizerUtil.readField(element, EXECUTABLE));
@@ -159,7 +157,7 @@ public abstract class DapExecutableRunConfigurationBase extends DapRunConfigurat
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element); // also serializes the module
     JDOMExternalizerUtil.writeField(element, EXECUTABLE, executablePath);
     JDOMExternalizerUtil.writeField(element, WORKING_DIRECTORY, workingDirectory);

@@ -1,15 +1,13 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
+import consulo.component.persist.PersistentStateComponent;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.components.StoragePathMacros;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.VirtualFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.component.persist.StoragePathMacros;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -30,28 +28,26 @@ public final class HaxeTargetSelectionStore implements PersistentStateComponent<
   private final @Nullable Project project;
   private State state = new State();
 
-  public HaxeTargetSelectionStore(@NotNull Project project) {
+  public HaxeTargetSelectionStore(Project project) {
     this.project = project;
   }
 
   /** State tests exercise load/get/set without a project; no events fire then. */
-  @TestOnly
   public HaxeTargetSelectionStore() {
     this.project = null;
   }
 
-  @NotNull
-  public static HaxeTargetSelectionStore getInstance(@NotNull Project project) {
+  public static HaxeTargetSelectionStore getInstance(Project project) {
     return project.getService(HaxeTargetSelectionStore.class);
   }
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     if (state.targetsByFile == null) {
       state.targetsByFile = new TreeMap<>();
     }
@@ -60,16 +56,16 @@ public final class HaxeTargetSelectionStore implements PersistentStateComponent<
   }
 
   /** A build file keeps its selected target when it, or a folder above it, is moved or renamed; whether anything changed. */
-  public boolean moveFile(@NotNull String oldPath, @NotNull String newPath) {
+  public boolean moveFile(String oldPath, String newPath) {
     return HaxeStoredPaths.moveKeys(state.targetsByFile, oldPath, newPath);
   }
 
   @Nullable
-  public String getSelectedTargetId(@NotNull VirtualFile buildFile) {
+  public String getSelectedTargetId(VirtualFile buildFile) {
     return state.targetsByFile.get(buildFile.getPath());
   }
 
-  public void setSelectedTargetId(@NotNull VirtualFile buildFile, @NotNull String targetId) {
+  public void setSelectedTargetId(VirtualFile buildFile, String targetId) {
     state.targetsByFile.put(buildFile.getPath(), targetId);
     HaxeBuildSettingsListener.publisher(project).targetSelected(buildFile.getPath());
   }

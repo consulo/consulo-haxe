@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.intellij.codeInsight.completion.*;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
-import com.intellij.psi.PsiFile;
-import com.intellij.util.ProcessingContext;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiFile;
+import consulo.language.util.ProcessingContext;
 
 import java.util.Map;
 import java.util.Set;
@@ -20,9 +19,9 @@ public class HaxePrecompilerContributor extends CompletionContributor {
            psiElement().withElementType(PPEXPRESSION),
            new CompletionProvider<>() {
              @Override
-             protected void addCompletions(@NotNull CompletionParameters parameters,
-                                           @NotNull ProcessingContext context,
-                                           @NotNull CompletionResultSet result) {
+             protected void addCompletions(CompletionParameters parameters,
+                                           ProcessingContext context,
+                                           CompletionResultSet result) {
                addDefinitions(result, parameters.getOriginalFile());
              }
            });

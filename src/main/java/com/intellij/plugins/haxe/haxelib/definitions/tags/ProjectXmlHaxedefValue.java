@@ -2,15 +2,14 @@ package com.intellij.plugins.haxe.haxelib.definitions.tags;
 
 import lombok.EqualsAndHashCode;
 import lombok.Value;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 @Value
 @EqualsAndHashCode(callSuper = true)
 public class ProjectXmlHaxedefValue extends ProjectXmlConditionalValue {
   String name;
 
-  public ProjectXmlHaxedefValue(@NotNull String name, @Nullable String ifCondition, @Nullable String unlessCondition) {
+  public ProjectXmlHaxedefValue(String name, @Nullable String ifCondition, @Nullable String unlessCondition) {
     super(ifCondition, unlessCondition);
     this.name = name;
   }

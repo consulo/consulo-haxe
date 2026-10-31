@@ -5,9 +5,8 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +28,7 @@ final class HaxeCompilerTypeConverter {
   }
 
   @Nullable
-  static ResultHolder toResultHolder(@Nullable JsonTypeRef type, @NotNull PsiElement context) {
+  static ResultHolder toResultHolder(@Nullable JsonTypeRef type, PsiElement context) {
     if (type == null) return null;
     if (type.isNamedType()) return classType(type, context);
     if (type.isFunction()) return functionType(type, context);
@@ -38,7 +37,7 @@ final class HaxeCompilerTypeConverter {
   }
 
   @Nullable
-  private static ResultHolder classType(@NotNull JsonTypeRef type, @NotNull PsiElement context) {
+  private static ResultHolder classType(JsonTypeRef type, PsiElement context) {
     HaxeClass haxeClass = findClass(type, context);
     if (haxeClass == null) return null;
     List<ResultHolder> specifics = new ArrayList<>();
@@ -53,7 +52,7 @@ final class HaxeCompilerTypeConverter {
 
   /** The declaration of a named compiler type, through the class indexes: by its qualified name, else by its dot path. */
   @Nullable
-  static HaxeClass findClass(@NotNull JsonTypeRef type, @NotNull PsiElement context) {
+  static HaxeClass findClass(JsonTypeRef type, PsiElement context) {
     String qualifiedName = type.qualifiedName();
     HaxeClass byQualifiedName = HaxeResolveUtil.findClassByQName(qualifiedName, context);
     if (byQualifiedName != null) return byQualifiedName;
@@ -61,7 +60,7 @@ final class HaxeCompilerTypeConverter {
   }
 
   @Nullable
-  private static ResultHolder functionType(@NotNull JsonTypeRef type, @NotNull PsiElement context) {
+  private static ResultHolder functionType(JsonTypeRef type, PsiElement context) {
     List<HaxeArgument> arguments = new ArrayList<>();
     int index = 0;
     for (JsonTypeRef.Argument argument : type.functionArguments()) {

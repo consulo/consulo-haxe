@@ -1,27 +1,26 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.document.FileDocumentManager;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.Diagnostic;
 import com.intellij.plugins.haxe.display.protocol.FileDiagnostics;
 import com.intellij.plugins.haxe.display.protocol.Position;
 import com.intellij.plugins.haxe.display.protocol.Range;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiFile;
 import lombok.CustomLog;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The part the compiler-diagnostics annotators share: deciding whether a
@@ -42,9 +41,9 @@ import org.jetbrains.annotations.Nullable;
 final class HaxeDiagnosticsFetcher {
 
   /** The inputs of one fetch, collected under the read lock; the fetch itself runs without the lock. */
-  record Request(@NotNull HaxeCompilerDisplayService.DisplayContext context,
-                 @NotNull HaxeCompilerDisplayService service,
-                 @NotNull String filePath,
+  record Request(HaxeCompilerDisplayService.DisplayContext context,
+                 HaxeCompilerDisplayService service,
+                 String filePath,
                  @Nullable String contents,
                  long documentStamp) {
   }
@@ -63,8 +62,7 @@ final class HaxeDiagnosticsFetcher {
   static final class Cache {
     private final Map<String, CacheEntry> entries = new ConcurrentHashMap<>();
 
-    @NotNull
-    static Cache getInstance(@NotNull Project project) {
+    static Cache getInstance(Project project) {
       return project.getService(Cache.class);
     }
   }
@@ -79,13 +77,13 @@ final class HaxeDiagnosticsFetcher {
 
   /** The request for this file, or null when compiler diagnostics cannot run for it. The caller checks the feature toggles. */
   @Nullable
-  static Request collect(@NotNull PsiFile file, @NotNull Editor editor) {
+  static Request collect(PsiFile file, Editor editor) {
     return collect(file, editor.getDocument());
   }
 
   /** Batch (Inspect Code) entry without an editor. The file's document still decides whether unsaved contents are sent. */
   @Nullable
-  static Request collect(@NotNull PsiFile file) {
+  static Request collect(PsiFile file) {
     VirtualFile virtualFile = file.getVirtualFile();
     if (virtualFile == null) return null;
     Document document = FileDocumentManager.getInstance().getDocument(virtualFile);
@@ -93,7 +91,7 @@ final class HaxeDiagnosticsFetcher {
   }
 
   @Nullable
-  private static Request collect(@NotNull PsiFile file, @NotNull Document document) {
+  private static Request collect(PsiFile file, Document document) {
     VirtualFile virtualFile = file.getVirtualFile();
     if (virtualFile == null || !virtualFile.isInLocalFileSystem()) return null;
 
@@ -124,7 +122,7 @@ final class HaxeDiagnosticsFetcher {
    * the Project view.
    */
   @Nullable
-  static List<Diagnostic> fetch(@NotNull Request request) {
+  static List<Diagnostic> fetch(Request request) {
     Map<String, CacheEntry> cache = Cache.getInstance(request.service().getProject()).entries;
     String key = request.filePath();
     CacheEntry cached = cache.get(key);
@@ -165,23 +163,22 @@ final class HaxeDiagnosticsFetcher {
     return diagnostics;
   }
 
-  private static int countOf(@NotNull List<FileDiagnostics> results) {
+  private static int countOf(List<FileDiagnostics> results) {
     return results.stream().mapToInt(entry -> entry.diagnostics().size()).sum();
   }
 
-  static void clearCache(@NotNull Project project) {
+  static void clearCache(Project project) {
     Cache.getInstance(project).entries.clear();
   }
 
-  private static void evictOldest(@NotNull Map<String, CacheEntry> cache) {
+  private static void evictOldest(Map<String, CacheEntry> cache) {
     cache.entrySet().stream()
       .min(Map.Entry.comparingByValue(Comparator.comparingLong(CacheEntry::timestampMillis)))
       .ifPresent(oldest -> cache.remove(oldest.getKey()));
   }
 
   /** The text a diagnostic is shown with: the compiler's message where it sends one, else a message for its kind. */
-  @NotNull
-  static String messageOf(@NotNull Diagnostic diagnostic) {
+  static String messageOf(Diagnostic diagnostic) {
     return switch (diagnostic.kind()) {
       case UNRESOLVED_IDENTIFIER -> HaxeBundle.message("haxe.diagnostics.unresolved.identifier");
       case COMPILER_ERROR, PARSER_ERROR, DEPRECATION_WARNING -> orGeneric(diagnostic.messageArg());
@@ -190,13 +187,11 @@ final class HaxeDiagnosticsFetcher {
     };
   }
 
-  @NotNull
-  private static String orGeneric(@NotNull String message) {
+  private static String orGeneric(String message) {
     return message.isBlank() ? HaxeBundle.message("haxe.diagnostics.generic") : message;
   }
 
-  @NotNull
-  static HighlightSeverity severityOf(@NotNull Diagnostic diagnostic) {
+  static HighlightSeverity severityOf(Diagnostic diagnostic) {
     return switch (diagnostic.severity()) {
       case ERROR -> HighlightSeverity.ERROR;
       case WARNING -> HighlightSeverity.WARNING;
@@ -210,7 +205,7 @@ final class HaxeDiagnosticsFetcher {
    * than a wrongly clamped range.
    */
   @Nullable
-  static TextRange toTextRange(@NotNull Document document, @NotNull Range range) {
+  static TextRange toTextRange(Document document, Range range) {
     Integer start = toOffset(document, range.start());
     Integer end = toOffset(document, range.end());
     if (start == null || end == null || start > end) return null;
@@ -218,7 +213,7 @@ final class HaxeDiagnosticsFetcher {
   }
 
   @Nullable
-  private static Integer toOffset(@NotNull Document document, @NotNull Position position) {
+  private static Integer toOffset(Document document, Position position) {
     if (position.line() < 0 || position.line() >= document.getLineCount()) return null;
     int lineStart = document.getLineStartOffset(position.line());
     int lineEnd = document.getLineEndOffset(position.line());

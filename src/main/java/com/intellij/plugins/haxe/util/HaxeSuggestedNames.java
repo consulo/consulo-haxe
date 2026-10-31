@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.psi.codeStyle.SuggestedNameInfo;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.editor.refactoring.rename.SuggestedNameInfo;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -12,8 +11,8 @@ import java.util.List;
  * about, and its type. The chosen name is remembered under that description
  * ({@link HaxeNameStatistics}).
  */
-public record HaxeSuggestedNames(@NotNull List<String> names,
-                                 @NotNull HaxeNameKind kind,
+public record HaxeSuggestedNames(List<String> names,
+                                 HaxeNameKind kind,
                                  @Nullable String propertyName,
                                  @Nullable String typeText) {
 
@@ -23,18 +22,16 @@ public record HaxeSuggestedNames(@NotNull List<String> names,
     return names.isEmpty();
   }
 
-  @NotNull
   public String first() {
     return names.getFirst();
   }
 
   /** Remembers the chosen name so it ranks first the next time a similar value is named. */
-  public void recordChosen(@NotNull String name) {
+  public void recordChosen(String name) {
     HaxeNameStatistics.recordChosen(kind, propertyName, typeText, name);
   }
 
   /** The names in the form the platform's rename and introduce refactorings take; they report the chosen name back through it. */
-  @NotNull
   public SuggestedNameInfo asInfo() {
     return new SuggestedNameInfo(names.toArray(String[]::new)) {
       @Override

@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +23,6 @@ final class HaxeTypeSyntax {
   private HaxeTypeSyntax() {
   }
 
-  @NotNull
   static String safeTypeText(@Nullable JsonTypeRef type) {
     if (type == null) return "Dynamic";
     if (type.isNamedType()) return classTypeText(type);
@@ -33,8 +31,7 @@ final class HaxeTypeSyntax {
   }
 
   /** The parameter list of a TFun as a declaration writes it: {@code ?name:Type, ...}. */
-  @NotNull
-  static String parameterListText(@NotNull JsonTypeRef functionType) {
+  static String parameterListText(JsonTypeRef functionType) {
     List<String> parameters = new ArrayList<>();
     int index = 0;
     for (JsonTypeRef.Argument argument : functionType.functionArguments()) {
@@ -49,13 +46,11 @@ final class HaxeTypeSyntax {
   }
 
   /** The return type of a TFun; {@code Dynamic} for anything else. */
-  @NotNull
   static String returnTypeText(@Nullable JsonTypeRef functionType) {
     return safeTypeText(functionType == null ? null : functionType.returnType());
   }
 
-  @NotNull
-  private static String classTypeText(@NotNull JsonTypeRef type) {
+  private static String classTypeText(JsonTypeRef type) {
     String dotPath = type.dotPath();
     if (dotPath == null || !dotPath.matches(DOT_PATH)) return "Dynamic";
     List<String> parameters = new ArrayList<>();
@@ -65,8 +60,7 @@ final class HaxeTypeSyntax {
     return parameters.isEmpty() ? dotPath : dotPath + "<" + String.join(", ", parameters) + ">";
   }
 
-  @NotNull
-  private static String functionTypeText(@NotNull JsonTypeRef type) {
+  private static String functionTypeText(JsonTypeRef type) {
     String arguments = type.functionArguments().stream()
       .map(argument -> safeTypeText(argument.type()))
       .collect(Collectors.joining(", "));

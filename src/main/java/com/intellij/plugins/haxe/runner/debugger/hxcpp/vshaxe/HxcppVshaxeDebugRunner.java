@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.GeneralCommandLine;
+import consulo.process.ExecutionException;
+import consulo.process.cmd.GeneralCommandLine;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugRunnerBase;
 import java.io.IOException;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Debug runner for the HXCPP (vshaxe debug server) configuration. Keys on
@@ -21,7 +20,6 @@ public class HxcppVshaxeDebugRunner extends DapDebugRunnerBase<HxcppVshaxeRunCon
   /** Generous: the debuggee connects during process startup, typically instantly. */
   private static final long DEBUGGEE_CONNECT_TIMEOUT_MILLIS = 30_000;
 
-  @NotNull
   @Override
   public String getRunnerId() {
     return RUNNER_ID;

@@ -7,9 +7,8 @@ import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeChartData.GcSpans;
 import com.intellij.plugins.haxe.profiler.model.TimelineEvent;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
 import com.intellij.plugins.haxe.profiler.tracy.TracySession;
-import com.intellij.ui.JBColor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.JBColor;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Color;
 import java.awt.Image;
@@ -40,7 +39,7 @@ final class HaxeChartLanes {
 
   /** Every lane's visibility; {@code calls} is the call chart itself. */
   record Visibility(boolean frames, boolean gc, boolean events, boolean calls,
-                    @NotNull Map<CurveCategory, Boolean> curves) {
+                    Map<CurveCategory, Boolean> curves) {
 
     /** Keyed the way {@link HaxeChartViewSettings} persists it. */
     Map<String, Boolean> toMap() {
@@ -71,8 +70,8 @@ final class HaxeChartLanes {
   }
 
   /** One thread's lane inputs, computable off the EDT (several linear scans over the capture). */
-  record ThreadData(@NotNull GcSpans gc, @NotNull List<UsSpan> frameSpans, @NotNull List<TimelineEvent> events,
-                    @NotNull Map<CurveCategory, Map<String, List<TracySession.PlotPoint>>> curves) {
+  record ThreadData(GcSpans gc, List<UsSpan> frameSpans, List<TimelineEvent> events,
+                    Map<CurveCategory, Map<String, List<TracySession.PlotPoint>>> curves) {
 
     static ThreadData compute(HaxeChartData data, int threadId) {
       Map<CurveCategory, Map<String, List<TracySession.PlotPoint>>> curves = new EnumMap<>(CurveCategory.class);

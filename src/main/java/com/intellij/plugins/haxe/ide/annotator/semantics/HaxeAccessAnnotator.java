@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.lang.annotation.AnnotationBuilder;
-import com.intellij.lang.annotation.AnnotationHolder;
-import com.intellij.lang.annotation.Annotator;
-import com.intellij.lang.annotation.HighlightSeverity;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.inspections.intentions.HaxeIntroduceConstructorIntention;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -21,13 +21,12 @@ import com.intellij.plugins.haxe.model.type.HaxeConstraintsTypeUtil;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.PsiPackage;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +36,7 @@ import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.*;
 
 public class HaxeAccessAnnotator implements Annotator {
   @Override
-  public void annotate(@NotNull PsiElement element, @NotNull AnnotationHolder holder) {
+  public void annotate(PsiElement element, AnnotationHolder holder) {
     if (AnnotatorUtil.shouldSkip(element)) return;
 
     if (element instanceof HaxeReferenceExpression referenceExpression) {
@@ -61,7 +60,7 @@ public class HaxeAccessAnnotator implements Annotator {
     }
   }
 
-  private void checkAccessForConstructor(HaxeNewExpression newExpression, @NotNull AnnotationHolder holder) {
+  private void checkAccessForConstructor(HaxeNewExpression newExpression, AnnotationHolder holder) {
     PsiElement constructor = newExpression.resolve();
 
     if(constructor == null) {
@@ -114,7 +113,7 @@ public class HaxeAccessAnnotator implements Annotator {
     }
   }
 
-    private boolean isReificationReferences(@NotNull HaxeType type) {
+    private boolean isReificationReferences(HaxeType type) {
       return PsiTreeUtil.findChildOfType(type, HaxeMacroIdentifier.class) != null;
     }
 
@@ -130,7 +129,7 @@ public class HaxeAccessAnnotator implements Annotator {
   }
 
 
-  private void checkAccessForReference(@NotNull HaxeReferenceExpression referenceExpression, @NotNull AnnotationHolder holder) {
+  private void checkAccessForReference(HaxeReferenceExpression referenceExpression, AnnotationHolder holder) {
 
 
     HaxeClass memberClass = null;
@@ -170,7 +169,7 @@ public class HaxeAccessAnnotator implements Annotator {
   }
 
 
-  private void checkStaticAccess(@NotNull AnnotationHolder holder, @NotNull HaxeReferenceExpression referenceExpression, @NotNull HaxeMemberModel memberModel) {
+  private void checkStaticAccess(AnnotationHolder holder, HaxeReferenceExpression referenceExpression, HaxeMemberModel memberModel) {
     // ignore anything inside metas (ex. @:build @:autoBuild etc)
     if (PsiTreeUtil.getParentOfType(referenceExpression, HaxeMeta.class)!= null) return;
     // ignore non chained references (usually local access in same class)
@@ -207,7 +206,7 @@ public class HaxeAccessAnnotator implements Annotator {
     }
   }
 
-  private static boolean isStaticExtensionReferences(@NotNull HaxeReferenceExpression referenceExpression) {
+  private static boolean isStaticExtensionReferences(HaxeReferenceExpression referenceExpression) {
     if(referenceExpression.getParent() instanceof HaxeCallExpression callExpression) {
       return callExpression.resolveIsStaticExtension();
     }
@@ -233,7 +232,7 @@ public class HaxeAccessAnnotator implements Annotator {
       return false;
   }
 
-  private void checkPrivateAccess(@NotNull AnnotationHolder holder, @NotNull HaxeReferenceExpression referenceExpression, @NotNull HaxeMemberModel memberModel, HaxeClass memberClass, String memberName) {
+  private void checkPrivateAccess(AnnotationHolder holder, HaxeReferenceExpression referenceExpression, HaxeMemberModel memberModel, HaxeClass memberClass, String memberName) {
     // ignore anything inside metas (ex. @:build @:autoBuild etc)
     if (PsiTreeUtil.getParentOfType(referenceExpression, HaxeMeta.class)!= null) return;
 
@@ -319,7 +318,7 @@ public class HaxeAccessAnnotator implements Annotator {
     return false;
   }
 
-  private void checkIfFullyQualified(HaxeMeta meta, @NotNull AnnotationHolder holder) {
+  private void checkIfFullyQualified(HaxeMeta meta, AnnotationHolder holder) {
     HaxeReferenceExpression metaReference = getAccessMetaReference(meta);
     if (metaReference != null) {
       PsiElement target = metaReference.resolve();
@@ -478,7 +477,7 @@ public class HaxeAccessAnnotator implements Annotator {
     return null;
   }
 
-  private static @NotNull List<PsiElement> getAccessMetaTarget(HaxeMeta metadata) {
+  private static List<PsiElement> getAccessMetaTarget(HaxeMeta metadata) {
     HaxeReferenceExpression reference = getAccessMetaReference(metadata);
     if(reference != null){
       PsiElement resolve = reference.resolve();
@@ -494,10 +493,10 @@ public class HaxeAccessAnnotator implements Annotator {
     return List.of();
   }
 
-  private static @NotNull List<PsiElement> resolveQnameWithMissingModule(HaxeMeta metadata, HaxeReferenceExpression reference) {
+  private static List<PsiElement> resolveQnameWithMissingModule(HaxeMeta metadata, HaxeReferenceExpression reference) {
     return resolveQnameWithMissingModule(metadata, reference, false);
   }
-  private static @NotNull List<PsiElement> resolveQnameWithMissingModule(HaxeMeta metadata, HaxeReferenceExpression reference, boolean secondPass) {
+  private static List<PsiElement> resolveQnameWithMissingModule(HaxeMeta metadata, HaxeReferenceExpression reference, boolean secondPass) {
     PsiElement firstChild = reference.getFirstChild();
     PsiElement lastChild = reference.getLastChild();
     List<PsiElement> classesWithName = new ArrayList<>();
@@ -523,7 +522,7 @@ public class HaxeAccessAnnotator implements Annotator {
     return classesWithName;
   }
 
-  private static @NotNull HaxeMetadataList collectMetadata(HaxeClass memberClass, HaxeMemberModel memberModel, HaxeMetadataTypeName metadataTypeName) {
+  private static HaxeMetadataList collectMetadata(HaxeClass memberClass, HaxeMemberModel memberModel, HaxeMetadataTypeName metadataTypeName) {
     HaxeMetadataList metadataFromClass = HaxeMetadataUtils.getMetadataList(memberClass, HaxeMetadataCompileTimeMeta.class, metadataTypeName);
     if(memberModel != null) {
       HaxeMetadataList metadataFromMember = HaxeMetadataUtils.getMetadataList(memberModel.getMemberPsi(), HaxeMetadataCompileTimeMeta.class, metadataTypeName);
@@ -532,7 +531,7 @@ public class HaxeAccessAnnotator implements Annotator {
     return metadataFromClass;
   }
 
-  private static @Nullable HaxeMemberModel getExpressionsParentsModel(@NotNull PsiElement referenceExpression) {
+  private static @Nullable HaxeMemberModel getExpressionsParentsModel(PsiElement referenceExpression) {
     HaxeMethodDeclaration methodDeclaration = PsiTreeUtil.getParentOfType(referenceExpression, HaxeMethodDeclaration.class);
     HaxeMemberModel referenceParentModel =  methodDeclaration == null ? null : methodDeclaration.getModel();
     if(referenceParentModel == null) {

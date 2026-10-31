@@ -19,14 +19,13 @@
 package com.intellij.plugins.haxe.config;
 
 import com.intellij.openapi.components.*;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.Condition;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.project.Project;
+import consulo.util.lang.function.Condition;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.util.HaxeModificationTracker;
 import com.intellij.plugins.haxe.util.HaxeTrackedModifiable;
-import com.intellij.util.containers.ContainerUtil;
+import consulo.util.collection.ContainerUtil;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
@@ -62,7 +61,6 @@ public class HaxeProjectSettings implements PersistentStateComponent<Element>, H
     return userCompilerDefinitions.split(",");
   }
 
-  @NotNull
   public Map<String, String> getUserCompilerDefinitionMap() {
     Map<String, String> defintionMap = new HashMap<>();
     String[] definitions = getUserCompilerDefinitions();

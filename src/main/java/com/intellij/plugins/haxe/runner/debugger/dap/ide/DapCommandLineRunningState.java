@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.configurations.CommandLineState;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import org.jetbrains.annotations.NotNull;
+import consulo.process.ExecutionException;
+import consulo.execution.configuration.CommandLineState;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.ProcessHandler;
+import consulo.execution.runner.ExecutionEnvironment;
 
 /**
  * Plain (non-debug) execution of a command line, with its output in the
@@ -31,7 +30,6 @@ public class DapCommandLineRunningState extends CommandLineState {
     this.commandLineSupplier = commandLineSupplier;
   }
 
-  @NotNull
   @Override
   protected ProcessHandler startProcess() throws ExecutionException {
     GeneralCommandLine commandLine = commandLineSupplier.get();
@@ -39,8 +37,7 @@ public class DapCommandLineRunningState extends CommandLineState {
   }
 
   /** The handler the run tab attaches to; overridable for launches that need a different start (an elevated one). */
-  @NotNull
-  protected ProcessHandler createProcessHandler(@NotNull GeneralCommandLine commandLine) throws ExecutionException {
+  protected ProcessHandler createProcessHandler(GeneralCommandLine commandLine) throws ExecutionException {
     return new MostlySilentColoredProcessHandler(commandLine);
   }
 }

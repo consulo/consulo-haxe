@@ -17,30 +17,29 @@
  */
 package com.intellij.plugins.haxe.ide.surroundWith;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.surroundWith.Surrounder;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.ast.ASTNode;
+import consulo.language.editor.surroundWith.Surrounder;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatement;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiParserFacade;
-import com.intellij.util.IncorrectOperationException;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiParserFacade;
+import consulo.language.util.IncorrectOperationException;
 
 /**
  * @author: Fedor.Korotkov
  */
 public abstract class HaxeManyStatementsSurrounder implements Surrounder {
   @Override
-  public boolean isApplicable(@NotNull PsiElement[] elements) {
+  public boolean isApplicable(PsiElement[] elements) {
     if (elements.length == 0) return false;
     final PsiElement parent = elements[0].getParent();
     return parent instanceof HaxeBlockStatement;
   }
 
   @Override
-  public TextRange surroundElements(@NotNull Project project, @NotNull Editor editor, @NotNull PsiElement[] elements)
+  public TextRange surroundElements(Project project, Editor editor, PsiElement[] elements)
     throws IncorrectOperationException {
     if (elements.length == 0) return null;
 
@@ -63,7 +62,6 @@ public abstract class HaxeManyStatementsSurrounder implements Surrounder {
     block.addAfter(newLineNode, block.getFirstChild());
   }
 
-  @NotNull
   protected abstract PsiElement doSurroundElements(PsiElement[] elements, PsiElement parent);
 
   protected abstract TextRange getSurroundSelectionRange(PsiElement element);

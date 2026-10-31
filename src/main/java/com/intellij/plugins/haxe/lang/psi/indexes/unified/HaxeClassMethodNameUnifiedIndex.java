@@ -1,24 +1,23 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified;
 
-import com.intellij.openapi.progress.ProgressManager;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
+import consulo.application.progress.ProgressManager;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeClassMethodNameFileIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.index.HaxeClassMethodNameStubIndex;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.stubs.StubIndex;
-import com.intellij.util.Processor;
-import com.intellij.util.indexing.FileBasedIndex;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.StubIndex;
+import consulo.application.util.function.Processor;
+import consulo.language.psi.stub.FileBasedIndex;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
 public class HaxeClassMethodNameUnifiedIndex {
 
 
-    public static Collection<String> getAllKeys(@NotNull Project project) {
+    public static Collection<String> getAllKeys(Project project) {
 
         Collection<String> stubKeys = StubIndex.getInstance().getAllKeys(HaxeClassMethodNameStubIndex.KEY, project);
         Collection<String> fileKeys = FileBasedIndex.getInstance().getAllKeys(HaxeClassMethodNameFileIndex.INDEX, project);
@@ -31,10 +30,10 @@ public class HaxeClassMethodNameUnifiedIndex {
     }
 
 
-    public static void processElements(@NotNull String name,
-                                       @NotNull Project project,
+    public static void processElements(String name,
+                                       Project project,
                                        @Nullable GlobalSearchScope scope,
-                                       @NotNull Processor<HaxeMethod> processor
+                                       Processor<HaxeMethod> processor
     ) {
         Collection<HaxeMethod> byName = getByName(name, project, scope);
         for (HaxeMethod method : byName) {
@@ -46,8 +45,8 @@ public class HaxeClassMethodNameUnifiedIndex {
 
     }
 
-    public static Collection<HaxeMethod> getByName(@NotNull String name,
-                                                   @NotNull Project project,
+    public static Collection<HaxeMethod> getByName(String name,
+                                                   Project project,
                                                    @Nullable GlobalSearchScope scope) {
 
         if (DumbService.isDumb(project)) return Collections.emptyList();

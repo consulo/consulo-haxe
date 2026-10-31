@@ -22,14 +22,14 @@ import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 
 import com.intellij.plugins.haxe.util.HaxeDebugPsiUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.util.ProcessingContext;
+import consulo.language.psi.PsiElement;
+import consulo.language.util.ProcessingContext;
 import lombok.CustomLog;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
-import static com.intellij.codeInsight.completion.CompletionUtil.DUMMY_IDENTIFIER_TRIMMED;
-import static com.intellij.patterns.PlatformPatterns.psiElement;
+import static consulo.language.editor.impl.internal.completion.CompletionUtil.DUMMY_IDENTIFIER_TRIMMED;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 
 public class HaxeCommonCompletionPattern {
   public static final PsiElementPattern.Capture<PsiElement> idInExpression =

@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
 import com.intellij.plugins.haxe.v2.toolwindow.HaxeToolWindowPanel;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.IdeDefinesNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.IdeOverridesNode;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Tree context menu on a build file's IDE Overrides (or its Defines) row: adds a define entry.
@@ -19,13 +18,13 @@ public final class HaxeAddDefineAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeAddDefineAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeAddDefineAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.add.define"));
     this.panel = panel;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     String buildFilePath = selectedOverridesBuildFilePath(panel);
     if (project == null || buildFilePath == null) return;
@@ -37,13 +36,13 @@ public final class HaxeAddDefineAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     e.getPresentation().setEnabledAndVisible(selectedOverridesBuildFilePath(panel) != null);
   }
 
   /** The build file of the selected IDE Overrides or Defines row; null for any other selection. */
   @Nullable
-  static String selectedOverridesBuildFilePath(@NotNull HaxeToolWindowPanel panel) {
+  static String selectedOverridesBuildFilePath(HaxeToolWindowPanel panel) {
     return switch (panel.getSelectedUserObject()) {
       case IdeOverridesNode overridesNode -> overridesNode.buildFile().file().getPath();
       case IdeDefinesNode definesNode -> definesNode.buildFile().file().getPath();
@@ -52,7 +51,7 @@ public final class HaxeAddDefineAction extends DumbAwareAction {
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 }

@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.components.PersistentStateComponent;
-import com.intellij.openapi.components.State;
-import com.intellij.openapi.components.Storage;
-import com.intellij.openapi.util.text.StringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.component.persist.PersistentStateComponent;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
+import consulo.util.lang.StringUtil;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Persistent implementation of {@link HaxeBuildToolSettings}, stored in {@code .idea/haxeBuildTools.xml}.
@@ -32,12 +31,12 @@ public final class HaxeBuildToolProjectSettings implements HaxeBuildToolSettings
   private State state = new State();
 
   @Override
-  public @NotNull State getState() {
+  public State getState() {
     return state;
   }
 
   @Override
-  public void loadState(@NotNull State state) {
+  public void loadState(State state) {
     this.state = state;
   }
 
@@ -52,62 +51,62 @@ public final class HaxeBuildToolProjectSettings implements HaxeBuildToolSettings
   }
 
   @Override
-  public @NotNull String getNekoPath() {
+  public String getNekoPath() {
     return StringUtil.notNullize(state.nekoPath);
   }
 
   @Override
-  public void setNekoPath(@NotNull String path) {
+  public void setNekoPath(String path) {
     state.nekoPath = path;
   }
 
   @Override
-  public @NotNull String getHashlinkPath() {
+  public String getHashlinkPath() {
     return StringUtil.notNullize(state.hashlinkPath);
   }
 
   @Override
-  public void setHashlinkPath(@NotNull String path) {
+  public void setHashlinkPath(String path) {
     state.hashlinkPath = path;
   }
 
   @Override
-  public @NotNull String getHaxelibPath() {
+  public String getHaxelibPath() {
     return StringUtil.notNullize(state.haxelibPath);
   }
 
   @Override
-  public void setHaxelibPath(@NotNull String path) {
+  public void setHaxelibPath(String path) {
     state.haxelibPath = path;
   }
 
   @Override
-  public @NotNull String getNodePath() {
+  public String getNodePath() {
     return StringUtil.notNullize(state.nodePath);
   }
 
   @Override
-  public void setNodePath(@NotNull String path) {
+  public void setNodePath(String path) {
     state.nodePath = path;
   }
 
   @Override
-  public @NotNull String getFlashPlayerPath() {
+  public String getFlashPlayerPath() {
     return StringUtil.notNullize(state.flashPlayerPath);
   }
 
   @Override
-  public void setFlashPlayerPath(@NotNull String path) {
+  public void setFlashPlayerPath(String path) {
     state.flashPlayerPath = path;
   }
 
   @Override
-  public @NotNull String getFlexSdkName() {
+  public String getFlexSdkName() {
     return StringUtil.notNullize(state.flexSdkName);
   }
 
   @Override
-  public void setFlexSdkName(@NotNull String name) {
+  public void setFlexSdkName(String name) {
     state.flexSdkName = name;
   }
 
@@ -132,12 +131,12 @@ public final class HaxeBuildToolProjectSettings implements HaxeBuildToolSettings
   }
 
   @Override
-  public @NotNull String getCompilationServerArguments() {
+  public String getCompilationServerArguments() {
     return StringUtil.notNullize(state.compilationServerArguments);
   }
 
   @Override
-  public void setCompilationServerArguments(@NotNull String arguments) {
+  public void setCompilationServerArguments(String arguments) {
     state.compilationServerArguments = arguments;
   }
 

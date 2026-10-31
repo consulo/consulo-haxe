@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.extapi.psi.StubBasedPsiElementBase;
+import consulo.language.impl.psi.stub.StubBasedPsiElementBase;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeModifierList;
@@ -11,11 +11,10 @@ import com.intellij.plugins.haxe.metadata.HaxeMetadataList;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.impl.light.LightModifierList;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A lightweight stub-based implementation of {@link HaxeModifierList} that avoids
@@ -27,7 +26,7 @@ public class HaxeModifierListFromStub extends LightModifierList implements HaxeM
 
   private final PsiElement parent;
 
-  public HaxeModifierListFromStub(@NotNull PsiElement parent) {
+  public HaxeModifierListFromStub(PsiElement parent) {
     super(parent.getManager(), HaxeLanguage.INSTANCE);
     this.parent = parent;
   }
@@ -37,7 +36,6 @@ public class HaxeModifierListFromStub extends LightModifierList implements HaxeM
     return HaxeTokenTypes.CLASS_MODIFIER_LIST;
   }
 
-  @NotNull
   @Override
   public HaxeMetadataList getMetadataList(@Nullable Class<? extends HaxeMeta> metadataType) {
     // Metadata lives on the owner element, not the modifier list node itself.
@@ -60,7 +58,7 @@ public class HaxeModifierListFromStub extends LightModifierList implements HaxeM
    *         (caller should fall back to PSI traversal).
    */
   @Nullable
-  private Boolean queryParentStubForMeta(@NotNull HaxeMetadataTypeName name) {
+  private Boolean queryParentStubForMeta(HaxeMetadataTypeName name) {
     if (!(parent instanceof StubBasedPsiElementBase<?> stubBase)) return null;
     Object stub = stubBase.getGreenStub();
     if (stub == null) return null;

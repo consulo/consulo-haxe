@@ -18,16 +18,15 @@
  */
 package com.intellij.plugins.haxe.ide.highlight;
 
-import com.intellij.openapi.editor.DefaultLanguageHighlighterColors;
-import com.intellij.openapi.editor.HighlighterColors;
+import consulo.codeEditor.DefaultLanguageHighlighterColors;
+import consulo.codeEditor.HighlighterColors;
 import com.intellij.openapi.editor.XmlHighlighterColors;
-import com.intellij.openapi.editor.colors.CodeInsightColors;
-import com.intellij.openapi.editor.colors.TextAttributesKey;
+import consulo.codeEditor.CodeInsightColors;
+import consulo.colorScheme.TextAttributesKey;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import org.jetbrains.annotations.NotNull;
 
-import static com.intellij.openapi.editor.colors.EditorColors.INJECTED_LANGUAGE_FRAGMENT;
-import static com.intellij.openapi.editor.colors.TextAttributesKey.createTextAttributesKey;
+import static consulo.codeEditor.EditorColors.INJECTED_LANGUAGE_FRAGMENT;
+import static consulo.colorScheme.TextAttributesKey.createTextAttributesKey;
 
 /**
  * @author fedor.korotkov
@@ -136,7 +135,7 @@ public class HaxeSyntaxHighlighterColors {
   public static final TextAttributesKey HAXE_INJECTED_LANGUAGE_FRAGMENT = createInjectedLanguageFragmentKey();
 
 
-  static @NotNull TextAttributesKey createInjectedLanguageFragmentKey() {
+  static TextAttributesKey createInjectedLanguageFragmentKey() {
     return TextAttributesKey.createTextAttributesKey(  HaxeLanguage.INSTANCE.getID() + ":INJECTED_LANGUAGE_FRAGMENT", INJECTED_LANGUAGE_FRAGMENT);
   }
 

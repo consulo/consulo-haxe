@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerSnapshotOpener;
 import com.intellij.profiler.actions.ImportProfilerResultAction;
-import com.intellij.util.ExceptionUtil;
+import consulo.util.lang.ExceptionUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
@@ -24,7 +23,7 @@ public class HaxeIuSnapshotOpener implements HaxeProfilerSnapshotOpener {
   private static final String ASSOCIATED_IMPORT = "importProfilerDumpAsAssociated";
 
   @Override
-  public void open(@NotNull Project project, @NotNull Path snapshot) {
+  public void open(Project project, Path snapshot) {
     try {
       importAsAssociated(project, snapshot);
     }
@@ -38,7 +37,7 @@ public class HaxeIuSnapshotOpener implements HaxeProfilerSnapshotOpener {
   }
 
   /** The 2026.3 form when the IDE has it, else the 2026.2 one. */
-  private static void importAsAssociated(@NotNull Project project, @NotNull Path snapshot) throws ReflectiveOperationException {
+  private static void importAsAssociated(Project project, Path snapshot) throws ReflectiveOperationException {
     ImportProfilerResultAction.Companion importer = ImportProfilerResultAction.Companion;
     try {
       importer.getClass().getMethod(ASSOCIATED_IMPORT, Project.class, Path.class).invoke(importer, project, snapshot);

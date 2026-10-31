@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.project.Project;
+import consulo.application.ReadAction;
+import consulo.logging.Logger;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
@@ -12,16 +12,15 @@ import com.intellij.plugins.haxe.model.HaxeImportableModel;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerSupportUtils;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.xdebugger.XSourcePosition;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.execution.debug.XSourcePosition;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Rewrites bare class references in an evaluate expression to their
@@ -62,8 +61,8 @@ final class HashLinkExpressionQualifier {
    * nothing needs qualifying. Never throws — a rewrite failure falls back to the
    * original text (the adapter then reports a clear UNRESOLVED_NAME).
    */
-  static @NotNull String qualify(@NotNull Project project, @Nullable XSourcePosition position,
-                                 @NotNull String expression) {
+  static String qualify(Project project, @Nullable XSourcePosition position,
+                                 String expression) {
     if (position == null || position.getFile() == null) {
       return expression;
     }
@@ -85,8 +84,8 @@ final class HashLinkExpressionQualifier {
    * (a PSI element at the breakpoint). Package-visible for direct testing without
    * a live debug session.
    */
-  static @NotNull String rewrite(@NotNull Project project, @NotNull PsiElement context,
-                                 @NotNull String expression) {
+  static String rewrite(Project project, PsiElement context,
+                                 String expression) {
     PsiFile fragment = HaxeElementGenerator.createExpressionCodeFragment(project, expression, context, false);
 
     // Each leftmost identifier of a reference chain (`Cls` in `Cls.member`) is a
@@ -125,7 +124,7 @@ final class HashLinkExpressionQualifier {
    * The same {@code exposeByName} resolution {@code HaxeResolver} uses — the Haxe
    * analogue of Flex's {@code resolveTypeName}.
    */
-  static @Nullable String resolveTypeName(@NotNull String simpleName, @NotNull PsiElement context) {
+  static @Nullable String resolveTypeName(String simpleName, PsiElement context) {
     HaxeFileModel fileModel = HaxeFileModel.fromElement(context);
     if (fileModel != null) {
       for (HaxeImportableModel importModel : fileModel.getOrderedImportAndUsingModels()) {
@@ -148,7 +147,7 @@ final class HashLinkExpressionQualifier {
     return uniqueProjectClassFqn(simpleName, context);
   }
 
-  private static @Nullable String uniqueProjectClassFqn(@NotNull String simpleName, @NotNull PsiElement context) {
+  private static @Nullable String uniqueProjectClassFqn(String simpleName, PsiElement context) {
     GlobalSearchScope scope = HaxeResolveUtil.getScopeForElement(context);
     String fqn = null;
     for (HaxeClass candidate : HaxeClassNameUnifiedIndex.getByNameFiltered(simpleName, context.getProject(), scope)) {

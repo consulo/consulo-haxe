@@ -4,8 +4,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -28,7 +27,7 @@ public final class MunitFramework implements HaxeTestFramework {
   private static final List<String> TEST_METADATA = List.of("Test", "AsyncTest");
 
   @Override
-  public @NotNull String libraryName() {
+  public String libraryName() {
     return "munit";
   }
 
@@ -38,13 +37,13 @@ public final class MunitFramework implements HaxeTestFramework {
   }
 
   @Override
-  public boolean isTestClass(@NotNull HaxeClass haxeClass) {
+  public boolean isTestClass(HaxeClass haxeClass) {
     return haxeClass.getModel().isClass()
            && haxeClass.getHaxeMethodsSelf(null).stream().anyMatch(MunitFramework::hasTestMetadata);
   }
 
   @Override
-  public boolean isTestMethod(@NotNull HaxeMethod method) {
+  public boolean isTestMethod(HaxeMethod method) {
     if (!hasTestMetadata(method)) return false;
     HaxeMethodModel model = method.getModel();
     return !model.isConstructor() && !model.isStatic() && model.isPublic();
@@ -59,7 +58,7 @@ public final class MunitFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> reportingArgs(@Nullable String suiteName,
+  public List<String> reportingArgs(@Nullable String suiteName,
                                              @Nullable String reporterClasspath,
                                              boolean liveReporting) {
     // the injected client is munit's only result channel - liveReporting cannot opt out
@@ -67,7 +66,7 @@ public final class MunitFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> filterArgs(@Nullable String pattern) {
+  public List<String> filterArgs(@Nullable String pattern) {
     // munit has no filter mechanism at all - single runs narrow through the
     // generated TestSuite template instead
     return List.of();
@@ -82,18 +81,18 @@ public final class MunitFramework implements HaxeTestFramework {
   }
 
   @Override
-  public @NotNull List<String> singleRunFilterArgs(@NotNull String methodName) {
+  public List<String> singleRunFilterArgs(String methodName) {
     // read by intellij_munit.Macro: patches munit's runtime test collection
     // to register only this method
     return List.of("-D", "intellij_munit_test=" + methodName);
   }
 
-  private static boolean hasTestMetadata(@NotNull HaxeMethod method) {
+  private static boolean hasTestMetadata(HaxeMethod method) {
     return method.getMetadataList(HaxeMeta.RUN_TIME).stream()
       .anyMatch(MunitFramework::isTestMetadata);
   }
 
-  private static boolean isTestMetadata(@NotNull HaxeMeta meta) {
+  private static boolean isTestMetadata(HaxeMeta meta) {
     return TEST_METADATA.stream().anyMatch(meta::isType);
   }
 }

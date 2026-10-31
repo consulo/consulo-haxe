@@ -7,9 +7,8 @@ import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
 import com.intellij.plugins.haxe.model.HaxeAnonymousTypeModel;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.util.indexing.DataIndexer;
-import com.intellij.util.indexing.FileContent;
-import org.jetbrains.annotations.NotNull;
+import consulo.index.io.DataIndexer;
+import consulo.language.psi.stub.FileContent;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -29,7 +28,7 @@ import static com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeInheritanceIn
 public class HaxeTypedefInheritanceIndexer implements DataIndexer<String, List<HaxeComponentIndexData>, FileContent> {
 
     @Override
-    public @NotNull Map<String, List<HaxeComponentIndexData>>  map(@NonNull FileContent inputData) {
+    public Map<String, List<HaxeComponentIndexData>>  map(@NonNull FileContent inputData) {
         if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
 
             if(HaxeStubableFileService.skipFilebasedIndex(haxeFile)) {

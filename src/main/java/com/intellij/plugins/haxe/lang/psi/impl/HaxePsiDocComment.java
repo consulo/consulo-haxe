@@ -17,19 +17,18 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.Language;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.language.Language;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.psi.PsiComment;
+import consulo.language.psi.PsiComment;
 import com.intellij.psi.PsiDocCommentOwner;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.impl.source.javadoc.PsiDocCommentImpl;
-import com.intellij.psi.impl.source.tree.SharedImplUtil;
+import consulo.language.impl.ast.SharedImplUtil;
 import com.intellij.psi.javadoc.PsiDocComment;
 import com.intellij.psi.javadoc.PsiDocTag;
-import org.jetbrains.annotations.NotNull;
 
 
 /**
@@ -39,7 +38,7 @@ public class HaxePsiDocComment extends PsiDocCommentImpl implements PsiDocCommen
 
   private HaxeNamedComponent mOwnerComponent;
 
-  public HaxePsiDocComment(@NotNull HaxeNamedComponent owner, @NotNull PsiComment comment) {
+  public HaxePsiDocComment(HaxeNamedComponent owner, PsiComment comment) {
     super(comment.getText());
     mOwnerComponent = owner;
   }
@@ -72,7 +71,6 @@ public class HaxePsiDocComment extends PsiDocCommentImpl implements PsiDocCommen
     return SharedImplUtil.isWritable(mOwnerComponent.getNode());
   }
 
-  @NotNull
   @Override
   public Project getProject() {
     return mOwnerComponent.getProject();
@@ -88,13 +86,11 @@ public class HaxePsiDocComment extends PsiDocCommentImpl implements PsiDocCommen
     return mOwnerComponent.canNavigate();
   }
 
-  @NotNull
   @Override
   public Language getLanguage() {
     return mOwnerComponent.getLanguage();
   }
 
-  @NotNull
   @Override
   public ASTNode getNode() {
     return mOwnerComponent.getNode();
@@ -112,7 +108,7 @@ public class HaxePsiDocComment extends PsiDocCommentImpl implements PsiDocCommen
 
   // overriding to avoid issues with some JavaDoc logic
   @Override
-  public PsiDocTag @NotNull [] getTags() {
+  public PsiDocTag [] getTags() {
     return new PsiDocTag[]{};
   }
 
@@ -122,7 +118,7 @@ public class HaxePsiDocComment extends PsiDocCommentImpl implements PsiDocCommen
   }
 
   @Override
-  public PsiDocTag @NotNull [] findTagsByName(String name) {
+  public PsiDocTag [] findTagsByName(String name) {
     return new PsiDocTag[]{};
   }
 }

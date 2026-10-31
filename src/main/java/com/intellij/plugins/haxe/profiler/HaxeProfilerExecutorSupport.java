@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.profiler;
 
-import com.intellij.execution.Executor;
-import com.intellij.openapi.application.ApplicationManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.execution.executor.Executor;
+import consulo.application.ApplicationManager;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -27,7 +26,7 @@ public interface HaxeProfilerExecutorSupport {
    * or another profiler configuration's executor).
    */
   @Nullable
-  Integer hashlinkSamplesPerSecondFor(@NotNull Executor executor);
+  Integer hashlinkSamplesPerSecondFor(Executor executor);
 
   /**
    * The compile additions an hxcpp profiling build must carry (profiler
@@ -37,7 +36,7 @@ public interface HaxeProfilerExecutorSupport {
    * system respells it for its tool.
    */
   @Nullable
-  List<String> hxcppProfilingAdditionsFor(@NotNull Executor executor, @NotNull Path dumpPath);
+  List<String> hxcppProfilingAdditionsFor(Executor executor, Path dumpPath);
 
   /**
    * The compile additions an hxcpp TRACY launch must add to its build (the
@@ -45,7 +44,7 @@ public interface HaxeProfilerExecutorSupport {
    * itself), or null when the executor is not the hxcpp tracy one.
    */
   @Nullable
-  List<String> hxcppTracyAdditionsFor(@NotNull Executor executor);
+  List<String> hxcppTracyAdditionsFor(Executor executor);
 
   /**
    * True when an hxcpp TRACY launch under this executor should start the
@@ -54,7 +53,7 @@ public interface HaxeProfilerExecutorSupport {
    * executors, when the setting is off, and on OSes where tracy has no
    * system-tracing backend (macOS).
    */
-  boolean hxcppTracyElevatedFor(@NotNull Executor executor);
+  boolean hxcppTracyElevatedFor(Executor executor);
 
   /**
    * The compile additions a FLASH/AIR profiling build must carry
@@ -63,7 +62,7 @@ public interface HaxeProfilerExecutorSupport {
    * the flash profiler one.
    */
   @Nullable
-  List<String> flashProfilingAdditionsFor(@NotNull Executor executor);
+  List<String> flashProfilingAdditionsFor(Executor executor);
 
   /**
    * Compile additions for a HashLink-profiling launch (the {@code hl_profile}
@@ -71,7 +70,7 @@ public interface HaxeProfilerExecutorSupport {
    * launch is not a HashLink-profiling one.
    */
   @Nullable
-  List<String> hlProfilingAdditionsFor(@NotNull Executor executor);
+  List<String> hlProfilingAdditionsFor(Executor executor);
 
   /**
    * Compile additions for a JS-profiling launch (source-map emission, so
@@ -79,7 +78,7 @@ public interface HaxeProfilerExecutorSupport {
    * is not a JS-profiling one.
    */
   @Nullable
-  List<String> jsProfilingAdditionsFor(@NotNull Executor executor);
+  List<String> jsProfilingAdditionsFor(Executor executor);
 
   /**
    * V8's sampling interval (microseconds) a browser launch under this
@@ -87,7 +86,7 @@ public interface HaxeProfilerExecutorSupport {
    * JavaScript profiler one.
    */
   @Nullable
-  Integer jsSamplingIntervalUsFor(@NotNull Executor executor);
+  Integer jsSamplingIntervalUsFor(Executor executor);
 
   /**
    * Every profiler child executor that can launch the lane (its
@@ -95,71 +94,69 @@ public interface HaxeProfilerExecutorSupport {
    * tool-window "Profile" action offers and executes with. Empty when the
    * lane has no entries.
    */
-  @NotNull
-  List<ProfilerEntry> profilerExecutorsFor(HaxeProfilableRunConfiguration.@NotNull Lane lane);
+  List<ProfilerEntry> profilerExecutorsFor(HaxeProfilableRunConfiguration.Lane lane);
 
   /** One registered profiler entry: its executor and the profile's user-visible name ("hxcpp Tracy"). */
-  record ProfilerEntry(@NotNull Executor executor, @NotNull String displayName) {
+  record ProfilerEntry(Executor executor, String displayName) {
   }
 
   /** Null-safe lookup: null unless the profiler module is present AND the executor is a HashLink profiler one. */
   @Nullable
-  static Integer hashlinkSamplesFor(@NotNull Executor executor) {
+  static Integer hashlinkSamplesFor(Executor executor) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? null : support.hashlinkSamplesPerSecondFor(executor);
   }
 
   /** Null-safe form of {@link #hxcppProfilingAdditionsFor}. */
   @Nullable
-  static List<String> hxcppProfilingAdditions(@NotNull Executor executor, @NotNull Path dumpPath) {
+  static List<String> hxcppProfilingAdditions(Executor executor, Path dumpPath) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? null : support.hxcppProfilingAdditionsFor(executor, dumpPath);
   }
 
   /** Null-safe form of {@link #hxcppTracyAdditionsFor}. */
   @Nullable
-  static List<String> hxcppTracyAdditions(@NotNull Executor executor) {
+  static List<String> hxcppTracyAdditions(Executor executor) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? null : support.hxcppTracyAdditionsFor(executor);
   }
 
   /** Null-safe form of {@link #hxcppTracyElevatedFor}. */
-  static boolean hxcppTracyElevated(@NotNull Executor executor) {
+  static boolean hxcppTracyElevated(Executor executor) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support != null && support.hxcppTracyElevatedFor(executor);
   }
 
   /** Null-safe form of {@link #flashProfilingAdditionsFor}. */
   @Nullable
-  static List<String> flashProfilingAdditions(@NotNull Executor executor) {
+  static List<String> flashProfilingAdditions(Executor executor) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? null : support.flashProfilingAdditionsFor(executor);
   }
 
   /** Null-safe form of {@link #hlProfilingAdditionsFor}. */
   @Nullable
-  static List<String> hlProfilingAdditions(@NotNull Executor executor) {
+  static List<String> hlProfilingAdditions(Executor executor) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? null : support.hlProfilingAdditionsFor(executor);
   }
 
   /** Null-safe form of {@link #jsSamplingIntervalUsFor}. */
   @Nullable
-  static Integer jsSamplingIntervalUs(@NotNull Executor executor) {
+  static Integer jsSamplingIntervalUs(Executor executor) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? null : support.jsSamplingIntervalUsFor(executor);
   }
 
   /** Null-safe form of {@link #jsProfilingAdditionsFor}. */
   @Nullable
-  static List<String> jsProfilingAdditions(@NotNull Executor executor) {
+  static List<String> jsProfilingAdditions(Executor executor) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? null : support.jsProfilingAdditionsFor(executor);
   }
 
   /** Null-safe form of {@link #profilerExecutorsFor}: empty without the profiler module too. */
-  @NotNull
-  static List<ProfilerEntry> profilerExecutors(HaxeProfilableRunConfiguration.@NotNull Lane lane) {
+  static List<ProfilerEntry> profilerExecutors(HaxeProfilableRunConfiguration.Lane lane) {
     HaxeProfilerExecutorSupport support = getInstance();
     return support == null ? List.of() : support.profilerExecutorsFor(lane);
   }

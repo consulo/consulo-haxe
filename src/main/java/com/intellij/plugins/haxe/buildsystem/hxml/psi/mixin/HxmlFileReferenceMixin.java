@@ -1,20 +1,19 @@
 package com.intellij.plugins.haxe.buildsystem.hxml.psi.mixin;
 
-import com.intellij.lang.ASTNode;
+import consulo.language.ast.ASTNode;
 import com.intellij.openapi.project.ProjectUtil;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileSystem;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiManager;
-import com.intellij.psi.PsiReference;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileSystem;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiReference;
+import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 public abstract class HxmlFileReferenceMixin extends HxmlReference implements PsiReference {
 
-    public HxmlFileReferenceMixin(@NotNull ASTNode node) {
+    public HxmlFileReferenceMixin(ASTNode node) {
         super(node);
     }
 
@@ -29,7 +28,7 @@ public abstract class HxmlFileReferenceMixin extends HxmlReference implements Ps
     }
 
     @Override
-    public boolean isReferenceTo(@NotNull PsiElement element) {
+    public boolean isReferenceTo(PsiElement element) {
         if(element instanceof PsiFile file) {
             return file == resolveFileReference();
         }

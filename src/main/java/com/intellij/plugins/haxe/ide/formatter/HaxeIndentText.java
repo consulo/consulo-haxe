@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.util.text.CharArrayUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.util.lang.CharArrayUtil;
 
 /** Line-oriented text helpers shared by the formatter processors. */
 public final class HaxeIndentText {
@@ -13,8 +12,7 @@ public final class HaxeIndentText {
   }
 
   /** The indent options in force: the language's own, else the root settings' general ones. */
-  @NotNull
-  public static CommonCodeStyleSettings.IndentOptions indentOptions(@NotNull CommonCodeStyleSettings common) {
+  public static CommonCodeStyleSettings.IndentOptions indentOptions(CommonCodeStyleSettings common) {
     CommonCodeStyleSettings.IndentOptions options = common.getIndentOptions();
     return options != null ? options : common.getRootSettings().getIndentOptions();
   }

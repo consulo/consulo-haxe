@@ -1,16 +1,15 @@
 package com.intellij.plugins.haxe.ide.refactoring.move;
 
-import com.intellij.codeInsight.editorActions.moveUpDown.LineRange;
-import com.intellij.codeInsight.editorActions.moveUpDown.StatementUpDownMover;
-import com.intellij.openapi.editor.Editor;
+import consulo.language.editor.moveUpDown.LineRange;
+import consulo.language.editor.moveUpDown.StatementUpDownMover;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiErrorElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.impl.source.tree.TreeUtil;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiErrorElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.impl.ast.TreeUtil;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
@@ -34,7 +33,7 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
 
 
     @Override
-    public boolean checkAvailable(@NotNull Editor editor, @NotNull PsiFile file, @NotNull StatementUpDownMover.MoveInfo info, boolean down) {
+    public boolean checkAvailable(Editor editor, PsiFile file, StatementUpDownMover.MoveInfo info, boolean down) {
         boolean available = super.checkAvailable(editor, file, info, down);
         if (!available) return false;
 
@@ -95,7 +94,7 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
         return false;
     }
 
-    private LineRange moveFromOneScopeToAnother(HaxePsiCompositeElement targetScope, @NotNull Editor editor, LineRange lineRange, boolean down) {
+    private LineRange moveFromOneScopeToAnother(HaxePsiCompositeElement targetScope, Editor editor, LineRange lineRange, boolean down) {
         if (targetScope instanceof HaxeCodeBlock codeBlock) {
             if (down) {
                 int line = editor.offsetToLogicalPosition(codeBlock.getTextOffset()).getLine();
@@ -116,22 +115,22 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
         return codeBlock. getParent() instanceof HaxeSwitchCaseBlock;
     }
 
-    private static @Nullable HaxeCodeBlock getIfElseCodeBlock(@NotNull PsiElement element) {
+    private static @Nullable HaxeCodeBlock getIfElseCodeBlock(PsiElement element) {
         PsiElement child = element.getChildren()[0];
         if(child instanceof HaxeBlockStatement blockStatement) return blockStatement;
         return PsiTreeUtil.getChildOfType(child, HaxeCodeBlock.class);
     }
-    private static @Nullable HaxeCodeBlock getTryCatchCodeBlock(@NotNull PsiElement element) {
+    private static @Nullable HaxeCodeBlock getTryCatchCodeBlock(PsiElement element) {
         if(element instanceof HaxeBlockStatement blockStatement) return blockStatement;
         return PsiTreeUtil.getChildOfType(element, HaxeCodeBlock.class);
     }
 
 
-    private LineRange intoScope(HaxePsiCompositeElement targetScope, PsiElement expression, @NotNull Editor editor, HaxeFile haxeFile, LineRange lineRange, boolean down) {
+    private LineRange intoScope(HaxePsiCompositeElement targetScope, PsiElement expression, Editor editor, HaxeFile haxeFile, LineRange lineRange, boolean down) {
         if(down) {
             PsiElement parent = getScopeOwner(targetScope);
             int textOffset = parent.getTextOffset();
-            List<@NotNull PsiElement> children = Arrays.asList(parent.getChildren());
+            List<PsiElement> children = Arrays.asList(parent.getChildren());
             for (PsiElement child : children) {
                 if (PsiTreeUtil.isAncestor(child, expression, false)) {
                         textOffset = child.getTextOffset() + child.getTextLength() +1;
@@ -167,8 +166,8 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
         return parent;
     }
 
-    private LineRange outOfScope(HaxePsiCompositeElement targetScope, HaxePsiCompositeElement sourceScope, @NotNull Editor editor, LineRange fromRange, boolean down) {
-        @NotNull PsiElement[] children = targetScope.getChildren();
+    private LineRange outOfScope(HaxePsiCompositeElement targetScope, HaxePsiCompositeElement sourceScope, Editor editor, LineRange fromRange, boolean down) {
+        PsiElement[] children = targetScope.getChildren();
         if (down) {
             for (PsiElement child : children) {
                 if (PsiTreeUtil.isAncestor(child, sourceScope, false)) {
@@ -286,7 +285,7 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
 
     private static connectedCodeBocks tryFindSoundingTryCatchBlocks(PsiElement scope) {
         if(scope instanceof HaxeTryStatement tryStatement) {
-            @NotNull PsiElement[] children = tryStatement.getChildren();
+            PsiElement[] children = tryStatement.getChildren();
             HaxeCodeBlock current = getTryCatchCodeBlock(children[0]);
             HaxeCodeBlock next = null;
             if(children.length>1) {
@@ -295,7 +294,7 @@ public class HaxeMoveStatementHandler extends HaxeLineMover {
             return new connectedCodeBocks(null, current, next);
         }else  if(scope instanceof HaxeCatchStatement statement) {
             if( statement.getParent() instanceof HaxeTryStatement tryStatement) {
-                @NotNull PsiElement[] children = tryStatement.getChildren();
+                PsiElement[] children = tryStatement.getChildren();
                 for (int i = 0; i < children.length; i++) {
                     PsiElement child = children[i];
                     if(PsiTreeUtil.isAncestor(child, scope, false)) {

@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.project.DumbAwareAction;
-import com.intellij.openapi.project.Project;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.application.ReadAction;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildSystem;
@@ -21,9 +21,8 @@ import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNo
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.BuildFileRow;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ProgramNode;
 import com.intellij.plugins.haxe.v2.toolwindow.ui.HaxeCustomActionDialog;
-import com.intellij.util.execution.ParametersListUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.process.cmd.ParametersListUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,13 +43,13 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
 
   private final HaxeToolWindowPanel panel;
 
-  public HaxeDuplicateActionAction(@NotNull HaxeToolWindowPanel panel) {
+  public HaxeDuplicateActionAction(HaxeToolWindowPanel panel) {
     super(HaxeBundle.message("haxe.toolwindow.duplicate.action"));
     this.panel = panel;
   }
 
   @Override
-  public void actionPerformed(@NotNull AnActionEvent e) {
+  public void actionPerformed(AnActionEvent e) {
     Project project = e.getProject();
     BuildFileRow row = panel.getSelectedBuildFileRowAncestor();
     if (project == null || row == null) return;
@@ -67,18 +66,18 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
   }
 
   @Override
-  public void update(@NotNull AnActionEvent e) {
+  public void update(AnActionEvent e) {
     Object selected = panel.getSelectedUserObject();
     e.getPresentation().setEnabledAndVisible(selected instanceof ActionNode || selected instanceof ProgramNode);
   }
 
   @Override
-  public @NotNull ActionUpdateThread getActionUpdateThread() {
+  public ActionUpdateThread getActionUpdateThread() {
     return ActionUpdateThread.EDT;
   }
 
   @Nullable
-  private static CustomAction templateOf(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @Nullable Object selected) {
+  private static CustomAction templateOf(Project project, HaxeBuildFile buildFile, @Nullable Object selected) {
     return switch (selected) {
       case ActionNode actionNode when actionNode.custom() -> actionNode.storedAction(project);
       case ActionNode actionNode -> copyOfGenerated(project, buildFile, actionNode);
@@ -97,8 +96,7 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
   }
 
   /** The resolved command line as the row runs it; the work directory stays blank when it is the build file's own. */
-  @NotNull
-  private static CustomAction copyOfGenerated(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull ActionNode actionNode) {
+  private static CustomAction copyOfGenerated(Project project, HaxeBuildFile buildFile, ActionNode actionNode) {
     String command = asTypedCommand(project, buildFile, actionNode.command());
     return new CustomAction(actionNode.name(), command, workDirectoryOverride(project, buildFile, actionNode.workDirectory()), null);
   }
@@ -109,7 +107,7 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
    * itself, so its copy is a plain action.
    */
   @Nullable
-  private static CustomAction copyOfBuildAndRun(@NotNull Project project, @NotNull ProgramNode programNode) {
+  private static CustomAction copyOfBuildAndRun(Project project, ProgramNode programNode) {
     List<String> command = ReadAction.computeBlocking(() -> defaultBuildCommand(project, programNode.buildFile()));
     if (command == null) return null;
 
@@ -121,7 +119,7 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
 
   /** The file's default build action as its Build row runs it; resolving it reads the module index and the file. */
   @Nullable
-  private static List<String> defaultBuildCommand(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  private static List<String> defaultBuildCommand(Project project, HaxeBuildFile buildFile) {
     HaxeBuildSystem buildSystem = HaxeBuildSystem.of(buildFile.type());
     return buildSystem.actionCommand(project, environmentSdkOf(project, buildFile), buildFile, buildSystem.defaultBuildActionName());
   }
@@ -130,8 +128,7 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
    * The command as typed text: its leading executable as {@code ${haxe}} or
    * {@code ${haxelib}} when it is the SDK's, the selected target as {@code ${target}}.
    */
-  @NotNull
-  private static String asTypedCommand(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @NotNull List<String> command) {
+  private static String asTypedCommand(Project project, HaxeBuildFile buildFile, List<String> command) {
     if (command.isEmpty()) return "";
     String environmentSdk = ReadAction.computeBlocking(() -> environmentSdkOf(project, buildFile));
     String targetFlag = ReadAction.computeBlocking(() -> HaxeBuildSystem.of(buildFile.type()).selectedTargetFlag(project, buildFile));
@@ -142,20 +139,18 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
 
   /** The build file's container SDK; finding the container reads the module index. */
   @Nullable
-  private static String environmentSdkOf(@NotNull Project project, @NotNull HaxeBuildFile buildFile) {
+  private static String environmentSdkOf(Project project, HaxeBuildFile buildFile) {
     String containerId = HaxeContainers.containerIdFor(project, buildFile.file());
     return HaxeEnvironmentStore.getInstance(project).getSdkName(containerId);
   }
 
-  @NotNull
-  private static String workDirectoryOverride(@NotNull Project project, @NotNull HaxeBuildFile buildFile, @Nullable String workDirectory) {
+  private static String workDirectoryOverride(Project project, HaxeBuildFile buildFile, @Nullable String workDirectory) {
     String fileWorkDirectory = HaxeBuildWorkDirectories.workDirectory(project, buildFile.file());
     return workDirectory == null || Objects.equals(workDirectory, fileWorkDirectory) ? "" : workDirectory;
   }
 
   /** "{@code name} (copy)", numbered "(copy 2)", "(copy 3)"... while the build file already uses the name. */
-  @NotNull
-  static String copyName(@NotNull String name, @NotNull Set<String> taken) {
+  static String copyName(String name, Set<String> taken) {
     String candidate = HaxeBundle.message("haxe.toolwindow.duplicate.action.name", name);
     for (int number = 2; taken.contains(candidate); number++) {
       candidate = HaxeBundle.message("haxe.toolwindow.duplicate.action.name.numbered", name, number);

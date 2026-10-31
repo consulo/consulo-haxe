@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.newvfs.BulkFileListener;
-import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFileMoveEvent;
-import com.intellij.openapi.vfs.newvfs.events.VFilePropertyChangeEvent;
-import org.jetbrains.annotations.NotNull;
+import consulo.project.Project;
+import consulo.virtualFileSystem.event.BulkFileListener;
+import consulo.virtualFileSystem.event.VFileEvent;
+import consulo.virtualFileSystem.event.VFileMoveEvent;
+import consulo.virtualFileSystem.event.VFilePropertyChangeEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,17 +17,17 @@ import java.util.List;
 public final class HaxeBuildFileMoveTracker implements BulkFileListener {
 
   /** A file or folder renamed or moved: every stored path at or below {@code oldPath} now lives at or below {@code newPath}. */
-  public record Move(@NotNull String oldPath, @NotNull String newPath) {
+  public record Move(String oldPath, String newPath) {
   }
 
   private final Project project;
 
-  public HaxeBuildFileMoveTracker(@NotNull Project project) {
+  public HaxeBuildFileMoveTracker(Project project) {
     this.project = project;
   }
 
   @Override
-  public void after(@NotNull List<? extends @NotNull VFileEvent> events) {
+  public void after(List<? extends VFileEvent> events) {
     if (project.isDisposed()) return;
     boolean changed = false;
     for (Move move : movesIn(events)) {
@@ -40,8 +39,7 @@ public final class HaxeBuildFileMoveTracker implements BulkFileListener {
   }
 
   /** The moves among VFS events: a move event, or a property change that is a rename. */
-  @NotNull
-  public static List<Move> movesIn(@NotNull List<? extends VFileEvent> events) {
+  public static List<Move> movesIn(List<? extends VFileEvent> events) {
     List<Move> moves = new ArrayList<>();
     for (VFileEvent event : events) {
       switch (event) {
@@ -53,7 +51,7 @@ public final class HaxeBuildFileMoveTracker implements BulkFileListener {
     return moves;
   }
 
-  private boolean moveStored(@NotNull String oldPath, @NotNull String newPath) {
+  private boolean moveStored(String oldPath, String newPath) {
     boolean changed = HaxeCustomActionsStore.getInstance(project).moveFile(oldPath, newPath);
     changed |= HaxeTargetSelectionStore.getInstance(project).moveFile(oldPath, newPath);
     changed |= HaxeSectionSelectionStore.getInstance(project).moveFile(oldPath, newPath);

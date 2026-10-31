@@ -17,15 +17,14 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
-import com.intellij.ide.structureView.StructureViewBuilder;
-import com.intellij.ide.structureView.StructureViewModel;
-import com.intellij.ide.structureView.TreeBasedStructureViewBuilder;
-import com.intellij.lang.PsiStructureViewFactory;
-import com.intellij.openapi.editor.Editor;
+import consulo.fileEditor.structureView.StructureViewBuilder;
+import consulo.fileEditor.structureView.StructureViewModel;
+import consulo.fileEditor.structureView.TreeBasedStructureViewBuilder;
+import consulo.language.editor.structureView.PsiStructureViewFactory;
+import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.psi.PsiFile;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
@@ -37,7 +36,6 @@ public class HaxeStructureViewFactory implements PsiStructureViewFactory {
       return null;
     }
     return new TreeBasedStructureViewBuilder() {
-      @NotNull
       @Override
       public StructureViewModel createStructureViewModel(@Nullable Editor editor) {
         return new HaxeStructureViewModel(psiFile, editor);

@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.completion.CompletionContributor;
-import com.intellij.codeInsight.completion.CompletionParameters;
-import com.intellij.codeInsight.completion.CompletionResultSet;
-import com.intellij.codeInsight.lookup.LookupElementBuilder;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.lookup.LookupElementBuilder;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.server.TypeBlueprint;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
@@ -12,11 +12,10 @@ import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.lang.psi.HaxeResolveResult;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
 import icons.HaxeIcons;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Adds macro-generated members from the compiler's post-macro blueprints to
@@ -33,7 +32,7 @@ import org.jetbrains.annotations.NotNull;
 public class HaxeBlueprintCompletionContributor extends CompletionContributor {
 
   @Override
-  public void fillCompletionVariants(@NotNull CompletionParameters parameters, @NotNull CompletionResultSet result) {
+  public void fillCompletionVariants(CompletionParameters parameters, CompletionResultSet result) {
     PsiElement position = parameters.getPosition();
     HaxeReference reference = PsiTreeUtil.getParentOfType(position, HaxeReference.class);
     if (reference == null) return;
@@ -69,9 +68,9 @@ public class HaxeBlueprintCompletionContributor extends CompletionContributor {
     }
   }
 
-  private static void addGeneratedMember(@NotNull CompletionResultSet result,
-                                         @NotNull HaxeClassModel model,
-                                         @NotNull TypeBlueprint.Member member) {
+  private static void addGeneratedMember(CompletionResultSet result,
+                                         HaxeClassModel model,
+                                         TypeBlueprint.Member member) {
     // members with a real declaration are already suggested by the static contributors
     if (model.getMember(member.name(), null) != null) return;
     LookupElementBuilder element = LookupElementBuilder.create(member.name())

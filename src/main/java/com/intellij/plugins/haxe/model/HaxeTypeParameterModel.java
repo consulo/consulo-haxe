@@ -16,8 +16,7 @@
 package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +36,6 @@ public class HaxeTypeParameterModel {
   final HaxeTypeListPart part;
   final int index;
 
-  @NotNull
   public static List<HaxeTypeParameterModel> fromParameterSet(@Nullable HaxeTypeParam param) {
     if (null == param) return EMPTY_LIST;
 
@@ -53,8 +51,8 @@ public class HaxeTypeParameterModel {
     return EMPTY_LIST;
   }
 
-  public HaxeTypeParameterModel(@NotNull HaxeTypeParam param,
-                                @NotNull HaxeTypeListPart part,
+  public HaxeTypeParameterModel(HaxeTypeParam param,
+                                HaxeTypeListPart part,
                                 int index) {
     this.parentParam = param;
     this.part = part;

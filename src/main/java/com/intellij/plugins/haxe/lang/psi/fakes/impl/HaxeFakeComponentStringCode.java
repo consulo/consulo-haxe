@@ -1,16 +1,14 @@
 package com.intellij.plugins.haxe.lang.psi.fakes.impl;
 
-import com.intellij.navigation.ItemPresentation;
-import com.intellij.openapi.util.NlsSafe;
+import consulo.navigation.ItemPresentation;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeIdentifier;
 import com.intellij.plugins.haxe.lang.psi.fakes.HaxeFakeComponentName;
 import com.intellij.plugins.haxe.lang.psi.fakes.HaxeFakeNamedComponent;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import icons.HaxeIcons;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 
@@ -67,7 +65,7 @@ public class HaxeFakeComponentStringCode extends HaxeFakeNamedComponent {
     }
 
     @Override
-    public @NotNull PsiElement getNavigationElement() {
+    public PsiElement getNavigationElement() {
         return parent;
     }
 
@@ -76,7 +74,7 @@ public class HaxeFakeComponentStringCode extends HaxeFakeNamedComponent {
         return new ItemPresentation() {
 
             @Override
-            public @NlsSafe @Nullable String getPresentableText() {
+            public @Nullable String getPresentableText() {
                 return parent.getText();
             }
 

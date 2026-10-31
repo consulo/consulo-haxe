@@ -8,10 +8,9 @@ import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -19,7 +18,7 @@ import java.util.List;
 import java.util.Set;
 
 public class HaxeIntroduceUtil {
-    public static @NotNull PsiElement findInsertAfterElementForMethod(@NotNull PsiElement startElement, HaxeClass aClass, boolean readOnly) {
+    public static PsiElement findInsertAfterElementForMethod(PsiElement startElement, HaxeClass aClass, boolean readOnly) {
         // try to add after method if element is inside a method declaration and belongs to same class
         if(PsiTreeUtil.isAncestor(aClass, startElement, true)) {
             HaxeMethodDeclaration parentMethod = PsiTreeUtil.getParentOfType(startElement, HaxeMethodDeclaration.class, HaxeModuleMethodDeclaration.class);
@@ -46,7 +45,7 @@ public class HaxeIntroduceUtil {
 
 
 
-    public static @NotNull PsiElement findInsertBeforeElementFunction(@NotNull PsiElement startElement, HaxeBlockStatement block) {
+    public static PsiElement findInsertBeforeElementFunction(PsiElement startElement, HaxeBlockStatement block) {
         PsiElement insertBeforeElement = startElement;
         PsiElement parent = startElement.getParent();
 
@@ -57,7 +56,7 @@ public class HaxeIntroduceUtil {
         return insertBeforeElement;
     }
 
-    public static @NotNull PsiElement findInsertBeforeElementForVariable(@NotNull PsiElement startElement, HaxeBlockStatement block) {
+    public static PsiElement findInsertBeforeElementForVariable(PsiElement startElement, HaxeBlockStatement block) {
         PsiElement insertBeforeElement = startElement;
         PsiElement parent = startElement.getParent();
 

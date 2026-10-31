@@ -1,23 +1,23 @@
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.configurations.RuntimeConfigurationWarning;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.InvalidDataException;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.WriteExternalException;
-import com.intellij.openapi.project.DumbService;
+import consulo.process.ExecutionException;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.execution.RuntimeConfigurationWarning;
+import consulo.process.ProcessHandler;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.module.Module;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.util.xml.serializer.InvalidDataException;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.xml.serializer.WriteExternalException;
+import consulo.project.DumbService;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport;
@@ -28,8 +28,7 @@ import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /// A HashLink run/debug configuration (experimental): a module (for the Haxe
 /// SDK and source lookup) plus the compiled `.hl` to execute. When the
@@ -90,7 +89,7 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase implements
   }
 
   @Override
-  public @NotNull Lane profilingLane() {
+  public Lane profilingLane() {
     return Lane.HASHLINK;
   }
 
@@ -109,7 +108,7 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase implements
   // --- ModuleBasedConfiguration ---
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new HashLinkRunConfigurationEditor(getProject());
   }
 
@@ -155,13 +154,13 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase implements
   // before before-launch tasks, so the .hl a compile step produces may not
   // exist yet.
   @Override
-  public RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment env) {
+  public RunProfileState getState(Executor executor, ExecutionEnvironment env) {
     // non-null exactly when the IU "Run with Profiler" executor launched us
     // with the HashLink profiler configuration selected
     Integer profilerSamples = HaxeProfilerExecutorSupport.hashlinkSamplesFor(executor);
     return new DapCommandLineRunningState(env, () -> createRunCommandLine(profilerSamples)) {
       @Override
-      protected @NotNull ProcessHandler startProcess() throws ExecutionException {
+      protected ProcessHandler startProcess() throws ExecutionException {
         ProcessHandler handler = super.startProcess();
         if (profilerSamples != null) {
           // the sampler is in-process and live from launch
@@ -238,7 +237,7 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase implements
   }
 
   /** The working directory of a launch: the explicit setting, else the directory of the program, which must resolve. */
-  @NotNull Path effectiveWorkingDirectory(Module module) throws ExecutionException {
+  Path effectiveWorkingDirectory(Module module) throws ExecutionException {
     Path program = resolveProgram(module);
     return workingDirectory.isBlank() ? program.getParent() : resolveAgainstModule(workingDirectory);
   }
@@ -246,7 +245,7 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase implements
   // --- persistence ---
 
   @Override
-  public void readExternal(@NotNull Element element) throws InvalidDataException {
+  public void readExternal(Element element) throws InvalidDataException {
     super.readExternal(element);
     readModule(element);
     hlFilePath = orEmpty(JDOMExternalizerUtil.readField(element, HL_FILE));
@@ -256,7 +255,7 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase implements
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) throws WriteExternalException {
+  public void writeExternal(Element element) throws WriteExternalException {
     super.writeExternal(element); // also serializes the module
     JDOMExternalizerUtil.writeField(element, HL_FILE, hlFilePath);
     JDOMExternalizerUtil.writeField(element, WORKING_DIRECTORY, workingDirectory);

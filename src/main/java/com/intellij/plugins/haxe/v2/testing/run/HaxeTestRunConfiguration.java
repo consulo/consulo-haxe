@@ -1,40 +1,40 @@
 package com.intellij.plugins.haxe.v2.testing.run;
 
-import com.intellij.execution.BeforeRunTask;
-import com.intellij.execution.DefaultExecutionResult;
-import com.intellij.execution.ExecutionException;
-import com.intellij.execution.ExecutionResult;
-import com.intellij.execution.Executor;
-import com.intellij.execution.configurations.CommandLineState;
-import com.intellij.execution.configurations.ConfigurationFactory;
-import com.intellij.execution.configurations.GeneralCommandLine;
-import com.intellij.execution.configurations.LocatableConfigurationBase;
-import com.intellij.execution.configurations.SearchScopeProvidingRunProfile;
+import consulo.execution.BeforeRunTask;
+import consulo.execution.DefaultExecutionResult;
+import consulo.process.ExecutionException;
+import consulo.execution.ExecutionResult;
+import consulo.execution.executor.Executor;
+import consulo.execution.configuration.CommandLineState;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.execution.configuration.LocatableConfigurationBase;
+import consulo.execution.configuration.SearchScopeProvidingRunProfile;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchScopes;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.execution.configurations.RunConfiguration;
-import com.intellij.execution.configurations.RunProfileState;
-import com.intellij.execution.configurations.RuntimeConfigurationError;
-import com.intellij.execution.configurations.RuntimeConfigurationException;
-import com.intellij.execution.process.KillableColoredProcessHandler;
-import com.intellij.execution.process.ProcessHandler;
-import com.intellij.execution.process.ProcessTerminatedListener;
-import com.intellij.execution.runners.ExecutionEnvironment;
-import com.intellij.execution.runners.ProgramRunner;
-import com.intellij.execution.testframework.sm.SMTestRunnerConnectionUtil;
-import com.intellij.execution.testframework.sm.runner.SMRunnerConsolePropertiesProvider;
-import com.intellij.execution.testframework.sm.runner.SMTRunnerConsoleProperties;
-import com.intellij.execution.testframework.ui.BaseTestsOutputConsoleView;
-import com.intellij.notification.NotificationType;
-import com.intellij.openapi.application.ReadAction;
-import com.intellij.openapi.options.SettingsEditor;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.JDOMExternalizerUtil;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.execution.configuration.RunConfiguration;
+import consulo.execution.configuration.RunProfileState;
+import consulo.execution.configuration.RuntimeConfigurationError;
+import consulo.execution.RuntimeConfigurationException;
+import consulo.ide.impl.idea.execution.process.KillableColoredProcessHandler;
+import consulo.process.ProcessHandler;
+import consulo.execution.process.ProcessTerminatedListener;
+import consulo.execution.runner.ExecutionEnvironment;
+import consulo.execution.runner.ProgramRunner;
+import consulo.execution.test.sm.SMTestRunnerConnectionUtil;
+import consulo.execution.test.sm.runner.SMRunnerConsolePropertiesProvider;
+import consulo.execution.test.sm.runner.SMTRunnerConsoleProperties;
+import consulo.execution.test.ui.BaseTestsOutputConsoleView;
+import consulo.ui.NotificationType;
+import consulo.application.ReadAction;
+import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.project.Project;
+import consulo.util.xml.serializer.JDOMExternalizerUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFrameworks;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import com.intellij.plugins.haxe.v2.buildtools.*;
@@ -44,8 +44,7 @@ import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFramework;
 import com.intellij.util.PathUtil;
 import org.jdom.Element;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -79,7 +78,7 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
   private String testClass = "";
   private String testMethod = "";
 
-  public HaxeTestRunConfiguration(@NotNull Project project, @NotNull ConfigurationFactory factory, @Nullable String name) {
+  public HaxeTestRunConfiguration(Project project, ConfigurationFactory factory, @Nullable String name) {
     super(project, factory, name);
   }
 
@@ -106,7 +105,7 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
   }
 
   /** Narrows the run to several suite classes (a file, directory or multi-selection run). */
-  public void setSingleRun(@NotNull List<String> testClassNames) {
+  public void setSingleRun(List<String> testClassNames) {
     setSingleRun(String.join(SUITE_SEPARATOR, testClassNames), null);
   }
 
@@ -115,7 +114,6 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
     return testClass;
   }
 
-  @NotNull
   public List<String> getTestClasses() {
     return testClass.isEmpty() ? List.of() : List.of(testClass.split(SUITE_SEPARATOR));
   }
@@ -236,7 +234,6 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
       () -> HaxeTestCompileArguments.compileArguments(getProject(), buildFilePath, filterPattern, singleRun()));
   }
 
-  @NotNull
   private String buildActionName() {
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(buildFilePath);
     HaxeBuildFileType type = file == null ? null : HaxeBuildFileScanner.detectType(getProject(), file);
@@ -244,7 +241,7 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
   }
 
   @Override
-  public @NotNull SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
+  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
     return new HaxeTestRunConfigurationEditor(getProject());
   }
 
@@ -291,19 +288,19 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
   }
 
   @Override
-  public @NotNull SMTRunnerConsoleProperties createTestConsoleProperties(@NotNull Executor executor) {
+  public SMTRunnerConsoleProperties createTestConsoleProperties(Executor executor) {
     return new HaxeTestConsoleProperties(this, executor);
   }
 
   @Override
-  public @Nullable RunProfileState getState(@NotNull Executor executor, @NotNull ExecutionEnvironment environment)
+  public @Nullable RunProfileState getState(Executor executor, ExecutionEnvironment environment)
     throws ExecutionException {
     HaxeProjectTrust.requireTrustForRun(getProject());
     return new TestCommandLineState(environment);
   }
 
   @Override
-  public void readExternal(@NotNull Element element) {
+  public void readExternal(Element element) {
     super.readExternal(element);
     buildFilePath = StringUtil.notNullize(JDOMExternalizerUtil.readField(element, BUILD_FILE));
     filterPattern = StringUtil.notNullize(JDOMExternalizerUtil.readField(element, FILTER_PATTERN));
@@ -312,7 +309,7 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
   }
 
   @Override
-  public void writeExternal(@NotNull Element element) {
+  public void writeExternal(Element element) {
     super.writeExternal(element);
     JDOMExternalizerUtil.writeField(element, BUILD_FILE, buildFilePath);
     JDOMExternalizerUtil.writeField(element, FILTER_PATTERN, filterPattern);
@@ -322,12 +319,12 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
 
   private final class TestCommandLineState extends CommandLineState {
 
-    private TestCommandLineState(@NotNull ExecutionEnvironment environment) {
+    private TestCommandLineState(ExecutionEnvironment environment) {
       super(environment);
     }
 
     @Override
-    public @NotNull ExecutionResult execute(@NotNull Executor executor, @NotNull ProgramRunner<?> runner)
+    public ExecutionResult execute(Executor executor, ProgramRunner<?> runner)
       throws ExecutionException {
       ProcessHandler processHandler = startProcess();
       SMTRunnerConsoleProperties properties = createTestConsoleProperties(executor);
@@ -337,7 +334,7 @@ public class HaxeTestRunConfiguration extends LocatableConfigurationBase<RunProf
     }
 
     @Override
-    protected @NotNull ProcessHandler startProcess() throws ExecutionException {
+    protected ProcessHandler startProcess() throws ExecutionException {
       HaxeUnsavedDocuments.saveAll();
       HaxeTestLaunchPlanner.Plan plan = ReadAction.computeBlocking(
         () -> HaxeTestLaunchPlanner.planFor(HaxeTestRunConfiguration.this));

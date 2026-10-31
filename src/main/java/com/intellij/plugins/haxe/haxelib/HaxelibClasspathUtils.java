@@ -20,21 +20,21 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import com.google.common.base.Joiner;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.roots.ModifiableRootModel;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.roots.OrderRootType;
-import com.intellij.openapi.roots.RootProvider;
-import com.intellij.openapi.roots.libraries.Library;
-import com.intellij.openapi.roots.libraries.LibraryTable;
-import com.intellij.openapi.roots.libraries.LibraryTablesRegistrar;
-import com.intellij.openapi.util.Computable;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
+import consulo.module.Module;
+import consulo.project.Project;
+import consulo.content.bundle.Sdk;
+import consulo.module.content.layer.ModifiableRootModel;
+import consulo.module.content.ModuleRootManager;
+import consulo.content.OrderRootType;
+import consulo.content.RootProvider;
+import consulo.content.library.Library;
+import consulo.content.library.LibraryTable;
+import consulo.content.library.LibraryTablesRegistrar;
+import consulo.application.util.function.Computable;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.psi.HXMLPsiImplUtil;
 import com.intellij.plugins.haxe.config.HaxeTarget;
@@ -42,13 +42,12 @@ import com.intellij.plugins.haxe.hxml.psi.HXMLClasspath;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleSettings;
 import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.PsiFileFactory;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.util.io.URLUtil;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiFileFactory;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.util.io.URLUtil;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.io.LocalFileFinder;
 
 import java.io.File;
@@ -73,8 +72,7 @@ public class HaxelibClasspathUtils {
    * @param project a project to get the class path settings for.
    * @return a list of class path URLs.
    */
-  @NotNull
-  public static HaxeClasspath getUnmanagedProjectLibraryClasspath(@NotNull Project project) {
+  public static HaxeClasspath getUnmanagedProjectLibraryClasspath(Project project) {
 
     LibraryTable libraryTable = LibraryTablesRegistrar.getInstance().getLibraryTable(project);
 
@@ -109,8 +107,7 @@ public class HaxelibClasspathUtils {
    * @return a (possibly empty) list of libraries that are specified for the
    *         project (in the library pane).
    */
-  @NotNull
-  public static List<String> getProjectLibraryNames(@NotNull Project project) {
+  public static List<String> getProjectLibraryNames(Project project) {
     return getProjectLibraryNames(project, false);
   }
 
@@ -124,8 +121,7 @@ public class HaxelibClasspathUtils {
    * @return a (possibly empty) list of libraries that are specified for the
    *         project (in the library pane).
    */
-  @NotNull
-  public static List<String> getProjectLibraryNames(@NotNull Project project, boolean filterManagedLibs) {
+  public static List<String> getProjectLibraryNames(Project project, boolean filterManagedLibs) {
     List<String> nameList = new ArrayList<String>();
     LibraryTable libraryTable = LibraryTablesRegistrar.getInstance().getLibraryTable(project);
     Library[] libraries = libraryTable.getLibraries();
@@ -145,7 +141,6 @@ public class HaxelibClasspathUtils {
    * @param libraryTable to load
    * @return the classpath
    */
-  @NotNull
   private static HaxeClasspath loadClasspathFrom(LibraryTable libraryTable) {
     HaxeClasspath classpath = new HaxeClasspath();
     Library[] libraries = libraryTable.getLibraries();
@@ -170,8 +165,7 @@ public class HaxelibClasspathUtils {
    * @return a (possibly empty) list of the classpaths for all of the libraries
    *         that are specified on the project (in the library pane).
    */
-  @NotNull
-  public static HaxeClasspath getProjectLibraryClasspath(@NotNull Project project) {
+  public static HaxeClasspath getProjectLibraryClasspath(Project project) {
     LibraryTable libraryTable = LibraryTablesRegistrar.getInstance().getLibraryTable(project);
     return loadClasspathFrom(libraryTable);
   }
@@ -184,8 +178,7 @@ public class HaxelibClasspathUtils {
    * @return a (possibly empty) collection of class paths.  These are NOT
    *         necessarily properly ordered, but they are unique.
    */
-  @NotNull
-  public static HaxeClasspath getSdkClasspath(@NotNull Sdk sdk) {
+  public static HaxeClasspath getSdkClasspath(Sdk sdk) {
     HaxeClasspath classpath = new HaxeClasspath();
     RootProvider rootProvider = sdk.getRootProvider();
     OrderRootType interestingRootTypes[] = {OrderRootType.SOURCES, OrderRootType.CLASSES};
@@ -207,8 +200,7 @@ public class HaxelibClasspathUtils {
    * @return a (possibly empty) collection of classpaths.  These are NOT
    *         necessarily properly ordered, but they are unique.
    */
-  @NotNull
-  public static HaxeClasspath getModuleClasspath(@NotNull Module module) {
+  public static HaxeClasspath getModuleClasspath(Module module) {
     ModuleRootManager rootManager = ModuleRootManager.getInstance(module);
     if (null == rootManager) return HaxeClasspath.EMPTY_CLASSPATH;
 
@@ -225,8 +217,7 @@ public class HaxelibClasspathUtils {
    * @param module - the module to be compiled.
    * @return HaxeClasspath according to the module compilation options.
    */
-  @NotNull
-  public static HaxeClasspath getImplicitClassPath(@NotNull Module module) {
+  public static HaxeClasspath getImplicitClassPath(Module module) {
 
     // Figure out which target is being compiled to, because that tells us
     // which backend implementation to use on the classpath.
@@ -262,8 +253,7 @@ public class HaxelibClasspathUtils {
    *         be properly ordered and are unique; duplicates occurring
    *         later in the list are removed.
    */
-  @NotNull
-  public static HaxeClasspath getFullClasspath(@NotNull Module module) {
+  public static HaxeClasspath getFullClasspath(Module module) {
     HaxeClasspath classpath = new HaxeClasspath(getImplicitClassPath(module));
     classpath.addAll(getModuleClasspath(module));
     classpath.addAll(getProjectLibraryClasspath(module.getProject()));
@@ -276,7 +266,7 @@ public class HaxelibClasspathUtils {
   /**
    * Local classpaths of specified libraries and their dependencies.
    */
-  public static Set<String> getHaxelibLibrariesClasspaths(@NotNull Sdk sdk,VirtualFile workDir, String... libNames) {
+  public static Set<String> getHaxelibLibrariesClasspaths(Sdk sdk,VirtualFile workDir, String... libNames) {
     Set<String> result = new HashSet<>();
 
     ArrayList<String> args = new ArrayList<>();
@@ -305,8 +295,7 @@ public class HaxelibClasspathUtils {
    *             Empty matches everything.
    * @return
    */
-  @NotNull
-  public static List<String> getAvailableLibrariesMatching(@NotNull Sdk sdk, @NotNull String word) {
+  public static List<String> getAvailableLibrariesMatching(Sdk sdk, String word) {
     List<String> stringList = HaxelibCommandUtils.issueHaxelibCommand(sdk, null,"search", word);
     if (stringList.size() > 0) {
       // Last line is the count of libraries found.
@@ -323,8 +312,7 @@ public class HaxelibClasspathUtils {
    * @param sdk
    * @return
    */
-  @NotNull
-  public static List<String> getProjectDisplayInformation(@NotNull Module module, @NotNull File dir, @NotNull String executable, @NotNull Sdk sdk) {
+  public static List<String> getProjectDisplayInformation(Module module, File dir, String executable, Sdk sdk) {
     List<String> strings1 = Collections.EMPTY_LIST;
 
     ModuleLibraryCache cache = HaxelibProjectUpdater.getLibraryCache(module);
@@ -354,8 +342,7 @@ public class HaxelibClasspathUtils {
    * @param text to parse.
    * @return A (possibly empty) list containing all of the classpaths found in the text.
    */
-  @NotNull
-  public static List<String> getHXMLFileClasspaths(@NotNull Project project, @NotNull String text) {
+  public static List<String> getHXMLFileClasspaths(Project project, String text) {
     if (text.isEmpty()) {
       return Collections.EMPTY_LIST;
     }
@@ -380,7 +367,7 @@ public class HaxelibClasspathUtils {
    * @return a VirtualFile if found, or null otherwise.
    */
   @Nullable
-  public static VirtualFile findFileOnClasspath(@NotNull final Module module, @NotNull final String filePath) {
+  public static VirtualFile findFileOnClasspath(final Module module, final String filePath) {
     if (filePath.isEmpty()) {
       return null;
     }
@@ -417,7 +404,7 @@ public class HaxelibClasspathUtils {
    * @return
    */
   @Nullable
-  private static VirtualFile findFileOnOneClasspath(@NotNull HaxeClasspath cp, @NotNull final String filePath) {
+  private static VirtualFile findFileOnOneClasspath(HaxeClasspath cp, final String filePath) {
     final VirtualFileManager vfmInstance = VirtualFileManager.getInstance();
 
     class MyLambda implements HaxeClasspath.Lambda {
@@ -454,8 +441,8 @@ public class HaxelibClasspathUtils {
    *         null if none appear there.
    */
   @Nullable
-  public static VirtualFile findFirstFileOnClasspath(@NotNull final Module module,
-                                                     @NotNull final java.util.Collection<VirtualFile> files) {
+  public static VirtualFile findFirstFileOnClasspath(final Module module,
+                                                     final java.util.Collection<VirtualFile> files) {
     if (files.isEmpty()) {
       return null;
     }

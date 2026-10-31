@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.runner.debugger.exceptions;
 
-import com.intellij.util.xmlb.annotations.Attribute;
-import com.intellij.xdebugger.breakpoints.XBreakpointProperties;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.xml.serializer.annotation.Attribute;
+import consulo.execution.debug.breakpoint.XBreakpointProperties;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Persistent state of a Haxe exception breakpoint.
@@ -43,7 +42,7 @@ public class HaxeExceptionBreakpointProperties
   }
 
   @Override
-  public void loadState(@NotNull HaxeExceptionBreakpointProperties state) {
+  public void loadState(HaxeExceptionBreakpointProperties state) {
     className = state.className;
     notifyCaught = state.notifyCaught;
     notifyUncaught = state.notifyUncaught;

@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.ide.lookup;
 
-import com.intellij.codeInsight.completion.InsertionContext;
-import com.intellij.codeInsight.lookup.LookupElement;
-import com.intellij.codeInsight.lookup.LookupElementPresentation;
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.completion.lookup.InsertionContext;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.completion.lookup.LookupElementPresentation;
+import consulo.application.AllIcons;
+import consulo.language.editor.WriteCommandAction;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
 import com.intellij.openapi.util.text.Strings;
 import com.intellij.plugins.haxe.ide.documentation.providers.HaxeMetadataDocumentations;
-import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 
@@ -47,12 +46,12 @@ public class HaxeMetadataLookupElement extends LookupElement {
     }
 
     @Override
-    public @NotNull String getLookupString() {
+    public String getLookupString() {
         return presentableText;
     }
 
     @Override
-    public void renderElement(@NotNull LookupElementPresentation presentation) {
+    public void renderElement(LookupElementPresentation presentation) {
         presentation.setItemText(presentableText);
         presentation.setTypeText(typeText);
         presentation.setTailText(tailText);
@@ -60,7 +59,7 @@ public class HaxeMetadataLookupElement extends LookupElement {
     }
 
     @Override
-    public void handleInsert(@NotNull InsertionContext context) {
+    public void handleInsert(InsertionContext context) {
         super.handleInsert(context);
         WriteCommandAction.writeCommandAction(context.getProject(), context.getFile()).run(() -> {
             int startOffset = context.getStartOffset();

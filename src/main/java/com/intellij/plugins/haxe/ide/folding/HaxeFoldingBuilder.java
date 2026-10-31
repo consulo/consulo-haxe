@@ -19,23 +19,22 @@
  */
 package com.intellij.plugins.haxe.ide.folding;
 
-import com.intellij.codeInsight.folding.CodeFoldingSettings;
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.folding.FoldingBuilder;
-import com.intellij.lang.folding.FoldingDescriptor;
-import com.intellij.openapi.editor.Document;
+import consulo.language.editor.folding.CodeFoldingSettings;
+import consulo.language.ast.ASTNode;
+import consulo.language.editor.folding.FoldingBuilder;
+import consulo.language.editor.folding.FoldingDescriptor;
+import consulo.document.Document;
 import com.intellij.openapi.util.Key;
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.HaxeCommenter;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeUsingStatement;
 import com.intellij.plugins.haxe.util.HaxeStringUtil;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.impl.source.tree.CompositeElement;
-import com.intellij.psi.tree.IElementType;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.impl.ast.CompositeElement;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -46,7 +45,7 @@ import java.util.regex.Pattern;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
-import static com.intellij.psi.TokenType.WHITE_SPACE;
+import static consulo.language.ast.TokenType.WHITE_SPACE;
 
 public class HaxeFoldingBuilder implements FoldingBuilder {
 
@@ -127,9 +126,8 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
   }
 
 
-  @NotNull
   @Override
-  public FoldingDescriptor[] buildFoldRegions(@NotNull ASTNode node, @NotNull Document document) {
+  public FoldingDescriptor[] buildFoldRegions(ASTNode node, Document document) {
     List<FoldingDescriptor> descriptorList = new ArrayList<>();
     List<RegionMarker> regionMarkers = new ArrayList<>();
     List<RegionMarker> ccMarkers = new ArrayList<>();
@@ -144,7 +142,7 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
     return descriptorList.toArray(descriptors);
   }
 
-  private static void buildFolding(@NotNull ASTNode node, List<FoldingDescriptor> descriptors,
+  private static void buildFolding(ASTNode node, List<FoldingDescriptor> descriptors,
                                    List<RegionMarker> regionMarkers,
                                    List<RegionMarker> ccMarkers) {
     final IElementType elementType = node.getElementType();
@@ -329,7 +327,7 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
     return text.trim();
   }
 
-  private static String strip(@NotNull String text, @Nullable String prefix, @Nullable String suffix) {
+  private static String strip(String text, @Nullable String prefix, @Nullable String suffix) {
     String stripped = text.trim();
     if (null != prefix) stripped = HaxeStringUtil.stripPrefix(stripped, prefix);
     if (null != suffix) stripped = HaxeStringUtil.stripSuffix(stripped, suffix);
@@ -366,7 +364,6 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
    * @param node The Compiler Conditional node.
    * @return a placeholder string for code folding.
    */
-  @NotNull
   private static String getCCPlaceholder(ASTNode node) {
     StringBuilder s = new StringBuilder();
     s.append(node.getText());
@@ -386,13 +383,13 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
     return new RegionMarker(CC_REGION, node, null, RegionMarker.Type.CC);
   }
 
-  private static FoldingDescriptor buildCodeBlockFolding(@NotNull ASTNode node) {
+  private static FoldingDescriptor buildCodeBlockFolding(ASTNode node) {
     final ASTNode openBrace = node.getFirstChildNode();
     final ASTNode closeBrace = node.getLastChildNode();
 
     return buildBlockFolding(node, openBrace, closeBrace, PLCURLY, PRCURLY);
   }
-  private static FoldingDescriptor buildReificationFolding(@NotNull ASTNode node) {
+  private static FoldingDescriptor buildReificationFolding(ASTNode node) {
     // MACRO_EXPRESSION_REIFICATION contains a set of different reification expressions so we need to go one level deeper.
     ASTNode reification = node.getFirstChildNode();
 
@@ -402,20 +399,20 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
     return buildBlockFolding(node, openBrace, closeBrace, PLCURLY, PRCURLY);
   }
 
-  private static FoldingDescriptor buildCollectionBlockFolding(@NotNull ASTNode node) {
+  private static FoldingDescriptor buildCollectionBlockFolding(ASTNode node) {
     final ASTNode openBrace = node.getFirstChildNode();
     final ASTNode closeBrace = node.getLastChildNode();
 
     return buildBlockFolding(node, openBrace, closeBrace, PLBRACK, PRBRACK);
   }
 
-  private static FoldingDescriptor buildBodyBlockFolding(@NotNull ASTNode node) {
+  private static FoldingDescriptor buildBodyBlockFolding(ASTNode node) {
     final ASTNode openBrace = node.getFirstChildNode();
     final ASTNode closeBrace = node.getLastChildNode();
 
     return buildBlockFolding(node, openBrace, closeBrace, PLCURLY, PRCURLY );
   }
-  private static FoldingDescriptor buildXmlTagFolding(@NotNull ASTNode node) {
+  private static FoldingDescriptor buildXmlTagFolding(ASTNode node) {
     ASTNode parent = node.getTreeParent();
     ASTNode endNode = parent.getLastChildNode();
     boolean isSelfClosing = endNode.getText().endsWith("/>");
@@ -436,7 +433,7 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
 
   }
 
-  private static FoldingDescriptor buildBlockFolding(@NotNull ASTNode node, ASTNode openBrace, ASTNode closeBrace, IElementType openElementType, IElementType closeElementType) {
+  private static FoldingDescriptor buildBlockFolding(ASTNode node, ASTNode openBrace, ASTNode closeBrace, IElementType openElementType, IElementType closeElementType) {
     TextRange textRange;
     if (openBrace != null && closeBrace != null && openBrace.getElementType() == openElementType && closeBrace.getElementType() == closeElementType) {
       textRange = new TextRange(openBrace.getTextRange().getEndOffset(), closeBrace.getStartOffset());
@@ -465,7 +462,7 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
 
     return null;
   }
-  private static FoldingDescriptor buildMultilineCommentFolding(@NotNull ASTNode start) {
+  private static FoldingDescriptor buildMultilineCommentFolding(ASTNode start) {
     ASTNode end = start;
     ASTNode next = start;
 
@@ -516,7 +513,7 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
     };
   }
 
-  private static FoldingDescriptor buildImportsFolding(@NotNull ASTNode node) {
+  private static FoldingDescriptor buildImportsFolding(ASTNode node) {
     final ASTNode lastImportNode = findLastImportNode(node);
     if (!node.equals(lastImportNode)) {
       return new FoldingDescriptor(node, buildImportsFoldingTextRange(node, lastImportNode));
@@ -532,12 +529,12 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
     return new TextRange(nodeStartFrom.getStartOffset(), lastNode.getTextRange().getEndOffset());
   }
 
-  private static boolean isFirstImportStatement(@NotNull ASTNode node) {
+  private static boolean isFirstImportStatement(ASTNode node) {
     ASTNode prevNode = UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpacesAndComments(node);
     return prevNode == null || !isImportOrUsingStatement(prevNode.getElementType());
   }
 
-  private static ASTNode findLastImportNode(@NotNull ASTNode node) {
+  private static ASTNode findLastImportNode(ASTNode node) {
     ASTNode lastImportNode = node;
     ASTNode nextNode = UsefulPsiTreeUtil.getNextSiblingSkipWhiteSpacesAndComments(node);
     while (nextNode != null && isImportOrUsingStatement(nextNode.getElementType())) {
@@ -556,12 +553,12 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
 
   @Nullable
   @Override
-  public String getPlaceholderText(@NotNull ASTNode node) {
+  public String getPlaceholderText(ASTNode node) {
     return PLACEHOLDER_TEXT;
   }
 
   @Override
-  public boolean isCollapsedByDefault(@NotNull ASTNode node) {
+  public boolean isCollapsedByDefault(ASTNode node) {
     final PsiElement psiElement = node.getPsi();
 
     final CodeFoldingSettings settings = CodeFoldingSettings.getInstance();
@@ -585,7 +582,7 @@ public class HaxeFoldingBuilder implements FoldingBuilder {
     return false;
   }
 
-  private boolean hasRegionMarker(@NotNull ASTNode node) {
+  private boolean hasRegionMarker(ASTNode node) {
     return node.getUserData(REGION_DEFINITION_KEY) != null;
   }
 

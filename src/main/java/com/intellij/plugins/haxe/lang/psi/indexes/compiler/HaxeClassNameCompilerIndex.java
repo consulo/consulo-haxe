@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.compiler;
 
-import com.intellij.openapi.project.Project;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeClassLookupData;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
@@ -8,12 +8,11 @@ import com.intellij.plugins.haxe.lang.psi.indexes.unified.LookupUtil;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerTypeCatalogService;
-import com.intellij.psi.search.GlobalSearchScope;
+import consulo.language.psi.scope.GlobalSearchScope;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The compiler leg of the unified class-name lookup: macro-generated types
@@ -27,12 +26,12 @@ import org.jetbrains.annotations.Nullable;
  */
 public class HaxeClassNameCompilerIndex {
 
-    public static Collection<String> getAllKeys(@NotNull Project project) {
+    public static Collection<String> getAllKeys(Project project) {
         return HaxeCompilerTypeCatalogService.getInstance(project).allNames();
     }
 
-    public static List<HaxeClassLookupData> getCompletionData(@NotNull String name,
-                                                              @NotNull Project project,
+    public static List<HaxeClassLookupData> getCompletionData(String name,
+                                                              Project project,
                                                               @SuppressWarnings("unused") @Nullable GlobalSearchScope scope) {
         HaxeCompilerTypeCatalogService catalog = HaxeCompilerTypeCatalogService.getInstance(project);
         List<HaxeClassLookupData> result = new ArrayList<>();
@@ -47,8 +46,8 @@ public class HaxeClassNameCompilerIndex {
         return result;
     }
 
-    public static Collection<HaxeClass> getByNameFiltered(@NotNull String name,
-                                                          @NotNull Project project,
+    public static Collection<HaxeClass> getByNameFiltered(String name,
+                                                          Project project,
                                                           @SuppressWarnings("unused") @Nullable GlobalSearchScope scope) {
         HaxeCompilerTypeCatalogService catalog = HaxeCompilerTypeCatalogService.getInstance(project);
         List<HaxeClass> result = new ArrayList<>();

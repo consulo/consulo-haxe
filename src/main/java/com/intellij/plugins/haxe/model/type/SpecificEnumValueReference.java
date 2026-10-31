@@ -17,10 +17,9 @@ package com.intellij.plugins.haxe.model.type;
 
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,13 +38,13 @@ public class SpecificEnumValueReference extends SpecificTypeReference {
 
   // TODO: Make this work for abstract enums, too...
 
-  public SpecificEnumValueReference(@NotNull HaxeEnumValueDeclaration enumValue, @NotNull PsiElement context,
+  public SpecificEnumValueReference(HaxeEnumValueDeclaration enumValue, PsiElement context,
                                     @Nullable HaxeGenericResolver resolver) {
     this(enumValue, context, resolver, null);
   }
 
-  public SpecificEnumValueReference(@NotNull HaxeEnumValueDeclaration enumValue, @NotNull PsiElement context,
-                                    @NotNull HaxeGenericResolver resolver, @Nullable Object constantValue) {
+  public SpecificEnumValueReference(HaxeEnumValueDeclaration enumValue, PsiElement context,
+                                    HaxeGenericResolver resolver, @Nullable Object constantValue) {
     super(context);
     HaxeEnumDeclaration enumElement =
       PsiTreeUtil.getStubOrPsiParentOfType(enumValue, HaxeEnumDeclaration.class);
@@ -58,7 +57,6 @@ public class SpecificEnumValueReference extends SpecificTypeReference {
     this.constantValue = constantValue;
   }
 
-  @NotNull
   public HaxeResolveResult asResolveResult() {
     return HaxeResolveResult.create(enumClass.getHaxeClass());
   }
@@ -67,17 +65,14 @@ public class SpecificEnumValueReference extends SpecificTypeReference {
     return new SpecificEnumValueReference(this.declaration, this.context, this.resolver, this.constantValue);
   }
 
-  @NotNull
   public SpecificHaxeClassReference getEnumClass() {
     return enumClass;
   }
 
-  @NotNull
   public HaxeEnumValueModel getModel() {
     return (HaxeEnumValueModel)declaration.getModel();
   }
 
-  @NotNull
   public ResultHolder getType() {
     HaxeEnumValueModel model = getModel();
     ResultHolder type = model.getResultType(resolver);
@@ -105,7 +100,7 @@ public class SpecificEnumValueReference extends SpecificTypeReference {
   }
 
   @Override
-  public void appendCacheKey(@NotNull StringBuilder out, @NotNull Set<SpecificTypeReference> walkPath) {
+  public void appendCacheKey(StringBuilder out, Set<SpecificTypeReference> walkPath) {
     if (!walkPath.add(this)) {
       out.append(CACHE_KEY_CYCLE);
       return;
@@ -174,7 +169,7 @@ public class SpecificEnumValueReference extends SpecificTypeReference {
 
   private static List<HaxeArgument> convertParameterList(HaxeEnumValueConstructorModel model) {
     List<HaxeArgument> arguments = new ArrayList<>();
-    @NotNull List<HaxeParameter> list = model.getConstructorParameters().getParameterList();
+    List<HaxeParameter> list = model.getConstructorParameters().getParameterList();
     for (int i = 0; i < list.size(); i++) {
       HaxeParameter parameter = list.get(i);
       arguments.add(mapToArgument(parameter, i));

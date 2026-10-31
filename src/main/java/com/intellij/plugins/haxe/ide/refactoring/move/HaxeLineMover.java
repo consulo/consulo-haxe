@@ -1,26 +1,25 @@
 package com.intellij.plugins.haxe.ide.refactoring.move;
 
-import com.intellij.codeInsight.editorActions.moveUpDown.LineMover;
-import com.intellij.codeInsight.editorActions.moveUpDown.LineRange;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.LogicalPosition;
-import com.intellij.openapi.util.Pair;
+import consulo.language.editor.moveUpDown.LineMover;
+import consulo.language.editor.moveUpDown.LineRange;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.LogicalPosition;
+import consulo.util.lang.Pair;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.parser.HaxeLazyWithOwner;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.isWhitespaceOrComment;
 
 public abstract class HaxeLineMover extends LineMover {
 
-    protected @NotNull LineRange getLineAfter(LineRange range) {
+    protected LineRange getLineAfter(LineRange range) {
         return new LineRange(range.endLine, range.endLine + 1);
     }
 
@@ -53,7 +52,7 @@ public abstract class HaxeLineMover extends LineMover {
                 elementAt = UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpacesAndComments(elementAt);
                 // getting last psi on line, need to skip "invisible scopes" like switchCase
                 if(elementAt instanceof HaxeSwitchCase switchCase) {
-                    @NotNull PsiElement[] children = switchCase.getChildren();
+                    PsiElement[] children = switchCase.getChildren();
                     if(children.length>0) {
                         elementAt = children[children.length - 1];
                     }
@@ -76,7 +75,7 @@ public abstract class HaxeLineMover extends LineMover {
         return elementAt;
     }
 
-    protected boolean parentIsCodeBlock(@NotNull PsiElement expression) {
+    protected boolean parentIsCodeBlock(PsiElement expression) {
         PsiElement parent = expression.getParent();
         return switch (parent) {
             case HaxeBlockStatement ignored -> true;
@@ -98,7 +97,7 @@ public abstract class HaxeLineMover extends LineMover {
     }
 
     @Nullable
-    protected HaxeNamedComponent findComponentOnLine(@Nullable PsiElement element, @NotNull Document document, int expandedLine) {
+    protected HaxeNamedComponent findComponentOnLine(@Nullable PsiElement element, Document document, int expandedLine) {
         if (element == null) return null;
         PsiElement sibling = element;
         while (!(sibling instanceof HaxeNamedComponent component)) {
@@ -126,7 +125,7 @@ public abstract class HaxeLineMover extends LineMover {
             // haxe spesific fix for getElementRange, it returns HaxeModule as end element for some module declarations
             // this can in some cases expand the range to include other members
             if(PsiTreeUtil.isAncestor(selectionPsiEnd, selectionPsiStart, true)) {
-                @NotNull PsiElement[] children = selectionPsiEnd.getChildren();
+                PsiElement[] children = selectionPsiEnd.getChildren();
                 for (PsiElement child : children) {
                     if(PsiTreeUtil.isAncestor(child, selectionPsiStart, false)) {
                         PsiElement commonContext = PsiTreeUtil.findCommonContext(child, selectionPsiStart);
@@ -167,7 +166,7 @@ public abstract class HaxeLineMover extends LineMover {
     }
 
     @Nullable
-    protected static Pair<PsiElement, PsiElement> getElementRange(@NotNull Editor editor, @NotNull PsiFile file, @NotNull LineRange range) {
+    protected static Pair<PsiElement, PsiElement> getElementRange(Editor editor, PsiFile file, LineRange range) {
 
         int startOffset = editor.logicalPositionToOffset(new LogicalPosition(range.startLine, 0));
         PsiElement startingElement = firstNonWhiteElement(startOffset, file, true);

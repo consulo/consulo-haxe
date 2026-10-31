@@ -1,15 +1,15 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ReadAction;
+import consulo.application.ApplicationManager;
+import consulo.application.ReadAction;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.module.ModuleManager;
-import com.intellij.openapi.project.DumbService;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.psi.search.GlobalSearchScope;
-import com.intellij.util.indexing.FileBasedIndex;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.stub.FileBasedIndex;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
 import com.intellij.plugins.haxe.display.protocol.server.HaxeServerContext;
 import com.intellij.plugins.haxe.display.protocol.server.ModuleInfo;
@@ -29,9 +29,7 @@ import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import lombok.CustomLog;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.TestOnly;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The compiler's catalog of generated types: every type the compilation
@@ -54,7 +52,7 @@ import org.jetbrains.annotations.TestOnly;
 public final class HaxeCompilerTypeCatalogService {
 
   /** One compiler-known type without source; {@code fqn} is its qualified name in the form the class-name indexes use. */
-  public record GeneratedType(@NotNull String contextKey, @NotNull String fqn, @NotNull String name) {
+  public record GeneratedType(String contextKey, String fqn, String name) {
   }
 
   /**
@@ -63,10 +61,10 @@ public final class HaxeCompilerTypeCatalogService {
    * changes whenever it retypes the module; the next fill reuses the entries
    * of modules whose sign is unchanged.
    */
-  private record ContextCatalog(@NotNull HaxeCompilerDisplayService.DisplayContext context,
-                                @NotNull Map<String, GeneratedType> byFqn,
-                                @NotNull Map<String, List<GeneratedType>> byName,
-                                @NotNull Map<String, String> moduleSigns) {
+  private record ContextCatalog(HaxeCompilerDisplayService.DisplayContext context,
+                                Map<String, GeneratedType> byFqn,
+                                Map<String, List<GeneratedType>> byName,
+                                Map<String, String> moduleSigns) {
   }
 
   private static final long FAILURE_COOLDOWN_MS = 60_000;
@@ -78,19 +76,17 @@ public final class HaxeCompilerTypeCatalogService {
   /** Limits fill attempts while the catalog stays empty for a legitimate reason (no contexts, server off). */
   private volatile long lastFillScheduledAt;
 
-  public HaxeCompilerTypeCatalogService(@NotNull Project project) {
+  public HaxeCompilerTypeCatalogService(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeCompilerTypeCatalogService getInstance(@NotNull Project project) {
+  public static HaxeCompilerTypeCatalogService getInstance(Project project) {
     return project.getService(HaxeCompilerTypeCatalogService.class);
   }
 
   // --- queries (cache-only, safe under the read lock) ---
 
-  @NotNull
-  public List<GeneratedType> byName(@NotNull String name) {
+  public List<GeneratedType> byName(String name) {
     if (!shouldAnswer()) return List.of();
     List<GeneratedType> result = new ArrayList<>();
     for (ContextCatalog catalog : catalogs.values()) {
@@ -99,8 +95,7 @@ public final class HaxeCompilerTypeCatalogService {
     return result;
   }
 
-  @NotNull
-  public List<GeneratedType> byFqn(@NotNull String fqn) {
+  public List<GeneratedType> byFqn(String fqn) {
     if (!shouldAnswer()) return List.of();
     List<GeneratedType> result = new ArrayList<>();
     for (ContextCatalog catalog : catalogs.values()) {
@@ -111,7 +106,6 @@ public final class HaxeCompilerTypeCatalogService {
   }
 
   /** The FQN of every generated type: the compiler's share of qualified-name enumeration. */
-  @NotNull
   public Set<String> allFqns() {
     if (!shouldAnswer()) return Set.of();
     Set<String> result = new HashSet<>();
@@ -121,7 +115,6 @@ public final class HaxeCompilerTypeCatalogService {
     return result;
   }
 
-  @NotNull
   public Set<String> allNames() {
     if (!shouldAnswer()) return Set.of();
     Set<String> result = new HashSet<>();
@@ -137,7 +130,7 @@ public final class HaxeCompilerTypeCatalogService {
    * answers null. Call in a read action.
    */
   @Nullable
-  public HaxeClassModel renderedClass(@NotNull GeneratedType entry) {
+  public HaxeClassModel renderedClass(GeneratedType entry) {
     ContextCatalog catalog = catalogs.get(entry.contextKey());
     if (catalog == null) return null;
     return HaxeCompilerResolveService.getInstance(project).blueprintClass(catalog.context(), entry.fqn());
@@ -161,16 +154,14 @@ public final class HaxeCompilerTypeCatalogService {
    * stay background-scheduled and never run in unit-test mode). Performs the
    * warm-up compile and server round-trips on the calling thread.
    */
-  @TestOnly
   public void fillNowForTests() {
     clearCaches();
     fillAllContexts();
   }
 
   /** Synchronous materialization for the gated live-integration tests: hydrates the blueprint, then renders. */
-  @TestOnly
   @Nullable
-  public HaxeClassModel materializeNowForTests(@NotNull GeneratedType entry) {
+  public HaxeClassModel materializeNowForTests(GeneratedType entry) {
     ContextCatalog catalog = catalogs.get(entry.contextKey());
     if (catalog == null) return null;
     HaxeCompilerResolveService.getInstance(project).hydrateNowForTests(catalog.context(), entry.fqn());
@@ -209,7 +200,6 @@ public final class HaxeCompilerTypeCatalogService {
   }
 
   /** Every module's display context, one per context key. */
-  @NotNull
   private Map<String, HaxeCompilerDisplayService.DisplayContext> moduleContexts() {
     return ReadAction.computeBlocking(() -> {
       Map<String, HaxeCompilerDisplayService.DisplayContext> contexts = new LinkedHashMap<>();
@@ -224,7 +214,7 @@ public final class HaxeCompilerTypeCatalogService {
     });
   }
 
-  private void fillContext(@NotNull String contextKey, @NotNull HaxeCompilerDisplayService.DisplayContext context) {
+  private void fillContext(String contextKey, HaxeCompilerDisplayService.DisplayContext context) {
     Long failed = failedAt.get(contextKey);
     if (failed != null && System.currentTimeMillis() - failed < FAILURE_COOLDOWN_MS) return;
 
@@ -258,9 +248,9 @@ public final class HaxeCompilerTypeCatalogService {
    * then miss source types and they would be taken for generated ones.
    */
   @Nullable
-  private ContextCatalog collectCatalog(@NotNull String contextKey,
-                                        @NotNull HaxeCompilerDisplayService.DisplayContext context,
-                                        @NotNull HaxeCompilerDisplayService.Connected connected,
+  private ContextCatalog collectCatalog(String contextKey,
+                                        HaxeCompilerDisplayService.DisplayContext context,
+                                        HaxeCompilerDisplayService.Connected connected,
                                         @Nullable ContextCatalog previous) throws DisplayRequestException {
     Map<String, GeneratedType> byFqn = new HashMap<>();
     Map<String, String> moduleSigns = new HashMap<>();
@@ -321,8 +311,7 @@ public final class HaxeCompilerTypeCatalogService {
    * context's modules exist only for the macro interpreter and must not
    * surface in completion.
    */
-  @NotNull
-  private static List<String> typedContextSignatures(@NotNull HaxeCompilerDisplayService.Connected connected)
+  private static List<String> typedContextSignatures(HaxeCompilerDisplayService.Connected connected)
     throws DisplayRequestException {
     List<String> signatures = new ArrayList<>();
     for (HaxeServerContext serverContext : connected.client().contexts(connected.args())) {
@@ -334,9 +323,9 @@ public final class HaxeCompilerTypeCatalogService {
   }
 
   @Nullable
-  private static ModuleInfo moduleInfo(@NotNull HaxeCompilerDisplayService.Connected connected,
-                                       @NotNull String signature,
-                                       @NotNull String modulePath) {
+  private static ModuleInfo moduleInfo(HaxeCompilerDisplayService.Connected connected,
+                                       String signature,
+                                       String modulePath) {
     try {
       return connected.client().module(connected.args(), signature, modulePath);
     } catch (DisplayRequestException e) {
@@ -346,9 +335,9 @@ public final class HaxeCompilerTypeCatalogService {
   }
 
   /** Copies the previous fill's entries for the types of an unchanged module. */
-  private static void copyEntries(@NotNull ContextCatalog previous,
-                                  @NotNull List<String> typeFqns,
-                                  @NotNull Map<String, GeneratedType> byFqn) {
+  private static void copyEntries(ContextCatalog previous,
+                                  List<String> typeFqns,
+                                  Map<String, GeneratedType> byFqn) {
     for (String fqn : typeFqns) {
       GeneratedType entry = previous.byFqn().get(fqn);
       if (entry != null) {
@@ -368,7 +357,7 @@ public final class HaxeCompilerTypeCatalogService {
    * background fill. A non-blocking read yields to the write and restarts.
    */
   @Nullable
-  private List<String> sourcelessTypes(@NotNull List<String> typeFqns) {
+  private List<String> sourcelessTypes(List<String> typeFqns) {
     return ReadAction.nonBlocking(() -> {
       if (DumbService.isDumb(project)) return null;
       GlobalSearchScope scope = GlobalSearchScope.allScope(project);

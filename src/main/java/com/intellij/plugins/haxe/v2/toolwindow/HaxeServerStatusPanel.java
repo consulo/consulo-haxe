@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
-import com.intellij.icons.AllIcons;
-import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.application.AllIcons;
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.server.ServerMemory;
 import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
@@ -11,13 +11,12 @@ import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerManag
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeContextFailures;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeServerMetrics;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeServerProcesses;
-import com.intellij.ui.components.JBLabel;
-import com.intellij.ui.components.JBScrollPane;
-import com.intellij.ui.components.JBTextArea;
-import com.intellij.util.concurrency.AppExecutorUtil;
-import com.intellij.util.ui.JBUI;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.ui.ex.awt.JBLabel;
+import consulo.ui.ex.awt.JBScrollPane;
+import consulo.ui.ex.awt.JBTextArea;
+import consulo.application.util.concurrent.AppExecutorUtil;
+import consulo.ui.ex.awt.JBUI;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -68,7 +67,7 @@ final class HaxeServerStatusPanel extends JPanel {
   }
 
   /** Refreshes from the health store; the server serves every container whose effective SDK resolves to its executable. */
-  void update(@NotNull Project project, @NotNull HaxeServerProcesses manager, @NotNull String serverId) {
+  void update(Project project, HaxeServerProcesses manager, String serverId) {
     this.project = project;
     this.manager = manager;
     this.serverId = serverId;
@@ -153,8 +152,7 @@ final class HaxeServerStatusPanel extends JPanel {
     });
   }
 
-  @NotNull
-  private static String renderMemory(@NotNull ServerMemory memory) {
+  private static String renderMemory(ServerMemory memory) {
     String totalCache = StringUtil.formatFileSize(memory.totalCacheBytes());
     StringBuilder text = new StringBuilder(HaxeBundle.message("haxe.server.console.stats.memory", totalCache, memory.contexts().size()));
     for (ServerMemory.ContextSize context : memory.contexts()) {

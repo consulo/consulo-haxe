@@ -1,27 +1,26 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractMethod;
 
-import com.intellij.codeInsight.CodeInsightUtilCore;
-import com.intellij.codeInsight.template.impl.TemplateManagerImpl;
-import com.intellij.codeInsight.template.impl.TemplateState;
-import com.intellij.openapi.actionSystem.DataContext;
-import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.editor.Document;
-import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.editor.SelectionModel;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.TextRange;
+import consulo.language.editor.CodeInsightUtilCore;
+import consulo.ide.impl.idea.codeInsight.template.impl.TemplateManagerImpl;
+import consulo.language.editor.template.TemplateState;
+import consulo.dataContext.DataContext;
+import consulo.language.editor.WriteCommandAction;
+import consulo.document.Document;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.SelectionModel;
+import consulo.project.Project;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceHandler;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceOperation;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
 import com.intellij.plugins.haxe.model.HaxeModel;
 import com.intellij.psi.*;
-import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.refactoring.introduce.inplace.InplaceVariableIntroducer;
-import com.intellij.refactoring.util.CommonRefactoringUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.editor.refactoring.introduce.inplace.InplaceVariableIntroducer;
+import consulo.language.editor.refactoring.util.CommonRefactoringUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -32,7 +31,7 @@ public class HaxeExtractMethodHandler extends HaxeIntroduceHandler {
   }
 
   @Override
-  public void invoke(@NotNull Project project, Editor editor, PsiFile file, DataContext dataContext) {
+  public void invoke(Project project, Editor editor, PsiFile file, DataContext dataContext) {
     performAction(new HaxeIntroduceOperation(project, editor, file, null, "Extract Method"));
   }
 
@@ -260,9 +259,9 @@ public class HaxeExtractMethodHandler extends HaxeIntroduceHandler {
   }
 
   @Override
-  protected @Nullable PsiElement addDeclaration(@NotNull PsiElement expression,
-                                                @NotNull PsiElement declaration,
-                                                @NotNull HaxeIntroduceOperation operation) {
+  protected @Nullable PsiElement addDeclaration(PsiElement expression,
+                                                PsiElement declaration,
+                                                HaxeIntroduceOperation operation) {
     return null;
   }
 }

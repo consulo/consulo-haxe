@@ -18,15 +18,15 @@
  */
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.formatting.Indent;
-import com.intellij.lang.ASTNode;
+import consulo.language.codeStyle.Indent;
+import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiFile;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import com.intellij.psi.tree.IElementType;
-import com.intellij.psi.tree.TokenSet;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiFile;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes.*;
 import static com.intellij.plugins.haxe.ide.formatter.HaxeFormatterTokenSets.*;

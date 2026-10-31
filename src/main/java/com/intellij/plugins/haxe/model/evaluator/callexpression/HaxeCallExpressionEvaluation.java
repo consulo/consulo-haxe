@@ -1,15 +1,14 @@
 package com.intellij.plugins.haxe.model.evaluator.callexpression;
 
-import com.intellij.openapi.util.TextRange;
+import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.PsiElement;
+import consulo.language.psi.PsiElement;
 import lombok.Getter;
 import lombok.Setter;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.UnaryOperator;
@@ -17,10 +16,8 @@ import java.util.function.UnaryOperator;
 public class HaxeCallExpressionEvaluation {
 
     @Getter
-    @NotNull
     private final List<EvaluationAnnotationData> errors = new ArrayList<>();
     @Getter
-    @NotNull
     private final List<EvaluationAnnotationData> warnings = new ArrayList<>();
 
 
@@ -94,7 +91,7 @@ public class HaxeCallExpressionEvaluation {
      * type parameters (a hole, or any early argument) still carries the
      * unresolved type parameter — the final bindings improve it.
      */
-    public void reResolveParameterTypes(@NotNull UnaryOperator<SpecificTypeReference> resolve) {
+    public void reResolveParameterTypes(UnaryOperator<SpecificTypeReference> resolve) {
         parameterIndexToType.replaceAll((index, holder) -> resolve.apply(holder.getType()).createHolder());
     }
 
@@ -146,12 +143,12 @@ public class HaxeCallExpressionEvaluation {
             HaxeClassModel classModel = classType.getHaxeClassModel();
             if(classModel != null) {
                 ResultHolder instanceType = classModel.getInstanceType();
-                @NotNull ResultHolder[] currentSpecifics = classType.getSpecifics();
-                @NotNull ResultHolder[] expectedSpecifics = instanceType.getClassType().getSpecifics();
+                ResultHolder[] currentSpecifics = classType.getSpecifics();
+                ResultHolder[] expectedSpecifics = instanceType.getClassType().getSpecifics();
                 if(currentSpecifics.length == 0 &&  expectedSpecifics.length != 0) {
                     return instanceType;
                 }else {
-                    @NotNull ResultHolder[]  specs = new  ResultHolder[currentSpecifics.length];
+                    ResultHolder[]  specs = new  ResultHolder[currentSpecifics.length];
                     for (int i = 0; i < currentSpecifics.length; i++) {
                         specs[i] = addMissingTypeParametersIfNecessary(currentSpecifics[i]);
                     }

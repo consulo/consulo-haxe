@@ -15,12 +15,11 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.lang.ASTNode;
-import com.intellij.lang.Language;
-import com.intellij.openapi.project.Project;
+import consulo.language.ast.ASTNode;
+import consulo.language.Language;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.parser.HaxePsiMetaElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * An element type for embedded languages (metadata, dox) occurring in the Haxe language..
@@ -30,16 +29,16 @@ import org.jetbrains.annotations.Nullable;
  */
 public class HaxeEmbeddedElementType extends HaxeLazyParseableElementType {
 
-  public HaxeEmbeddedElementType(@NotNull String debugName,
-                                 @NotNull Language language) {
+  public HaxeEmbeddedElementType(String debugName,
+                                 Language language) {
     super(debugName, language);
   }
 
   @Override
   public boolean isParsable(@Nullable ASTNode parent,
-                            @NotNull CharSequence buffer,
-                            @NotNull Language fileLanguage,
-                            @NotNull Project project) {
+                            CharSequence buffer,
+                            Language fileLanguage,
+                            Project project) {
     // Don't allow a reparse of the data inside independently of the reset of the file.
     // If you do, then adding a character which changes the meaning of the node (such
     // as adding a paren to metadata to close it early) will not reparse the portions

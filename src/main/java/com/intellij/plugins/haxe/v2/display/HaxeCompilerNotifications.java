@@ -1,17 +1,15 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.notification.Notification;
-import com.intellij.notification.NotificationAction;
-import com.intellij.notification.NotificationGroup;
+import consulo.project.ui.notification.Notification;
+import consulo.ide.impl.idea.notification.NotificationAction;
+import consulo.project.ui.notification.NotificationGroup;
 import com.intellij.notification.NotificationGroupManager;
-import com.intellij.notification.NotificationType;
+import consulo.ui.NotificationType;
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.options.ShowSettingsUtil;
-import com.intellij.openapi.project.Project;
+import consulo.ide.setting.ShowSettingsUtil;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.ui.HaxeBuildToolsConfigurable;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.TestOnly;
 
 /**
  * Balloons of the compiler services - the one home of the {@code haxe.compiler}
@@ -28,17 +26,16 @@ public final class HaxeCompilerNotifications {
   private final Project project;
   private volatile boolean unavailabilityNotified;
 
-  public HaxeCompilerNotifications(@NotNull Project project) {
+  public HaxeCompilerNotifications(Project project) {
     this.project = project;
   }
 
-  @NotNull
-  public static HaxeCompilerNotifications getInstance(@NotNull Project project) {
+  public static HaxeCompilerNotifications getInstance(Project project) {
     return project.getService(HaxeCompilerNotifications.class);
   }
 
   /** A warning balloon. */
-  public void warn(@NotNull String title, @NotNull String content) {
+  public void warn(String title, String content) {
     group().createNotification(title, content, NotificationType.WARNING).notify(project);
   }
 
@@ -48,11 +45,11 @@ public final class HaxeCompilerNotifications {
    * feature's own way back to the IDE ({@code useIdeKey} labels it,
    * {@code useIde} does it).
    */
-  public void notifyUnavailableOnce(@NotNull String titleKey,
-                                    @NotNull String contentKey,
-                                    @NotNull String configureKey,
-                                    @NotNull String useIdeKey,
-                                    @NotNull Runnable useIde) {
+  public void notifyUnavailableOnce(String titleKey,
+                                    String contentKey,
+                                    String configureKey,
+                                    String useIdeKey,
+                                    Runnable useIde) {
     if (unavailabilityNotified) return;
     unavailabilityNotified = true;
     Notification notification =
@@ -64,18 +61,15 @@ public final class HaxeCompilerNotifications {
     notification.notify(project);
   }
 
-  @TestOnly
   public boolean unavailabilityNotifiedForTests() {
     return unavailabilityNotified;
   }
 
   /** Arms the once-per-project notice again; the shared light project otherwise keeps it fired between tests. */
-  @TestOnly
   public void resetUnavailabilityNotificationForTests() {
     unavailabilityNotified = false;
   }
 
-  @NotNull
   private static NotificationGroup group() {
     return NotificationGroupManager.getInstance().getNotificationGroup(GROUP_ID);
   }

@@ -3,9 +3,8 @@ package com.intellij.plugins.haxe.ide.formatter.hxformat;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
-import com.intellij.psi.codeStyle.CodeStyleSettings;
-import com.intellij.psi.codeStyle.CommonCodeStyleSettings;
-import org.jetbrains.annotations.NotNull;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CommonCodeStyleSettings;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -33,7 +32,7 @@ public final class HxformatDefaultProfile {
   private HxformatDefaultProfile() {
   }
 
-  public static void apply(@NotNull CodeStyleSettings settings) {
+  public static void apply(CodeStyleSettings settings) {
     CommonCodeStyleSettings common = settings.getCommonSettings(HaxeLanguage.INSTANCE);
     HaxeCodeStyleSettings haxe = settings.getCustomSettings(HaxeCodeStyleSettings.class);
     resetWrapFields(common);

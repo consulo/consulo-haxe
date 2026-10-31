@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.v2.runconfig;
 
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
 

@@ -1,17 +1,16 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import com.intellij.openapi.components.Service;
-import com.intellij.openapi.project.Project;
-import com.intellij.openapi.util.registry.Registry;
+import consulo.project.Project;
+import consulo.application.util.registry.Registry;
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerHoverTypes.Scope;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiModificationTracker;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiModificationTracker;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,23 +36,23 @@ public final class HaxeCompilerTypeLookupService {
    * one and no PSI changed since: the plugin-model type holds the PSI of the
    * classes it names, which a roots change or a file reload replaces.
    */
-  private record Converted(@NotNull JsonTypeRef wire, long psiStamp, @Nullable ResultHolder type) {
+  private record Converted(JsonTypeRef wire, long psiStamp, @Nullable ResultHolder type) {
   }
 
   private final Project project;
   private final Map<PsiElement, Converted> converted = new ConcurrentHashMap<>();
 
-  public HaxeCompilerTypeLookupService(@NotNull Project project) {
+  public HaxeCompilerTypeLookupService(Project project) {
     this.project = project;
   }
 
-  public static HaxeCompilerTypeLookupService getInstance(@NotNull Project project) {
+  public static HaxeCompilerTypeLookupService getInstance(Project project) {
     return project.getService(HaxeCompilerTypeLookupService.class);
   }
 
   /** The evaluator's entry: null when the redirect is off, the element is not a covered declaration, or no answer is cached. */
   @Nullable
-  public static ResultHolder compilerTypeOf(@NotNull PsiElement element) {
+  public static ResultHolder compilerTypeOf(PsiElement element) {
     if (!Registry.is(REDIRECT_KEY, false)) return null;
     if (!covers(element)) return null;
     Project project = element.getProject();
@@ -62,7 +61,7 @@ public final class HaxeCompilerTypeLookupService {
   }
 
   /** Parameters, variables (locals, captures), fields and enum extracted values; methods and types stay with the IDE. */
-  private static boolean covers(@NotNull PsiElement element) {
+  private static boolean covers(PsiElement element) {
     return element instanceof HaxeParameter
            || element instanceof HaxeLocalVarDeclaration
            || element instanceof HaxeSwitchCaseCapture
@@ -72,7 +71,7 @@ public final class HaxeCompilerTypeLookupService {
 
   /** The compiler's type of the declaration in the plugin's model, or null without a usable answer. Read action; never waits. */
   @Nullable
-  public ResultHolder typeOf(@NotNull PsiElement element) {
+  public ResultHolder typeOf(PsiElement element) {
     JsonTypeRef wire = HaxeCompilerHoverTypes.getInstance(project).wireTypeOf(element, Scope.ALL);
     if (wire == null) return null;
     long psiStamp = PsiModificationTracker.getInstance(project).getModificationCount();

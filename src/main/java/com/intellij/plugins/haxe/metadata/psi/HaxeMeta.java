@@ -17,9 +17,8 @@ package com.intellij.plugins.haxe.metadata.psi;
 
 import com.intellij.plugins.haxe.lang.psi.HaxePsiCompositeElement;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
-import com.intellij.psi.PsiElement;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import org.jspecify.annotations.Nullable;
 
 public interface HaxeMeta extends HaxePsiCompositeElement {
 
@@ -40,7 +39,6 @@ public interface HaxeMeta extends HaxePsiCompositeElement {
   /**
    * @return the EMBEDDED_META wrapper for this metadata.
    */
-  @NotNull
   PsiElement getContainer();
 
   boolean isRunTimeMeta();

@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration;
-import com.intellij.psi.PsiElement;
-import com.intellij.psi.util.PsiTreeUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -22,7 +21,7 @@ public final class HaxeIsReferenceToUtil {
   }
 
   /** Candidate kinds only the tree-walk check family can resolve to. */
-  public static boolean isLocalScopedTarget(@NotNull HaxeComponentName componentName) {
+  public static boolean isLocalScopedTarget(HaxeComponentName componentName) {
     PsiElement declaration = componentName.getParent();
     return declaration instanceof HaxeParameter
            || declaration instanceof HaxeLocalVarDeclaration
@@ -37,7 +36,7 @@ public final class HaxeIsReferenceToUtil {
    * @return true/false when the fast path can answer; null when the
    * occurrence needs the full pipeline (switch-case pattern position).
    */
-  public static @Nullable Boolean tryIsReferenceTo(@NotNull HaxeReference reference, @NotNull HaxeComponentName target) {
+  public static @Nullable Boolean tryIsReferenceTo(HaxeReference reference, HaxeComponentName target) {
     // ignore enum constructors
     if (inSwitchCasePatternPosition(reference)) return null;
 
@@ -79,7 +78,7 @@ public final class HaxeIsReferenceToUtil {
   }
 
   /** The nearest enclosing function for parameters and locals, the class for class type parameters. */
-  private static @NotNull PsiElement declaringScope(HaxeComponentName target) {
+  private static PsiElement declaringScope(HaxeComponentName target) {
     PsiElement declaration = target.getParent();
     PsiElement scope = PsiTreeUtil.getParentOfType(declaration, HaxeMethod.class, HaxeFunctionLiteral.class, HaxeClass.class);
     return scope != null ? scope : declaration.getContainingFile();
