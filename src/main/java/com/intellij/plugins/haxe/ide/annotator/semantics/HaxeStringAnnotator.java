@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.codeInsight.intention.CommonIntentionAction;
+import consulo.language.editor.intention.IntentionAction;
 import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.language.editor.annotation.Annotator;
 import consulo.language.editor.annotation.HighlightSeverity;
@@ -62,7 +62,7 @@ public class HaxeStringAnnotator implements Annotator, DumbAware {
     }
   }
 
-  private CommonIntentionAction mergeStringsFix(HaxeAdditiveExpression additiveExpression) {
+  private IntentionAction mergeStringsFix(HaxeAdditiveExpression additiveExpression) {
     return new HaxeFixer(HaxeBundle.message("haxe.semantic.merge.concatenated.strings")) {
 
 

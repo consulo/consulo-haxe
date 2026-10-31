@@ -22,8 +22,7 @@ public class HaxeCommentCompletionConfidence extends CompletionConfidence {
 
 
   @Override
-  public ThreeState shouldSkipAutopopup(Editor editor,
-                                                 PsiElement contextElement,
+  public ThreeState shouldSkipAutopopup(PsiElement contextElement,
                                                  PsiFile psiFile,
                                                  int offset) {
     return inComment.accepts(contextElement) ? ThreeState.YES : ThreeState.UNSURE;

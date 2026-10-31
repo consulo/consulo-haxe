@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.ide.annotator;
 
 import consulo.language.editor.intention.IntentionAction;
 import consulo.language.editor.inspection.LocalQuickFix;
-import com.intellij.codeInspection.LocalQuickFixBackedByIntentionAction;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.ProblemsHolder;
@@ -16,6 +15,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.language.editor.intention.IntentionWrapper;
 
 /**
  * One reporting seam for semantic checks, so the same check code can run as
@@ -131,7 +131,7 @@ public final class HaxeProblemReporter {
     }
 
     private static LocalQuickFix asQuickFix(IntentionAction fix) {
-      return fix instanceof LocalQuickFix quickFix ? quickFix : new LocalQuickFixBackedByIntentionAction(fix);
+      return fix instanceof LocalQuickFix quickFix ? quickFix : new IntentionWrapper(fix);
     }
   }
 

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import com.intellij.codeInsight.intention.CommonIntentionAction;
+import consulo.language.editor.intention.IntentionAction;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -20,7 +20,7 @@ public class HaxeStringInterpolationUtil {
     private static final String DOUBLE_QUOTE = "\"";
     private static final String SINGE_QUOTE = "'";
 
-    public static CommonIntentionAction convertToInterpolationFix(HaxeAdditiveExpression additiveExpression) {
+    public static IntentionAction convertToInterpolationFix(HaxeAdditiveExpression additiveExpression) {
         return new HaxeFixer(HaxeBundle.message("haxe.semantic.convert.to.string.interpolation")) {
 
             @Override

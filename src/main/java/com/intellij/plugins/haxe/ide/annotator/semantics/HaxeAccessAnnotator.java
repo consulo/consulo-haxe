@@ -33,6 +33,7 @@ import java.util.List;
 
 import static com.intellij.plugins.haxe.lang.psi.HaxeCodeFragmentUtil.isInCodeFragment;
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.*;
+import consulo.language.psi.PsiDirectory;
 
 public class HaxeAccessAnnotator implements Annotator {
   @Override
@@ -503,7 +504,11 @@ public class HaxeAccessAnnotator implements Annotator {
     if(firstChild instanceof HaxeReferenceExpression packageRef) {
       PsiElement packageResolve = packageRef.resolve();
       if(packageResolve instanceof  PsiPackage aPackage) {
-        PsiFile[] packageFiles = aPackage.getFiles(GlobalSearchScope.allScope(metadata.getProject()));
+        // Consulo: PsiPackage has no getFiles - walk the package directories
+        List<PsiFile> packageFiles = new ArrayList<>();
+        for (PsiDirectory directory : aPackage.getDirectories(GlobalSearchScope.allScope(metadata.getProject()))) {
+          packageFiles.addAll(List.of(directory.getFiles()));
+        }
         for (PsiFile packageFile : packageFiles) {
             if(packageFile instanceof  HaxeFile haxeFile) {
               HaxeFileModel model = haxeFile.getModel();

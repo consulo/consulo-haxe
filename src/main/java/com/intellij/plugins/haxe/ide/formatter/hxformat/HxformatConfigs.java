@@ -149,7 +149,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
   private boolean projectHasConfigFile() {
     GlobalSearchScope scope = GlobalSearchScope.projectScope(project);
     try {
-      return !FilenameIndex.getVirtualFilesByName(HaxeToolConfigs.FORMATTER_CONFIG_NAME, scope).isEmpty();
+      return !FilenameIndex.getVirtualFilesByName(project, HaxeToolConfigs.FORMATTER_CONFIG_NAME, scope).isEmpty();
     }
     catch (IndexNotReadyException e) {
       // dumb mode: a config may exist, so the note stays rather than flickers

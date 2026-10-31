@@ -14,6 +14,8 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import consulo.ui.image.Image;
+import consulo.navigation.OpenFileDescriptorFactory;
+import consulo.localize.LocalizeValue;
 
 /**
  * The code style status bar widget entry shown while a project hxformat.json
@@ -37,18 +39,18 @@ class HxformatStatusBarContributor implements CodeStyleStatusBarUIContributor {
   public AnAction @Nullable [] getActions(PsiFile file) {
     Project project = file.getProject();
     AnAction openConfig = DumbAwareAction.create(HaxeCodeStyleBundle.message("hxformat.status.bar.open.config"),
-                                                 e -> new OpenFileDescriptor(project, configFile).navigate(true));
+                                                 e -> OpenFileDescriptorFactory.getInstance(project).newBuilder(configFile).build().navigate(true));
     return new AnAction[]{openConfig};
   }
 
   @Override
-  public @Nullable String getTooltip() {
-    return HaxeCodeStyleBundle.message("hxformat.status.bar.tooltip", configFile.getPresentableUrl());
+  public LocalizeValue getTooltip() {
+    return HaxeCodeStyleBundle.messageValue("hxformat.status.bar.tooltip", configFile.getPresentableUrl());
   }
 
   @Override
-  public String getStatusText(PsiFile psiFile) {
-    return HaxeCodeStyleBundle.message("hxformat.status.bar.text");
+  public LocalizeValue getStatusText(PsiFile psiFile) {
+    return HaxeCodeStyleBundle.messageValue("hxformat.status.bar.text");
   }
 
   @Override

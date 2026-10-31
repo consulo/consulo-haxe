@@ -25,8 +25,7 @@ public class HaxeLambdaCompletionConfidence extends CompletionConfidence {
 
 
   @Override
-  public ThreeState shouldSkipAutopopup(Editor editor,
-                                                 PsiElement contextElement,
+  public ThreeState shouldSkipAutopopup(PsiElement contextElement,
                                                  PsiFile psiFile,
                                                  int offset) {
     boolean fillingIn = HaxeLambdaLookups.isLambdaTemplateActive(psiFile.getProject(), editor.getDocument());

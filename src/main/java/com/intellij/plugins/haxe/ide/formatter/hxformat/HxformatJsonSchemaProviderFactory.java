@@ -7,12 +7,12 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
 import com.jetbrains.jsonSchema.extension.JsonSchemaFileProvider;
 import com.jetbrains.jsonSchema.extension.JsonSchemaProviderFactory;
 import com.jetbrains.jsonSchema.extension.SchemaType;
-import com.jetbrains.jsonSchema.impl.JsonSchemaVersion;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import consulo.localize.LocalizeValue;
 import consulo.annotation.component.ExtensionImpl;
+import com.jetbrains.jsonSchema.JsonSchemaVersion;
 
 /**
  * Completion and validation for hxformat.json (the haxe-formatter /

@@ -33,7 +33,7 @@ public final class HxformatUseAsRulesAction extends ToggleAction implements Dumb
 
   @Override
   public boolean isSelected(AnActionEvent e) {
-    Project project = e.getProject();
+    Project project = e.getData(Project.KEY);
     VirtualFile file = configFile(e);
     if (project == null || file == null) return false;
     return file.getUrl().equals(HxformatConfigs.getInstance(project).overrideConfigUrl());
@@ -41,7 +41,7 @@ public final class HxformatUseAsRulesAction extends ToggleAction implements Dumb
 
   @Override
   public void setSelected(AnActionEvent e, boolean state) {
-    Project project = e.getProject();
+    Project project = e.getData(Project.KEY);
     VirtualFile file = configFile(e);
     if (project == null || file == null) return;
     HxformatConfigs configs = HxformatConfigs.getInstance(project);
@@ -53,7 +53,7 @@ public final class HxformatUseAsRulesAction extends ToggleAction implements Dumb
 
   @Nullable
   private static VirtualFile configFile(AnActionEvent e) {
-    if (e.getProject() == null) return null;
+    if (e.getData(Project.KEY) == null) return null;
     VirtualFile file = e.getData(CommonDataKeys.VIRTUAL_FILE);
     boolean isConfig = file != null && !file.isDirectory()
                        && HaxeToolConfigs.FORMATTER_CONFIG_NAME.equals(file.getName());

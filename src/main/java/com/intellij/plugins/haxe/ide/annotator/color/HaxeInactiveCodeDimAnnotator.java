@@ -24,6 +24,7 @@ import consulo.ui.ex.awt.util.ColorUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.awt.Color;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
 
 /**
  * Dimmed syntax colors inside inactive conditional-compilation branches.
@@ -78,9 +79,10 @@ public class HaxeInactiveCodeDimAnnotator implements Annotator, DumbAware {
     EditorColorsScheme scheme = EditorColorsManager.getInstance().getGlobalScheme();
     TextAttributes base = key != null ? scheme.getAttributes(key) : null;
     TextAttributes dimmed = base != null ? base.clone() : new TextAttributes();
-    Color foreground = dimmed.getForegroundColor() != null ? dimmed.getForegroundColor() : scheme.getDefaultForeground();
+    // Consulo: text attributes hold ColorValues - mixing is done on AWT colors
+    Color foreground = TargetAWT.to(dimmed.getForegroundColor() != null ? dimmed.getForegroundColor() : scheme.getDefaultForeground());
     double dim = HaxeConditionalCompilationSettings.getInstance().getState().dimIntensityPercent / 100.0;
-    dimmed.setForegroundColor(ColorUtil.mix(foreground, scheme.getDefaultBackground(), dim));
+    dimmed.setForegroundColor(TargetAWT.from(ColorUtil.mix(foreground, TargetAWT.to(scheme.getDefaultBackground()), dim)));
     dimmed.setBackgroundColor(null);
     dimmed.setErrorStripeColor(null);
     return dimmed;
