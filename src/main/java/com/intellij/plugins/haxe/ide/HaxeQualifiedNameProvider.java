@@ -34,10 +34,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import consulo.codeEditor.util.EditorModificationUtil;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeQualifiedNameProvider implements QualifiedNameProvider {
   @Override
   public PsiElement adjustElementToCopy(PsiElement element) {

@@ -14,13 +14,23 @@ import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Haxedoc tag completion: typing {@code @} at a doc comment line's content
  * start offers the known tags. Fences never reach this - completion inside
  * injected fragments is blocked, and their files carry no doc comment parent.
  */
+@ExtensionImpl
 public class HaxeDocTagCompletionContributor extends CompletionContributor implements DumbAware {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   // a tag position: line indentation, an optional leading asterisk, then the partial tag
   private static final Pattern TAG_POSITION = Pattern.compile("\\s*(\\*\\s*)?(@\\w*)");

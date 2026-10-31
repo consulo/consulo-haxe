@@ -23,6 +23,9 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import consulo.ui.image.Image;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Completion in the compiler-only mode. It offers the compilation server's
@@ -37,7 +40,14 @@ import consulo.ui.image.Image;
  * Elsewhere a type follows its import status: an unimported type is inserted
  * with an import, a shadowed one by its qualified path.
  */
+@ExtensionImpl
 public class HaxeCompilerCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   /** How a type item goes into the text. */
   enum TypeInsertion { NAME, NAME_WITH_IMPORT, QUALIFIED_PATH }

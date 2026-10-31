@@ -31,6 +31,7 @@ import consulo.annotation.component.ComponentScope;
 import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
+import consulo.annotation.component.TopicImpl;
 
 /**
  * Manage the module lifecycle, primarily for class path info.
@@ -39,6 +40,7 @@ import jakarta.inject.Singleton;
 @ServiceImpl
 @Singleton
 @CustomLog
+@TopicImpl(ComponentScope.APPLICATION)
 public final class HaxelibModuleManagerService implements ProjectManagerListener, ModuleListener {
 
   static {      // Take this out when finished debugging.

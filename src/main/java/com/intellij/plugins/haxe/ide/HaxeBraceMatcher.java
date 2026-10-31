@@ -25,11 +25,21 @@ import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import consulo.language.psi.PsiFile;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.Nullable;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeBraceMatcher implements PairedBraceMatcher {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   private static final BracePair[] PAIRS = new BracePair[]{
     new BracePair(HaxeTokenTypes.PLCURLY, HaxeTokenTypes.PRCURLY, false),

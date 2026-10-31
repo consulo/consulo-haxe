@@ -13,7 +13,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeFullyQualifiedMemberNameStubIndex extends StringStubIndexExtension<PsiElement> {
 
   public static final StubIndexKey<String, PsiElement> KEY = StubIndexKey.createIndexKey("haxe.member.fqn");

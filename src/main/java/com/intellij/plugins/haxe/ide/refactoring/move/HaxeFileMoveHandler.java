@@ -33,10 +33,12 @@ import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 import java.util.Map;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeFileMoveHandler extends MoveFileHandler {
   public static final Key<String> destinationPackageKey = Key.create("haxe.destination.package.key");
 

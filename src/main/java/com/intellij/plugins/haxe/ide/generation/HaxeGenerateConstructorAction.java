@@ -16,7 +16,11 @@
  * limitations under the License.
  */
 package com.intellij.plugins.haxe.ide.generation;
+import consulo.annotation.component.ActionImpl;
+import consulo.annotation.component.ActionParentRef;
+import consulo.annotation.component.ActionRef;
 
+@ActionImpl(id = "Generate.Constructor.Haxe", parents = @ActionParentRef(@ActionRef(id = "GenerateGroup")))
 public class HaxeGenerateConstructorAction extends BaseHaxeGenerateAction {
   @Override
   protected BaseHaxeGenerateHandler getGenerateHandler() {

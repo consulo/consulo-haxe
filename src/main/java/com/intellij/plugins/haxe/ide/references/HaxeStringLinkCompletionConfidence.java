@@ -10,6 +10,9 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.util.lang.ThreeState;
 
 import java.util.regex.Pattern;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Decides completion auto-popup inside string literals, authoritatively in
@@ -26,7 +29,14 @@ import java.util.regex.Pattern;
  * is unaffected either way. The popup on the separator characters
  * themselves comes from the typed handler.
  */
+@ExtensionImpl
 public class HaxeStringLinkCompletionConfidence extends CompletionConfidence {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   // a qualified name with at least two dots, the segment under the caret
   // possibly still empty ("com.package." / "com.package.Cla")

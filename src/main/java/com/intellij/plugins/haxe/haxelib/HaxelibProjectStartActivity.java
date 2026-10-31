@@ -11,7 +11,9 @@ import kotlin.coroutines.Continuation;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 import consulo.util.concurrent.coroutine.Continuation;
+import consulo.annotation.component.ExtensionImpl;
 @CustomLog
+@ExtensionImpl
 public class HaxelibProjectStartActivity implements ProjectActivity {
   @Nullable
   @Override

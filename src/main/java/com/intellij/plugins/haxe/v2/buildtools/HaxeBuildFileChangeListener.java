@@ -15,6 +15,8 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.annotation.component.TopicImpl;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Turns file-system changes to build files into {@link HaxeBuildEventListener}
@@ -23,6 +25,7 @@ import java.util.List;
  * build file includes does too. The IDE's own settings files are xml as
  * well and are left out, as are files outside the project's content.
  */
+@TopicImpl(ComponentScope.PROJECT)
 public final class HaxeBuildFileChangeListener implements BulkFileListener {
   /** Where the IDE keeps its settings (workspace.xml, the plugin's stores), saved on the IDE's own schedule. */
   private static final String IDE_SETTINGS_FOLDER = "/.idea/";

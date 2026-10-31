@@ -28,11 +28,21 @@ import consulo.language.util.IncorrectOperationException;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by as3boyan on 06.10.14.
  */
+@ExtensionImpl
 public class HaxeSmartEnterProcessor extends SmartEnterProcessor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   private static final Fixer[] ourFixers;
 

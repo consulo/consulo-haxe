@@ -13,6 +13,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Whether a haxe file can be stubbed: only a file without conditional
@@ -23,6 +24,7 @@ import java.util.List;
  * the PSI one first - stubs are built on save, which clears the cache.
  */
 @CustomLog
+@ExtensionImpl
 public class HaxeStubableFileService implements AsyncFileListener {
 
   private static final Key<Boolean> CAN_CREATE_STUB_KEY = Key.create("haxe.file.stub.create");

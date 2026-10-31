@@ -25,8 +25,18 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInRe
 import static com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceSuggestionUtil.addAbstractUnderlyingClassSuggestions;
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.*;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeMetadataCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
 
 

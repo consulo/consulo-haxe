@@ -9,8 +9,10 @@ import consulo.xml.descriptor.XmlSchemaProvider;
 import org.jspecify.annotations.Nullable;
 
 import java.net.URL;
+import consulo.annotation.component.ExtensionImpl;
 
 // TODO: lime's config:<section> elements (config:android) carry an unbound prefix no schema can declare; they show as not allowed
+@ExtensionImpl
 public class LimeXmlSchemaProvider extends XmlSchemaProvider {
     @Override
     public XmlFile getSchema(String url, @Nullable Module module, PsiFile baseFile) {

@@ -15,6 +15,9 @@ import consulo.language.util.ProcessingContext;
 
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.inImportOrUsing;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.isSimpleIdentifier;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Offers an arrow function and a function literal where the site expects a
@@ -24,7 +27,14 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPatte
  * same lookups from the server's expected type, so the suggestion appears
  * whatever the completion source.
  */
+@ExtensionImpl
 public class HaxeLambdaCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   public HaxeLambdaCompletionContributor() {
     CompletionProvider<CompletionParameters> provider = new CompletionProvider() {

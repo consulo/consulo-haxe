@@ -21,7 +21,9 @@ import consulo.index.io.ID;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeClassNameFileIndex extends HaxeComponentBaseIndex {
     public static final ID<String, HaxeComponentIndexData> INDEX = ID.create("HaxeClassNameIndex");
     private static final int INDEX_VERSION = HaxeIndexUtil.BASE_INDEX_VERSION;

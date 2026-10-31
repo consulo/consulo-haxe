@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.MSL_COMMENT;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Puts a space after the "//" of a line comment, as haxe-formatter's
@@ -15,6 +16,7 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.MSL_COMMENT
  * This covers divider lines ("//----", "////"), doc-style "///" and text
  * that already has its space.
  */
+@ExtensionImpl
 public class HaxeLineCommentPostFormatProcessor extends HaxeTextPostFormatProcessor {
 
   @Override

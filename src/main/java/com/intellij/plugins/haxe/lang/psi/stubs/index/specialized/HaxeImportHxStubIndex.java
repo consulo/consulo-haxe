@@ -13,10 +13,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Specialized index for import.hx files, key is package, and value is file
  */
+@ExtensionImpl
 public class HaxeImportHxStubIndex extends StringStubIndexExtension<HaxeFile> {
 
     public static final StubIndexKey<String, HaxeFile> KEY = StubIndexKey.createIndexKey("haxe.import_hx.name");

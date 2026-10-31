@@ -25,10 +25,12 @@ import consulo.language.psi.PsiElement;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by ebishton on 6/6/17.
  */
+@ExtensionImpl
 public class HaxeStringSelectioner extends ExtendWordSelectionHandlerBase {
 
   @Override

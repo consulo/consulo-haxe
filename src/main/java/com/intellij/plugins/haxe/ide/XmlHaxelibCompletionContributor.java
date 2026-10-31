@@ -39,12 +39,21 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Set;
 import consulo.language.editor.completion.CompletionProvider;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by as3boyan on 15.11.14.
  */
 @CustomLog
+@ExtensionImpl
 public class XmlHaxelibCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return XMLLanguage.INSTANCE;
+  }
+
 
   public XmlHaxelibCompletionContributor() {
 

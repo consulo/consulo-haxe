@@ -26,7 +26,9 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.usage.Usage;
 import consulo.usage.rule.ImportFilteringRule;
 import consulo.usage.rule.PsiElementUsage;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeImportFilteringRule extends ImportFilteringRule {
   @Override
   public boolean isVisible(Usage usage) {

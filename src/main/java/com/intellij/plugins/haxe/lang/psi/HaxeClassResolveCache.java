@@ -26,10 +26,17 @@ import consulo.component.messagebus.MessageBus;
 import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.ConcurrentMap;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * @author: Fedor.Korotkov
  */
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public class HaxeClassResolveCache {
   private final ConcurrentMap<HaxeClass, HaxeResolveResult> myMap = ContainerUtil.createConcurrentWeakMap();
 

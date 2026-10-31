@@ -7,12 +7,14 @@ import consulo.virtualFileSystem.VirtualFile;
 
 import java.util.Collection;
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Indexes the external classpaths no module holds
  * ({@link HaxeExternalClasspathStore}): one synthetic library per folder,
  * listed under External Libraries, with nothing written to the module setup.
  */
+@ExtensionImpl
 public final class HaxeExternalClasspathLibraryProvider extends AdditionalLibraryRootsProvider {
 
   @Override

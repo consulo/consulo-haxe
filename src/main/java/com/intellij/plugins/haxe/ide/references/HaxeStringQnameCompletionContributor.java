@@ -22,6 +22,9 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Qualified-name completion inside string literals: segment-wise, like the
@@ -31,7 +34,14 @@ import java.util.regex.Pattern;
  * first word; AUTO-popup is governed by the shared confidence — it needs two
  * dots and a known prefix (see {@code HaxeStringLinkCompletionConfidence}).
  */
+@ExtensionImpl
 public class HaxeStringQnameCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   public HaxeStringQnameCompletionContributor() {
     extend(CompletionType.BASIC,

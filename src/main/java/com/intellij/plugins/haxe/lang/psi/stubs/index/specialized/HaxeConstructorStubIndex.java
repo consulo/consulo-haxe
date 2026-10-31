@@ -14,10 +14,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Specialized index with only constructor methods used for Completion after "new" keywords
  */
+@ExtensionImpl
 public class HaxeConstructorStubIndex extends StringStubIndexExtension<HaxeMethod> {
 
     // Key is FQN string of parent class

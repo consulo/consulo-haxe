@@ -40,11 +40,21 @@ import consulo.language.psi.PsiUtilCore;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by fedorkorotkov.
  */
+@ExtensionImpl
 public class HaxeImportOptimizer implements ImportOptimizer {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   public boolean supports(PsiFile file) {
     return file instanceof HaxeFile;

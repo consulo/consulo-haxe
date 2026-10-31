@@ -34,11 +34,21 @@ import consulo.language.util.ProcessingContext;
 
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeSmartCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   public HaxeSmartCompletionContributor() {
     final PsiElementPattern.Capture<PsiElement> idInExpression =
       psiElement().withSuperParent(1, HaxeIdentifier.class).withSuperParent(2, HaxeReference.class);

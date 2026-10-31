@@ -12,7 +12,9 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import consulo.ui.image.Image;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class NMMLFileDescription extends DomFileDescription<NmmlProjectXml> {
 
     public NMMLFileDescription() {

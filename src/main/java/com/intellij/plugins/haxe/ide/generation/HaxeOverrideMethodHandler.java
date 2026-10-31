@@ -28,12 +28,22 @@ import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import lombok.CustomLog;
 
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
 @CustomLog
+@ExtensionImpl
 public class HaxeOverrideMethodHandler extends BaseHaxeGenerateHandler {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   static {
     log.info("Loaded HaxeOverrideMethodHandler");

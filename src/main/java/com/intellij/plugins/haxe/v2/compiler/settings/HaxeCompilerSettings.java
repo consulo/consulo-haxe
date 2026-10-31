@@ -6,6 +6,8 @@ import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Project-level Haxe compiler configuration (v2).
@@ -15,6 +17,7 @@ import java.util.Map;
  * every module. Plain strings so the settings can be read and tested
  * without a live {@link Module} instance.
  */
+@ServiceAPI(ComponentScope.PROJECT)
 public interface HaxeCompilerSettings {
 
   static HaxeCompilerSettings getInstance(Project project) {

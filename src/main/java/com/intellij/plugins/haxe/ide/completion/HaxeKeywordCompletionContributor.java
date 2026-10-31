@@ -62,11 +62,20 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpacesAndComments;
 import static java.util.function.Predicate.not;
 import consulo.language.editor.completion.CompletionProvider;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeKeywordCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   private static final Set<String> allowedKeywords = new HashSet<String>() {
     {
       for (IElementType elementType : HaxeTokenTypeSets.KEYWORDS.getTypes()) {

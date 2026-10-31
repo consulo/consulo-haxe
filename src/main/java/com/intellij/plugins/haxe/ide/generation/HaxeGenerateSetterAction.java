@@ -18,10 +18,14 @@
 package com.intellij.plugins.haxe.ide.generation;
 
 import com.intellij.plugins.haxe.HaxeBundle;
+import consulo.annotation.component.ActionImpl;
+import consulo.annotation.component.ActionParentRef;
+import consulo.annotation.component.ActionRef;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ActionImpl(id = "Generate.SetAccessor.Haxe", parents = @ActionParentRef(@ActionRef(id = "GenerateGroup")))
 public class HaxeGenerateSetterAction extends BaseHaxeGenerateAction {
   @Override
   protected BaseHaxeGenerateHandler getGenerateHandler() {

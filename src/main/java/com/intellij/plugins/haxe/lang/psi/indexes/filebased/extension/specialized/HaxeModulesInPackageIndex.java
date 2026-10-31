@@ -15,7 +15,9 @@ import consulo.index.io.KeyDescriptor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeModulesInPackageIndex extends HaxeComponentBaseIndex {
 
     private static final ID<String, HaxeComponentIndexData> INDEX = ID.create("HaxeModulesInPackageIndex");

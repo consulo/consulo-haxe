@@ -13,12 +13,25 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Settings | Languages & Frameworks | Haxe | Documentation: the doc comment
  * editor behaviors, each an independent opt-out.
  */
+@ExtensionImpl
 public class HaxeDocSettingsConfigurable implements Configurable {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getId() {
+    return "settings.haxe.docs";
+  }
+
+  @Override
+  public String getParentId() {
+    return "settings.haxe";
+  }
+
 
   private final JBCheckBox injectCodeFences =
     new JBCheckBox(HaxeBundle.message("haxe.settings.docs.inject.code.fences"));

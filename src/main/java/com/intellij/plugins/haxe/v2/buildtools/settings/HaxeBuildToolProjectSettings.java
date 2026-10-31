@@ -5,11 +5,15 @@ import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.util.lang.StringUtil;
 import org.jspecify.annotations.Nullable;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
 
 /**
  * Persistent implementation of {@link HaxeBuildToolSettings}, stored in {@code .idea/haxeBuildTools.xml}.
  */
 @State(name = "HaxeBuildToolSettings", storages = @Storage("haxeBuildTools.xml"))
+@Singleton
+@ServiceImpl
 public final class HaxeBuildToolProjectSettings implements HaxeBuildToolSettings, PersistentStateComponent<HaxeBuildToolProjectSettings.State> {
 
   public static final class State {

@@ -23,7 +23,9 @@ import consulo.language.psi.stub.FileContent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeStaticMethodNameFileIndex extends HaxeComponentBaseIndex {
     public static final ID<String, HaxeComponentIndexData> INDEX = ID.create("HaxeStaticMethodNameIndex");
     private static final int INDEX_VERSION = HaxeIndexUtil.BASE_INDEX_VERSION;

@@ -5,6 +5,9 @@ import consulo.codeEditor.Editor;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.util.lang.ThreeState;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * No completion auto-popup while a lambda template's parameter stop is
@@ -12,7 +15,14 @@ import consulo.util.lang.ThreeState;
  * completion there would offer the code's symbols, the lambda included, to a
  * user who is typing a name. Explicit completion is unaffected.
  */
+@ExtensionImpl
 public class HaxeLambdaCompletionConfidence extends CompletionConfidence {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   public ThreeState shouldSkipAutopopup(Editor editor,

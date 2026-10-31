@@ -21,8 +21,15 @@ import consulo.component.persist.PersistentStateComponent;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.util.xml.serializer.XmlSerializerUtil;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 @State(name = "HaxeFoldingSettings", storages = @Storage("editor.codeinsight.xml"))
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.APPLICATION)
 public class HaxeFoldingSettings implements PersistentStateComponent<HaxeFoldingSettings> {
   /**
    * This is a stub, which could be used later to add haxe-specific folding settings

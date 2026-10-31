@@ -13,6 +13,9 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.xml.language.psi.XmlAttribute;
 import consulo.xml.language.psi.XmlAttributeValue;
 import consulo.language.util.ProcessingContext;
+import consulo.xml.language.XMLLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 
 /// Makes the path attributes of a Lime, OpenFL or NME project file, or of a
@@ -24,7 +27,14 @@ import consulo.language.util.ProcessingContext;
 /// references are soft: a path Lime expands (`${haxelib:x}`, environment
 /// variables) gets none, and one naming nothing is never an error.
 // TODO: link <haxelib name> to the library's include file; needs the haxelib repository root without running haxelib config
+@ExtensionImpl
 public class HaxeProjectXmlPathReferenceContributor extends PsiReferenceContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return XMLLanguage.INSTANCE;
+  }
+
 
   @Override
   public void registerReferenceProviders(PsiReferenceRegistrar registrar) {

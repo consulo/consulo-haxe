@@ -22,6 +22,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import consulo.annotation.component.ExtensionImpl;
 
 /// Rename suggestions for a Haxe declaration, in this order:
 ///
@@ -36,6 +37,7 @@ import java.util.Set;
 ///
 /// The names avoid those already in use around the declaration, except the
 /// declaration's own name, which a rename may keep.
+@ExtensionImpl
 public class HaxeNameSuggestionProvider implements NameSuggestionProvider {
   private static final String SETTER_VALUE_NAME = "value";
 

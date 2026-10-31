@@ -35,6 +35,10 @@ import com.intellij.plugins.haxe.util.HaxeTrackedModifiable;
 import consulo.util.xml.serializer.XmlSerializerUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * @author: Fedor.Korotkov
@@ -48,6 +52,9 @@ import org.jspecify.annotations.Nullable;
   }
 )
 @CustomLog
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.MODULE)
 public class HaxeModuleSettings extends HaxeModuleSettingsBaseImpl
   implements PersistentStateComponent<HaxeModuleSettings>, HaxeModuleSettingsBase, HaxeTrackedModifiable {
 

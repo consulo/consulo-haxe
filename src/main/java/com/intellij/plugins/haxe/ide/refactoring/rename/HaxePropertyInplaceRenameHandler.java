@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
+import consulo.annotation.component.ExtensionImpl;
 
 /// In-place rename of a property or one of its accessors. A property declared
 /// `var width(get, set)` binds the methods `get_width` and `set_width` by
@@ -31,6 +32,7 @@ import java.util.function.Consumer;
 /// follow the name while it is typed, and those in other files are renamed
 /// when the template is committed ([HaxePropertyInplaceRenamer]). The rename
 /// dialog offers the same choice through [HaxePropertyAccessorRenamerFactory].
+@ExtensionImpl
 public class HaxePropertyInplaceRenameHandler extends MemberInplaceRenameHandler {
   /** The popup's answer in tests, where no popup opens: true renames the whole family. Left unset, the rename fails rather than pick an answer silently. */
   public static Boolean renameAccessorsInTests;

@@ -7,12 +7,14 @@ import consulo.project.ui.wm.ToolWindowFactory;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.toolWindow.haxelib.HaxelibExplorerPanel;
 import consulo.ui.ex.content.Content;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * The Haxelib tool window: a permanent Explorer tab (browse/search the
  * library catalog and the installed state), with install-command console
  * tabs appended beside it as they run.
  */
+@ExtensionImpl
 public class HaxelibConsoleWindowFactory implements ToolWindowFactory, DumbAware {
 
   /** The window's plugin.xml id — keep in sync with the {@code <toolWindow>} registration. */

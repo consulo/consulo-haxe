@@ -17,6 +17,7 @@ import tools.jackson.databind.JsonNode;
 import java.util.function.Consumer;
 import consulo.language.codeStyle.CodeStyleSettingsModifier;
 import consulo.language.codeStyle.TransientCodeStyleSettings;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Formats a file by the project's OWN hxformat.json (haxe-formatter config)
@@ -26,6 +27,7 @@ import consulo.language.codeStyle.TransientCodeStyleSettings;
  * keys onto TRANSIENT settings, so no scheme is created or changed. A scheme
  * opts out through {@link HaxeCodeStyleSettings#USE_PROJECT_HXFORMAT}.
  */
+@ExtensionImpl
 public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
 
   @Override

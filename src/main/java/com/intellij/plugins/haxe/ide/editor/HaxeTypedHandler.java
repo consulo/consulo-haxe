@@ -35,7 +35,9 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.ast.TokenSet;
 import consulo.language.psi.util.PsiTreeUtil;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeTypedHandler extends TypedHandlerDelegate {
   private static final TokenSet INVALID_INSIDE_REFERENCE =
     TokenSet.create(HaxeTokenTypes.OSEMI, HaxeTokenTypes.PLCURLY, HaxeTokenTypes.PRCURLY);

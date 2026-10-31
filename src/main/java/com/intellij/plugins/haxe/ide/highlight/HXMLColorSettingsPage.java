@@ -29,7 +29,9 @@ import javax.swing.*;
 import java.util.Map;
 import consulo.ui.image.Image;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HXMLColorSettingsPage implements ColorSettingsPage {
   private static final AttributesDescriptor[] DESCRIPTORS = new AttributesDescriptor[]{
     new AttributesDescriptor("Key", HXMLSyntaxHighlighter.KEY),

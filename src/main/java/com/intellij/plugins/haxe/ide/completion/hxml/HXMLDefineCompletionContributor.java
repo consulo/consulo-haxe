@@ -37,13 +37,23 @@ import lombok.CustomLog;
 
 import java.util.List;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 
 /**
  * Created by as3boyan on 19.11.14.
  */
 @CustomLog
+@ExtensionImpl
 public class HXMLDefineCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HXMLLanguage.INSTANCE;
+  }
+
   public HXMLDefineCompletionContributor() {
 
 

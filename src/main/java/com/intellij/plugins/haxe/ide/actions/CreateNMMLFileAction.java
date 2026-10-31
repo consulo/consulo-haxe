@@ -28,10 +28,14 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.util.HaxeModuleDetection;
 import consulo.language.psi.PsiDirectory;
+import consulo.annotation.component.ActionImpl;
+import consulo.annotation.component.ActionParentRef;
+import consulo.annotation.component.ActionRef;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ActionImpl(id = "Haxe.NewNMMLFile", parents = @ActionParentRef(@ActionRef(id = "NewGroup")))
 public class CreateNMMLFileAction extends CreateFileFromTemplateAction {
   public CreateNMMLFileAction() {
     super(HaxeBundle.message("create.nmml.file.action"), HaxeBundle.message("create.nmml.file.action.description"),

@@ -5,6 +5,7 @@ import consulo.language.editor.FileHighlightingSetting;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Runs generated-code previews at the "Syntax" highlighting level. Annotators
@@ -13,6 +14,7 @@ import org.jspecify.annotations.Nullable;
  * Inspections and external annotators are skipped entirely, because on a
  * reconstruction they could only report noise.
  */
+@ExtensionImpl
 public class HaxeGeneratedPreviewHighlightingSetting extends DefaultHighlightingSettingProvider {
 
   @Override

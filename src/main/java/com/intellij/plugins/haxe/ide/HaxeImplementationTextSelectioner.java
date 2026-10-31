@@ -21,11 +21,21 @@ import consulo.language.editor.ImplementationTextSelectioner;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import consulo.language.psi.PsiElement;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeImplementationTextSelectioner implements ImplementationTextSelectioner {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   public int getTextStartOffset(PsiElement element) {
     if (element instanceof HaxeComponentName) {

@@ -22,7 +22,9 @@ package com.intellij.plugins.haxe.ide.annotator;
 import consulo.language.editor.HighlightRangeExtension;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import consulo.language.psi.PsiFile;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeHighlightRangeExtension implements HighlightRangeExtension {
 
   @Override

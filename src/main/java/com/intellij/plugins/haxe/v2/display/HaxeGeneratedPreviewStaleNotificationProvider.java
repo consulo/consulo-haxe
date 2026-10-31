@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;
 import java.util.function.Function;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Banner on a generated-code preview whose dump is older than the Haxe
@@ -17,6 +18,7 @@ import java.util.function.Function;
  * preview's place. {@link HaxeGeneratedPreviewStaleRefresh} re-queries it
  * when a source changes.
  */
+@ExtensionImpl
 public final class HaxeGeneratedPreviewStaleNotificationProvider implements EditorNotificationProvider {
 
   @Override

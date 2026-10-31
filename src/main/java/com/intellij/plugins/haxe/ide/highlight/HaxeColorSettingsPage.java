@@ -33,12 +33,14 @@ import java.util.Map;
 import static com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors.*;
 import consulo.ui.image.Image;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Color Settings page for Haxe: Settings->Editor->Color Scheme->Haxe
  *
  * @author fedor.korotkov
  */
+@ExtensionImpl
 public class HaxeColorSettingsPage implements ColorSettingsPage {
   private static final AttributesDescriptor[] ATTRS = new AttributesDescriptor[]{
     new AttributesDescriptor(HaxeBundle.message("haxe.color.settings.description.line.comment"), LINE_COMMENT),

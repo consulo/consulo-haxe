@@ -21,6 +21,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Error highlighting from the compiler's {@code display/diagnostics}, one
@@ -33,7 +36,14 @@ import java.util.List;
  * the compilation server and haxe 4.3.5 or newer (the JSON-RPC diagnostics
  * method), or the Haxe 3 display lane.
  */
+@ExtensionImpl
 public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnnotatorBase {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   protected boolean isFeatureEnabled(HaxeCompilerSettings settings) {

@@ -10,12 +10,14 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.function.Function;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Banner on an open build file whose last build-tool evaluation failed: the
  * failure the tool window shows on the file's row. {@link HaxeBuildToolFailureBannerRefresh}
  * re-queries it when a failure changes.
  */
+@ExtensionImpl
 public final class HaxeBuildToolFailureNotificationProvider implements EditorNotificationProvider {
 
   @Override

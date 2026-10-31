@@ -31,8 +31,18 @@ import consulo.language.util.ProcessingContext;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.inImportOrUsing;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.isSimpleIdentifier;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeEnumValuesCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   public HaxeEnumValuesCompletionContributor() {
     extend(CompletionType.BASIC,
            isSimpleIdentifier.andNot(inImportOrUsing),

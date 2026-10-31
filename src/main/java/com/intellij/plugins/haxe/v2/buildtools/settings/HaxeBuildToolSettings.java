@@ -2,12 +2,15 @@ package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Project-level Haxe build tool configuration (v2), shown under Settings | Build Tools | Haxe:
  * the Haxe SDK plus paths to the commonly used companion tools. Empty paths mean
  * "auto-detect" (from the SDK or the system PATH).
  */
+@ServiceAPI(ComponentScope.PROJECT)
 public interface HaxeBuildToolSettings {
 
   static HaxeBuildToolSettings getInstance(Project project) {

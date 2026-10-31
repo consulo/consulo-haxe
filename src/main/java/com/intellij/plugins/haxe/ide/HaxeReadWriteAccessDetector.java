@@ -20,7 +20,9 @@ import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.util.HaxeExpressionUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiReference;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeReadWriteAccessDetector extends ReadWriteAccessDetector {
   @Override
   public boolean isReadWriteAccessible(final PsiElement element) {

@@ -37,10 +37,12 @@ import java.util.function.Supplier;
 import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.WrappingOrBraceOption.*;
 import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.BlankLinesOption.*;
 import static consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable.SpacingOption.*;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSettingsProvider {
 
   /** A custom option as a tab shows it: the setting it edits, the bundle key of its title, the group it sits in. */

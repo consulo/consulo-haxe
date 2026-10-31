@@ -8,6 +8,9 @@ import consulo.language.psi.PsiElement;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Suppresses the plugin's static-analysis inspections where they must stay
@@ -18,7 +21,14 @@ import java.util.Set;
  * mode. This covers the inspections that bypass the HaxeInspection base
  * class, and its shouldSkip check, with their own visitors.
  */
+@ExtensionImpl
 public class HaxeStaticAnalysisSuppressor implements InspectionSuppressor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   private static final Set<String> COMPILER_BACKED_TOOLS = Set.of(
     HaxeCompilerDiagnosticsBatchInspections.ERRORS_SHORT_NAME,

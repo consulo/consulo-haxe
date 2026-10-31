@@ -23,7 +23,9 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.model.fixer.HaxeMissingSemicolonFixer;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiErrorElement;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class MissingSemicolonQuickFixProvider implements ErrorQuickFixProvider {
   private static final String MISSING_SEMICOLON = HaxeBundle.message("parsing.error.missing.semi.colon");
 

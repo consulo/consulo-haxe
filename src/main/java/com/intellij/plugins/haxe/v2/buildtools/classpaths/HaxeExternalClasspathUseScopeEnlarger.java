@@ -13,12 +13,14 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Objects;
 import consulo.language.psi.UseScopeEnlarger;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Widens a declaration's use scope by the modules whose external classpaths
  * hold its file ({@link HaxeExternalClasspathStore}): no module dependency
  * links them, so the platform's own use scope would miss their usages.
  */
+@ExtensionImpl
 public final class HaxeExternalClasspathUseScopeEnlarger extends UseScopeEnlarger {
 
   @Override

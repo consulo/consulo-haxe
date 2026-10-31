@@ -3,6 +3,8 @@ package com.intellij.plugins.haxe.model;
 import consulo.project.Project;
 import consulo.module.content.layer.event.ModuleRootEvent;
 import consulo.module.content.layer.event.ModuleRootListener;
+import consulo.annotation.component.TopicImpl;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * A module's roots or libraries changed (the library sync drops and adds
@@ -11,6 +13,7 @@ import consulo.module.content.layer.event.ModuleRootListener;
  * highlighting on a roots change itself; this covers the caches it cannot
  * see.
  */
+@TopicImpl(ComponentScope.PROJECT)
 public final class HaxeResolveCacheRootsListener implements ModuleRootListener {
 
   private final Project project;

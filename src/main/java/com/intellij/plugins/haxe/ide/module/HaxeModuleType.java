@@ -41,12 +41,14 @@ import consulo.project.Project;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Consulo: there are no module types - a Haxe module is a module with {@link HaxeModuleExtension} enabled.
  * Upstream's {@code ModuleType.get(module) == HaxeModuleType.getInstance()} / {@code ModuleUtil.getModulesOfType(...)}
  * checks go through {@link #isHaxeModule} / {@link #getHaxeModules}.
  */
+@ExtensionImpl
 public final class HaxeModuleType {
   private HaxeModuleType() {
   }

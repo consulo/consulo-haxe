@@ -20,9 +20,19 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPatte
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isPreviousTextHash;
 import static com.intellij.plugins.haxe.ide.completion.HaxeKeywordCompletionUtil.*;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 
+@ExtensionImpl
 public class HaxePPKeywordCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   public HaxePPKeywordCompletionContributor() {
     extend(CompletionType.BASIC,

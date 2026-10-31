@@ -16,9 +16,19 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPatte
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInReferenceChain;
 import static com.intellij.plugins.haxe.ide.lookup.HaxeMemberLookupElement.createSynteticMember;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Completes the identifiers the compiler accepts without a declaration: {@code trace} and the untyped target-syntax calls. */
+@ExtensionImpl
 public class HaxeSyntheticMemberCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   private static final PsiElementPattern.Capture<PsiElement> ELEMENT_CAPTURE = psiElement()
     .inside(HaxeIdentifier.class)

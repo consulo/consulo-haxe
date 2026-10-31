@@ -8,12 +8,14 @@ import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * The console filters that turn Haxe positions into links. The scope is the
  * console's own: a launch hands over a {@link HaxeLaunchSearchScope}, so a
  * trace line resolves against the build that produced it first.
  */
+@ExtensionImpl
 public class HaxeConsoleFilterProvider implements ConsoleFilterProviderEx {
 
   @Override

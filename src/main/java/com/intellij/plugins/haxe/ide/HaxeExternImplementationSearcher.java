@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Feeds Go to Implementation for extern classes. An extern is the
@@ -35,6 +36,7 @@ import java.util.Objects;
  * offered as an additional target — it covers externs with no {@code _std}
  * source and shows the post-macro truth.
  */
+@ExtensionImpl
 public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiElement, DefinitionsScopedSearch.SearchParameters> {
 
   public HaxeExternImplementationSearcher() {

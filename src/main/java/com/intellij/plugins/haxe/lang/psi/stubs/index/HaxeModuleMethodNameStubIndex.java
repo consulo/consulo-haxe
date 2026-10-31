@@ -12,7 +12,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeModuleMethodNameStubIndex extends StringStubIndexExtension<HaxeMethod> {
 
   public static final StubIndexKey<String, HaxeMethod> KEY = StubIndexKey.createIndexKey("haxe.module.method.name");

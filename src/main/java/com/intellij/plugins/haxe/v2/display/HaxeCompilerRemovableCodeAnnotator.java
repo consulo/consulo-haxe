@@ -10,6 +10,9 @@ import com.intellij.plugins.haxe.display.protocol.DiagnosticKind;
 import com.intellij.plugins.haxe.display.protocol.Range;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import consulo.language.psi.PsiFile;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Unused code reported by the compiler's {@code display/diagnostics}: unused
@@ -20,7 +23,14 @@ import consulo.language.psi.PsiFile;
  * While its toggle is on, this annotator REPLACES the plugin's unused
  * local-variable and local-function inspections, which switch themselves off.
  */
+@ExtensionImpl
 public class HaxeCompilerRemovableCodeAnnotator extends HaxeCompilerDiagnosticsAnnotatorBase {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   protected boolean isFeatureEnabled(HaxeCompilerSettings settings) {

@@ -15,7 +15,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.*;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeMoveStatementHandler extends HaxeLineMover {
 
     private enum ScopeChangeDirection {

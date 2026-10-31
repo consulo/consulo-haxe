@@ -35,7 +35,9 @@ import java.util.*;
 
 import static com.intellij.plugins.haxe.util.HaxeResolveUtil.getSimpleName;
 import java.util.function.Predicate;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiElement, DefinitionsScopedSearch.SearchParameters> {
 
   public HaxeInheritanceDefinitionsSearcher() {

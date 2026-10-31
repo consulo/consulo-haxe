@@ -46,8 +46,18 @@ import java.util.regex.Pattern;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 import static consulo.language.ast.TokenType.WHITE_SPACE;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeFoldingBuilder implements FoldingBuilder {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   private static final Key<RegionDefinition> REGION_DEFINITION_KEY = new Key<>("HaxeRegionDefinition");
 

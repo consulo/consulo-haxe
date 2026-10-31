@@ -23,10 +23,12 @@ import consulo.language.editor.template.macro.Macro;
 import consulo.language.editor.template.Result;
 import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeSuggestVariableNameMacro extends Macro {
   @Override
   public LocalizeValue getName() {

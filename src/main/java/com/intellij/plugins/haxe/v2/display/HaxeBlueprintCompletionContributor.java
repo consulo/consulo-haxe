@@ -16,6 +16,9 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
 import icons.HaxeIcons;
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Adds macro-generated members from the compiler's post-macro blueprints to
@@ -29,7 +32,14 @@ import java.util.List;
  * receiver's statically-resolved class — statics for a class receiver,
  * instance members otherwise.
  */
+@ExtensionImpl
 public class HaxeBlueprintCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   public void fillCompletionVariants(CompletionParameters parameters, CompletionResultSet result) {

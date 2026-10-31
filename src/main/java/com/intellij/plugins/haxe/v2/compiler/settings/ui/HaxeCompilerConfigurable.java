@@ -20,11 +20,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Settings page under Build, Execution, Deployment | Compiler | Haxe Compiler.
  */
+@ExtensionImpl
 public final class HaxeCompilerConfigurable implements SearchableConfigurable, Configurable.NoScroll {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getParentId() {
+    return "project.propCompiler";
+  }
+
 
   public static final String ID = "settings.haxe.compiler";
 

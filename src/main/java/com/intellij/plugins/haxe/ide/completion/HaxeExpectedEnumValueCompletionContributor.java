@@ -20,6 +20,9 @@ import java.util.List;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.inImportOrUsing;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.isSimpleIdentifier;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Offers the values of the expected enum at the top of the list when the expected type is
@@ -30,7 +33,14 @@ import consulo.language.editor.completion.CompletionProvider;
  * assignment to an untagged local, say) are deliberately left out so completion never pays
  * for an expression evaluation here.
  */
+@ExtensionImpl
 public class HaxeExpectedEnumValueCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   private static final double EXPECTED_ENUM_PRIORITY = 1000;
 

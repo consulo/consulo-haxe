@@ -15,6 +15,7 @@ import java.util.List;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.PPBODY;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 import consulo.language.codeStyle.IndentInfo;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Aligns the inactive branches of #if/#elseif/#else regions after a reformat.
@@ -31,6 +32,7 @@ import consulo.language.codeStyle.IndentInfo;
  * the lexer does not split it out, so its directives move together with the
  * enclosing branch.
  */
+@ExtensionImpl
 public class HaxeConditionalPostFormatProcessor extends HaxeTextPostFormatProcessor {
 
   private static final TokenSet DIRECTIVES_AND_BRANCHES = TokenSet.create(PPIF, PPELSEIF, PPELSE, PPEND, PPBODY);

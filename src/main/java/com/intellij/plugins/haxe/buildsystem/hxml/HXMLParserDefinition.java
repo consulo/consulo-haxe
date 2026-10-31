@@ -34,12 +34,21 @@ import consulo.language.ast.TokenType;
 import consulo.language.ast.IFileElementType;
 import consulo.language.ast.TokenSet;
 import com.intellij.plugins.haxe.hxml.psi.impl.HXMLTypesFactory;
+import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
+import consulo.annotation.component.ExtensionImpl;
 
 
 /**
  * Created by eliasku on 8/8/14.
  */
+@ExtensionImpl
 public class HXMLParserDefinition implements ParserDefinition {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HXMLLanguage.INSTANCE;
+  }
+
   public static final TokenSet WHITE_SPACES = TokenSet.create(TokenType.WHITE_SPACE);
   public static final TokenSet COMMENTS = TokenSet.create(HXMLTypes.COMMENT);
 

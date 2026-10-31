@@ -10,6 +10,7 @@ import consulo.usage.UsageInfo;
 
 import java.util.Collection;
 import consulo.component.PropertiesComponent;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * The rename dialog's counterpart of {@link HaxePropertyInplaceRenameHandler}:
@@ -17,6 +18,7 @@ import consulo.component.PropertiesComponent;
  * confirmed, the platform lists the family's other members
  * ({@link HaxePropertyFamily}) with the names they will take.
  */
+@ExtensionImpl
 public class HaxePropertyAccessorRenamerFactory implements AutomaticRenamerFactory {
   private static final String ENABLED_KEY = "haxe.rename.property.accessors";
 

@@ -16,8 +16,18 @@ import java.util.Set;
 import static com.intellij.patterns.PsiJavaPatterns.psiElement;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.PPEXPRESSION;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxePrecompilerContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   public HaxePrecompilerContributor() {
     extend(CompletionType.BASIC,
            psiElement().withElementType(PPEXPRESSION),

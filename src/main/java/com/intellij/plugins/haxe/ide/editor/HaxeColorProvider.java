@@ -18,8 +18,10 @@ import java.awt.Color;
 import java.util.regex.Pattern;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.LITHEX;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Colour swatches for six-digit hex literals; the marker sits on the literal token, as line markers must. */
+@ExtensionImpl
 public class HaxeColorProvider implements ElementColorProvider {
 
   // a six-digit hex literal (0xRRGGBB) in either case; shorter literals and ones carrying alpha are not colors

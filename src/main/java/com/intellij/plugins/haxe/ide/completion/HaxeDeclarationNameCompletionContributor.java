@@ -18,6 +18,9 @@ import org.jspecify.annotations.Nullable;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /// Suggests a name for a declaration while it is being typed. A Haxe name
 /// comes before its type, so nothing about the value is known yet; the
@@ -29,7 +32,14 @@ import consulo.language.editor.completion.CompletionProvider;
 /// var |
 /// total = 1;
 /// ```
+@ExtensionImpl
 public class HaxeDeclarationNameCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   /** A body longer than this is not searched for undeclared names; the walk is per keystroke. */
   private static final int MAX_SEARCHED_LENGTH = 50_000;
   private static final double NAME_PRIORITY = 100;

@@ -12,9 +12,11 @@ import consulo.content.scope.SearchScope;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Widens a Haxe file's resolve scope by its module's external classpaths ({@link HaxeExternalClasspathStore}). */
 // TODO: the union over every build of the module; a per-context scope would limit a file to its own build's classpaths
+@ExtensionImpl
 public final class HaxeExternalClasspathResolveScopeEnlarger extends ResolveScopeEnlarger {
 
   @Override

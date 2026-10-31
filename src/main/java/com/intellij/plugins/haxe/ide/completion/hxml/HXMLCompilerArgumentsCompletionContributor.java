@@ -47,11 +47,20 @@ import java.util.regex.Pattern;
 
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 import consulo.language.editor.completion.CompletionProvider;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by as3boyan on 10.08.14.
  */
+@ExtensionImpl
 public class HXMLCompilerArgumentsCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HXMLLanguage.INSTANCE;
+  }
+
 
   // a haxe 3 single-dash help line: "-name <param> : description" (name, optional <param>, description)
   public static final Pattern HAXE3_PATTERN = Pattern.compile("-([a-z-_0-9]+)[\\s](<[^>]+>)?[^:]+:[\\t\\s]+([^\\r\\n]+)");

@@ -8,8 +8,10 @@ import consulo.language.psi.scope.GlobalSearchScope;
 
 import java.util.List;
 import java.util.Objects;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Makes Haxe stack frames and utest failure positions navigable in the Analyze Stack Trace dialog. */
+@ExtensionImpl
 public final class HaxeExceptionFilterFactory implements ExceptionFilterFactory {
 
   @Override

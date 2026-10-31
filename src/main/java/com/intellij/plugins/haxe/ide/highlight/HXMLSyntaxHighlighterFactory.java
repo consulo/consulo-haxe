@@ -21,8 +21,18 @@ import consulo.language.editor.highlight.SyntaxHighlighter;
 import consulo.language.editor.highlight.SyntaxHighlighterFactory;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HXMLSyntaxHighlighterFactory extends SyntaxHighlighterFactory {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HXMLLanguage.INSTANCE;
+  }
+
 
   @Override
   public SyntaxHighlighter getSyntaxHighlighter(Project project, VirtualFile virtualFile) {

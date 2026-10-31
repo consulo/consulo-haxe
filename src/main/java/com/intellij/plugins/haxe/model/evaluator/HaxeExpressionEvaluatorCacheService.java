@@ -14,6 +14,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator._handle;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * To avoid unnecessary re-evaluation of elements used by  other expressions (ex. functions without type tags etc)
@@ -21,6 +25,9 @@ import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator.
  * contains SpecificTypeReference elements both as the type and as generics and these contain PsiElements
  * that might become invalid
  */
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public class HaxeExpressionEvaluatorCacheService  {
 
   private volatile  Map<EvaluationKey, ResultHolder> cacheMap = new ConcurrentHashMap<>();

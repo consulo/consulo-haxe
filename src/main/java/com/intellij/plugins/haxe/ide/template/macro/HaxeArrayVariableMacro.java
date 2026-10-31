@@ -36,10 +36,12 @@ import java.util.List;
 import java.util.Set;
 import consulo.language.editor.template.PsiElementResult;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeArrayVariableMacro extends Macro {
   @Override
   public LocalizeValue getName() {

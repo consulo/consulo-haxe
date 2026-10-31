@@ -9,7 +9,9 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import consulo.ui.image.Image;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class OpenflXmlFileDescription extends DomFileDescription<OpenflProjectXml> {
 
     public OpenflXmlFileDescription() {

@@ -32,11 +32,21 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.scope.LocalSearchScope;
 import consulo.language.editor.refactoring.action.RefactoringActionHandler;
 import org.jspecify.annotations.Nullable;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeRefactoringSupportProvider extends RefactoringSupportProvider {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   /**
    * Declarations visible only inside their block (locals, parameters, local

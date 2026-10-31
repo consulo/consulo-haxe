@@ -24,9 +24,11 @@ import java.util.regex.Pattern;
 
 import static com.intellij.plugins.haxe.ide.HaxeCommenter.DOC_COMMENT_PREFIX;
 import static com.intellij.plugins.haxe.ide.HaxeCommenter.DOC_COMMENT_SUFFIX;
+import consulo.annotation.component.ExtensionImpl;
 
 /// Custom logic to correctly handle completion of haxe documentation block (the default javadoc stuff does not work correctly for haxedocs)
 /// if block is incomplete then this handler will add the end "tag" and make sure we get correct indentation
+@ExtensionImpl
 public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
 
     @Override

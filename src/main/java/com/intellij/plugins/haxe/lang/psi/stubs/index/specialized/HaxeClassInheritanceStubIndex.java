@@ -12,10 +12,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Specialized used to find inheritance faster. (see HaxeInheritanceDefinitionsSearcher)
  */
+@ExtensionImpl
 public class HaxeClassInheritanceStubIndex extends StringStubIndexExtension<HaxeClass> {
 
   public static final StubIndexKey<String, HaxeClass> KEY = StubIndexKey.createIndexKey("haxe.class.superclass");

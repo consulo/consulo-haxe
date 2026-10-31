@@ -27,10 +27,12 @@ import consulo.xml.descriptor.XmlSchemaProvider;
 import org.jspecify.annotations.Nullable;
 
 import java.net.URL;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class NMMLSchemaProvider extends XmlSchemaProvider {
   @Override
   public XmlFile getSchema(String url, @Nullable Module module, PsiFile baseFile) {

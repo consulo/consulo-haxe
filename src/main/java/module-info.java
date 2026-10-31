@@ -230,6 +230,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.v2.editor;
   exports com.intellij.plugins.haxe.v2.testing;
   exports consulo.haxe;
+  exports consulo.haxe.annotator;
   exports consulo.haxe.icon;
   exports consulo.haxe.java.psi;
   exports consulo.haxe.localize;

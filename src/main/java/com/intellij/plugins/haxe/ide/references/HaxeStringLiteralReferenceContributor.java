@@ -18,6 +18,9 @@ import consulo.util.collection.SmartList;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Makes string literals navigable and completable when their VALUE denotes
@@ -29,7 +32,14 @@ import java.util.List;
  * PAINTS as a link is gated separately on shape + resolution — prose never
  * lights up.
  */
+@ExtensionImpl
 public class HaxeStringLiteralReferenceContributor extends PsiReferenceContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   public void registerReferenceProviders(PsiReferenceRegistrar registrar) {

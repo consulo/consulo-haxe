@@ -40,7 +40,9 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.*;
 import consulo.ui.image.Image;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeSdkType extends SdkType {
 
   public HaxeSdkType() {

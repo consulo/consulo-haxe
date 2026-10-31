@@ -9,12 +9,15 @@ import consulo.fileEditor.EditorNotifications;
 import consulo.util.collection.ContainerUtil;
 
 import java.util.List;
+import consulo.annotation.component.TopicImpl;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Re-queries the stale banner of every open generated-code preview when a
  * Haxe source changes on disk. The banner is collected later, after
  * {@link HaxeSavedSourcesStamp} has counted the same change.
  */
+@TopicImpl(ComponentScope.PROJECT)
 public final class HaxeGeneratedPreviewStaleRefresh implements BulkFileListener {
   private final Project project;
 

@@ -47,12 +47,21 @@ import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static consulo.language.pattern.StandardPatterns.not;
 import static consulo.language.pattern.StandardPatterns.string;
 import consulo.language.editor.completion.CompletionProvider;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by as3boyan on 15.11.14.
  */
 @CustomLog
+@ExtensionImpl
 public class HXMLHaxelibCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HXMLLanguage.INSTANCE;
+  }
+
 
 
   public HXMLHaxelibCompletionContributor() {

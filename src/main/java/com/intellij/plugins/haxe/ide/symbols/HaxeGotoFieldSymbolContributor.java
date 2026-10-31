@@ -13,7 +13,9 @@ import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.util.collection.ArrayUtil;
 
 import java.util.*;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeGotoFieldSymbolContributor implements ChooseByNameContributor {
 
   @Override

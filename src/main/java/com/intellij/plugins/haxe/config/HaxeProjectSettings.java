@@ -30,6 +30,10 @@ import consulo.util.collection.ContainerUtil;
 import org.jdom.Element;
 
 import java.util.*;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * @author: Fedor.Korotkov
@@ -40,6 +44,9 @@ import java.util.*;
     @Storage("haxe.xml")
   }
 )
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public class HaxeProjectSettings implements PersistentStateComponent<Element>, HaxeTrackedModifiable {
   public static final String HAXE_SETTINGS = "HaxeProjectSettings";
   public static final String DEFINES = "defines";

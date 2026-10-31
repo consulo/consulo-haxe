@@ -40,11 +40,20 @@ import consulo.util.collection.ContainerUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeGotoSuperHandler implements LanguageCodeInsightActionHandler {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   public boolean isValidFor(Editor editor, PsiFile file) {
     return file.getLanguage() == HaxeLanguage.INSTANCE;

@@ -12,6 +12,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.editor.refactoring.rename.inplace.InplaceRefactoring;
 import consulo.language.editor.refactoring.rename.inplace.MemberInplaceRenameHandler;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * In-place rename started on a constructor call ({@code new Helper()})
@@ -22,6 +23,7 @@ import org.jspecify.annotations.Nullable;
  * rename for constructors, and this handler renames the constructor's class
  * instead.
  */
+@ExtensionImpl
 public class HaxeConstructorCallInplaceRenameHandler extends MemberInplaceRenameHandler {
 
   @Override

@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.MML_COMMENT;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Reindents the interior lines of plain multi-line comments, as
@@ -27,6 +28,7 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.MML_COMMENT
  * comments have no interior. Turning the setting off restores the IntelliJ
  * convention of leaving comment interiors alone.
  */
+@ExtensionImpl
 public class HaxeMultilineCommentPostFormatProcessor extends HaxeTextPostFormatProcessor {
 
   // a middle line on a star rail: whitespace, a star, then whitespace or the line end

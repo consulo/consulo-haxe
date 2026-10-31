@@ -12,7 +12,9 @@ import org.jspecify.annotations.Nullable;
 import java.net.URL;
 import java.util.List;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxelibJsonSchemaProviderFactory implements JsonSchemaProviderFactory {
 
 

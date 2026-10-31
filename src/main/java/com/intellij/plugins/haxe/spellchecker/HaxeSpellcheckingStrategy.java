@@ -19,9 +19,19 @@ import java.util.Set;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOUBLE_QUOTE;
 import consulo.haxe.java.psi.PsiMethod;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 
+@ExtensionImpl
 public class HaxeSpellcheckingStrategy extends SpellcheckingStrategy implements DumbAware {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
     private final NamedElementTokenizer namedElementTokenizer = new NamedElementTokenizer();
     private final HaxeStringLiteralTokenizer stringLiteralTokenizer = new HaxeStringLiteralTokenizer();
     private final DocCommentTokenizer myDocCommentTokenizer = new DocCommentTokenizer();

@@ -2,6 +2,8 @@ package com.intellij.plugins.haxe.v2.display;
 
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerListener;
+import consulo.annotation.component.TopicImpl;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Clears every compiler-derived cache when the compilation server's state
@@ -11,6 +13,7 @@ import com.intellij.plugins.haxe.v2.buildtools.server.HaxeCompilationServerListe
  * discards resolve results computed while the old server, or a broken
  * compile, made members look unresolved.
  */
+@TopicImpl(ComponentScope.PROJECT)
 public class HaxeDisplayCacheInvalidator implements HaxeCompilationServerListener {
 
   private final Project project;

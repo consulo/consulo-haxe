@@ -11,12 +11,25 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Settings | Languages & Frameworks | Haxe | Conditional Compilation:
  * display of inactive branches.
  */
+@ExtensionImpl
 public class HaxeConditionalCompilationSettingsConfigurable implements Configurable {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getId() {
+    return "settings.haxe.cc";
+  }
+
+  @Override
+  public String getParentId() {
+    return "settings.haxe";
+  }
+
 
   private final JBIntSpinner dimIntensity =
     new JBIntSpinner(new HaxeConditionalCompilationSettings.State().dimIntensityPercent, 0, 100);

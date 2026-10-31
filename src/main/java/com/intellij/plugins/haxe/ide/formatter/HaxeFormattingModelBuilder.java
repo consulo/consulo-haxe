@@ -24,11 +24,21 @@ import consulo.language.codeStyle.FormattingModelBuilder;
 import consulo.language.codeStyle.FormattingModelProvider;
 import consulo.language.psi.PsiElement;
 import consulo.language.codeStyle.CodeStyleSettings;
+import com.intellij.plugins.haxe.metadata.HaxeMetadataLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author fedor.korotkov
  */
+@ExtensionImpl
 public class HaxeFormattingModelBuilder implements FormattingModelBuilder {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeMetadataLanguage.INSTANCE;
+  }
+
 
   @Override
   public FormattingModel createModel(FormattingContext formattingContext) {

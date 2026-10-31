@@ -23,7 +23,9 @@ import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void> {
 
     private static final ID<String, Void> INDEX = ID.create("HaxeImportHxIndex");

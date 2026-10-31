@@ -32,10 +32,12 @@ import consulo.util.collection.ContainerUtil;
 import java.util.HashSet;
 import java.util.Set;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeSuggestIndexNameMacro extends Macro {
   @Override
   public LocalizeValue getName() {

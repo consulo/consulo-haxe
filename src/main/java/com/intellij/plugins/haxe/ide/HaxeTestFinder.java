@@ -30,10 +30,12 @@ import consulo.language.editor.testIntegration.TestFinder;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeTestFinder implements TestFinder {
   @Override
   public HaxeClass findSourceElement(PsiElement from) {

@@ -6,6 +6,7 @@ import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.language.psi.PsiFile;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Pops the completion list when {@code /} is typed inside a string literal —
@@ -13,6 +14,7 @@ import consulo.language.psi.PsiFile;
  * the popup is normal completion; the FQN counterpart lives in
  * {@link HaxeStringQnameTypedHandler}.
  */
+@ExtensionImpl
 public class HaxeStringPathTypedHandler extends TypedHandlerDelegate {
 
   @Override

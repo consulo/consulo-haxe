@@ -36,10 +36,12 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.*;
 import consulo.content.library.LibraryTypeService;
 import consulo.ui.image.Image;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeLibraryType extends LibraryType<DummyLibraryProperties> {
   public static final PersistentLibraryKind<DummyLibraryProperties> HAXE_LIBRARY =
     new PersistentLibraryKind<DummyLibraryProperties>("Haxe") {

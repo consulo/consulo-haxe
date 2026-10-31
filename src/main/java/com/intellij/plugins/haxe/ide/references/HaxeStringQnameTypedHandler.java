@@ -10,6 +10,7 @@ import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
 import consulo.language.psi.PsiFile;
 
 import java.util.regex.Pattern;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Pops the completion list when a {@code .} typed inside a string literal is
@@ -18,6 +19,7 @@ import java.util.regex.Pattern;
  * immediately vetoed. A first dot is everyday prose and stays silent; the
  * path counterpart lives in {@link HaxeStringPathTypedHandler}.
  */
+@ExtensionImpl
 public class HaxeStringQnameTypedHandler extends TypedHandlerDelegate {
 
   // a qualified name with at least one dot, ending at the caret with a

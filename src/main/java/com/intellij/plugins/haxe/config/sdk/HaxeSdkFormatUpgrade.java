@@ -15,12 +15,14 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import consulo.util.concurrent.coroutine.Continuation;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Rewrites Haxe SDK entries stored by an older plugin version in the current
  * format. Until an entry is committed again, the platform logs a "HaxeSdkData
  * mismatch" error on every save.
  */
+@ExtensionImpl
 public class HaxeSdkFormatUpgrade implements ProjectActivity {
 
   @Nullable

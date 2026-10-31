@@ -30,8 +30,18 @@ import consulo.language.psi.PsiFile;
 import consulo.language.ast.IFileElementType;
 import consulo.language.ast.TokenSet;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTokenTypesFactory;
+import com.intellij.plugins.haxe.metadata.HaxeMetadataLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeMetadataParserDefinition implements ParserDefinition {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeMetadataLanguage.INSTANCE;
+  }
+
   public HaxeMetadataParserDefinition() {
   }
 

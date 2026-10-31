@@ -12,6 +12,8 @@ import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContexts;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
+import consulo.annotation.component.TopicImpl;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Carries the resolve context across navigation: a Haxe file opened from
@@ -25,6 +27,7 @@ import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
  * under another context.
  */
 // TODO: multiverse: EditorContextManager.setEditorContext on the opened editor replaces the follow
+@TopicImpl(ComponentScope.PROJECT)
 public final class HaxeResolveContextFollower implements FileEditorManagerListener {
 
   /** The file selected before this one, recorded while this one's editor may still be opening. */

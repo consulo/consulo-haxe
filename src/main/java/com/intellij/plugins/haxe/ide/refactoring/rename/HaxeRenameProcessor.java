@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.Map;
 
 import static consulo.ui.ex.awt.Messages.*;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Handle renaming of elements.  This class accomplishes two things: it ensures that the default
@@ -49,6 +50,7 @@ import static consulo.ui.ex.awt.Messages.*;
  * deal with issues around renaming constructors.  There are comments interspersed where we are
  * dealing with it.
  */
+@ExtensionImpl
 public class HaxeRenameProcessor extends RenamePsiElementProcessor {
   public static int alsoRenameAnswer = MessageConstants.YES;
   /**

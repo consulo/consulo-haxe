@@ -8,6 +8,9 @@ import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ActionImpl;
+import consulo.annotation.component.ActionParentRef;
+import consulo.annotation.component.ActionRef;
 
 /**
  * A context-menu toggle on an hxformat.json. Checking it switches the
@@ -18,6 +21,7 @@ import org.jspecify.annotations.Nullable;
  * CLI. Unchecking only clears the fallback; the integration stays on,
  * because the settings checkbox controls it.
  */
+@ActionImpl(id = "Haxe.UseFormattingRules", parents = @ActionParentRef(@ActionRef(id = "ProjectViewPopupMenu")))
 public final class HxformatUseAsRulesAction extends ToggleAction implements DumbAware {
 
 

@@ -37,10 +37,14 @@ import org.jetbrains.jps.model.java.JavaSourceRootType;
 import javax.swing.*;
 import java.util.Set;
 import consulo.ide.action.CreateTemplateInPackageAction;
+import consulo.annotation.component.ActionImpl;
+import consulo.annotation.component.ActionParentRef;
+import consulo.annotation.component.ActionRef;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ActionImpl(id = "Haxe.NewHaxeClass", parents = @ActionParentRef(@ActionRef(id = "NewGroup")))
 public class CreateClassAction extends CreateTemplateInPackageAction<PsiFile> {
 
   private static Set<JavaSourceRootType> SOURCES;

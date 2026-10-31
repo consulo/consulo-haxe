@@ -30,8 +30,18 @@ import static com.intellij.plugins.haxe.ide.completion.MacroCompletionData.reifi
 import static com.intellij.plugins.haxe.ide.completion.MacroCompletionData.macroFunctionData;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeMacroCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   public static final Set<MacroCompletionData> REIFICATION_TYPES =
     Set.of(

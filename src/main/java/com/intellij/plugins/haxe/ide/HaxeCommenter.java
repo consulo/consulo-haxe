@@ -22,11 +22,21 @@ import consulo.language.CodeDocumentationAwareCommenter;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import consulo.language.psi.PsiComment;
 import consulo.language.ast.IElementType;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeCommenter implements CodeDocumentationAwareCommenter {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   public static final String SINGLE_LINE_PREFIX = "//";
   public static final String BLOCK_COMMENT_PREFIX = "/*";

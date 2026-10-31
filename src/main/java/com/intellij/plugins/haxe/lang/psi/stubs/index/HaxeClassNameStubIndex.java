@@ -15,7 +15,9 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.Collection;
 import java.util.Collections;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeClassNameStubIndex extends StringStubIndexExtension<HaxeClass> {
 
   public static final StubIndexKey<String, HaxeClass> KEY = StubIndexKey.createIndexKey("haxe.class.name");

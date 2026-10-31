@@ -23,7 +23,9 @@ import consulo.index.io.KeyDescriptor;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeTypedefInheritanceFileIndex extends  FileBasedIndexExtension<String, List<HaxeComponentIndexData>> {
 
     private static final ID<String, List<HaxeComponentIndexData>> INDEX = ID.create("HaxeTypedefClassIndex");

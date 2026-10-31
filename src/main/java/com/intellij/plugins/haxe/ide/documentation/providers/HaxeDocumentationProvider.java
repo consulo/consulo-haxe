@@ -57,11 +57,21 @@ import static consulo.ui.ex.awt.UIUtil.colorToHex;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMember;
 import consulo.language.editor.documentation.DocumentationManagerUtil;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeDocumentationProvider implements DocumentationProvider {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   /*
         provides ctrl+hover info

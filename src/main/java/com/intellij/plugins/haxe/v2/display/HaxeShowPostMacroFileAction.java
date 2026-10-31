@@ -18,6 +18,9 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.ui.ex.OpenSourceUtil;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ActionImpl;
+import consulo.annotation.component.ActionParentRef;
+import consulo.annotation.component.ActionRef;
 
 /**
  * Opens the generated-code preview of the file under the caret or selection:
@@ -27,6 +30,7 @@ import org.jspecify.annotations.Nullable;
  * macros leave no such mark and are not detected. The preview opens on the
  * class and member at the caret when there is one.
  */
+@ActionImpl(id = "Haxe.ShowPostMacroFile", parents = @ActionParentRef(@ActionRef(id = "EditorPopupMenu")))
 public final class HaxeShowPostMacroFileAction extends AnAction {
 
   /** What one invocation previews: the element the target stands for, and where the preview opens. */

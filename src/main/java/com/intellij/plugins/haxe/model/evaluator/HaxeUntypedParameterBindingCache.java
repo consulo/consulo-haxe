@@ -9,6 +9,10 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Project-scoped memo of untyped-parameter probe outcomes
@@ -17,6 +21,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * cleared on every PSI change ({@link HaxeExpressionEvaluatorCacheChangeListener}),
  * on low memory, and dropped with the project.
  */
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public final class HaxeUntypedParameterBindingCache implements Disposable {
 
   private final Map<HaxeParameter, Optional<ResultHolder>> bindings = new ConcurrentHashMap<>();

@@ -42,12 +42,22 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.metadata.HaxeMetadataLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by as3boyan on 15.11.14.
  */
 @CustomLog
+@ExtensionImpl
 public class HaxeMetaTagsCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeMetadataLanguage.INSTANCE;
+  }
+
   public HaxeMetaTagsCompletionContributor() {
     extend(CompletionType.BASIC, PlatformPatterns.psiElement(HaxeMetadataTokenTypes.META_TYPE), new CompletionProvider() {
       @Override

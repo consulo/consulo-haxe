@@ -25,7 +25,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeClassFieldNameFileIndex extends HaxeComponentBaseIndex {
     public static final ID<String, HaxeComponentIndexData> INDEX = ID.create("HaxeClassFieldNameIndex");
     private static final int INDEX_VERSION = HaxeIndexUtil.BASE_INDEX_VERSION;

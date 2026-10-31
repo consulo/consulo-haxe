@@ -28,9 +28,16 @@ import static com.intellij.plugins.haxe.haxelib.definitions.HxmlDefinitionsUtil.
 import static com.intellij.plugins.haxe.haxelib.definitions.ProjectXmlDefinitionsUtil.*;
 import static com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression.FLAG_DEFINE_VALUE;
 import static java.util.function.Predicate.not;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 
 @CustomLog
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public class HaxeDefineDetectionManager implements Disposable {
 
   static {

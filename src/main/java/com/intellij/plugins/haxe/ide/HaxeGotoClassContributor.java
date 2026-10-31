@@ -28,10 +28,12 @@ import consulo.language.psi.stub.StubIndex;
 import consulo.util.collection.ArrayUtil;
 
 import java.util.Collection;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeGotoClassContributor implements ChooseByNameContributor {
   @Override
   public NavigationItem[] getItemsByName(String name, String pattern, Project project, boolean includeNonProjectItems) {

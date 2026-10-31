@@ -9,6 +9,9 @@ import com.intellij.plugins.haxe.display.protocol.Diagnostic;
 import com.intellij.plugins.haxe.display.protocol.DiagnosticKind;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import consulo.language.psi.PsiFile;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Unused imports reported by the compiler's {@code display/diagnostics},
@@ -17,7 +20,14 @@ import consulo.language.psi.PsiFile;
  * switches itself off. The compiler's post-macro view alone then decides
  * whether an import is used.
  */
+@ExtensionImpl
 public class HaxeCompilerUnusedImportAnnotator extends HaxeCompilerDiagnosticsAnnotatorBase {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   protected boolean isFeatureEnabled(HaxeCompilerSettings settings) {

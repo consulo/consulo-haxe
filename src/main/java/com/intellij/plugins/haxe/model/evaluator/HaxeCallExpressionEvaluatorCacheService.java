@@ -18,11 +18,18 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 
 import static com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressionUtil.createContextForMethodCall;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Avoids unnecessary re-evaluation of callExpressions
  */
 @CustomLog
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public class HaxeCallExpressionEvaluatorCacheService  {
 
   private volatile  Map<CallExpressionEvaluationKey, HaxeCallExpressionEvaluation> cacheMap = new ConcurrentHashMap<>();

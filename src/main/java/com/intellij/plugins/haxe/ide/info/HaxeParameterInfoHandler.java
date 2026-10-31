@@ -38,11 +38,21 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.isWhitespaceOrComment;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement, HaxeFunctionDescription> {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   public PsiElement findElementForParameterInfo(CreateParameterInfoContext context) {

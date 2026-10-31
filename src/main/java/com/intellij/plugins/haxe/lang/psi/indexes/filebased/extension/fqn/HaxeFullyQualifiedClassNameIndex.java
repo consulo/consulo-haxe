@@ -21,7 +21,9 @@ import java.util.Collection;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.fqn.HaxeFqnIndexUtil.resolveModule;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeFullyQualifiedClassNameIndex extends HaxeComponentBaseIndex {
 
     private static final ID<String, HaxeComponentIndexData> INDEX = ID.create("HaxeFullyQualifiedClassNameIndex");

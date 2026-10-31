@@ -25,11 +25,21 @@ import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.language.psi.PsiFile;
 import org.jspecify.annotations.Nullable;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeStructureViewFactory implements PsiStructureViewFactory {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   public StructureViewBuilder getStructureViewBuilder(final PsiFile psiFile) {
     if (!(psiFile instanceof HaxeFile)) {

@@ -14,12 +14,14 @@ import tools.jackson.databind.JsonNode;
 
 import java.io.IOException;
 import java.util.List;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Imports a haxe-formatter (HaxeCheckstyle) hxformat.json as a code style
  * scheme: the hxformat DEFAULTS first, then the file's overrides. Config keys
  * that cannot be honored are listed in the post-import message.
  */
+@ExtensionImpl
 public class HxformatSchemeImporter implements SchemeImporter<CodeStyleScheme> {
 
   private static final Logger LOG = Logger.getInstance(HxformatSchemeImporter.class);

@@ -9,6 +9,7 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerFindUsagesHandler;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerNavigationService;
 import consulo.language.psi.PsiElement;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * The registered Find Usages factory: it hands out the compiler-backed
@@ -17,6 +18,7 @@ import consulo.language.psi.PsiElement;
  * caret move, so it always gets the static one. A file the compiler cannot
  * serve gets no handler at all, and the notification explains why.
  */
+@ExtensionImpl
 public final class HaxeFindUsagesFactoryProxy extends FindUsagesHandlerFactory {
 
   private final Project project;

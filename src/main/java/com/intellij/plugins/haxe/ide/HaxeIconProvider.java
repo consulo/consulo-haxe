@@ -33,10 +33,12 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.*;
 import java.util.List;
 import consulo.ui.image.Image;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeIconProvider extends IconProvider {
   @Override
   public Image getIcon(PsiElement element, @Iconable.IconFlags int flags) {

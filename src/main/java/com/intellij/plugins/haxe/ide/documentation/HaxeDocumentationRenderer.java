@@ -25,7 +25,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import consulo.language.editor.documentation.DocumentationManagerUtil;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
+@Singleton
+@ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public class HaxeDocumentationRenderer {
 
 

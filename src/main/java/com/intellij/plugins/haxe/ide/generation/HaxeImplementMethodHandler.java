@@ -28,11 +28,21 @@ import consulo.language.psi.util.PsiTreeUtil;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeImplementMethodHandler extends BaseHaxeGenerateHandler {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   protected String getTitle() {
     return HaxeBundle.message("haxe.implement.method");

@@ -23,8 +23,18 @@ import java.util.Set;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.editor.inlay.InlayInfo;
 import consulo.language.editor.inlay.InlayParameterHintsProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvider {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   Option showHintsForConstructors = new Option("haxe.parameter.hint.constructor", ()-> HaxeHintBundle.message("haxe.parameter.hint.constructor.description"), true);
   Option showHintsForMethodCalls = new Option("haxe.parameter.hint.method", ()-> HaxeHintBundle.message("haxe.parameter.hint.method.description"), true);

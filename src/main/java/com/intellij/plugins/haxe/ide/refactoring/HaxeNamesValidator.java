@@ -10,9 +10,19 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Decides what is a valid Haxe name. The platform asks before accepting a rename, the name suggesters before offering a name. */
+@ExtensionImpl
 public class HaxeNamesValidator implements NamesValidator {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   // an identifier as the compiler lexes it: an ASCII letter or underscore, then ASCII letters, digits and underscores
   private static final Pattern IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z0-9_]*");
   /** The reserved words and the constant keywords; the soft keywords ({@code to}, {@code from}) remain usable as names. */

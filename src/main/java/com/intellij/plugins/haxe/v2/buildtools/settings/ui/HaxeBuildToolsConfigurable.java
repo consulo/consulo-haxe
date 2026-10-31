@@ -32,11 +32,19 @@ import java.util.Objects;
 import java.util.Set;
 import consulo.disposer.Disposer;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Settings page under Build, Execution, Deployment | Build Tools | Haxe.
  */
+@ExtensionImpl
 public final class HaxeBuildToolsConfigurable implements SearchableConfigurable {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getParentId() {
+    return "build";
+  }
+
 
   public static final String ID = "settings.haxe.build.tools";
 

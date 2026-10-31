@@ -39,6 +39,9 @@ import consulo.language.util.ProcessingContext;
 
 import java.util.*;
 import consulo.language.editor.completion.CompletionProvider;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Runs all of the completion contributors and filters/massages the results.  Note that this
@@ -46,7 +49,14 @@ import consulo.language.editor.completion.CompletionProvider;
  * <p>
  * Created by ebishton on 2/23/17.
  */
+@ExtensionImpl
 public class HaxeControllingCompletionContributor extends CompletionContributor {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   public HaxeControllingCompletionContributor() {
     extend(CompletionType.BASIC, PlatformPatterns.psiElement(HaxeTokenTypes.ID)

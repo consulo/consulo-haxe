@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * KDoc-style code blocks: a doc comment's markdown fences are injected as
@@ -24,6 +25,7 @@ import java.util.Set;
  * snippets are not expected to resolve (see AnnotatorUtil.shouldSkip and
  * {@link HaxeExemptCodeErrorFilter}).
  */
+@ExtensionImpl
 public class HaxeDocFenceInjector implements MultiHostInjector {
 
   private static final Set<String> HAXE_FENCE_TAGS = Set.of("", "haxe", "hx");

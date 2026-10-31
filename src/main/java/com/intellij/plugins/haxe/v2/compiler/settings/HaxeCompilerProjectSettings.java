@@ -11,11 +11,15 @@ import org.jspecify.annotations.Nullable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.TreeMap;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
 
 /**
  * Persistent implementation of {@link HaxeCompilerSettings}, stored in {@code .idea/haxeCompiler.xml}.
  */
 @State(name = "HaxeCompilerConfiguration", storages = @Storage("haxeCompiler.xml"))
+@Singleton
+@ServiceImpl
 public final class HaxeCompilerProjectSettings implements HaxeCompilerSettings, PersistentStateComponent<HaxeCompilerProjectSettings.State> {
 
   /** Stored in place of a version to select "use compiler level" mode. */

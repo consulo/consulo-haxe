@@ -21,10 +21,12 @@ import consulo.language.editor.template.context.TemplateActionContext;
 import consulo.language.editor.template.context.TemplateContextType;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class HaxeTemplateContextType extends TemplateContextType {
   protected HaxeTemplateContextType() {
     super( HaxeBundle.message("haxe.language.id"));

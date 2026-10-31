@@ -27,12 +27,22 @@ import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 
 import java.util.Optional;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
 @CustomLog
+@ExtensionImpl
 public class HaxeFindUsagesProvider implements FindUsagesProvider {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
 
   @Override
   public WordsScanner getWordsScanner() {

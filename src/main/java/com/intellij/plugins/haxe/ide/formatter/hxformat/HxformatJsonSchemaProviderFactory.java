@@ -12,12 +12,14 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Completion and validation for hxformat.json (the haxe-formatter /
  * HaxeCheckstyle formatter config) from a bundled schema authored against
  * formatter 1.18.0's config typedefs.
  */
+@ExtensionImpl
 public class HxformatJsonSchemaProviderFactory implements JsonSchemaProviderFactory {
 
   private static final String SCHEMA_RESOURCE_PATH = "/schema/hxformat/schema.json";

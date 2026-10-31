@@ -24,8 +24,10 @@ import com.intellij.openapi.roots.impl.SdkFinder;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ExtensionImpl;
 
 @CustomLog
+@ExtensionImpl
 public class HaxeSdkFinder extends SdkFinder {
 
   @Override
