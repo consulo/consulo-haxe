@@ -24,7 +24,7 @@ import consulo.language.editor.completion.CompletionType;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import consulo.xml.language.XMLLanguage;
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.pattern.PlatformPatterns;
@@ -75,7 +75,7 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
         String libName = extractLibName(parameters);
         if(libName == null) return; // if lib name not found do nothing
 
-        Module moduleForFile = ModuleUtil.findModuleForFile(file, project);
+        Module moduleForFile = ModuleUtilCore.findModuleForFile(file, project);
         HaxelibCacheManager instance = HaxelibCacheManager.getInstance(moduleForFile);
 
         Set<String> availableVersions = instance.fetchAvailableVersions(libName);
@@ -116,7 +116,7 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
           log.error("Unable to provide completion, Project is null");
           return;
         }
-        Module moduleForFile = ModuleUtil.findModuleForFile(file, project);
+        Module moduleForFile = ModuleUtilCore.findModuleForFile(file, project);
         HaxelibCacheManager instance = HaxelibCacheManager.getInstance(moduleForFile);
 
         Set<String> available = instance.getAvailableLibraries().keySet();

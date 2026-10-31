@@ -2,11 +2,11 @@ package com.intellij.plugins.haxe.ide.projectStructure.autoimport;
 
 import consulo.disposer.Disposable;
 
-import consulo.ide.impl.idea.openapi.externalSystem.model.ProjectSystemId;
+import consulo.externalSystem.model.ProjectSystemId;
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
-import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.disposer.Disposer;
 import com.intellij.plugins.haxe.config.HaxeConfiguration;
 import com.intellij.plugins.haxe.haxelib.HaxelibProjectUpdater;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleSettings;

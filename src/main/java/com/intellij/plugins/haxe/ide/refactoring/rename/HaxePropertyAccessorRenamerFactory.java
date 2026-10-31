@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import consulo.ide.impl.idea.ide.util.PropertiesComponent;
+import consulo.component.PropertiesComponent;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.model.HaxePropertyFamily;
 import consulo.language.psi.PsiElement;

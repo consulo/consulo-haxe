@@ -17,9 +17,9 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import consulo.ide.impl.idea.codeInsight.generation.ClassMember;
-import consulo.ide.impl.idea.codeInsight.generation.MemberChooserObject;
-import consulo.ide.impl.idea.codeInsight.generation.PsiElementMemberChooserObject;
+import consulo.language.editor.generation.ClassMember;
+import consulo.language.editor.generation.MemberChooserObject;
+import consulo.language.editor.generation.PsiElementMemberChooserObject;
 import consulo.navigation.ItemPresentation;
 import consulo.component.util.Iconable;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;

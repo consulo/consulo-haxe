@@ -26,7 +26,7 @@ import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.StubBasedPsiElement;
-import consulo.ide.impl.idea.util.ObjectUtils;
+import consulo.util.lang.ObjectUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -39,7 +39,7 @@ public class HaxeFieldModel extends HaxeMemberModel {
 
   @Override
   public boolean isFinal() {
-    HaxeFieldDeclaration fieldDeclaration = ObjectUtils.tryCast(getBasePsi(), HaxeFieldDeclaration.class);
+    HaxeFieldDeclaration fieldDeclaration = ObjectUtil.tryCast(getBasePsi(), HaxeFieldDeclaration.class);
     if (fieldDeclaration != null) {
       final PsiElement mutabilityPsi = fieldDeclaration.getMutabilityModifier().getFirstChild();
       return mutabilityPsi.getText().equals(HaxePsiModifier.FINAL);

@@ -18,8 +18,8 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
 
-import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
-import consulo.ide.impl.idea.ide.hierarchy.HierarchyTreeStructure;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyTreeStructure;
 import consulo.ui.ex.tree.NodeDescriptor;
 import consulo.application.progress.ProgressIndicatorProvider;
 import consulo.project.Project;

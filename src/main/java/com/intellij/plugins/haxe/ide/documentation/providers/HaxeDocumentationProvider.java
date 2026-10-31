@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.ide.documentation.providers;
 
-import consulo.ide.impl.idea.codeInsight.documentation.DocumentationManagerUtil;
+import consulo.language.editor.documentation.DocumentationManagerUtil;
 import consulo.application.AllIcons;
 import consulo.language.editor.documentation.DocumentationProvider;
 import consulo.codeEditor.DefaultLanguageHighlighterColors;

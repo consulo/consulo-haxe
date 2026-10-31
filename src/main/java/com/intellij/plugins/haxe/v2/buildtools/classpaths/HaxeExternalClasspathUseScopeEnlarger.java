@@ -7,7 +7,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.content.scope.SearchScope;
-import consulo.ide.impl.psi.search.UseScopeEnlarger;
+import consulo.language.psi.UseScopeEnlarger;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;

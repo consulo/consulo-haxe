@@ -109,7 +109,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.hxml.psi.impl;
   exports com.intellij.plugins.haxe.ide;
   exports com.intellij.plugins.haxe.ide.actions;
-  exports com.intellij.plugins.haxe.ide.actions.editor.copypaste;
   exports com.intellij.plugins.haxe.ide.annotator;
   exports com.intellij.plugins.haxe.ide.annotator.color;
   exports com.intellij.plugins.haxe.ide.annotator.semantics;
@@ -128,9 +127,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.ide.formatter.wrapping;
   exports com.intellij.plugins.haxe.ide.generation;
   exports com.intellij.plugins.haxe.ide.hierarchy;
-  exports com.intellij.plugins.haxe.ide.hierarchy.method;
-  exports com.intellij.plugins.haxe.ide.hierarchy.type;
-  exports com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
   exports com.intellij.plugins.haxe.ide.highlight;
   exports com.intellij.plugins.haxe.ide.hint.parameters;
   exports com.intellij.plugins.haxe.ide.info;

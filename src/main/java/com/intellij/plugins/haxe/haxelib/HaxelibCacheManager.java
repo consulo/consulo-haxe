@@ -7,7 +7,7 @@ import consulo.content.bundle.Sdk;
 import consulo.module.content.ModuleRootManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
-import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.disposer.Disposer;
 import consulo.virtualFileSystem.VirtualFile;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;

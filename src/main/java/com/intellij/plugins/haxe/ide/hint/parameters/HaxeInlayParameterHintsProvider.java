@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.hint.parameters;
 
-import consulo.ide.impl.idea.codeInsight.hints.InlayInfo;
-import consulo.ide.impl.idea.codeInsight.hints.InlayParameterHintsProvider;
+import consulo.language.editor.inlay.InlayInfo;
+import consulo.language.editor.inlay.InlayParameterHintsProvider;
 import consulo.language.editor.inlay.Option;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.HaxeHintBundle;

@@ -26,7 +26,7 @@ import consulo.content.library.ui.AttachRootButtonDescriptor;
 import consulo.content.library.ui.LibraryRootsComponentDescriptor;
 import consulo.content.library.ui.OrderRootTypePresentation;
 import consulo.content.library.ui.RootDetector;
-import consulo.ide.impl.idea.openapi.roots.ui.configuration.libraryEditor.DefaultLibraryRootsComponentDescriptor;
+import consulo.content.library.ui.DefaultLibraryRootsComponentDescriptor;
 import consulo.content.library.ui.LibraryEditor;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;

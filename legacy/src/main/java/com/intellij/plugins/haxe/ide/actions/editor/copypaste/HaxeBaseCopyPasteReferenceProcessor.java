@@ -28,7 +28,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
 import consulo.language.psi.PsiUtilCore;
-import consulo.ide.impl.idea.ui.LightweightHint;
+import consulo.ui.ex.awt.hint.LightweightHint;
 import consulo.util.collection.ArrayUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;

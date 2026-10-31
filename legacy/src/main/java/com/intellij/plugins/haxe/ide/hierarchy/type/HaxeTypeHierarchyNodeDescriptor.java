@@ -19,10 +19,10 @@ package com.intellij.plugins.haxe.ide.hierarchy.type;
 
 import consulo.application.AllIcons;
 import com.intellij.plugins.haxe.HaxeBundle;
-import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
 import consulo.colorScheme.TextAttributes;
 import consulo.project.Project;
-import consulo.ide.impl.idea.openapi.roots.ui.util.CompositeAppearance;
+import consulo.ui.ex.util.CompositeAppearance;
 import consulo.util.lang.Comparing;
 import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyNodeDescriptor;

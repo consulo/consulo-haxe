@@ -14,7 +14,7 @@ import com.intellij.plugins.haxe.haxelib.HaxelibGitSpec;
 import com.intellij.plugins.haxe.haxelib.HaxelibMetadata;
 import com.intellij.plugins.haxe.util.ui.HaxePathFieldChoosers;
 import consulo.ui.ex.awt.event.DocumentAdapter;
-import consulo.ide.impl.idea.ui.components.JBRadioButton;
+import consulo.ui.ex.awt.JBRadioButton;
 import consulo.ui.ex.awt.JBTextField;
 import consulo.http.HttpRequests;
 import consulo.ui.ex.awt.JBUI;

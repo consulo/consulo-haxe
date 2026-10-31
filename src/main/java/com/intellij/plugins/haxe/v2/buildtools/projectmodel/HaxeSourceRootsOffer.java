@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.v2.buildtools.projectmodel;
 
 import consulo.application.ReadAction;
 import consulo.project.Project;
-import consulo.ide.impl.idea.openapi.ui.MessageDialogBuilder;
+import consulo.ui.ex.awt.MessageDialogBuilder;
 import consulo.ui.ex.awt.Messages;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;

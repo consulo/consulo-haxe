@@ -13,7 +13,7 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import consulo.ide.impl.idea.codeInsight.navigation.actions.GotoDeclarationHandler;
+import consulo.language.editor.navigation.GotoDeclarationHandler;
 import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.HaxeObjectLiteral;
 import com.intellij.plugins.haxe.lang.psi.HaxeObjectLiteralComponentName;

@@ -29,7 +29,7 @@ import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.ide.projectStructure.autoimport.HaxelibAutoImport;
-import consulo.ide.impl.idea.util.FileContentUtil;
+import consulo.fileEditor.util.FileContentUtil;
 import consulo.language.psi.stub.FileBasedIndex;
 import lombok.CustomLog;
 

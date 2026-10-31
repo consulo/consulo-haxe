@@ -13,7 +13,7 @@ import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContext;
 import com.intellij.plugins.haxe.v2.buildtools.context.HaxeResolveContexts;
-import consulo.virtualFileSystem.internal.FileContentUtilCore;
+import consulo.document.util.FileContentUtilCore;
 import consulo.application.util.concurrent.AppExecutorUtil;
 import consulo.language.psi.stub.FileBasedIndex;
 import java.util.concurrent.TimeUnit;

@@ -18,7 +18,7 @@
 package com.intellij.plugins.haxe.ide.actions;
 
 import consulo.ide.action.CreateFileFromTemplateDialog;
-import consulo.ide.impl.idea.ide.actions.CreateTemplateInPackageAction;
+import consulo.ide.action.CreateTemplateInPackageAction;
 import consulo.dataContext.DataContext;
 import consulo.language.editor.LangDataKeys;
 import consulo.module.Module;

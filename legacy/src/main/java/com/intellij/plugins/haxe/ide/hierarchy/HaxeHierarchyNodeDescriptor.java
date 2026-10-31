@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy;
 
-import consulo.ide.impl.idea.ide.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
 import consulo.ui.ex.tree.NodeDescriptor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import consulo.ide.impl.idea.codeInsight.navigation.actions.GotoDeclarationHandler;
+import consulo.language.editor.navigation.GotoDeclarationHandler;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;

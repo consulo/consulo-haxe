@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
-import consulo.language.codeStyle.internal.IndentInfo;
+import consulo.language.codeStyle.IndentInfo;
 import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;

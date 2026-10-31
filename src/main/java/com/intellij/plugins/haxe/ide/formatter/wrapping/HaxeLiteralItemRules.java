@@ -6,7 +6,7 @@ import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
-import consulo.ide.impl.psi.formatter.WrappingUtil;
+import consulo.language.codeStyle.WrappingUtil;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.Nullable;
 

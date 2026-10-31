@@ -8,7 +8,7 @@ import consulo.application.WriteAction;
 import consulo.project.Project;
 import consulo.project.RootsChangeRescanningInfo;
 import consulo.module.content.ProjectFileIndex;
-import consulo.module.content.internal.ProjectRootManagerEx;
+import consulo.module.content.ProjectRootManager;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildtools.classpaths.HaxeExternalClasspaths.ExternalClasspath;
@@ -109,7 +109,7 @@ public final class HaxeExternalClasspathStore {
   private void refresh() {
     // no model edit: the event alone makes the platform re-read the providers
     Runnable noModelEdit = () -> {};
-    ProjectRootManagerEx rootManager = ProjectRootManagerEx.getInstanceEx(project);
+    ProjectRootManagerEx rootManager = ProjectRootManager.getInstanceEx(project);
     WriteAction.run(() -> rootManager.makeRootsChange(noModelEdit, RootsChangeRescanningInfo.RESCAN_DEPENDENCIES_IF_NEEDED));
     readSyntheticLibraries();
     PsiManager.getInstance(project).dropPsiCaches();

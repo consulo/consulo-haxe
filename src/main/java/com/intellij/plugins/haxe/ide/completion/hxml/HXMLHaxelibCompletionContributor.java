@@ -26,7 +26,7 @@ import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import consulo.language.editor.completion.lookup.LookupElementWeigher;
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.pattern.PlatformPatterns;
@@ -97,7 +97,7 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
           log.error("Unable to provide completion, Project is null");
           return;
         }
-        Module module = ModuleUtil.findModuleForFile(file, project);
+        Module module = ModuleUtilCore.findModuleForFile(file, project);
         // an hxml outside any module (a scratch file, say) has no SDK context to answer from
         if (module == null) return;
         HaxelibCacheManager cacheManager = HaxelibCacheManager.getInstance(module);
@@ -137,7 +137,7 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
         if (position == null) return;
         String text = position.getText();
         String libName = text.substring(0,text.indexOf(":")).trim();
-        Module module = ModuleUtil.findModuleForFile(file, project);
+        Module module = ModuleUtilCore.findModuleForFile(file, project);
         // an hxml outside any module (a scratch file, say) has no SDK context to answer from
         if (module == null) return;
         HaxelibCacheManager cacheManager = HaxelibCacheManager.getInstance(module);

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.documentation;
 
-import consulo.ide.impl.idea.codeInsight.documentation.DocumentationManagerUtil;
+import consulo.language.editor.documentation.DocumentationManagerUtil;
 import consulo.language.Language;
 import com.intellij.lang.documentation.DocumentationSettings;
 import com.intellij.lang.documentation.QuickDocHighlightingHelper;

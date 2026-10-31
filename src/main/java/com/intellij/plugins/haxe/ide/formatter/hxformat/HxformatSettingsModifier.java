@@ -8,9 +8,9 @@ import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.language.psi.PsiFile;
 import consulo.language.codeStyle.CodeStyle;
 import consulo.language.codeStyle.CodeStyleSettings;
-import consulo.ide.impl.psi.codeStyle.modifier.CodeStyleSettingsModifier;
+import consulo.language.codeStyle.CodeStyleSettingsModifier;
 import consulo.language.codeStyle.CodeStyleStatusBarUIContributor;
-import consulo.ide.impl.psi.codeStyle.modifier.TransientCodeStyleSettings;
+import consulo.language.codeStyle.TransientCodeStyleSettings;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 

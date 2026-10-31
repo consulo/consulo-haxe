@@ -23,7 +23,7 @@ import consulo.language.editor.completion.CompletionResultSet;
 import consulo.language.editor.completion.CompletionType;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.pattern.PlatformPatterns;
@@ -67,7 +67,7 @@ public class HXMLDefineCompletionContributor extends CompletionContributor {
           log.error("Unable to provide completion, Project is null");
           return;
         }
-        Module module = ModuleUtil.findModuleForFile(file, project);
+        Module module = ModuleUtilCore.findModuleForFile(file, project);
 
         final List<HXMLCompletionItem> defines = HaxeCompletionCache.getInstance(module).getDefines();
 

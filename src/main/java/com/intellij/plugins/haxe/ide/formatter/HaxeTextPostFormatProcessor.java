@@ -14,7 +14,7 @@ import consulo.language.psi.SmartPsiElementPointer;
 import consulo.language.psi.SyntaxTraverser;
 import consulo.language.codeStyle.CodeStyleSettings;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
-import consulo.ide.impl.psi.impl.source.codeStyle.PostFormatProcessor;
+import consulo.language.codeStyle.PostFormatProcessor;
 
 import java.util.List;
 import consulo.language.codeStyle.PostFormatProcessor;

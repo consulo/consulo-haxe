@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
 import consulo.application.AllIcons;
 import consulo.ui.ex.action.CommonActionsManager;
-import consulo.ide.impl.idea.ide.DefaultTreeExpander;
+import consulo.ui.ex.awt.tree.DefaultTreeExpander;
 import consulo.disposer.Disposable;
 import consulo.ui.ex.action.ActionManager;
 import consulo.ui.ex.action.ActionToolbar;

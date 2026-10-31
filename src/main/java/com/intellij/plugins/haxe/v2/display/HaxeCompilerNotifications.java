@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.project.ui.notification.Notification;
-import consulo.ide.impl.idea.notification.NotificationAction;
+import consulo.project.ui.notification.NotificationAction;
 import consulo.project.ui.notification.NotificationGroup;
 import com.intellij.notification.NotificationGroupManager;
 import consulo.ui.NotificationType;

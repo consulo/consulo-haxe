@@ -25,7 +25,7 @@ import consulo.language.editor.completion.CompletionResultSet;
 import consulo.language.editor.completion.CompletionType;
 import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
@@ -108,7 +108,7 @@ public class HaxeControllingCompletionContributor extends CompletionContributor 
   private static boolean shouldRemoveDuplicateCompletions(PsiFile file) {
     VirtualFile vFile = file.getVirtualFile();
     if (null != vFile) { // Can't use in-memory file. TODO: Allow in-memory file for compiler completion.
-      Module module = ModuleUtil.findModuleForFile(vFile, file.getProject());
+      Module module = ModuleUtilCore.findModuleForFile(vFile, file.getProject());
 
       HaxeSdkAdditionalDataBase sdkData = HaxeSdkUtil.getSdkData(module);
       if (null != sdkData) {

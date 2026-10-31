@@ -24,7 +24,7 @@ import consulo.content.library.DummyLibraryProperties;
 import consulo.content.library.LibraryType;
 import consulo.content.library.NewLibraryConfiguration;
 import consulo.content.library.PersistentLibraryKind;
-import consulo.ide.impl.idea.openapi.roots.libraries.LibraryTypeService;
+import consulo.content.library.LibraryTypeService;
 import consulo.content.library.ui.LibraryEditorComponent;
 import consulo.content.library.ui.LibraryPropertiesEditor;
 import consulo.content.library.ui.LibraryRootsComponentDescriptor;

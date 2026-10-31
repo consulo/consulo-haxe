@@ -17,7 +17,7 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
 import consulo.module.content.ModuleRootManager;

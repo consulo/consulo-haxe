@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.haxelib;
 
 import consulo.application.ApplicationManager;
 import consulo.application.ReadAction;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
 import com.intellij.openapi.startup.ProjectActivity;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;

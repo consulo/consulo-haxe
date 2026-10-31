@@ -26,7 +26,7 @@ import consulo.application.Application;
 import consulo.application.ApplicationManager;
 import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.application.progress.ProgressIndicator;
 import consulo.application.progress.ProgressManager;
 import consulo.application.progress.Task;
@@ -38,12 +38,12 @@ import consulo.module.content.ModuleRootManager;
 import consulo.module.content.layer.ModifiableRootModel;
 import consulo.module.content.layer.orderEntry.DependencyScope;
 import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
-import consulo.module.content.internal.ProjectRootManagerEx;
+import consulo.module.content.ProjectRootManager;
 import consulo.content.library.Library;
 import consulo.content.library.LibraryTable;
 import consulo.content.library.LibraryTablesRegistrar;
 import consulo.application.util.function.Computable;
-import consulo.ide.impl.idea.openapi.util.Disposer;
+import consulo.disposer.Disposer;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileManager;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -1213,7 +1213,7 @@ public class HaxelibProjectUpdater {
   /**
    * Tracks the state of a project for updating class paths.
    */
-  public final class ProjectTracker implements ProjectRootManagerEx.ProjectJdkListener, Disposable {
+  public final class ProjectTracker implements ProjectRootManager.ProjectJdkListener, Disposable {
     final Project myProject;
     boolean myIsDirty;
     boolean myIsUpdating;
@@ -1428,7 +1428,7 @@ public class HaxelibProjectUpdater {
           tracker = new ProjectTracker(project);
           myMap.put(project.getName(), tracker);
         }
-          ProjectRootManagerEx.getInstanceEx(project).addProjectJdkListener(tracker);
+          ProjectRootManager.getInstanceEx(project).addProjectJdkListener(tracker);
         tracker.addReference();
       }
       return tracker;
@@ -1440,7 +1440,7 @@ public class HaxelibProjectUpdater {
           ProjectTracker tracker = myMap.get(project.getName());
           if (null != tracker) {
             int refs = tracker.removeReference();
-              ProjectRootManagerEx.getInstanceEx(project).removeProjectJdkListener(tracker);
+              ProjectRootManager.getInstanceEx(project).removeProjectJdkListener(tracker);
             if (refs == 0) {
               return  null != myMap.remove(project.getName());
             }

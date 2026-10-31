@@ -31,7 +31,7 @@ import consulo.haxe.java.psi.PsiMember;
 import consulo.application.util.CachedValueProvider;
 import consulo.application.util.CachedValuesManager;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.ide.impl.idea.util.ObjectUtils;
+import consulo.util.lang.ObjectUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
@@ -47,7 +47,7 @@ abstract public class HaxeMemberModel extends HaxeBaseMemberModel {
   }
 
   public static HaxeMemberModel fromPsi(PsiElement psiElement) {
-    return ObjectUtils.tryCast(HaxeBaseMemberModel.fromPsi(psiElement), HaxeMemberModel.class);
+    return ObjectUtil.tryCast(HaxeBaseMemberModel.fromPsi(psiElement), HaxeMemberModel.class);
   }
 
   public PsiMember getMemberPsi() {

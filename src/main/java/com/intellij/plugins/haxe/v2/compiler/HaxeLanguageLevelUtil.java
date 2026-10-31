@@ -15,7 +15,7 @@ import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.ide.impl.idea.util.text.SemVer;
+import consulo.util.lang.SemVer;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;

@@ -22,7 +22,7 @@ import consulo.language.codeStyle.WrapType;
 import consulo.language.ast.ASTNode;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 import consulo.language.codeStyle.FormatterUtil;
-import consulo.ide.impl.psi.formatter.WrappingUtil;
+import consulo.language.codeStyle.WrappingUtil;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.Nullable;
 

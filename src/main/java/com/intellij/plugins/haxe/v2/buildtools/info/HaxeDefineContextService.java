@@ -28,7 +28,7 @@ import consulo.language.psi.PsiFile;
 import consulo.language.file.light.LightVirtualFile;
 import consulo.application.util.concurrent.AppExecutorUtil;
 import consulo.component.messagebus.MessageBusConnection;
-import consulo.ide.impl.idea.util.text.SemVer;
+import consulo.util.lang.SemVer;
 import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;

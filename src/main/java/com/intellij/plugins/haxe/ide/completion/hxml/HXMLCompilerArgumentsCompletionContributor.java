@@ -25,7 +25,7 @@ import consulo.language.editor.completion.CompletionType;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import consulo.document.Document;
 import consulo.module.Module;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
+import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
 import consulo.document.util.TextRange;
 import consulo.virtualFileSystem.VirtualFile;
@@ -68,7 +68,7 @@ public class HXMLCompilerArgumentsCompletionContributor extends CompletionContri
   private static CompilerArguments compilerArguments(CompletionParameters parameters) {
     VirtualFile file = parameters.getOriginalFile().getVirtualFile();
     Project project = parameters.getEditor().getProject();
-    Module module = ModuleUtil.findModuleForFile(file, project);
+    Module module = ModuleUtilCore.findModuleForFile(file, project);
     List<String> helpLines = HaxeCompletionCache.getInstance(module).getCompilerHelp();
 
     CompilerArguments arguments = new CompilerArguments(new ArrayList<>(), new ArrayList<>());

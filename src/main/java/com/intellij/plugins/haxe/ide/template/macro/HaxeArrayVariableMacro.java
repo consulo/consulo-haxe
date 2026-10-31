@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.ide.template.macro;
 
-import consulo.ide.impl.idea.codeInsight.template.PsiElementResult;
+import consulo.language.editor.template.PsiElementResult;
 import consulo.language.editor.template.Expression;
 import consulo.language.editor.template.ExpressionContext;
 import consulo.language.editor.template.Result;

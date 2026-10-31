@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.util;
 
-import consulo.ide.impl.psi.statistics.StatisticsInfo;
-import consulo.ide.impl.psi.statistics.StatisticsManager;
+import consulo.language.statistician.StatisticsInfo;
+import consulo.language.statistician.StatisticsManager;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;

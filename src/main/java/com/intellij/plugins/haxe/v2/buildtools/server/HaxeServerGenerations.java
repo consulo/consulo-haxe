@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.v2.buildtools.server;
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
 import consulo.process.local.ProcessOutput;
-import consulo.ide.impl.idea.execution.util.ExecUtil;
+import consulo.process.local.ExecUtil;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.display.client.HaxeVersionProbe;
 import com.intellij.plugins.haxe.display.protocol.InitializeResult.SemVer;
