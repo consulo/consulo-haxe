@@ -31,6 +31,7 @@ import consulo.language.psi.PsiDirectory;
 import consulo.annotation.component.ActionImpl;
 import consulo.annotation.component.ActionParentRef;
 import consulo.annotation.component.ActionRef;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -50,17 +51,17 @@ public class CreateNMMLFileAction extends CreateFileFromTemplateAction {
 
   @Override
   protected void buildDialog(Project project, PsiDirectory directory, CreateFileFromTemplateDialog.Builder builder) {
-    builder.setTitle(HaxeBundle.message("create.nmml.file.action"));
+    builder.setTitle(HaxeBundle.messageValue("create.nmml.file.action"));
     for (FileTemplate fileTemplate : HaxeFileTemplateUtil.getNMMLTemplates(project)) {
       final String templateName = fileTemplate.getName();
       final String shortName = HaxeFileTemplateUtil.getTemplateShortName(templateName);
-      builder.addKind(shortName, icons.HaxeIcons.NMML_LOGO, templateName);
+      builder.addKind(LocalizeValue.of(shortName), icons.HaxeIcons.NMML_LOGO, templateName);
     }
   }
 
   @Override
-  protected String getActionName(PsiDirectory directory, String newName, String templateName) {
-    return HaxeBundle.message("create.nmml.file.action");
+  protected LocalizeValue getActionName(PsiDirectory directory, String newName, String templateName) {
+    return HaxeBundle.messageValue("create.nmml.file.action");
   }
 
   @Override

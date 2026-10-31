@@ -72,7 +72,7 @@ public class HaxeFileTemplateUtil {
   }
 
   /** Offers each template as a kind: its short name, its icon and the template name the kind creates from. */
-  public static void addTemplateKinds(List<FileTemplate> templates, TriConsumer<String, Icon, String> addKind) {
+  public static void addTemplateKinds(List<FileTemplate> templates, TriConsumer<String, Image, String> addKind) {
     for (FileTemplate fileTemplate : templates) {
       String templateName = fileTemplate.getName();
       addKind.accept(getTemplateShortName(templateName), getTemplateIcon(templateName), templateName);
@@ -113,7 +113,7 @@ public class HaxeFileTemplateUtil {
                                       String packageName,
                                       PsiDirectory directory,
                                       String templateName,
-                                      @org.jspecify.annotations.Nullable java.lang.ClassLoader classLoader) throws Exception {
+                                      java.lang.@org.jspecify.annotations.Nullable ClassLoader classLoader) throws Exception {
 
     Project project = directory.getProject();
     final Properties props = new Properties(FileTemplateManager.getInstance(project).getDefaultProperties());

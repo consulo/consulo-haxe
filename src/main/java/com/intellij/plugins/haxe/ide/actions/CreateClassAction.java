@@ -23,7 +23,6 @@ import consulo.dataContext.DataContext;
 import consulo.language.editor.LangDataKeys;
 import consulo.module.Module;
 import consulo.project.Project;
-import com.intellij.openapi.roots.PackageIndex;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.util.HaxeModuleDetection;
@@ -32,7 +31,6 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.util.IncorrectOperationException;
 import consulo.util.collection.ContainerUtil;
-import org.jetbrains.jps.model.java.JavaSourceRootType;
 
 import javax.swing.*;
 import java.util.Set;
@@ -40,6 +38,8 @@ import consulo.ide.action.CreateTemplateInPackageAction;
 import consulo.annotation.component.ActionImpl;
 import consulo.annotation.component.ActionParentRef;
 import consulo.annotation.component.ActionRef;
+import consulo.module.content.ProjectFileIndex;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -47,13 +47,9 @@ import consulo.annotation.component.ActionRef;
 @ActionImpl(id = "Haxe.NewHaxeClass", parents = @ActionParentRef(@ActionRef(id = "NewGroup")))
 public class CreateClassAction extends CreateTemplateInPackageAction<PsiFile> {
 
-  private static Set<JavaSourceRootType> SOURCES;
-  static {
-    SOURCES =  ContainerUtil.newLinkedHashSet(JavaSourceRootType.SOURCE, JavaSourceRootType.TEST_SOURCE);
-  }
-
   public CreateClassAction() {
-    super(HaxeBundle.message("action.create.new.class"), HaxeBundle.message("action.create.new.class"), icons.HaxeIcons.HAXE_LOGO, SOURCES);
+    // Consulo: "in source only" replaces upstream's JPS source-root types
+    super(HaxeBundle.messageValue("action.create.new.class"), HaxeBundle.messageValue("action.create.new.class"), icons.HaxeIcons.HAXE_LOGO, true);
   }
 
   @Override
@@ -69,23 +65,24 @@ public class CreateClassAction extends CreateTemplateInPackageAction<PsiFile> {
 
   @Override
   protected boolean checkPackageExists(PsiDirectory directory) {
-    return PackageIndex.getInstance(directory.getProject()).getPackageNameByDirectory(directory.getVirtualFile()) != null;
+    return ProjectFileIndex.getInstance(directory.getProject()).getPackageNameByDirectory(directory.getVirtualFile()) != null;
   }
 
   @Override
-  protected String getActionName(PsiDirectory directory, String newName, String templateName) {
-    return HaxeBundle.message("progress.creating.class", newName);
+  protected LocalizeValue getActionName(PsiDirectory directory, String newName, String templateName) {
+    return HaxeBundle.messageValue("progress.creating.class", newName);
   }
 
   @Override
   protected void buildDialog(Project project, PsiDirectory directory, CreateFileFromTemplateDialog.Builder builder) {
-    builder.setTitle(HaxeBundle.message("action.create.new.class"));
-    HaxeFileTemplateUtil.addTemplateKinds(HaxeFileTemplateUtil.getApplicableTemplates(project), builder::addKind);
+    builder.setTitle(HaxeBundle.messageValue("action.create.new.class"));
+    HaxeFileTemplateUtil.addTemplateKinds(HaxeFileTemplateUtil.getApplicableTemplates(project),
+                                          (shortName, icon, templateName) -> builder.addKind(LocalizeValue.of(shortName), icon, templateName));
   }
 
   @Override
   protected PsiFile doCreate(PsiDirectory dir, String className, String templateName) throws IncorrectOperationException {
-    String packageName = PackageIndex.getInstance(dir.getProject()).getPackageNameByDirectory(dir.getVirtualFile());
+    String packageName = ProjectFileIndex.getInstance(dir.getProject()).getPackageNameByDirectory(dir.getVirtualFile());
     try {
       return createClass(className, packageName, dir, templateName).getContainingFile();
     }
