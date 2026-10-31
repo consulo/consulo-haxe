@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiPackageStatement;
+import consulo.haxe.java.psi.PsiPackageStatement;
 
 /**
  * Created by srikanthg on 10/6/14.

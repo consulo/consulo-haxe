@@ -20,7 +20,7 @@ package com.intellij.plugins.haxe.lang.psi.impl;
 import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatementPsiMixin;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiJavaToken;
+import consulo.haxe.java.psi.PsiJavaToken;
 import consulo.haxe.java.psi.PsiStatement;
 import org.jspecify.annotations.Nullable;
 

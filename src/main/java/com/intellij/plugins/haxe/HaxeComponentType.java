@@ -26,6 +26,7 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 /**
  * @author: Fedor.Korotkov
@@ -33,80 +34,80 @@ import javax.swing.*;
 public enum HaxeComponentType {
   CLASS(0) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return icons.HaxeIcons.Class;
     }
     @Override
-    public Icon getCompletionIcon() {
+    public Image getCompletionIcon() {
       return HaxeIcons.Class;
     }
   }, ENUM(1) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return icons.HaxeIcons.Enum;
     }
     @Override
-    public Icon getCompletionIcon() {
+    public Image getCompletionIcon() {
       return HaxeIcons.Enum;
     }
   }, INTERFACE(2) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return icons.HaxeIcons.Interface;
     }
     @Override
-    public Icon getCompletionIcon() {
+    public Image getCompletionIcon() {
       return HaxeIcons.Interface;
     }
   }, FUNCTION(3) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return AllIcons.Nodes.Function;
     }
   }, METHOD(4) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Method;
     }
   }, VARIABLE(5) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Variable;
     }
   }, FIELD(6) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Field;
     }
   }, PARAMETER(7) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Parameter;
     }
   }, TYPEDEF(8) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Typedef;
     }
   }, CLASSVARIABLE(9) {
     @Override
-    public Icon getIcon() {
+    public Image getIcon() {
       return  HaxeIcons.Field;
     }
   }, TYPE_PARAMETER(10) {
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Class;
     }
   }, MODULE(11) {
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Module;
     }
   }, ABSTRACT(12) {
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Abstract;
     }
   }, ANONYMOUS_TYPE(13) {
-    public Icon getIcon() {
+    public Image getIcon() {
       return HaxeIcons.Anonymous;
     }
   };
@@ -121,9 +122,9 @@ public enum HaxeComponentType {
     return myKey;
   }
 
-  public abstract Icon getIcon();
+  public abstract Image getIcon();
 
-  public Icon getCompletionIcon() {
+  public Image getCompletionIcon() {
     return getIcon();
   }
 

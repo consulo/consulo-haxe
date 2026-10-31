@@ -47,7 +47,6 @@ import consulo.haxe.java.psi.PsiImmediateClassType;
 import consulo.haxe.java.psi.ChildRole;
 import consulo.haxe.java.psi.PsiTypeParameterListImpl;
 import consulo.haxe.java.psi.PsiDocComment;
-import com.intellij.psi.stubs.StubBuildCachedValuesManager;
 import consulo.language.ast.IElementType;
 import consulo.application.util.CachedValueProvider;
 import consulo.application.util.CachedValuesManager;
@@ -76,6 +75,7 @@ import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.haxe.java.psi.PsiElementFactory;
 import consulo.language.psi.util.LanguageCachedValueUtil;
 import consulo.language.psi.PsiPackage;
+import consulo.haxe.psi.stub.StubBuildCachedValuesManager;
 
 /**
  * @author: Fedor.Korotkov

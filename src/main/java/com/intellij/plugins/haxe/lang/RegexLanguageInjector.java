@@ -18,27 +18,27 @@
  */
 package com.intellij.plugins.haxe.lang;
 
-import consulo.component.extension.ExtensionPointName;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeRegularExpression;
 import consulo.language.inject.InjectedLanguagePlaces;
 import consulo.language.inject.LanguageInjector;
 import consulo.language.psi.PsiLanguageInjectionHost;
-import org.intellij.lang.regexp.ecmascript.EcmaScriptRegexpLanguage;
+import consulo.annotation.component.ExtensionImpl;
+import org.intellij.lang.regexp.RegExpLanguage;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class RegexLanguageInjector implements LanguageInjector {
-  // Same name as LanguageInjector uses.  Duplicated for testing because registerExtensionPoint got more restrictive.
-  public static final ExtensionPointName<RegexLanguageInjector> EXTENSION_POINT_NAME = ExtensionPointName.create("com.intellij.languageInjector");
 
   @Override
-  public void getLanguagesToInject(PsiLanguageInjectionHost host, InjectedLanguagePlaces injectionPlacesRegistrar) {
+  public void injectLanguages(PsiLanguageInjectionHost host, InjectedLanguagePlaces injectionPlacesRegistrar) {
     if (host instanceof HaxeRegularExpression) {
       final String text = host.getText();
       final TextRange textRange = new TextRange(text.indexOf('/') + 1, text.lastIndexOf('/'));
-      injectionPlacesRegistrar.addPlace(EcmaScriptRegexpLanguage.INSTANCE, textRange, null, null);
+      // Consulo: no EcmaScript regexp dialect here - plain RegExp
+      injectionPlacesRegistrar.addPlace(RegExpLanguage.INSTANCE, textRange, null, null);
     }
   }
 }

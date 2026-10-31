@@ -27,4 +27,16 @@ public interface PsiCodeBlock extends PsiElement {
     PsiStatement[] getStatements();
     @Nullable PsiElement getFirstBodyElement();
     @Nullable PsiElement getLastBodyElement();
+
+    default @Nullable PsiJavaToken getLBrace() {
+        return null;
+    }
+
+    default @Nullable PsiJavaToken getRBrace() {
+        return null;
+    }
+
+    default boolean shouldChangeModificationCount(PsiElement place) {
+        return true;
+    }
 }

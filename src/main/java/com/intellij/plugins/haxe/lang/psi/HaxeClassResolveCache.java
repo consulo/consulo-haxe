@@ -21,7 +21,6 @@ package com.intellij.plugins.haxe.lang.psi;
 import consulo.application.progress.ProgressIndicatorProvider;
 import consulo.project.Project;
 import consulo.language.psi.AnyPsiChangeListener;
-import consulo.language.impl.internal.psi.PsiManagerImpl;
 import consulo.util.collection.ContainerUtil;
 import consulo.component.messagebus.MessageBus;
 import org.jspecify.annotations.Nullable;
@@ -39,7 +38,7 @@ public class HaxeClassResolveCache {
     return project.getService(HaxeClassResolveCache.class);
   }
 
-  public HaxeClassResolveCache(Project project) { project.getMessageBus().connect().subscribe(PsiManagerImpl.ANY_PSI_CHANGE_TOPIC, new AnyPsiChangeListener() {
+  public HaxeClassResolveCache(Project project) { project.getMessageBus().connect().subscribe(AnyPsiChangeListener.class, new AnyPsiChangeListener() {
     @Override
     public void beforePsiChanged(boolean isPhysical) {
       myMap.clear();

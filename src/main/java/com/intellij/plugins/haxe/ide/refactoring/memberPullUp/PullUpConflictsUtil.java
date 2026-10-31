@@ -61,6 +61,7 @@ import consulo.haxe.java.psi.PsiModifierList;
 import consulo.haxe.java.psi.PsiModifierListOwner;
 import consulo.haxe.java.psi.PsiSubstitutor;
 import consulo.language.psi.PsiPackage;
+import consulo.haxe.java.psi.PsiClassOwner;
 
 public class PullUpConflictsUtil {
   private PullUpConflictsUtil() {}

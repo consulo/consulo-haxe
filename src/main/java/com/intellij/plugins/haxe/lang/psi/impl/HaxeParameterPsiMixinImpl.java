@@ -40,6 +40,7 @@ import consulo.haxe.java.psi.PsiIdentifier;
 import consulo.haxe.java.psi.PsiParameterList;
 import consulo.haxe.java.psi.PsiType;
 import consulo.haxe.java.psi.PsiTypeElement;
+import consulo.haxe.java.psi.PsiTypes;
 
 /**
  * @author: Srikanth.Ganapavarapu

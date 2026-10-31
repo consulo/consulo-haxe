@@ -58,6 +58,9 @@ import consulo.haxe.java.psi.PsiAnnotation;
 import consulo.haxe.java.psi.PsiArrayType;
 import consulo.haxe.java.psi.PsiType;
 import consulo.haxe.java.psi.PsiTypeVisitor;
+import consulo.ui.image.Image;
+import consulo.language.icon.IconDescriptorUpdaters;
+import consulo.language.version.LanguageVersion;
 
 /**
  * A class to encapsulate/override PsiType so that its interface can be used with Haxe.
@@ -338,6 +341,12 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.getProject();
   }
 
+  // Consulo: PsiElement#getLanguageVersion
+  @Override
+  public LanguageVersion getLanguageVersion() {
+    return myType.getLanguageVersion();
+  }
+
   @Override
   public Language getLanguage() {
     return myType.getLanguage();
@@ -582,9 +591,8 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
     return myType.isEquivalentTo(another);
   }
 
-  @Override
-  public Icon getIcon(@IconFlags int flags) {
-    return myType.getIcon(flags);
+  public Image getIcon(int flags) {
+    return IconDescriptorUpdaters.getIcon(myType, flags);
   }
 
   @Nullable

@@ -32,7 +32,6 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.resolve.ResolveState;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.ide.impl.idea.util.containers.ArrayListSet;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
@@ -56,6 +55,8 @@ import static com.intellij.plugins.haxe.lang.psi.HaxeResolver.EMPTY_LIST;
 import static com.intellij.plugins.haxe.lang.psi.HaxeResolver.MAX_DEBUG_MESSAGE_LENGTH;
 import consulo.haxe.java.psi.PsiParameter;
 import consulo.language.psi.PsiPackage;
+import java.util.LinkedHashSet;
+import consulo.haxe.java.psi.PsiNameHelper;
 
 /**
  * The individual checks {@link HaxeResolver} runs, in its order, to resolve a
@@ -2222,7 +2223,7 @@ public final class HaxeResolveChecks {
 
   static List<? extends PsiElement> checkIsFullyQualifiedStatement(HaxeReference reference) {
     if (reference instanceof HaxeReferenceExpression) {
-      HaxeStatementPsiMixin parent = PsiTreeUtil.getParentOfType(reference,
+      HaxeStatementPsiMixin parent = (HaxeStatementPsiMixin)PsiTreeUtil.getParentOfType(reference,
                                                                HaxePackageStatement.class,
                                                                HaxeImportStatement.class,
                                                                HaxeUsingStatement.class);
@@ -2855,7 +2856,7 @@ public final class HaxeResolveChecks {
   private static List<? extends PsiElement> resolveInSupertypes(HaxeClass leftClass,
                                                                 @Nullable HaxeGenericResolver resolver,
                                                                 HaxeReference reference) {
-    Set<HaxeType> superclasses = new ArrayListSet<>();
+    Set<HaxeType> superclasses = new LinkedHashSet<>();
     superclasses.addAll(leftClass.getHaxeExtendsList());
     superclasses.addAll(leftClass.getHaxeImplementsList());
 

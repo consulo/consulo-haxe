@@ -30,11 +30,11 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.language.psi.search.DefinitionsScopedSearch;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.application.util.function.Processor;
 
 import java.util.*;
 
 import static com.intellij.plugins.haxe.util.HaxeResolveUtil.getSimpleName;
+import java.util.function.Predicate;
 
 public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiElement, DefinitionsScopedSearch.SearchParameters> {
 
@@ -47,7 +47,7 @@ public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiEle
 
   /** Package access.  This should only be called from HaxeInheritanceDefinitionsSearchExecutor. */
   @Override
-  public void processQuery(DefinitionsScopedSearch.SearchParameters queryParameters, Processor<? super PsiElement> consumer) {
+  public void processQuery(DefinitionsScopedSearch.SearchParameters queryParameters, Predicate<? super PsiElement> consumer) {
     final PsiElement queryParameterElement = queryParameters.getElement();
     final PsiElement queryParametersParentElement = queryParameterElement.getParent();
 
@@ -76,7 +76,7 @@ public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiEle
         processInheritors(haxeClass.getQualifiedName(), queryParameterElement, element -> {
           for (HaxeNamedComponent subHaxeNamedComponent : HaxeNamedSubComponentUtil.getNamedSubComponentsFromClassType((HaxeClass)element)) {
             if (nameToFind.equals(subHaxeNamedComponent.getName())) {
-              consumer.process(subHaxeNamedComponent);
+              consumer.test(subHaxeNamedComponent);
             }
           }
           return true;
@@ -85,7 +85,7 @@ public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiEle
     }
   }
 
-  static private void processInheritors(final String qName, final PsiElement context, final Processor<? super PsiElement> consumer) {
+  static private void processInheritors(final String qName, final PsiElement context, final Predicate<? super PsiElement> consumer) {
     final Set<String> namesSet = new HashSet<>();
     final LinkedList<String> namesQueue = new LinkedList<>();
     namesQueue.add(qName);
@@ -111,7 +111,7 @@ public class HaxeInheritanceDefinitionsSearcher extends QueryExecutorBase<PsiEle
         // Necessary because the stub index uses simple names as keys, which can produce false positives
         // when multiple types in different packages share the same simple name.
         if (!directlyInheritsFrom(subClass, name, simpleName)) continue;
-        if (!consumer.process(subClass)) return;
+        if (!consumer.test(subClass)) return;
         final String subQName = subClass.getQualifiedName();
         if (subQName != null) namesQueue.add(subQName);
       }

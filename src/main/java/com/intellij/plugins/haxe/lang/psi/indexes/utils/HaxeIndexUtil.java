@@ -67,7 +67,7 @@ public class HaxeIndexUtil {
     if (file == null || file.getVirtualFile() == null) return null;
     HaxeSourceRootModel sdkRoot = HaxeProjectModel.fromElement(file).getSdkRoot();
     if (sdkRoot.root == null) return null;
-    String relativePath = VfsUtilCore.getRelativePath(file.getVirtualFile(), sdkRoot.root);
+    String relativePath = VirtualFileUtil.getRelativePath(file.getVirtualFile(), sdkRoot.root);
     if (relativePath == null) return null;
     // the path segments of <target>/_std/<module path>
     String[] segments = relativePath.split("/");

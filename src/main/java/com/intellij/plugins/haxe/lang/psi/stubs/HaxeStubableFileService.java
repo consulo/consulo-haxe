@@ -49,7 +49,7 @@ public class HaxeStubableFileService implements AsyncFileListener {
   /** Idempotent, so concurrent evaluation of one file needs no lock. */
   private static boolean evaluateStubable(VirtualFile file) {
     try {
-      return cache(file, isStubableText(VfsUtilCore.loadText(file)));
+      return cache(file, isStubableText(VirtualFileUtil.loadText(file)));
     }
     catch (IOException e) {
       log.warn("Unable to determine if file is stubable", e);

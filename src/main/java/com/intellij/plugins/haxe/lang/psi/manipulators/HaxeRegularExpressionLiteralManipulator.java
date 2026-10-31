@@ -25,11 +25,18 @@ import consulo.language.psi.AbstractElementManipulator;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.util.IncorrectOperationException;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by fedorkorotkov.
  */
+@ExtensionImpl
 public class HaxeRegularExpressionLiteralManipulator extends AbstractElementManipulator<HaxeRegularExpressionLiteral> {
+  @Override
+  public Class<HaxeRegularExpressionLiteral> getElementClass() {
+    return HaxeRegularExpressionLiteral.class;
+  }
+
   @Override
   public HaxeRegularExpressionLiteral handleContentChange(HaxeRegularExpressionLiteral element, TextRange range, String newContent)
     throws IncorrectOperationException {

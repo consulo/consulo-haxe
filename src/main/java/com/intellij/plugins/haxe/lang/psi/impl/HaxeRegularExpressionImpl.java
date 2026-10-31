@@ -85,8 +85,14 @@ public class HaxeRegularExpressionImpl extends HaxeReferenceImpl implements Haxe
     };
   }
 
+  // Consulo: RegExpLanguageHost is an extension grouped by host class
   @Override
-  public boolean characterNeedsEscaping(char c, boolean isInClass) {
+  public Class getHostClass() {
+    return HaxeRegularExpressionImpl.class;
+  }
+
+  @Override
+  public boolean characterNeedsEscaping(char c) {
     return c == '/';
   }
 
@@ -96,7 +102,7 @@ public class HaxeRegularExpressionImpl extends HaxeReferenceImpl implements Haxe
   }
 
   @Override
-  public boolean supportsPossessiveQuantifiers(RegExpElement context) {
+  public boolean supportsPossessiveQuantifiers() {
     return false;
   }
 

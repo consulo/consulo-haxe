@@ -35,7 +35,6 @@
 package com.intellij.plugins.haxe.lang.parser;
 
 import consulo.annotation.component.ExtensionImpl;
-import consulo.language.impl.ast.ASTLazyFactory;
 import consulo.language.impl.ast.ASTLeafFactory;
 import consulo.language.version.LanguageVersion;
 import com.intellij.plugins.haxe.HaxeLanguage;
@@ -65,22 +64,6 @@ public class HaxeAstFactory implements ASTLeafFactory {
   @Override
   public boolean test(IElementType type) {
     return type.getLanguage() == HaxeLanguage.INSTANCE;
-  }
-
-  @ExtensionImpl
-  public static class Lazy implements ASTLazyFactory {
-    @Override
-    public boolean test(IElementType type) {
-      return type == DOC_COMMENT || type == PPBODY;
-    }
-
-    @Override
-    public LazyParseableElement createLazy(ILazyParseableElementType type, @Nullable CharSequence text) {
-      if (type == DOC_COMMENT) {
-        return new HaxePsiDocCommentImpl(type, text);
-      }
-      return new HaxeInactiveBody(type, text);
-    }
   }
 
   @Override

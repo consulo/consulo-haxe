@@ -31,4 +31,8 @@ public interface PsiJavaCodeReferenceElement extends PsiJavaReference, PsiQualif
     PsiType[] getTypeParameters();
     boolean isQualified();
     String getQualifiedName();
+
+    default @Nullable PsiReferenceParameterList getParameterList() {
+        return null;
+    }
 }

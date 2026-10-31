@@ -22,7 +22,6 @@ import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.language.impl.internal.psi.PsiManagerEx;
 import consulo.haxe.java.psi.PsiReferenceListImpl;
 
 import java.util.ArrayList;
@@ -34,6 +33,7 @@ import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
 import consulo.haxe.java.psi.PsiReferenceList;
 import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.haxe.java.psi.PsiElementFactory;
+import consulo.language.psi.PsiManager;
 
 /**
  * @author: Srikanth.Ganapavarapu
@@ -115,8 +115,8 @@ public class HaxePsiReferenceList extends PsiReferenceListImpl implements PsiRef
   }
 
   @Override
-  public PsiManagerEx getManager() {
-    return (PsiManagerEx) mContainingClass.getManager();
+  public PsiManager getManager() {
+    return mContainingClass.getManager();
   }
 
   @Override

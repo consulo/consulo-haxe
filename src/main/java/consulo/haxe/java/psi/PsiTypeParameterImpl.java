@@ -218,4 +218,54 @@ public abstract class PsiTypeParameterImpl extends ASTWrapperPsiElement implemen
     public PsiElement setName(String name) throws IncorrectOperationException {
         throw new IncorrectOperationException();
     }
+
+    @Override
+    public @Nullable PsiModifierList getModifierList() {
+        return null;
+    }
+
+    @Override
+    public boolean hasModifierProperty(String name) {
+        return false;
+    }
+
+    @Override
+    public boolean hasTypeParameters() {
+        return false;
+    }
+
+    @Override
+    public @Nullable PsiTypeParameterList getTypeParameterList() {
+        return null;
+    }
+
+    @Override
+    public PsiTypeParameter[] getTypeParameters() {
+        return PsiTypeParameter.EMPTY_ARRAY;
+    }
+
+    @Override
+    public boolean isDeprecated() {
+        return false;
+    }
+
+    @Override
+    public PsiAnnotation[] getAnnotations() {
+        return PsiAnnotation.EMPTY_ARRAY;
+    }
+
+    @Override
+    public PsiAnnotation[] getApplicableAnnotations() {
+        return PsiAnnotation.EMPTY_ARRAY;
+    }
+
+    @Override
+    public @Nullable PsiAnnotation findAnnotation(String qualifiedName) {
+        return null;
+    }
+
+    @Override
+    public PsiAnnotation addAnnotation(String qualifiedName) {
+        throw new UnsupportedOperationException();
+    }
 }

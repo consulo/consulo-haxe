@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.List;
 
 import static consulo.language.psi.util.PsiTreeUtil.findChildrenOfAnyType;
-import static consulo.language.psi.util.PsiTreeUtil.getChildrenOfAnyType;
 
 public class StubPsiTreeUtil {
 
@@ -48,11 +47,24 @@ public class StubPsiTreeUtil {
         return null;
     }
 
+    // Consulo: PsiTreeUtil#getChildrenOfAnyType is not available
+    @SafeVarargs
+    private static <T extends PsiElement> List<T> childrenOfAnyType(PsiElement element, Class<? extends T>... classes) {
+        List<T> result = new SmartList<>();
+        for (PsiElement child = element.getFirstChild(); child != null; child = child.getNextSibling()) {
+            if (PsiTreeUtil.instanceOf(child, classes)) {
+                @SuppressWarnings("unchecked") T t = (T)child;
+                result.add(t);
+            }
+        }
+        return result;
+    }
+
     public static <T extends PsiElement> List<T> getStubChildrenOfAnyType(@Nullable PsiElement element, Class<? extends T> ... classes) {
         if (element == null) return Collections.emptyList();
 
         StubElement<?> stub = element instanceof StubBasedPsiElement ? ((StubBasedPsiElement<?>)element).getStub() : null;
-        if (stub == null) return getChildrenOfAnyType(element, classes);
+        if (stub == null) return childrenOfAnyType(element, classes);
 
         List<T> result = new SmartList<>();
         for (StubElement<?> childStub : stub.getChildrenStubs()) {

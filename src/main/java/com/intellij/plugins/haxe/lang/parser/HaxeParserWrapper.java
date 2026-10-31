@@ -39,7 +39,7 @@ public class HaxeParserWrapper extends HaxeParser {
 
       // The file is attached to the user data. :/  I suspect this was a hack, but it's what we've got available.
       //PsiFile file = b.getUserDataUnprotected(FileContextUtil.CONTAINING_FILE_KEY); //TODO mlo remove if no errors
-      PsiFile file = b.getUserData(FileContextUtil.CONTAINING_FILE_KEY);
+      PsiFile file = null; // Consulo: PsiBuilder carries no CONTAINING_FILE_KEY
 
       String description = null != file ? file.getName() : t.toString();
       timeLog = HaxeDebugTimeLog.startNew("HaxeParser " + description, HaxeDebugTimeLog.Since.StartAndPrevious);

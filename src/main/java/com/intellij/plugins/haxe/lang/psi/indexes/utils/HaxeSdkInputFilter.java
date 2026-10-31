@@ -20,6 +20,8 @@ package com.intellij.plugins.haxe.lang.psi.indexes.utils;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import consulo.language.psi.stub.DefaultFileTypeSpecificInputFilter;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 public class HaxeSdkInputFilter extends DefaultFileTypeSpecificInputFilter {
     public static HaxeSdkInputFilter INSTANCE = new HaxeSdkInputFilter();
@@ -29,7 +31,7 @@ public class HaxeSdkInputFilter extends DefaultFileTypeSpecificInputFilter {
     }
 
     @Override
-    public boolean acceptInput(VirtualFile file) {
+    public boolean acceptInput(@Nullable Project project, VirtualFile file) {
         // ignore std stubs for different platforms
         return !"_std".equals(file.getParent().getName());
     }

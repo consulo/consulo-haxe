@@ -49,4 +49,12 @@ public interface PsiMethod extends PsiMember, PsiNameIdentifierOwner, PsiModifie
     String getName();
     PsiElement setName(String name) throws IncorrectOperationException;
     HierarchicalMethodSignature getHierarchicalMethodSignature();
+
+    default boolean hasParameters() {
+        return !getParameterList().isEmpty();
+    }
+
+    default java.util.List<MethodSignatureBackedByPsiMethod> findSuperMethodSignaturesIncludingStatic(boolean checkAccess) {
+        return java.util.List.of();
+    }
 }

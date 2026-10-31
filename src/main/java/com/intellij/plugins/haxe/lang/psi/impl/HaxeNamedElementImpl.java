@@ -36,7 +36,8 @@ import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
-import consulo.util.nodep.io.FileUtilRt;
+import consulo.ui.image.Image;
+import consulo.language.icon.IconDescriptorUpdaters;
 
 /**
  * @author: Fedor.Korotkov
@@ -68,7 +69,7 @@ public abstract class HaxeNamedElementImpl extends HaxeStubBasedPsiElementBase<H
     {
       final HaxeFile haxeFile = (HaxeFile)getParent().getParent();
       if (oldName.equals(FileUtil.getNameWithoutExtension(haxeFile.getName()))) {
-        haxeFile.setName(newElementName + "." + FileUtilRt.getExtension(haxeFile.getName()));
+        haxeFile.setName(newElementName + "." + FileUtil.getExtension(haxeFile.getName()));
       }
     }
     return this;
@@ -121,8 +122,7 @@ public abstract class HaxeNamedElementImpl extends HaxeStubBasedPsiElementBase<H
     return null;
   }
 
-  @Override
-  public Icon getIcon(int flags) {
-    return getParent().getIcon(flags);
+  public Image getIcon(int flags) {
+    return IconDescriptorUpdaters.getIcon(getParent(), flags);
   }
 }

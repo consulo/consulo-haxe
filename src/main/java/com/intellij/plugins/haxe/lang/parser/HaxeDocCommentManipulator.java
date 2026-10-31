@@ -6,13 +6,20 @@ import consulo.language.psi.AbstractElementManipulator;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Writes edits made inside a doc comment's injected code fragments back into
  * the comment: the changed range is spliced into the comment text and the
  * whole comment is reparsed from a dummy file.
  */
+@ExtensionImpl
 public class HaxeDocCommentManipulator extends AbstractElementManipulator<HaxePsiDocCommentImpl> {
+  @Override
+  public Class<HaxePsiDocCommentImpl> getElementClass() {
+    return HaxePsiDocCommentImpl.class;
+  }
+
 
   @Override
   public HaxePsiDocCommentImpl handleContentChange(HaxePsiDocCommentImpl element,

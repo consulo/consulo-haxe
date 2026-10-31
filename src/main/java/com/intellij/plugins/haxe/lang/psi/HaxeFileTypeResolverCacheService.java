@@ -80,7 +80,7 @@ public final class HaxeFileTypeResolverCacheService implements Disposable {
 
     private ConcurrentMap<String, HaxeClass> getFileTypeResolveCacheMap(PsiFile file) {
         CachedValuesManager manager = CachedValuesManager.getManager(file.getProject());
-        return manager.getCachedValue(file, RESOLVE_CACHE_KEY, new CacheProvider(invalidationTracker));
+        return manager.getCachedValue(file, RESOLVE_CACHE_KEY, new CacheProvider(invalidationTracker), false);
     }
 
     @Override

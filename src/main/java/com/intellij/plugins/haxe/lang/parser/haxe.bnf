@@ -770,7 +770,8 @@ genericListPart ::= normalGenericListPart  | constGenericListPart
 {
   implements="com.intellij.plugins.haxe.lang.psi.impl.HaxeTypeParameterDeclaration"
   mixin="com.intellij.plugins.haxe.lang.psi.impl.HaxeGenericListPartPsiMixinImpl"
-  stubClass="com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeGenericListPartStub"
+  // Consulo: StubBasedPsiElementBase implements StubBasedPsiElement<T>, so the stub type must match the mixin's (HaxeGenericListPartStub extends HaxeClassStub)
+  stubClass="com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub"
 }
 
 genericDefaultType ::= typeWrapper

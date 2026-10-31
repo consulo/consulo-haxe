@@ -45,12 +45,12 @@ public abstract class HaxeStubBasedPsiElementBase<T extends StubElement> extends
 
 
   public IElementType getIElementType() {
-    return getElementTypeImpl();
+    return getElementType();
   }
 
   @Override
   public String toString() {
-    return getElementTypeImpl().toString();
+    return getElementType().toString();
 
   }
 

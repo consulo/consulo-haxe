@@ -23,4 +23,8 @@ import org.jspecify.annotations.Nullable;
  * Only the members upstream intellij-haxe code uses.
  */
 public interface PsiJavaDocumentedElement extends PsiElement {
+
+    default @Nullable PsiDocComment getDocComment() {
+        return null;
+    }
 }

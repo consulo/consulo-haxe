@@ -15,6 +15,7 @@
  */
 package com.intellij.plugins.haxe.lang.util;
 
+import consulo.language.impl.ast.ASTFactory;
 import consulo.language.ast.ASTNode;
 import consulo.application.ApplicationManager;
 import consulo.project.Project;
@@ -84,7 +85,7 @@ public class HaxeConditionalExpression {
   }
 
   private void createToken(CharSequence chars, IElementType tokenType) {
-    tokens.add(HaxeAstFactory.leaf(tokenType, chars));
+    tokens.add(ASTFactory.leaf(tokenType, chars));
     evaluated = false;
   }
 
@@ -316,8 +317,7 @@ public class HaxeConditionalExpression {
     Map.entry("=", OASSIGN),
     Map.entry("~", OCOMPLEMENT));
 
-  @Nullable
-  private static Map.Entry<String, IElementType> operatorAt(String text, int offset) {
+  private static Map.@Nullable Entry<String, IElementType> operatorAt(String text, int offset) {
     for (Map.Entry<String, IElementType> operator : CONDITION_OPERATORS) {
       if (text.startsWith(operator.getKey(), offset)) return operator;
     }
@@ -422,7 +422,7 @@ public class HaxeConditionalExpression {
     while (i < source.size()) {
       int argIndex = versionCallArgumentAt(source, i);
       if (argIndex > 0) {
-        folded.add(HaxeAstFactory.leaf(VERSION_LITERAL, source.get(argIndex).getText()));
+        folded.add(ASTFactory.leaf(VERSION_LITERAL, source.get(argIndex).getText()));
         i = nextNonWhitespace(source, argIndex + 1) + 1;  // consume through ')'
       }
       else {
@@ -470,7 +470,7 @@ public class HaxeConditionalExpression {
                             && next >= 0 && isOfType(source.get(next), LITINT, LITFLOAT);
       if (signsNumber) {
         ASTNode number = source.get(next);
-        token = HaxeAstFactory.leaf(number.getElementType(), "-" + number.getText());
+        token = ASTFactory.leaf(number.getElementType(), "-" + number.getText());
         i = next;
       }
       folded.add(token);

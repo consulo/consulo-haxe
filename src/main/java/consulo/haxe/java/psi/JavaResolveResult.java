@@ -57,4 +57,12 @@ public interface JavaResolveResult extends ResolveResult {
     boolean isAccessible();
 
     boolean isStaticsScopeCorrect();
+
+    default @Nullable PsiElement getCurrentFileResolveScope() {
+        return null;
+    }
+
+    default boolean isPackagePrefixPackageReference() {
+        return false;
+    }
 }

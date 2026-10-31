@@ -51,6 +51,7 @@ import consulo.haxe.java.psi.PsiSubstitutor;
 import consulo.haxe.java.psi.PsiTypeParameter;
 import consulo.haxe.java.psi.PsiTypeParameterList;
 import consulo.haxe.java.psi.PsiTypeParameterListOwner;
+import consulo.haxe.java.psi.PsiJavaToken;
 
 /**
  * Created by ebishton on 10/22/14.
@@ -73,7 +74,7 @@ public class HaxeTypeListPartPsiMixinImpl extends HaxeContainerStubPsiElementBas
   // This type doesn't really support a class, just gives a function pointer.  So, now
   // we've got a mostly empty stub class as well...
 
-  static { log.setLevel(LogLevel.DEBUG); }
+  //static { log.setLevel(LogLevel.DEBUG); }
 
 
   // The child type that implements an interface for one of these three parameter types.

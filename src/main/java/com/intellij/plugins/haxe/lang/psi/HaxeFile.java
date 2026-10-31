@@ -25,7 +25,6 @@ import consulo.language.ast.ASTNode;
 import consulo.application.ApplicationManager;
 import consulo.virtualFileSystem.fileType.FileType;
 import consulo.project.DumbService;
-import com.intellij.openapi.roots.PackageIndex;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
@@ -50,6 +49,12 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.MODULE;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.PACKAGE_STATEMENT;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiClassOwner;
+import consulo.haxe.java.psi.PsiPackageStatement;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.psi.stub.StubElement;
+import consulo.module.content.ProjectFileIndex;
+import java.util.function.Function;
 
 public class HaxeFile extends PsiFileBase
   implements HaxeModifierListOwner, PsiClassOwner {
@@ -73,8 +78,17 @@ public class HaxeFile extends PsiFileBase
     }
   }
 
+  // Consulo: PsiFileImpl#withGreenStubOrAst does not exist
+  private <T> T withGreenStubOrAst(Function<PsiFileStub<?>, T> stubProcessor, Function<FileElement, T> astProcessor) {
+    StubElement<?> stub = getGreenStub();
+    if (stub instanceof PsiFileStub<?> fileStub) {
+      return stubProcessor.apply(fileStub);
+    }
+    return astProcessor.apply((FileElement)getNode());
+  }
+
   private HaxeModule moduleWithStub(PsiFileStub<?> stub) {
-    HaxeModuleStub moduleStub = (HaxeModuleStub)stub.findChildStubByElementType(MODULE);
+    HaxeModuleStub moduleStub = (HaxeModuleStub)stub.findChildStubByType((IStubElementType)MODULE);
     return moduleStub == null ? null : moduleStub.getPsi();
   }
 
@@ -140,7 +154,7 @@ public class HaxeFile extends PsiFileBase
   @Nullable
   public static String importHxPackage(PsiFile file) {
     VirtualFile virtualFile = file.getVirtualFile();
-    return virtualFile == null ? null : PackageIndex.getInstance(file.getProject()).getPackageName(virtualFile);
+    return virtualFile == null ? null : ProjectFileIndex.getInstance(file.getProject()).getPackageNameByDirectory(virtualFile.isDirectory() ? virtualFile : virtualFile.getParent());
   }
 
   @Override
@@ -150,7 +164,7 @@ public class HaxeFile extends PsiFileBase
 
   private String PackageNameWithStub(PsiFileStub<?> stub) {
     HaxePackageStub packageStatement =
-      (HaxePackageStub)stub.findChildStubByElementType(PACKAGE_STATEMENT);
+      (HaxePackageStub)stub.findChildStubByType((IStubElementType)PACKAGE_STATEMENT);
     if (packageStatement != null) {
       return packageStatement.getPackageName();
     }

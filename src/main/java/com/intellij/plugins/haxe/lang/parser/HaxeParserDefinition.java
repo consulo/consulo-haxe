@@ -52,6 +52,7 @@ import consulo.annotation.component.ExtensionImpl;
 import consulo.language.Language;
 import consulo.language.version.LanguageVersion;
 import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.plugins.haxe.lang.psi.impl.HaxeTokenTypesFactory;
 
 @ExtensionImpl
 public class HaxeParserDefinition implements ParserDefinition {
@@ -92,7 +93,7 @@ public class HaxeParserDefinition implements ParserDefinition {
   }
 
   public PsiElement createElement(ASTNode node) {
-    return HaxeTokenTypes.Factory.createElement(node);
+    return HaxeTokenTypesFactory.createElement(node);
   }
 
   public PsiFile createFile(FileViewProvider viewProvider) {

@@ -35,8 +35,6 @@ import consulo.language.psi.PsiManager;
 import consulo.language.impl.file.SingleRootFileViewProvider;
 import consulo.language.psi.SmartPointerManager;
 import consulo.language.psi.SmartPsiElementPointer;
-import consulo.language.impl.internal.psi.PsiManagerEx;
-import consulo.language.impl.internal.file.FileManager;
 import consulo.language.impl.ast.FileElement;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.language.ast.IFileElementType;
@@ -114,9 +112,8 @@ public class HaxeExpressionCodeFragmentImpl extends HaxeFile implements HaxeExpr
   protected HaxeExpressionCodeFragmentImpl clone() {
     final HaxeExpressionCodeFragmentImpl clone = (HaxeExpressionCodeFragmentImpl)cloneImpl((FileElement)calcTreeElement().clone());
     clone.myOriginalFile = this;
-    FileManager fileManager = ((PsiManagerEx)getManager()).getFileManager();
     SingleRootFileViewProvider cloneViewProvider =
-      (SingleRootFileViewProvider)fileManager.createFileViewProvider(new LightVirtualFile(getName(), getLanguage(), getText()), false);
+      new SingleRootFileViewProvider(getManager(), new LightVirtualFile(getName(), getLanguage(), getText()), false);
     clone.myViewProvider = cloneViewProvider;
     cloneViewProvider.forceCachedPsi(clone);
     clone.init(getContentElementType(), getContentElementType());
@@ -130,7 +127,7 @@ public class HaxeExpressionCodeFragmentImpl extends HaxeFile implements HaxeExpr
       myContext = null;
       return;
     }
-    myContext = ReadAction.computeBlocking(
+    myContext = ReadAction.compute(
       () -> SmartPointerManager.getInstance(getProject()).createSmartPsiElementPointer(context));
   }
 
@@ -180,7 +177,7 @@ public class HaxeExpressionCodeFragmentImpl extends HaxeFile implements HaxeExpr
     @Override
     protected ASTNode doParseContents(ASTNode chameleon, PsiElement psi) {
       final PsiBuilderFactory factory = PsiBuilderFactory.getInstance();
-      final PsiBuilder psiBuilder = factory.createBuilder(psi.getProject(), chameleon);
+      final PsiBuilder psiBuilder = factory.createBuilder(psi.getProject(), chameleon, null, HaxeLanguage.INSTANCE, psi.getLanguageVersion(), chameleon.getChars());
       final PsiBuilder builder = adapt_builder_(HaxeTokenTypes.EXPRESSION, psiBuilder, new HaxeParser(), HaxeParser.EXTENDS_SETS_);
 
       final PsiBuilder.Marker marker = enter_section_(builder, 0, _NONE_, "<code fragment>");

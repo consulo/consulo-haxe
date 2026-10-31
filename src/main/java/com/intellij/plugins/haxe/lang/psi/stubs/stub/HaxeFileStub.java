@@ -19,7 +19,6 @@ public class HaxeFileStub extends PsiFileStubImpl<HaxeFile> {
     this.fileName = fileName;
   }
 
-  @Override
   public IElementType getFileElementType() {
     return HaxeTokenTypeSets.HAXE_FILE;
   }

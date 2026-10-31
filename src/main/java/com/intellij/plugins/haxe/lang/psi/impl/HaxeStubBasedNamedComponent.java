@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import consulo.ide.impl.find.PsiElement2UsageTargetAdapter;
 import consulo.language.ast.ASTNode;
 import consulo.navigation.ItemPresentation;
 import consulo.util.lang.Pair;
@@ -36,6 +35,7 @@ import javax.swing.*;
 import java.util.Set;
 import consulo.localize.LocalizeValue;
 import consulo.ui.image.Image;
+import consulo.usage.UsageTarget;
 
 /**
  * Stub-aware equivalent of AbstractHaxeNamedComponent.
@@ -109,8 +109,7 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
     return componentName != null ? componentName.getUseScope() : super.getUseScope();
   }
 
-  @Override
-  public Icon getIcon(int flags) {
+  public @Nullable Image getIcon(int flags) {
     final HaxeComponentType type = getComponentType();
     return type == null ? null : type.getIcon();
   }
@@ -217,7 +216,7 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
       }
 
       private boolean isFindUsageRequest() {
-        return HaxeDebugUtil.appearsOnStack(PsiElement2UsageTargetAdapter.class);
+        return HaxeDebugUtil.appearsOnStack(UsageTarget.class);
       }
     };
   }

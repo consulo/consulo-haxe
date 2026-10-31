@@ -33,6 +33,7 @@ import consulo.language.psi.PsiFile;
 import consulo.language.ast.TokenType;
 import consulo.language.ast.IFileElementType;
 import consulo.language.ast.TokenSet;
+import com.intellij.plugins.haxe.hxml.psi.impl.HXMLTypesFactory;
 
 
 /**
@@ -75,6 +76,6 @@ public class HXMLParserDefinition implements ParserDefinition {
   }
 
   public PsiElement createElement(ASTNode node) {
-    return HXMLTypes.Factory.createElement(node);
+    return HXMLTypesFactory.createElement(node);
   }
 }

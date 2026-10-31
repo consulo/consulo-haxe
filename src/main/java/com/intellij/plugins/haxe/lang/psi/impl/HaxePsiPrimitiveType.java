@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
 import consulo.haxe.java.psi.PsiAnnotation;
-import com.intellij.psi.PsiNameHelper;
 import consulo.haxe.java.psi.PsiType;
 import consulo.haxe.java.psi.PsiTypeVisitor;
 import consulo.language.psi.scope.GlobalSearchScope;
 import org.jspecify.annotations.Nullable;
+import consulo.haxe.java.psi.PsiNameHelper;
 
 public class HaxePsiPrimitiveType extends PsiType {
   private final String myName;

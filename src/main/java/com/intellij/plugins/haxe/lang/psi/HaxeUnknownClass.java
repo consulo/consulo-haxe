@@ -6,10 +6,10 @@ import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiElementFactory;
 import consulo.language.psi.SyntheticElement;
 import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
+import consulo.haxe.java.psi.PsiElementFactory;
 
 public class HaxeUnknownClass extends AbstractHaxePsiClass implements HaxeClass, SyntheticElement {
 

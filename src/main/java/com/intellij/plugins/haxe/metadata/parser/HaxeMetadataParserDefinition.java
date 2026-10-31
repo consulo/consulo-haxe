@@ -29,6 +29,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.ast.IFileElementType;
 import consulo.language.ast.TokenSet;
+import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTokenTypesFactory;
 
 public class HaxeMetadataParserDefinition implements ParserDefinition {
   public HaxeMetadataParserDefinition() {
@@ -61,7 +62,7 @@ public class HaxeMetadataParserDefinition implements ParserDefinition {
 
   @Override
   public PsiElement createElement(ASTNode node) {
-    return HaxeMetadataTokenTypes.Factory.createElement(node);
+    return HaxeMetadataTokenTypesFactory.createElement(node);
   }
 
   @Override

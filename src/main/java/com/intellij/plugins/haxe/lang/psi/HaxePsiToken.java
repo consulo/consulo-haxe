@@ -15,7 +15,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiJavaToken;
+import consulo.haxe.java.psi.PsiJavaToken;
 
 /**
  * Currently, simply allows Haxe to emulate Java.  We use the Java token

@@ -3,9 +3,16 @@ package com.intellij.plugins.haxe.lang.parser;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeStringLiteralImpl;
 import consulo.language.psi.AbstractElementManipulator;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Edits a string literal's content, the text between its quotes, by reparsing the whole literal. */
+@ExtensionImpl
 public class HaxeStringLiteralManipulator extends AbstractElementManipulator<HaxeStringLiteralImpl> {
+  @Override
+  public Class<HaxeStringLiteralImpl> getElementClass() {
+    return HaxeStringLiteralImpl.class;
+  }
+
 
   /** An unterminated literal's content runs to its end. */
   @Override

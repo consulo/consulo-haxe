@@ -53,8 +53,7 @@ public interface HaxeTokenTypeSets {
 
   TokenSet WHITESPACES = TokenSet.create(
     WSNLS,
-    TokenType.WHITE_SPACE,
-    TokenType.NEW_LINE_INDENT
+    TokenType.WHITE_SPACE
   );
 
   TokenSet ONLY_COMMENTS = TokenSet.create(

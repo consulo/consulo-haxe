@@ -20,13 +20,11 @@ package com.intellij.plugins.haxe.lang.psi.impl;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMethod;
 import consulo.haxe.java.psi.PsiModifier;
-import com.intellij.psi.search.searches.DeepestSuperMethodsSearch;
-import com.intellij.psi.search.searches.SuperMethodsSearch;
 import consulo.haxe.java.psi.MethodSignatureBackedByPsiMethod;
-import com.intellij.psi.util.MethodSignatureUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.haxe.java.psi.PsiSubstitutor;
 
 /**
  * Created by ebishton on 11/5/14.
@@ -68,7 +66,7 @@ public class HaxeMethodUtils {
     while (!soopers.isEmpty()) {
       PsiClass sooper = soopers.pollFirst();
       // Get the super-method on the closest superclass that contains the method.
-      PsiMethod sooperMethod = MethodSignatureUtil.findMethodBySignature(sooper, method, true);
+      PsiMethod sooperMethod = sooper.findMethodBySignature(method, true);
       if (null != sooperMethod) {
         sooperMethods.add(sooperMethod);
         soopers.addAll(Arrays.asList(sooperMethod.getContainingClass().getSupers()));
@@ -86,20 +84,27 @@ public class HaxeMethodUtils {
                                                                                   PsiClass parentClass,
                                                                                   boolean allowStaticMethod) {
 
-    return new ArrayList<MethodSignatureBackedByPsiMethod>(SuperMethodsSearch.search(method, parentClass, true, allowStaticMethod).findAll());
+    // Consulo: no Java SuperMethodsSearch - walk the supers directly
+    List<MethodSignatureBackedByPsiMethod> result = new ArrayList<>();
+    for (PsiMethod superMethod : findSuperMethodsInternal(method, parentClass != null ? parentClass : method.getContainingClass())) {
+      result.add(MethodSignatureBackedByPsiMethod.create(superMethod, PsiSubstitutor.EMPTY));
+    }
+    return result;
   }
 
 
   @Nullable
   public static PsiMethod findDeepestSuperMethod(PsiMethod method) {
     if (!canHaveSuperMethod(method, false)) return null;
-    return DeepestSuperMethodsSearch.search(method).findFirst();
+    PsiMethod[] deepest = findDeepestSuperMethods(method);
+    return deepest.length == 0 ? null : deepest[0];
   }
 
   public static PsiMethod[] findDeepestSuperMethods(PsiMethod method) {
     if (!canHaveSuperMethod(method, false)) return PsiMethod.EMPTY_ARRAY;
-    Collection<PsiMethod> collection = DeepestSuperMethodsSearch.search(method).findAll();
-    return collection.toArray(new PsiMethod[0]);
+    // Consulo: no Java DeepestSuperMethodsSearch - the last super method found is the deepest one
+    PsiMethod[] supers = findSuperMethodsInternal(method, method.getContainingClass());
+    return supers.length == 0 ? PsiMethod.EMPTY_ARRAY : new PsiMethod[]{supers[supers.length - 1]};
   }
 
 }

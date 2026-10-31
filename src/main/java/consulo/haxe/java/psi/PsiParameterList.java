@@ -26,4 +26,13 @@ public interface PsiParameterList extends PsiElement {
     PsiParameter[] getParameters();
     int getParameterIndex(PsiParameter parameter);
     int getParametersCount();
+
+    default @Nullable PsiParameter getParameter(int index) {
+        PsiParameter[] parameters = getParameters();
+        return index >= 0 && index < parameters.length ? parameters[index] : null;
+    }
+
+    default boolean isEmpty() {
+        return getParametersCount() == 0;
+    }
 }

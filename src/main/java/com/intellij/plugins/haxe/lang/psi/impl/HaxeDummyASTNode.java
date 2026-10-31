@@ -21,10 +21,10 @@ package com.intellij.plugins.haxe.lang.psi.impl;
 import consulo.language.ast.ASTNode;
 import consulo.project.Project;
 import consulo.language.ast.TokenType;
-import consulo.language.impl.internal.psi.PsiManagerEx;
 import consulo.language.impl.ast.LazyParseableElement;
 import consulo.language.impl.ast.TreeElement;
 import org.jspecify.annotations.Nullable;
+import consulo.language.psi.PsiManager;
 
 /**
  * Created by ebishton on 9/22/14.
@@ -57,8 +57,8 @@ public class HaxeDummyASTNode  extends LazyParseableElement {
 
   // Supports PsiElement.getProject(), so that we don't fail the getParent() test.
   @Override
-  public PsiManagerEx getManager() {
-    return PsiManagerEx.getInstanceEx(project);
+  public PsiManager getManager() {
+    return PsiManager.getInstance(project);
   }
 
   public Project getProject() {
