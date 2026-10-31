@@ -12,9 +12,46 @@ import com.intellij.plugins.haxe.model.fixer.*;
 import static com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil.hasMacroForCodeGeneration;
 import static com.intellij.plugins.haxe.lang.psi.HaxePsiModifier.*;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /** override modifier correctness: required, forbidden, visibility and shadowing rules. */
+@ExtensionImpl
 public class HaxeMethodOverrideInspection extends HaxeInspection {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeMethodOverride";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.method.override.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.validity.issues");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.ERROR;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   private static final String[] OVERRIDE_FORBIDDEN_MODIFIERS = {FINAL, INLINE, STATIC};
 

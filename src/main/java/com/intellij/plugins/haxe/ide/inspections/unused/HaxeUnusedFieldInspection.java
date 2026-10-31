@@ -20,8 +20,45 @@ import java.util.List;
 
 import static com.intellij.plugins.haxe.ide.inspections.unused.HaxeUnusedDeclarationsFixes.createAddKeepMetaFix;
 import static com.intellij.plugins.haxe.ide.inspections.unused.HaxeUnusedDeclarationsFixes.createRemoveFieldFix;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeUnusedFieldInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeUnusedField";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.unused.field.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.declaration.redundancy");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
     @Nullable
     @Override

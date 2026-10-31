@@ -32,6 +32,8 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /// A define whose name carries a dash: the compiler registers `-D my-flag` (or
 /// `<haxedef name="my-flag"/>`) under `my_flag`, so only that spelling works in
@@ -41,7 +43,34 @@ import consulo.localize.LocalizeValue;
 /// condition define, matched by its written name in `if`/`unless` attributes
 /// and `${name}` substitutions, so those references in the file follow the
 /// rename.
+@ExtensionImpl
 public class HaxeDashedDefineNameInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getShortName() {
+    return "HaxeDashedDefineName";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.dashed.define.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.build.files");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   @Override
   public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {

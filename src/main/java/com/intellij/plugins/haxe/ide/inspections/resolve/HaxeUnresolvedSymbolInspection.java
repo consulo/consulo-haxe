@@ -45,11 +45,42 @@ import java.util.Objects;
 import static com.intellij.plugins.haxe.ide.inspections.resolve.HaxeUnresolvedSymbolQuickFixes.*;
 import static com.intellij.plugins.haxe.ide.inspections.intentions.HaxeUnresolvedSymbolIntentionBase.guessElementType;
 import consulo.localize.LocalizeValue;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by fedorkorotkov.
  */
+@ExtensionImpl
 public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeUnresolvedSymbol";
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.probable.bugs");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   /** Doubles as the problem message on the descriptors below. */
   @Override

@@ -11,9 +11,46 @@ import com.intellij.plugins.haxe.model.*;
 import java.util.HashSet;
 import static com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil.hasMacroForCodeGeneration;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Fields redefining a superclass field. */
+@ExtensionImpl
 public class HaxeFieldRedefinitionInspection extends HaxeInspection {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeFieldRedefinition";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.field.redefinition.inspection.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.validity.issues");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.ERROR;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   @Override
   public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {

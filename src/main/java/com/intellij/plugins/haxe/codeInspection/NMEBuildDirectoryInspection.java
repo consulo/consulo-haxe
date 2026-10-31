@@ -38,11 +38,30 @@ import consulo.util.collection.ContainerUtil;
 import java.util.ArrayList;
 import java.util.List;
 import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@ExtensionImpl
 public class NMEBuildDirectoryInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getShortName() {
+    return "NMEBuildDirectory";
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   @Override
   public LocalizeValue getGroupDisplayName() {

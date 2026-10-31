@@ -29,8 +29,45 @@ import static com.intellij.plugins.haxe.ide.inspections.unused.HaxeUnusedDeclara
 import static com.intellij.plugins.haxe.ide.inspections.unused.HaxeUnusedDeclarationsFixes.createRemoveMethodFix;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiField;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
+@ExtensionImpl
 public class HaxeUnusedMethodInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeUnusedMethod";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.unused.method.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.declaration.redundancy");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
     @Nullable
     @Override

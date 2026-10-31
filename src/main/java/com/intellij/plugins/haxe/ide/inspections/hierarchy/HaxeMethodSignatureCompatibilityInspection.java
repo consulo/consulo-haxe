@@ -11,9 +11,47 @@ import com.intellij.plugins.haxe.model.evaluator.assign.HaxeOverrideOrImplementE
 import com.intellij.plugins.haxe.model.fixer.*;
 import static com.intellij.plugins.haxe.lang.psi.HaxePsiModifier.*;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.plugins.haxe.HaxeBundle;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Signature compatibility against the overridden or implemented ancestor method. */
+@ExtensionImpl
 public class HaxeMethodSignatureCompatibilityInspection extends HaxeInspection {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeMethodSignatureCompatibility";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.method.signature.compatibility.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.validity.issues");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   @Override
   public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {

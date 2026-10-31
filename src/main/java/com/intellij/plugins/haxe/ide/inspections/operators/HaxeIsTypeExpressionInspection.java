@@ -21,13 +21,50 @@ import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
 import org.jspecify.annotations.Nullable;
 import java.util.List;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * `is` operator correctness. The pre-4.2 parenthesization restrictions apply
  * automatically below language level 4.2; the option keeps them on at newer
  * levels for code that must stay 4.1-compatible.
  */
+@ExtensionImpl
 public class HaxeIsTypeExpressionInspection extends HaxeInspection {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeIsTypeExpression";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.is.type.expression.inspection.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.type.compatibility");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.ERROR;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   @SuppressWarnings("WeakerAccess") // made public for options serialization
   public boolean enforce41Semantics = false;

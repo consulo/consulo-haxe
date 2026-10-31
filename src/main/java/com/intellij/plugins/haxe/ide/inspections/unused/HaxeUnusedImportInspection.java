@@ -42,11 +42,42 @@ import java.util.ArrayList;
 import java.util.List;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import consulo.localize.LocalizeValue;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by fedorkorotkov.
  */
+@ExtensionImpl
 public class HaxeUnusedImportInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeUnusedImport";
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.declaration.redundancy");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   /** Doubles as the problem message on the descriptors below. */
   @Override

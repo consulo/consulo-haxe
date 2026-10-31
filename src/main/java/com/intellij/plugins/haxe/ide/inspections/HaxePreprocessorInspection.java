@@ -38,11 +38,27 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 import consulo.localize.LocalizeValue;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by ebishton on 2/19/15.
  */
+@ExtensionImpl
 public class HaxePreprocessorInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
   public LocalizeValue getGroupDisplayName() {
     return HaxeBundle.messageValue("inspections.group.name");
   }

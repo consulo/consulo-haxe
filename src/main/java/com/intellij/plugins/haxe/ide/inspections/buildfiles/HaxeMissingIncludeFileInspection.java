@@ -13,6 +13,9 @@ import consulo.xml.language.psi.XmlElementVisitor;
 import consulo.xml.language.psi.XmlAttribute;
 import consulo.xml.language.psi.XmlAttributeValue;
 import consulo.xml.language.psi.XmlTag;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /// An `<include path>` (legacy `name`) of a Lime, OpenFL or NME project file,
 /// or of a library's include file, naming nothing on disk: the path itself, or a folder without the
@@ -20,7 +23,34 @@ import consulo.xml.language.psi.XmlTag;
 /// resolve against the project file's folder ([HaxeBuildFileIncludes#includeFile]).
 /// A `${...}` path takes Lime's substitution and is not checked;
 /// `<include haxelib>` names a library, not a path.
+@ExtensionImpl
 public class HaxeMissingIncludeFileInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getShortName() {
+    return "HaxeMissingIncludeFile";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.missing.include.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.build.files");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   @Override
   public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {

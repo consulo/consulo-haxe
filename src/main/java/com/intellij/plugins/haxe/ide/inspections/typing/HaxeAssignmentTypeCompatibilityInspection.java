@@ -20,9 +20,46 @@ import static com.intellij.plugins.haxe.ide.annotator.HaxeStandardAnnotation.typ
 import static com.intellij.plugins.haxe.ide.annotator.HaxeStandardAnnotation.typeMismatchShadowing;
 import static com.intellij.plugins.haxe.model.evaluator.assign.HaxeTypeCompatible.isShadowingType;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /** Assignment type compatibility, via the plugin's type evaluator. */
+@ExtensionImpl
 public class HaxeAssignmentTypeCompatibilityInspection extends HaxeInspection {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public String getShortName() {
+    return "HaxeAssignmentTypeCompatibility";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.assignment.type.compatibility.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.type.compatibility");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.ERROR;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
 
   @Override
   public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {

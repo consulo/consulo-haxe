@@ -29,13 +29,42 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import consulo.localize.LocalizeValue;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
+import consulo.annotation.component.ExtensionImpl;
 
 /// A `-lib` line or `<haxelib name>` naming a library haxelib has not
 /// installed, or not in the pinned version. It reads the installed picture
 /// the tool window shows ([HaxeInstalledLibraries]): until the first fetch
 /// lands it reports nothing and requests one, and a landed fetch re-runs it.
 /// The quick fix is the tool window's install.
+@ExtensionImpl
 public class HaxeMissingLibraryInspection extends LocalInspectionTool {
+  // Consulo: registration metadata from upstream plugin.xml
+  @Override
+  public String getShortName() {
+    return "HaxeMissingLibrary";
+  }
+
+  @Override
+  public LocalizeValue getDisplayName() {
+    return HaxeBundle.messageValue("haxe.inspections.missing.library.name");
+  }
+
+  @Override
+  public LocalizeValue getGroupDisplayName() {
+    return HaxeBundle.messageValue("inspections.group.build.files");
+  }
+
+  @Override
+  public HighlightDisplayLevel getDefaultLevel() {
+    return HighlightDisplayLevel.WARNING;
+  }
+
+  @Override
+  public boolean isEnabledByDefault() {
+    return true;
+  }
+
   private static final String HAXELIB_TAG = "haxelib";
 
   @Override
