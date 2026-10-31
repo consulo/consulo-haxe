@@ -293,7 +293,7 @@ public class HaxelibUtil {
       if (filterManagedLibs && isManaged) continue;
       if (filterUnmanagedLibs && !isManaged) continue;
 
-      Collection<Module> modules = ModuleUtil.getModulesOfType(project, HaxeModuleType.getInstance());
+      Collection<Module> modules = HaxeModuleType.getHaxeModules(project);
 
       modules.forEach( module -> libs.add(HaxeLibraryReference.create(module, name)));
     }

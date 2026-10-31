@@ -31,6 +31,6 @@ public class HaxelibProjectStartActivity implements ProjectActivity {
    * tracking.
    */
   static boolean hasLegacyHaxeModules(Project project) {
-    return !ReadAction.computeBlocking(() -> ModuleUtil.getModulesOfType(project, HaxeModuleType.getInstance())).isEmpty();
+    return !ReadAction.computeBlocking(() -> HaxeModuleType.getHaxeModules(project)).isEmpty();
   }
 }

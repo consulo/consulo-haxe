@@ -757,7 +757,7 @@ public class HaxelibProjectUpdater {
 
     timeLog.stamp("Scanning project " + project.getName());
 
-    Collection<Module> modules = ModuleUtil.getModulesOfType(project, HaxeModuleType.getInstance());
+    Collection<Module> modules = HaxeModuleType.getHaxeModules(project);
     int i = 0;
     final int count = modules.size();
     for (final Module module : modules) {
@@ -1374,7 +1374,7 @@ public class HaxelibProjectUpdater {
 
     @Override
     public void dispose() {
-      Collection<Module> modules = ModuleUtil.getModulesOfType(getProject(), HaxeModuleType.getInstance());
+      Collection<Module> modules = HaxeModuleType.getHaxeModules(getProject());
       modules.forEach(HaxelibCacheManager::removeInstance);
       modules.forEach(myLibraryCacheManager::removeInstance);
 

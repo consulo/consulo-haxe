@@ -106,7 +106,7 @@ public class HaxeDefineDetectionManager implements Disposable {
 
 
   public void recalculateDefinitions(Project project) {
-    Collection<Module> modules = ModuleUtil.getModulesOfType(project, HaxeModuleType.getInstance());
+    Collection<Module> modules = HaxeModuleType.getHaxeModules(project);
 
     ApplicationManager.getApplication().runReadAction(() -> {
       for (Module module : modules) {

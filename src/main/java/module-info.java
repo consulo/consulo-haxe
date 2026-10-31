@@ -56,6 +56,11 @@ open module com.intellij.plugins.haxe {
   requires com.intellij.xml.api;
 
 
+  requires consulo.external.system.api;
+  requires consulo.json.api;
+  requires consulo.json.scheme.api;
+  requires com.google.gson;
+  requires org.apache.commons.lang3;
   requires tools.jackson.core;
   requires tools.jackson.databind;
   requires tools.jackson.dataformat.xml;
@@ -82,7 +87,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.buildsystem.hxp;
   exports com.intellij.plugins.haxe.buildsystem.lime;
   exports com.intellij.plugins.haxe.buildsystem.nmml;
-  exports com.intellij.plugins.haxe.codeInsight.daemon;
   exports com.intellij.plugins.haxe.codeInspection;
   exports com.intellij.plugins.haxe.compilation;
   exports com.intellij.plugins.haxe.config;
@@ -97,7 +101,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.editor.actions.wordSelection;
   exports com.intellij.plugins.haxe.editor.smartEnter;
   exports com.intellij.plugins.haxe.execution.console;
-  exports com.intellij.plugins.haxe.frameworks.openfl;
   exports com.intellij.plugins.haxe.haxelib;
   exports com.intellij.plugins.haxe.haxelib.definitions;
   exports com.intellij.plugins.haxe.haxelib.definitions.tags;
@@ -130,7 +133,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
   exports com.intellij.plugins.haxe.ide.highlight;
   exports com.intellij.plugins.haxe.ide.hint.parameters;
-  exports com.intellij.plugins.haxe.ide.hint.types;
   exports com.intellij.plugins.haxe.ide.info;
   exports com.intellij.plugins.haxe.ide.injection;
   exports com.intellij.plugins.haxe.ide.inspections;
@@ -213,7 +215,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.module;
   exports com.intellij.plugins.haxe.module.impl;
   exports com.intellij.plugins.haxe.spellchecker;
-  exports com.intellij.plugins.haxe.spellchecker.grazie;
   exports com.intellij.plugins.haxe.util;
   exports com.intellij.plugins.haxe.util.ui;
   exports com.intellij.plugins.haxe.v2.buildsystem;
@@ -232,15 +233,14 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.v2.display;
   exports com.intellij.plugins.haxe.v2.editor;
   exports com.intellij.plugins.haxe.v2.testing;
-  exports com.intellij.plugins.haxe.v2.wizard;
   exports consulo.haxe;
   exports consulo.haxe.icon;
   exports consulo.haxe.java.psi;
-  exports consulo.haxe.psi.stub;
   exports consulo.haxe.localize;
   exports consulo.haxe.module.extension;
   exports consulo.haxe.module.extension.packageSupport;
   exports consulo.haxe.psi.impl;
+  exports consulo.haxe.psi.stub;
   exports consulo.haxe.template;
   exports icons;
 }

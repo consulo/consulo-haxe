@@ -42,7 +42,7 @@ public class HaxelibAutoImport implements ExternalSystemProjectAware, Disposable
 
   @Override
   public Set<String> getSettingsFiles() {
-    Collection<Module> modules = ModuleUtil.getModulesOfType(project, HaxeModuleType.getInstance());
+    Collection<Module> modules = HaxeModuleType.getHaxeModules(project);
     return modules.stream()
       .map(HaxeModuleSettings::getInstance)
       .map(this::getBuildConfigFile)
@@ -97,7 +97,7 @@ public class HaxelibAutoImport implements ExternalSystemProjectAware, Disposable
   }
 
   private void clearHaxelibCaches() {
-    Collection<Module> modules = ModuleUtil.getModulesOfType(project, HaxeModuleType.getInstance());
+    Collection<Module> modules = HaxeModuleType.getHaxeModules(project);
     modules.forEach(module ->  HaxelibProjectUpdater.getLibraryCache(module).reload());
   }
   @Override

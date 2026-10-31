@@ -60,7 +60,7 @@ public class HaxeLibraryType extends LibraryType<DummyLibraryProperties> {
 
   @Override
   public boolean isSuitableModule(Module module, FacetsProvider facetsProvider) {
-    return ModuleType.get(module).equals(HaxeModuleType.getInstance());
+    return HaxeModuleType.isHaxeModule(module);
   }
 
   @Override

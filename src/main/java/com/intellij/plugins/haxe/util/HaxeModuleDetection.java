@@ -22,7 +22,7 @@ public final class HaxeModuleDetection {
 
   public static boolean isHaxeModule(Module module) {
     if (module.isDisposed()) return false;
-    if (ModuleType.get(module) == HaxeModuleType.getInstance()) return true;
+    if (HaxeModuleType.isHaxeModule(module)) return true;
     if (HaxeEnvironmentStore.getInstance(module.getProject()).getSdkName(module.getName()) != null) return true;
     GlobalSearchScope scope = module.getModuleContentScope();
     return FileTypeIndex.containsFileOfType(HaxeFileType.INSTANCE, scope)
