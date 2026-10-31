@@ -56,6 +56,12 @@ class RequestDispatcher {
 	var nextSeq:Int = 1;
 	var nextBreakpointId:Int = 1;
 	var launched:Bool = false;
+	// a launch sent but not yet answered, and the configurationDone that waits for it:
+	// a DAP client may send configurationDone before the launch response, and
+	// answering it while the debuggee is still being attached runs the program
+	// past every breakpoint
+	var launchPending:Bool = false;
+	var deferredConfigurationDoneSeq:Null<Int> = null;
 	var currentThreadId:Int = 1;
 
 	// the command name of each request awaiting a deferred response, by request
@@ -178,6 +184,7 @@ class RequestDispatcher {
 			attachPid: args.attachPid,
 			debugPort: args.debugPort
 		};
+		launchPending = true;
 		deferResponse(request);
 		sendToSession(CmdLaunch(request.seq, config));
 	}
@@ -225,6 +232,11 @@ class RequestDispatcher {
 	}
 
 	function handleConfigurationDone(request:Request):Void {
+		if (!launched && launchPending) {
+			deferResponse(request);
+			deferredConfigurationDoneSeq = request.seq;
+			return;
+		}
 		if (!launched) {
 			sendSuccess(request.seq, request.command, null);
 			return;
@@ -373,10 +385,22 @@ class RequestDispatcher {
 		switch (event) {
 			case EvLaunched(seq):
 				launched = true;
+				launchPending = false;
 				completeSuccess(seq, null);
 				flushPreLaunchBreakpoints();
+				var configurationDoneSeq = deferredConfigurationDoneSeq;
+				if (configurationDoneSeq != null) {
+					deferredConfigurationDoneSeq = null;
+					sendToSession(CmdConfigurationDone(configurationDoneSeq));
+				}
 			case EvLaunchFailed(seq, message):
+				launchPending = false;
 				completeError(seq, ERROR_LAUNCH_FAILED, message);
+				var configurationDoneSeq = deferredConfigurationDoneSeq;
+				if (configurationDoneSeq != null) {
+					deferredConfigurationDoneSeq = null;
+					completeSuccess(configurationDoneSeq, null);
+				}
 			case EvBreakpoints(seq, results):
 				completeSuccess(seq, setBreakpointsBody(results));
 			case EvConfigurationDone(seq):

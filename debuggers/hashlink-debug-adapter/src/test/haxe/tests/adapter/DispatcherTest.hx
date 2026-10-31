@@ -15,6 +15,8 @@ class DispatcherTest {
 		unknownCommandYieldsErrorResponse(assert);
 		invalidJsonYieldsErrorResponse(assert);
 		launchIsDeferredUntilSessionCompletes(assert);
+		configurationDoneDuringLaunchWaitsForTheLaunch(assert);
+		configurationDoneAfterFailedLaunchIsAnswered(assert);
 		badLaunchArgsFailImmediately(assert);
 		setBreakpointsBeforeLaunchAnswersUnverifiedThenReverifies(assert);
 		stoppedEventUpdatesThreadsAndStackTraceFlows(assert);
@@ -84,6 +86,37 @@ class DispatcherTest {
 		assert.isTrue(response.success, "launch succeeds");
 		assert.equals("launch", response.command, "launch command echoed on deferred response");
 		assert.equals(2, response.request_seq, "deferred response echoes request seq");
+	}
+
+	// A DAP client may send configurationDone before the launch response: it
+	// must reach the session only after the launch and the pre-launch
+	// breakpoints, or the program runs past every breakpoint.
+	static function configurationDoneDuringLaunchWaitsForTheLaunch(assert:Assert):Void {
+		var c = makeCollectors();
+		var args = {source: {name: "Main.hx", path: "/p/Main.hx"}, breakpoints: [{line: 14}]};
+		c.dispatcher.handleRequest(request(1, "setBreakpoints", args));
+		c.dispatcher.handleRequest(request(2, "launch", {program: "/p/app.hl"}));
+		var answered = c.out.length;
+		c.dispatcher.handleRequest(request(3, "configurationDone"));
+
+		assert.equals(answered, c.out.length, "configurationDone is not answered while the launch is pending");
+		assert.equals(0, c.cmds.filter(cmd -> cmd.match(CmdConfigurationDone(_))).length, "configurationDone held back");
+
+		c.dispatcher.handleSessionEvent(EvLaunched(2));
+		var last = c.cmds[c.cmds.length - 1];
+		assert.isTrue(last.match(CmdConfigurationDone(3)), "configurationDone forwarded after the launch, with its seq");
+		var reverify = c.cmds.indexOf(c.cmds.filter(cmd -> cmd.match(CmdSetBreakpoints(_, _, _, _, true)))[0]);
+		assert.isTrue(reverify >= 0 && reverify < c.cmds.length - 1, "pre-launch breakpoints reach the session first");
+	}
+
+	static function configurationDoneAfterFailedLaunchIsAnswered(assert:Assert):Void {
+		var c = makeCollectors();
+		c.dispatcher.handleRequest(request(1, "launch", {program: "/p/app.hl"}));
+		c.dispatcher.handleRequest(request(2, "configurationDone"));
+		c.dispatcher.handleSessionEvent(EvLaunchFailed(1, "boom"));
+		var response = lastResponse(c.out);
+		assert.equals("configurationDone", response.command, "held configurationDone answered after the failed launch");
+		assert.isTrue(response.success, "configurationDone itself succeeds");
 	}
 
 	static function badLaunchArgsFailImmediately(assert:Assert):Void {
