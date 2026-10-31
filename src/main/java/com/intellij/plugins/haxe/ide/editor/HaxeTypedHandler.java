@@ -19,7 +19,7 @@ package com.intellij.plugins.haxe.ide.editor;
 import consulo.language.editor.AutoPopupController;
 import consulo.language.editor.CodeInsightSettings;
 import consulo.language.editor.completion.CompletionType;
-import com.intellij.codeInsight.editorActions.TypedHandlerUtil;
+import consulo.haxe.editor.TypedHandlerUtil;
 import consulo.language.editor.action.TypedHandlerDelegate;
 import consulo.codeEditor.Editor;
 import consulo.virtualFileSystem.fileType.FileType;

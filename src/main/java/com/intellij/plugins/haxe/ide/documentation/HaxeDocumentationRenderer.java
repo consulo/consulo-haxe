@@ -2,10 +2,7 @@ package com.intellij.plugins.haxe.ide.documentation;
 
 import consulo.language.editor.documentation.DocumentationManagerUtil;
 import consulo.language.Language;
-import com.intellij.lang.documentation.DocumentationSettings;
-import com.intellij.lang.documentation.QuickDocHighlightingHelper;
 import consulo.codeEditor.DefaultLanguageHighlighterColors;
-import com.intellij.openapi.editor.richcopy.HtmlSyntaxInfoUtil;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.ReferenceCodeLink;
@@ -29,6 +26,8 @@ import jakarta.inject.Singleton;
 import consulo.annotation.component.ServiceImpl;
 import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ComponentScope;
+import consulo.haxe.documentation.HaxeDocHighlighting;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
 
 @Singleton
 @ServiceImpl
@@ -166,18 +165,8 @@ public class HaxeDocumentationRenderer {
    return languageHighlighting(HaxeLanguage.INSTANCE, code, false);
   }
   public String languageHighlighting(Language language, String code, boolean block) {
-    StringBuilder stringBuilder = new StringBuilder();
-    float saturation = DocumentationSettings.getHighlightingSaturation(true);
-    if(block) {
-      StringBuilder builder = QuickDocHighlightingHelper.appendStyledCodeBlock(stringBuilder, myProject, language, code);
-      return builder.toString();
-    }
-    HtmlSyntaxInfoUtil.appendHighlightedByLexerAndEncodedAsHtmlCodeSnippet(stringBuilder, myProject,
-                                                                           language,
-                                                                           code,
-                                                                           false,
-                                                                           saturation);
-    return stringBuilder.toString();
+    // Consulo: no QuickDocHighlightingHelper / HtmlSyntaxInfoUtil
+    return HaxeDocHighlighting.highlight(myProject, language, code, block);
   }
 
   private static class HighlighterAttributeProvider implements AttributeProviderFactory {
@@ -185,7 +174,7 @@ public class HaxeDocumentationRenderer {
     public AttributeProvider create(AttributeProviderContext context) {
       return (node, tagName, attributes) -> {
         if (node instanceof Link) {
-          Color color = DefaultLanguageHighlighterColors.DOC_COMMENT_LINK.getDefaultColor();
+          Color color = TargetAWT.to(DefaultLanguageHighlighterColors.DOC_COMMENT_LINK.getDefaultColorValue());
           if (color != null) {
             String hexColor = convertToHexColor(color);
             attributes.put("color", hexColor);

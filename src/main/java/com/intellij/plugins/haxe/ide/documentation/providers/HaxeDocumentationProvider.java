@@ -53,19 +53,21 @@ import java.util.function.Consumer;
 
 import static com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationSignatureUtil.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOC_COMMENT;
-import static consulo.ui.ex.awt.UIUtil.colorToHex;
+import static consulo.ui.ex.awt.util.ColorUtil.toHex;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMember;
 import consulo.language.editor.documentation.DocumentationManagerUtil;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import consulo.language.Language;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.language.editor.documentation.LanguageDocumentationProvider;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
 
 /**
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
-public class HaxeDocumentationProvider implements DocumentationProvider {
+public class HaxeDocumentationProvider implements LanguageDocumentationProvider {
   // Consulo: language from upstream plugin.xml registration
   @Override
   public Language getLanguage() {
@@ -184,9 +186,9 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
       HaxeMetadataList compileTimeMeta = namedComponent.getCompileTimeMeta(HaxeMeta.DEPRECATED);
       if(compileTimeMeta!= null && !compileTimeMeta.isEmpty()) {
         HaxeMeta first = compileTimeMeta.getFirst();
-        Color color = DefaultLanguageHighlighterColors.METADATA.getDefaultAttributes().getForegroundColor();
+        Color color = TargetAWT.to(DefaultLanguageHighlighterColors.METADATA.getDefaultAttributes().getForegroundColor());
         HtmlChunk.Element chunk = HtmlChunk.div().italic().bold()
-                .attr("color", "#" + colorToHex(color))
+                .attr("color", "#" + toHex(color))
                 .addText("Deprecated");
 
         mainBuilder.append(chunk);
@@ -200,7 +202,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
 
             mainBuilder.br();
             HtmlChunk.Element messageChunk = HtmlChunk.div()
-                    .attr("color", "#" + colorToHex(color))
+                    .attr("color", "#" + toHex(color))
                     .addText(message)
                     .bold()
                     .italic();
@@ -219,7 +221,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
       String qname = model.getPackageName();
       StringBuilder stringBuilder = new StringBuilder();
       DocumentationManagerUtil.createHyperlink(stringBuilder, qname, qname, false);
-      mainBuilder.append(HtmlChunk.icon("AllIcons.Nodes.Package", AllIcons.Nodes.Package)).nbsp(1);
+      mainBuilder.append(HtmlChunk.empty() /* Consulo: HtmlChunk has no icons */).nbsp(1);
       mainBuilder.appendRaw(stringBuilder.toString()).br();
 
       mainBuilder.appendRaw("Module " + model.getName()).br();
@@ -297,7 +299,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
 
     StringBuilder stringBuilder = new StringBuilder();
     DocumentationManagerUtil.createHyperlink(stringBuilder, packageString, packageString, false);
-    builder.append(HtmlChunk.icon("AllIcons.Nodes.Package", AllIcons.Nodes.Package)).nbsp(1);
+    builder.append(HtmlChunk.empty() /* Consulo: HtmlChunk has no icons */).nbsp(1);
     builder.appendRaw(stringBuilder.toString()).br();
 
 
@@ -424,7 +426,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
       String qualifiedName = containingClass.getQualifiedName();
       DocumentationManagerUtil.createHyperlink(stringBuilder, qualifiedName, qualifiedName, false);
       // TODO haxe icons
-      builder.append(HtmlChunk.icon("AllIcons.Nodes.Class", AllIcons.Nodes.Class)).nbsp(1);
+      builder.append(HtmlChunk.empty() /* Consulo: HtmlChunk has no icons */).nbsp(1);
       builder.appendRaw(stringBuilder.toString()).br().br();
     }
     else {
@@ -529,9 +531,9 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
 
   private static void makeHeader(HtmlBuilder builder, ResultHolder result) {
     if (result != null && !result.isUnknown()) {
-      Color color = DefaultLanguageHighlighterColors.LINE_COMMENT.getDefaultAttributes().getForegroundColor();
+      Color color = TargetAWT.to(DefaultLanguageHighlighterColors.LINE_COMMENT.getDefaultAttributes().getForegroundColor());
       HtmlChunk.Element element = new HtmlBuilder().append("(Type: " + result.getType().withoutConstantValue() + ")")
-        .wrapWith(HtmlChunk.tag("code").attr("color", "#" + colorToHex(color))).wrapWith(HtmlChunk.tag("i"));
+        .wrapWith(HtmlChunk.tag("code").attr("color", "#" + toHex(color))).wrapWith(HtmlChunk.tag("i"));
 
       builder.append(" ").append(element).br();
     }
