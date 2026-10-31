@@ -185,7 +185,7 @@ public class HaxeCreateTypeDialogBuilder {
             String title = HaxeBundle.message("haxe.quickfix.create.type.missing.package.title");
             String question = HaxeBundle.message("haxe.quickfix.create.type.missing.package.message", packageName);
             MessageDialogBuilder.YesNo createPackageDialog = MessageDialogBuilder.yesNo(title, question);
-            boolean ask = ReadAction.computeBlocking(() -> createPackageDialog.ask(myProject));
+            boolean ask = ReadAction.compute(() -> createPackageDialog.ask(myProject));
             if (ask) {
                 createHaxePackage(myProject, mySourceRoot, packageName);
                 return true;

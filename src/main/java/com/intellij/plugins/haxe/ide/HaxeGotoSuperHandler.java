@@ -19,7 +19,6 @@
 package com.intellij.plugins.haxe.ide;
 
 import consulo.language.editor.DaemonBundle;
-import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.language.editor.action.LanguageCodeInsightActionHandler;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
@@ -42,6 +41,9 @@ import java.util.ArrayList;
 import java.util.List;
 import consulo.language.Language;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.application.Application;
+import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -87,7 +89,11 @@ public class HaxeGotoSuperHandler implements LanguageCodeInsightActionHandler {
       String title = DaemonBundle.message("navigation.title.subclass", namedComponent.getName(), supers.size(), ":");
       String tab = "Subclasses of " + namedComponent.getName();
 
-      new PsiTargetNavigator<>(psiElements).tabTitle(tab).navigate(editor, title);
+      Application.get().getInstance(PsiTargetNavigationService.class)
+        .<NavigatablePsiElement>newNavigator(() -> List.of(psiElements))
+        .title(LocalizeValue.of(title))
+        .findUsagesTitle(LocalizeValue.of(tab))
+        .navigate(editor, editor.getProject());
     }
   }
 
@@ -108,7 +114,10 @@ public class HaxeGotoSuperHandler implements LanguageCodeInsightActionHandler {
       NavigatablePsiElement[] psiElements = HaxeResolveUtil.getComponentNames(filteredSuperItems)
         .toArray(new NavigatablePsiElement[filteredSuperItems.size()]);
       String title = DaemonBundle.message("navigation.title.super.method", methodName);
-      new PsiTargetNavigator<>(psiElements).navigate(editor, title);
+      Application.get().getInstance(PsiTargetNavigationService.class)
+        .<NavigatablePsiElement>newNavigator(() -> List.of(psiElements))
+        .title(LocalizeValue.of(title))
+        .navigate(editor, editor.getProject());
 
     }
   }

@@ -41,7 +41,7 @@ public class HaxeFindUsagesHandler extends HaxeFindUsagesHandlerNS {
                                       Processor<? super UsageInfo> processor,
                                       FindUsagesOptions options) {
     //noinspection unchecked
-    return  ReadAction.computeBlocking(() -> {
+    return  ReadAction.compute(() -> {
       return processElementUsagesWorker(element, (Processor<UsageInfo>) processor, options);
     });
   }

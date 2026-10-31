@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.project.ui.notification.NotificationGroup;
-import consulo.ui.NotificationType;
+import consulo.project.ui.notification.NotificationType;
 import consulo.ui.ex.action.AnAction;
 import consulo.project.Project;
 import consulo.haxe.HaxeNotificationGroups;

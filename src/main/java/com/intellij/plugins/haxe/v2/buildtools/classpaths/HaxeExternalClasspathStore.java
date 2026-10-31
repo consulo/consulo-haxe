@@ -126,6 +126,6 @@ public final class HaxeExternalClasspathStore {
     List<VirtualFile> outsideDirectories = outsideModuleDirectories();
     if (outsideDirectories.isEmpty()) return;
     ProjectFileIndex fileIndex = ProjectFileIndex.getInstance(project);
-    ReadAction.computeBlocking(() -> fileIndex.isInLibrary(outsideDirectories.getFirst()));
+    ReadAction.compute(() -> fileIndex.isInLibrary(outsideDirectories.getFirst()));
   }
 }

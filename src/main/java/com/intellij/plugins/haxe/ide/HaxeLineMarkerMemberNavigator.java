@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide;
 
 import consulo.language.editor.gutter.GutterIconNavigationHandler;
-import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.project.Project;
 import consulo.application.util.RecursionGuard;
 import consulo.application.util.RecursionManager;
@@ -16,13 +15,16 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 
-import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.ide.HaxeLineMarkerUtil.componentNameMatches;
 import static com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil.uniqueNamedSubComponents;
+import consulo.application.Application;
+import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
+import consulo.localize.LocalizeValue;
+import consulo.ui.event.ComponentEvent;
 
 @CustomLog
 abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHandler<PsiElement> {
@@ -43,7 +45,7 @@ abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHand
     }
 
     @Override
-    public void navigate(MouseEvent event, PsiElement element) {
+    public void navigate(ComponentEvent<?> event, PsiElement element) {
 
         HaxeClass haxeClass = PsiTreeUtil.getStubOrPsiParentOfType(element, HaxeClass.class);
         if (haxeClass == null) {
@@ -60,9 +62,11 @@ abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHand
         String popupTitle = getPopupTitle(itemCount);
         String tabTitle = getTabTitle();
 
-        new PsiTargetNavigator<>(psiElements)
-                .tabTitle(tabTitle)
-                .navigate(event, popupTitle, project);
+        Application.get().getInstance(PsiTargetNavigationService.class)
+                .<NavigatablePsiElement>newNavigator(() -> List.of(psiElements))
+                .title(LocalizeValue.of(popupTitle))
+                .findUsagesTitle(LocalizeValue.of(tabTitle))
+                .navigate(event, project);
     }
 
 

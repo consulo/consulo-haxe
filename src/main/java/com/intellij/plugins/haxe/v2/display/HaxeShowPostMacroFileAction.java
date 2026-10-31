@@ -45,7 +45,7 @@ public final class HaxeShowPostMacroFileAction extends AnAction {
 
   @Override
   public void actionPerformed(AnActionEvent e) {
-    Preview preview = ReadAction.computeBlocking(() -> previewAt(e));
+    Preview preview = ReadAction.compute(() -> previewAt(e));
     if (preview == null) return;
     PsiElement target = HaxeGeneratedPreviewTarget.createElement(preview.previewed(), preview.context(), preview.spot());
     Navigatable descriptor = EditSourceUtil.getDescriptor(target);

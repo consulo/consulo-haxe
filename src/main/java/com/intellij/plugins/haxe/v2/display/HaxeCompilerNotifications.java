@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.v2.display;
 import consulo.project.ui.notification.Notification;
 import consulo.project.ui.notification.NotificationAction;
 import consulo.project.ui.notification.NotificationGroup;
-import consulo.ui.NotificationType;
+import consulo.project.ui.notification.NotificationType;
 import consulo.ide.setting.ShowSettingsUtil;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;

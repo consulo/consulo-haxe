@@ -208,7 +208,7 @@ public final class HaxeCompilerTypeCatalogService {
 
   /** Every module's display context, one per context key. */
   private Map<String, HaxeCompilerDisplayService.DisplayContext> moduleContexts() {
-    return ReadAction.computeBlocking(() -> {
+    return ReadAction.compute(() -> {
       Map<String, HaxeCompilerDisplayService.DisplayContext> contexts = new LinkedHashMap<>();
       HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
       for (Module module : ModuleManager.getInstance(project).getModules()) {

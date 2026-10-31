@@ -2,7 +2,6 @@
 package com.intellij.plugins.haxe.ide;
 
 import consulo.language.editor.gutter.GutterIconNavigationHandler;
-import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.project.Project;
 import consulo.application.util.RecursionGuard;
 import consulo.application.util.RecursionManager;
@@ -19,8 +18,12 @@ import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
-import java.awt.event.MouseEvent;
 import java.util.*;
+import consulo.application.Application;
+import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
+import consulo.localize.LocalizeValue;
+import java.util.List;
+import consulo.ui.event.ComponentEvent;
 
 @CustomLog
 abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandler<PsiElement> {
@@ -41,7 +44,7 @@ abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandle
     }
 
     @Override
-    public void navigate(MouseEvent event, PsiElement element) {
+    public void navigate(ComponentEvent<?> event, PsiElement element) {
 
         HaxeClass haxeClass = PsiTreeUtil.getStubOrPsiParentOfType(element, HaxeClass.class);
         if (haxeClass == null) {
@@ -58,9 +61,11 @@ abstract class HaxeLineMarkerTypeNavigator implements GutterIconNavigationHandle
         String popupTitle = getPopupTitle(itemCount);
         String tabTitle = getTabTitle();
 
-        new PsiTargetNavigator<>(psiElements)
-                .tabTitle(tabTitle)
-                .navigate(event, popupTitle, project);
+        Application.get().getInstance(PsiTargetNavigationService.class)
+                .<NavigatablePsiElement>newNavigator(() -> List.of(psiElements))
+                .title(LocalizeValue.of(popupTitle))
+                .findUsagesTitle(LocalizeValue.of(tabTitle))
+                .navigate(event, project);
     }
 
 

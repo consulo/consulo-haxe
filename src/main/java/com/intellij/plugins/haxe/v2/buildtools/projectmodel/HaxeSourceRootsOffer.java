@@ -28,10 +28,10 @@ public final class HaxeSourceRootsOffer {
   }
 
   public static void offerFor(Project project, String containerId, VirtualFile file) {
-    HaxeBuildFileType type = ReadAction.computeBlocking(() -> HaxeBuildFileScanner.detectType(project, file));
+    HaxeBuildFileType type = ReadAction.compute(() -> HaxeBuildFileScanner.detectType(project, file));
     if (type == null) return;
     HaxeBuildFile buildFile = new HaxeBuildFile(file, type);
-    List<String> uncovered = ReadAction.computeBlocking(
+    List<String> uncovered = ReadAction.compute(
       () -> HaxeSourceRootsInitializer.INSTANCE.uncoveredSourceDirs(project, containerId, buildFile));
     if (uncovered.isEmpty()) return;
 

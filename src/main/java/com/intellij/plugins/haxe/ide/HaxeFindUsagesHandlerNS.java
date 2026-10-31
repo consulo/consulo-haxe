@@ -184,7 +184,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
 
   @Override
   public PsiElement[] getSecondaryElements() {
-    PsiElement[] secondaryElements = ReadAction.computeBlocking(() -> {
+    PsiElement[] secondaryElements = ReadAction.compute(() -> {
       if (getPsiElement() instanceof HaxeMethodDeclaration) {
         return HaxeFindUsagesHandlerNS.tryGetProperty((HaxeMethodDeclaration)getPsiElement());
       } else if (getPsiElement() instanceof HaxeFieldDeclaration &&

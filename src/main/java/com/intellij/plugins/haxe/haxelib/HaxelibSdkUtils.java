@@ -22,7 +22,6 @@ import consulo.application.ApplicationManager;
 import consulo.module.Module;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import com.intellij.openapi.projectRoots.impl.ProjectJdkImpl;
 import consulo.module.content.ModuleRootManager;
 import consulo.module.content.ProjectRootManager;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -33,6 +32,11 @@ import lombok.CustomLog;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import consulo.language.util.ModuleUtilCore;
+import consulo.haxe.module.extension.HaxeModuleExtension;
+import consulo.content.bundle.SdkTable;
+import com.intellij.plugins.haxe.config.sdk.HaxeSdkUtil;
+import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 
 /**
  * Static interface for SDK utility functions.
@@ -49,13 +53,13 @@ public class HaxelibSdkUtils {
   private static void tryToSetDefaultSdk() {
     if (defaultSDK == null) {
       HaxeSdkType sdkType = HaxeSdkType.getInstance();
-      String path = sdkType.suggestHomePath();
+      String path = HaxeSdkUtil.suggestHomePath();
       if (path != null) {
-        defaultSDK = new ProjectJdkImpl(sdkType.suggestSdkName(null, path), sdkType, path, sdkType.getVersionString(path));
+        defaultSDK = SdkTable.getInstance().createSdk(Path.of(path), sdkType.suggestSdkName(null, path), sdkType);
       } else {
-        defaultSDK = new ProjectJdkImpl("Haxe SDK not found", sdkType);
+        defaultSDK = SdkTable.getInstance().createSdk("Haxe SDK not found", sdkType);
       }
-      ApplicationManager.getApplication().invokeLaterOnWriteThread(() -> {
+      ApplicationManager.getApplication().invokeLater(() -> {
         sdkType.setupSdkPaths(defaultSDK);
       });
     }
@@ -75,8 +79,8 @@ public class HaxelibSdkUtils {
    * to any existing SDK instance.
    */
   public static Sdk lookupSdk(Module module) {
-    ModuleRootManager mgr = ModuleRootManager.getInstance(module);
-    Sdk sdk = null != mgr ? mgr.getSdk() : null;
+    // Consulo: the module SDK belongs to the Haxe module extension
+    Sdk sdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
     if (null == sdk) {
       sdk = getDefaultSDK(HaxeBundle.message("haxe.haxelib.invalid.sdk.for.module", module.getName()));
     }
@@ -91,8 +95,12 @@ public class HaxelibSdkUtils {
    * to any existing SDK instance.
    */
   public static Sdk lookupSdk(Project project) {
-    ProjectRootManager mgr = ProjectRootManager.getInstance(project);
-    Sdk sdk = null != mgr ? mgr.getProjectSdk() : null;
+    // Consulo: there is no project SDK - use the SDK of the first Haxe module
+    Sdk sdk = null;
+    for (Module module : HaxeModuleType.getHaxeModules(project)) {
+      sdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
+      if (sdk != null) break;
+    }
     if (null == sdk) {
       sdk = getDefaultSDK(HaxeBundle.message("haxe.haxelib.invalid.sdk.for.project", project.getName()));
     }

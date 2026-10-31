@@ -32,6 +32,7 @@ import jakarta.inject.Singleton;
 import consulo.annotation.component.ServiceImpl;
 import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ComponentScope;
+import consulo.haxe.module.extension.HaxeModuleExtension;
 
 
 @CustomLog
@@ -124,7 +125,8 @@ public class HaxeDefineDetectionManager implements Disposable {
   }
 
   private static Map<String, String> recalculateDefinitionsForModule(Module module) {
-    Sdk sdk = ModuleRootManager.getInstance(module).getModifiableModel().getSdk();
+    // Consulo: the module SDK belongs to the Haxe module extension
+      Sdk sdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
 
     // if we cant detect the SDK  we wont bother to do the rest as there might be SDK dependencies and dont want to do a bunch of null checks.
     if (sdk == null) return Map.of();

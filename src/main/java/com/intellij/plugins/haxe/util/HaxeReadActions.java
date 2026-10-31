@@ -26,7 +26,7 @@ public final class HaxeReadActions {
       return computation.get();
     }
     if (application.isDispatchThread()) {
-      return ReadAction.computeBlocking(computation::get);
+      return ReadAction.compute(computation::get);
     }
     return ReadAction.nonBlocking(computation::get).executeSynchronously();
   }

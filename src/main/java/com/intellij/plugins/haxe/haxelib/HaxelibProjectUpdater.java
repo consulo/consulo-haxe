@@ -19,7 +19,7 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import consulo.xml.language.XmlFileType;
-import consulo.ui.NotificationType;
+import consulo.project.ui.notification.NotificationType;
 import consulo.disposer.Disposable;
 import consulo.application.Application;
 import consulo.application.ApplicationManager;
@@ -62,16 +62,15 @@ import consulo.language.psi.PsiManager;
 import consulo.xml.language.psi.XmlFile;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
-import org.jetbrains.io.LocalFileFinder;
 
 import java.io.File;
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import consulo.disposer.Disposer;
-import consulo.execution.internal.LocalFileFinder;
 import consulo.content.base.SourcesOrderRootType;
 import consulo.content.base.BinariesOrderRootType;
 import consulo.haxe.HaxeNotificationGroups;
+import consulo.haxe.module.extension.HaxeModuleExtension;
 
 
 /**
@@ -232,7 +231,8 @@ public class HaxelibProjectUpdater {
 
     toAdd = new HaxeLibraryList(module);
     toRemove = new HaxeLibraryList(module);
-    Sdk moduleSdk = ModuleRootManager.getInstance(module).getSdk();
+    // Consulo: the module SDK belongs to the Haxe module extension
+    Sdk moduleSdk = ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
     if (null == moduleSdk) {
       if (log.isDebugEnabled()) log.debug("No SDK for module " + module.getName() + ".  Not syncing haxelibs.");
       HaxeNotificationGroups.get("haxe.haxelib.warning")
@@ -466,9 +466,8 @@ public class HaxelibProjectUpdater {
       timeLog.stamp("Begin: Updating module libraries for " + module.getName());
 
       // Figure out the list of project libraries that we should reference, if we can.
-      HaxeLibraryList projectLibraries = ModuleRootManager.getInstance(module).isSdkInherited()
-                                       ? getProjectLibraryList(tracker)
-                                       : new HaxeLibraryList(module);
+      // Consulo: a module never inherits a project SDK - each module extension owns its SDK
+      HaxeLibraryList projectLibraries = new HaxeLibraryList(module);
 
       final LibraryTable projectTable = LibraryTablesRegistrar.getInstance().getLibraryTable(tracker.getProject());
 
@@ -499,8 +498,7 @@ public class HaxelibProjectUpdater {
       finally {
         if (null != moduleRootModel || null != libraryTableModel)
           timeLog.stamp("Failure to update module libraries");
-        if (null != libraryTableModel)
-          libraryTableModel.dispose();
+        // Consulo: LibraryTable.ModifiableModel has no dispose - an uncommitted model is dropped with the root model
         if (null != moduleRootModel)
           moduleRootModel.dispose();
       }
@@ -1214,7 +1212,8 @@ public class HaxelibProjectUpdater {
   /**
    * Tracks the state of a project for updating class paths.
    */
-  public final class ProjectTracker implements ProjectRootManager.ProjectJdkListener, Disposable {
+  // Consulo: no project SDK, so no ProjectJdkListener
+  public final class ProjectTracker implements Disposable {
     final Project myProject;
     boolean myIsDirty;
     boolean myIsUpdating;
@@ -1387,7 +1386,6 @@ public class HaxelibProjectUpdater {
       myLibraryCacheManager.removeInstance(module);
     }
 
-      @Override
       public void projectJdkChanged() {
         this.setDirty(true);
           myQueue.add(this);
@@ -1429,7 +1427,6 @@ public class HaxelibProjectUpdater {
           tracker = new ProjectTracker(project);
           myMap.put(project.getName(), tracker);
         }
-          ProjectRootManager.getInstanceEx(project).addProjectJdkListener(tracker);
         tracker.addReference();
       }
       return tracker;
@@ -1441,7 +1438,6 @@ public class HaxelibProjectUpdater {
           ProjectTracker tracker = myMap.get(project.getName());
           if (null != tracker) {
             int refs = tracker.removeReference();
-              ProjectRootManager.getInstanceEx(project).removeProjectJdkListener(tracker);
             if (refs == 0) {
               return  null != myMap.remove(project.getName());
             }
