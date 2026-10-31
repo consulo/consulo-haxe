@@ -4,13 +4,11 @@ package com.intellij.plugins.haxe.haxelib;
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
 import consulo.execution.ui.console.TextConsoleBuilderFactory;
-import consulo.ide.impl.idea.execution.process.KillableColoredProcessHandler;
 import consulo.process.event.ProcessEvent;
 import consulo.process.event.ProcessListener;
 import consulo.execution.ui.console.ConsoleView;
 import consulo.execution.ui.console.ConsoleViewContentType;
 import consulo.project.ui.notification.Notification;
-import com.intellij.notification.NotificationGroupManager;
 import consulo.ui.NotificationType;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
@@ -34,6 +32,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 import static com.intellij.plugins.haxe.haxelib.HaxelibCommandUtils.getHaxelibPath;
+import consulo.haxe.HaxeNotificationGroups;
+import consulo.process.ProcessHandler;
+import consulo.process.ProcessHandlerBuilder;
 
 public class HaxelibNotifier {
 
@@ -42,8 +43,7 @@ public class HaxelibNotifier {
 
     // do not create notification for empty string
     if (libName.isBlank()) return;
-    Notification notification = NotificationGroupManager.getInstance()
-      .getNotificationGroup("haxe.haxelib.warning")
+    Notification notification = HaxeNotificationGroups.get("haxe.haxelib.warning")
       .createNotification(libName, NotificationType.WARNING);
 
     String message = version == null ?
@@ -58,8 +58,7 @@ public class HaxelibNotifier {
 
     // do not create notification for empty string
     if (libName.isBlank()) return;
-    Notification notification = NotificationGroupManager.getInstance()
-      .getNotificationGroup("haxe.haxelib.warning")
+    Notification notification = HaxeNotificationGroups.get("haxe.haxelib.warning")
       .createNotification(libName, NotificationType.WARNING);
 
     String message = version == null ?
@@ -79,8 +78,7 @@ public class HaxelibNotifier {
     List<HaxelibUtil.MissingLibInfo> installable = list.stream().filter(HaxelibUtil.MissingLibInfo::installable).toList();
 
     // do not create notification for empty string
-    Notification notification = NotificationGroupManager.getInstance()
-      .getNotificationGroup("haxe.haxelib.warning")
+    Notification notification = HaxeNotificationGroups.get("haxe.haxelib.warning")
       .createNotification("", NotificationType.WARNING);
 
     String message = HaxeBundle.message("haxe.haxelib.libraries.missing.with.version", libNames);
@@ -153,8 +151,7 @@ public class HaxelibNotifier {
 
       try {
         GeneralCommandLine commandLine = getCommandForLibInstall(module, libName, libVersion);
-        KillableColoredProcessHandler handler =
-          new KillableColoredProcessHandler(commandLine.createProcess(), commandLine.getCommandLineString());
+        ProcessHandler handler = ProcessHandlerBuilder.create(commandLine).killable().colored().build();
         handler.addProcessListener(new ProcessListener() {
           @Override
           public void processTerminated(ProcessEvent event) {
@@ -249,8 +246,7 @@ public class HaxelibNotifier {
                        HaxeBundle.message("haxe.haxelib.library.missing.install.failed.with.version", libName, libVersion);
 
 
-      NotificationGroupManager.getInstance()
-        .getNotificationGroup("haxe.haxelib.warning")
+      HaxeNotificationGroups.get("haxe.haxelib.warning")
         .createNotification(libName, NotificationType.ERROR)
         .setTitle(HaxeBundle.message("haxe.haxelib.library.dependencies"))
         .setContent(message)

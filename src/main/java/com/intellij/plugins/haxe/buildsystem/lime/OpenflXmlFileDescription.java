@@ -24,7 +24,7 @@ public class OpenflXmlFileDescription extends DomFileDescription<OpenflProjectXm
     }
 
     @Override
-    public boolean isMyFile(XmlFile file, @Nullable Module module) {
+    public boolean isMyFile(XmlFile file) {
         return LimeOpenFlUtil.isOpenFlFile(file);
     }
 }

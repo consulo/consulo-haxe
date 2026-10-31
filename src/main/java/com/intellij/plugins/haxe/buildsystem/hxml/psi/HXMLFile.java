@@ -41,8 +41,4 @@ public class HXMLFile extends PsiFileBase {
     return "HXML File";
   }
 
-  @Override
-  public Image getIcon(int flags) {
-    return super.getIcon(flags);
-  }
 }

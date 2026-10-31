@@ -36,6 +36,7 @@ import consulo.language.ast.TokenSet;
 import com.intellij.plugins.haxe.hxml.psi.impl.HXMLTypesFactory;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.language.version.LanguageVersion;
 
 
 /**
@@ -55,23 +56,27 @@ public class HXMLParserDefinition implements ParserDefinition {
   public static final IFileElementType FILE = new IFileElementType(Language.<HXMLLanguage>findInstance(HXMLLanguage.class));
 
   @Override
-  public Lexer createLexer(Project project) {
+  public Lexer createLexer(LanguageVersion languageVersion) {
     return new HXMLLexerAdapter();
   }
 
-  public TokenSet getWhitespaceTokens() {
+  @Override
+  public TokenSet getWhitespaceTokens(LanguageVersion languageVersion) {
     return WHITE_SPACES;
   }
 
-  public TokenSet getCommentTokens() {
+  @Override
+  public TokenSet getCommentTokens(LanguageVersion languageVersion) {
     return COMMENTS;
   }
 
-  public TokenSet getStringLiteralElements() {
+  @Override
+  public TokenSet getStringLiteralElements(LanguageVersion languageVersion) {
     return TokenSet.EMPTY;
   }
 
-  public PsiParser createParser(final Project project) {
+  @Override
+  public PsiParser createParser(LanguageVersion languageVersion) {
     return new HXMLParser();
   }
 

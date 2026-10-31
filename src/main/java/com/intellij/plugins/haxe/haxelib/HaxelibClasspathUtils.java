@@ -47,7 +47,6 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.util.io.URLUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
-import org.jetbrains.io.LocalFileFinder;
 
 import java.io.File;
 import java.util.*;
@@ -86,8 +85,8 @@ public class HaxelibClasspathUtils {
       // libs that aren't haxelibs.
       //
       if (!HaxelibNameUtil.isManagedLibrary(library.getName())) {
-        OrderRootType interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
-        for (OrderRootType rootType : interestingRootTypes) {
+        String interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
+        for (String rootType : interestingRootTypes) {
           for (String url : library.getUrls(rootType)) {
             if (!classpath.containsUrl(url)) {  // The if just keeps us from churning.
               classpath.add(new HaxeClasspathEntry(library.getName(), url));
@@ -144,9 +143,9 @@ public class HaxelibClasspathUtils {
   private static HaxeClasspath loadClasspathFrom(LibraryTable libraryTable) {
     HaxeClasspath classpath = new HaxeClasspath();
     Library[] libraries = libraryTable.getLibraries();
-    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
+    String interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
     for (Library library : libraries) {
-      for (OrderRootType rootType : interestingRootTypes) {
+      for (String rootType : interestingRootTypes) {
         for (String url : library.getUrls(rootType)) {
           if (!classpath.containsUrl(url)) {
             classpath.add(new HaxeClasspathEntry(library.getName(), url));
@@ -181,8 +180,8 @@ public class HaxelibClasspathUtils {
   public static HaxeClasspath getSdkClasspath(Sdk sdk) {
     HaxeClasspath classpath = new HaxeClasspath();
     RootProvider rootProvider = sdk.getRootProvider();
-    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
-    for (OrderRootType rootType : interestingRootTypes) {
+    String interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
+    for (String rootType : interestingRootTypes) {
       for (VirtualFile file : rootProvider.getFiles(rootType)) {
         if (!classpath.containsUrl(file.getUrl())) {
           classpath.add(new HaxelibItem(file.getName(), file.getUrl()));

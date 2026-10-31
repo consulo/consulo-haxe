@@ -31,9 +31,7 @@ public final class HaxeLaunchSearchScope extends DelegatingGlobalSearchScope {
    */
   public static List<VirtualFile> preferredDirectoriesOf(GlobalSearchScope scope) {
     GlobalSearchScope current = scope;
-    while (!(current instanceof HaxeLaunchSearchScope) && current instanceof DelegatingGlobalSearchScope delegating) {
-      current = delegating.getDelegate();
-    }
+    // TODO Consulo: DelegatingGlobalSearchScope does not expose its delegate, so a wrapped launch scope is not unwrapped
     return current instanceof HaxeLaunchSearchScope launch ? launch.preferredDirectories : List.of();
   }
 }

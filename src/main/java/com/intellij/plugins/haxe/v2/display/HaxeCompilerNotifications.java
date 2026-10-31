@@ -3,7 +3,6 @@ package com.intellij.plugins.haxe.v2.display;
 import consulo.project.ui.notification.Notification;
 import consulo.project.ui.notification.NotificationAction;
 import consulo.project.ui.notification.NotificationGroup;
-import com.intellij.notification.NotificationGroupManager;
 import consulo.ui.NotificationType;
 import consulo.ide.setting.ShowSettingsUtil;
 import consulo.project.Project;
@@ -15,6 +14,7 @@ import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
 import consulo.project.ui.notification.NotificationAction;
+import consulo.haxe.HaxeNotificationGroups;
 
 /**
  * Balloons of the compiler services - the one home of the {@code haxe.compiler}
@@ -79,6 +79,6 @@ public final class HaxeCompilerNotifications {
   }
 
   private static NotificationGroup group() {
-    return NotificationGroupManager.getInstance().getNotificationGroup(GROUP_ID);
+    return HaxeNotificationGroups.get(GROUP_ID);
   }
 }

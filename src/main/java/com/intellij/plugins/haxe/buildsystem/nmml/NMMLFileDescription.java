@@ -27,7 +27,7 @@ public class NMMLFileDescription extends DomFileDescription<NmmlProjectXml> {
     }
 
     @Override
-    public boolean isMyFile(XmlFile file, @Nullable Module module) {
+    public boolean isMyFile(XmlFile file) {
         return isNmmlFile(file);
     }
 

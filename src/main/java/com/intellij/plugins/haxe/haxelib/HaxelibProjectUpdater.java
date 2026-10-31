@@ -19,7 +19,6 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import consulo.xml.language.XmlFileType;
-import com.intellij.notification.NotificationGroupManager;
 import consulo.ui.NotificationType;
 import consulo.disposer.Disposable;
 import consulo.application.Application;
@@ -72,6 +71,7 @@ import consulo.disposer.Disposer;
 import consulo.execution.internal.LocalFileFinder;
 import consulo.content.base.SourcesOrderRootType;
 import consulo.content.base.BinariesOrderRootType;
+import consulo.haxe.HaxeNotificationGroups;
 
 
 /**
@@ -235,8 +235,7 @@ public class HaxelibProjectUpdater {
     Sdk moduleSdk = ModuleRootManager.getInstance(module).getSdk();
     if (null == moduleSdk) {
       if (log.isDebugEnabled()) log.debug("No SDK for module " + module.getName() + ".  Not syncing haxelibs.");
-      NotificationGroupManager.getInstance()
-        .getNotificationGroup("haxe.haxelib.warning")
+      HaxeNotificationGroups.get("haxe.haxelib.warning")
         .createNotification(HaxeBundle.message("haxe.haxelib.module.missing.sdk.message", module.getName()), NotificationType.WARNING)
         .setTitle(HaxeBundle.message("haxe.haxelib.module.missing.sdk.title"))
         .notify(module.getProject());

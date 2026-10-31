@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.project.ui.notification.NotificationGroup;
-import com.intellij.notification.NotificationGroupManager;
 import consulo.ui.NotificationType;
 import consulo.ui.ex.action.AnAction;
 import consulo.project.Project;
+import consulo.haxe.HaxeNotificationGroups;
 
 /**
  * Balloon notifications for haxe tool commands - the one home of the
@@ -36,6 +36,6 @@ public final class HaxeCommandNotifications {
   }
 
   private static NotificationGroup group() {
-    return NotificationGroupManager.getInstance().getNotificationGroup(GROUP_ID);
+    return HaxeNotificationGroups.get(GROUP_ID);
   }
 }

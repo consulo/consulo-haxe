@@ -17,6 +17,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.stream.Collectors;
 import consulo.disposer.Disposer;
+import consulo.language.util.ModuleUtilCore;
+import consulo.haxe.module.extension.HaxeModuleExtension;
 
 /**
  * Per-module cache over haxelib's answers: the installed index (scoped to the
@@ -179,8 +181,8 @@ public class HaxelibCacheManager implements Disposable {
     // (where computeBlocking would contend with the UI), but reload() is
     // also reachable from EDT actions (where the non-blocking form asserts)
     Sdk moduleSdk = HaxeReadActions.compute(() -> {
-      ModuleRootManager rootManager = ModuleRootManager.getInstance(module);
-      return rootManager == null ? null : rootManager.getSdk();
+      // Consulo: the module SDK belongs to the Haxe module extension
+      return ModuleUtilCore.getSdk(module, HaxeModuleExtension.class);
     });
     Sdk sdk = moduleSdk != null ? moduleSdk : defaultSdk();
     if (!HaxelibSdkUtils.isValidHaxeSdk(sdk)) {

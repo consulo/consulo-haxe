@@ -17,7 +17,6 @@ package com.intellij.plugins.haxe.editor.actions.wordSelection;
 
 import consulo.language.editor.action.ExtendWordSelectionHandlerBase;
 import consulo.language.Commenter;
-import com.intellij.lang.LanguageCommenters;
 import consulo.codeEditor.Editor;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeLanguage;
@@ -83,7 +82,7 @@ public class HaxeCommentSelectioner extends ExtendWordSelectionHandlerBase {
   }
 
   private boolean isCommentToken(PsiElement e, CharSequence token) {
-    final Commenter commenter = LanguageCommenters.INSTANCE.forLanguage(HaxeLanguage.INSTANCE);
+    final Commenter commenter = Commenter.forLanguage(HaxeLanguage.INSTANCE);
     assert(commenter instanceof HaxeCommenter);
     final IElementType tokenType = e.getNode().getElementType();
 

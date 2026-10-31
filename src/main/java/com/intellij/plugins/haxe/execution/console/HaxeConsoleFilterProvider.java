@@ -9,6 +9,7 @@ import consulo.language.psi.scope.GlobalSearchScope;
 import java.util.ArrayList;
 import java.util.List;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.content.scope.SearchScope;
 
 /**
  * The console filters that turn Haxe positions into links. The scope is the
@@ -24,7 +25,7 @@ public class HaxeConsoleFilterProvider implements ConsoleFilterProviderEx {
   }
 
   @Override
-  public Filter [] getDefaultFilters(Project project, GlobalSearchScope scope) {
+  public Filter [] getDefaultFilters(Project project, SearchScope scope) {
     List<Filter> filters = new ArrayList<>();
 
     if (HaxeProjectSettings.getInstance(project).getDetectCodeReferencesInConsole()) {

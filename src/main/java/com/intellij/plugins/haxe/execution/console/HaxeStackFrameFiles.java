@@ -62,7 +62,7 @@ final class HaxeStackFrameFiles {
                                       List<VirtualFile> preferred,
                                       String path) {
     String name = path.substring(path.lastIndexOf('/') + 1);
-    Collection<VirtualFile> candidates = FilenameIndex.getVirtualFilesByName(name, scope);
+    Collection<VirtualFile> candidates = FilenameIndex.getVirtualFilesByName(project, name, scope);
     ProjectFileIndex fileIndex = ProjectFileIndex.getInstance(project);
     Comparator<VirtualFile> preferredThenLongestSuffixThenContent = Comparator
       .comparing((VirtualFile file) -> isUnderAny(file, preferred))

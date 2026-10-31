@@ -36,8 +36,8 @@ public class HxformatJsonSchemaProviderFactory implements JsonSchemaProviderFact
     }
 
     @Override
-    public LocalizeValue getName() {
-      return HaxeCodeStyleBundle.messageValue("hxformat.schema.name");
+    public String getName() {
+      return HaxeCodeStyleBundle.message("hxformat.schema.name");
     }
 
     @Override

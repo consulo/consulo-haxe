@@ -31,8 +31,8 @@ public class HaxelibJsonSchemaProviderFactory implements JsonSchemaProviderFacto
     }
 
     @Override
-    public LocalizeValue getName() {
-      return HaxeBundle.messageValue("haxelib.project.file.name");
+    public String getName() {
+      return HaxeBundle.message("haxelib.project.file.name");
     }
 
     @Override
