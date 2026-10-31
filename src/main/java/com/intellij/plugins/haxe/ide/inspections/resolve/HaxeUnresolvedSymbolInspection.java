@@ -30,7 +30,6 @@ import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMetadataCompileTimeMeta;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapDebugProcess;
 import consulo.execution.debug.XDebugSession;
 import consulo.execution.debug.XDebuggerManager;
 import consulo.language.psi.PsiElement;
@@ -70,8 +69,8 @@ public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
     if (file instanceof HaxeExpressionCodeFragment) {
       XDebugSession session = XDebuggerManager.getInstance(file.getProject()).getCurrentSession();
       if (session != null
-          && session.getDebugProcess() instanceof DapDebugProcess process
-          && process.evaluatesAgainstForeignRuntime()) {
+          // TODO Consulo: debuggers are not ported yet (runner/debugger, DapDebugProcess#evaluatesAgainstForeignRuntime)
+          && false) {
         return null;
       }
     }

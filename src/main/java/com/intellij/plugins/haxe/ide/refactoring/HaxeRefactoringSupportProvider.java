@@ -18,14 +18,10 @@
 package com.intellij.plugins.haxe.ide.refactoring;
 
 import consulo.language.editor.refactoring.RefactoringSupportProvider;
-import com.intellij.plugins.haxe.ide.refactoring.extractInterface.ExtractInterfaceHandler;
 import com.intellij.plugins.haxe.ide.refactoring.extractMethod.HaxeExtractMethodHandler;
-import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.ExtractSuperclassHandler;
 import com.intellij.plugins.haxe.ide.refactoring.introduceParameter.HaxeIntroduceParameterHandler;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceVariableHandler;
 import com.intellij.plugins.haxe.ide.refactoring.introduceField.HaxeIntroduceConstantHandler;
-import com.intellij.plugins.haxe.ide.refactoring.memberPullUp.HaxePullUpHandler;
-import com.intellij.plugins.haxe.ide.refactoring.memberPushDown.HaxePushDownHandler;
 import com.intellij.plugins.haxe.ide.refactoring.rename.HaxeConstructorCallInplaceRenameHandler;
 import com.intellij.plugins.haxe.ide.refactoring.rename.HaxePropertyInplaceRenameHandler;
 import com.intellij.plugins.haxe.ide.refactoring.rename.HaxeRenameProcessor;
@@ -99,13 +95,15 @@ public class HaxeRefactoringSupportProvider extends RefactoringSupportProvider {
   @Nullable
   @Override
   public RefactoringActionHandler getExtractInterfaceHandler() {
-    return new ExtractInterfaceHandler();
+    // TODO Consulo: ExtractInterfaceHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    return super.getExtractInterfaceHandler();
   }
 
   @Nullable
   @Override
   public RefactoringActionHandler getExtractSuperClassHandler() {
-    return new ExtractSuperclassHandler();
+    // TODO Consulo: ExtractSuperclassHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    return super.getExtractSuperClassHandler();
   }
 
   @Nullable
@@ -129,12 +127,14 @@ public class HaxeRefactoringSupportProvider extends RefactoringSupportProvider {
   @Nullable
   @Override
   public RefactoringActionHandler getPullUpHandler() {
-    return new HaxePullUpHandler();
+    // TODO Consulo: HaxePullUpHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    return super.getPullUpHandler();
   }
 
   @Nullable
   @Override
   public RefactoringActionHandler getPushDownHandler() {
-    return new HaxePushDownHandler();
+    // TODO Consulo: HaxePushDownHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    return super.getPushDownHandler();
   }
 }

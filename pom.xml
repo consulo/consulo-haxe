@@ -77,7 +77,11 @@
                     <excludes>
                         <!-- TODO not ported yet: no Consulo API (IntelliJ Ultimate profiler / diagrams); debuggers move to consulo-dap -->
                         <exclude>com/intellij/plugins/haxe/profiler/**</exclude>
-                        <exclude>com/intellij/plugins/haxe/runner/debugger/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/runner/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/v2/runconfig/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/v2/testing/run/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/v2/toolwindow/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/v2/tools/**</exclude>
                         <exclude>com/intellij/plugins/haxe/v2/diagram/**</exclude>
                         <!-- TODO built on IntelliJ Java refactoring/hierarchy framework, needs Haxe re-implementation -->
                         <exclude>com/intellij/plugins/haxe/ide/refactoring/extractSuperclass/**</exclude>

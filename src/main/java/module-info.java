@@ -125,7 +125,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.ide.formatter.wrapping;
   exports com.intellij.plugins.haxe.ide.generation;
   exports com.intellij.plugins.haxe.ide.hierarchy;
-  exports com.intellij.plugins.haxe.ide.hierarchy.call;
   exports com.intellij.plugins.haxe.ide.hierarchy.method;
   exports com.intellij.plugins.haxe.ide.hierarchy.type;
   exports com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
@@ -155,14 +154,10 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.ide.quickfix;
   exports com.intellij.plugins.haxe.ide.quickfix.typedialog;
   exports com.intellij.plugins.haxe.ide.refactoring;
-  exports com.intellij.plugins.haxe.ide.refactoring.extractInterface;
   exports com.intellij.plugins.haxe.ide.refactoring.extractMethod;
-  exports com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
   exports com.intellij.plugins.haxe.ide.refactoring.introduceField;
   exports com.intellij.plugins.haxe.ide.refactoring.introduceParameter;
   exports com.intellij.plugins.haxe.ide.refactoring.introduceVariable;
-  exports com.intellij.plugins.haxe.ide.refactoring.memberPullUp;
-  exports com.intellij.plugins.haxe.ide.refactoring.memberPushDown;
   exports com.intellij.plugins.haxe.ide.refactoring.move;
   exports com.intellij.plugins.haxe.ide.refactoring.rename;
   exports com.intellij.plugins.haxe.ide.references;
@@ -217,9 +212,6 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.model.type.resolver;
   exports com.intellij.plugins.haxe.module;
   exports com.intellij.plugins.haxe.module.impl;
-  exports com.intellij.plugins.haxe.runner;
-  exports com.intellij.plugins.haxe.runner.neko;
-  exports com.intellij.plugins.haxe.runner.nodejs;
   exports com.intellij.plugins.haxe.spellchecker;
   exports com.intellij.plugins.haxe.spellchecker.grazie;
   exports com.intellij.plugins.haxe.util;
@@ -239,14 +231,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.v2.compiler.settings.ui;
   exports com.intellij.plugins.haxe.v2.display;
   exports com.intellij.plugins.haxe.v2.editor;
-  exports com.intellij.plugins.haxe.v2.runconfig;
   exports com.intellij.plugins.haxe.v2.testing;
-  exports com.intellij.plugins.haxe.v2.testing.run;
-  exports com.intellij.plugins.haxe.v2.tools;
-  exports com.intellij.plugins.haxe.v2.toolwindow;
-  exports com.intellij.plugins.haxe.v2.toolwindow.actions;
-  exports com.intellij.plugins.haxe.v2.toolwindow.tree;
-  exports com.intellij.plugins.haxe.v2.toolwindow.ui;
   exports com.intellij.plugins.haxe.v2.wizard;
   exports consulo.haxe;
   exports consulo.haxe.icon;

@@ -21,7 +21,6 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
-import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfigurations;
 import consulo.application.util.concurrent.AppExecutorUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -144,7 +143,8 @@ public final class HaxeBuildToolsConfigurable implements SearchableConfigurable 
       // artifact-target test configurations persist their compile arguments in
       // the before-run step - resync, or the toggle only applies after a
       // configuration edit
-      HaxeTestRunConfigurations.resyncCompileSteps(project);
+      // TODO Consulo: test run configurations are not ported yet
+      // HaxeTestRunConfigurations.resyncCompileSteps(project);
     }
 
     if (serverConfigChanged) {
