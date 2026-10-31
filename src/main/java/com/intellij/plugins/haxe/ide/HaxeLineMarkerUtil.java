@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import consulo.ui.image.Image;
 import consulo.localize.LocalizeValue;
+import consulo.language.editor.Pass;
 
 
 public class HaxeLineMarkerUtil {
@@ -79,11 +80,10 @@ public class HaxeLineMarkerUtil {
                     element,
                     element.getTextRange(),
                     icon,
+                    Pass.LINE_MARKERS,
                     psiElement -> overrideTooltipProvider(psiElement, methodName, overrides),
                     haxeLineMarkerMemberNavigator,
-                    GutterIconRenderer.Alignment.LEFT,
-                    accessibleNameProvider
-            );
+                    GutterIconRenderer.Alignment.LEFT);
         }
         return null;
     }
@@ -141,13 +141,12 @@ public class HaxeLineMarkerUtil {
                     element,
                     element.getTextRange(),
                     isInterface ? AllIcons.Gutter.ImplementedMethod : AllIcons.Gutter.OverridenMethod,
+                    Pass.LINE_MARKERS,
                     element1 -> isInterface
                             ? DaemonBundle.message("method.is.implemented.too.many")
                             : DaemonBundle.message("method.is.overridden.too.many"),
                     haxeLineMarkerMemberNavigator,
-                    GutterIconRenderer.Alignment.RIGHT,
-                    accessibleNameProvider
-            );
+                    GutterIconRenderer.Alignment.RIGHT);
         }
 
         return null;
@@ -185,11 +184,10 @@ public class HaxeLineMarkerUtil {
                 componentWithDeclarationList instanceof HaxeInterfaceDeclaration
                         ? AllIcons.Gutter.ImplementedMethod
                         : AllIcons.Gutter.OverridenMethod,
+                    Pass.LINE_MARKERS,
                 item -> DaemonBundle.message("method.is.implemented.too.many"),
                 lineMarkerTypeNavigator,
-                GutterIconRenderer.Alignment.RIGHT,
-                accessibleNameProvider
-        );
+                GutterIconRenderer.Alignment.RIGHT);
     }
 
     @Nullable
@@ -221,11 +219,10 @@ public class HaxeLineMarkerUtil {
         };
 
         return new LineMarkerInfo<>(element, element.getTextRange(), icon,
+                    Pass.LINE_MARKERS,
                 item -> tooltipProviderText,
                 lineMarkerTypeNavigator,
-                GutterIconRenderer.Alignment.RIGHT,
-                () -> accessibleNameProviderText
-        );
+                GutterIconRenderer.Alignment.RIGHT);
     }
 
 

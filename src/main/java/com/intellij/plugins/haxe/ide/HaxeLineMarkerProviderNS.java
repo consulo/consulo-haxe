@@ -37,6 +37,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import consulo.language.editor.Pass;
 
 /**
  * Worker/implementation class for {@link HaxeLineMarkerProvider}.
@@ -52,7 +53,7 @@ public abstract class HaxeLineMarkerProviderNS implements LineMarkerProvider {
     return null;
   }
 
-  protected void collectSlowLineMarkersWorker(List<? extends PsiElement> elements, Collection<? super LineMarkerInfo<?>> result) {
+  protected void collectSlowLineMarkersWorker(List<PsiElement> elements, Collection<LineMarkerInfo> result) {
     for (PsiElement element : elements) {
       if (element instanceof HaxeClass haxeClass) {
         if (haxeClass.isObjectLiteralType()) continue;// ignore object literals as they do not inherit)
@@ -75,11 +76,10 @@ public abstract class HaxeLineMarkerProviderNS implements LineMarkerProvider {
                             psiElement,
                             psiElement.getTextRange(),
                             AllIcons.Gutter.RecursiveMethod,
+                    Pass.LINE_MARKERS,
                             null,
                             null,
-                            GutterIconRenderer.Alignment.LEFT,
-                            () -> "Recursive call"
-                    );
+                            GutterIconRenderer.Alignment.LEFT);
                     result.add(lineMarkerInfo);
                 }
             }

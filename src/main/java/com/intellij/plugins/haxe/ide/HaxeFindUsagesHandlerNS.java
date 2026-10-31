@@ -36,11 +36,11 @@ import consulo.content.scope.SearchScope;
 import consulo.language.psi.search.ReferencesSearch;
 import consulo.usage.UsageInfo;
 import consulo.util.collection.ArrayUtil;
-import consulo.application.util.function.Processor;
 import consulo.util.collection.SmartList;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * Worker (super)class for HaxeFindUsagesHandler. (@see {@link FindUsagesHandler})
@@ -62,7 +62,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
   }
 
   protected boolean processElementUsagesWorker(PsiElement element,
-                                               Processor<UsageInfo> processor,
+                                               Predicate<UsageInfo> processor,
                                                FindUsagesOptions options) {
     final SearchScope scope = options.searchScope;
 
@@ -110,7 +110,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     return true;
   }
 
-  private static ReadActionProcessor<PsiReference> getSimpleSearchProcessor(Processor<? super UsageInfo> processor) {
+  private static ReadActionProcessor<PsiReference> getSimpleSearchProcessor(Predicate<UsageInfo> processor) {
     return new ReadActionProcessor<PsiReference>() {
       @Override
       public boolean processInReadAction(final PsiReference ref) {
@@ -121,7 +121,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     };
   }
 
-  private static ReadActionProcessor<PsiReference> getConstructorSearchProcessor(Processor<? super UsageInfo> processor) {
+  private static ReadActionProcessor<PsiReference> getConstructorSearchProcessor(Predicate<UsageInfo> processor) {
     return new ReadActionProcessor<PsiReference>() {
       @Override
       public boolean processInReadAction(PsiReference reference) {
@@ -129,7 +129,7 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
         final PsiElement parent = refElement.getParent();
         if (parent instanceof HaxeType && parent.getParent() instanceof HaxeNewExpression) {
           TextRange rangeInElement = reference.getRangeInElement();
-          processor.process(new UsageInfo(refElement, rangeInElement.getStartOffset(), rangeInElement.getEndOffset(), false));
+          processor.test(new UsageInfo(refElement, rangeInElement.getStartOffset(), rangeInElement.getEndOffset(), false));
         }
         return true;
       }

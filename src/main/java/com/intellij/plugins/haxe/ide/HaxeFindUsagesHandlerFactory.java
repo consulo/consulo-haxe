@@ -18,7 +18,6 @@ package com.intellij.plugins.haxe.ide;
 import consulo.find.FindUsagesHandler;
 import consulo.find.FindUsagesHandlerFactory;
 import consulo.language.findUsage.FindUsagesProvider;
-import com.intellij.lang.findUsages.LanguageFindUsages;
 import consulo.component.ProcessCanceledException;
 import consulo.project.Project;
 import consulo.ui.ex.awt.Messages;
@@ -35,7 +34,7 @@ public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {
 
   static FindUsagesProvider getHaxeProvider() {
     if (null == haxeProvider) {
-      haxeProvider = LanguageFindUsages.INSTANCE.forLanguage(HaxeLanguage.INSTANCE); // Find and use the provider specified in plugin.xml.
+      haxeProvider = FindUsagesProvider.forLanguage(HaxeLanguage.INSTANCE); // Find and use the provider specified in plugin.xml.
     }
     return haxeProvider;
   }

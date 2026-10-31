@@ -29,7 +29,7 @@ import consulo.usage.rule.PsiElementUsage;
 import consulo.annotation.component.ExtensionImpl;
 
 @ExtensionImpl
-public class HaxeImportFilteringRule extends ImportFilteringRule {
+public class HaxeImportFilteringRule implements ImportFilteringRule {
   @Override
   public boolean isVisible(Usage usage) {
     if (usage instanceof PsiElementUsage) {

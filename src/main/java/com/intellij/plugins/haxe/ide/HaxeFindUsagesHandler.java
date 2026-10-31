@@ -20,8 +20,8 @@ import consulo.find.FindUsagesOptions;
 import consulo.application.ReadAction;
 import consulo.language.psi.PsiElement;
 import consulo.usage.UsageInfo;
-import consulo.application.util.function.Processor;
 import org.jspecify.annotations.Nullable;
+import java.util.function.Predicate;
 
 /**
  * Haxe's FindUsagesHandler.  @see{@link HaxeFindUsagesHandlerNS} for implementation.
@@ -38,11 +38,11 @@ public class HaxeFindUsagesHandler extends HaxeFindUsagesHandlerNS {
 
   @Override
   public boolean processElementUsages(PsiElement element,
-                                      Processor<? super UsageInfo> processor,
+                                      Predicate<UsageInfo> processor,
                                       FindUsagesOptions options) {
     //noinspection unchecked
     return  ReadAction.compute(() -> {
-      return processElementUsagesWorker(element, (Processor<UsageInfo>) processor, options);
+      return processElementUsagesWorker(element, processor, options);
     });
   }
 }

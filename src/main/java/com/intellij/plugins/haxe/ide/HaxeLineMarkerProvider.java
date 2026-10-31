@@ -42,7 +42,7 @@ public class HaxeLineMarkerProvider extends HaxeLineMarkerProviderNS {
 
 
     @Override
-    public void collectSlowLineMarkers(List<? extends PsiElement> elements, Collection<? super LineMarkerInfo<?>> result) {
+    public void collectSlowLineMarkers(List<PsiElement> elements, Collection<LineMarkerInfo> result) {
         if(elements.isEmpty()) return;
 
         DumbService dumbService = DumbService.getInstance(elements.getFirst().getProject());
@@ -54,7 +54,6 @@ public class HaxeLineMarkerProvider extends HaxeLineMarkerProviderNS {
         super.collectSlowLineMarkersWorker(elements, result);
     }
 
-    @Override
     public boolean isDumbAware() {
         return false;
     }

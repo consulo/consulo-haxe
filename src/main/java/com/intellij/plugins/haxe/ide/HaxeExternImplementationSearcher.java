@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Objects;
 import consulo.annotation.component.ExtensionImpl;
+import java.util.function.Predicate;
 
 /**
  * Feeds Go to Implementation for extern classes. An extern is the
@@ -45,7 +46,7 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
 
   @Override
   public void processQuery(DefinitionsScopedSearch.SearchParameters queryParameters,
-                           Processor<? super PsiElement> consumer) {
+                           Predicate<? super PsiElement> consumer) {
     HaxeNamedComponent queried = queriedComponent(queryParameters.getElement());
     if (queried == null) return;
 
@@ -79,7 +80,7 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
   /** Offers each target's {@code _std} override; false when the consumer stopped the search. */
   private static boolean addStdImplementations(HaxeClass externClass,
                                                @Nullable String memberName,
-                                               Processor<? super PsiElement> consumer) {
+                                               Predicate<? super PsiElement> consumer) {
     HaxeSourceRootModel sdkRoot = HaxeProjectModel.fromElement(externClass).getSdkRoot();
     if (sdkRoot.root == null) return true;
     PsiFile externPsiFile = externClass.getContainingFile();
@@ -97,7 +98,7 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
       VirtualFile candidate = overridesDir.findFileByRelativePath(modulePath);
       if (candidate == null) continue;
       PsiElement implementation = implementationIn(psiManager, candidate, externQName, memberName);
-      if (implementation != null && !consumer.process(implementation)) return false;
+      if (implementation != null && !consumer.test(implementation)) return false;
     }
     return true;
   }
@@ -128,7 +129,7 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
 
   private static void addGeneratedPreview(HaxeClass externClass,
                                           @Nullable String memberName,
-                                          Processor<? super PsiElement> consumer) {
+                                          Predicate<? super PsiElement> consumer) {
     Project project = externClass.getProject();
     if (!HaxeCompilerSettings.getInstance(project).usesCompilerNavigation()) return;
     String dotPath = externClass.getQualifiedName();
@@ -142,7 +143,7 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
       HaxeCompilerDisplayService.DisplayContext context = displayService.contextFor(module);
       if (context != null) {
         HaxeGeneratedPreviewSpot spot = HaxeGeneratedPreviewSpot.ofType(dotPath, memberName);
-        consumer.process(HaxeGeneratedPreviewTarget.createElement(externClass, context, spot));
+        consumer.test(HaxeGeneratedPreviewTarget.createElement(externClass, context, spot));
         return;
       }
     }

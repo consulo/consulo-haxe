@@ -60,17 +60,17 @@ abstract class HaxeLineMarkerMemberNavigator implements GutterIconNavigationHand
 
         NavigatablePsiElement[] psiElements = mapToNavigablePsiArray(relatedComponents);
         String popupTitle = getPopupTitle(itemCount);
-        String tabTitle = getTabTitle();
+        LocalizeValue tabTitle = getTabTitle();
 
         Application.get().getInstance(PsiTargetNavigationService.class)
                 .<NavigatablePsiElement>newNavigator(() -> List.of(psiElements))
                 .title(LocalizeValue.of(popupTitle))
-                .findUsagesTitle(LocalizeValue.of(tabTitle))
+                .findUsagesTitle(tabTitle)
                 .navigate(event, project);
     }
 
 
-    protected abstract String getTabTitle();
+    protected abstract LocalizeValue getTabTitle();
 
     protected abstract String getPopupTitle(int itemCount);
 

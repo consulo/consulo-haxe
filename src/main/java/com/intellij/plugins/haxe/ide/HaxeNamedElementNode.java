@@ -28,13 +28,14 @@ import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 import consulo.language.editor.generation.MemberChooserObject;
 import consulo.language.editor.generation.PsiElementMemberChooserObject;
+import consulo.language.icon.IconDescriptorUpdaters;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeNamedElementNode extends PsiElementMemberChooserObject implements ClassMember {
   public HaxeNamedElementNode(final HaxeNamedComponent haxeNamedComponent) {
-    super(haxeNamedComponent, buildPresentationText(haxeNamedComponent), haxeNamedComponent.getIcon(Iconable.ICON_FLAG_VISIBILITY));
+    super(haxeNamedComponent, buildPresentationText(haxeNamedComponent), IconDescriptorUpdaters.getIcon(haxeNamedComponent, Iconable.ICON_FLAG_VISIBILITY));
   }
 
   @Nullable

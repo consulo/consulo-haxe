@@ -17,7 +17,6 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.ide.IconProvider;
 import consulo.component.util.Iconable;
 import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
@@ -34,13 +33,32 @@ import javax.swing.*;
 import java.util.List;
 import consulo.ui.image.Image;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.language.icon.IconDescriptorUpdater;
+import consulo.language.icon.IconDescriptor;
+import consulo.language.icon.IconDescriptorUpdaters;
+import consulo.annotation.access.RequiredReadAction;
+import com.intellij.plugins.haxe.HaxeComponentType;
 
 /**
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
-public class HaxeIconProvider extends IconProvider {
+/**
+ * Consulo: IconProvider is an {@link IconDescriptorUpdater}; component icons (upstream's PsiElement#getIcon overrides)
+ * come from {@link HaxeComponentType} here as well.
+ */
+public class HaxeIconProvider implements IconDescriptorUpdater {
+  @RequiredReadAction
   @Override
+  public void updateIcon(IconDescriptor iconDescriptor, PsiElement element, int flags) {
+    Image icon = getIcon(element, flags);
+    if (icon != null) {
+      iconDescriptor.setMainIcon(icon);
+    }
+  }
+
+  @Nullable
+  @RequiredReadAction
   public Image getIcon(PsiElement element, @Iconable.IconFlags int flags) {
     if (element instanceof HaxeFile) {
       return getHaxeFileIcon((HaxeFile)element, flags);
@@ -49,7 +67,8 @@ public class HaxeIconProvider extends IconProvider {
     if (element instanceof PsiFile file && HaxeToolConfigs.FORMATTER_CONFIG_NAME.equals(file.getName())) {
       return HaxeIcons.HAXELIB_JSON;
     }
-    return null;
+    HaxeComponentType componentType = HaxeComponentType.typeOf(element);
+    return componentType != null ? componentType.getIcon() : null;
   }
 
   @Nullable
@@ -58,7 +77,7 @@ public class HaxeIconProvider extends IconProvider {
     List<HaxeClass> declarations = HaxeResolveUtil.findComponentDeclarations(file);
     for (HaxeComponent component : declarations) {
       if (fileName.equals(component.getName())) {
-        return component.getIcon(flags);
+        return IconDescriptorUpdaters.getIcon(component, flags);
       }
     }
     if (!declarations.isEmpty()) {
