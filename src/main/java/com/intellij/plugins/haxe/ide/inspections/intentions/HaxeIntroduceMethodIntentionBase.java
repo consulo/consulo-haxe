@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import consulo.language.editor.intention.HighPriorityAction;
-import com.intellij.codeInspection.util.IntentionName;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -49,7 +48,7 @@ abstract class HaxeIntroduceMethodIntentionBase<T extends PsiElement>
   protected abstract List<ResultHolder> knownParameterTypes();
 
   @Override
-  public @IntentionName String getText() {
+  public String getText() {
     return HaxeBundle.message("haxe.intention.create.method", methodName);
   }
 

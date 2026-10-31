@@ -36,8 +36,8 @@ public final class HaxeBuildInputs implements Disposable {
   public HaxeBuildInputs(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);
-    connection.subscribe(HaxeBuildSettingsListener.TOPIC, new BuildFileSettings());
-    connection.subscribe(HaxeBuildEventListener.TOPIC, new BuildFileEvents());
+    connection.subscribe(HaxeBuildSettingsListener.class, new BuildFileSettings());
+    connection.subscribe(HaxeBuildEventListener.class, new BuildFileEvents());
   }
 
   public static HaxeBuildInputs getInstance(Project project) {

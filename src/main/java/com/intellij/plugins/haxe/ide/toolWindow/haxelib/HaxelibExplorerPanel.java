@@ -620,8 +620,8 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** The row's git checkout state, or null without one. Callable from the EDT and pooled threads. */
-  @Nullable
-  HaxelibLocalDocs.GitCheckout gitCheckoutOf(LibraryRow row) {
+  
+  HaxelibLocalDocs.@Nullable GitCheckout gitCheckoutOf(LibraryRow row) {
     if (!row.git()) return null;
     Path repoRoot = repositoryRoot();
     return repoRoot == null ? null : HaxelibLocalDocs.gitCheckout(repoRoot, row.name());
@@ -720,8 +720,8 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
   }
 
   /** The git pseudo-version's branch/commit; null for non-git rows or without a resolvable repository. */
-  @Nullable
-  private static HaxelibLocalDocs.GitCheckout gitCheckoutFor(LibraryRow row, @Nullable Path repoRoot) {
+  
+  private static HaxelibLocalDocs.@Nullable GitCheckout gitCheckoutFor(LibraryRow row, @Nullable Path repoRoot) {
     if (!row.git() || repoRoot == null) return null;
     return HaxelibLocalDocs.gitCheckout(repoRoot, row.name());
   }

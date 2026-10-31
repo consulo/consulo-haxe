@@ -1,8 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
-import com.intellij.codeInspection.util.IntentionFamilyName;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeFileType;
@@ -51,7 +49,7 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
   }
 
   @Override
-  public @IntentionFamilyName String getFamilyName() {
+  public String getFamilyName() {
     return getText();
   }
 
@@ -74,23 +72,6 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
 
 
 
-  @Override
-  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
-
-    PsiElement target = getTargetPsi();
-
-    PsiElement original = copyFileAndReturnClonedPsiElement(target);
-    PsiElement copy = copyFileAndReturnClonedPsiElement(target);
-
-    copy = perform(project, copy, editor, true);
-    // this might not be the best solution but it seems to work.
-    // in order to get the correct line-number we need to compare the entire file and to only get the changes we need identical formatting
-    String originalFormatted = CodeStyleManager.getInstance(project).reformat(original.getContainingFile(), true).getText();
-    String copyReformated = CodeStyleManager.getInstance(project).reformat(copy.getContainingFile(), true).getText();
-
-
-    return new IntentionPreviewInfo.CustomDiff(HaxeFileType.INSTANCE, getPreviewName(), originalFormatted, copyReformated, true);
-  }
 
   protected PsiElement getTargetPsi() {
     return myPsiElementPointer.getElement();

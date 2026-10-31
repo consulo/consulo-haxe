@@ -1,8 +1,9 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.project.Project;
-import consulo.component.messagebus.Topic;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.TopicAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Fired on the project bus when a file's resolve-context choice changes (a
@@ -10,15 +11,16 @@ import org.jspecify.annotations.Nullable;
  * the views showing the choice listen; build-configuration consumers do not
  * hear it, since a context choice changes no build setting.
  */
+// Consulo: topics are the listener classes themselves
+@TopicAPI(ComponentScope.PROJECT)
 public interface HaxeResolveContextListener {
-  Topic<HaxeResolveContextListener> TOPIC = Topic.create("haxe resolve context changed", HaxeResolveContextListener.class);
 
   void resolveContextChanged();
 
   /** Announces a choice; a store built without a project (state tests) announces nothing. */
   static void publish(@Nullable Project project) {
     if (project != null) {
-      project.getMessageBus().syncPublisher(TOPIC).resolveContextChanged();
+      project.getMessageBus().syncPublisher(HaxeResolveContextListener.class).resolveContextChanged();
     }
   }
 }

@@ -7,7 +7,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 import java.util.Set;
-import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * What makes an xml document a Lime/OpenFL project file: a {@code <project>}
@@ -27,7 +26,7 @@ public record LimeProjectShape(boolean projectRoot, boolean extensionRoot, boole
   private static final String OPENFL_LIBRARY = "openfl";
 
   public static boolean hasFileExtension(String fileName) {
-    return FILE_EXTENSIONS.contains(FileUtilRt.getExtension(fileName).toLowerCase(Locale.ROOT));
+    return FILE_EXTENSIONS.contains(FileUtil.getExtension(fileName).toLowerCase(Locale.ROOT));
   }
 
   /** The shape of a parsed document: the root and every element below it, however nested. */

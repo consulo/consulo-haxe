@@ -51,7 +51,7 @@ public final class HaxeDiagnosticMessageFilter {
 
   /** Whether to render the diagnostic for a module at {@code level}; anything unrecognized shows. */
   public static boolean shouldShow(HaxeLanguageLevel level,
-                                   @Nullable InitializeResult.SemVer haxeVersion,
+                                    InitializeResult.@Nullable SemVer haxeVersion,
                                    Diagnostic diagnostic) {
     if (diagnostic.severity() != DiagnosticSeverity.WARNING) return true;
     if (!isDeprecationWarning(diagnostic, haxeVersion)) return true;
@@ -85,7 +85,7 @@ public final class HaxeDiagnosticMessageFilter {
    * message decides.
    */
   public static boolean isDeprecationWarning(Diagnostic diagnostic,
-                                             @Nullable InitializeResult.SemVer haxeVersion) {
+                                              InitializeResult.@Nullable SemVer haxeVersion) {
     if (diagnostic.code() != null) return diagnostic.code().startsWith(DEPRECATION_CODE_PREFIX);
     if (haxeVersion != null && haxeVersion.major() >= 5) return false;
     if (diagnostic.kind() == DiagnosticKind.DEPRECATION_WARNING) return true;

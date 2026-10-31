@@ -112,12 +112,12 @@ public final class HaxeServerMetrics {
 
   private void announce() {
     if (project.isDisposed()) return;
-    project.getMessageBus().syncPublisher(HaxeServerMetricsListener.TOPIC).metricsChanged();
+    project.getMessageBus().syncPublisher(HaxeServerMetricsListener.class).metricsChanged();
   }
 
   private void announceFailure(String serverId, String method, long millis, DisplayRequestException failure) {
     if (project.isDisposed()) return;
     String reason = failure.getMessage() != null ? failure.getMessage() : failure.toString();
-    project.getMessageBus().syncPublisher(HaxeServerMetricsListener.TOPIC).requestFailed(serverId, method, millis, reason);
+    project.getMessageBus().syncPublisher(HaxeServerMetricsListener.class).requestFailed(serverId, method, millis, reason);
   }
 }

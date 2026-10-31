@@ -101,7 +101,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
 
   /** The methods and haxe version a running server reported on initialize, and its protocol; kept per port. */
   private record Capability(Set<String> methods,
-                            @Nullable InitializeResult.SemVer haxeVersion,
+                             InitializeResult.@Nullable SemVer haxeVersion,
                             DisplayProtocol protocol) {
   }
 
@@ -152,9 +152,9 @@ public final class HaxeCompilerDisplayService implements Disposable {
   public HaxeCompilerDisplayService(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);
-    connection.subscribe(HaxeBuildSettingsListener.TOPIC, HaxeBuildSettingsListener.onAny(contextInputs::incModificationCount));
-    connection.subscribe(HaxeBuildEventListener.TOPIC, HaxeBuildEventListener.onAny(contextInputs::incModificationCount));
-    connection.subscribe(HaxeResolveContextListener.TOPIC, (HaxeResolveContextListener)contextInputs::incModificationCount);
+    connection.subscribe(HaxeBuildSettingsListener.class, HaxeBuildSettingsListener.onAny(contextInputs::incModificationCount));
+    connection.subscribe(HaxeBuildEventListener.class, HaxeBuildEventListener.onAny(contextInputs::incModificationCount));
+    connection.subscribe(HaxeResolveContextListener.class, (HaxeResolveContextListener)contextInputs::incModificationCount);
   }
 
   @Override
@@ -191,8 +191,8 @@ public final class HaxeCompilerDisplayService implements Disposable {
    * each container with a server of its own, has its own server, so a
    * mixed-version project asks per context.
    */
-  @Nullable
-  public InitializeResult.SemVer connectedHaxeVersion(DisplayContext context) {
+  
+  public InitializeResult.@Nullable SemVer connectedHaxeVersion(DisplayContext context) {
     Capability known = knownCapabilityOf(context);
     return known != null ? known.haxeVersion() : null;
   }
@@ -512,7 +512,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
   }
 
   /** The protocol of a server whose {@code -version} answered the version; haxe 5 answers none and speaks JSON-RPC. */
-  private static DisplayProtocol protocolOf(@Nullable InitializeResult.SemVer version) {
+  private static DisplayProtocol protocolOf( InitializeResult.@Nullable SemVer version) {
     return version != null && version.major() < 4 ? DisplayProtocol.HAXE_3 : DisplayProtocol.JSON_RPC;
   }
 

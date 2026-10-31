@@ -142,8 +142,8 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
   }
 
   /** The haxe version of the server behind the file's context; null without a context or a running server. */
-  @Nullable
-  private static InitializeResult.SemVer connectedHaxeVersion(PsiFile file) {
+  
+  private static InitializeResult.@Nullable SemVer connectedHaxeVersion(PsiFile file) {
     HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(file.getProject());
     VirtualFile virtualFile = file.getOriginalFile().getVirtualFile();
     var context = virtualFile == null ? null : displayService.contextFor(virtualFile);

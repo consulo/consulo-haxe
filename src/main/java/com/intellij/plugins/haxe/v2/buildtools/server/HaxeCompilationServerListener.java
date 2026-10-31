@@ -1,17 +1,17 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
+import consulo.annotation.component.TopicAPI;
+import consulo.annotation.component.ComponentScope;
 
-import consulo.component.messagebus.Topic;
 
 /**
  * Project message bus topic for compilation-server state changes: a server
  * started, stopped, died or moved to a new port. Delivered on the EDT.
  */
 @FunctionalInterface
+// Consulo: topics are the listener classes themselves
+@TopicAPI(ComponentScope.PROJECT)
 public interface HaxeCompilationServerListener {
 
-  @Topic.ProjectLevel
-  Topic<HaxeCompilationServerListener> TOPIC =
-    new Topic<>("Haxe compilation server state", HaxeCompilationServerListener.class, Topic.BroadcastDirection.NONE);
 
   void serverStateChanged();
 }

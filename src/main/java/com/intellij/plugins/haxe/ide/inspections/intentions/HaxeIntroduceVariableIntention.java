@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import consulo.language.editor.intention.HighPriorityAction;
-import com.intellij.codeInspection.util.IntentionName;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -28,7 +27,7 @@ public class HaxeIntroduceVariableIntention
 
 
   @Override
-  public @IntentionName String getText() {
+  public String getText() {
     return HaxeBundle.message("haxe.intention.create.local.variable", expressionText);
   }
 

@@ -18,7 +18,7 @@ public class HaxeMetadataDocumentations {
 
     private static @Nullable VirtualFile getDocsFile() {
         URL resource = HaxeMetadataDocumentations.class.getResource("/haxe/docs/MetadataDocs.json");
-        return VfsUtil.findFileByURL(resource);
+        return VirtualFileUtil.findFileByURL(resource);
     }
 
     private static void parseAndLoadDocs() {

@@ -11,7 +11,6 @@ import consulo.xml.dom.DomFileDescription;
 import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
-import consulo.util.nodep.io.FileUtilRt;
 import consulo.ui.image.Image;
 
 public class NMMLFileDescription extends DomFileDescription<NmmlProjectXml> {
@@ -35,7 +34,7 @@ public class NMMLFileDescription extends DomFileDescription<NmmlProjectXml> {
         XmlDocument document = file.getDocument();
         XmlTag root = document == null ? null : document.getRootTag();
         if (root == null) return false;
-        return FileUtilRt.extensionEquals(file.getName(), NMMLFileType.DEFAULT_EXTENSION)
+        return FileUtil.extensionEquals(file.getName(), NMMLFileType.DEFAULT_EXTENSION)
                && ProjectXmlVocabulary.ROOT_ELEMENT.equalsIgnoreCase(root.getLocalName());
     }
 }

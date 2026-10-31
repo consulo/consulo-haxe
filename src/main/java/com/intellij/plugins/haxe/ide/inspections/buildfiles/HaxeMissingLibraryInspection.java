@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.ide.inspections.buildfiles;
 
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.inspection.LocalInspectionTool;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
@@ -145,10 +144,6 @@ public class HaxeMissingLibraryInspection extends LocalInspectionTool {
       return false;
     }
 
-    @Override
-    public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
-      return IntentionPreviewInfo.EMPTY;
-    }
 
     @Override
     public void applyFix(Project project, ProblemDescriptor descriptor) {

@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.ide.quickfix;
 
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
-import com.intellij.codeInspection.util.IntentionFamilyName;
 import consulo.fileTemplate.FileTemplate;
 import consulo.undoRedo.CommandProcessor;
 import consulo.project.Project;
@@ -32,7 +31,7 @@ public class HaxeIntroduceTypeInModuleQuickFix implements LocalQuickFix {
     }
 
     @Override
-    public @IntentionFamilyName String getFamilyName() {
+    public String getFamilyName() {
         return HaxeBundle.message("haxe.quickfix.create.type.in.module");
     }
 

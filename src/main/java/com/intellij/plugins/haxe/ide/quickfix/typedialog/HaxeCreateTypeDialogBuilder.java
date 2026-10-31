@@ -205,7 +205,7 @@ public class HaxeCreateTypeDialogBuilder {
                     .withGlobalUndo()
                     .run(() -> {
                         try {
-                            VirtualFile packageFolder = VfsUtil.createDirectoryIfMissing(sourceRoot, packageName.replace('.', '/'));
+                            VirtualFile packageFolder = VirtualFileUtil.createDirectoryIfMissing(sourceRoot, packageName.replace('.', '/'));
                             CommandProcessor.getInstance().addAffectedFiles(myProject, packageFolder);
                         } catch (IOException e) {
                             throw new RuntimeException(e);

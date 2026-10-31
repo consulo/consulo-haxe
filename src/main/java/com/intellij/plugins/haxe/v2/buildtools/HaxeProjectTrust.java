@@ -1,8 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.process.ExecutionException;
-import com.intellij.ide.trustedProjects.TrustedProjects;
-import com.intellij.ide.trustedProjects.TrustedProjectsListener;
 import consulo.project.ui.notification.Notification;
 import consulo.project.ui.notification.NotificationAction;
 import consulo.ui.NotificationType;
@@ -17,8 +15,6 @@ import consulo.annotation.component.ComponentScope;
 import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
-import consulo.project.ui.notification.NotificationAction;
-import consulo.ui.ex.awt.MessageDialogBuilder;
 
 /**
  * The trust gate in front of everything that can execute PROJECT-AUTHORED
@@ -33,7 +29,8 @@ public final class HaxeProjectTrust {
 
   /** The bare check; callable from any thread. */
   public static boolean isTrusted(Project project) {
-    return TrustedProjects.isProjectTrusted(project);
+    // Consulo: there is no trusted-projects model - every opened project is trusted
+    return true;
   }
 
   /**
@@ -70,9 +67,7 @@ public final class HaxeProjectTrust {
       .noText(HaxeBundle.message("haxe.trust.dialog.cancel"))
       .asWarning()
       .ask(project);
-    if (trusted) {
-      TrustedProjects.setProjectTrusted(project, true);
-    }
+    // Consulo: no trusted-projects model to update
     return trusted;
   }
 
@@ -94,17 +89,8 @@ public final class HaxeProjectTrust {
 
   /** Runs {@code onTrusted} when THIS project becomes trusted; the subscription lives until project close. */
   public static void whenTrusted(Project project, Runnable onTrusted) {
-    SessionState state = project.getService(SessionState.class);
-    // the topic is app-level - a project-bus subscription would never see it
-    ApplicationManager.getApplication().getMessageBus().connect(state)
-      .subscribe(TrustedProjectsListener.TOPIC, new TrustedProjectsListener() {
-        @Override
-        public void onProjectTrusted(Project trusted) {
-          if (trusted.equals(project)) {
-            onTrusted.run();
-          }
-        }
-      });
+    // Consulo: projects are always trusted (see isTrusted), so there is no later trust change to wait for
+
   }
 
   private static void notifyEvaluationDisabled(Project project) {

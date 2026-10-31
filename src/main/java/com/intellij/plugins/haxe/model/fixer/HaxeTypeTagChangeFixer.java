@@ -18,7 +18,6 @@
  */
 package com.intellij.plugins.haxe.model.fixer;
 
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import consulo.document.util.TextRange;
@@ -49,12 +48,6 @@ public class HaxeTypeTagChangeFixer extends HaxeFixer {
     this.typeText = typeText;
   }
 
-  @Override
-  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile original) {
-    TextRange range = typeTag.getTextRange();
-    editor.getDocument().replaceString(range.getStartOffset(), range.getEndOffset(), createTypeTagString());
-    return IntentionPreviewInfo.DIFF;
-  }
 
   @Override
   public void run() {

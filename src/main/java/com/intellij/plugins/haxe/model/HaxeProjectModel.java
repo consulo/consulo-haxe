@@ -194,7 +194,7 @@ public class HaxeProjectModel {
   }
 
   private void addProjectListeners() {
-    project.getMessageBus().connect().subscribe(ModuleRootListener.TOPIC, new ModuleRootListener() {
+    project.getMessageBus().connect().subscribe(ModuleRootListener.class, new ModuleRootListener() {
       @Override
       public void rootsChanged(ModuleRootEvent event) {
         projectRootsCache = null;

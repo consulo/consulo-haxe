@@ -105,13 +105,13 @@ public final class HaxeBuildFilesProjectAware implements ExternalSystemProjectAw
     listeners.add(listener);
     Disposer.register(parentDisposable, () -> listeners.remove(listener));
     MessageBusConnection connection = project.getMessageBus().connect(parentDisposable);
-    connection.subscribe(HaxeBuildEventListener.TOPIC, new HaxeBuildEventListener() {
+    connection.subscribe(HaxeBuildEventListener.class, new HaxeBuildEventListener() {
       @Override
       public void librariesSynced() {
         listener.onSettingsFilesListChange();
       }
     });
-    connection.subscribe(HaxeBuildSettingsListener.TOPIC, new HaxeBuildSettingsListener() {
+    connection.subscribe(HaxeBuildSettingsListener.class, new HaxeBuildSettingsListener() {
       @Override
       public void stateLoaded() {
         listener.onSettingsFilesListChange();

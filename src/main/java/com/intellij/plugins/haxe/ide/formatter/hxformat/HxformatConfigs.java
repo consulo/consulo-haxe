@@ -199,7 +199,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
    * An unreadable file throws IOException, malformed JSON a JacksonException.
    */
   static JsonNode readJsonTree(VirtualFile file) throws IOException {
-    return MAPPER.readTree(VfsUtilCore.loadText(file));
+    return MAPPER.readTree(VirtualFileUtil.loadText(file));
   }
 
   private record CachedConfig(long stamp, @Nullable JsonNode root) {

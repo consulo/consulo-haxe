@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
 import com.intellij.codeInsight.intention.CommonIntentionAction;
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.language.editor.annotation.Annotator;
 import consulo.language.editor.annotation.HighlightSeverity;
@@ -66,16 +65,6 @@ public class HaxeStringAnnotator implements Annotator, DumbAware {
   private CommonIntentionAction mergeStringsFix(HaxeAdditiveExpression additiveExpression) {
     return new HaxeFixer(HaxeBundle.message("haxe.semantic.merge.concatenated.strings")) {
 
-      @Override
-      public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
-        HaxeAdditiveExpression elementInCopy = PsiTreeUtil.findSameElementInCopy(additiveExpression, file);
-        HaxeDocumentModel documentModel = new HaxeDocumentModel(editor.getDocument(), file);
-        if(elementInCopy != null) {
-          execute(elementInCopy, documentModel);
-          return IntentionPreviewInfo.DIFF;
-        }
-        return IntentionPreviewInfo.EMPTY;
-      }
 
       @Override
       public void run() {

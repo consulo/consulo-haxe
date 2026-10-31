@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
 import consulo.language.editor.intention.IntentionAction;
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.language.editor.annotation.Annotator;
 import consulo.language.editor.annotation.HighlightSeverity;
@@ -140,12 +139,6 @@ public class HaxeMethodAnnotator implements Annotator {
          insertSuper(editor, file, methodModel.getBodyPsi());
        }
 
-       @Override
-       public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
-         PsiElement body = PsiTreeUtil.findSameElementInCopy(methodModel.getBodyPsi(), file);
-         insertSuper(editor, file, body);
-         return IntentionPreviewInfo.DIFF;
-       }
        private void insertSuper(Editor editor, PsiFile file, PsiElement bodyPsi) {
          if (bodyPsi.isValid()) {
            HaxeCallExpression superExpression = (HaxeCallExpression)HaxeElementGenerator.createStatementFromText(bodyPsi.getProject(), "super()");

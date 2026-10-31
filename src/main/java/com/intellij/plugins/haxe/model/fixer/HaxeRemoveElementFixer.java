@@ -17,7 +17,6 @@
  */
 package com.intellij.plugins.haxe.model.fixer;
 
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import consulo.document.util.TextRange;
@@ -42,12 +41,6 @@ public class HaxeRemoveElementFixer extends HaxeFixer {
     this(text, element, StripSpaces.NONE);
   }
 
-  @Override
-  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile original) {
-    TextRange range = element.getTextRange();
-    editor.getDocument().replaceString(range.getStartOffset(), range.getEndOffset(), "");
-    return IntentionPreviewInfo.DIFF;
-  }
 
   public void run() {
     HaxeDocumentModel document = HaxeDocumentModel.fromElement(element);

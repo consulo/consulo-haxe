@@ -75,7 +75,7 @@ public final class HaxeExternalClasspathStore {
   public List<String> modulesReaching(VirtualFile file) {
     List<String> moduleNames = new ArrayList<>();
     for (Map.Entry<String, List<ExternalClasspath>> entry : byModuleName.entrySet()) {
-      boolean reaches = entry.getValue().stream().anyMatch(classpath -> VfsUtilCore.isAncestor(classpath.directory(), file, false));
+      boolean reaches = entry.getValue().stream().anyMatch(classpath -> VirtualFileUtil.isAncestor(classpath.directory(), file, false));
       if (reaches) {
         moduleNames.add(entry.getKey());
       }

@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import consulo.language.editor.CodeInsightUtilCore;
-import com.intellij.codeInspection.util.IntentionName;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -24,7 +23,7 @@ public class HaxeIntroduceEnumValueIntention extends HaxeIntroduceMemberIntentio
   }
 
   @Override
-  public @IntentionName String getText() {
+  public String getText() {
     return HaxeBundle.message("haxe.intention.create.enum.value", expressionText, scopeName());
   }
 

@@ -36,7 +36,7 @@ public class HaxelibJsonSchemaProviderFactory implements JsonSchemaProviderFacto
     @Override
     public @Nullable VirtualFile getSchemaFile() {
       URL resource = HaxelibJsonSchemaProviderFactory.class.getResource("/schema/haxelib/schema.json");
-      return VfsUtil.findFileByURL(resource);
+      return VirtualFileUtil.findFileByURL(resource);
     }
 
     @Override

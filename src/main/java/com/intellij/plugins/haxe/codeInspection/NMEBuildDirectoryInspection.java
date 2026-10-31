@@ -37,7 +37,6 @@ import consulo.util.collection.ContainerUtil;
 
 import java.util.ArrayList;
 import java.util.List;
-import consulo.util.nodep.io.FileUtilRt;
 import consulo.localize.LocalizeValue;
 
 /**
@@ -57,7 +56,7 @@ public class NMEBuildDirectoryInspection extends LocalInspectionTool {
 
   @Override
   public ProblemDescriptor[] checkFile(PsiFile file, InspectionManager manager, boolean isOnTheFly) {
-    final boolean isNmml = FileUtilRt.extensionEquals(file.getName(), NMMLFileType.DEFAULT_EXTENSION);
+    final boolean isNmml = FileUtil.extensionEquals(file.getName(), NMMLFileType.DEFAULT_EXTENSION);
     if (!isNmml || !(file instanceof XmlFile)) {
       return ProblemDescriptor.EMPTY_ARRAY;
     }

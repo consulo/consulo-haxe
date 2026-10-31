@@ -293,7 +293,7 @@ public final class HaxeBuildFileInspector {
       return document.getText();
     }
     try {
-      return VfsUtilCore.loadText(file);
+      return VirtualFileUtil.loadText(file);
     }
     catch (IOException e) {
       if (log.isDebugEnabled()) log.debug("Unable to read build file " + file.getPath());

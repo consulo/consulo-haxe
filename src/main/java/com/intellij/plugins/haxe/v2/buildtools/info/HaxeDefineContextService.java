@@ -133,9 +133,9 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   public HaxeDefineContextService(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);
-    connection.subscribe(HaxeBuildSettingsListener.TOPIC, this);
-    connection.subscribe(HaxeBuildEventListener.TOPIC, new BuildEvents());
-    connection.subscribe(ModuleListener.TOPIC, new ModuleChanges());
+    connection.subscribe(HaxeBuildSettingsListener.class, this);
+    connection.subscribe(HaxeBuildEventListener.class, new BuildEvents());
+    connection.subscribe(ModuleListener.class, new ModuleChanges());
   }
 
   public static HaxeDefineContextService getInstance(Project project) {
@@ -599,7 +599,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
       VirtualFile versionFile = root.findFileByRelativePath("hl/hl_version");
       if (versionFile == null) continue;
       try {
-        String version = VfsUtilCore.loadText(versionFile).trim();
+        String version = VirtualFileUtil.loadText(versionFile).trim();
         return version.isEmpty() ? null : version;
       }
       catch (IOException e) {

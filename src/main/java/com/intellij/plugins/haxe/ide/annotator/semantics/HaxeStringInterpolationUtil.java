@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
 import com.intellij.codeInsight.intention.CommonIntentionAction;
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -23,16 +22,6 @@ public class HaxeStringInterpolationUtil {
 
     public static CommonIntentionAction convertToInterpolationFix(HaxeAdditiveExpression additiveExpression) {
         return new HaxeFixer(HaxeBundle.message("haxe.semantic.convert.to.string.interpolation")) {
-            @Override
-            public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
-                HaxeAdditiveExpression elementInCopy = PsiTreeUtil.findSameElementInCopy(additiveExpression, file);
-                HaxeDocumentModel documentModel = new HaxeDocumentModel(editor.getDocument(), file);
-                if(elementInCopy != null) {
-                    execute(elementInCopy, documentModel);
-                    return IntentionPreviewInfo.DIFF;
-                }
-                return IntentionPreviewInfo.EMPTY;
-            }
 
             @Override
             public void run() {

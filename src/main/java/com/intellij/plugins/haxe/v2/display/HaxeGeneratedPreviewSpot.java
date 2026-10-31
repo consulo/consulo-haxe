@@ -9,7 +9,6 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
-import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * Where a generated-code preview opens: the module whose dump is rendered,
@@ -36,7 +35,7 @@ public record HaxeGeneratedPreviewSpot(String moduleDotPath,
     PsiFile file = haxeClass.getContainingFile();
     if (className == null || file == null) return null;
     String packageName = HaxeResolveUtil.getPackageName(file);
-    String moduleDotPath = qualified(packageName, FileUtilRt.getNameWithoutExtension(file.getName()));
+    String moduleDotPath = qualified(packageName, FileUtil.getNameWithoutExtension(file.getName()));
     String memberName = member == null ? null : member.getName();
     return new HaxeGeneratedPreviewSpot(moduleDotPath, qualified(packageName, className), memberName, localName);
   }

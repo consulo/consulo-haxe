@@ -2,9 +2,10 @@ package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
-import consulo.component.messagebus.Topic;
 
 import java.util.EventListener;
+import consulo.annotation.component.TopicAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * Something was observed or computed about the build: a build file changed
@@ -14,9 +15,9 @@ import java.util.EventListener;
  * Events are delivered on the publisher's thread, often a background one,
  * so a consumer that touches UI or PSI dispatches first.
  */
+// Consulo: topics are the listener classes themselves
+@TopicAPI(ComponentScope.PROJECT)
 public interface HaxeBuildEventListener extends EventListener {
-  @Topic.ProjectLevel
-  Topic<HaxeBuildEventListener> TOPIC = new Topic<>(HaxeBuildEventListener.class, Topic.BroadcastDirection.NONE);
 
   /**
    * A build file, or a file one includes, was saved to disk. Autosave fires
@@ -80,6 +81,6 @@ public interface HaxeBuildEventListener extends EventListener {
   }
 
   static HaxeBuildEventListener publisher(Project project) {
-    return project.getMessageBus().syncPublisher(TOPIC);
+    return project.getMessageBus().syncPublisher(HaxeBuildEventListener.class);
   }
 }

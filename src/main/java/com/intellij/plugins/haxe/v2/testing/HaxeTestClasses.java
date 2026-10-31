@@ -51,7 +51,7 @@ public final class HaxeTestClasses {
     }
     else {
       // TODO: bound this walk - a large shared classpath loads every file below it into the VFS
-      VfsUtilCore.iterateChildrenRecursively(directory, HaxeTestClasses::isVisited,
+      VirtualFileUtil.iterateChildrenRecursively(directory, HaxeTestClasses::isVisited,
                                              file -> collectSuites(psiManager, file, framework, references),
                                              VirtualFileVisitor.NO_FOLLOW_SYMLINKS);
     }

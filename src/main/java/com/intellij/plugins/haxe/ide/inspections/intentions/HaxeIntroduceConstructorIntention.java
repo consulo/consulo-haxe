@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import consulo.language.editor.intention.HighPriorityAction;
-import com.intellij.codeInspection.util.IntentionName;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -38,7 +37,7 @@ public class HaxeIntroduceConstructorIntention
     }
 
     @Override
-    public @IntentionName String getText() {
+    public String getText() {
         return HaxeBundle.message("haxe.intention.create.constructor", typeName);
     }
 

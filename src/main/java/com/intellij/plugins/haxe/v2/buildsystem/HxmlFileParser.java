@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.IntFunction;
 import java.util.stream.Stream;
-import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * Line-based parser for hxml files, extracting the compilation target, defines and
@@ -302,7 +301,7 @@ public final class HxmlFileParser {
 
   /** A token naming another hxml - an include line or a command-line argument: a bare path with the hxml extension, never a flag. */
   public static boolean isHxmlReference(String token) {
-    return !token.startsWith("-") && FileUtilRt.extensionEquals(token, HXMLFileType.DEFAULT_EXTENSION);
+    return !token.startsWith("-") && FileUtil.extensionEquals(token, HXMLFileType.DEFAULT_EXTENSION);
   }
 
   /** The target a compiler flag selects ({@code -js}, {@code --jvm}, ...), or null for non-target flags. */

@@ -30,7 +30,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * Finds Haxe build/project files (hxml, hxp, nmml, Lime/OpenFL .xml or .lime). Only the top
@@ -60,7 +59,7 @@ public final class HaxeBuildFileScanner {
   }
 
   private static String extensionOf(String path) {
-    return FileUtilRt.getExtension(path).toLowerCase(Locale.ROOT);
+    return FileUtil.getExtension(path).toLowerCase(Locale.ROOT);
   }
 
   public static List<HaxeBuildFile> scan(Module module) {
@@ -182,7 +181,7 @@ public final class HaxeBuildFileScanner {
   /** The file's project-file shape as on disk, which the detection cache's VFS stamp tracks; {@link LimeProjectShape#NONE} when it cannot be read. */
   private static LimeProjectShape shapeOf(VirtualFile file) {
     try {
-      return ProjectXmlParser.parseShape(VfsUtilCore.loadText(file));
+      return ProjectXmlParser.parseShape(VirtualFileUtil.loadText(file));
     }
     catch (IOException e) {
       return LimeProjectShape.NONE;

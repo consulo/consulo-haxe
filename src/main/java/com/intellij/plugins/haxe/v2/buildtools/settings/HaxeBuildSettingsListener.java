@@ -2,10 +2,11 @@ package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildEventListener;
-import consulo.component.messagebus.Topic;
 import org.jspecify.annotations.Nullable;
 
 import java.util.EventListener;
+import consulo.annotation.component.TopicAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * A persisted build choice changed: a store wrote it, or a Haxe settings
@@ -15,9 +16,9 @@ import java.util.EventListener;
  * computed about the build are not choices; they arrive through
  * {@link HaxeBuildEventListener}.
  */
+// Consulo: topics are the listener classes themselves
+@TopicAPI(ComponentScope.PROJECT)
 public interface HaxeBuildSettingsListener extends EventListener {
-  @Topic.ProjectLevel
-  Topic<HaxeBuildSettingsListener> TOPIC = new Topic<>(HaxeBuildSettingsListener.class, Topic.BroadcastDirection.NONE);
 
   /** Publishes nowhere: what a store built without a project (state tests) publishes to. */
   HaxeBuildSettingsListener NONE = new HaxeBuildSettingsListener() {
@@ -95,6 +96,6 @@ public interface HaxeBuildSettingsListener extends EventListener {
 
   /** The project's publisher; {@link #NONE} without a project. */
   static HaxeBuildSettingsListener publisher(@Nullable Project project) {
-    return project == null ? NONE : project.getMessageBus().syncPublisher(TOPIC);
+    return project == null ? NONE : project.getMessageBus().syncPublisher(HaxeBuildSettingsListener.class);
   }
 }

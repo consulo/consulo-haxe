@@ -72,7 +72,7 @@ final class HaxeStackFrameFiles {
   }
 
   private static boolean isUnderAny(VirtualFile file, List<VirtualFile> directories) {
-    return directories.stream().anyMatch(directory -> VfsUtilCore.isAncestor(directory, file, false));
+    return directories.stream().anyMatch(directory -> VirtualFileUtil.isAncestor(directory, file, false));
   }
 
   private static int trailingSegmentsInCommon(String filePath, String tracePath) {

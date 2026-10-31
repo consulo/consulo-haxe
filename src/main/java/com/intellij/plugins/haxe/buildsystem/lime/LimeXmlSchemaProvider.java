@@ -15,7 +15,7 @@ public class LimeXmlSchemaProvider extends XmlSchemaProvider {
     @Override
     public XmlFile getSchema(String url, @Nullable Module module, PsiFile baseFile) {
         final URL resource = LimeXmlSchemaProvider.class.getResource("/schema/lime/lime-project.xsd");
-        final VirtualFile fileByURL = VfsUtil.findFileByURL(resource);
+        final VirtualFile fileByURL = VirtualFileUtil.findFileByURL(resource);
         PsiFile result = baseFile.getManager().findFile(fileByURL);
         if (result instanceof XmlFile) {
             return (XmlFile) result.copy();

@@ -84,7 +84,7 @@ public class HaxeExternImplementationSearcher extends QueryExecutorBase<PsiEleme
     VirtualFile externFile = externPsiFile != null ? externPsiFile.getVirtualFile() : null;
     if (externFile == null) return true;
     // the _std mechanism is std-only: a third-party extern never matches
-    String modulePath = VfsUtilCore.getRelativePath(externFile, sdkRoot.root);
+    String modulePath = VirtualFileUtil.getRelativePath(externFile, sdkRoot.root);
     if (modulePath == null) return true;
 
     String externQName = externClass.getQualifiedName();

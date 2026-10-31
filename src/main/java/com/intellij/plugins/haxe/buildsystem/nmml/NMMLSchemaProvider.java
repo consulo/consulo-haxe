@@ -27,7 +27,6 @@ import consulo.xml.descriptor.XmlSchemaProvider;
 import org.jspecify.annotations.Nullable;
 
 import java.net.URL;
-import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * @author: Fedor.Korotkov
@@ -36,7 +35,7 @@ public class NMMLSchemaProvider extends XmlSchemaProvider {
   @Override
   public XmlFile getSchema(String url, @Nullable Module module, PsiFile baseFile) {
     final URL resource = NMMLSchemaProvider.class.getResource("/schema/nmml/nmml.xsd");
-    final VirtualFile fileByURL = VfsUtil.findFileByURL(resource);
+    final VirtualFile fileByURL = VirtualFileUtil.findFileByURL(resource);
     PsiFile result = baseFile.getManager().findFile(fileByURL);
     if (result instanceof XmlFile) {
       return (XmlFile)result.copy();
@@ -46,6 +45,6 @@ public class NMMLSchemaProvider extends XmlSchemaProvider {
 
   @Override
   public boolean isAvailable(final XmlFile file) {
-    return FileUtilRt.extensionEquals(file.getName(), NMMLFileType.INSTANCE.getDefaultExtension());
+    return FileUtil.extensionEquals(file.getName(), NMMLFileType.INSTANCE.getDefaultExtension());
   }
 }

@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
-import com.intellij.codeInspection.util.IntentionName;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -26,7 +25,7 @@ public class HaxeIntroduceFunctionIntention extends HaxeUnresolvedSymbolIntentio
   }
 
   @Override
-  public @IntentionName String getText() {
+  public String getText() {
     return HaxeBundle.message("haxe.intention.create.local.function", methodName);
   }
 

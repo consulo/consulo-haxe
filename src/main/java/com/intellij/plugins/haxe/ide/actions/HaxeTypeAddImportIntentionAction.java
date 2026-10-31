@@ -19,7 +19,6 @@ package com.intellij.plugins.haxe.ide.actions;
 
 import consulo.language.editor.hint.HintManager;
 import consulo.language.editor.hint.QuestionAction;
-import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.language.editor.intention.HintAction;
 import consulo.language.editor.inspection.LocalQuickFix;
@@ -126,17 +125,6 @@ public class HaxeTypeAddImportIntentionAction implements HintAction, QuestionAct
       });
   }
 
-  @Override
-  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile original) {
-    PsiFile file = (PsiFile)original.copy();
-
-    HaxeComponent next = candidates.iterator().next();
-    if (next instanceof HaxeClass haxeClass) {
-      HaxeAddImportHelper.addImport((haxeClass).getQualifiedName(), file);
-      return new IntentionPreviewInfo.CustomDiff(HaxeFileType.INSTANCE, null, original.getText(), file.getText(), true);
-    }
-    return HintAction.super.generatePreview(project, editor, file);
-  }
 
   @Override
   public boolean startInWriteAction() {

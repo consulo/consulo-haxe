@@ -30,7 +30,6 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
-import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * The compiler's answer to "is this member referenced anywhere?" via
@@ -128,7 +127,7 @@ public final class HaxeCompilerUsageService {
   }
 
   private static boolean isHaxeSource(String path) {
-    return FileUtilRt.extensionEquals(path, HaxeFileType.DEFAULT_EXTENSION);
+    return FileUtil.extensionEquals(path, HaxeFileType.DEFAULT_EXTENSION);
   }
 
   private void retireUnusedVerdictsInOtherFiles(String savedPath) {

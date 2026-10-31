@@ -63,8 +63,8 @@ public final class HaxeExternalClasspaths {
     if (owner == module) return true;
     VirtualFile[] ownerContentRoots = owner == null ? VirtualFile.EMPTY_ARRAY : ModuleRootManager.getInstance(owner).getContentRoots();
     for (VirtualFile sourceRoot : ModuleRootManager.getInstance(module).getSourceRoots()) {
-      if (!VfsUtilCore.isAncestor(sourceRoot, directory, false)) continue;
-      boolean holdsOwner = Arrays.stream(ownerContentRoots).anyMatch(root -> VfsUtilCore.isAncestor(sourceRoot, root, false));
+      if (!VirtualFileUtil.isAncestor(sourceRoot, directory, false)) continue;
+      boolean holdsOwner = Arrays.stream(ownerContentRoots).anyMatch(root -> VirtualFileUtil.isAncestor(sourceRoot, root, false));
       if (!holdsOwner) return true;
     }
     return false;
@@ -77,7 +77,7 @@ public final class HaxeExternalClasspaths {
    */
   private static boolean holdsContent(VirtualFile directory, VirtualFile[] contentRoots) {
     for (VirtualFile contentRoot : contentRoots) {
-      if (VfsUtilCore.isAncestor(directory, contentRoot, true)) return true;
+      if (VirtualFileUtil.isAncestor(directory, contentRoot, true)) return true;
     }
     return false;
   }

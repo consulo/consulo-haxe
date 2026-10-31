@@ -36,8 +36,8 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
                                    Diagnostic diagnostic, TextRange range);
 
   @Override
-  @Nullable
-  public final HaxeDiagnosticsFetcher.Request collectInformation(PsiFile file, Editor editor, boolean hasErrors) {
+  
+  public final HaxeDiagnosticsFetcher.@Nullable Request collectInformation(PsiFile file, Editor editor, boolean hasErrors) {
     boolean enabled = isEnabled(file);
     if (log.isDebugEnabled()) {
       log.debug(getClass().getSimpleName() + " pass for " + file.getName() + ": enabled=" + enabled);
@@ -47,8 +47,8 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
 
   /** Batch (Inspect Code) entry, reached through the paired inspection. */
   @Override
-  @Nullable
-  public final HaxeDiagnosticsFetcher.Request collectInformation(PsiFile file) {
+  
+  public final HaxeDiagnosticsFetcher.@Nullable Request collectInformation(PsiFile file) {
     return isEnabled(file) ? HaxeDiagnosticsFetcher.collect(file) : null;
   }
 

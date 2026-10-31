@@ -51,7 +51,7 @@ public class HaxeLibRootDetector extends RootDetector {
     if (file.getFileSystem() instanceof JarFileSystem) {
       return;
     }
-    VfsUtilCore.visitChildrenRecursively(file, new VirtualFileVisitor() {
+    VirtualFileUtil.visitChildrenRecursively(file, new VirtualFileVisitor() {
       @Override
       public boolean visitFile(VirtualFile file) {
         if (progressIndicator != null) {
@@ -77,7 +77,7 @@ public class HaxeLibRootDetector extends RootDetector {
   }
 
   private static boolean containsHaxeFiles(final VirtualFile dir) {
-    final VirtualFileVisitor.Result result = VfsUtilCore.visitChildrenRecursively(dir, new VirtualFileVisitor() {
+    final VirtualFileVisitor.Result result = VirtualFileUtil.visitChildrenRecursively(dir, new VirtualFileVisitor() {
       @Override
       public Result visitFileEx(VirtualFile file) {
         return !file.isDirectory() && HaxeFileType.DEFAULT_EXTENSION.equalsIgnoreCase(file.getExtension()) ? skipTo(dir) : CONTINUE;

@@ -44,7 +44,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
 
   HaxeServerProcessManager(Project project) {
     this.project = project;
-    project.getMessageBus().connect(this).subscribe(HaxeServerMetricsListener.TOPIC, new HaxeServerMetricsListener() {
+    project.getMessageBus().connect(this).subscribe(HaxeServerMetricsListener.class, new HaxeServerMetricsListener() {
       @Override
       public void metricsChanged() {
       }
@@ -213,7 +213,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
   protected final void fireStateChanged() {
     ApplicationManager.getApplication().invokeLater(() -> {
       if (!project.isDisposed()) {
-        project.getMessageBus().syncPublisher(HaxeCompilationServerListener.TOPIC).serverStateChanged();
+        project.getMessageBus().syncPublisher(HaxeCompilationServerListener.class).serverStateChanged();
       }
     }, ModalityState.nonModal());
   }
