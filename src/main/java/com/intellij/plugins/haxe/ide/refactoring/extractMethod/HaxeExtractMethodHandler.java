@@ -114,7 +114,7 @@ public class HaxeExtractMethodHandler extends HaxeIntroduceHandler {
       HaxePsiCompositeElement parentMember = parentMethod != null ? parentMethod : parentField;
       if (parentMember != null) {
 
-        WriteCommandAction.writeCommandAction(project, parentMember.getContainingFile())
+        WriteCommandAction.writeCommandAction(parentMember.getContainingFile())
           .withGroupId("Extract method")
           .compute(() ->
                    {

@@ -62,7 +62,7 @@ public class HaxeMetadataLookupElement extends LookupElement {
     @Override
     public void handleInsert(InsertionContext context) {
         super.handleInsert(context);
-        WriteCommandAction.writeCommandAction(context.getProject(), context.getFile()).run(() -> {
+        WriteCommandAction.writeCommandAction(context.getFile()).run(() -> {
             int startOffset = context.getStartOffset();
             int tailOffset = context.getTailOffset();
             Document document = context.getEditor().getDocument();

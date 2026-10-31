@@ -86,7 +86,7 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
 
   @Override
   public LocalizeValue getName() {
-    return LocalizeValue.of(getText());
+    return getText();
   }
 
   @Override

@@ -25,6 +25,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 import consulo.disposer.Disposer;
 import consulo.externalSystem.model.ProjectSystemId;
+import consulo.localize.LocalizeValue;
 
 /**
  * Shows the platform's floating "reload build configuration" icon when a v2 build
@@ -34,7 +35,7 @@ import consulo.externalSystem.model.ProjectSystemId;
  */
 public final class HaxeBuildFilesProjectAware implements ExternalSystemProjectAware {
 
-  private static final ProjectSystemId SYSTEM_ID = new ProjectSystemId("HAXE", "Haxe");
+  private static final ProjectSystemId SYSTEM_ID = new ProjectSystemId(LocalizeValue.localizeTODO("HAXE"), "Haxe");
 
   private final Project project;
   private final ExternalSystemProjectId projectId;

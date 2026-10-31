@@ -37,7 +37,7 @@ final class HaxeCompilerImportQuickFix implements IntentionAction, LocalQuickFix
 
   @Override
   public LocalizeValue getName() {
-    return LocalizeValue.of(getText());
+    return getText();
   }
 
 

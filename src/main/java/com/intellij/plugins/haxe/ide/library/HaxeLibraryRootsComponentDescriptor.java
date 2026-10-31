@@ -39,6 +39,7 @@ import consulo.diff.old.Util;
 import consulo.content.base.SourcesOrderRootType;
 import consulo.content.base.BinariesOrderRootType;
 import consulo.content.base.DocumentationOrderRootType;
+import consulo.localize.LocalizeValue;
 
 /**
  * @author: Fedor.Korotkov
@@ -64,7 +65,7 @@ public class HaxeLibraryRootsComponentDescriptor extends LibraryRootsComponentDe
 
   private static class AttachUrlJavadocDescriptor extends AttachRootButtonDescriptor {
     private AttachUrlJavadocDescriptor() {
-      super(DocumentationOrderRootType.ID, ProjectBundle.message("module.libraries.javadoc.url.button"));
+      super(DocumentationOrderRootType.ID, ProjectBundle.message(LocalizeValue.localizeTODO("module.libraries.javadoc.url.button")));
     }
 
     @Override

@@ -126,7 +126,7 @@ public abstract class HaxeBaseMemberModel implements HaxeNamedComponentModel {
   public String getPresentableText(HaxeMethodContext context, @Nullable HaxeGenericResolver resolver) {
     PsiElement basePsi = getBasePsi();
     if (basePsi instanceof HaxeNamedComponent namedComponent) {
-      return namedComponent.getPresentation().getPresentableText();
+      return namedComponent.getPresentation().getPresentableText().get();
     }
     return this.getName();
   }

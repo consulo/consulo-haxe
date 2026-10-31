@@ -63,7 +63,7 @@ public class HXMLDefineCompletionContributor extends CompletionContributor {
     extend(CompletionType.BASIC, PlatformPatterns.psiElement().withParent(HXMLValue.class).withSuperParent(2, HXMLDefine.class), createProvider());
   }
 
-  private CompletionProvider<CompletionParameters> createProvider() {
+  private CompletionProvider createProvider() {
     return new CompletionProvider() {
       @Override
       public void addCompletions(CompletionParameters parameters,

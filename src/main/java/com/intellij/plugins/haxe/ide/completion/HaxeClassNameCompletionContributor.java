@@ -192,7 +192,7 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
   private static final InsertHandler<HaxeIndexedClassLookupElement> FULL_PATH_INSERT_HANDLER = HaxeClassNameCompletionContributor::replaceElementToFullPath;
 
   private static void replaceElementToFullPath(final InsertionContext context, final HaxeIndexedClassLookupElement item) {
-    WriteCommandAction.writeCommandAction(context.getProject(), context.getFile()).run(() -> {
+    WriteCommandAction.writeCommandAction(context.getFile()).run(() -> {
       FullyQualifiedInfo qualifiedInfo = item.getQualifiedInfo();
       if (qualifiedInfo != null) {
         String importPath = qualifiedInfo.toShortendImportReferenceString();

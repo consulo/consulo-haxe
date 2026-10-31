@@ -13,7 +13,7 @@ import consulo.language.util.ProcessingContext;
 import java.util.Map;
 import java.util.Set;
 
-import static com.intellij.patterns.PsiJavaPatterns.psiElement;
+import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.PPEXPRESSION;
 import consulo.language.editor.completion.CompletionProvider;
 import com.intellij.plugins.haxe.HaxeLanguage;

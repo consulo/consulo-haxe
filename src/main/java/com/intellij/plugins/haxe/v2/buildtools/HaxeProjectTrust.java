@@ -98,7 +98,7 @@ public final class HaxeProjectTrust {
       return;
     }
     NotificationAction trustAction =
-      new NotificationAction(HaxeBundle.message("haxe.trust.notification.action")) {
+      new NotificationAction(HaxeBundle.messageValue("haxe.trust.notification.action")) {
         @Override
         public void actionPerformed(AnActionEvent e, Notification notification) {
           if (confirmForAction(project, HaxeBundle.message("haxe.trust.action.project.evaluation"))) {

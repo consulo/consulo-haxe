@@ -37,7 +37,7 @@ public class HaxeLambdaCompletionContributor extends CompletionContributor {
 
 
   public HaxeLambdaCompletionContributor() {
-    CompletionProvider<CompletionParameters> provider = new CompletionProvider() {
+    CompletionProvider provider = new CompletionProvider() {
       @Override
       public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,

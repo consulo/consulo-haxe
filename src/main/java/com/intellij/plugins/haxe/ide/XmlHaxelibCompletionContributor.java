@@ -67,7 +67,7 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
            createVersionCompletionProvider());
   }
 
-  private CompletionProvider<CompletionParameters> createVersionCompletionProvider() {
+  private CompletionProvider createVersionCompletionProvider() {
     return new CompletionProvider() {
       @Override
       public void addCompletions(CompletionParameters parameters,
@@ -112,7 +112,7 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
     return tag.getAttribute("name").getValue();
   }
 
-  private static CompletionProvider<CompletionParameters> createNameCompletionProvider() {
+  private static CompletionProvider createNameCompletionProvider() {
     return new CompletionProvider() {
       @Override
       public void addCompletions(CompletionParameters parameters,

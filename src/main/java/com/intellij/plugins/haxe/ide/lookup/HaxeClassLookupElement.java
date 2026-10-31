@@ -83,7 +83,7 @@ public class HaxeClassLookupElement extends LookupElement implements HaxePsiLook
 
     model = haxeClass.getModel();
     if (model == null) {
-      presentableText = myComponentNamePresentation.getPresentableText();
+      presentableText = myComponentNamePresentation.getPresentableText().get();
     }
     else {
       presentableText = model.getName();

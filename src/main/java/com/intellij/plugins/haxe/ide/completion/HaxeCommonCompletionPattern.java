@@ -31,7 +31,7 @@ import lombok.CustomLog;
 
 import org.jspecify.annotations.Nullable;
 
-import static consulo.language.editor.impl.internal.completion.CompletionUtil.DUMMY_IDENTIFIER_TRIMMED;
+import static consulo.language.editor.completion.CompletionUtilCore.DUMMY_IDENTIFIER_TRIMMED;
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 
 public class HaxeCommonCompletionPattern {

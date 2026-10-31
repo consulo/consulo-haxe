@@ -19,7 +19,6 @@ package com.intellij.plugins.haxe.ide.actions;
 
 import consulo.language.editor.hint.HintManager;
 import consulo.language.editor.hint.QuestionAction;
-import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.language.editor.intention.HintAction;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
@@ -43,6 +42,8 @@ import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 import consulo.localize.LocalizeValue;
+import consulo.application.Application;
+import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
 
 /**
  * @author: Fedor.Korotkov
@@ -80,7 +81,7 @@ public class HaxeTypeAddImportIntentionAction implements HintAction, QuestionAct
 
   @Override
   public LocalizeValue getName() {
-    return LocalizeValue.of(getText());
+    return getText();
   }
 
 
@@ -103,9 +104,11 @@ public class HaxeTypeAddImportIntentionAction implements HintAction, QuestionAct
         return true;
       };
       ApplicationManager.getApplication().invokeLater(() -> {
-      new PsiTargetNavigator<>(psiElements)
-        .createPopup(project, HaxeBundle.message("choose.class.to.import.title"), processor)
-        .showInBestPositionFor(editor);
+      Application.get().getInstance(PsiTargetNavigationService.class)
+        .<PsiElement>newNavigator(() -> List.of(psiElements))
+        .title(LocalizeValue.of(HaxeBundle.message("choose.class.to.import.title")))
+        .processor(processor)
+        .createPopup(project, popup -> popup.showInBestPositionFor(editor));
       });
     }
     else if (!candidates.isEmpty())  {
@@ -116,7 +119,7 @@ public class HaxeTypeAddImportIntentionAction implements HintAction, QuestionAct
   private void doImport(final PsiElement component) {
     PsiFile file = myType.getContainingFile();
 
-    WriteCommandAction.writeCommandAction(myType.getProject(), file)
+    WriteCommandAction.writeCommandAction(file)
       .run(() -> {
         // addImport records the import on the fragment (not its text) in the
         // evaluate window; inserts a statement in an ordinary file

@@ -4,7 +4,7 @@ import consulo.language.editor.completion.CompletionContributor;
 import consulo.language.editor.completion.CompletionParameters;
 import consulo.language.editor.completion.CompletionResultSet;
 import consulo.language.editor.completion.CompletionType;
-import consulo.language.editor.impl.internal.completion.CompletionUtil;
+import consulo.language.editor.completion.CompletionUtilCore;
 import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.language.pattern.StandardPatterns;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -13,7 +13,7 @@ import consulo.language.util.ProcessingContext;
 
 import java.util.*;
 
-import static consulo.language.editor.impl.internal.completion.CompletionUtil.DUMMY_IDENTIFIER_TRIMMED;
+import static consulo.language.editor.completion.CompletionUtilCore.DUMMY_IDENTIFIER_TRIMMED;
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.*;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isPreviousTextHash;

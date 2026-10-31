@@ -24,6 +24,7 @@ import com.intellij.plugins.haxe.model.fixer.HaxeMissingSemicolonFixer;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiErrorElement;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.localize.LocalizeValue;
 
 @ExtensionImpl
 public class MissingSemicolonQuickFixProvider implements ErrorQuickFixProvider {
@@ -35,7 +36,7 @@ public class MissingSemicolonQuickFixProvider implements ErrorQuickFixProvider {
     if (MISSING_SEMICOLON.equals(errorElement.getErrorDescription())) {
 
       HaxeMissingSemicolonFixer action = addMissingSemicolon(errorElement);
-      builder.registerFix(action, null, "Add semicolon", errorElement.getTextRange(), null);
+      builder.registerFix(action, null, LocalizeValue.localizeTODO("Add semicolon"), errorElement.getTextRange(), null);
     }
   }
 

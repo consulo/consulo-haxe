@@ -504,7 +504,7 @@ public abstract class HaxeIntroduceHandler implements RefactoringActionHandler {
     final PsiElement expression = operation.getInitializer();
     final Project project = operation.getProject();
 
-    PsiElement result = WriteCommandAction.writeCommandAction(project, expression.getContainingFile())
+    PsiElement result = WriteCommandAction.writeCommandAction(expression.getContainingFile())
       .withName(getActionName())
       .withGroupId(getActionName())
       .compute(() -> {
