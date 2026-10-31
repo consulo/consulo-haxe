@@ -16,97 +16,44 @@
 package com.intellij.plugins.haxe.compilation;
 
 import com.intellij.plugins.haxe.util.CompilationContext;
-import org.jspecify.annotations.Nullable;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.Charset;
-import java.util.concurrent.TimeUnit;
+import consulo.process.ProcessOutputTypes;
+import consulo.process.event.ProcessEvent;
+import consulo.process.event.ProcessListener;
+import consulo.util.dataholder.Key;
 
 /**
- * Runs the compiler and handles its output.
+ * Handles the compiler's output.
  *
- * Consulo: a plain output pump over the Process rather than an OS process handler (that
- * one is platform-internal); the caller needs the Process itself to stop the whole tree on
- * cancel (see HaxeProcessTreeUtil).
+ * Consulo: a listener on the platform process handler (built by the process handler factory)
+ * rather than a process handler subclass; the name stays for upstream merges.
  *
  * Created by ebishton on 6/14/17.
  */
-public class HaxeCompilerProcessHandler {
+public class HaxeCompilerProcessHandler implements ProcessListener {
 
   static final String STDERR_PREFIX = "(stderr) ";
 
   final CompilationContext context;
-  private final Process process;
-  private final String commandLine;
-  private final Charset charset;
-  private @Nullable Thread stdoutReader;
-  private @Nullable Thread stderrReader;
 
-  public HaxeCompilerProcessHandler(CompilationContext context,
-                                    Process process,
-                                    /**/ String commandLine,
-                                    @Nullable Charset charset) {
+  public HaxeCompilerProcessHandler(CompilationContext context) {
     this.context = context;
-    this.process = process;
-    this.commandLine = commandLine;
-    this.charset = charset == null ? Charset.defaultCharset() : charset;
   }
 
-  public Process getProcess() {
-    return process;
-  }
-
-  public void startNotify() {
-    stdoutReader = startReader(process.getInputStream(), "", "output stream of " + commandLine);
-    stderrReader = startReader(process.getErrorStream(), STDERR_PREFIX, "error stream of " + commandLine);
-  }
-
-  /** True once the process ended and all its output was handled. */
-  public boolean waitFor(long timeoutMillis) {
-    try {
-      if (!process.waitFor(timeoutMillis, TimeUnit.MILLISECONDS)) return false;
-      if (stdoutReader != null) stdoutReader.join();
-      if (stderrReader != null) stderrReader.join();
-      return true;
-    }
-    catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-      return false;
-    }
-  }
-
-  public int getExitCode() {
-    int exitCode = process.exitValue();
+  @Override
+  public void processTerminated(ProcessEvent event) {
+    int exitCode = event.getExitCode();
     if (exitCode != 0) {
       context.handleOutput(new String[]{"Command exited with an error code : " + exitCode});
     }
-    return exitCode;
   }
 
-  private Thread startReader(InputStream stream, String prefix, String name) {
-    Thread thread = new Thread(() -> {
-      try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, charset))) {
-        String line;
-        while ((line = reader.readLine()) != null) {
-          if (!line.trim().isEmpty()) {// avoid empty lines
-            notifyTextAvailable(prefix + line);
-          }
-        }
-      }
-      catch (IOException ignored) {
-        // the stream closes when the process is destroyed
-      }
-    }, name);
-    thread.setDaemon(true);
-    thread.start();
-    return thread;
-  }
-
-  private synchronized void notifyTextAvailable(String text) {
-    context.handleOutput(new String[]{text});
+  @Override
+  public void onTextAvailable(ProcessEvent event, Key outputType) {
+    if (ProcessOutputTypes.SYSTEM.equals(outputType)) return;
+    String text = event.getText();
+    if(text.trim().length()>0) {// avoid empty lines
+      context.handleOutput(new String[]{ProcessOutputTypes.STDERR.equals(outputType) ? STDERR_PREFIX + text : text});
+    }
     // TODO mlo: add support for compiler new output format
   }
 }

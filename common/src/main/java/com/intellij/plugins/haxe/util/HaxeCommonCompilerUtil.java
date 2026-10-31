@@ -18,6 +18,15 @@
  */
 package com.intellij.plugins.haxe.util;
 
+import java.util.Map;
+import java.util.HashMap;
+import consulo.process.event.ProcessListener;
+import consulo.process.event.ProcessEvent;
+import consulo.process.cmd.GeneralCommandLine;
+import consulo.process.ProcessHandlerBuilderFactory;
+import consulo.process.ProcessHandler;
+import consulo.process.ExecutionException;
+import consulo.application.Application;
 import consulo.logging.Logger;
 import consulo.util.io.FileUtil;
 import consulo.util.lang.StringUtil;
@@ -88,27 +97,41 @@ public class HaxeCommonCompilerUtil {
         context.infoHandler(HaxeCompilerBundle.message("compiler.output.file", context.getOutputFileName()));
 
 
-        // Consulo: a plain Process with its own output pump - cancellation needs the Process
-        // itself to stop the whole process tree
-        final String commandLineString = String.join(" ", commandLine);
-        final ProcessBuilder processBuilder =
-          HaxeSdkUtilBase.createProcessBuilder(commandLine, workingDirectory, context.getHaxeSdkData());
+        // Consulo: a platform process handler; stopping it stops the whole process tree
+        // (hxcpp builds spawn many native compiler children that outlive the root process)
+        final GeneralCommandLine generalCommandLine = new GeneralCommandLine(commandLine).withCharset(Charset.defaultCharset());
+        if (workingDirectory != null) {
+          generalCommandLine.withWorkingDirectory(workingDirectory.toPath());
+        }
+        // patched over the effective environment: the SDK folders go in front of the real PATH instead of replacing it
+        Map<String, String> environment = new HashMap<>(generalCommandLine.getEffectiveEnvironment());
+        generalCommandLine.withEnvironment(HaxeSdkUtilBase.patchEnvironment(environment, context.getHaxeSdkData()));
+        generalCommandLine.withParentEnvironmentType(GeneralCommandLine.ParentEnvironmentType.NONE);
 
-        final HaxeCompilerProcessHandler processHandler =
-          new HaxeCompilerProcessHandler(context, processBuilder.start(), commandLineString, Charset.defaultCharset());
+        final ProcessHandler processHandler = Application.get().getInstance(ProcessHandlerBuilderFactory.class)
+          .newBuilder(generalCommandLine)
+          .killable()
+          .shouldDestroyProcessRecursively(true)
+          .build();
+        processHandler.addProcessListener(new HaxeCompilerProcessHandler(context));
+        processHandler.addProcessListener(new ProcessListener() {
+          @Override
+          public void processTerminated(ProcessEvent event) {
+            int exitcode = event.getExitCode();
+            hasErrors.set(exitcode != 0);
+            if (exitcode < 0) {
+              context.infoHandler(HaxeCommonBundle.message("negative.error.code.message"));
+            }
+          }
+        });
 
         processHandler.startNotify();
         if (waitFor(context, processHandler)){
           return false;
         }
-        int exitcode = processHandler.getExitCode();
-        hasErrors.set(exitcode != 0);
-        if (exitcode < 0) {
-          context.infoHandler(HaxeCommonBundle.message("negative.error.code.message"));
-        }
       }
     }
-    catch (IOException e) {
+    catch (ExecutionException e) {
       context.errorHandler(HaxeCommonBundle.message("process.threw.exception", e.getMessage()));
       hasErrors.set(true);
       return false;
@@ -117,7 +140,7 @@ public class HaxeCommonCompilerUtil {
     return !hasErrors.get();
   }
 
-  private static boolean waitFor(CompilationContext context, HaxeCompilerProcessHandler processHandler) {
+  private static boolean waitFor(CompilationContext context, ProcessHandler processHandler) {
     long killDeadline = -1;
     boolean unresponsiveReported = false;
     while (!processHandler.waitFor(200)) {
@@ -126,14 +149,14 @@ public class HaxeCommonCompilerUtil {
           context.infoHandler(HaxeCompilerBundle.message("compiler.cancellation.stopping.process"));
           // ask the whole tree to stop (SIGTERM on Unix; on Windows this already terminates),
           // hxcpp builds spawn many native compiler children that outlive the root process
-          HaxeProcessTreeUtil.destroyProcessTree(processHandler.getProcess());
+          processHandler.destroyProcess();
           killDeadline = System.currentTimeMillis() + GRACEFUL_STOP_TIMEOUT;
         }
         else if (!unresponsiveReported && System.currentTimeMillis() > killDeadline) {
           // the process survived the graceful stop attempt; the context decides whether
           // to kill it outright or leave the decision to the user, so keep waiting here
           unresponsiveReported = true;
-          context.handleUnresponsiveProcess(processHandler.getProcess());
+          context.handleUnresponsiveProcess(processHandler);
         }
       }
     }

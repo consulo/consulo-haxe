@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.haxe.process.HaxeOSProcessHandler;
+import consulo.process.ProcessHandler;
 import consulo.process.ProcessOutputType;
 import consulo.disposer.Disposable;
 import consulo.application.ApplicationManager;
@@ -197,7 +197,7 @@ abstract class HaxeServerProcessManager<P extends HaxeServerProcess> implements 
     process.start(commandLine, stdio, this::terminatedMessage, (handler, exitCode) -> onTerminated(process, handler, exitCode));
   }
 
-  private synchronized void onTerminated(P process, HaxeOSProcessHandler handler, int exitCode) {
+  private synchronized void onTerminated(P process, ProcessHandler handler, int exitCode) {
     // a deliberate stop clears the handler first, so a matching handler means the process died on its own
     if (process.handler() != handler) return;
     log.info("haxe server process terminated with exit code " + exitCode + " (" + process.id + ")");
