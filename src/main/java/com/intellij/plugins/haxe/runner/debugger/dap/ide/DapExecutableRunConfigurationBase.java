@@ -1,5 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 
+import consulo.process.ProcessHandlerBuilderFactory;
+import consulo.process.ProcessHandler;
+import consulo.execution.process.ProcessTerminatedListener;
+import consulo.execution.configuration.CommandLineState;
+import consulo.application.Application;
 import consulo.process.ExecutionException;
 import consulo.execution.executor.Executor;
 import consulo.execution.configuration.ConfigurationFactory;
@@ -15,7 +20,6 @@ import consulo.util.xml.serializer.JDOMExternalizerUtil;
 import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HxcppExecutables;
-import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
 import consulo.process.cmd.ParametersListUtil;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -86,7 +90,23 @@ public abstract class DapExecutableRunConfigurationBase extends DapRunConfigurat
   @Override
   public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
-    return new DapCommandLineRunningState(env, this::createCommandLine);
+    return new CommandLineState(env) {
+      @Override
+      protected ProcessHandler startProcess() throws ExecutionException {
+        ProcessHandler handler = startProcessHandler(createCommandLine());
+        ProcessTerminatedListener.attach(handler, getProject());
+        return handler;
+      }
+    };
+  }
+
+  /** The handler a run or debug session starts the executable with. */
+  public static ProcessHandler startProcessHandler(GeneralCommandLine commandLine) throws ExecutionException {
+    return Application.get().getInstance(ProcessHandlerBuilderFactory.class)
+      .newBuilder(commandLine)
+      .colored()
+      .killable()
+      .build();
   }
 
   // --- resolution ---
@@ -109,7 +129,8 @@ public abstract class DapExecutableRunConfigurationBase extends DapRunConfigurat
    */
   public @Nullable Path resolveExecutableOrNull() {
     if (executablePath.isBlank()) return null;
-    if (usesBuiltExecutable()) return HaxeActionBeforeRunTaskProvider.builtExecutable(this);
+    // Consulo: TODO ${executable} comes from the Haxe build step (HaxeActionBeforeRunTaskProvider, still in legacy/)
+    if (usesBuiltExecutable()) return null;
     return resolveAgainstModule(executablePath);
   }
 

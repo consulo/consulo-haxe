@@ -218,6 +218,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.runner.debugger.dap;
   exports com.intellij.plugins.haxe.runner.debugger.dap.ide;
   exports com.intellij.plugins.haxe.runner.debugger.hashlink;
+  exports com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
   exports com.intellij.plugins.haxe.spellchecker;
   exports com.intellij.plugins.haxe.util;
   exports com.intellij.plugins.haxe.util.ui;
