@@ -5,7 +5,6 @@ import consulo.ide.impl.idea.ide.actions.RevealFileAction;
 import consulo.ui.NotificationType;
 import consulo.ui.ex.action.ActionManager;
 import com.intellij.openapi.actionSystem.ActionUiKind;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;
@@ -95,10 +94,6 @@ final class HaxelibExplorerActions {
       return panel.selectedUserObject() instanceof LibraryRow row ? row : null;
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.EDT;
-    }
 
     boolean confirmRemoval(String target) {
       return Messages.showYesNoDialog(panel.getProject(),

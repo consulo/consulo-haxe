@@ -50,9 +50,9 @@ public class HaxeMacroCompletionContributor extends CompletionContributor {
 
   public HaxeMacroCompletionContributor() {
     extend(CompletionType.BASIC, inReificationOrMacro,
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                reificationAndMacroIds(result, parameters.getOriginalPosition(), parameters.getOriginalFile());

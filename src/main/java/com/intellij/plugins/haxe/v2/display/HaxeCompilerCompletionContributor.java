@@ -22,7 +22,7 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompletionMode;
 import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.Icon;
+import consulo.ui.image.Image;
 
 /**
  * Completion in the compiler-only mode. It offers the compilation server's
@@ -123,7 +123,7 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
       case NAME_WITH_IMPORT -> element.withInsertHandler((context, lookup) -> addImport(context, item));
       case QUALIFIED_PATH -> element.withInsertHandler((context, lookup) -> insertQualifiedPath(context, item));
     };
-    Icon icon = iconOf(item);
+    Image icon = iconOf(item);
     if (icon != null) element = element.withIcon(icon);
     if (item.type() != null) element = element.withTypeText(item.type().presentable());
     if (item.detail() != null && !item.detail().isEmpty() && !item.detail().equals(lookupString)) {
@@ -145,7 +145,7 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
     context.getDocument().replaceString(context.getStartOffset(), context.getTailOffset(), item.detail());
   }
 
-  private static Icon iconOf(CompletionItem item) {
+  private static Image iconOf(CompletionItem item) {
     if (item.isType()) return typeIcon(item.moduleTypeKind());
     if (item.isField()) return item.type() != null && item.type().isFunction() ? HaxeIcons.Method : HaxeIcons.Field;
     if (item.isEnumField()) return HaxeIcons.Enum;
@@ -154,7 +154,7 @@ public class HaxeCompilerCompletionContributor extends CompletionContributor {
     return null;
   }
 
-  private static Icon typeIcon(String moduleTypeKind) {
+  private static Image typeIcon(String moduleTypeKind) {
     return switch (moduleTypeKind == null ? "" : moduleTypeKind) {
       case "interface" -> HaxeIcons.Interface;
       case "enum" -> HaxeIcons.Enum;

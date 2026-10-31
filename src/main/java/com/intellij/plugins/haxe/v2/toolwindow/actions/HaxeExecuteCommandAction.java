@@ -5,7 +5,6 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import icons.HaxeIcons;
 import consulo.application.AllIcons;
 import consulo.ide.impl.idea.ide.util.PropertiesComponent;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DumbAwareAction;
 import consulo.project.Project;
@@ -66,8 +65,4 @@ public final class HaxeExecuteCommandAction extends DumbAwareAction {
     e.getPresentation().setEnabled(e.getProject() != null);
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 }

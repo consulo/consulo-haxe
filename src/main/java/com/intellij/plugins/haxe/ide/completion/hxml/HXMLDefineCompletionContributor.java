@@ -54,9 +54,9 @@ public class HXMLDefineCompletionContributor extends CompletionContributor {
   }
 
   private CompletionProvider<CompletionParameters> createProvider() {
-    return new CompletionProvider<>() {
+    return new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
 

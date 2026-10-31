@@ -39,14 +39,14 @@ public class HaxeStringQnameCompletionContributor extends CompletionContributor 
            new QnameProvider());
   }
 
-  private static final class QnameProvider extends CompletionProvider<CompletionParameters> {
+  private static final class QnameProvider implements CompletionProvider {
 
     // a qualified name in progress: word segments separated by dots, the
     // last one possibly empty (caret right after a dot)
     private static final Pattern QNAME_IN_PROGRESS = Pattern.compile("[A-Za-z_]\\w*(?:\\.\\w*)*");
 
     @Override
-    protected void addCompletions(CompletionParameters parameters,
+    public void addCompletions(CompletionParameters parameters,
                                   ProcessingContext context,
                                   CompletionResultSet result) {
       PsiFile file = parameters.getOriginalFile();

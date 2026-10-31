@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import consulo.application.AllIcons;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DumbAwareAction;
 import consulo.project.Project;
@@ -66,8 +65,4 @@ public final class HaxeRemoveNodeAction extends DumbAwareAction {
     }
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.EDT;
-  }
 }

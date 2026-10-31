@@ -23,6 +23,7 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.wizard.HaxeModuleBuilder;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 /**
  * The legacy HAXE_MODULE type, kept registered so old projects still open.
@@ -51,7 +52,7 @@ public class HaxeModuleType extends ModuleType<HaxeModuleBuilder> {
   }
 
   @Override
-  public Icon getNodeIcon(boolean isOpened) {
+  public Image getNodeIcon(boolean isOpened) {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 

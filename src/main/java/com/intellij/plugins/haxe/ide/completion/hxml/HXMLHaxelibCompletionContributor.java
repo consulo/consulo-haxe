@@ -84,9 +84,9 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
 
   private CompletionProvider<CompletionParameters> getNameProvider() {
 
-    return new CompletionProvider<>() {
+    return new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
 
@@ -120,9 +120,9 @@ public class HXMLHaxelibCompletionContributor extends CompletionContributor {
     };
   }
   private CompletionProvider<CompletionParameters> getVersionProvider() {
-    return new CompletionProvider<>() {
+    return new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
 

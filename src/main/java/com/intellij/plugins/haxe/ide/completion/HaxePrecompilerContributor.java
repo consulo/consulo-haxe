@@ -21,9 +21,9 @@ public class HaxePrecompilerContributor extends CompletionContributor {
   public HaxePrecompilerContributor() {
     extend(CompletionType.BASIC,
            psiElement().withElementType(PPEXPRESSION),
-           new CompletionProvider<>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                addDefinitions(result, parameters.getOriginalFile());

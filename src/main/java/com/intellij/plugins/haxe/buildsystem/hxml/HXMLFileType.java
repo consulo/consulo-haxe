@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
 import java.nio.charset.StandardCharsets;
+import consulo.ui.image.Image;
 
 public class HXMLFileType extends LanguageFileType {
 
@@ -47,7 +48,7 @@ public class HXMLFileType extends LanguageFileType {
     return DEFAULT_EXTENSION;
   }
 
-  public Icon getIcon() {
+  public Image getIcon() {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 

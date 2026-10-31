@@ -27,9 +27,9 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPatte
 public class HaxeLambdaCompletionContributor extends CompletionContributor {
 
   public HaxeLambdaCompletionContributor() {
-    CompletionProvider<CompletionParameters> provider = new CompletionProvider<>() {
+    CompletionProvider<CompletionParameters> provider = new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
         addLambdas(parameters, result);

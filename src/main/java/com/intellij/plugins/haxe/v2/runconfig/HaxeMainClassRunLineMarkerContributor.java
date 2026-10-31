@@ -5,7 +5,6 @@ import consulo.execution.debug.DefaultDebugExecutor;
 import consulo.execution.executor.DefaultRunExecutor;
 import consulo.execution.lineMarker.RunLineMarkerContributor;
 import consulo.application.AllIcons;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.project.Project;
@@ -103,9 +102,5 @@ public final class HaxeMainClassRunLineMarkerContributor extends RunLineMarkerCo
       HaxeProgramLaunches.launchBuildAndRun(project, launch.buildFile(), launch.kind(), launch.targetOutput(), executor);
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.BGT;
-    }
   }
 }

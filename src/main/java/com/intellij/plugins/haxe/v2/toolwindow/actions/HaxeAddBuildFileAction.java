@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.fileChooser.FileChooser;
 import consulo.fileChooser.FileChooserDescriptor;
@@ -70,8 +69,4 @@ public final class HaxeAddBuildFileAction extends DumbAwareAction {
     };
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.EDT;
-  }
 }

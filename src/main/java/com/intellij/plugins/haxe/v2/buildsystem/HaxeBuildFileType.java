@@ -3,6 +3,7 @@ package com.intellij.plugins.haxe.v2.buildsystem;
 import icons.HaxeIcons;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 /**
  * The kinds of Haxe build/project files shown in the Haxe tool window tree.
@@ -17,13 +18,13 @@ public enum HaxeBuildFileType {
   /** A plain hxp build script (arbitrary Haxe run via {@code haxelib run hxp}) - no lime semantics. */
   HXP_SCRIPT(HaxeIcons.HAXE_LOGO);
 
-  private final Icon icon;
+  private final Image icon;
 
-  HaxeBuildFileType(Icon icon) {
+  HaxeBuildFileType(Image icon) {
     this.icon = icon;
   }
 
-  public Icon getIcon() {
+  public Image getIcon() {
     return icon;
   }
 }

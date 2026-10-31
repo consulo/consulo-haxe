@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DumbAwareAction;
 import consulo.project.Project;
@@ -38,8 +37,4 @@ public final class HaxeAddUndefineAction extends DumbAwareAction {
     e.getPresentation().setEnabledAndVisible(HaxeAddDefineAction.selectedOverridesBuildFilePath(panel) != null);
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.EDT;
-  }
 }

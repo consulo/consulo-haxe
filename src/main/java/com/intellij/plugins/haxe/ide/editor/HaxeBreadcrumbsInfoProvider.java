@@ -10,6 +10,7 @@ import consulo.ide.impl.idea.ui.breadcrumbs.BreadcrumbsProvider;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HaxeBreadcrumbsInfoProvider implements BreadcrumbsProvider {
 
@@ -62,7 +63,7 @@ public class HaxeBreadcrumbsInfoProvider implements BreadcrumbsProvider {
     }
 
     @Override
-    public @Nullable Icon getElementIcon(PsiElement element) {
+    public @Nullable Image getElementIcon(PsiElement element) {
         HaxeComponentType componentType = HaxeComponentType.typeOf(element);
         return componentType == null ? null : componentType.getIcon();
     }

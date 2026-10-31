@@ -29,9 +29,9 @@ public class HaxeSyntheticMemberCompletionContributor extends CompletionContribu
     .and(psiElement().withSuperParent(2, HaxeReferenceExpression.class));
 
   public HaxeSyntheticMemberCompletionContributor() {
-    extend(CompletionType.BASIC, ELEMENT_CAPTURE, new CompletionProvider<>() {
+    extend(CompletionType.BASIC, ELEMENT_CAPTURE, new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
         boolean newExpression = identifierInNewExpression.accepts(parameters.getOriginalPosition());

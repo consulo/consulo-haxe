@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.tools;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;
 import consulo.application.dumb.DumbAware;
@@ -16,10 +15,6 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
  */
 public final class HaxeToolsEditorGroup extends DefaultActionGroup implements DumbAware {
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 
   @Override
   public void update(AnActionEvent e) {

@@ -34,6 +34,7 @@ import icons.HaxeIcons;
 import javax.swing.*;
 import java.util.List;
 import java.util.Properties;
+import consulo.ui.image.Image;
 
 /**
  * @author: Fedor.Korotkov
@@ -86,7 +87,7 @@ public class HaxeFileTemplateUtil {
     return templateName;
   }
 
-  public static Icon getTemplateIcon(String name) {
+  public static Image getTemplateIcon(String name) {
     name = getTemplateShortName(name);
     if ("Class".equals(name)) {
       return HaxeIcons.Class;

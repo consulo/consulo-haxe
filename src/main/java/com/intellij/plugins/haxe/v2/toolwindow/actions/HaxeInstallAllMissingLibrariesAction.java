@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import consulo.ui.NotificationType;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.application.progress.ProgressIndicator;
 import consulo.ui.ex.action.DumbAwareAction;
@@ -44,10 +43,6 @@ public final class HaxeInstallAllMissingLibrariesAction extends DumbAwareAction 
     e.getPresentation().setEnabledAndVisible(!panel.getSelectedGroupMissingLibraries().isEmpty());
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.EDT;
-  }
 
   private static void installAllInBackground(Project project, List<LibraryNode> missing) {
     String progressTitle = HaxeBundle.message("haxe.toolwindow.install.all.missing.progress");

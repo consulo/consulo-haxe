@@ -13,6 +13,7 @@ import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HaxeMacroLookupElement extends LookupElement implements HaxeLookupElement {
   @Getter private final HaxeCompletionPriorityData priority = new HaxeCompletionPriorityData();
@@ -27,7 +28,7 @@ public class HaxeMacroLookupElement extends LookupElement implements HaxeLookupE
   private String typeText;
   private boolean strikeout = false;
   private boolean bold = false;
-  private Icon icon = null;
+  private Image icon = null;
 
   public static HaxeMacroLookupElement create(HaxeComponentName componentName, HaxeGenericResolver resolver) {
     HaxeBaseMemberModel model = HaxeBaseMemberModel.fromPsi(componentName);

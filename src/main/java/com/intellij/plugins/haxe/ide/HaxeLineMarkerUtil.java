@@ -17,6 +17,7 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.*;
 import java.util.List;
 import java.util.function.Supplier;
+import consulo.ui.image.Image;
 
 
 public class HaxeLineMarkerUtil {
@@ -57,7 +58,7 @@ public class HaxeLineMarkerUtil {
 
             final boolean overrides = fromInterface;
             final PsiElement element = methodDeclaration.getComponentName().getIdentifier().getFirstChild();
-            final Icon icon = overrides ? AllIcons.Gutter.OverridingMethod : AllIcons.Gutter.ImplementingMethod;
+            final Image icon = overrides ? AllIcons.Gutter.OverridingMethod : AllIcons.Gutter.ImplementingMethod;
             Supplier<String> accessibleNameProvider = () -> overrides ? "Overriding Method" : "Implementing Method";
 
             HaxeLineMarkerMemberNavigator haxeLineMarkerMemberNavigator = new HaxeLineMarkerMemberNavigator(HaxeComponentType.METHOD, methodName, true, false, !overrides && !fromAbstract) {
@@ -199,7 +200,7 @@ public class HaxeLineMarkerUtil {
 
         String declarationName = componentWithDeclarationList.getName();
         final PsiElement element = componentName.getIdentifier().getFirstChild();
-        Icon icon = isTypeDef ? AllIcons.Gutter.ImplementedMethod : HaxeIcons.TYPEDEF_GUTTER;
+        Image icon = isTypeDef ? AllIcons.Gutter.ImplementedMethod : HaxeIcons.TYPEDEF_GUTTER;
 
         boolean isTypedef = componentWithDeclarationList instanceof HaxeTypedefDeclaration;
         String accessibleNameProviderText = isTypedef ? "Go to Implementation" : "Go to Typedef";

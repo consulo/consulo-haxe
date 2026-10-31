@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.tools;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.language.editor.CommonDataKeys;
 import consulo.ui.ex.action.DumbAwareAction;
@@ -24,10 +23,6 @@ import java.util.List;
  */
 abstract class HaxeFileToolAction extends DumbAwareAction {
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 
   @Override
   public void update(AnActionEvent e) {

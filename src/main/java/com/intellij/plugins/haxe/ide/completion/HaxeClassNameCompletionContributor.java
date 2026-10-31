@@ -60,9 +60,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
 
     extend(CompletionType.BASIC,
            psiElement().and(inImportOrUsing),
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                HaxeReference reference = PsiTreeUtil.getParentOfType(parameters.getPosition(), HaxeReference.class);
@@ -73,9 +73,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
 
     extend(CompletionType.BASIC,
             isSimpleIdentifier.andNot(inImportOrUsing),
-            new CompletionProvider<CompletionParameters>() {
+            new CompletionProvider() {
                 @Override
-                protected void addCompletions(CompletionParameters parameters,
+                public void addCompletions(CompletionParameters parameters,
                                               ProcessingContext context,
                                               CompletionResultSet result) {
                     final PsiFile file = parameters.getOriginalFile();
@@ -86,9 +86,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
 
       extend(CompletionType.SMART,
               inFunctionTypeTag,
-              new CompletionProvider<CompletionParameters>() {
+              new CompletionProvider() {
                   @Override
-                  protected void addCompletions(CompletionParameters parameters,
+                  public void addCompletions(CompletionParameters parameters,
                                                 ProcessingContext context,
                                                 CompletionResultSet result) {
                       final PsiFile file = parameters.getOriginalFile();
@@ -99,9 +99,9 @@ public class HaxeClassNameCompletionContributor extends CompletionContributor {
 
     extend(CompletionType.BASIC,
            inComplexExpression.andNot(inImportOrUsing),
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                HaxeReference leftReference =

@@ -6,7 +6,6 @@ import consulo.ide.impl.idea.ide.DefaultTreeExpander;
 import consulo.disposer.Disposable;
 import consulo.ui.ex.action.ActionManager;
 import consulo.ui.ex.action.ActionToolbar;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;
@@ -869,9 +868,5 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
       reload(true);
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.BGT;
-    }
   }
 }

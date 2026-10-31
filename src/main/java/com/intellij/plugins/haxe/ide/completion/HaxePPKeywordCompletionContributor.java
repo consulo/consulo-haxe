@@ -28,9 +28,9 @@ public class HaxePPKeywordCompletionContributor extends CompletionContributor {
     extend(CompletionType.BASIC,
            psiElement().inFile(StandardPatterns.instanceOf(HaxeFile.class))
              .andNot(idInExpression.and(inComplexExpression)),
-           new CompletionProvider<>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                suggestKeywords(parameters.getPosition(), result, context);

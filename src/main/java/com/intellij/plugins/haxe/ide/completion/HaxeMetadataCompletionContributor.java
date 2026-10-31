@@ -41,9 +41,9 @@ public class HaxeMetadataCompletionContributor extends CompletionContributor {
 
     public HaxeMetadataCompletionContributor() {
     extend(CompletionType.BASIC, ELEMENT_CAPTURE,
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                  PsiElement position = parameters.getPosition();

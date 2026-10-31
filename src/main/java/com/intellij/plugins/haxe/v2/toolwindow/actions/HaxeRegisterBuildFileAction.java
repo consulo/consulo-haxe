@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.language.editor.CommonDataKeys;
 import consulo.ui.ex.action.DumbAwareAction;
@@ -60,8 +59,4 @@ public final class HaxeRegisterBuildFileAction extends DumbAwareAction {
       .showInBestPositionFor(e.getDataContext());
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 }

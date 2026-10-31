@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.runner.debugger;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.ToggleAction;
 import consulo.application.dumb.DumbAware;
@@ -40,8 +39,4 @@ public final class HaxeToStringRenderToggleAction extends ToggleAction implement
     push.accept(selected);
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 }

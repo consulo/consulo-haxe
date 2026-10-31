@@ -29,6 +29,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HaxeLookupElementFactory {
   public static LookupElementBuilder create(HaxeModel model) {
@@ -57,7 +58,7 @@ public class HaxeLookupElementFactory {
     String name = StringUtil.defaultIfEmpty(alias, model.getName());
     String presentableText = null;
     String tailText = getParentPath(model);
-    Icon icon = null;
+    Image icon = null;
 
 
     if (presentation != null) {
@@ -91,7 +92,7 @@ public class HaxeLookupElementFactory {
 
     String name = StringUtil.defaultIfEmpty(alias, namedComponent.getName());
     String presentableText = null;
-    Icon icon = null;
+    Image icon = null;
 
     ItemPresentation presentation = namedComponent.getPresentation();
     if (presentation != null) {

@@ -27,6 +27,7 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Map;
+import consulo.ui.image.Image;
 
 public class HXMLColorSettingsPage implements ColorSettingsPage {
   private static final AttributesDescriptor[] DESCRIPTORS = new AttributesDescriptor[]{
@@ -39,7 +40,7 @@ public class HXMLColorSettingsPage implements ColorSettingsPage {
 
   @Nullable
   @Override
-  public Icon getIcon() {
+  public Image getIcon() {
     return HaxeIcons.HAXE_LOGO;
   }
 

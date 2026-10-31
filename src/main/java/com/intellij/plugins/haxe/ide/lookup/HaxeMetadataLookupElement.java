@@ -11,6 +11,7 @@ import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.ide.documentation.providers.HaxeMetadataDocumentations;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HaxeMetadataLookupElement extends LookupElement {
 
@@ -21,7 +22,7 @@ public class HaxeMetadataLookupElement extends LookupElement {
     private String typeText;
 
     private boolean insertParentheses = false;
-    private Icon icon;
+    private Image icon;
 
 
     public HaxeMetadataLookupElement(HaxeMetadataDocumentations.MetadataInfo docs) {

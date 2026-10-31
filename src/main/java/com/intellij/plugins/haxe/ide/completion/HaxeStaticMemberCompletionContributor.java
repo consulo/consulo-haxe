@@ -42,9 +42,9 @@ public class HaxeStaticMemberCompletionContributor extends CompletionContributor
 
     public HaxeStaticMemberCompletionContributor() {
     extend(CompletionType.BASIC, ELEMENT_CAPTURE,
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                final PsiFile file = parameters.getOriginalFile();

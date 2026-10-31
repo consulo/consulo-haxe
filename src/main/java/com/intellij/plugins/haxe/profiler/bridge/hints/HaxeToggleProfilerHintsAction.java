@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.bridge.hints;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.language.editor.CommonDataKeys;
@@ -21,10 +20,6 @@ public class HaxeToggleProfilerHintsAction extends AnAction implements DumbAware
     super(() -> HaxeProfilerBundle.message("haxe.profiler.hints.hide"));
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.EDT;
-  }
 
   @Override
   public void update(AnActionEvent event) {

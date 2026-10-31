@@ -36,9 +36,9 @@ public class HaxeEnumValuesCompletionContributor extends CompletionContributor {
   public HaxeEnumValuesCompletionContributor() {
     extend(CompletionType.BASIC,
            isSimpleIdentifier.andNot(inImportOrUsing),
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                addEnumValuesFromCurrentFile(result, parameters.getOriginalPosition(), parameters.getOriginalFile());

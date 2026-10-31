@@ -24,6 +24,7 @@ import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
 import consulo.language.file.FileViewProvider;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HXMLFile extends PsiFileBase {
   public HXMLFile(FileViewProvider viewProvider) {
@@ -41,7 +42,7 @@ public class HXMLFile extends PsiFileBase {
   }
 
   @Override
-  public Icon getIcon(int flags) {
+  public Image getIcon(int flags) {
     return super.getIcon(flags);
   }
 }

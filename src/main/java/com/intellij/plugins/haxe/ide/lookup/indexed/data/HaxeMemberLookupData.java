@@ -10,6 +10,7 @@ import java.util.function.Supplier;
 
 import static com.intellij.plugins.haxe.model.HaxeMethodContext.NO_EXTENSION;
 import static com.intellij.plugins.haxe.util.HaxePresentableUtil.buildTypeText;
+import consulo.ui.image.Image;
 
 public class HaxeMemberLookupData {
 
@@ -19,7 +20,7 @@ public class HaxeMemberLookupData {
     public final FullyQualifiedInfo qualifiedInfo;
     public final HaxeComponentType type;
     public final String name;
-    public final Icon icon;
+    public final Image icon;
 
     public HaxeMemberLookupData(HaxeBaseMemberModel model) {
         this.qualifiedInfo = model.getQualifiedInfo();

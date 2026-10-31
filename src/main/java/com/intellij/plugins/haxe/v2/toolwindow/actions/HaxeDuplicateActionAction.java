@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.application.ReadAction;
 import consulo.ui.ex.action.DumbAwareAction;
@@ -71,10 +70,6 @@ public final class HaxeDuplicateActionAction extends DumbAwareAction {
     e.getPresentation().setEnabledAndVisible(selected instanceof ActionNode || selected instanceof ProgramNode);
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.EDT;
-  }
 
   @Nullable
   private static CustomAction templateOf(Project project, HaxeBuildFile buildFile, @Nullable Object selected) {

@@ -29,12 +29,12 @@ import consulo.component.messagebus.MessageBusConnection;
 import kotlinx.coroutines.CoroutineScope;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.Icon;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import consulo.fileEditor.statusBar.EditorBasedStatusBarPopup;
 import consulo.util.concurrent.coroutine.CoroutineScope;
+import consulo.ui.image.Image;
 
 /**
  * The status-bar switcher for the build a Haxe file is analysed under:
@@ -165,7 +165,7 @@ public final class HaxeResolveContextWidget extends EditorBasedStatusBarPopup {
     }
 
     @Override
-    public @Nullable Icon getIconFor(Choice value) {
+    public @Nullable Image getIconFor(Choice value) {
       return value.context() != null && Objects.equals(value.context(), current) ? AllIcons.Actions.Checked : null;
     }
 

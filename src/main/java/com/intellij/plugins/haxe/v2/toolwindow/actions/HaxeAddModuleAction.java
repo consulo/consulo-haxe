@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import consulo.application.AllIcons;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.application.ReadAction;
 import consulo.ui.fileChooser.FileChooser;
@@ -73,8 +72,4 @@ public final class HaxeAddModuleAction extends DumbAwareAction {
     return null;
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 }

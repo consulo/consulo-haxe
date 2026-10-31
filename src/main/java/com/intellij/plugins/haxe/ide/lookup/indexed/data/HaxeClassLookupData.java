@@ -7,6 +7,7 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 
 import javax.swing.*;
 import java.util.function.Supplier;
+import consulo.ui.image.Image;
 
 public class HaxeClassLookupData {
 
@@ -16,7 +17,7 @@ public class HaxeClassLookupData {
     public final FullyQualifiedInfo qualifiedInfo;
     public final HaxeComponentType type;
     public final String name;
-    public final Icon icon;
+    public final Image icon;
 
     public HaxeClassLookupData(HaxeClassModel model) {
         this.qualifiedInfo = model.getQualifiedInfo();

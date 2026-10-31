@@ -49,9 +49,9 @@ import consulo.language.editor.completion.CompletionProvider;
 @CustomLog
 public class HaxeMetaTagsCompletionContributor extends CompletionContributor {
   public HaxeMetaTagsCompletionContributor() {
-    extend(CompletionType.BASIC, PlatformPatterns.psiElement(HaxeMetadataTokenTypes.META_TYPE), new CompletionProvider<>() {
+    extend(CompletionType.BASIC, PlatformPatterns.psiElement(HaxeMetadataTokenTypes.META_TYPE), new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
 

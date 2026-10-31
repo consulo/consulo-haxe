@@ -52,9 +52,9 @@ public class HaxeControllingCompletionContributor extends CompletionContributor 
     extend(CompletionType.BASIC, PlatformPatterns.psiElement(HaxeTokenTypes.ID)
              .withParent(HaxeIdentifier.class)
              .withSuperParent(2, HaxeReferenceExpression.class),
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                LinkedHashSet<CompletionResult> unfilteredCompletions = result.runRemainingContributors(parameters, true);

@@ -32,13 +32,14 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.List;
+import consulo.ui.image.Image;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeIconProvider extends IconProvider {
   @Override
-  public Icon getIcon(PsiElement element, @Iconable.IconFlags int flags) {
+  public Image getIcon(PsiElement element, @Iconable.IconFlags int flags) {
     if (element instanceof HaxeFile) {
       return getHaxeFileIcon((HaxeFile)element, flags);
     }
@@ -50,7 +51,7 @@ public class HaxeIconProvider extends IconProvider {
   }
 
   @Nullable
-  private static Icon getHaxeFileIcon(HaxeFile file, @Iconable.IconFlags int flags) {
+  private static Image getHaxeFileIcon(HaxeFile file, @Iconable.IconFlags int flags) {
     final String fileName = FileUtil.getNameWithoutExtension(file.getName());
     List<HaxeClass> declarations = HaxeResolveUtil.findComponentDeclarations(file);
     for (HaxeComponent component : declarations) {

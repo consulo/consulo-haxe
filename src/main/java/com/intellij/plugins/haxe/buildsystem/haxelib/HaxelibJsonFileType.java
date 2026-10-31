@@ -5,6 +5,7 @@ import com.intellij.json.JsonLanguage;
 import com.intellij.plugins.haxe.HaxeBundle;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HaxelibJsonFileType extends JsonFileType {
 
@@ -31,7 +32,7 @@ public class HaxelibJsonFileType extends JsonFileType {
   }
 
   @Override
-  public Icon getIcon() {
+  public Image getIcon() {
     return icons.HaxeIcons.HAXELIB_JSON;
   }
 

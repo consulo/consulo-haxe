@@ -35,6 +35,7 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import consulo.content.library.LibraryTypeService;
+import consulo.ui.image.Image;
 
 /**
  * @author: Fedor.Korotkov
@@ -82,7 +83,7 @@ public class HaxeLibraryType extends LibraryType<DummyLibraryProperties> {
   }
 
   @Override
-  public @Nullable Icon getIcon(@Nullable DummyLibraryProperties properties) {
+  public @Nullable Image getIcon(@Nullable DummyLibraryProperties properties) {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 

@@ -39,9 +39,9 @@ public class HaxeDeclarationNameCompletionContributor extends CompletionContribu
            PlatformPatterns.psiElement(HaxeTokenTypes.ID)
              .withParent(HaxeIdentifier.class)
              .withSuperParent(2, HaxeComponentName.class),
-           new CompletionProvider<>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                PsiElement declaration = parameters.getPosition().getParent().getParent().getParent();

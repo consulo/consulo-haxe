@@ -44,9 +44,9 @@ public class HaxeSmartCompletionContributor extends CompletionContributor {
       psiElement().withSuperParent(1, HaxeIdentifier.class).withSuperParent(2, HaxeReference.class);
     extend(CompletionType.SMART,
            idInExpression.and(psiElement().withSuperParent(3, HaxeVarInit.class)),
-           new CompletionProvider<CompletionParameters>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters,
+             public void addCompletions(CompletionParameters parameters,
                                            ProcessingContext context,
                                            CompletionResultSet result) {
                tryAddVariantsForEnums(result, parameters.getPosition());

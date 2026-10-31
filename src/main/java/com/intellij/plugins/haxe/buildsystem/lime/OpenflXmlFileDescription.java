@@ -8,7 +8,7 @@ import consulo.xml.dom.DomFileDescription;
 import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.Icon;
+import consulo.ui.image.Image;
 
 public class OpenflXmlFileDescription extends DomFileDescription<OpenflProjectXml> {
 
@@ -17,7 +17,7 @@ public class OpenflXmlFileDescription extends DomFileDescription<OpenflProjectXm
     }
 
     @Override
-    public @Nullable Icon getFileIcon(@Iconable.IconFlags int flags) {
+    public @Nullable Image getFileIcon(@Iconable.IconFlags int flags) {
         return HaxeIcons.OPENFL_LOGO;
     }
 

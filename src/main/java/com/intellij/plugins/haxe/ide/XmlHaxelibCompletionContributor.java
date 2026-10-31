@@ -59,9 +59,9 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
   }
 
   private CompletionProvider<CompletionParameters> createVersionCompletionProvider() {
-    return new CompletionProvider<>() {
+    return new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
         //VirtualFile file = parameters.getEditor().getVirtualFile();
@@ -104,9 +104,9 @@ public class XmlHaxelibCompletionContributor extends CompletionContributor {
   }
 
   private static CompletionProvider<CompletionParameters> createNameCompletionProvider() {
-    return new CompletionProvider<>() {
+    return new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
         //VirtualFile file = parameters.getEditor().getVirtualFile();   // TODO use this when Android studio switches to 2023.x

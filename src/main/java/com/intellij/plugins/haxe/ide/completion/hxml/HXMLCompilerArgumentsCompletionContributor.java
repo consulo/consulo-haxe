@@ -179,9 +179,9 @@ public class HXMLCompilerArgumentsCompletionContributor extends CompletionContri
     extend(CompletionType.BASIC, psiElement()
                     .withLanguage(HXMLLanguage.INSTANCE)
                     .and(emptyLinePattern()),
-            new CompletionProvider<>() {
+            new CompletionProvider() {
               @Override
-              protected void addCompletions(CompletionParameters parameters, ProcessingContext context, CompletionResultSet set) {
+              public void addCompletions(CompletionParameters parameters, ProcessingContext context, CompletionResultSet set) {
                 CompilerArguments arguments = compilerArguments(parameters);
 
                 for (HXMLCompletionItem argument : arguments.doubleDash()) {
@@ -204,9 +204,9 @@ public class HXMLCompilerArgumentsCompletionContributor extends CompletionContri
     );
 
     extend(CompletionType.BASIC, psiElement(HXMLTypes.KEY_TOKEN).withLanguage(HXMLLanguage.INSTANCE),
-           new CompletionProvider<>() {
+           new CompletionProvider() {
              @Override
-             protected void addCompletions(CompletionParameters parameters, ProcessingContext context, CompletionResultSet set)
+             public void addCompletions(CompletionParameters parameters, ProcessingContext context, CompletionResultSet set)
              {
                CompilerArguments arguments = compilerArguments(parameters);
 

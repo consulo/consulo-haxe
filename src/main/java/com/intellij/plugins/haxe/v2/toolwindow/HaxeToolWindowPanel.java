@@ -6,7 +6,6 @@ import consulo.ide.impl.idea.ide.DefaultTreeExpander;
 import consulo.disposer.Disposable;
 import consulo.ui.ex.action.ActionManager;
 import consulo.ui.ex.action.ActionToolbar;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.language.editor.CommonDataKeys;
 import consulo.ui.ex.action.CommonShortcuts;
@@ -610,10 +609,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
       e.getPresentation().setEnabled(tree.getSelectionPath() != null);
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.EDT;
-    }
   }
 
   /** Delete removes the selected removable row after confirmation, through the dispatch the toolbar's Remove shares. */
@@ -628,10 +623,6 @@ public final class HaxeToolWindowPanel extends SimpleToolWindowPanel implements 
       e.getPresentation().setEnabled(HaxeToolWindowEditors.isRemovable(getSelectedUserObject()));
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.EDT;
-    }
   }
 
   private void toggleSelectedExpansion() {

@@ -22,6 +22,7 @@ import consulo.xml.language.XMLLanguage;
 import com.intellij.plugins.haxe.HaxeBundle;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 /**
  * @author: Fedor.Korotkov
@@ -50,7 +51,7 @@ public class NMMLFileType extends XmlLikeFileType {
   }
 
   @Override
-  public Icon getIcon() {
+  public Image getIcon() {
     return icons.HaxeIcons.NMML_LOGO;
   }
 }

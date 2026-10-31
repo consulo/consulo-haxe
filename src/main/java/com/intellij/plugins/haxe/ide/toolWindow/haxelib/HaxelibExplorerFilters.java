@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
 import consulo.application.AllIcons;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;
 import consulo.ui.ex.action.ToggleAction;
@@ -10,7 +9,7 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import java.util.EnumSet;
 import java.util.Set;
 import java.util.function.Supplier;
-import javax.swing.Icon;
+import consulo.ui.image.Image;
 
 /**
  * The explorer tree's visibility state: INCLUSIVE "show" toggles per VERSION
@@ -65,7 +64,7 @@ final class HaxelibExplorerFilters {
   private final class FilterToggle extends ToggleAction implements DumbAware {
     private final Filter filter;
 
-    private FilterToggle(Filter filter, Supplier<String> text, Icon icon) {
+    private FilterToggle(Filter filter, Supplier<String> text, Image icon) {
       super(text, icon);
       this.filter = filter;
     }
@@ -86,9 +85,5 @@ final class HaxelibExplorerFilters {
       onChange.run();
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.EDT;
-    }
   }
 }

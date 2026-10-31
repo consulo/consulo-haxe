@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.language.editor.CommonDataKeys;
 import consulo.ui.ex.action.ToggleAction;
@@ -21,10 +20,6 @@ import org.jspecify.annotations.Nullable;
  */
 public final class HxformatUseAsRulesAction extends ToggleAction implements DumbAware {
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 
   @Override
   public void update(AnActionEvent e) {

@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.List;
 
 import static com.intellij.plugins.haxe.ide.lookup.lookupItemImportUtil.addImportIfNecessary;
+import consulo.ui.image.Image;
 
 public class HaxeClassLookupElement extends LookupElement implements HaxePsiLookupElement {
   @Getter private final HaxeCompletionPriorityData priority = new HaxeCompletionPriorityData();
@@ -37,7 +38,7 @@ public class HaxeClassLookupElement extends LookupElement implements HaxePsiLook
   private boolean strikeout = false;
   private boolean bold = false;
   private boolean presentationCalculated = false;
-  private Icon icon = null;
+  private Image icon = null;
 
   public static Collection<HaxeClassLookupElement> convert(PsiClass[] classes) {
     final List<HaxeClassLookupElement> result = new ArrayList<>();

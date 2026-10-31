@@ -9,6 +9,7 @@ import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
 import java.nio.charset.StandardCharsets;
+import consulo.ui.image.Image;
 
 /**
  * HXP project scripts (lime/hxp build files). The content IS Haxe source (a
@@ -49,7 +50,7 @@ public final class HxpFileType extends LanguageFileType {
   }
 
   @Override
-  public Icon getIcon() {
+  public Image getIcon() {
     return HaxeIcons.LIME_LOGO;
   }
 

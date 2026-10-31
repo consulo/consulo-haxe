@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.language.psi.util.EditSourceUtil;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.language.editor.CommonDataKeys;
@@ -34,10 +33,6 @@ public final class HaxeShowPostMacroFileAction extends AnAction {
   private record Preview(PsiElement previewed, DisplayContext context, HaxeGeneratedPreviewSpot spot) {
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 
   @Override
   public void update(AnActionEvent e) {

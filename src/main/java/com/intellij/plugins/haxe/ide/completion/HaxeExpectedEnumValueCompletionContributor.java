@@ -35,9 +35,9 @@ public class HaxeExpectedEnumValueCompletionContributor extends CompletionContri
   private static final double EXPECTED_ENUM_PRIORITY = 1000;
 
   public HaxeExpectedEnumValueCompletionContributor() {
-    CompletionProvider<CompletionParameters> provider = new CompletionProvider<>() {
+    CompletionProvider<CompletionParameters> provider = new CompletionProvider() {
       @Override
-      protected void addCompletions(CompletionParameters parameters,
+      public void addCompletions(CompletionParameters parameters,
                                     ProcessingContext context,
                                     CompletionResultSet result) {
         addExpectedEnumValues(parameters, result);

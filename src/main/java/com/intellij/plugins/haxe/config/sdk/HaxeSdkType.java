@@ -38,6 +38,7 @@ import org.jdom.Element;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 public class HaxeSdkType extends SdkType {
 
@@ -46,7 +47,7 @@ public class HaxeSdkType extends SdkType {
   }
 
   @Override
-  public Icon getIcon() {
+  public Image getIcon() {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 

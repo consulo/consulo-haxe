@@ -6,7 +6,6 @@ import consulo.execution.ui.console.ConsoleViewContentType;
 import consulo.application.AllIcons;
 import consulo.ui.ex.action.ActionManager;
 import consulo.ui.ex.action.ActionToolbar;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;
 import consulo.application.ApplicationManager;
@@ -333,10 +332,6 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
       e.getPresentation().setEnabled(!HaxeCompilationServerManager.getInstance(project).isAnyRunning());
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.BGT;
-    }
   }
 
   /** The toolbar texts of a tab, by the kind of process it shows. */
@@ -386,10 +381,6 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
       e.getPresentation().setEnabled(manager.isRunning(serverId) == restart);
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.BGT;
-    }
   }
 
   private static final class StopTabServerAction extends DumbAwareAction {
@@ -412,9 +403,5 @@ public final class HaxeServerConsoleWindowFactory implements ToolWindowFactory, 
       e.getPresentation().setEnabled(manager.isRunning(serverId));
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.BGT;
-    }
   }
 }

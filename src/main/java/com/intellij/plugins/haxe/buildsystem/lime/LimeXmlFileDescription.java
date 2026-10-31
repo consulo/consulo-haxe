@@ -8,7 +8,7 @@ import consulo.xml.dom.DomFileDescription;
 import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.Icon;
+import consulo.ui.image.Image;
 
 public class LimeXmlFileDescription extends DomFileDescription<LimeProjectXml> {
 
@@ -17,7 +17,7 @@ public class LimeXmlFileDescription extends DomFileDescription<LimeProjectXml> {
     }
 
     @Override
-    public @Nullable Icon getFileIcon(@Iconable.IconFlags int flags) {
+    public @Nullable Image getFileIcon(@Iconable.IconFlags int flags) {
         return HaxeIcons.LIME_LOGO;
     }
 

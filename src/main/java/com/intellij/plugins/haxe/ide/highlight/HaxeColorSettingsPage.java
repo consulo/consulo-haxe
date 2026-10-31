@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static com.intellij.plugins.haxe.ide.highlight.HaxeSyntaxHighlighterColors.*;
+import consulo.ui.image.Image;
 
 /**
  * Color Settings page for Haxe: Settings->Editor->Color Scheme->Haxe
@@ -119,7 +120,7 @@ public class HaxeColorSettingsPage implements ColorSettingsPage {
   }
 
   @Override
-  public Icon getIcon() {
+  public Image getIcon() {
     return icons.HaxeIcons.HAXE_LOGO;
   }
 

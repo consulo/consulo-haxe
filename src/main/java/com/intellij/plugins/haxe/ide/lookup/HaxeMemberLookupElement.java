@@ -41,6 +41,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.NO_COMPLETION;
+import consulo.ui.image.Image;
 
 /**
  * @author: Fedor.Korotkov
@@ -59,7 +60,7 @@ public class HaxeMemberLookupElement extends LookupElement implements HaxeLookup
   private String typeText;
   private boolean strikeout = false;
   private boolean bold = false;
-  private Icon icon = null;
+  private Image icon = null;
 
   // resolving types can be slow: it runs in the background and the
   // presentation updates once the results arrive

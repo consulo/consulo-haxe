@@ -13,6 +13,7 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.ui.image.Image;
 
 /**
  * The code style status bar widget entry shown while a project hxformat.json
@@ -51,7 +52,7 @@ class HxformatStatusBarContributor implements CodeStyleStatusBarUIContributor {
   }
 
   @Override
-  public Icon getIcon() {
+  public Image getIcon() {
     return HaxeIcons.VSHAXE;
   }
 

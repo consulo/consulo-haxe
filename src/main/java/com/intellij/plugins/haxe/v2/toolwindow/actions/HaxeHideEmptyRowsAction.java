@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.ToggleAction;
 import consulo.application.dumb.DumbAware;
@@ -21,10 +20,6 @@ public final class HaxeHideEmptyRowsAction extends ToggleAction implements DumbA
     this.refresh = refresh;
   }
 
-  @Override
-  public ActionUpdateThread getActionUpdateThread() {
-    return ActionUpdateThread.BGT;
-  }
 
   @Override
   public boolean isSelected(AnActionEvent e) {

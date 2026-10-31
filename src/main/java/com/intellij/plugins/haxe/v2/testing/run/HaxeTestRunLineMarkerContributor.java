@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.testing.run;
 
 import consulo.execution.lineMarker.RunLineMarkerContributor;
 import consulo.application.AllIcons;
-import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.project.Project;
@@ -122,9 +121,5 @@ public final class HaxeTestRunLineMarkerContributor extends RunLineMarkerContrib
       e.getPresentation().setEnabled(available);
     }
 
-    @Override
-    public ActionUpdateThread getActionUpdateThread() {
-      return ActionUpdateThread.BGT;
-    }
   }
 }

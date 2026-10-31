@@ -41,6 +41,7 @@ import javax.swing.*;
 import java.awt.*;
 import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
 import consulo.ui.ex.util.CompositeAppearance;
+import consulo.ui.image.Image;
 
 /**
  * Created by ebishton on 11/3/14.
@@ -53,8 +54,8 @@ public final class HaxeMethodHierarchyNodeDescriptor extends HaxeHierarchyNodeDe
   // while not final, had methods that were, and we needed to override them.
   //
 
-  private Icon myRawIcon;
-  private Icon myStateIcon;
+  private Image myRawIcon;
+  private Image myStateIcon;
   private HaxeMethodHierarchyTreeStructure myTreeStructure;
 
   public HaxeMethodHierarchyNodeDescriptor(final Project project,
@@ -104,8 +105,8 @@ public final class HaxeMethodHierarchyNodeDescriptor extends HaxeHierarchyNodeDe
       return true;
     }
 
-    final Icon newRawIcon = psiClass.getIcon(flags);
-    final Icon newStateIcon = psiClass instanceof PsiClass ? calculateState((PsiClass)psiClass) : AllIcons.Hierarchy.MethodDefined;
+    final Image newRawIcon = psiClass.getIcon(flags);
+    final Image newStateIcon = psiClass instanceof PsiClass ? calculateState((PsiClass)psiClass) : AllIcons.Hierarchy.MethodDefined;
 
     if (changes || newRawIcon != myRawIcon || newStateIcon != myStateIcon) {
       changes = true;
@@ -113,12 +114,12 @@ public final class HaxeMethodHierarchyNodeDescriptor extends HaxeHierarchyNodeDe
       myRawIcon = newRawIcon;
       myStateIcon = newStateIcon;
 
-      Icon newIcon = myRawIcon;
+      Image newIcon = myRawIcon;
 
       if (myIsBase) {
         final LayeredIcon icon = new LayeredIcon(2);
         icon.setIcon(newIcon, 0);
-        Icon baseIcon = getModifiedIcon();
+        Image baseIcon = getModifiedIcon();
         icon.setIcon(baseIcon, 1, -baseIcon.getIconWidth() / 2, 0);
         newIcon = icon;
       }
@@ -154,11 +155,11 @@ public final class HaxeMethodHierarchyNodeDescriptor extends HaxeHierarchyNodeDe
     return changes;
   }
 
-  public static Icon getModifiedIcon() {
+  public static Image getModifiedIcon() {
     return AllIcons.General.Modified;
   }
 
-  private Icon calculateState(final PsiClass psiClass) {
+  private Image calculateState(final PsiClass psiClass) {
     final PsiMethod method = getMethod(psiClass, false);
 
     if (method != null) {
