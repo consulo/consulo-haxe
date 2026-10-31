@@ -14,7 +14,7 @@ import consulo.language.ast.IElementType;
 public class HaxeIteratorStub extends StubBase<HaxeIterator> {
 
   public HaxeIteratorStub(StubElement parent, IElementType elementType) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
   }
 }
 

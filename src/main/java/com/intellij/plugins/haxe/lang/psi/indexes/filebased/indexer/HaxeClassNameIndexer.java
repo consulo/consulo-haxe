@@ -39,7 +39,7 @@ public class HaxeClassNameIndexer implements DataIndexer<String, HaxeComponentIn
             if (classes.isEmpty()) {
                 return Map.of();
             }
-            HaxeModule module = haxeFile.getModule();
+            HaxeModule module = haxeFile.getHaxeModule();
             if(module != null && module.getModel() instanceof HaxeModuleModel moduleModel ) {
                 return collectAllClasses(moduleModel.getClasses());
             }

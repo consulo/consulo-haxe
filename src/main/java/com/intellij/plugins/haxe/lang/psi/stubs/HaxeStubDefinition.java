@@ -7,7 +7,7 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFileStub;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.stub.StubBuilder;
 import consulo.language.psi.stub.DefaultStubBuilder;
-import com.intellij.psi.stubs.LanguageStubDefinition;
+import consulo.haxe.psi.stub.LanguageStubDefinition;
 import consulo.language.psi.stub.PsiFileStub;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;

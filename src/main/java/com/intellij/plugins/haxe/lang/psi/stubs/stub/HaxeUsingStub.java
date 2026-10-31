@@ -18,7 +18,7 @@ public class HaxeUsingStub extends StubBase<HaxeUsingStatement> {
   public HaxeUsingStub(StubElement parent,
                         IElementType elementType,
                         @Nullable String usingPath) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.usingPath = usingPath;
   }
 

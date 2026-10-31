@@ -17,7 +17,7 @@ import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
 import com.intellij.plugins.haxe.util.HaxeAbstractForwardUtil;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiPackage;
 import consulo.language.psi.resolve.ResolveState;
@@ -72,7 +72,7 @@ public class HaxeReferenceSuggestionUtil {
                     addExtensionMethodSuggestions(variants, wrappedType, targetReference);
                 }
                 // to avoid ambiguity when it comes to class vs module resolve we add both  when module name and class name are identical.
-                if(hasModuleName)addModuleMemberSuggestions(variants, haxeClass.getModule(), true);
+                if(hasModuleName)addModuleMemberSuggestions(variants, haxeClass.getHaxeModule(), true);
 
             }
             case HaxeMethod haxeMethod -> addMethodBindSuggestion(variants, haxeMethod);

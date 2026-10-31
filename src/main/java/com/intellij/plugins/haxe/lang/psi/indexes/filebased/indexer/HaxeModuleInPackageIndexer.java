@@ -23,7 +23,7 @@ public class HaxeModuleInPackageIndexer implements DataIndexer<String, HaxeCompo
                 return Map.of();
             }
 
-            HaxeModule module = haxeFile.getModule();
+            HaxeModule module = haxeFile.getHaxeModule();
             if(module != null && module.getModel() instanceof HaxeModuleModel moduleModel ) {
                 String packageName = moduleModel.getPackageName();
                 return Map.of(packageName, createIndexData(moduleModel));

@@ -2322,7 +2322,7 @@ public final class HaxeResolveChecks {
       }
       // check if resolved class is main class in module, and if so, check if our references could be a module member and not a class member
       if(first instanceof HaxeClass haxeClass){
-        HaxeModule module = haxeClass.getModule();
+        HaxeModule module = haxeClass.getHaxeModule();
         if(module.getModel() instanceof HaxeModuleModel model) {
           HaxeClassModel aClass = model.getMainClass();
           if(aClass != null && aClass.haxeClass == haxeClass) {
@@ -2674,7 +2674,7 @@ public final class HaxeResolveChecks {
       PsiElement psi = item.getBasePsi();
       if (psi instanceof  PsiPackage) return psi;
       if(psi instanceof HaxeFile haxeFile) {
-        HaxeModule module = haxeFile.getModule();
+        HaxeModule module = haxeFile.getHaxeModule();
         if (module != null) {
           HaxeModuleModel model = (HaxeModuleModel) module.getModel();
           if (model.getQName().equals(qualifiedName)) {

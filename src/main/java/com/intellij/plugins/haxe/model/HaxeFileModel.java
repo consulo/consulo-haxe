@@ -122,7 +122,7 @@ public class HaxeFileModel implements HaxeExposableModel {
 
   @Nullable
   public HaxeModule getModuleBody() {
-    return file.getModule();
+    return file.getHaxeModule();
   }
 
   private  List<PsiElement> getChildren() {

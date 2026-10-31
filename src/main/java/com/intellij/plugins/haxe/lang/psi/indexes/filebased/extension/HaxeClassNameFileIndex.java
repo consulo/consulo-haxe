@@ -59,7 +59,7 @@ public class HaxeClassNameFileIndex extends HaxeComponentBaseIndex {
                     public boolean process(VirtualFile virtualFile) {
                         PsiFile file = PsiManager.getInstance(project).findFile(virtualFile);
                         if (file instanceof HaxeFile haxeFile) {
-                            HaxeModule module = haxeFile.getModule();
+                            HaxeModule module = haxeFile.getHaxeModule();
                             if (module != null && module.getModel() instanceof HaxeModuleModel model) {
                                 HaxeClassModel aClass = model.getClass(name);
                                 if (aClass != null) {

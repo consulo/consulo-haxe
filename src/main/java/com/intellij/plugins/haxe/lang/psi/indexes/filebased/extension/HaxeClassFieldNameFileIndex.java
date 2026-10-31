@@ -56,7 +56,7 @@ public class HaxeClassFieldNameFileIndex extends HaxeComponentBaseIndex {
                         HaxeComponentIndexData data = FileBasedIndex.getInstance().getFileData(INDEX, virtualFile, project).get(name);
                         String className = data.getFqn().getClassName();
                         if (file instanceof HaxeFile haxeFile) {
-                            HaxeModule module = haxeFile.getModule();
+                            HaxeModule module = haxeFile.getHaxeModule();
                             if (module != null && module.getModel() instanceof HaxeModuleModel model) {
                                 HaxeClassModel aClass = model.getClass(className);
                                 if(aClass != null) {

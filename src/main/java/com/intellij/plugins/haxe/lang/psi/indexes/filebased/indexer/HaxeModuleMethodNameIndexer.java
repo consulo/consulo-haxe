@@ -30,7 +30,7 @@ public class HaxeModuleMethodNameIndexer implements DataIndexer<String, HaxeComp
                 return Map.of();
             }
 
-            HaxeModule module = haxeFile.getModule();
+            HaxeModule module = haxeFile.getHaxeModule();
             if (module != null && module.getModel() instanceof HaxeModuleModel model) {
                 return collectModuleMethods(model);
             }

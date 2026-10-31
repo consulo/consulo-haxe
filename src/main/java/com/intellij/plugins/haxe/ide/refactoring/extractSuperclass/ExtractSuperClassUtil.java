@@ -74,6 +74,8 @@ import consulo.haxe.java.psi.PsiSubstitutor;
 import consulo.haxe.java.psi.PsiType;
 import consulo.haxe.java.psi.PsiTypeParameter;
 import consulo.haxe.java.psi.PsiTypeParameterList;
+import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.PsiElementFactory;
 
 /**
  * @author dsl

@@ -5,8 +5,8 @@ import com.intellij.plugins.haxe.lang.psi.impl.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.factories.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.serializers.*;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
-import com.intellij.psi.stubs.StubRegistry;
-import com.intellij.psi.stubs.StubRegistryExtension;
+import consulo.haxe.psi.stub.StubRegistry;
+import consulo.haxe.psi.stub.StubRegistryExtension;
 import org.jspecify.annotations.NonNull;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;

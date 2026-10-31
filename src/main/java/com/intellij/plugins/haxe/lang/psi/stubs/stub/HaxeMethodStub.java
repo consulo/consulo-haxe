@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.stub;
 
+import consulo.language.psi.stub.IStubElementType;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
 import com.intellij.plugins.haxe.model.HaxeCompilerMetadata;
@@ -66,7 +67,7 @@ public class HaxeMethodStub extends StubBase<HaxeMethod> implements StubWithMeta
                          int metaFlags,
                          int propertyFlags
   ) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.name = name;
     this.keywordFlags = keywordFlags;
     this.metaFlags = metaFlags;

@@ -25,7 +25,7 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiInvalidElementAccessException;
-import com.intellij.psi.impl.PsiSuperMethodImplUtil;
+import consulo.haxe.java.psi.PsiSuperMethodImplUtil;
 import consulo.haxe.java.psi.PsiTypeParameterImpl;
 import consulo.haxe.java.psi.PsiDocComment;
 import consulo.language.psi.stub.IStubElementType;

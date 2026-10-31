@@ -33,12 +33,12 @@ import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.impl.PsiImplUtil;
-import com.intellij.psi.impl.PsiSuperMethodImplUtil;
+import consulo.haxe.java.psi.PsiImplUtil;
+import consulo.haxe.java.psi.PsiSuperMethodImplUtil;
 import consulo.haxe.java.psi.PsiDocComment;
 import consulo.language.ast.IElementType;
 import consulo.haxe.java.psi.MethodSignature;
-import com.intellij.psi.util.MethodSignatureBackedByPsiMethod;
+import consulo.haxe.java.psi.MethodSignatureBackedByPsiMethod;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 

@@ -441,7 +441,7 @@ public class HaxeAccessAnnotator implements Annotator {
               // search module
               // by default we resolve Qname to class with same name as module, but in this case it seems
               // like the meta applies for the entire module, so we need to check all members in module
-              HaxeModule module = aClass.getModule();
+              HaxeModule module = aClass.getHaxeModule();
               if(module.getModel().getName().equals(aClass.getName())) {
                 for (HaxeClass moduleClass : module.getClassDeclarationList()) {
                   if (currentClass == moduleClass) {

@@ -32,6 +32,8 @@ import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiClassType;
 import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
 import consulo.haxe.java.psi.PsiReferenceList;
+import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.PsiElementFactory;
 
 /**
  * @author: Srikanth.Ganapavarapu

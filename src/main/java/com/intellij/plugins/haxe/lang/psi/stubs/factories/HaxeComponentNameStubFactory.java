@@ -8,7 +8,7 @@ import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubFilterUtil;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeComponentNameStub;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.stub.StubElement;
-import com.intellij.psi.stubs.StubElementFactory;
+import consulo.haxe.psi.stub.StubElementFactory;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;
 

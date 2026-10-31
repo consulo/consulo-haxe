@@ -1109,7 +1109,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
   }
 
     public HaxeModuleModel getModule() {
-      HaxeModule module = haxeClass.getModule();
+      HaxeModule module = haxeClass.getHaxeModule();
        if(module.getModel() instanceof HaxeModuleModel model) {
          return model;
        }

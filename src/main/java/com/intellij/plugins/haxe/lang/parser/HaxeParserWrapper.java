@@ -22,6 +22,7 @@ import com.intellij.plugins.haxe.util.HaxeDebugTimeLog;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.FileContextUtil;
 import consulo.language.ast.IElementType;
+import consulo.language.version.LanguageVersion;
 import lombok.CustomLog;
 
 @CustomLog
@@ -32,7 +33,7 @@ public class HaxeParserWrapper extends HaxeParser {
   private static boolean debugging = log.isDebugEnabled();
 
   @Override
-  public ASTNode parse(IElementType t, PsiBuilder b) {
+  public ASTNode parse(IElementType t, PsiBuilder b, LanguageVersion languageVersion) {
     if (debugging) {
       HaxeDebugTimeLog timeLog = null;
 
@@ -43,14 +44,14 @@ public class HaxeParserWrapper extends HaxeParser {
       String description = null != file ? file.getName() : t.toString();
       timeLog = HaxeDebugTimeLog.startNew("HaxeParser " + description, HaxeDebugTimeLog.Since.StartAndPrevious);
 
-      ASTNode node = super.parse(t, b);
+      ASTNode node = super.parse(t, b, languageVersion);
 
       timeLog.stamp("Finished parsing.");
       timeLog.printIfTimeExceeds(20 /* milliseconds */);
 
       return node;
     }
-    return super.parse(t,b);
+    return super.parse(t, b, languageVersion);
   }
 
   protected boolean parse_root__(IElementType type, PsiBuilder builder, int level) {

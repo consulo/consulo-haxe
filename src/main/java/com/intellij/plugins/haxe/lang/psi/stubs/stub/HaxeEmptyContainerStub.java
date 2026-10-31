@@ -9,6 +9,6 @@ import consulo.language.ast.IElementType;
 /** Stub for container PSI elements that hold no data of their own. */
 public class HaxeEmptyContainerStub<T extends PsiElement> extends StubBase<T> {
   public HaxeEmptyContainerStub(StubElement<?> parent, IElementType elementType) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
   }
 }

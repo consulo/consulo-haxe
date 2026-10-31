@@ -160,13 +160,13 @@ public class HaxeInactiveBodyElementType extends ILazyParseableElementType {
 
   private static ASTNode parse(Project project, ASTNode chameleon, IElementType entry) {
     PsiBuilder builder = newBuilder(project, chameleon);
-    return new HaxeParser().parse(entry, builder);
+    return new HaxeParser().parse(entry, builder, HaxeLanguage.INSTANCE.getVersions()[0]);
   }
 
   private static PsiBuilder newBuilder(Project project, ASTNode chameleon) {
     HaxeLexer lexer = HaxeLexer.forFile(project, SharedImplUtil.getContainingFile(chameleon));
     return PsiBuilderFactory.getInstance()
-      .createBuilder(project, chameleon, lexer, HaxeLanguage.INSTANCE, chameleon.getChars());
+      .createBuilder(project, chameleon, lexer, HaxeLanguage.INSTANCE, HaxeLanguage.INSTANCE.getVersions()[0], chameleon.getChars());
   }
 
   private static boolean containsErrors(ASTNode node) {

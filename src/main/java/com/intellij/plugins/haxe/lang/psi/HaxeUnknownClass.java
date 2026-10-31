@@ -4,7 +4,7 @@ import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiElementFactory;
 import consulo.language.psi.SyntheticElement;

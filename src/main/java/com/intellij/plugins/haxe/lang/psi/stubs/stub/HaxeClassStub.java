@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.stub;
 
+import consulo.language.psi.stub.IStubElementType;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
@@ -66,7 +67,7 @@ public class HaxeClassStub extends StubBase<HaxeClass> implements StubWithName, 
                          boolean isEnum,
                          String[] superTypeNames,
                          int metaFlags) {
-        super(parent, elementType);
+        super(parent, (IStubElementType) elementType);
         this.name = name;
         this.fullyQualifiedInfo = new FullyQualifiedInfo(fullyQualifiedName);
         this.componentTypeKey = componentTypeKey;

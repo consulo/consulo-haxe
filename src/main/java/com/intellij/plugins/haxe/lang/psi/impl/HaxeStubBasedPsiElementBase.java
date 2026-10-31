@@ -28,7 +28,7 @@ import consulo.haxe.java.psi.PsiModifier;
  * Stub-aware base class mirroring functionality from HaxePsiCompositeElementImpl.
  * Used as the base for all stub-aware mixin classes.
  */
-public abstract class HaxeStubBasedPsiElementBase<T extends StubElement<?>> extends StubBasedPsiElementBase<T>
+public abstract class HaxeStubBasedPsiElementBase<T extends StubElement> extends StubBasedPsiElementBase<T>
   implements HaxePsiCompositeElement, HaxeModifierListOwner, HaxeMetadataListOwner {
 
   public HaxeStubBasedPsiElementBase(ASTNode node) {
@@ -36,7 +36,7 @@ public abstract class HaxeStubBasedPsiElementBase<T extends StubElement<?>> exte
   }
 
   public HaxeStubBasedPsiElementBase(T stub, IElementType nodeType) {
-    super(stub, nodeType);
+    super(stub, (IStubElementType) nodeType);
   }
 
   public IElementType getTokenType() {

@@ -13,7 +13,7 @@ import consulo.language.ast.IElementType;
 public class HaxeModuleStub extends StubBase<HaxeModule> {
 
   public HaxeModuleStub(StubElement parent, IElementType elementType) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
   }
 
 }

@@ -23,7 +23,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiNamedElement;
 import consulo.language.psi.PsiReference;
 import consulo.language.impl.psi.SourceTreeToPsiMap;
-import com.intellij.psi.impl.source.tree.ChildRole;
+import consulo.haxe.java.psi.ChildRole;
 import consulo.language.impl.psi.LeafPsiElement;
 import consulo.content.scope.SearchScope;
 import consulo.language.psi.stub.StubElement;

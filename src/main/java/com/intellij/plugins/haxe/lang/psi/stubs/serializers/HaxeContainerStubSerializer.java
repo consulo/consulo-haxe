@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.lang.psi.stubs.serializers;
 
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.stubs.EmptyStubSerializer;
+import consulo.haxe.psi.stub.EmptyStubSerializer;
 import consulo.language.psi.stub.IndexSink;
 import consulo.language.psi.stub.StubElement;
 import consulo.language.ast.IElementType;

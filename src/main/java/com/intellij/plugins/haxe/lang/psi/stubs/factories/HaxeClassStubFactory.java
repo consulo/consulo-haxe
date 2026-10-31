@@ -10,9 +10,9 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.model.HaxeCompilerMetadata;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.stubs.LightStubElementFactory;
+import consulo.haxe.psi.stub.LightStubElementFactory;
 import consulo.language.psi.stub.StubElement;
-import com.intellij.psi.stubs.StubElementFactory;
+import consulo.haxe.psi.stub.StubElementFactory;
 import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 

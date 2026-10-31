@@ -42,6 +42,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.function.Consumer;
 import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.JavaPsiFacade;
 
 /**
  *  Mostly a Copy of jetbrains com.intellij.codeInsight.editorActions.CopyPasteReferenceProcessor but with Haxe specific types

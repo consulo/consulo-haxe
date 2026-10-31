@@ -6,7 +6,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeParameter;
 import com.intellij.plugins.haxe.lang.psi.HaxeRestParameter;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeParameterStub;
 import consulo.language.psi.stub.StubElement;
-import com.intellij.psi.stubs.StubElementFactory;
+import consulo.haxe.psi.stub.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import org.jspecify.annotations.NonNull;
 

@@ -50,6 +50,7 @@ import consulo.haxe.java.psi.PsiField;
 import consulo.haxe.java.psi.PsiMember;
 import consulo.haxe.java.psi.PsiMethod;
 import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.JavaPsiFacade;
 
 class ExtractInterfaceDialog extends JavaExtractSuperBaseDialog {
 

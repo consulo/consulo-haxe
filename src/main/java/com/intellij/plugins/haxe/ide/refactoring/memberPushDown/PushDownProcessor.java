@@ -78,6 +78,8 @@ import consulo.haxe.java.psi.PsiModifier;
 import consulo.haxe.java.psi.PsiModifierList;
 import consulo.haxe.java.psi.PsiSubstitutor;
 import consulo.haxe.java.psi.PsiTypeElement;
+import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.PsiElementFactory;
 
 @CustomLog
 public class PushDownProcessor extends BaseRefactoringProcessor {

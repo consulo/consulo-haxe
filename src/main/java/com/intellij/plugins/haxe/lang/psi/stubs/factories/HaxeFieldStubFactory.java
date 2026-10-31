@@ -11,7 +11,7 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFieldStub;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import consulo.language.psi.stub.StubElement;
-import com.intellij.psi.stubs.StubElementFactory;
+import consulo.haxe.psi.stub.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.NonNull;

@@ -39,12 +39,12 @@ import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.impl.InheritanceImplUtil;
-import com.intellij.psi.impl.PsiClassImplUtil;
-import com.intellij.psi.impl.PsiImplUtil;
-import com.intellij.psi.impl.PsiSuperMethodImplUtil;
+import consulo.haxe.java.psi.InheritanceImplUtil;
+import consulo.haxe.java.psi.PsiClassImplUtil;
+import consulo.haxe.java.psi.PsiImplUtil;
+import consulo.haxe.java.psi.PsiSuperMethodImplUtil;
 import consulo.haxe.java.psi.PsiImmediateClassType;
-import com.intellij.psi.impl.source.tree.ChildRole;
+import consulo.haxe.java.psi.ChildRole;
 import consulo.haxe.java.psi.PsiTypeParameterListImpl;
 import consulo.haxe.java.psi.PsiDocComment;
 import com.intellij.psi.stubs.StubBuildCachedValuesManager;
@@ -72,6 +72,8 @@ import consulo.haxe.java.psi.PsiMethod;
 import consulo.haxe.java.psi.PsiSubstitutor;
 import consulo.haxe.java.psi.PsiTypeParameter;
 import consulo.haxe.java.psi.PsiTypeParameterList;
+import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.PsiElementFactory;
 
 /**
  * @author: Fedor.Korotkov
@@ -827,7 +829,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   @Override
-  public HaxeModule getModule() {
+  public HaxeModule getHaxeModule() {
     return PsiTreeUtil.getStubOrPsiParentOfType(this,HaxeModule.class);
   }
 

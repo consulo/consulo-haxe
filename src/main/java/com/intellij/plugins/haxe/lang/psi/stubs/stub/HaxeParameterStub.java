@@ -20,7 +20,7 @@ public class HaxeParameterStub extends StubBase<HaxeParameter> implements StubWi
 
   public HaxeParameterStub(StubElement<?> parent, IElementType elementType,
                             @Nullable String name, boolean isOptional, boolean isRest, boolean hasInit) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.name = name;
     this.flags =
             (isOptional ? IS_OPTIONAL : 0)
@@ -30,7 +30,7 @@ public class HaxeParameterStub extends StubBase<HaxeParameter> implements StubWi
 
   public HaxeParameterStub(StubElement<?> parent, IElementType elementType,
                             @Nullable String name, int flags) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.name = name;
     this.flags = flags;
   }

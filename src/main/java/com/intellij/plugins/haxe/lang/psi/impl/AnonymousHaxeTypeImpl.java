@@ -27,7 +27,7 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiIdentifier;
-import com.intellij.psi.impl.PsiClassImplUtil;
+import consulo.haxe.java.psi.PsiClassImplUtil;
 import consulo.language.psi.stub.IStubElementType;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.Nullable;

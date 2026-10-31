@@ -45,6 +45,7 @@ import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiClassType;
 import consulo.haxe.java.psi.PsiMember;
 import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.JavaPsiFacade;
 
 /**
  * Created by ebishton on 11/5/14.

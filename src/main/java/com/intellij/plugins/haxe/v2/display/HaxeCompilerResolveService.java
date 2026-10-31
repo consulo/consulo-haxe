@@ -295,7 +295,7 @@ public final class HaxeCompilerResolveService {
   @Nullable
   private HaxeClassModel renderedClassModel(BlueprintKey key, TypeBlueprint blueprint) {
     HaxeFile file = blueprintFiles.computeIfAbsent(key, k -> buildBlueprintFile(k, blueprint));
-    HaxeModule module = file.getModule();
+    HaxeModule module = file.getHaxeModule();
     if (module == null) return null;
     HaxeModuleModel model = (HaxeModuleModel)module.getModel();
     return model.getClass(StringUtil.getShortName(key.dotPath()));

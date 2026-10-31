@@ -14,7 +14,7 @@ public class HaxeComponentNameStub extends StubBase<HaxeComponentName> {
 
   public HaxeComponentNameStub(StubElement<?> parent, IElementType elementType,
                                @Nullable String name) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.name = name;
   }
 

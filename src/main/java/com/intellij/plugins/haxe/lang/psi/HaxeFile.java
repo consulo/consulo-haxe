@@ -64,7 +64,7 @@ public class HaxeFile extends PsiFileBase
   }
 
 
-  public HaxeModule getModule() {
+  public HaxeModule getHaxeModule() {
     boolean couldBeIndexing = DumbService.isDumb(this.getProject());
     if(!couldBeIndexing && HaxeStubableFileService.isStubable(this)) {
       return withGreenStubOrAst(this::moduleWithStub, this::moduleWithAst);

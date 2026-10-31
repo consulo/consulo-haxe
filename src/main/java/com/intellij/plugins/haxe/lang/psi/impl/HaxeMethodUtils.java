@@ -22,7 +22,7 @@ import consulo.haxe.java.psi.PsiMethod;
 import consulo.haxe.java.psi.PsiModifier;
 import com.intellij.psi.search.searches.DeepestSuperMethodsSearch;
 import com.intellij.psi.search.searches.SuperMethodsSearch;
-import com.intellij.psi.util.MethodSignatureBackedByPsiMethod;
+import consulo.haxe.java.psi.MethodSignatureBackedByPsiMethod;
 import com.intellij.psi.util.MethodSignatureUtil;
 import org.jspecify.annotations.Nullable;
 

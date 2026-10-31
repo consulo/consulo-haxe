@@ -6,7 +6,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeImportStatementImpl;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeImportStub;
 import consulo.language.psi.stub.StubElement;
-import com.intellij.psi.stubs.StubElementFactory;
+import consulo.haxe.psi.stub.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 
 public class HaxeImportStubFactory implements StubElementFactory<HaxeImportStub, HaxeImportStatement> {

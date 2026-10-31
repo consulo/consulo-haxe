@@ -4,7 +4,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxePackageStatement;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxePackageStatementImpl;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxePackageStub;
 import consulo.language.psi.stub.StubElement;
-import com.intellij.psi.stubs.StubElementFactory;
+import consulo.haxe.psi.stub.StubElementFactory;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 
 public class HaxePackageStubFactory implements StubElementFactory<HaxePackageStub, HaxePackageStatement> {

@@ -162,5 +162,5 @@ public interface HaxeClass extends HaxeComponent, PsiClass, HaxeModelTarget, Hax
 
   PsiPackage getPackage();
 
-  HaxeModule getModule();
+  HaxeModule getHaxeModule();
 }

@@ -13,7 +13,7 @@ public class HaxeReferenceExpressionStub extends StubBase<HaxeReferenceExpressio
   private final String text;
 
   public HaxeReferenceExpressionStub(StubElement<?> parent, IElementType elementType, @Nullable String text) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.text = text;
   }
 

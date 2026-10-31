@@ -33,6 +33,8 @@ import java.util.ArrayList;
 import java.util.List;
 import consulo.haxe.java.psi.PsiClassType;
 import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.PsiElementFactory;
 
 /**
  *  Since extends and implements statments can be "mixed" (class A implements X extends Y  implements Z) in haxe

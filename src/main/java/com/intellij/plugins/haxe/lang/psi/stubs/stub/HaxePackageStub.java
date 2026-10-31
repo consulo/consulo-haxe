@@ -18,7 +18,7 @@ public class HaxePackageStub extends StubBase<HaxePackageStatement> {
   public HaxePackageStub(StubElement parent,
                          IElementType elementType,
                          @Nullable String packageName) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.packageName = packageName;
   }
 

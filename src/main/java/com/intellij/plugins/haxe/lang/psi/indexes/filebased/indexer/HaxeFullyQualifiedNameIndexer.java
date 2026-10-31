@@ -42,7 +42,7 @@ public class HaxeFullyQualifiedNameIndexer implements DataIndexer<String, HaxeCo
                 return Map.of();
             }
 
-            HaxeModule module = haxeFile.getModule();
+            HaxeModule module = haxeFile.getHaxeModule();
             if(module != null && module.getModel() instanceof HaxeModuleModel moduleModel ) {
                 List<HaxeClassModel> classes = moduleModel.getClasses();
                 Map<String, HaxeComponentIndexData> indexDataMap = new HashMap<>();

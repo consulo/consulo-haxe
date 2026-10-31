@@ -22,7 +22,7 @@ public class HaxeImportStub extends StubBase<HaxeImportStatement> {
                          @Nullable String importPath,
                          boolean hasWildcard,
                          @Nullable String alias) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.importPath = importPath;
     this.hasWildcard = hasWildcard;
     this.alias = alias;

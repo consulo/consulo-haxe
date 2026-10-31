@@ -6,7 +6,7 @@ import com.intellij.plugins.haxe.lang.psi.stubs.index.fqn.HaxeFullyQualifiedModu
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeModuleStub;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeModel;
-import com.intellij.psi.stubs.EmptyStubSerializer;
+import consulo.haxe.psi.stub.EmptyStubSerializer;
 import consulo.language.psi.stub.IndexSink;
 import consulo.language.psi.stub.StubElement;
 import consulo.language.ast.IElementType;

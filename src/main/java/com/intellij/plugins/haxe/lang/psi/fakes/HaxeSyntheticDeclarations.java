@@ -272,7 +272,7 @@ public class HaxeSyntheticDeclarations {
     }
 
     private static HaxeModuleModel languageFeaturesModule(Project project) {
-        HaxeModule module = getLanguageFeaturesFile(project).getModule();
+        HaxeModule module = getLanguageFeaturesFile(project).getHaxeModule();
         return (HaxeModuleModel)module.getModel();
     }
 

@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.stubs.stub;
 
+import consulo.language.psi.stub.IStubElementType;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
 import com.intellij.plugins.haxe.model.HaxeCompilerMetadata;
@@ -49,7 +50,7 @@ public class HaxeFieldStub extends StubBase<HaxePsiField> implements StubWithNam
                         int metaFlags,
                         @Nullable String getter,
                         @Nullable String setter) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.name = name;
     this.keywordFlags = (isStatic ? KEYWORD_STATIC : 0)
                       | (isPublic ? KEYWORD_PUBLIC : 0)
@@ -67,7 +68,7 @@ public class HaxeFieldStub extends StubBase<HaxePsiField> implements StubWithNam
                         int metaFlags,
                         @Nullable String getter,
                         @Nullable String setter) {
-    super(parent, elementType);
+    super(parent, (IStubElementType) elementType);
     this.name = name;
     this.keywordFlags = keywordFlags;
     this.metaFlags = metaFlags;

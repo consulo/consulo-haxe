@@ -46,6 +46,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.JavaPsiFacade;
 
 /**
  * @author dsl
