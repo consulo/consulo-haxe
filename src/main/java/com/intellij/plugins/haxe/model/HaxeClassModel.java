@@ -47,6 +47,7 @@ import static com.intellij.plugins.haxe.model.type.HaxeTypeResolver.getTypeFromF
 import consulo.haxe.java.psi.PsiIdentifier;
 import consulo.haxe.java.psi.PsiMember;
 import consulo.haxe.java.psi.PsiModifierList;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeClassModel implements HaxeCommonMembersModel {
   public final HaxeClass haxeClass;
@@ -662,7 +663,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
     return haxeClass.getNameIdentifier();
   }
   public List<HaxeType> getExtendsList() {
-    return CachedValuesManager.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getHaxeExtendsListCached);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getHaxeExtendsListCached);
   }
   private static List<HaxeType> getHaxeExtendsListCached(HaxeClass haxeClass) {
     List<HaxeType> list = haxeClass.getHaxeExtendsList();
@@ -670,7 +671,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
   }
 
   public List<HaxeType> getImplementsList() {
-    return CachedValuesManager.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getHaxeImplementsListCached);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getHaxeImplementsListCached);
   }
   private static List<HaxeType> getHaxeImplementsListCached(HaxeClass haxeClass) {
     List<HaxeType> list = haxeClass.getHaxeImplementsList();
@@ -825,7 +826,7 @@ public class HaxeClassModel implements HaxeCommonMembersModel {
 
   @Nullable
   private HaxeGenericParam getGenericParamPsi() {
-    return CachedValuesManager.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getGenericParamPsiCached);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(haxeClass, HaxeClassModel::getGenericParamPsiCached);
   }
 
   private static HaxeGenericParam getGenericParamPsiCached(HaxeClass haxeClass) {

@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import consulo.project.ui.notification.NotificationAction;
 
 /**
  * The profiling lanes' user-facing outcome. {@link #watch} follows a run

@@ -43,6 +43,7 @@ import java.util.*;
 import java.util.function.Consumer;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.ui.ex.awt.hint.LightweightHint;
 
 /**
  *  Mostly a Copy of jetbrains com.intellij.codeInsight.editorActions.CopyPasteReferenceProcessor but with Haxe specific types

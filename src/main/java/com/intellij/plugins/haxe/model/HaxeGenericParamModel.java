@@ -28,6 +28,7 @@ import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 /**
  * HaxeGenericParamModel (genericParam) appears on type and method *declarations*.
@@ -76,7 +77,7 @@ public class HaxeGenericParamModel  extends  HaxeClassModel{
   }
 
   private static String getNameCached(HaxeGenericListPart part) {
-    return CachedValuesManager.getCachedValue(part, () -> {
+    return LanguageCachedValueUtil.getCachedValue(part, () -> {
       HaxeComponentName componentName = part.getComponentName();
       String text = componentName == null ? null : componentName.getName();
       return new CachedValueProvider.Result<>(text, part, componentName);
@@ -85,8 +86,8 @@ public class HaxeGenericParamModel  extends  HaxeClassModel{
 
   public boolean hasDefault() {
       //TODO cache
-      return CachedValuesManager.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultType) != null
-              || CachedValuesManager.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultFunction) != null;
+      return LanguageCachedValueUtil.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultType) != null
+              || LanguageCachedValueUtil.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultFunction) != null;
   }
 
 
@@ -96,7 +97,7 @@ public class HaxeGenericParamModel  extends  HaxeClassModel{
 
 
   public HaxeGenericListPart getPsi() { return part; }
-  public HaxeGenericConstraintPart getConstraintPsi() { return CachedValuesManager.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getConstraints) ; }
+  public HaxeGenericConstraintPart getConstraintPsi() { return LanguageCachedValueUtil.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getConstraints) ; }
 
   @Nullable
   public ResultHolder getConstraint(@Nullable HaxeGenericResolver resolver) {
@@ -172,10 +173,10 @@ public class HaxeGenericParamModel  extends  HaxeClassModel{
   }
 
     public @Nullable ResultHolder getDefaultType(HaxeGenericResolver resolver) {
-        HaxeTypeOrAnonymous defaultType = CachedValuesManager.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultType);
+        HaxeTypeOrAnonymous defaultType = LanguageCachedValueUtil.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultType);
         if (defaultType != null) return HaxeTypeResolver.getTypeFromTypeOrAnonymous(defaultType, resolver);
 
-        HaxeFunctionType defaultFunction = CachedValuesManager.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultFunction);
+        HaxeFunctionType defaultFunction = LanguageCachedValueUtil.getProjectPsiDependentCache(part, HaxeGenericParamModel::_getDefaultFunction);
         if (defaultFunction != null) return HaxeTypeResolver.getTypeFromFunctionType(defaultFunction, resolver);
 
         return null;

@@ -15,6 +15,7 @@ import com.intellij.plugins.haxe.runner.debugger.dap.DapPaths;
 import java.util.ArrayList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
+import consulo.execution.debugger.dap.protocol.event.ContinuedEvent;
 
 /**
  * Highlights the EXACT sub-expression the eval interpreter is about to run

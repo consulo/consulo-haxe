@@ -24,6 +24,7 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInMe
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInReferenceChain;
 import static com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceSuggestionUtil.addAbstractUnderlyingClassSuggestions;
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.*;
+import consulo.language.editor.completion.CompletionProvider;
 
 public class HaxeMetadataCompletionContributor extends CompletionContributor {
 

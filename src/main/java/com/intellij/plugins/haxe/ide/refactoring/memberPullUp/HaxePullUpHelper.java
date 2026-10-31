@@ -78,6 +78,7 @@ import consulo.haxe.java.psi.PsiStatement;
 import consulo.haxe.java.psi.PsiSubstitutor;
 import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.haxe.java.psi.PsiElementFactory;
+import consulo.language.editor.ui.util.DocCommentPolicy;
 
 /**
  * Created by Max Medvedev on 10/3/13

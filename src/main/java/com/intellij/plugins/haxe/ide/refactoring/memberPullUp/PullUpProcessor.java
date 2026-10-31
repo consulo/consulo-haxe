@@ -71,6 +71,7 @@ import consulo.haxe.java.psi.PsiSubstitutor;
 import consulo.haxe.java.psi.PsiType;
 import consulo.haxe.java.psi.PsiTypeParameter;
 import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.language.editor.ui.util.DocCommentPolicy;
 
 @CustomLog
 public class PullUpProcessor extends BaseRefactoringProcessor implements PullUpData {

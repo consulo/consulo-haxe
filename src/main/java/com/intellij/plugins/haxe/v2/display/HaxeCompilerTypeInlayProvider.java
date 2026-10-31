@@ -11,6 +11,7 @@ import consulo.language.psi.SmartPointerManager;
 import consulo.language.psi.SmartPsiElementPointer;
 import kotlin.Unit;
 import org.jspecify.annotations.Nullable;
+import consulo.language.editor.inlay.InlayActionData;
 
 /**
  * Type inlays from the compilation server only, for the declarations the

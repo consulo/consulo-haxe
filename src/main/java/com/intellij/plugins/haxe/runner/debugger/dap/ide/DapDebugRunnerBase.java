@@ -19,6 +19,7 @@ import consulo.execution.debug.XDebugSession;
 import consulo.execution.debug.XDebuggerManager;
 import com.intellij.xdebugger.XSessionStartedResult;
 import java.io.IOException;
+import consulo.execution.debug.XDebugProcessStarter;
 
 /**
  * The debug-session start dance shared by every DAP debugger, as a template:

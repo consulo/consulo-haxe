@@ -38,6 +38,8 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import consulo.language.editor.ui.util.DocCommentPanel;
+import consulo.language.editor.ui.util.DocCommentPolicy;
 
 public class HaxePushDownDialog extends RefactoringDialog {
   private final List<MemberInfo> myMemberInfos;

@@ -35,6 +35,8 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.*;
 import java.util.Arrays;
 import java.util.List;
+import consulo.content.library.ui.DefaultLibraryRootsComponentDescriptor;
+import consulo.diff.old.Util;
 
 /**
  * @author: Fedor.Korotkov

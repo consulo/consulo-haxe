@@ -14,6 +14,7 @@ import consulo.execution.debug.XSourcePosition;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.execution.debugger.dap.protocol.StackFrame;
 
 /**
  * Maps a source path reported by the HashLink debug adapter (taken from the

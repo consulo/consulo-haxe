@@ -51,6 +51,10 @@ import consulo.haxe.java.psi.PsiMember;
 import consulo.haxe.java.psi.PsiMethod;
 import consulo.haxe.java.psi.PsiModifier;
 import consulo.haxe.java.psi.JavaPsiFacade;
+import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.ExtractSuperBaseProcessor;
+import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.JavaExtractSuperBaseDialog;
+import consulo.language.editor.ui.util.DocCommentPolicy;
+import consulo.language.psi.PsiPackage;
 
 class ExtractInterfaceDialog extends JavaExtractSuperBaseDialog {
 

@@ -21,6 +21,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
+import consulo.language.editor.inlay.InlayInfo;
+import consulo.language.editor.inlay.InlayParameterHintsProvider;
 
 public class HaxeInlayParameterHintsProvider implements InlayParameterHintsProvider {
 

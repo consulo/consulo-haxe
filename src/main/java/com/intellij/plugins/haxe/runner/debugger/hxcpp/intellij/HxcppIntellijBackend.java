@@ -18,6 +18,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.util.List;
+import consulo.execution.debugger.dap.protocol.StackFrame;
 
 /**
  * Backend for the debuggee's embedded {@code intellij-hxcpp-debug-server}: the

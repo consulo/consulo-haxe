@@ -36,6 +36,7 @@ import consulo.language.util.ProcessingContext;
 import lombok.CustomLog;
 
 import java.util.List;
+import consulo.language.editor.completion.CompletionProvider;
 
 
 /**

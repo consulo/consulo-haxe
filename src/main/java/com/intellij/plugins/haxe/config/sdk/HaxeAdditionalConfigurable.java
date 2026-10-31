@@ -35,6 +35,7 @@ import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
+import consulo.disposer.Disposer;
 
 /**
  * @author: Fedor.Korotkov

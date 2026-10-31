@@ -10,6 +10,7 @@ import consulo.language.ast.IElementType;
 import consulo.application.util.CachedValuesManager;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public abstract class HaxeTypeParameterDeclarationPsiMixinImpl extends AbstractHaxePsiClass implements HaxeTypeParameterDeclaration {
   private HaxeTypeParameterScope scope;
@@ -57,7 +58,7 @@ public abstract class HaxeTypeParameterDeclarationPsiMixinImpl extends AbstractH
 
   @Override
   public String getQualifiedName() {
-    return CachedValuesManager.getProjectPsiDependentCache(this, HaxeTypeParameterDeclarationPsiMixinImpl::getCachedQualifiedName);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(this, HaxeTypeParameterDeclarationPsiMixinImpl::getCachedQualifiedName);
   }
 
   private static String getCachedQualifiedName(HaxeTypeParameterDeclarationPsiMixinImpl psi) {

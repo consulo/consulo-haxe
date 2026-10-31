@@ -13,6 +13,8 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import consulo.execution.debugger.dap.protocol.Event;
+import consulo.execution.debugger.dap.protocol.InitializedEvent;
 
 /**
  * The vscode-js-debug session plumbing every lane on that adapter shares -

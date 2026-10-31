@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.Icon;
 import java.util.List;
+import consulo.language.editor.inspection.scheme.Profile;
 
 /**
  * Profile on the Build &amp; run tree row and on a launching action row whose

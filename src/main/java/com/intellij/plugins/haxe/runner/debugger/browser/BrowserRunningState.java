@@ -21,6 +21,7 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.jspecify.annotations.Nullable;
+import consulo.webBrowser.BrowserUtil;
 
 /**
  * Plain Run for a browser configuration: no debugger, no adapter, no node —

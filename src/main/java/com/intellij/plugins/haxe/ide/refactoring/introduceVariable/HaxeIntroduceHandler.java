@@ -62,6 +62,7 @@ import org.intellij.lang.regexp.RegExpFile;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.language.editor.refactoring.introduce.IntroduceTargetChooser;
 
 /**
  * @author: Fedor.Korotkov

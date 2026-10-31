@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeStdPackageModel extends HaxePackageModel {
   private static final String STD_TYPES = "StdTypes";
@@ -109,7 +110,7 @@ public class HaxeStdPackageModel extends HaxePackageModel {
   private Map<String, HaxeClassModel> getStdRootTypes() {
     PsiDirectory directory = root.access("");
     if (directory == null) return null;
-    return CachedValuesManager.getCachedValue(directory, () -> stdRootTypesResult(directory));
+    return LanguageCachedValueUtil.getCachedValue(directory, () -> stdRootTypesResult(directory));
   }
 
   private static CachedValueProvider.Result<Map<String, HaxeClassModel>> stdRootTypesResult(PsiDirectory directory) {

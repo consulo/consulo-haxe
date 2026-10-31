@@ -25,6 +25,8 @@ import consulo.project.Project;
 import consulo.language.psi.PsiElement;
 import consulo.haxe.java.psi.PsiMethod;
 import lombok.CustomLog;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyTreeStructure;
 
 /**
  * Created by ebishton on 11/1/14.

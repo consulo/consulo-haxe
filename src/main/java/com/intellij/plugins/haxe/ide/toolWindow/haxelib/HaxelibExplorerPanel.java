@@ -59,6 +59,7 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
 import org.jspecify.annotations.Nullable;
+import consulo.ui.ex.awt.tree.DefaultTreeExpander;
 
 /**
  * The Haxelib tool window's permanent Explorer tab: a library TREE (each

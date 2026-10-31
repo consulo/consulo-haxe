@@ -46,6 +46,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static consulo.language.pattern.PlatformPatterns.psiElement;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * Created by as3boyan on 10.08.14.

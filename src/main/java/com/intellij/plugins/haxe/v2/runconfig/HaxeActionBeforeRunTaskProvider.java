@@ -59,6 +59,9 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import consulo.project.ui.notification.NotificationAction;
+import consulo.util.concurrent.Promise;
+import consulo.util.concurrent.Promises;
 
 /**
  * Before-launch step that runs a Haxe action (a build file's compile/build command).

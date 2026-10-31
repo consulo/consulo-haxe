@@ -48,6 +48,7 @@ import static com.intellij.plugins.haxe.model.type.HaxeMacroUtil.isMacroMethod;
 import static com.intellij.plugins.haxe.model.type.resolver.HaxeGenericResolverCastUtil.findCastPath;
 import static com.intellij.plugins.haxe.model.type.resolver.HaxeGenericResolverCastUtil.findClassHierarchy;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 @CustomLog
 @EqualsAndHashCode(callSuper = true)
@@ -635,9 +636,9 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
       // or access to an invalid PSI
       currentProcessingElement.set(this);
       if ( direction == Compatibility.ASSIGNABLE_TO) {
-        cache = CachedValuesManager.getCachedValue(model.haxeClass, key, SpecificHaxeClassReference::toCachedValueProvider);
+        cache = LanguageCachedValueUtil.getCachedValue(model.haxeClass, key, SpecificHaxeClassReference::toCachedValueProvider);
       }else {
-        cache = CachedValuesManager.getCachedValue(model.haxeClass, key, SpecificHaxeClassReference::fromCachedValueProvider);
+        cache = LanguageCachedValueUtil.getCachedValue(model.haxeClass, key, SpecificHaxeClassReference::fromCachedValueProvider);
       }
       currentProcessingElement.remove();
 
@@ -700,7 +701,7 @@ public class SpecificHaxeClassReference extends SpecificTypeReference {
     if (null != model && !model.hasGenericParams()) {
 
       currentProcessingElement.set(this);
-      Set<SpecificHaxeClassReference> result = CachedValuesManager.getCachedValue(model.haxeClass, INFER_TYPES_KEY, SpecificHaxeClassReference::inferTypesProvider);
+      Set<SpecificHaxeClassReference> result = LanguageCachedValueUtil.getCachedValue(model.haxeClass, INFER_TYPES_KEY, SpecificHaxeClassReference::inferTypesProvider);
       currentProcessingElement.remove();
 
       processedElements.get().clear();

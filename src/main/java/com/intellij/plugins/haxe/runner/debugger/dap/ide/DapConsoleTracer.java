@@ -3,6 +3,10 @@ package com.intellij.plugins.haxe.runner.debugger.dap.ide;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.*;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.events.*;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.requests.*;
+import consulo.execution.debugger.dap.protocol.Event;
+import consulo.execution.debugger.dap.protocol.event.BreakpointEvent;
+import consulo.execution.debugger.dap.protocol.event.ContinuedEvent;
+import consulo.execution.debugger.dap.protocol.event.StoppedEvent;
 
 /**
  * DAP console tracing (developer diagnostics, off in production): flip

@@ -30,6 +30,7 @@ import consulo.language.util.ProcessingContext;
 
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.inImportOrUsing;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.isSimpleIdentifier;
+import consulo.language.editor.completion.CompletionProvider;
 
 public class HaxeEnumValuesCompletionContributor extends CompletionContributor {
   public HaxeEnumValuesCompletionContributor() {

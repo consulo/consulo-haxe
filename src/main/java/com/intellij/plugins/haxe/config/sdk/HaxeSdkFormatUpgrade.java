@@ -14,6 +14,7 @@ import kotlin.coroutines.Continuation;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.util.concurrent.coroutine.Continuation;
 
 /**
  * Rewrites Haxe SDK entries stored by an older plugin version in the current

@@ -26,6 +26,7 @@ import lombok.CustomLog;
 
 import java.util.HashMap;
 import java.util.List;
+import consulo.process.util.ProcessOutput;
 
 @CustomLog
 public class HaxeProcessUtil {

@@ -6,6 +6,7 @@ import consulo.execution.debug.frame.XExecutionStack;
 import consulo.execution.debug.frame.XSuspendContext;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
+import consulo.execution.debugger.dap.protocol.StackFrame;
 
 /**
  * One stop of the debuggee: every listed thread as an

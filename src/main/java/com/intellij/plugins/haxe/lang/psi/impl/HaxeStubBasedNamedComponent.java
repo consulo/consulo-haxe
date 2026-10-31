@@ -34,6 +34,8 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Set;
+import consulo.localize.LocalizeValue;
+import consulo.ui.image.Image;
 
 /**
  * Stub-aware equivalent of AbstractHaxeNamedComponent.
@@ -117,7 +119,7 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
   public ItemPresentation getPresentation() {
     return new ItemPresentation() {
       @Override
-      public String getPresentableText() {
+      public LocalizeValue getPresentableText() {
         final StringBuilder result = new StringBuilder();
         HaxeBaseMemberModel model = HaxeBaseMemberModel.fromPsi(HaxeStubBasedNamedComponent.this);
 
@@ -134,7 +136,7 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
           }
 
           if (model instanceof HaxeEnumValueModel) {
-            return model.getPresentableText(null);
+            return LocalizeValue.ofNullable(model.getPresentableText(null));
           }
 
           result.append(model.getName());
@@ -161,7 +163,7 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
           }
         }
 
-        return result.toString();
+        return LocalizeValue.ofNullable(result.toString());
       }
 
       /** A target's std override presents like the generic std declaration; the target tells them apart. */
@@ -210,7 +212,7 @@ public abstract class HaxeStubBasedNamedComponent<T extends StubElement<?>> exte
       }
 
       @Override
-      public Icon getIcon(boolean open) {
+      public @Nullable Image getIcon() {
         return HaxeStubBasedNamedComponent.this.getIcon(0);
       }
 

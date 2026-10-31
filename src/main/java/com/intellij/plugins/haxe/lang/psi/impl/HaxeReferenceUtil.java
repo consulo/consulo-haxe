@@ -25,6 +25,7 @@ import java.util.regex.Pattern;
 
 import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.CLASS;
 import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.ENUM;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeReferenceUtil {
 
@@ -144,7 +145,7 @@ public class HaxeReferenceUtil {
      * the statement until the next PSI change.
      */
     private static Set<String> namesVisibleAt(HaxeSwitchStatement switchStatement) {
-        return CachedValuesManager.getCachedValue(switchStatement, () ->
+        return LanguageCachedValueUtil.getCachedValue(switchStatement, () ->
             CachedValueProvider.Result.create(collectNamesVisibleAt(switchStatement), PsiModificationTracker.MODIFICATION_COUNT));
     }
 

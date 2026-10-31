@@ -74,6 +74,8 @@ import consulo.haxe.java.psi.PsiTypeParameter;
 import consulo.haxe.java.psi.PsiTypeParameterList;
 import consulo.haxe.java.psi.JavaPsiFacade;
 import consulo.haxe.java.psi.PsiElementFactory;
+import consulo.language.psi.util.LanguageCachedValueUtil;
+import consulo.language.psi.PsiPackage;
 
 /**
  * @author: Fedor.Korotkov
@@ -100,7 +102,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
   @Override
   public String getQualifiedName() {
-    return CachedValuesManager.getCachedValue(this, () -> {
+    return LanguageCachedValueUtil.getCachedValue(this, () -> {
       return new CachedValueProvider.Result<>(getQualifiedName(false), this);
     });
   }
@@ -111,7 +113,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
     if(StubBuildCachedValuesManager.isBuildingStubs()) {
       return  getQualifiedName(true);
     }
-    return CachedValuesManager.getCachedValue(this, () -> {
+    return LanguageCachedValueUtil.getCachedValue(this, () -> {
       return new CachedValueProvider.Result<>(getQualifiedName(true), this);
     });
   }
@@ -269,7 +271,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   private static List<HaxeMethod> getHaxeMethodsSelfCached(HaxeClass haxeClass) {
-    return CachedValuesManager.getCachedValue(haxeClass, () -> {
+    return LanguageCachedValueUtil.getCachedValue(haxeClass, () -> {
       final List<HaxeNamedComponent> classMembers = HaxeNamedSubComponentUtil.getNamedSubComponentsFromClassType(haxeClass);
       final List<HaxeNamedComponent> methods = HaxeNamedSubComponentUtil.filterNamedComponentsByType(classMembers, HaxeComponentType.METHOD);
       final List<HaxeMethod> result = new ArrayList<>();
@@ -286,7 +288,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   private static List<HaxeNamedComponent> getHaxeFieldsSelfCached(HaxeClass haxeClass) {
-    return CachedValuesManager.getCachedValue(haxeClass, () -> {
+    return LanguageCachedValueUtil.getCachedValue(haxeClass, () -> {
       final List<HaxeNamedComponent> result = HaxeNamedSubComponentUtil.getNamedSubComponents(haxeClass, false);
       List<HaxeNamedComponent> components = HaxeNamedSubComponentUtil.filterNamedComponentsByType(result, HaxeComponentType.FIELD);
       return new CachedValueProvider.Result<>(components, haxeClass);
@@ -565,7 +567,7 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   }
 
   private static PsiMethod[] getMethodsCached(HaxeClass haxeClass) {
-    return CachedValuesManager.getCachedValue(haxeClass, () -> {
+    return LanguageCachedValueUtil.getCachedValue(haxeClass, () -> {
       final List<HaxeNamedComponent> allTypes = HaxeNamedSubComponentUtil.getNamedSubComponentsFromClassType(haxeClass);
       final List<HaxeNamedComponent> methods = HaxeNamedSubComponentUtil.filterNamedComponentsByType(allTypes, HaxeComponentType.METHOD);
       PsiMethod[] array = methods.toArray(PsiMethod.EMPTY_ARRAY);

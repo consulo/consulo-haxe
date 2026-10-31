@@ -33,6 +33,8 @@ import javax.swing.Icon;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import consulo.fileEditor.statusBar.EditorBasedStatusBarPopup;
+import consulo.util.concurrent.coroutine.CoroutineScope;
 
 /**
  * The status-bar switcher for the build a Haxe file is analysed under:

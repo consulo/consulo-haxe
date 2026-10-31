@@ -7,6 +7,7 @@ import lombok.val;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 
 public class HaxeAnonymousTypeModel extends HaxeClassModel {
@@ -29,10 +30,10 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
   }
 
   public  List<HaxeType> getCompositeTypesPsi() {
-    return CachedValuesManager.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getCompositeTypes);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getCompositeTypes);
   }
   public  List<HaxeType> getExtensionTypesPsi() {
-    return CachedValuesManager.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getExtendsTypes);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getExtendsTypes);
   }
   public List<HaxeType> getExtendsList() {
     List<HaxeType> extendList = new ArrayList<>(getCompositeTypesPsi());
@@ -60,7 +61,7 @@ public class HaxeAnonymousTypeModel extends HaxeClassModel {
   }
 
   private List<HaxeAnonymousTypeBody> getAnonymousTypeBodyList() {
-    return CachedValuesManager.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getAnonymousTypeBodyList);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(anonymousType, HaxeAnonymousTypeModel::_getAnonymousTypeBodyList);
   }
 
   private static List<HaxeAnonymousTypeBody> _getAnonymousTypeBodyList(HaxeAnonymousType anonymousType) {

@@ -34,6 +34,7 @@ import consulo.util.collection.ContainerUtil;
 
 import java.util.List;
 import java.util.Set;
+import consulo.language.editor.template.PsiElementResult;
 
 /**
  * @author: Fedor.Korotkov

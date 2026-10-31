@@ -9,6 +9,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import consulo.application.internal.ProgressIndicatorUtils;
 
 /**
  * Waits for work that runs on a pooled thread and blocks in socket IO, so it

@@ -23,6 +23,7 @@ import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import consulo.language.psi.PsiElement;
 import org.jspecify.annotations.Nullable;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
 
 /**
  * Created by ebishton on 1/25/16.

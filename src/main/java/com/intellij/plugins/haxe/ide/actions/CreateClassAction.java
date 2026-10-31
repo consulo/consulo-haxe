@@ -36,6 +36,7 @@ import org.jetbrains.jps.model.java.JavaSourceRootType;
 
 import javax.swing.*;
 import java.util.Set;
+import consulo.ide.action.CreateTemplateInPackageAction;
 
 /**
  * @author: Fedor.Korotkov

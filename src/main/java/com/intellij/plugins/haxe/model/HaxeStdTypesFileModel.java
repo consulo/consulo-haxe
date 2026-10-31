@@ -17,6 +17,7 @@ package com.intellij.plugins.haxe.model;
 
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeStdTypesFileModel extends HaxeFileModel {
   public static final String STD_TYPES_HX = "StdTypes.hx";
@@ -31,7 +32,7 @@ public class HaxeStdTypesFileModel extends HaxeFileModel {
   }
 
   public static HaxeStdTypesFileModel fromFile(HaxeFile file) {
-    return CachedValuesManager.getProjectPsiDependentCache(file, HaxeStdTypesFileModel::cacheValueProvider);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(file, HaxeStdTypesFileModel::cacheValueProvider);
   }
 
   private static HaxeStdTypesFileModel cacheValueProvider(HaxeFile file) {

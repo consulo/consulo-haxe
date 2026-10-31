@@ -26,6 +26,7 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
+import consulo.util.concurrent.CancellablePromise;
 
 /**
  * Per-project memo of {@link HaxeToolConfigs#findConfigDirectory}. An action's

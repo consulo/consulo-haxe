@@ -48,6 +48,7 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
+import consulo.util.lang.SemVer;
 
 /**
  * The define sets conditional compilation is evaluated with, one per build

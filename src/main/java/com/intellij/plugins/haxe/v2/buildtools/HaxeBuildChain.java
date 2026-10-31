@@ -21,6 +21,7 @@ import org.jetbrains.concurrency.AsyncPromise;
 import java.io.OutputStream;
 import java.util.Iterator;
 import java.util.List;
+import consulo.util.concurrent.AsyncPromise;
 
 /**
  * The process behind the Build Project console: the containers' build commands

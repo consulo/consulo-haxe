@@ -24,6 +24,7 @@ import consulo.language.util.IncorrectOperationException;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiField;
 import consulo.haxe.java.psi.PsiMethod;
+import consulo.language.editor.ui.util.DocCommentPolicy;
 
 /**
  * @author dsl

@@ -56,6 +56,7 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOC_COMMENT
 import static consulo.ui.ex.awt.UIUtil.colorToHex;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMember;
+import consulo.language.editor.documentation.DocumentationManagerUtil;
 
 /**
  * @author: Fedor.Korotkov

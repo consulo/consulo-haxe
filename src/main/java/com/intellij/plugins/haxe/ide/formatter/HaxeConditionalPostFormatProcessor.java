@@ -14,6 +14,7 @@ import java.util.List;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.PPBODY;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
+import consulo.language.codeStyle.IndentInfo;
 
 /**
  * Aligns the inactive branches of #if/#elseif/#else regions after a reformat.

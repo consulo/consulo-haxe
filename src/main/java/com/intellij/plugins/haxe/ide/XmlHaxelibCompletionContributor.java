@@ -38,6 +38,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * Created by as3boyan on 15.11.14.

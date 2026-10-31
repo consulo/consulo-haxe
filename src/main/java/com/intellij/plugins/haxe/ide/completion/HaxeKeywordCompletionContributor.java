@@ -61,6 +61,7 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.getPrevSiblingSkipWhiteSpacesAndComments;
 import static java.util.function.Predicate.not;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * @author: Fedor.Korotkov

@@ -12,6 +12,7 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.Icon;
+import consulo.util.nodep.io.FileUtilRt;
 
 public class NMMLFileDescription extends DomFileDescription<NmmlProjectXml> {
 

@@ -16,6 +16,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.stream.Collectors;
+import consulo.disposer.Disposer;
 
 /**
  * Per-module cache over haxelib's answers: the installed index (scoped to the

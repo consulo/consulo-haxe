@@ -28,6 +28,7 @@ import java.util.*;
 
 import static com.intellij.plugins.haxe.util.HaxeResolveUtil.getReferenceTextFromStubOrPsi;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public abstract class HaxeImportableModel implements HaxeExposableModel {
   protected final PsiElement basePsi;
@@ -69,7 +70,7 @@ public abstract class HaxeImportableModel implements HaxeExposableModel {
   private static List<HaxeModel> getExposedMembersCached(final HaxeImportableModel importableModel) {
 
 
-    return CachedValuesManager.getCachedValue(importableModel.getBasePsi(), () -> {
+    return LanguageCachedValueUtil.getCachedValue(importableModel.getBasePsi(), () -> {
       Set<HaxeModel> exposedMembers = importableModel.getExposedMembersInternal();
       PsiElement[] dependencies = new PsiElement[exposedMembers.size() + 1];
       int i = 0;

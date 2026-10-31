@@ -15,6 +15,7 @@ import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNo
 
 import java.util.List;
 import java.util.stream.Collectors;
+import consulo.ui.ex.awt.MessageDialogBuilder;
 
 /**
  * Tree context menu on a custom action row: removes it after a confirmation

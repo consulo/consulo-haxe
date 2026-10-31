@@ -15,6 +15,8 @@ import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 
 import java.util.function.Consumer;
+import consulo.language.codeStyle.CodeStyleSettingsModifier;
+import consulo.language.codeStyle.TransientCodeStyleSettings;
 
 /**
  * Formats a file by the project's OWN hxformat.json (haxe-formatter config)

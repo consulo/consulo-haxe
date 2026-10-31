@@ -33,6 +33,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.ProcessingContext;
 
 import static consulo.language.pattern.PlatformPatterns.psiElement;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * @author: Fedor.Korotkov

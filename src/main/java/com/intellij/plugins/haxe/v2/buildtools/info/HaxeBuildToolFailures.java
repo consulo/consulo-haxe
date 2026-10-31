@@ -9,6 +9,7 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
+import consulo.process.util.ProcessOutput;
 
 /**
  * The last failed build-tool evaluation per build file path. An

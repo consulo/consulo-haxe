@@ -11,6 +11,8 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.localize.LocalizeValue;
+import consulo.ui.image.Image;
 
 public class HaxeFakeComponentBindMethod extends HaxeFakeNamedComponent {
 
@@ -102,13 +104,18 @@ public class HaxeFakeComponentBindMethod extends HaxeFakeNamedComponent {
         return new ItemPresentation() {
 
             @Override
-            public @Nullable String getPresentableText() {
-                return parent.getText();
+            public LocalizeValue getPresentableText() {
+                return LocalizeValue.ofNullable(parent.getText());
             }
 
             @Override
-            public @Nullable Icon getIcon(boolean unused) {
+            public @Nullable Image getIcon() {
                 return HaxeIcons.Method;
+            }
+
+            @Override
+            public @Nullable String getLocationString() {
+              return null;
             }
         };
     }

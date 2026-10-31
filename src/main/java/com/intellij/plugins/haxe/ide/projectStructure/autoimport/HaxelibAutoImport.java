@@ -14,6 +14,15 @@ import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import consulo.disposer.Disposer;
+import consulo.externalSystem.autoimport.ExternalSystemProjectAware;
+import consulo.externalSystem.autoimport.ExternalSystemProjectId;
+import consulo.externalSystem.autoimport.ExternalSystemProjectListener;
+import consulo.externalSystem.autoimport.ExternalSystemProjectReloadContext;
+import consulo.externalSystem.autoimport.ExternalSystemRefreshStatus;
+import consulo.externalSystem.autoimport.ExternalSystemSettingsFilesModificationContext;
+import consulo.externalSystem.autoimport.ExternalSystemSettingsFilesReloadContext;
+import consulo.externalSystem.model.ProjectSystemId;
 
 public class HaxelibAutoImport implements ExternalSystemProjectAware, Disposable {
 

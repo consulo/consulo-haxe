@@ -30,6 +30,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * Finds Haxe build/project files (hxml, hxp, nmml, Lime/OpenFL .xml or .lime). Only the top

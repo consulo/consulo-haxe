@@ -31,6 +31,7 @@ import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 
 import org.jspecify.annotations.Nullable;
+import consulo.language.editor.internal.hierarchy.HierarchyBrowser;
 
 
 /**

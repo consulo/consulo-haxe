@@ -32,6 +32,7 @@ import consulo.language.psi.PsiReference;
 import consulo.language.psi.ReferenceProvidersRegistry;
 import org.jspecify.annotations.Nullable;
 import consulo.haxe.java.psi.PsiType;
+import consulo.language.psi.PsiLiteralValue;
 
 abstract public class HaxeStringLiteralImpl extends HaxeReferenceImpl implements PsiLanguageInjectionHost, PsiLiteralValue, HaxeLiteralExpression, PsiLiteralExpression {
 

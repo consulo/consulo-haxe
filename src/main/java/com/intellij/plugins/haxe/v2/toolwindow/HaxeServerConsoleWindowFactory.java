@@ -50,6 +50,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.swing.Icon;
 import javax.swing.JComponent;
+import consulo.disposer.Disposer;
 
 /**
  * Bottom tool window streaming the haxe compilation servers' stdio - startup

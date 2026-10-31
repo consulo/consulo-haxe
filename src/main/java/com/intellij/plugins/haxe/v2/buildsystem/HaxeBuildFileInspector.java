@@ -26,6 +26,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 /**
  * Reads a build file's declared target, defines and library dependencies
@@ -80,7 +81,7 @@ public final class HaxeBuildFileInspector {
   private static HaxeBuildFileInfo projectXmlInfo(Project project, VirtualFile file) {
     PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
     if (psiFile == null) return parseProjectXml(file);
-    return CachedValuesManager.getCachedValue(psiFile, PROJECT_XML_INFO, () -> {
+    return LanguageCachedValueUtil.getCachedValue(psiFile, PROJECT_XML_INFO, () -> {
       List<Object> dependencies = new ArrayList<>();
       addTextDependencies(dependencies, project, file);
       return CachedValueProvider.Result.create(parseProjectXml(file), dependencies.toArray());
@@ -114,7 +115,7 @@ public final class HaxeBuildFileInspector {
       return effective == null ? List.of() : List.of(effective);
     }
     CachedValueProvider<List<String>> provider = () -> computeSectionContents(project, psiFile, buildFile);
-    return CachedValuesManager.getCachedValue(psiFile, SECTION_CONTENTS, provider);
+    return LanguageCachedValueUtil.getCachedValue(psiFile, SECTION_CONTENTS, provider);
   }
 
   private static CachedValueProvider.Result<List<String>> computeSectionContents(Project project,

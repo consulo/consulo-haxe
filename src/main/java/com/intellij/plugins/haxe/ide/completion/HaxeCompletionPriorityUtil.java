@@ -20,6 +20,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import java.util.*;
 
 import static com.intellij.plugins.haxe.ide.lookup.HaxeCompletionPriorityData.*;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeCompletionPriorityUtil {
 
@@ -207,7 +208,7 @@ public class HaxeCompletionPriorityUtil {
     HaxeCallExpressionEvaluation validation = null;
     if (callExpressionList != null) {
       // caching as this callExpression is likely going to be used by multiple different HaxeLookupElement items.
-      validation = CachedValuesManager.getProjectPsiDependentCache(callExpression, (e) -> getValidationForMethod(e));
+      validation = LanguageCachedValueUtil.getProjectPsiDependentCache(callExpression, (e) -> getValidationForMethod(e));
       HaxeCallExpressionList type = PsiTreeUtil.getParentOfType(position, HaxeCallExpressionList.class);
       if (type != null) {
         HaxeReferenceExpression ref = PsiTreeUtil.getParentOfType(position, HaxeReferenceExpression.class);

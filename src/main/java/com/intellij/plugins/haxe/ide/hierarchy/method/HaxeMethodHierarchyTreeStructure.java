@@ -41,6 +41,8 @@ import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMethod;
 import consulo.haxe.java.psi.PsiModifier;
 import consulo.haxe.java.psi.PsiModifierListOwner;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyTreeStructure;
 
 /**
  * Created by ebishton on 11/1/14.

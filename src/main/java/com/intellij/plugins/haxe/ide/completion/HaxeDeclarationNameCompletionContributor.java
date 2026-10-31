@@ -17,6 +17,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
+import consulo.language.editor.completion.CompletionProvider;
 
 /// Suggests a name for a declaration while it is being typed. A Haxe name
 /// comes before its type, so nothing about the value is known yet; the

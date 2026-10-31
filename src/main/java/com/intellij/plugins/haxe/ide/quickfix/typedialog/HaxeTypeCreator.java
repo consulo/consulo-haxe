@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil.*;
+import consulo.language.psi.PsiPackage;
 
 public class HaxeTypeCreator {
 

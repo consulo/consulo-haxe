@@ -68,6 +68,7 @@ import static com.intellij.plugins.haxe.util.HaxeDebugLogUtil.traceAs;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMember;
+import consulo.language.psi.PsiPackage;
 
 /**
  * @author: Fedor.Korotkov

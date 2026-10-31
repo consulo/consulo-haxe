@@ -10,6 +10,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileType;
 import java.util.List;
+import consulo.ui.ex.awt.MessageDialogBuilder;
 
 /**
  * After a build file is registered (or marked as a tests build), offers to

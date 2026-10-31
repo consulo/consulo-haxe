@@ -29,6 +29,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
 import consulo.language.psi.util.PsiTreeUtil;
+import consulo.ui.ex.action.ActionUpdateThread;
 
 /**
  * @author: Fedor.Korotkov

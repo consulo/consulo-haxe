@@ -12,6 +12,7 @@ import consulo.execution.debug.ui.XDebugTabLayouter;
 import java.io.Closeable;
 import java.io.IOException;
 import org.jspecify.annotations.Nullable;
+import consulo.execution.debugger.dap.protocol.StackFrame;
 
 /**
  * The connection strategy behind a DAP debug session — the one interface a

@@ -18,6 +18,7 @@ import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.projectmodel.HaxeModuleWorkspace;
 import org.jspecify.annotations.Nullable;
+import consulo.fileChooser.FileChooser;
 
 /**
  * Toolbar action: turn a project subfolder holding a haxe project into a real

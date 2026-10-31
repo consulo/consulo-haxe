@@ -30,6 +30,7 @@ import consulo.execution.debug.XSourcePosition;
 import consulo.execution.debug.evaluation.EvaluationMode;
 import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
 import org.jspecify.annotations.Nullable;
+import consulo.execution.debug.XDebuggerHistoryManager;
 
 /**
  * @author: Fedor.Korotkov

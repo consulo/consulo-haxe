@@ -46,6 +46,7 @@ import java.util.Set;
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static consulo.language.pattern.StandardPatterns.not;
 import static consulo.language.pattern.StandardPatterns.string;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * Created by as3boyan on 15.11.14.

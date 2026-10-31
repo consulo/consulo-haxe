@@ -5,6 +5,8 @@ import consulo.project.ui.wm.StatusBarWidget;
 import consulo.ide.impl.idea.openapi.wm.impl.status.widget.StatusBarEditorBasedWidgetFactory;
 import com.intellij.plugins.haxe.HaxeBundle;
 import kotlinx.coroutines.CoroutineScope;
+import consulo.fileEditor.statusBar.StatusBarEditorBasedWidgetFactory;
+import consulo.util.concurrent.coroutine.CoroutineScope;
 
 /** Registers {@link HaxeResolveContextWidget}; the widget hides itself for files no Haxe build contains. */
 public final class HaxeResolveContextWidgetFactory extends StatusBarEditorBasedWidgetFactory {

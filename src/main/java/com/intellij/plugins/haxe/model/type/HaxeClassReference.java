@@ -30,6 +30,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.application.util.CachedValuesManager;
 import org.jspecify.annotations.Nullable;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 // TODO mlo: consider creating different reference types for  class, abstract, enum, typeParameter?, anonymous, etc
 // and then move to new package for References, functions/ functionTypes might need something too.
@@ -83,7 +84,7 @@ public class HaxeClassReference {
 
   private String getClassName(HaxeClassModel clazz) {
     if(clazz.getPsi().getParent() != null) {
-      return CachedValuesManager.getProjectPsiDependentCache(clazz.getPsi(), HaxeClassReference::getNameCached);
+      return LanguageCachedValueUtil.getProjectPsiDependentCache(clazz.getPsi(), HaxeClassReference::getNameCached);
     }else {
       return getClassNameInternal(clazz.getPsi().getModel());
     }

@@ -32,6 +32,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeInheritanceDefinitionsUtil.getItemsByQNameFirstLevelChildrenOnly;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyTreeStructure;
 
 /**
  * Created by srikanthg on 10/23/14.

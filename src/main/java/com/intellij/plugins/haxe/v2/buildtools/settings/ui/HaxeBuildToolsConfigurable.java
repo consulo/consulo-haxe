@@ -31,6 +31,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import consulo.disposer.Disposer;
 
 /**
  * Settings page under Build, Execution, Deployment | Build Tools | Haxe.

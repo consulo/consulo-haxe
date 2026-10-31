@@ -27,6 +27,7 @@ import consulo.xml.descriptor.XmlSchemaProvider;
 import org.jspecify.annotations.Nullable;
 
 import java.net.URL;
+import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * @author: Fedor.Korotkov

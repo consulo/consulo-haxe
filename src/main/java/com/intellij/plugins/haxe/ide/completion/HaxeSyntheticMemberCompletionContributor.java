@@ -15,6 +15,7 @@ import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.identifierInNewExpression;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInReferenceChain;
 import static com.intellij.plugins.haxe.ide.lookup.HaxeMemberLookupElement.createSynteticMember;
+import consulo.language.editor.completion.CompletionProvider;
 
 /** Completes the identifiers the compiler accepts without a declaration: {@code trace} and the untyped target-syntax calls. */
 public class HaxeSyntheticMemberCompletionContributor extends CompletionContributor {

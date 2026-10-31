@@ -16,6 +16,7 @@ import java.util.*;
 
 import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator.evaluate;
 import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorHandlers.searchForIteratorType;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeEnumExtractorModel implements HaxeModel {
 
@@ -36,7 +37,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
 
   @Nullable
   private PsiElement resolveEnumValueCached() {
-    return CachedValuesManager.getProjectPsiDependentCache(extractor, HaxeEnumExtractorModel::computeResolveEnumValue);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(extractor, HaxeEnumExtractorModel::computeResolveEnumValue);
   }
 
 
@@ -105,7 +106,7 @@ public class HaxeEnumExtractorModel implements HaxeModel {
   }
 
   private PsiElement[] getChildrenCached() {
-    return CachedValuesManager.getProjectPsiDependentCache(extractor, HaxeEnumExtractorModel::computeChildren);
+    return LanguageCachedValueUtil.getProjectPsiDependentCache(extractor, HaxeEnumExtractorModel::computeChildren);
   }
 
   private static PsiElement[] computeChildren(HaxeEnumArgumentExtractor extractor) {

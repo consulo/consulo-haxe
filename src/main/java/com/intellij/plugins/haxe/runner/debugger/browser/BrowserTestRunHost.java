@@ -15,6 +15,10 @@ import java.io.IOException;
 import java.io.OutputStream;
 import com.intellij.plugins.haxe.runner.debugger.javascript.JsDebugHandshake;
 import org.jspecify.annotations.Nullable;
+import consulo.execution.debugger.dap.protocol.Event;
+import consulo.execution.debugger.dap.protocol.InitializedEvent;
+import consulo.execution.debugger.dap.protocol.event.OutputEvent;
+import consulo.execution.debugger.dap.protocol.event.TerminatedEvent;
 
 /**
  * The synthetic process behind a plain (non-debug) BROWSER-hosted test run:

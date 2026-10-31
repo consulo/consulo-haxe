@@ -35,6 +35,7 @@ import lombok.CustomLog;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import consulo.fileEditor.util.FileContentUtil;
 
 /**
  * @author: Fedor.Korotkov

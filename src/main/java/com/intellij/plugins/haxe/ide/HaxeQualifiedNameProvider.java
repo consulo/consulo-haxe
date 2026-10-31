@@ -33,6 +33,7 @@ import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.codeEditor.util.EditorModificationUtil;
 
 /**
  * @author: Fedor.Korotkov

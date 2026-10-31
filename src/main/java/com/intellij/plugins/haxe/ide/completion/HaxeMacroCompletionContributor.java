@@ -29,6 +29,7 @@ import static com.intellij.plugins.haxe.ide.completion.HaxeMacroCompletionUtil.r
 import static com.intellij.plugins.haxe.ide.completion.MacroCompletionData.reificationData;
 import static com.intellij.plugins.haxe.ide.completion.MacroCompletionData.macroFunctionData;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
+import consulo.language.editor.completion.CompletionProvider;
 
 public class HaxeMacroCompletionContributor extends CompletionContributor {
 

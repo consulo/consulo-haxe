@@ -36,6 +36,7 @@ import java.util.Objects;
 import java.util.function.Supplier;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibMutations;
 import org.jspecify.annotations.Nullable;
+import consulo.fileChooser.FileChooser;
 
 /**
  * The explorer tree's context menu: install/remove/set-current on a VERSION

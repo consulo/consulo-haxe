@@ -34,6 +34,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeUsingModel extends HaxeImportableModel {
 
@@ -158,7 +159,7 @@ public class HaxeUsingModel extends HaxeImportableModel {
    * resolution.
    */
   public List<HaxeClassModel> getClassModels() {
-    return CachedValuesManager.getCachedValue(basePsi, () ->
+    return LanguageCachedValueUtil.getCachedValue(basePsi, () ->
       CachedValueProvider.Result.create(computeClassModels(), PsiModificationTracker.MODIFICATION_COUNT));
   }
 
@@ -178,7 +179,7 @@ public class HaxeUsingModel extends HaxeImportableModel {
   /** A using target that is a typedef contributes the class it aliases; resolved once per psi generation. */
   @Nullable
   private static HaxeClassModel resolveTypedefTarget(HaxeClassModel typedefModel) {
-    HaxeClass target = CachedValuesManager.getProjectPsiDependentCache(typedefModel.haxeClass, HaxeUsingModel::computeTypedefTarget);
+    HaxeClass target = LanguageCachedValueUtil.getProjectPsiDependentCache(typedefModel.haxeClass, HaxeUsingModel::computeTypedefTarget);
     return target != null ? target.getModel() : null;
   }
 

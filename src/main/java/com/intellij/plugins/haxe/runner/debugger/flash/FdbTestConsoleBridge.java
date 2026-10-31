@@ -11,6 +11,7 @@ import consulo.ide.impl.idea.openapi.util.Disposer;
 import consulo.util.dataholder.Key;
 import javax.swing.JComponent;
 import org.jspecify.annotations.Nullable;
+import consulo.disposer.Disposer;
 
 /**
  * The debug-session console of a flash-family TEST session: everything the

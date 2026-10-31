@@ -23,6 +23,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
+import consulo.disposer.Disposer;
+import consulo.externalSystem.model.ProjectSystemId;
 
 /**
  * Shows the platform's floating "reload build configuration" icon when a v2 build

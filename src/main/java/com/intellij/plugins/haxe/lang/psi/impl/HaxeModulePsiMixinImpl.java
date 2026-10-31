@@ -14,6 +14,8 @@ import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.localize.LocalizeValue;
+import consulo.ui.image.Image;
 
 public abstract class HaxeModulePsiMixinImpl extends HaxeStubBasedPsiElementBase<HaxeModuleStub> implements HaxeModelTarget, HaxeModule, PsiNamedElement {
 
@@ -49,12 +51,12 @@ public abstract class HaxeModulePsiMixinImpl extends HaxeStubBasedPsiElementBase
     public ItemPresentation getPresentation() {
         return new ItemPresentation() {
             @Override
-            public @Nullable String getPresentableText() {
-                return getModel().getName();
+            public LocalizeValue getPresentableText() {
+                return LocalizeValue.ofNullable(getModel().getName());
             }
 
             @Override
-            public @Nullable Icon getIcon(boolean unused) {
+            public @Nullable Image getIcon() {
                 return HaxeIcons.Module;
             }
 

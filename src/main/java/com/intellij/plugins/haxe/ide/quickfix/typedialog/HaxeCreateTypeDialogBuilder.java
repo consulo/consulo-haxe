@@ -34,6 +34,8 @@ import java.util.*;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
+import consulo.disposer.Disposer;
+import consulo.ui.ex.awt.MessageDialogBuilder;
 
 
 public class HaxeCreateTypeDialogBuilder {

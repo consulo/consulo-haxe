@@ -68,6 +68,8 @@ import org.jetbrains.io.LocalFileFinder;
 import java.io.File;
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import consulo.disposer.Disposer;
+import consulo.execution.internal.LocalFileFinder;
 
 
 /**

@@ -10,6 +10,8 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import javax.swing.Icon;
 import java.util.List;
 import java.util.Set;
+import consulo.localize.LocalizeValue;
+import consulo.ui.image.Image;
 
 /**
  * One external classpath folder outside every module, shown under External
@@ -29,12 +31,12 @@ final class HaxeExternalClasspathLibrary extends JavaSyntheticLibrary implements
   }
 
   @Override
-  public String getPresentableText() {
-    return HaxeBundle.message("haxe.library.external.classpath", directory.getPresentableUrl());
+  public LocalizeValue getPresentableText() {
+    return LocalizeValue.ofNullable(HaxeBundle.message("haxe.library.external.classpath", directory.getPresentableUrl()));
   }
 
   @Override
-  public Icon getIcon(boolean unused) {
+  public @Nullable Image getIcon() {
     return AllIcons.Nodes.PpLibFolder;
   }
 }

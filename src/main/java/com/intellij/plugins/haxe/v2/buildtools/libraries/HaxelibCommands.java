@@ -14,6 +14,8 @@ import org.jspecify.annotations.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
+import consulo.process.internal.CapturingProcessHandler;
+import consulo.process.util.ProcessOutput;
 
 /**
  * Runs haxelib for a container: the executable the Build Tools settings and

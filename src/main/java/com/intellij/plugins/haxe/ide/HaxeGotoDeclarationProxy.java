@@ -6,6 +6,7 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerGotoDeclarationHandler;
 import consulo.language.psi.PsiElement;
 import org.jspecify.annotations.Nullable;
+import consulo.language.editor.navigation.GotoDeclarationHandler;
 
 /**
  * The registered go-to-declaration handler: it delegates to the

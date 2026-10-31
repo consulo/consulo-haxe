@@ -58,6 +58,7 @@ import static com.intellij.plugins.haxe.util.HaxeElementGenerator.*;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMember;
 import consulo.haxe.java.psi.PsiReferenceList;
+import consulo.language.editor.ui.util.DocCommentPolicy;
 
 @CustomLog
 public class ExtractInterfaceHandler implements RefactoringActionHandler, ElementsHandler {

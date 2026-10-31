@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.AdapterTargetsSmartStepHandler;
+import consulo.execution.debugger.dap.protocol.LaunchRequestArguments;
 
 /**
  * The HashLink backend: spawns the bundled external {@code hl-debug-adapter.hl}

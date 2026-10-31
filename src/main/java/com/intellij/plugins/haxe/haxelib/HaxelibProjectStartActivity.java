@@ -10,6 +10,7 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.util.concurrent.coroutine.Continuation;
 @CustomLog
 public class HaxelibProjectStartActivity implements ProjectActivity {
   @Nullable

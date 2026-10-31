@@ -30,6 +30,7 @@ import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
+import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * The compiler's answer to "is this member referenced anywhere?" via

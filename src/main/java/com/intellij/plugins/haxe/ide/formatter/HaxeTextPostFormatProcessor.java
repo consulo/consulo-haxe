@@ -17,6 +17,7 @@ import consulo.language.codeStyle.CommonCodeStyleSettings;
 import consulo.ide.impl.psi.impl.source.codeStyle.PostFormatProcessor;
 
 import java.util.List;
+import consulo.language.codeStyle.PostFormatProcessor;
 
 /**
  * A post-format pass that rewrites the text of selected tokens after block

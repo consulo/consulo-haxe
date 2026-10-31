@@ -32,6 +32,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxeFileModel implements HaxeExposableModel {
 
@@ -134,7 +135,7 @@ public class HaxeFileModel implements HaxeExposableModel {
   }
 
   private static List<PsiElement> getChildrenCached(HaxeFile file) {
-    return CachedValuesManager.getCachedValue(file, () -> {
+    return LanguageCachedValueUtil.getCachedValue(file, () -> {
       PsiElement[] children = file.getChildren();
       return new CachedValueProvider.Result<>(Arrays.asList(children), file);
     });

@@ -15,6 +15,7 @@ import java.util.Set;
 
 import static com.intellij.patterns.PsiJavaPatterns.psiElement;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.PPEXPRESSION;
+import consulo.language.editor.completion.CompletionProvider;
 
 public class HaxePrecompilerContributor extends CompletionContributor {
   public HaxePrecompilerContributor() {

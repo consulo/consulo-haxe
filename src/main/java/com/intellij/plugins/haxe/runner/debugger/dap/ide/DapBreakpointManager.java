@@ -16,6 +16,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import com.intellij.plugins.haxe.runner.debugger.dap.protocol.events.BreakpointEvent;
+import consulo.execution.debugger.dap.protocol.Breakpoint;
+import consulo.execution.debugger.dap.protocol.Capabilities;
+import consulo.execution.debugger.dap.protocol.SetBreakpointsArguments;
+import consulo.execution.debugger.dap.protocol.Source;
+import consulo.execution.debugger.dap.protocol.SourceBreakpoint;
+import consulo.execution.debugger.dap.protocol.event.BreakpointEvent;
 
 /**
  * Bookkeeping for line breakpoints. DAP's {@code setBreakpoints} replaces the

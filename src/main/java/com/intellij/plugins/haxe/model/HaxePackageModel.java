@@ -34,6 +34,7 @@ import java.util.stream.Collectors;
 import consulo.application.dumb.IndexNotReadyException;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.psi.PsiManager;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxePackageModel implements HaxeExposableModel {
   private final HaxeProjectModel project;
@@ -276,7 +277,7 @@ public class HaxePackageModel implements HaxeExposableModel {
   public List<HaxeModel> getModulesMainClass() {
     PsiDirectory directory = root.access(path);
     if (directory == null) return Collections.emptyList();
-    return CachedValuesManager.getCachedValue(directory, () -> modulesMainClassResult(directory));
+    return LanguageCachedValueUtil.getCachedValue(directory, () -> modulesMainClassResult(directory));
   }
 
   private static CachedValueProvider.Result<List<HaxeModel>> modulesMainClassResult(PsiDirectory directory) {

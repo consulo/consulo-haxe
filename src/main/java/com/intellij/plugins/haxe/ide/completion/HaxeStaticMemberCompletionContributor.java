@@ -28,6 +28,7 @@ import java.util.List;
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.identifierInNewExpression;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isInReferenceChain;
+import consulo.language.editor.completion.CompletionProvider;
 
 public class HaxeStaticMemberCompletionContributor extends CompletionContributor {
 

@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import org.jspecify.annotations.Nullable;
+import consulo.fileChooser.FileChooser;
 
 /**
  * Shared browse-button wiring for path fields (run-configuration editors,

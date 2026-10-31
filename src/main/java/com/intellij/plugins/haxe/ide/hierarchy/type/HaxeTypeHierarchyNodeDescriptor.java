@@ -37,6 +37,8 @@ import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.awt.*;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.ui.ex.util.CompositeAppearance;
 
 /**
  * Created by srikanthg on 12/30/14.

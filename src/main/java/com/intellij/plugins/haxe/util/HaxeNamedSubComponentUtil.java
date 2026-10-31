@@ -25,6 +25,7 @@ import java.util.*;
 import static com.intellij.plugins.haxe.model.type.HaxeTypeResolver.getTypeFromGenericConstraint;
 import static com.intellij.plugins.haxe.util.HaxeAbstractForwardUtil.getAbstractForwardingFieldsNames;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 /**
  * Util class that finds NamedComponents and cache the result where possible
@@ -81,7 +82,7 @@ public class HaxeNamedSubComponentUtil {
             return getComponentsFromStub(stub);
         }
 
-        return CachedValuesManager.getCachedValue(haxeModule, () -> {
+        return LanguageCachedValueUtil.getCachedValue(haxeModule, () -> {
             final HaxeNamedComponent[] namedComponents = PsiTreeUtil.getChildrenOfType(haxeModule, HaxeNamedComponent.class);
             List<HaxeNamedComponent> result = new ArrayList<>();
             if (namedComponents != null) result.addAll(Arrays.asList(namedComponents));
@@ -256,7 +257,7 @@ public class HaxeNamedSubComponentUtil {
         }
         if(!usingStubData){
             // cacheable as all elements are children of  classType
-             primaryMembers = CachedValuesManager.getCachedValue(classType, () -> {
+             primaryMembers = LanguageCachedValueUtil.getCachedValue(classType, () -> {
                 HaxePsiCompositeElement body = PsiTreeUtil.getChildOfAnyType(classType,
                                                                              HaxeInterfaceBody.class,
                                                                              HaxeEnumBody.class,
@@ -292,7 +293,7 @@ public class HaxeNamedSubComponentUtil {
     }
 
     private static List<HaxeNamedComponent> getMembersInObjectLiteral(HaxeObjectLiteral objectLiteral) {
-        return CachedValuesManager.getCachedValue(objectLiteral, () -> {
+        return LanguageCachedValueUtil.getCachedValue(objectLiteral, () -> {
             List<HaxeObjectLiteralElement> list = objectLiteral.getObjectLiteralElementList();
             List<HaxeNamedComponent> result = new ArrayList<>();
 
@@ -314,7 +315,7 @@ public class HaxeNamedSubComponentUtil {
         // normal declarations (cacheable)
 
         for (HaxeAnonymousTypeBody anonymousTypeBody : list) {
-            cacheable.addAll(CachedValuesManager.getCachedValue(anonymousTypeBody, () -> {
+            cacheable.addAll(LanguageCachedValueUtil.getCachedValue(anonymousTypeBody, () -> {
                 List<HaxeNamedComponent> result = new ArrayList<>();
                 result.addAll(anonymousTypeBody.getMethodDeclarationList());
                 result.addAll(anonymousTypeBody.getFieldDeclarationList());

@@ -28,6 +28,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.lang.psi.HaxeResolveChecks;
+import consulo.language.editor.navigation.GotoDeclarationHandler;
 
 /// Lets you Ctrl/Cmd+Click the *key* of an object literal and jump to the field it fills in
 /// on the structure the literal is typed against.

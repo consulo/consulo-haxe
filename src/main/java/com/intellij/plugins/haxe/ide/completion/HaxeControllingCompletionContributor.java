@@ -38,6 +38,7 @@ import consulo.language.psi.PsiFile;
 import consulo.language.util.ProcessingContext;
 
 import java.util.*;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * Runs all of the completion contributors and filters/massages the results.  Note that this

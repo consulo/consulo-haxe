@@ -31,6 +31,8 @@ import java.util.Map;
 import java.util.Set;
 
 import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.AIR_SDK;
+import consulo.process.internal.CapturingProcessHandler;
+import consulo.process.util.ProcessOutput;
 
 /**
  * Facts about lime-family projects (lime/openfl xml and lime HXP scripts):

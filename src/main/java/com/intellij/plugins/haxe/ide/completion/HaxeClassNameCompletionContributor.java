@@ -50,6 +50,7 @@ import java.util.List;
 
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.*;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * @author: Fedor.Korotkov

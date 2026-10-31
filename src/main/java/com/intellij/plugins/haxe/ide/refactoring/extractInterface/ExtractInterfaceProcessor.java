@@ -25,6 +25,8 @@ import consulo.language.util.IncorrectOperationException;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiField;
 import consulo.haxe.java.psi.PsiMethod;
+import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.ExtractSuperBaseProcessor;
+import consulo.language.editor.ui.util.DocCommentPolicy;
 
 /**
  * @author dsl

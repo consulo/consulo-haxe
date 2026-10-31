@@ -15,6 +15,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import consulo.process.util.ProcessOutput;
 
 /**
  * The caching/scheduling skeleton of the project info services

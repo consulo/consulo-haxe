@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 import java.util.Set;
+import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * What makes an xml document a Lime/OpenFL project file: a {@code <project>}

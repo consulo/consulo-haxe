@@ -41,6 +41,7 @@ import lombok.CustomLog;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * Created by as3boyan on 15.11.14.

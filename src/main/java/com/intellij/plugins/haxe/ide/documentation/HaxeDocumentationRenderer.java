@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import consulo.language.editor.documentation.DocumentationManagerUtil;
 
 public class HaxeDocumentationRenderer {
 

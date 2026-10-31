@@ -31,6 +31,8 @@ import consulo.util.collection.ArrayUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyTreeStructure;
 
 /**
  * Created by srikanthg on 1/5/15.

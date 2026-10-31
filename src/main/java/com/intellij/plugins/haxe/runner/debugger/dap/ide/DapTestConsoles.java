@@ -11,6 +11,7 @@ import consulo.execution.ui.ExecutionConsole;
 import consulo.logging.Logger;
 import consulo.ide.impl.idea.openapi.util.Disposer;
 import org.jspecify.annotations.Nullable;
+import consulo.disposer.Disposer;
 
 /**
  * SM test console for debugged test runs. A run profile that provides SM

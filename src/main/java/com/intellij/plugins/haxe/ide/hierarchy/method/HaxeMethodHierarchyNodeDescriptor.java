@@ -39,6 +39,8 @@ import consulo.desktop.awt.uiOld.RowIcon;
 
 import javax.swing.*;
 import java.awt.*;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.ui.ex.util.CompositeAppearance;
 
 /**
  * Created by ebishton on 11/3/14.

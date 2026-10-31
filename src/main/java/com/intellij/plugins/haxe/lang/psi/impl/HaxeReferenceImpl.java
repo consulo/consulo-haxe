@@ -63,6 +63,7 @@ import consulo.haxe.java.psi.EmptySubstitutor;
 import consulo.haxe.java.psi.JavaResolveResult;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiType;
+import consulo.language.psi.PsiPackage;
 
 @CustomLog
 abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<HaxeReferenceExpressionStub> implements HaxeExpression, HaxeReference {

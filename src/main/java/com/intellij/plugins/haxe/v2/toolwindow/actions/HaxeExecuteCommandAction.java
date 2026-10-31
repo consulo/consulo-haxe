@@ -18,6 +18,7 @@ import consulo.process.cmd.ParametersListUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.component.PropertiesComponent;
 
 /**
  * Tool window "Execute Haxe Command" button (the Gradle/Maven "execute" equivalent).

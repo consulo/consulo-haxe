@@ -9,6 +9,7 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
+import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * Where a generated-code preview opens: the module whose dump is rendered,

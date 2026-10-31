@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import consulo.ui.ex.ColoredTextContainer;
 import consulo.ui.ex.SimpleTextAttributes;
+import consulo.execution.debugger.dap.protocol.StackFrame;
 
 /**
  * One thread's call stack. The active (stopped) thread is built eagerly from the

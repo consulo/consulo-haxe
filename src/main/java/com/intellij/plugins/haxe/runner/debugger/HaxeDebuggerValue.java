@@ -10,6 +10,8 @@ import consulo.execution.debug.frame.XNavigatable;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.concurrency.Promise;
 import org.jetbrains.concurrency.Promises;
+import consulo.util.concurrent.Promise;
+import consulo.util.concurrent.Promises;
 
 /**
  * Base for the Haxe debuggers' Variables-view values: carries the node's

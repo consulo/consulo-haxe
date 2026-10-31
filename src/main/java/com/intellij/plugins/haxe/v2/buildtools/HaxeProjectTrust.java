@@ -17,6 +17,8 @@ import consulo.annotation.component.ComponentScope;
 import consulo.annotation.component.ServiceAPI;
 import consulo.annotation.component.ServiceImpl;
 import jakarta.inject.Singleton;
+import consulo.project.ui.notification.NotificationAction;
+import consulo.ui.ex.awt.MessageDialogBuilder;
 
 /**
  * The trust gate in front of everything that can execute PROJECT-AUTHORED

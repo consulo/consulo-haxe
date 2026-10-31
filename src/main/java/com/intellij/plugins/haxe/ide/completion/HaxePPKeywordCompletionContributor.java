@@ -19,6 +19,7 @@ import static consulo.language.pattern.PlatformPatterns.psiElement;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.*;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil.isPreviousTextHash;
 import static com.intellij.plugins.haxe.ide.completion.HaxeKeywordCompletionUtil.*;
+import consulo.language.editor.completion.CompletionProvider;
 
 
 public class HaxePPKeywordCompletionContributor extends CompletionContributor {

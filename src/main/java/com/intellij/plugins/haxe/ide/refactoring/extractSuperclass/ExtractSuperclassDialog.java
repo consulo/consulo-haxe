@@ -36,6 +36,7 @@ import consulo.util.collection.ArrayUtil;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import consulo.language.editor.ui.util.DocCommentPolicy;
 
 class ExtractSuperclassDialog extends JavaExtractSuperBaseDialog {
   private final InterfaceContainmentVerifier myContainmentVerifier = new InterfaceContainmentVerifier() {

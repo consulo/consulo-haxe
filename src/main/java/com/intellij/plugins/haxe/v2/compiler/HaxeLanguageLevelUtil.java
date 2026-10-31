@@ -19,6 +19,7 @@ import consulo.ide.impl.idea.util.text.SemVer;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
+import consulo.util.lang.SemVer;
 
 /**
  * The language level editor features assume for a PSI element. An element

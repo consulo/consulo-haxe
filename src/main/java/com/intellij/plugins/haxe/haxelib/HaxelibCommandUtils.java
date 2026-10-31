@@ -41,6 +41,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
+import consulo.process.internal.CapturingProcessHandler;
 
 /**
  * Utilities to run the haxelib command and capture its output.

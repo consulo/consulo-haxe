@@ -9,6 +9,7 @@ import consulo.language.editor.refactoring.rename.AutomaticRenamerFactory;
 import consulo.usage.UsageInfo;
 
 import java.util.Collection;
+import consulo.component.PropertiesComponent;
 
 /**
  * The rename dialog's counterpart of {@link HaxePropertyInplaceRenameHandler}:

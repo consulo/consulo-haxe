@@ -47,6 +47,8 @@ import java.awt.*;
 import java.util.List;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.language.editor.refactoring.extractSuperclass.ExtractSuperBaseDialog;
+import consulo.language.psi.PsiPackage;
 
 /**
  * @author dsl

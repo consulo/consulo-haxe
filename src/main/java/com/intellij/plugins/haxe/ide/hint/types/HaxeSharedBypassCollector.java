@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
+import consulo.language.editor.inlay.InlayActionData;
 
 /** The IDE's type-hint collectors: a resolved type becomes a hint at the declaration's shared anchor, its type names clickable. */
 public abstract class HaxeSharedBypassCollector implements SharedBypassCollector {

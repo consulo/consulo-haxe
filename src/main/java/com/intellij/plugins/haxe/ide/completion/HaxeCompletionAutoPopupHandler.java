@@ -19,6 +19,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.ONEW;
+import consulo.codeEditor.util.EditorModificationUtil;
+import consulo.desktop.awt.codeInsight.lookup.LookupImpl;
 
 /**
  * More or less a copy of CompletionAutoPopupHandler but allows "$" (macros) and "#" (preprocessor).

@@ -12,6 +12,7 @@ import consulo.language.ast.IElementType;
 import consulo.application.util.CachedValuesManager;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 
 /**
@@ -57,7 +58,7 @@ public class HaxePsiDocCommentImpl extends LazyParseablePsiElement
 
     @Override
     public @Nullable PsiElement getOwner() {
-        return CachedValuesManager.getProjectPsiDependentCache(this, HaxePsiDocCommentImpl::_getOwner);
+        return LanguageCachedValueUtil.getProjectPsiDependentCache(this, HaxePsiDocCommentImpl::_getOwner);
     }
 
     private static @Nullable PsiElement _getOwner(PsiElement element) {

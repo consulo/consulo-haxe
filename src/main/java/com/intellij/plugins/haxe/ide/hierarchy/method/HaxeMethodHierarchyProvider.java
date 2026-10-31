@@ -29,6 +29,7 @@ import consulo.language.psi.PsiElement;
 import consulo.haxe.java.psi.PsiMethod;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.language.editor.internal.hierarchy.HierarchyBrowser;
 
 /**
  * Created by ebishton on 9/3/14.

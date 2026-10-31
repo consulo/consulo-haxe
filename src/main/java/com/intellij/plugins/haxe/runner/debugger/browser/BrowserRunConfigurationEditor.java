@@ -27,6 +27,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextPane;
 import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
+import consulo.webBrowser.BrowserSelector;
 
 /**
  * Settings UI for the browser debug configuration: module, the browser

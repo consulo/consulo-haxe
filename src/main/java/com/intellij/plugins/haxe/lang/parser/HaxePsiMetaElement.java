@@ -8,6 +8,7 @@ import consulo.language.ast.IElementType;
 import consulo.application.util.CachedValuesManager;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 public class HaxePsiMetaElement extends LazyParseablePsiElement implements HaxeLazyWithOwner {
 
@@ -17,7 +18,7 @@ public class HaxePsiMetaElement extends LazyParseablePsiElement implements HaxeL
 
 
     public @Nullable HaxeNamedComponent getOwner() {
-        return CachedValuesManager.getProjectPsiDependentCache(this, HaxePsiMetaElement::_getOwner);
+        return LanguageCachedValueUtil.getProjectPsiDependentCache(this, HaxePsiMetaElement::_getOwner);
     }
 
     private static @Nullable HaxeNamedComponent _getOwner(PsiElement element) {

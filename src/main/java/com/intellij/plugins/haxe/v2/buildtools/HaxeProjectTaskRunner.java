@@ -23,6 +23,8 @@ import org.jetbrains.concurrency.Promise;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import consulo.util.concurrent.AsyncPromise;
+import consulo.util.concurrent.Promise;
 
 /**
  * Makes the IDE's Build Project / Build Module actions run the modules' build

@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.language.editor.navigation.GotoDeclarationHandler;
 
 /**
  * Go-to-declaration answered by the compilation server. For a reference

@@ -15,6 +15,7 @@ import consulo.execution.debug.frame.XStackFrame;
 import consulo.execution.debug.frame.XValueChildrenList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
+import consulo.execution.debugger.dap.protocol.StackFrame;
 
 /**
  * One stack frame. Children are the frame's DAP scopes: the first scope's

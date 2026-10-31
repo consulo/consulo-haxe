@@ -15,6 +15,8 @@ import org.jspecify.annotations.Nullable;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import consulo.process.internal.CapturingProcessHandler;
+import consulo.process.util.ProcessOutput;
 
 /**
  * Installs haxelib libraries without touching haxelib's selected version.

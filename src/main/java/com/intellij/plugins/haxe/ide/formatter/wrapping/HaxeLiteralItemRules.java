@@ -16,6 +16,7 @@ import java.util.List;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.COMMENTS;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.WHITESPACES;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
+import consulo.language.codeStyle.WrappingUtil;
 
 /**
  * Reproduces haxe-formatter's item rules for array, map and object literals

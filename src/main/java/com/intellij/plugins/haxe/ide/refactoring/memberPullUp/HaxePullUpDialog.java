@@ -58,6 +58,11 @@ import consulo.haxe.java.psi.PsiMethod;
 import consulo.haxe.java.psi.PsiModifier;
 import consulo.haxe.java.psi.PsiModifierListOwner;
 import consulo.haxe.java.psi.PsiSubstitutor;
+import consulo.language.editor.refactoring.memberPullUp.PullUpDialogBase;
+import consulo.language.editor.ui.util.DocCommentPanel;
+import consulo.language.editor.ui.util.DocCommentPolicy;
+import consulo.language.statistician.StatisticsInfo;
+import consulo.language.statistician.StatisticsManager;
 
 /**
  * Created by Boch on 09.03.2015.

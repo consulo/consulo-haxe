@@ -17,6 +17,7 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.BuildFileRow;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.BuildGroupNode;
 import org.jspecify.annotations.Nullable;
+import consulo.fileChooser.FileChooser;
 
 /**
  * Tree context menu on the Build group (or a build file row): registers a build

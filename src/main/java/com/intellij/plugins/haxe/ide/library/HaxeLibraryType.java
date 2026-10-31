@@ -34,6 +34,7 @@ import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.content.library.LibraryTypeService;
 
 /**
  * @author: Fedor.Korotkov

@@ -47,6 +47,17 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import com.intellij.plugins.haxe.display.protocol.CompletionItem;
+import consulo.execution.debugger.dap.protocol.Capabilities;
+import consulo.execution.debugger.dap.protocol.Event;
+import consulo.execution.debugger.dap.protocol.InitializedEvent;
+import consulo.execution.debugger.dap.protocol.StackFrame;
+import consulo.execution.debugger.dap.protocol.event.BreakpointEvent;
+import consulo.execution.debugger.dap.protocol.event.ContinuedEvent;
+import consulo.execution.debugger.dap.protocol.event.ExitedEvent;
+import consulo.execution.debugger.dap.protocol.event.OutputEvent;
+import consulo.execution.debugger.dap.protocol.event.StoppedEvent;
+import consulo.execution.debugger.dap.protocol.event.TerminatedEvent;
 
 /**
  * The shared XDebugger process for every DAP-based debugger: a generic DAP

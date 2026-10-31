@@ -30,6 +30,8 @@ import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 
 import static com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeSubtypesHierarchyTreeStructure.getSuperTypesAsArray;
+import consulo.language.editor.hierarchy.HierarchyNodeDescriptor;
+import consulo.language.editor.hierarchy.HierarchyTreeStructure;
 
 
 /**

@@ -29,6 +29,7 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.regex.Pattern;
+import consulo.ui.ex.awt.JBRadioButton;
 
 /**
  * Registers a library that is NOT in the haxelib catalog, so the name cannot

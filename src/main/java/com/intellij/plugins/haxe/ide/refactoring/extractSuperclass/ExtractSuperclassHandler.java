@@ -56,6 +56,9 @@ import javax.swing.*;
 import java.util.List;
 import consulo.haxe.java.psi.PsiClass;
 import consulo.haxe.java.psi.PsiMember;
+import com.intellij.plugins.haxe.ide.refactoring.extractInterface.ExtractClassUtil;
+import consulo.language.editor.ui.util.DocCommentPolicy;
+import consulo.language.psi.PsiPackage;
 
 @CustomLog
 public class ExtractSuperclassHandler implements RefactoringActionHandler, ExtractSuperclassDialog.Callback, ElementsHandler {

@@ -13,6 +13,8 @@ import org.jetbrains.concurrency.Promise;
 
 import java.util.List;
 import javax.swing.Icon;
+import consulo.util.concurrent.AsyncPromise;
+import consulo.util.concurrent.Promise;
 
 /**
  * What both smart-step flavours ({@link AdapterTargetsSmartStepHandler},

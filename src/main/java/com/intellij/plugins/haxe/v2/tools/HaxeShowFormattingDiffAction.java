@@ -25,6 +25,8 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import consulo.process.internal.CapturingProcessHandler;
+import consulo.process.util.ProcessOutput;
 
 /**
  * Shows an IDE diff of the editor buffer against the formatter's output,

@@ -36,6 +36,7 @@ import static com.intellij.plugins.haxe.ide.formatter.HaxeFormatterTokenSets.FUN
 import static com.intellij.plugins.haxe.ide.formatter.HaxeFormatterTokenSets.PARAMETER_AND_ARGUMENT_LISTS;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
+import consulo.language.codeStyle.WrappingUtil;
 
 
 /**

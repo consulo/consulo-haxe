@@ -6,6 +6,8 @@ import com.intellij.plugins.haxe.lang.psi.impl.HaxeComponentNameImpl;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.localize.LocalizeValue;
+import consulo.ui.image.Image;
 
 public class HaxeFakeComponentName extends HaxeComponentNameImpl {
     private final HaxeIdentifier identifier;
@@ -30,13 +32,18 @@ public class HaxeFakeComponentName extends HaxeComponentNameImpl {
         return new ItemPresentation() {
 
             @Override
-            public @Nullable String getPresentableText() {
-                return identifier.getText();
+            public LocalizeValue getPresentableText() {
+                return LocalizeValue.ofNullable(identifier.getText());
             }
 
             @Override
-            public @Nullable Icon getIcon(boolean unused) {
+            public @Nullable Image getIcon() {
                 return null;
+            }
+
+            @Override
+            public @Nullable String getLocationString() {
+              return null;
             }
         };
     }

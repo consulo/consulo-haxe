@@ -7,6 +7,7 @@ import consulo.language.editor.annotation.Annotator;
 import consulo.language.editor.annotation.AnnotatorFactory;
 
 import org.jspecify.annotations.Nullable;
+import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeTypeAnnotator;
 
 /**
  * @author VISTALL

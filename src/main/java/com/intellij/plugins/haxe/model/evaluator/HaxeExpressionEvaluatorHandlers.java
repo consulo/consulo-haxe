@@ -51,6 +51,7 @@ import static com.intellij.plugins.haxe.model.type.ResultHolder.nullOrUnknown;
 import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.*;
 import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator.*;
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.getExpectedTypeForReturn;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 @CustomLog
 public class HaxeExpressionEvaluatorHandlers {
@@ -1207,7 +1208,7 @@ public class HaxeExpressionEvaluatorHandlers {
           // make sure we do not carry assign hint into a new block of code
           HaxeGenericResolver blockResolver = resolver.withoutAssignHint();
           List<HaxeReturnStatement> returnStatementList =
-            CachedValuesManager.getCachedValue(block,  () -> HaxeTypeResolver.findReturnStatementsForMethod(block));
+            LanguageCachedValueUtil.getCachedValue(block,  () -> HaxeTypeResolver.findReturnStatementsForMethod(block));
           List<ResultHolder> returnTypes = returnStatementList.stream().map(statement -> HaxeTypeResolver.getPsiElementType(statement, blockResolver)).toList();
           if (!returnTypes.isEmpty())  {
             returnType = HaxeTypeUnifier.unifyHolders(returnTypes, block, UnificationRules.PREFER_VOID);
@@ -1252,7 +1253,7 @@ public class HaxeExpressionEvaluatorHandlers {
   }
 
   static HaxePsiCompositeElement getLastExpressionCached(HaxeBlockStatement block) {
-   return  CachedValuesManager.getCachedValue(block, () -> {
+   return  LanguageCachedValueUtil.getCachedValue(block, () -> {
      HaxePsiCompositeElement element = null;
      for (PsiElement child : block.getChildren()) {
        if (child instanceof  HaxePsiCompositeElement nextElement) element = nextElement;

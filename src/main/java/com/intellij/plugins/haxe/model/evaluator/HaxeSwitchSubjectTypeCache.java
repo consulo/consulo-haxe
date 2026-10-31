@@ -10,6 +10,7 @@ import consulo.application.util.CachedValueProvider;
 import consulo.application.util.CachedValuesManager;
 import consulo.language.psi.PsiModificationTracker;
 import org.jspecify.annotations.Nullable;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 /**
  * The type a switch statement's patterns MATCH, computed once per PSI
@@ -38,7 +39,7 @@ public final class HaxeSwitchSubjectTypeCache {
     HaxeExpression subject = unwrappedSubject(switchStatement);
     if (subject == null) return null;
 
-    ResultHolder shared = CachedValuesManager.getCachedValue(switchStatement, () ->
+    ResultHolder shared = LanguageCachedValueUtil.getCachedValue(switchStatement, () ->
       CachedValueProvider.Result.create(computeShareableType(switchStatement), PsiModificationTracker.MODIFICATION_COUNT));
     if (shared != null) return shared;
     return matchedType(switchStatement, subject);

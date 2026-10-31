@@ -19,6 +19,7 @@ import java.util.List;
 
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.inImportOrUsing;
 import static com.intellij.plugins.haxe.ide.completion.HaxeCommonCompletionPattern.isSimpleIdentifier;
+import consulo.language.editor.completion.CompletionProvider;
 
 /**
  * Offers the values of the expected enum at the top of the list when the expected type is

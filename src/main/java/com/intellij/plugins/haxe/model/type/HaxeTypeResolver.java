@@ -48,6 +48,7 @@ import static com.intellij.plugins.haxe.model.type.HaxeMacroTypeUtil.isRestClass
 import static com.intellij.plugins.haxe.model.type.ResultHolder.nullOrUnknown;
 import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.getUnknown;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 
 @CustomLog
 public class HaxeTypeResolver {
@@ -367,7 +368,7 @@ public class HaxeTypeResolver {
       // witch can use the last expression as return value
       final PsiElement methodBody = psi;
       List<HaxeReturnStatement> returnStatementList =
-        CachedValuesManager.getCachedValue(methodBody, () -> HaxeTypeResolver.findReturnStatementsForMethod(methodBody));
+        LanguageCachedValueUtil.getCachedValue(methodBody, () -> HaxeTypeResolver.findReturnStatementsForMethod(methodBody));
       List<ResultHolder> returnTypes = returnStatementList.stream().map(statement ->
                       HaxeEvaluationTaint.computeOrTaint(getReturnTypeRecursionGuard, statement, true, () ->
                               getPsiElementType(statement, resolver))).filter(Objects::nonNull)

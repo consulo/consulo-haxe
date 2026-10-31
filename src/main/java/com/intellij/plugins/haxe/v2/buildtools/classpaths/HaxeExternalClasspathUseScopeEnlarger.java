@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import consulo.language.psi.UseScopeEnlarger;
 
 /**
  * Widens a declaration's use scope by the modules whose external classpaths

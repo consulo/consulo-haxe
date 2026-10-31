@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.IntFunction;
 import java.util.stream.Stream;
+import consulo.util.nodep.io.FileUtilRt;
 
 /**
  * Line-based parser for hxml files, extracting the compilation target, defines and
