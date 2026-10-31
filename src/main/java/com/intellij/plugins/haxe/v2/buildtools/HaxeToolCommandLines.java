@@ -34,7 +34,8 @@ public final class HaxeToolCommandLines {
                                                List<String> command,
                                                @Nullable String workDirectory) {
     Path workingDirectory = workDirectory == null ? null : Path.of(workDirectory);
-    // Consulo: PtyCommandLine is internal; a plain pipe is used, so console-device prompts get no typed answers
+    // Consulo: the PTY (upstream PtyCommandLine) comes from the handler - build it with
+    // ProcessHandlerBuilder.consoleType(ProcessConsoleType.EXTERNAL_EMULATION)
     GeneralCommandLine commandLine = new GeneralCommandLine(withResolvedExecutable(command))
       .withWorkingDirectory(workingDirectory)
       .withEnvironment(LimeProjects.commandEnvironment(command));
