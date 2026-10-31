@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.hint.types;
 
-import com.intellij.codeInsight.hints.declarative.*;
+
 import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.HaxeReference;
 import com.intellij.plugins.haxe.lang.psi.HaxeSwitchCaseCaptureVar;

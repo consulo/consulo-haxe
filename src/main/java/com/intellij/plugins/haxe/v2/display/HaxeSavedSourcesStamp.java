@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.disposer.Disposable;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileManager;
@@ -12,6 +11,11 @@ import consulo.util.collection.ContainerUtil;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * A counter that moves whenever a Haxe source changes on disk: saved,
@@ -19,10 +23,13 @@ import java.util.concurrent.atomic.AtomicLong;
  * so an answer taken at an older value describes older sources. Counting
  * starts with the first {@link #getInstance} call.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeSavedSourcesStamp implements Disposable {
   private final AtomicLong stamp = new AtomicLong();
 
+  @Inject
   public HaxeSavedSourcesStamp(Project project) {
     project.getMessageBus().connect(this).subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {
       @Override

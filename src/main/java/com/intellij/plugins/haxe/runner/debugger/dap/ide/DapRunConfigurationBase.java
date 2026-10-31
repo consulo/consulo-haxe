@@ -7,7 +7,7 @@ import consulo.execution.configuration.RunConfigurationModule;
 import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.project.Project;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchScopes;

@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
@@ -15,6 +14,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.LinkedHashMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * User-defined actions per build file (keyed by its path): a name plus a command
@@ -24,7 +28,9 @@ import java.util.LinkedHashMap;
  * {@code .idea/haxeBuildConfig.xml} with the other
  * build-config stores.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeCustomActions", storages = @Storage("haxeBuildConfig.xml"))
 public final class HaxeCustomActionsStore implements PersistentStateComponent<HaxeCustomActionsStore.State> {
 
@@ -122,6 +128,7 @@ public final class HaxeCustomActionsStore implements PersistentStateComponent<Ha
   private State state = new State();
   private final @Nullable Project project;
 
+  @Inject
   public HaxeCustomActionsStore(Project project) {
     this.project = project;
   }

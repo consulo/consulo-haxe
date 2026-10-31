@@ -15,9 +15,9 @@ import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlHaxelibValue
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlUndefineValue;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
-import com.intellij.psi.xml.XmlDocument;
-import com.intellij.psi.xml.XmlFile;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlDocument;
+import consulo.xml.language.psi.XmlFile;
+import consulo.xml.language.psi.XmlTag;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;

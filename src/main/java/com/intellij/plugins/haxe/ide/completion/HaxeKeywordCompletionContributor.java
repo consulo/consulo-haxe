@@ -18,7 +18,11 @@
  */
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.*;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionType;
+import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
 import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import consulo.document.util.TextRange;
@@ -33,7 +37,9 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiErrorElement;
+import consulo.language.psi.PsiFileFactory;
 import consulo.language.impl.ast.TreeUtil;
 import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;

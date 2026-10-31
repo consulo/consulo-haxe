@@ -20,7 +20,7 @@ package com.intellij.plugins.haxe.runner.debugger;
 import consulo.document.Document;
 import consulo.virtualFileSystem.fileType.FileType;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.ide.impl.idea.xdebugger.impl.XDebuggerHistoryManager;
 import com.intellij.plugins.haxe.HaxeFileType;
 import consulo.language.psi.PsiDocumentManager;

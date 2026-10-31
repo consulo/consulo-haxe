@@ -4,8 +4,8 @@ import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeStringTemplateUtils
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.spellchecker.inspections.PlainTextSplitter;
 import com.intellij.spellchecker.inspections.WordSplitter;
-import com.intellij.spellchecker.tokenizer.EscapeSequenceTokenizer;
-import com.intellij.spellchecker.tokenizer.TokenConsumer;
+import consulo.language.spellcheker.tokenizer.EscapeSequenceTokenizer;
+import consulo.language.spellcheker.tokenizer.TokenConsumer;
 import org.jspecify.annotations.NonNull;
 
 public class HaxeStringLiteralTokenizer extends EscapeSequenceTokenizer<HaxeStringLiteralExpression> {

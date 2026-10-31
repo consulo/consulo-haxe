@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.application.util.registry.Registry;
 import com.intellij.plugins.haxe.display.protocol.JsonTypeRef;
@@ -14,6 +13,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The experiment that redirects the expression evaluator to the compiler:
@@ -26,7 +30,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * declaration without an answer yet evaluates as before, and the highlighting
  * restart after the hover batch brings the compiler's answer in.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeCompilerTypeLookupService {
 
   private static final String REDIRECT_KEY = "haxe.compiler.types.redirect.evaluator";
@@ -42,6 +48,7 @@ public final class HaxeCompilerTypeLookupService {
   private final Project project;
   private final Map<PsiElement, Converted> converted = new ConcurrentHashMap<>();
 
+  @Inject
   public HaxeCompilerTypeLookupService(Project project) {
     this.project = project;
   }

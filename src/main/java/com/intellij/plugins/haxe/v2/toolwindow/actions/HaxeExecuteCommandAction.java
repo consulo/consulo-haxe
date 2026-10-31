@@ -5,7 +5,7 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import icons.HaxeIcons;
 import consulo.application.AllIcons;
 import consulo.ide.impl.idea.ide.util.PropertiesComponent;
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DumbAwareAction;
 import consulo.project.Project;

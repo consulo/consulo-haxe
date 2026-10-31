@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
@@ -10,6 +9,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Per-build-file working directory overrides (keyed by the file's path),
@@ -17,7 +21,9 @@ import java.util.List;
  * {@link com.intellij.plugins.haxe.v2.buildtools.HaxeBuildWorkDirectories}.
  * Shares {@code .idea/haxeBuildConfig.xml} with the other build-config stores.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeWorkDirectories", storages = @Storage("haxeBuildConfig.xml"))
 public final class HaxeWorkDirectoryStore implements PersistentStateComponent<HaxeWorkDirectoryStore.State> {
 
@@ -33,6 +39,7 @@ public final class HaxeWorkDirectoryStore implements PersistentStateComponent<Ha
   private final Project project;
   private State state = new State();
 
+  @Inject
   public HaxeWorkDirectoryStore(Project project) {
     this.project = project;
   }

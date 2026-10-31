@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.stubs;
 
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.virtualFileSystem.event.AsyncFileListener;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
 import consulo.virtualFileSystem.VirtualFile;

@@ -2,13 +2,12 @@ package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
 import consulo.language.codeStyle.CodeStyle;
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.logging.Logger;
 import consulo.application.dumb.IndexNotReadyException;
 import consulo.project.Project;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.util.lang.StringUtil;
 import consulo.component.util.ModificationTracker;
 import consulo.component.util.SimpleModificationTracker;
@@ -23,7 +22,7 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
 import consulo.language.codeStyle.CodeStyleSettingsManager;
 import consulo.language.psi.search.FilenameIndex;
 import consulo.language.psi.scope.GlobalSearchScope;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -32,6 +31,11 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Manages the project's hxformat.json configs for
@@ -45,7 +49,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * asks the platform to recompute code style. The tracker invalidates the
  * per-file transient settings built from a config.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeHxformatConfig", storages = @Storage("haxeFormatter.xml"))
 public final class HxformatConfigs implements PersistentStateComponent<HxformatConfigs.State> {
 
@@ -76,6 +82,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
     this.state = state;
   }
 
+  @Inject
   public HxformatConfigs(Project project) {
     this.project = project;
     project.getMessageBus().connect().subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {

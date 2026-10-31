@@ -6,7 +6,7 @@ import consulo.execution.configuration.RunProfile;
 import consulo.execution.configuration.RunProfileState;
 import consulo.execution.configuration.RunnerSettings;
 import consulo.execution.debug.DefaultDebugExecutor;
-import com.intellij.execution.process.NopProcessHandler;
+import consulo.process.NopProcessHandler;
 import consulo.execution.runner.ExecutionEnvironment;
 import consulo.execution.runner.GenericProgramRunner;
 import consulo.execution.test.sm.SMTestRunnerConnectionUtil;

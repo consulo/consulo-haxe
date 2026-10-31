@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import consulo.process.ExecutionException;
 import consulo.process.internal.OSProcessHandler;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.server.ServerMemory;
@@ -21,6 +20,11 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /// Runs one dedicated haxe display process per compilation server instance
 /// ([HaxeServerAssignment]: an SDK, or a container with a server of its own)
@@ -39,7 +43,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 /// process mechanics and the console integration live in
 /// [HaxeServerProcessManager]; a start here blocks until the process has
 /// connected, so it stays off the EDT.
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<HaxeDisplayProcessManager.DisplayProcess> {
 
@@ -76,6 +82,7 @@ public final class HaxeDisplayProcessManager extends HaxeServerProcessManager<Ha
     }
   }
 
+  @Inject
   public HaxeDisplayProcessManager(Project project) {
     super(project);
   }

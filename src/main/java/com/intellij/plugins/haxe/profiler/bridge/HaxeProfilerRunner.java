@@ -10,7 +10,7 @@ import consulo.execution.runner.GenericProgramRunner;
 import com.intellij.execution.ui.ExecutionUiService;
 import consulo.execution.ui.RunContentDescriptor;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
-import com.intellij.profiler.api.configurations.ProfilerConfigurationState;
+import consulo.execution.profiler.configuration.ProfilerConfigurationState;
 
 /**
  * Runs a Haxe profilable configuration under the IU "Run with Profiler"

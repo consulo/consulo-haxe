@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.model;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.psi.search.FilenameIndex;
@@ -9,6 +8,11 @@ import consulo.language.psi.scope.GlobalSearchScope;
 import java.util.Collection;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Memoizes FilenameIndex candidate lookups per file name, valid until the
@@ -17,12 +21,15 @@ import java.util.concurrent.ConcurrentHashMap;
  * Int probe "Void.hx" on every type creation and can never hit (they live in
  * StdTypes.hx) - so without the memo every probe pays a full index query.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeFilenameCandidateCache {
 
   private final Project project;
   private final Map<String, Collection<VirtualFile>> byName = new ConcurrentHashMap<>();
 
+  @Inject
   public HaxeFilenameCandidateCache(Project project) {
     this.project = project;
   }

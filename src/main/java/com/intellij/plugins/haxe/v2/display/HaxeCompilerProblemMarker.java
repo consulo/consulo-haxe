@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.module.content.ProjectFileIndex;
 import consulo.util.io.FileUtil;
@@ -17,6 +16,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Marks the files in which the compiler reported errors, through
@@ -31,7 +35,9 @@ import org.jspecify.annotations.Nullable;
  *  opened; listing the module's sources in the sweep ({@code fileContents})
  *  would type them all.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeCompilerProblemMarker {
 
   /** The external-source identity of these marks, so clearing them never clears another source's. */
@@ -40,6 +46,7 @@ public final class HaxeCompilerProblemMarker {
   private final Project project;
   private final HaxeCompilerProblemMarks marks = new HaxeCompilerProblemMarks();
 
+  @Inject
   public HaxeCompilerProblemMarker(Project project) {
     this.project = project;
   }

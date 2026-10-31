@@ -18,7 +18,7 @@ package com.intellij.plugins.haxe.lang.util;
 import consulo.language.ast.ASTNode;
 import consulo.application.ApplicationManager;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
@@ -68,7 +68,6 @@ public class HaxeConditionalExpression {
   //    ppStatement ::= ppStatementWithCondition | ppStatementWithoutCondition | ppStatementWithComment {extends="consulo.language.psi.PsiComment"}
 
   //static {      // Take this out when finished debugging.
-  //  log.setLevel(LogLevel.DEBUG);
   //}
 
   private final ArrayList<ASTNode> tokens = new ArrayList<ASTNode>();

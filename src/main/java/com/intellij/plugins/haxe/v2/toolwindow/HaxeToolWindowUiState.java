@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.toolwindow;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.component.persist.StoragePathMacros;
@@ -12,6 +11,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * Per-developer UI state of the Haxe tool window, stored in the workspace file
@@ -21,7 +24,9 @@ import java.util.Set;
  * their rendered text, which here carries volatile parts (counts, the active
  * marker).
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeToolWindowUiState", storages = @Storage(StoragePathMacros.WORKSPACE_FILE))
 public final class HaxeToolWindowUiState implements PersistentStateComponent<HaxeToolWindowUiState.State> {
 

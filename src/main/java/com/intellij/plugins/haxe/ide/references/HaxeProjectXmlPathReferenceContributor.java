@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.references;
 
 import consulo.language.pattern.ElementPattern;
-import com.intellij.patterns.XmlPatterns;
+import consulo.xml.language.psi.pattern.XmlPatterns;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeProjectXmlFiles;
 import consulo.language.psi.PsiElement;
@@ -10,8 +10,8 @@ import consulo.language.psi.PsiReferenceContributor;
 import consulo.language.psi.PsiReferenceProvider;
 import consulo.language.psi.PsiReferenceRegistrar;
 import consulo.language.psi.util.PsiTreeUtil;
-import com.intellij.psi.xml.XmlAttribute;
-import com.intellij.psi.xml.XmlAttributeValue;
+import consulo.xml.language.psi.XmlAttribute;
+import consulo.xml.language.psi.XmlAttributeValue;
 import consulo.language.util.ProcessingContext;
 
 

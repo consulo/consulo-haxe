@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
-import com.intellij.lang.xml.XMLLanguage;
+import consulo.xml.language.XMLLanguage;
 import consulo.disposer.Disposable;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.project.content.ProjectRootModificationTracker;
 import consulo.component.util.SimpleModificationTracker;
@@ -10,6 +9,11 @@ import com.intellij.plugins.haxe.buildsystem.hxml.HXMLLanguage;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildSettingsListener;
 import consulo.language.psi.PsiModificationTracker;
 import consulo.component.messagebus.MessageBusConnection;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * One modification tracker for everything that changes which build files
@@ -20,12 +24,15 @@ import consulo.component.messagebus.MessageBusConnection;
  * contexts) depend on {@link #dependencies}: this tracker, the project roots
  * and the hxml and xml PSI, never the whole-PSI counter.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeBuildInputs implements Disposable {
 
   private final Project project;
   private final SimpleModificationTracker tracker = new SimpleModificationTracker();
 
+  @Inject
   public HaxeBuildInputs(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);

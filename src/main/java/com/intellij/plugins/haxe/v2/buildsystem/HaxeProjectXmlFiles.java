@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.v2.buildsystem;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.buildsystem.lime.LimeOpenFlUtil;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.xml.XmlFile;
+import consulo.xml.language.psi.XmlFile;
 import org.jspecify.annotations.Nullable;
 
 /** Lime, OpenFL and NME project files as PSI: which XML files qualify, and the folder their paths resolve against. */

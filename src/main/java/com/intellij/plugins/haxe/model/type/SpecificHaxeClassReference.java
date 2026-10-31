@@ -19,7 +19,7 @@
  */
 package com.intellij.plugins.haxe.model.type;
 
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.application.util.RecursionGuard;
 import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -33,7 +33,11 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.util.HaxeDebugUtil;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.util.*;
+import consulo.application.util.CachedValue;
+import consulo.application.util.CachedValueProvider;
+import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiModificationTracker;
+import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
 import lombok.EqualsAndHashCode;
 import org.jspecify.annotations.Nullable;

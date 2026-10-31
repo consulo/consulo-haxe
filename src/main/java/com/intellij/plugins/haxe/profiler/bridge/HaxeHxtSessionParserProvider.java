@@ -7,11 +7,11 @@ import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeTracyProfilerData;
 import com.intellij.plugins.haxe.profiler.hxt.HxtCapture;
 import com.intellij.plugins.haxe.profiler.hxt.HxtSessionTranslator;
-import com.intellij.profiler.api.Failure;
-import com.intellij.profiler.api.ProfilerDumpFileParser;
-import com.intellij.profiler.api.ProfilerDumpFileParsingResult;
-import com.intellij.profiler.api.ProfilerDumpParserProvider;
-import com.intellij.profiler.api.Success;
+import consulo.execution.profiler.Failure;
+import consulo.execution.profiler.ProfilerDumpFileParser;
+import consulo.execution.profiler.ProfilerDumpFileParsingResult;
+import consulo.execution.profiler.ProfilerDumpParserProvider;
+import consulo.execution.profiler.Success;
 import org.jspecify.annotations.Nullable;
 
 import java.io.File;

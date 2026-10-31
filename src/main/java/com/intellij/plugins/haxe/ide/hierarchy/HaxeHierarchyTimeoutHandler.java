@@ -18,7 +18,6 @@
 package com.intellij.plugins.haxe.ide.hierarchy;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.application.progress.ProgressIndicator;
 import consulo.application.progress.ProgressManager;
 import consulo.project.Project;
@@ -51,7 +50,6 @@ final public class HaxeHierarchyTimeoutHandler {
   static
   {
     if (DEBUG) {
-      log.setLevel(LogLevel.DEBUG);
     }
   }
 

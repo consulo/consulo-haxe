@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.toolWindow.haxelib;
 
 import consulo.application.AllIcons;
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;
 import consulo.ui.ex.action.ToggleAction;

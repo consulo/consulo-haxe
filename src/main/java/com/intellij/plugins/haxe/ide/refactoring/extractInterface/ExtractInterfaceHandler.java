@@ -16,7 +16,7 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractInterface;
 
 import consulo.localHistory.LocalHistory;
-import com.intellij.history.LocalHistoryAction;
+import consulo.localHistory.LocalHistoryAction;
 import consulo.language.findUsage.DescriptiveNameUtil;
 import consulo.dataContext.DataContext;
 import consulo.application.ApplicationManager;
@@ -33,7 +33,11 @@ import com.intellij.plugins.haxe.ide.refactoring.memberPullUp.PullUpProcessor;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.SmartPointerManager;
+import consulo.language.psi.SmartPsiElementPointer;
 import com.intellij.refactoring.HelpID;
 import consulo.language.editor.refactoring.action.RefactoringActionHandler;
 import consulo.language.editor.refactoring.RefactoringBundle;

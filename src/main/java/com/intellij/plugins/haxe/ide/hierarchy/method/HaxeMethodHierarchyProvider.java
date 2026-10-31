@@ -23,7 +23,6 @@ import consulo.language.editor.hierarchy.HierarchyProvider;
 import consulo.ide.impl.idea.ide.hierarchy.MethodHierarchyBrowserBase;
 import com.intellij.ide.hierarchy.method.MethodHierarchyBrowser;
 import consulo.dataContext.DataContext;
-import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import consulo.language.psi.PsiElement;
@@ -39,7 +38,6 @@ public class HaxeMethodHierarchyProvider implements HierarchyProvider {
 
   static {
     log.info("Loaded HaxeMethodHierarchyProvider");
-    log.setLevel(LogLevel.DEBUG);
   }
 
   @Nullable

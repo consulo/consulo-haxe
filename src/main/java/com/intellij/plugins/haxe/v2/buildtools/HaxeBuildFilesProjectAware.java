@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.disposer.Disposable;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectAware;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectId;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectListener;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectReloadContext;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemRefreshStatus;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemSettingsFilesModificationContext;
+import consulo.externalSystem.autoimport.ExternalSystemProjectAware;
+import consulo.externalSystem.autoimport.ExternalSystemProjectId;
+import consulo.externalSystem.autoimport.ExternalSystemProjectListener;
+import consulo.externalSystem.autoimport.ExternalSystemProjectReloadContext;
+import consulo.externalSystem.autoimport.ExternalSystemRefreshStatus;
+import consulo.externalSystem.autoimport.ExternalSystemSettingsFilesModificationContext;
 import consulo.ide.impl.idea.openapi.externalSystem.model.ProjectSystemId;
 import consulo.project.Project;
 import consulo.ide.impl.idea.openapi.util.Disposer;

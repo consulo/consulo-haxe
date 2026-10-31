@@ -1,12 +1,16 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.display.client.HaxeDisplayClient.RequestObserver;
 import com.intellij.plugins.haxe.display.transport.DisplayRequestException;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Request statistics per compilation-server instance, measured by the IDE
@@ -18,7 +22,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * console's status view shows them, and every change is announced on
  * {@link HaxeServerMetricsListener#TOPIC}.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeServerMetrics {
 
   /** One server's counters at a point in time. */
@@ -37,6 +43,7 @@ public final class HaxeServerMetrics {
   private final Project project;
   private final Map<String, Counters> byServer = new ConcurrentHashMap<>();
 
+  @Inject
   public HaxeServerMetrics(Project project) {
     this.project = project;
   }

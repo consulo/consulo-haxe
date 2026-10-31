@@ -3,7 +3,6 @@ package com.intellij.plugins.haxe.v2.display;
 import consulo.disposer.Disposable;
 import consulo.application.ApplicationManager;
 import consulo.application.ReadAction;
-import com.intellij.openapi.components.Service;
 import consulo.document.Document;
 import consulo.project.DumbService;
 import consulo.project.Project;
@@ -36,6 +35,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicLong;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The compiler's type at a declaration, from one {@code display/hover} at the
@@ -76,7 +80,9 @@ import java.util.concurrent.atomic.AtomicLong;
  * can be collected; the answers hold their declarations' PSI strongly until
  * the caches clear.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerHoverTypes implements Disposable {
 
@@ -140,6 +146,7 @@ public final class HaxeCompilerHoverTypes implements Disposable {
   private final AtomicLong hoverMillis = new AtomicLong();
   private final AtomicLong maxHoverMillis = new AtomicLong();
 
+  @Inject
   public HaxeCompilerHoverTypes(Project project) {
     this.project = project;
   }

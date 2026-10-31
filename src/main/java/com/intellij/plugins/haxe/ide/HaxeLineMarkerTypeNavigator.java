@@ -2,7 +2,7 @@
 package com.intellij.plugins.haxe.ide;
 
 import consulo.language.editor.gutter.GutterIconNavigationHandler;
-import com.intellij.codeInsight.navigation.PsiTargetNavigator;
+import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.project.Project;
 import consulo.application.util.RecursionGuard;
 import consulo.application.util.RecursionManager;

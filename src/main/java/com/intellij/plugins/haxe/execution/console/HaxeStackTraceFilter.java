@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.execution.console;
 
-import com.intellij.execution.filters.Filter;
+import consulo.execution.ui.console.Filter;
 import consulo.execution.ui.console.HyperlinkInfo;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;

@@ -5,11 +5,15 @@ import consulo.ide.impl.idea.notification.NotificationAction;
 import consulo.project.ui.notification.NotificationGroup;
 import com.intellij.notification.NotificationGroupManager;
 import consulo.ui.NotificationType;
-import com.intellij.openapi.components.Service;
 import consulo.ide.setting.ShowSettingsUtil;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.settings.ui.HaxeBuildToolsConfigurable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Balloons of the compiler services - the one home of the {@code haxe.compiler}
@@ -18,7 +22,9 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.ui.HaxeBuildToolsConfigu
  * navigation too, so the two features share one notice, shown by whichever
  * runs into the cause first.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeCompilerNotifications {
 
   private static final String GROUP_ID = "haxe.compiler";
@@ -26,6 +32,7 @@ public final class HaxeCompilerNotifications {
   private final Project project;
   private volatile boolean unavailabilityNotified;
 
+  @Inject
   public HaxeCompilerNotifications(Project project) {
     this.project = project;
   }

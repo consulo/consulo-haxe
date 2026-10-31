@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.references;
 
 import consulo.project.Project;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.document.util.TextRange;
 import consulo.virtualFileSystem.LocalFileSystem;
 import consulo.virtualFileSystem.VirtualFile;

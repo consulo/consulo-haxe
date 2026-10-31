@@ -36,7 +36,7 @@ import com.intellij.plugins.haxe.model.HaxeFieldModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
 import consulo.language.impl.psi.DummyHolderElement;
 import consulo.language.psi.stub.StubElement;
 import org.jspecify.annotations.Nullable;

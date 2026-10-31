@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.haxelib;
 
 import consulo.disposer.Disposable;
 import consulo.module.Module;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.content.bundle.Sdk;
 import consulo.module.content.ModuleRootManager;
 import com.intellij.plugins.haxe.HaxeBundle;

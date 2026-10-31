@@ -19,7 +19,13 @@
  */
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.*;
+import consulo.application.util.matcher.PrefixMatcher;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionType;
+import consulo.language.editor.completion.lookup.InsertHandler;
+import consulo.language.editor.completion.lookup.InsertionContext;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import consulo.language.editor.WriteCommandAction;
 import consulo.project.Project;
@@ -32,7 +38,7 @@ import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.PsiPackage;
+import consulo.language.psi.PsiPackage;
 import consulo.language.psi.PsiReference;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.language.psi.util.PsiTreeUtil;

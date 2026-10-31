@@ -10,7 +10,7 @@ import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore.CompileCommand;
 import consulo.ui.ex.awt.JBTextField;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import consulo.ui.ex.awt.JBUI;
 import org.jspecify.annotations.Nullable;
 

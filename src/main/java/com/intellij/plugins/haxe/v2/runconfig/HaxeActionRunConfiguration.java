@@ -23,7 +23,7 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.*;
 import consulo.language.psi.scope.GlobalSearchScope;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import consulo.process.io.BaseOutputReader;
 import org.jdom.Element;
 import org.jspecify.annotations.Nullable;

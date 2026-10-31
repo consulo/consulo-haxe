@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.io.OSAgnosticPathUtil;
+import consulo.util.io.OSAgnosticPathUtil;
 import com.intellij.util.PathUtilRt;
 import org.jspecify.annotations.Nullable;
 

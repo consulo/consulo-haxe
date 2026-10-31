@@ -27,7 +27,9 @@ import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeInheritanceDefinitio
 import com.intellij.plugins.haxe.lang.psi.HaxeAnonymousType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.SmartPointerManager;
+import consulo.language.psi.SmartPsiElementPointer;
 import com.intellij.psi.search.searches.FunctionalExpressionSearch;
 import consulo.util.collection.ArrayUtil;
 import org.jspecify.annotations.Nullable;

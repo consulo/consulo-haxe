@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.ide.actions;
 import consulo.language.editor.hint.HintManager;
 import consulo.language.editor.hint.QuestionAction;
 import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
-import com.intellij.codeInsight.navigation.PsiTargetNavigator;
+import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.language.editor.intention.HintAction;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;

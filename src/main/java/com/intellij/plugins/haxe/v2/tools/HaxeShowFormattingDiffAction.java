@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.v2.tools;
 
 import consulo.diff.DiffContentFactory;
 import consulo.diff.DiffManager;
-import com.intellij.diff.contents.DocumentContent;
+import consulo.diff.content.DocumentContent;
 import consulo.diff.request.SimpleDiffRequest;
 import consulo.process.cmd.GeneralCommandLine;
 import consulo.process.local.CapturingProcessHandler;

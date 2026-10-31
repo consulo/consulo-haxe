@@ -5,7 +5,7 @@ import com.intellij.plugins.haxe.profiler.HaxeProfilerProcessUi;
 import com.intellij.plugins.haxe.profiler.bridge.hashlink.HaxeHlProfilerConfigurationType;
 import com.intellij.plugins.haxe.profiler.bridge.hxcpp.HaxeHxcppProfilerConfigurationType;
 import com.intellij.plugins.haxe.profiler.bridge.tracy.HaxeHxcppTracyProfilerConfigurationType;
-import com.intellij.profiler.ProfilerToolWindowManager;
+import consulo.execution.profiler.ProfilerToolWindowManager;
 import com.intellij.profiler.ToolWindowActivationProperties;
 import org.jspecify.annotations.Nullable;
 

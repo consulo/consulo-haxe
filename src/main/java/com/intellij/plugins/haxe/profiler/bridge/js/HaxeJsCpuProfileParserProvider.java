@@ -5,8 +5,8 @@ import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeStreamDumpParser;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.js.CpuProfileTranslator;
-import com.intellij.profiler.api.ProfilerDumpFileParser;
-import com.intellij.profiler.api.ProfilerDumpParserProvider;
+import consulo.execution.profiler.ProfilerDumpFileParser;
+import consulo.execution.profiler.ProfilerDumpParserProvider;
 
 
 /**

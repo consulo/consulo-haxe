@@ -42,7 +42,7 @@ import com.intellij.plugins.haxe.runner.debugger.browser.HaxeBrowserTestSupport;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestFramework;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import org.jdom.Element;
 import org.jspecify.annotations.Nullable;
 

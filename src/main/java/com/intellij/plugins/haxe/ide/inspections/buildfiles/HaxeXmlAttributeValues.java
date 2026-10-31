@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.ide.inspections.buildfiles;
 
 import consulo.document.util.TextRange;
-import com.intellij.psi.xml.XmlAttribute;
-import com.intellij.psi.xml.XmlAttributeValue;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlAttribute;
+import consulo.xml.language.psi.XmlAttributeValue;
+import consulo.xml.language.psi.XmlTag;
 import org.jspecify.annotations.Nullable;
 
 /** How the build-file inspections address XML attribute values: the {@code name} attribute's value, and the text inside the quotes. */

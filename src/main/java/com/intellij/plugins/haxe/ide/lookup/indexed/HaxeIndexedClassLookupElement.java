@@ -16,7 +16,7 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.PsiPackage;
+import consulo.language.psi.PsiPackage;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;

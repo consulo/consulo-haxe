@@ -20,7 +20,6 @@
 package com.intellij.plugins.haxe.util;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.module.Module;
 import consulo.project.DumbService;
 import consulo.project.Project;
@@ -45,13 +44,16 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator;
 import com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluatorContext;
 import com.intellij.plugins.haxe.model.evaluator.HaxePatternMatchedType;
 import com.intellij.plugins.haxe.model.type.*;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
 import consulo.language.impl.psi.LeafPsiElement;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;
 import java.util.function.Function;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import consulo.util.collection.ContainerUtil;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
@@ -74,8 +76,6 @@ public class HaxeResolveUtil {
   private static final RecursionGuard<PsiElement> typeDefRecursionGuard = RecursionManager.createGuard("typeDefRecursionGuard");
 
   static {
-    log.setLevel(LogLevel.INFO);
-//    log.setLevel(LogLevel.TRACE);
   }  // We want warnings to get out to the log.
 
   @Nullable

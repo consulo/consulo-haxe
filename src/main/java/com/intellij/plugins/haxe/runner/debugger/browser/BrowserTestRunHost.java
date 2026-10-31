@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.runner.debugger.browser;
 
 import consulo.process.ProcessHandler;
 import consulo.process.ProcessOutputTypes;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.client.DapEndpoint;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.HostedTestRunSentinel;

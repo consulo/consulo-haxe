@@ -4,10 +4,10 @@ import consulo.module.Module;
 import consulo.component.util.Iconable;
 import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
-import com.intellij.psi.xml.XmlDocument;
-import com.intellij.psi.xml.XmlFile;
-import com.intellij.psi.xml.XmlTag;
-import com.intellij.util.xml.DomFileDescription;
+import consulo.xml.language.psi.XmlDocument;
+import consulo.xml.language.psi.XmlFile;
+import consulo.xml.language.psi.XmlTag;
+import consulo.xml.dom.DomFileDescription;
 import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 

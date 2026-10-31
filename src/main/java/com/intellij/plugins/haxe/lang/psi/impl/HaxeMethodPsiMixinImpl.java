@@ -21,7 +21,6 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
 import consulo.language.ast.ASTNode;
-import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeMethodStub;
@@ -32,7 +31,8 @@ import com.intellij.plugins.haxe.model.HaxeMethodModel;
 
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.impl.PsiImplUtil;
 import com.intellij.psi.impl.PsiSuperMethodImplUtil;
 import com.intellij.psi.javadoc.PsiDocComment;
@@ -57,7 +57,6 @@ public abstract class HaxeMethodPsiMixinImpl extends HaxeStubBasedNamedComponent
 
   static {
     log.info("Loaded HaxeMethodPsiMixinImpl");
-    log.setLevel(LogLevel.DEBUG);
   }
 
   protected HaxeMethodPsiMixinImpl(ASTNode node) {

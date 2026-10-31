@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.projectStructure.autoimport;
 
 import consulo.disposer.Disposable;
-import com.intellij.openapi.externalSystem.autoimport.*;
+
 import consulo.ide.impl.idea.openapi.externalSystem.model.ProjectSystemId;
 import consulo.module.Module;
 import consulo.ide.impl.idea.openapi.module.ModuleUtil;

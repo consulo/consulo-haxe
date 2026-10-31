@@ -14,7 +14,7 @@ import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeTracyProfilerData;
 import com.intellij.profiler.PerformanceHintsManagerListener;
-import com.intellij.profiler.api.ProfilerData;
+import consulo.execution.profiler.ProfilerData;
 import consulo.component.messagebus.MessageBusConnection;
 import org.jspecify.annotations.Nullable;
 

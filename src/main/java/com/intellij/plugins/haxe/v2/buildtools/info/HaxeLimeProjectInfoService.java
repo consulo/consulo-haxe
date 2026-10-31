@@ -9,7 +9,6 @@ import consulo.process.cmd.GeneralCommandLine;
 import consulo.process.local.CapturingProcessHandler;
 import consulo.process.local.ProcessOutput;
 import consulo.disposer.Disposable;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.util.lang.StringUtil;
 import consulo.virtualFileSystem.VirtualFile;
@@ -38,6 +37,11 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static com.intellij.plugins.haxe.v2.buildtools.info.HaxeProjectInfoCache.firstErrorLine;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Resolves the effective compiler configuration of Lime/OpenFL/HXP project files.
@@ -53,7 +57,9 @@ import static com.intellij.plugins.haxe.v2.buildtools.info.HaxeProjectInfoCache.
  * a refresh lands. A failed parser-tool run retries a bounded number of times
  * per file revision, so a broken toolchain never causes refresh loops.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeLimeProjectInfoService implements Disposable {
 
@@ -84,6 +90,7 @@ public final class HaxeLimeProjectInfoService implements Disposable {
   private final HaxeBuildToolFailures failures;
   private final Map<String, CachedDisplayArguments> displayArguments = new ConcurrentHashMap<>();
 
+  @Inject
   public HaxeLimeProjectInfoService(Project project) {
     this.project = project;
     this.failures = HaxeBuildToolFailures.getInstance(project);

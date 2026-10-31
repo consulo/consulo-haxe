@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.component.persist.StoragePathMacros;
@@ -12,6 +11,11 @@ import org.jspecify.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The resolve-context switcher's per-file choices, by source file path: the
@@ -22,7 +26,9 @@ import java.util.TreeMap;
  * file: a per-developer setting, not project configuration.
  */
 // TODO: multiverse: the editor's selected context, onContextPicked and the reset action replace this store
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeResolveContexts", storages = @Storage(StoragePathMacros.WORKSPACE_FILE))
 public final class HaxeResolveContextStore implements PersistentStateComponent<HaxeResolveContextStore.State> {
 
@@ -35,6 +41,7 @@ public final class HaxeResolveContextStore implements PersistentStateComponent<H
   /** By file path; never persisted - a navigation's choice does not outlive the session. */
   private final Map<String, String> followedBuildFileByFile = new HashMap<>();
 
+  @Inject
   public HaxeResolveContextStore(Project project) {
     this.project = project;
   }

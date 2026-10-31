@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.v2.buildsystem;
 import consulo.document.Document;
 import consulo.document.FileDocumentManager;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.hxml.psi.HXMLProperty;

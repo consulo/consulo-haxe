@@ -15,10 +15,9 @@
  */
 package com.intellij.plugins.haxe.config;
 
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.util.InvalidDataException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.logging.Logger;
+import consulo.util.xml.serializer.InvalidDataException;
+import org.jspecify.annotations.Nullable;
 
 
 /**
@@ -44,7 +43,7 @@ public enum HaxeConfiguration {
   private final String myExtension;
   private final int myBuildConfig; // Temporary until HaxeModuleSettins.USE_XXX are converted.
 
-  HaxeConfiguration(@NotNull String displayName, String extension, int buildConfig) {
+  HaxeConfiguration(String displayName, String extension, int buildConfig) {
     myName = displayName;
     myExtension = extension;
     myBuildConfig = buildConfig;
@@ -57,13 +56,11 @@ public enum HaxeConfiguration {
   /**
    * @return The configuration to use when none has been previously selected.
    */
-  @NotNull
   public static HaxeConfiguration getDefault() {
     // XXX: Is there a more appropriate place for this??  HaxeProjectModel, maybe?
     return CUSTOM;
   }
 
-  @NotNull
   public String getName() {
     return myName;
   }

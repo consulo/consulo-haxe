@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.execution.console;
 
 import consulo.execution.ui.console.CompositeFilter;
 import com.intellij.execution.filters.ExceptionFilterFactory;
-import com.intellij.execution.filters.Filter;
+import consulo.execution.ui.console.Filter;
 import consulo.project.Project;
 import consulo.language.psi.scope.GlobalSearchScope;
 

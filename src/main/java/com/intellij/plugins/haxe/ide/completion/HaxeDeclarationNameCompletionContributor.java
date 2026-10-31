@@ -1,6 +1,11 @@
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.codeInsight.completion.*;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionType;
+import consulo.language.editor.completion.CompletionUtilCore;
+import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
 import consulo.language.pattern.PlatformPatterns;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;

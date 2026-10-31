@@ -8,7 +8,10 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeCompon
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeFullyQualifiedNameIndexer;
 import com.intellij.plugins.haxe.model.*;
 import consulo.language.psi.scope.GlobalSearchScope;
-import com.intellij.util.indexing.*;
+import consulo.index.io.DataIndexer;
+import consulo.index.io.ID;
+import consulo.language.psi.stub.FileBasedIndex;
+import consulo.language.psi.stub.FileContent;
 import consulo.index.io.EnumeratorStringDescriptor;
 import consulo.index.io.KeyDescriptor;
 import org.jspecify.annotations.Nullable;

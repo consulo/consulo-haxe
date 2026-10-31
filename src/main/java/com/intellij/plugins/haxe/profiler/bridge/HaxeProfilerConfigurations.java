@@ -1,10 +1,10 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
 import consulo.execution.executor.Executor;
-import com.intellij.execution.executors.RunExecutorSettings;
+import consulo.execution.executor.RunExecutorSettings;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
-import com.intellij.profiler.DefaultProfilerExecutorGroup;
-import com.intellij.profiler.api.configurations.ProfilerConfigurationState;
+import consulo.execution.profiler.DefaultProfilerExecutorGroup;
+import consulo.execution.profiler.configuration.ProfilerConfigurationState;
 import com.intellij.profiler.api.configurations.ProfilerConfigurationType;
 import org.jspecify.annotations.Nullable;
 

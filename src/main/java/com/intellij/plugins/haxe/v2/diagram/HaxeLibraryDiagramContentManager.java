@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
-import com.intellij.diagram.AbstractDiagramNodeContentManager;
+import consulo.diagram.AbstractDiagramNodeContentManager;
 import com.intellij.diagram.DiagramBuilder;
-import com.intellij.diagram.DiagramCategory;
+import consulo.diagram.DiagramCategory;
 import consulo.application.AllIcons;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.diagram.HaxeLibraryDiagramElement.Define;

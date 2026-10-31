@@ -17,7 +17,10 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.openapi.actionSystem.*;
+import consulo.language.editor.LangDataKeys;
+import consulo.language.editor.PlatformDataKeys;
+import consulo.ui.ex.action.AnAction;
+import consulo.ui.ex.action.AnActionEvent;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import consulo.util.lang.Pair;

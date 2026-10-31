@@ -17,18 +17,21 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.codeInsight.completion.*;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionType;
 import consulo.language.editor.completion.lookup.LookupElementBuilder;
-import com.intellij.lang.xml.XMLLanguage;
+import consulo.xml.language.XMLLanguage;
 import consulo.module.Module;
 import consulo.ide.impl.idea.openapi.module.ModuleUtil;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.pattern.PlatformPatterns;
-import com.intellij.patterns.XmlPatterns;
+import consulo.xml.language.psi.pattern.XmlPatterns;
 import com.intellij.plugins.haxe.haxelib.HaxelibCacheManager;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlTag;
 import consulo.language.util.ProcessingContext;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;

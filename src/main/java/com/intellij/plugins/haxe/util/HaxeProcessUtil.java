@@ -19,7 +19,6 @@ import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
 import consulo.process.local.ProcessOutput;
 import consulo.ide.impl.idea.execution.util.ExecUtil;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.application.progress.ProgressManager;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
@@ -31,7 +30,6 @@ import java.util.List;
 @CustomLog
 public class HaxeProcessUtil {
   static {
-    log.setLevel(LogLevel.INFO);
   }  // Set to INFO when finished debugging.
 
   private HaxeProcessUtil() {

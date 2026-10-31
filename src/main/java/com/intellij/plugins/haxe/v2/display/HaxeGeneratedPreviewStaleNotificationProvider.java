@@ -5,7 +5,7 @@ import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.ide.impl.idea.ui.EditorNotificationPanel;
-import com.intellij.ui.EditorNotificationProvider;
+import consulo.fileEditor.EditorNotificationProvider;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;

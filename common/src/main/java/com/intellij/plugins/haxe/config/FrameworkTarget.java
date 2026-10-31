@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.config;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /** A build target of a lime-family framework; {@code toString()} is its display name. */
 public interface FrameworkTarget {

@@ -9,7 +9,7 @@ import consulo.process.event.ProcessListener;
 import consulo.process.ProcessOutputType;
 import consulo.process.ProcessOutputTypes;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.task.ProjectTaskRunner.Result;

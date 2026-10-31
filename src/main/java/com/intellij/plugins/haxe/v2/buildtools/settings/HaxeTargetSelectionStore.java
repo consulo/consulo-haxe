@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.component.persist.StoragePathMacros;
@@ -11,13 +10,20 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.TreeMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Remembers the target platform the user picked per build file in the Haxe tool
  * window. Stored in the workspace file: target choice is a per-developer setting,
  * not project configuration.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeToolWindowTargets", storages = @Storage(StoragePathMacros.WORKSPACE_FILE))
 public final class HaxeTargetSelectionStore implements PersistentStateComponent<HaxeTargetSelectionStore.State> {
 
@@ -28,6 +34,7 @@ public final class HaxeTargetSelectionStore implements PersistentStateComponent<
   private final @Nullable Project project;
   private State state = new State();
 
+  @Inject
   public HaxeTargetSelectionStore(Project project) {
     this.project = project;
   }

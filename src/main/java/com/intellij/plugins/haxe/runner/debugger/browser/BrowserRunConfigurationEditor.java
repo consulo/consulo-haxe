@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.runner.debugger.browser;
 import consulo.module.ui.awt.ModulesComboBox;
 import consulo.ide.impl.idea.ide.browsers.BrowserSelector;
 import consulo.webBrowser.WebBrowser;
-import com.intellij.ide.browsers.WebBrowserManager;
+import consulo.webBrowser.WebBrowserManager;
 import consulo.fileChooser.FileChooserDescriptor;
 import consulo.fileChooser.FileChooserDescriptorFactory;
 import consulo.execution.configuration.ui.SettingsEditor;

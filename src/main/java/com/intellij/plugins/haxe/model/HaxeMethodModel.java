@@ -41,7 +41,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 
 @EqualsAndHashCode(callSuper = true)
 //TODO, not really an  HaxeExposableModel ?

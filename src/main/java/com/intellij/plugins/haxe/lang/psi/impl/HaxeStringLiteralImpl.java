@@ -25,7 +25,10 @@ import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeLiteralExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import com.intellij.psi.*;
+import consulo.language.psi.LiteralTextEscaper;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiLanguageInjectionHost;
+import consulo.language.psi.PsiReference;
 import consulo.language.psi.ReferenceProvidersRegistry;
 import org.jspecify.annotations.Nullable;
 

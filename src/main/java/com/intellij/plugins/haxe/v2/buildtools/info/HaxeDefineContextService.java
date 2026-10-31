@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.buildtools.info;
 
 import consulo.disposer.Disposable;
 import consulo.application.ReadAction;
-import com.intellij.openapi.components.Service;
 import consulo.document.Document;
 import consulo.document.FileDocumentManager;
 import consulo.module.Module;
@@ -44,6 +43,11 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression.FLAG_DEFINE_VALUE;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The define sets conditional compilation is evaluated with, one per build
@@ -58,7 +62,9 @@ import static com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression.FLAG
  * When a set changes, the files lexed with it are re-lexed
  * ({@link HaxeDefineContextInvalidator}).
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeDefineContextService implements Disposable, HaxeBuildSettingsListener {
 
@@ -122,6 +128,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   private volatile String activeContainerId;
   private volatile boolean activeContainerIdComputed;
 
+  @Inject
   public HaxeDefineContextService(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);

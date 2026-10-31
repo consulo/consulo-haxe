@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.buildsystem.hxml.psi.mixin;
 
 import consulo.language.ast.ASTNode;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileSystem;
 import consulo.language.psi.PsiElement;

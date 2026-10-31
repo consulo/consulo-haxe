@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.runner.debugger.flash;
 
 import consulo.process.ExecutionException;
 import consulo.ide.impl.idea.ide.plugins.PluginManagerCore;
-import com.intellij.openapi.extensions.PluginId;
+import consulo.container.plugin.PluginId;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;

@@ -34,7 +34,7 @@ import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ActionNo
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.EnvCompileCommandNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ProgramNode;
 import com.intellij.plugins.haxe.v2.toolwindow.tree.HaxeToolWindowNodes.ToolNode;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import consulo.application.util.concurrent.AppExecutorUtil;
 import org.jspecify.annotations.Nullable;
 

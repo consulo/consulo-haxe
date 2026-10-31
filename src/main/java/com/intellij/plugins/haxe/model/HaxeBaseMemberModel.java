@@ -28,7 +28,7 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import com.intellij.psi.PsiDocCommentOwner;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiPackage;
+import consulo.language.psi.PsiPackage;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 

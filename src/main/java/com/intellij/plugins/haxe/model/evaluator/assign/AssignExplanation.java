@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.model.evaluator.assign;
 
-import com.intellij.openapi.util.text.Strings;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.language.psi.PsiElement;
 import lombok.Getter;

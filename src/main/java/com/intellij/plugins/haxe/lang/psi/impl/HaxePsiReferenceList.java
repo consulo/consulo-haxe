@@ -20,7 +20,8 @@ package com.intellij.plugins.haxe.lang.psi.impl;
 import consulo.language.ast.ASTNode;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import consulo.language.impl.internal.psi.PsiManagerEx;
 import com.intellij.psi.impl.source.PsiReferenceListImpl;
 

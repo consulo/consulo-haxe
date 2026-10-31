@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.data;
 
-import com.intellij.profiler.model.ThreadInfo;
+import consulo.execution.profiler.model.ThreadInfo;
 
 /** A captured thread as the IU profiler views list it. */
 record HaxeProfilerThreadInfo(String name, String nativeId) implements ThreadInfo {

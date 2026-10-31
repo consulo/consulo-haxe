@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import consulo.language.psi.PsiElement;

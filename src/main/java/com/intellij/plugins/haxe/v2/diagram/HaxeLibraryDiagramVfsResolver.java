@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
-import com.intellij.diagram.DiagramVfsResolver;
+import consulo.diagram.DiagramVfsResolver;
 import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 

@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeDefine;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileInfo.HaxeLibDependency;
@@ -9,6 +8,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * The libraries the last sync resolved and how they depend on each other.
@@ -21,7 +24,9 @@ import java.util.Map;
  * library the builds that reach it; the tool window shows the edges. In
  * memory only: empty until the first sync lands.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeLibraryGraph {
 
   /** A dependency a haxelib.json declares: the name and the version it requires, null when any version does. */

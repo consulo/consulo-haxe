@@ -1,10 +1,14 @@
 package com.intellij.plugins.haxe.v2.buildtools.info;
 
 import consulo.process.local.ProcessOutput;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeLastFailures;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The last failed build-tool evaluation per build file path. An
@@ -13,9 +17,12 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeLastFailures;
  * tool's view), which silently degrades analysis. The tool window marks the
  * build file row with the failure.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeBuildToolFailures extends HaxeLastFailures {
 
+  @Inject
   public HaxeBuildToolFailures(Project project) {
     super(project);
   }

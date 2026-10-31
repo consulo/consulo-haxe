@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
 import com.intellij.diagram.DiagramBuilder;
-import com.intellij.diagram.DiagramDataModel;
-import com.intellij.diagram.DiagramEdge;
-import com.intellij.diagram.DiagramNode;
-import com.intellij.diagram.DiagramProvider;
-import com.intellij.diagram.DiagramRelationshipInfo;
-import com.intellij.diagram.DiagramRelationshipInfoAdapter;
-import com.intellij.diagram.presentation.DiagramLineType;
+import consulo.diagram.DiagramDataModel;
+import consulo.diagram.DiagramEdge;
+import consulo.diagram.DiagramNode;
+import consulo.diagram.DiagramProvider;
+import consulo.diagram.DiagramRelationshipInfo;
+import consulo.diagram.DiagramRelationshipInfoAdapter;
+import consulo.diagram.presentation.DiagramLineType;
 import consulo.application.ApplicationManager;
 import consulo.ui.ModalityState;
 import consulo.application.progress.ProgressIndicator;

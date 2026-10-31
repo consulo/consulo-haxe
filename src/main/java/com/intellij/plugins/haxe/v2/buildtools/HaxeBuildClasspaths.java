@@ -8,7 +8,7 @@ import consulo.project.Project;
 import consulo.module.content.layer.OrderEnumerator;
 import consulo.content.OrderRootType;
 import consulo.util.io.FileUtil;
-import com.intellij.openapi.util.io.OSAgnosticPathUtil;
+import consulo.util.io.OSAgnosticPathUtil;
 import consulo.virtualFileSystem.LocalFileSystem;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;

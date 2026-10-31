@@ -16,7 +16,8 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractInterface;
 
 import consulo.project.Project;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
 import com.intellij.refactoring.extractSuperclass.ExtractSuperBaseProcessor;
 import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
 import com.intellij.refactoring.util.classMembers.MemberInfo;

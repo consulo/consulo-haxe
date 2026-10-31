@@ -15,7 +15,6 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.content.bundle.Sdk;
 import consulo.content.OrderRootType;
 import consulo.content.library.Library;
@@ -33,7 +32,6 @@ import java.util.*;
 public class HaxeLibrary {
 
   static {      // Take this out when finished debugging.
-    log.setLevel(LogLevel.DEBUG);
   }
 
   private static String CURRENT_DIR = ".";

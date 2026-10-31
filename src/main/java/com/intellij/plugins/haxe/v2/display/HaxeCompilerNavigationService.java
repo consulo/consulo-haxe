@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
@@ -16,6 +15,11 @@ import lombok.CustomLog;
 
 import java.util.List;
 import java.util.concurrent.Future;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Asks the compilation server for Find Usages ({@code display/references})
@@ -32,7 +36,9 @@ import java.util.concurrent.Future;
  * cannot serve gets no request, and a notification, shown once per project,
  * offers to configure the server or to switch back to the IDE's features.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerNavigationService {
 
@@ -42,6 +48,7 @@ public final class HaxeCompilerNavigationService {
     return project.getService(HaxeCompilerNavigationService.class);
   }
 
+  @Inject
   public HaxeCompilerNavigationService(Project project) {
     this.project = project;
   }

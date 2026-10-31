@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
@@ -10,6 +9,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * User-defined tools per container (keyed by container id): a name plus a
@@ -18,7 +22,9 @@ import java.util.List;
  * actions and never participate in compile-command selection.
  * Shares {@code .idea/haxeBuildConfig.xml} with the other build-config stores.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeCustomTools", storages = @Storage("haxeBuildConfig.xml"))
 public final class HaxeCustomToolsStore implements PersistentStateComponent<HaxeCustomToolsStore.State> {
 
@@ -44,6 +50,7 @@ public final class HaxeCustomToolsStore implements PersistentStateComponent<Haxe
   private State state = new State();
   private final @Nullable Project project;
 
+  @Inject
   public HaxeCustomToolsStore(Project project) {
     this.project = project;
   }

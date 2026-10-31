@@ -1,14 +1,14 @@
 package com.intellij.plugins.haxe.ide.documentation.providers;
 
 import consulo.application.AllIcons;
-import com.intellij.model.Pointer;
+import consulo.component.util.pointer.Pointer;
 import consulo.document.util.TextRange;
 import consulo.application.util.HtmlBuilder;
 import consulo.application.util.HtmlChunk;
-import com.intellij.openapi.util.text.Strings;
+import consulo.util.lang.StringUtil;
 import com.intellij.platform.backend.documentation.DocumentationResult;
 import com.intellij.platform.backend.documentation.DocumentationTarget;
-import com.intellij.platform.backend.presentation.TargetPresentation;
+import consulo.navigation.TargetPresentation;
 import com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationRenderer;
 import com.intellij.plugins.haxe.ide.lookup.HaxeMetadataLookupElement;
 import consulo.language.psi.PsiFile;

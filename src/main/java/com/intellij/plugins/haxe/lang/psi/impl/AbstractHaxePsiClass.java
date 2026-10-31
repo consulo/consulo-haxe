@@ -21,7 +21,6 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
 import consulo.language.ast.ASTNode;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.project.Project;
 import consulo.util.lang.function.Condition;
 import consulo.util.lang.Pair;
@@ -37,7 +36,9 @@ import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import com.intellij.psi.impl.InheritanceImplUtil;
 import com.intellij.psi.impl.PsiClassImplUtil;
 import com.intellij.psi.impl.PsiImplUtil;
@@ -69,7 +70,6 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
 
   static {
     log.info("Loaded AbstractHaxePsiClass");
-    log.setLevel(LogLevel.DEBUG);
   }
 
   public AbstractHaxePsiClass(ASTNode node) {

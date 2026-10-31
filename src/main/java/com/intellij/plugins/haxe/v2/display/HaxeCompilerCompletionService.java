@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.display.protocol.CompletionItem;
@@ -15,6 +14,11 @@ import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.Future;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The compilation server's completion at a caret, one
@@ -33,7 +37,9 @@ import java.util.concurrent.Future;
  * {@code lime display} run, is abandoned. The request still completes, so the
  * next popup gets a faster answer.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerCompletionService {
 
@@ -43,6 +49,7 @@ public final class HaxeCompilerCompletionService {
     return project.getService(HaxeCompilerCompletionService.class);
   }
 
+  @Inject
   public HaxeCompilerCompletionService(Project project) {
     this.project = project;
   }

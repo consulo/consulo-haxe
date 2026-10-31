@@ -3,11 +3,11 @@ package com.intellij.plugins.haxe.profiler.bridge.data;
 import com.intellij.plugins.haxe.profiler.hxcpp.HxcppProfileReport;
 import com.intellij.plugins.haxe.profiler.model.ProfilerThread;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
-import com.intellij.profiler.DummyCallTreeBuilder;
-import com.intellij.profiler.api.BaseCallStackElement;
+import consulo.execution.profiler.DummyCallTreeBuilder;
+import consulo.execution.profiler.BaseCallStackElement;
 import com.intellij.profiler.api.CallTreeBuildingData;
 import com.intellij.profiler.api.SingleCallTreeProfilerData;
-import com.intellij.profiler.model.ThreadInfo;
+import consulo.execution.profiler.model.ThreadInfo;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;

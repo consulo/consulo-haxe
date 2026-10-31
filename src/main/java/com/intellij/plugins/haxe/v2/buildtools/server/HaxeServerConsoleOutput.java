@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.v2.buildtools.server.HaxeServerProcesses.ServerOutputListener;
 
 import java.util.ArrayDeque;

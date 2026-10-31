@@ -17,14 +17,16 @@
 package com.intellij.plugins.haxe.ide;
 
 import com.intellij.codeInsight.TargetElementEvaluatorEx2;
-import com.intellij.codeInsight.TargetElementUtil;
+import consulo.language.editor.TargetElementUtil;
 import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import com.intellij.plugins.haxe.v2.display.HaxeGeneratedPreviewTarget;
 import consulo.language.pom.PomTargetPsiElement;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiReference;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 

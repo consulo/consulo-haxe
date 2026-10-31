@@ -3,14 +3,12 @@ package com.intellij.plugins.haxe.util;
 import com.intellij.plugins.haxe.config.HaxeTarget;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
 import com.intellij.plugins.haxe.module.HaxeModuleSettingsBase;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public interface CompilationContext {
     HaxeSdkAdditionalDataBase getHaxeSdkData();
 
-    @NotNull
     HaxeModuleSettingsBase getModuleSettings();
 
     String getModuleName();
@@ -57,5 +55,5 @@ public interface CompilationContext {
      * request and a graceful stop attempt.  Implementations decide what to do with the
      * unresponsive process: offer the user a way to kill it (IDE), or kill it outright (JPS).
      */
-    void handleUnresponsiveProcess(@NotNull Process process);
+    void handleUnresponsiveProcess(Process process);
 }

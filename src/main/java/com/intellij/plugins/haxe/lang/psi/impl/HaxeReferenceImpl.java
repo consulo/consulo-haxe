@@ -38,7 +38,10 @@ import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressi
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.util.*;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.ResolveResult;
 import consulo.language.impl.psi.LeafPsiElement;
 import com.intellij.psi.infos.CandidateInfo;
 import consulo.language.psi.resolve.PsiScopeProcessor;
@@ -64,7 +67,6 @@ abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<Haxe
   private static boolean skipUnimplementedWarnings = true;
 
   //static {
-  //  log.setLevel(LogLevel.TRACE);
   //}  // Pull this out after debugging.
 
   public HaxeReferenceImpl(ASTNode node) {

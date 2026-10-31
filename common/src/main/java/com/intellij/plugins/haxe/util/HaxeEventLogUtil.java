@@ -15,10 +15,10 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.notification.Notification;
-import com.intellij.notification.NotificationType;
-import com.intellij.notification.Notifications;
-import com.intellij.openapi.application.ApplicationManager;
+import consulo.project.ui.notification.Notification;
+import consulo.ui.NotificationType;
+import consulo.project.ui.notification.Notifications;
+import consulo.application.ApplicationManager;
 
 /**
  * Sends user notifications to the event log.

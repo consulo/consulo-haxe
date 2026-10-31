@@ -18,7 +18,6 @@
  */
 package com.intellij.plugins.haxe.lang.psi.indexes.utils;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.project.DumbService;
 import consulo.project.Project;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
@@ -43,7 +42,6 @@ public class HaxeIndexUtil {
   public static final String STD_OVERRIDE_DIR = "_std";
 
   static {
-      log.setLevel(LogLevel.WARNING);
   }
 
 

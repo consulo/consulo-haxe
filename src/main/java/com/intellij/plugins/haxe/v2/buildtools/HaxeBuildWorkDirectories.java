@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.project.Project;
 import consulo.module.content.ProjectFileIndex;
-import com.intellij.openapi.util.io.OSAgnosticPathUtil;
+import consulo.util.io.OSAgnosticPathUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFileScanner;

@@ -5,8 +5,8 @@ import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeStreamDumpParser;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeHxcppProfilerData;
 import com.intellij.plugins.haxe.profiler.hxcpp.HxcppProfileTranslator;
-import com.intellij.profiler.api.ProfilerDumpFileParser;
-import com.intellij.profiler.api.ProfilerDumpParserProvider;
+import consulo.execution.profiler.ProfilerDumpFileParser;
+import consulo.execution.profiler.ProfilerDumpParserProvider;
 
 
 /**

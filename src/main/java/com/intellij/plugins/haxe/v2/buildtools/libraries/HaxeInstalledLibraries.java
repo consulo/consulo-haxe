@@ -1,8 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.content.bundle.Sdk;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.haxelib.HaxelibGitSpec;
@@ -22,6 +21,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The installed picture of haxelib - which libraries and versions it has
@@ -34,7 +38,9 @@ import java.util.concurrent.CompletableFuture;
  * Purge action. A fetch whose result differs restarts highlighting so the
  * inspections follow; a fetch requested while one runs shares that run.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeInstalledLibraries {
 
   /** One installed haxelib: the selected version (null when none is set) and every installed version. */
@@ -54,6 +60,7 @@ public final class HaxeInstalledLibraries {
   private volatile @Nullable Map<String, InstalledLibrary> snapshot;
   private @Nullable CompletableFuture<@Nullable Map<String, InstalledLibrary>> inFlight;
 
+  @Inject
   public HaxeInstalledLibraries(Project project) {
     this.project = project;
   }

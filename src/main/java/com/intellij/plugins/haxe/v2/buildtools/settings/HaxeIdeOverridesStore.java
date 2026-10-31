@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
@@ -11,6 +10,11 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The IDE overrides of each build file, keyed by its path: define entries
@@ -20,7 +24,9 @@ import java.util.List;
  * builds and runs never receive them. Shares {@code .idea/haxeBuildConfig.xml}
  * with the other build-config stores, so they travel with the project.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeIdeOverrides", storages = @Storage("haxeBuildConfig.xml"))
 public final class HaxeIdeOverridesStore implements PersistentStateComponent<HaxeIdeOverridesStore.State> {
 
@@ -52,6 +58,7 @@ public final class HaxeIdeOverridesStore implements PersistentStateComponent<Hax
   private final @Nullable Project project;
   private State state = new State();
 
+  @Inject
   public HaxeIdeOverridesStore(Project project) {
     this.project = project;
   }

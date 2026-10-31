@@ -8,7 +8,6 @@ import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeServerGeneration;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeNmeProjectInfoService;
 import consulo.disposer.Disposable;
-import com.intellij.openapi.components.Service;
 import consulo.document.Document;
 import consulo.document.FileDocumentManager;
 import consulo.module.Module;
@@ -48,6 +47,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /// Connects editor features to the compilation server's display protocol.
 /// It derives the build context of a haxe source file, turns it into the
@@ -65,7 +69,9 @@ import org.jspecify.annotations.Nullable;
 /// lock, so they answer from their caches only. A cache miss schedules a
 /// background request that fills the cache ("hydration"), and highlighting
 /// restarts when the result arrives.
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerDisplayService implements Disposable {
 
@@ -142,6 +148,7 @@ public final class HaxeCompilerDisplayService implements Disposable {
   /** Bumped by every build setting, build event and resolve-context choice a display context derives from. */
   private final SimpleModificationTracker contextInputs = new SimpleModificationTracker();
 
+  @Inject
   public HaxeCompilerDisplayService(Project project) {
     this.project = project;
     MessageBusConnection connection = project.getMessageBus().connect(this);

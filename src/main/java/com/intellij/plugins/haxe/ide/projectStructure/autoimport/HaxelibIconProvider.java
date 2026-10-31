@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.projectStructure.autoimport;
 
-import com.intellij.openapi.externalSystem.ui.ExternalSystemIconProvider;
+import consulo.externalSystem.ui.ExternalSystemIconProvider;
 import icons.HaxeIcons;
 
 import javax.swing.*;

@@ -3,8 +3,8 @@ package com.intellij.plugins.haxe.buildsystem.lime;
 import consulo.module.Module;
 import consulo.component.util.Iconable;
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
-import com.intellij.psi.xml.XmlFile;
-import com.intellij.util.xml.DomFileDescription;
+import consulo.xml.language.psi.XmlFile;
+import consulo.xml.dom.DomFileDescription;
 import icons.HaxeIcons;
 import org.jspecify.annotations.Nullable;
 

@@ -19,7 +19,7 @@
 package com.intellij.plugins.haxe.ide;
 
 import consulo.language.editor.DaemonBundle;
-import com.intellij.codeInsight.navigation.PsiTargetNavigator;
+import consulo.language.editor.ui.navigation.PsiTargetNavigator;
 import consulo.language.editor.action.LanguageCodeInsightActionHandler;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;

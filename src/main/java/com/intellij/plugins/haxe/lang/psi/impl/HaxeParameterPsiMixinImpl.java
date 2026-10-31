@@ -25,7 +25,7 @@ import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeMethodStub;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeParameterStub;
 import com.intellij.plugins.haxe.model.HaxeModel;
 import com.intellij.plugins.haxe.model.HaxeParameterModel;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
 import consulo.language.psi.stub.IStubElementType;
 import consulo.language.ast.IElementType;
 import consulo.language.util.IncorrectOperationException;

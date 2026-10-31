@@ -22,8 +22,8 @@ import consulo.util.io.FileUtil;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.xml.XmlFile;
-import com.intellij.xml.XmlSchemaProvider;
+import consulo.xml.language.psi.XmlFile;
+import consulo.xml.descriptor.XmlSchemaProvider;
 import org.jspecify.annotations.Nullable;
 
 import java.net.URL;

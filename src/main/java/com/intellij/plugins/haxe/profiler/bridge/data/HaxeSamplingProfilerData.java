@@ -9,11 +9,11 @@ import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
 import com.intellij.plugins.haxe.profiler.model.ProfilerThread;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.model.StackSample;
-import com.intellij.profiler.DummyCallTreeBuilder;
-import com.intellij.profiler.api.BaseCallStackElement;
+import consulo.execution.profiler.DummyCallTreeBuilder;
+import consulo.execution.profiler.BaseCallStackElement;
 import com.intellij.profiler.api.CallTreeBuildingData;
 import com.intellij.profiler.api.MultipleCallTreesProfilerData;
-import com.intellij.profiler.model.ThreadInfo;
+import consulo.execution.profiler.model.ThreadInfo;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.JComponent;

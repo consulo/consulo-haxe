@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.buildsystem;
 
-import com.intellij.util.xml.DomElement;
+import consulo.xml.dom.DomElement;
 
 /**
  * The DOM model of Lime, OpenFL and NME project files. Each kind registers its

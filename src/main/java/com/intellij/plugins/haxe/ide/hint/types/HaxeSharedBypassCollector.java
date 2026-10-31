@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.hint.types;
 
-import com.intellij.codeInsight.hints.declarative.*;
+
 import com.intellij.plugins.haxe.model.type.*;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.SmartPointerManager;

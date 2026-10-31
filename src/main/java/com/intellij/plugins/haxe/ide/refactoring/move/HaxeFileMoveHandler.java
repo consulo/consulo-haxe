@@ -19,7 +19,7 @@
 package com.intellij.plugins.haxe.ide.refactoring.move;
 
 import com.intellij.openapi.roots.PackageIndex;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxePackageStatement;
 import com.intellij.plugins.haxe.model.HaxeFileModel;

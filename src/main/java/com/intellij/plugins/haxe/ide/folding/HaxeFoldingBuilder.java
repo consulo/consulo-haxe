@@ -24,7 +24,7 @@ import consulo.language.ast.ASTNode;
 import consulo.language.editor.folding.FoldingBuilder;
 import consulo.language.editor.folding.FoldingDescriptor;
 import consulo.document.Document;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.HaxeCommenter;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;

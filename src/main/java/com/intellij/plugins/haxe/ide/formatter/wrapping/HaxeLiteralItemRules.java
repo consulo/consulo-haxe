@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
 import consulo.language.codeStyle.WrapType;
 import consulo.language.ast.ASTNode;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
 import consulo.language.codeStyle.CommonCodeStyleSettings;

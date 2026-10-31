@@ -23,12 +23,14 @@ import com.intellij.ide.hierarchy.call.CallHierarchyNodeDescriptor;
 import com.intellij.ide.hierarchy.call.CallReferenceProcessor;
 import consulo.ui.ex.tree.NodeDescriptor;
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.progress.*;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.ProgressManager;
+import consulo.application.progress.Task;
+import consulo.component.ProcessCanceledException;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyTimeoutHandler;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiReference;
 import consulo.content.scope.SearchScope;
 import com.intellij.psi.search.searches.MethodReferencesSearch;
 import consulo.util.collection.ArrayUtil;
@@ -49,7 +51,6 @@ public class HaxeCallerMethodsTreeStructure extends HierarchyTreeStructure {
   private static final boolean DEBUG = false;
   static {
     if (DEBUG) {
-      log.setLevel(LogLevel.DEBUG);
     }
   }
 

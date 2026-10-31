@@ -6,11 +6,11 @@ import com.intellij.plugins.haxe.profiler.bridge.HaxeLiveCaptures;
 import com.intellij.plugins.haxe.profiler.bridge.chart.HaxeCallChartTab;
 import com.intellij.plugins.haxe.profiler.hxt.HxtZoneStore;
 import com.intellij.plugins.haxe.profiler.tracy.TracySourceLocation;
-import com.intellij.profiler.DummyCallTreeBuilder;
-import com.intellij.profiler.api.BaseCallStackElement;
+import consulo.execution.profiler.DummyCallTreeBuilder;
+import consulo.execution.profiler.BaseCallStackElement;
 import com.intellij.profiler.api.CallTreeBuildingData;
 import com.intellij.profiler.api.MultipleCallTreesProfilerData;
-import com.intellij.profiler.model.ThreadInfo;
+import consulo.execution.profiler.model.ThreadInfo;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.project.Project;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.virtualFileSystem.VirtualFile;
 import org.jspecify.annotations.Nullable;
 

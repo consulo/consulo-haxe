@@ -19,8 +19,7 @@
 package com.intellij.plugins.haxe.config;
 
 import com.intellij.plugins.haxe.HaxeCommonBundle;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Collections;
@@ -166,12 +165,11 @@ public enum HaxeTarget {
     return outputDir;
   }
 
-  @NotNull
   public String getTargetFileNameWithExtension(String fileName) {
     return fileName + fileExtension;
   }
 
-  public static void initCombo(@NotNull DefaultComboBoxModel comboBoxModel) {
+  public static void initCombo(DefaultComboBoxModel comboBoxModel) {
     for (HaxeTarget target : HaxeTarget.values()) {
       comboBoxModel.insertElementAt(target, 0);
     }

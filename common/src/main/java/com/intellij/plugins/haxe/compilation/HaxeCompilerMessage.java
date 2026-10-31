@@ -18,9 +18,8 @@
  */
 package com.intellij.plugins.haxe.compilation;
 
-import com.intellij.openapi.util.io.FileUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.io.FileUtil;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.util.Arrays;
@@ -93,12 +92,12 @@ public class HaxeCompilerMessage {
   }
 
   @Nullable
-  public static HaxeCompilerMessage create(@NotNull String rootPath, final String message) {
+  public static HaxeCompilerMessage create(String rootPath, final String message) {
     return create(rootPath, message, true);
   }
 
     @Nullable
-    public static HaxeCompilerMessage create(@NotNull String rootPath,
+    public static HaxeCompilerMessage create(String rootPath,
                                              final String message,
                                              boolean checkExistence)
     {

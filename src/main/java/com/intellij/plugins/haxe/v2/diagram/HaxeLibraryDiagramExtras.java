@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
 import com.intellij.diagram.DiagramBuilder;
-import com.intellij.diagram.DiagramNode;
-import com.intellij.diagram.extras.DiagramExtras;
+import consulo.diagram.DiagramNode;
+import consulo.diagram.DiagramExtras;
 import consulo.language.editor.CommonDataKeys;
 import consulo.dataContext.DataSink;
 import consulo.navigation.OpenFileDescriptor;

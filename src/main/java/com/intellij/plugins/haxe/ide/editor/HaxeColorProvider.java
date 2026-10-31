@@ -4,7 +4,7 @@ import consulo.undoRedo.CommandProcessor;
 import consulo.document.Document;
 import consulo.language.psi.ElementColorProvider;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiToken;
 import consulo.language.psi.PsiDocumentManager;

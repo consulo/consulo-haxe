@@ -19,8 +19,9 @@
  */
 package com.intellij.plugins.haxe.model.evaluator;
 
-import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.progress.*;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.application.progress.ProgressManager;
+import consulo.component.ProcessCanceledException;
 import consulo.application.util.RecursionGuard;
 import consulo.application.util.RecursionManager;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -32,7 +33,8 @@ import com.intellij.plugins.haxe.model.evaluator.callexpression.HaxeCallExpressi
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerTypeLookupService;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
 import consulo.content.scope.SearchScope;
 import consulo.language.psi.search.ReferencesSearch;
 import consulo.language.psi.util.PsiTreeUtil;

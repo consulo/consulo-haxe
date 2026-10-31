@@ -19,7 +19,6 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.openapi.components.Service;
 import consulo.application.progress.ProgressIndicatorProvider;
 import consulo.project.DumbService;
 import consulo.project.Project;
@@ -29,7 +28,7 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeDebugUtil;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerResolveService;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
 import consulo.language.psi.resolve.ResolveCache;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
@@ -43,18 +42,23 @@ import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.*;
 import static com.intellij.plugins.haxe.util.HaxeDebugLogUtil.traceAs;
 import static com.intellij.plugins.haxe.util.HaxeResolveUtil.*;
 import static com.intellij.plugins.haxe.lang.psi.HaxeResolveChecks.*;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * @author: Fedor.Korotkov
  */
 @CustomLog
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeResolver implements ResolveCache.AbstractResolver<HaxeReference, List<? extends PsiElement>> {
   public static final List<? extends PsiElement> EMPTY_LIST = Collections.emptyList();
   public static final int MAX_DEBUG_MESSAGE_LENGTH = 200;
 
   //static {  // Remove when finished debugging.
-  //  LOG.setLevel(LogLevel.DEBUG);
   //  LOG.debug(" ========= Starting up debug logger for HaxeResolver. ==========");
   //}
 

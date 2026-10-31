@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.testing;
 
-import com.intellij.ide.highlighter.XmlFileType;
+import consulo.xml.language.XmlFileType;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileManager;

@@ -15,11 +15,10 @@
  */
 package com.intellij.plugins.haxe.compilation;
 
-import com.intellij.execution.process.BaseOSProcessHandler;
-import com.intellij.openapi.util.Key;
+import consulo.process.internal.BaseOSProcessHandler;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.util.CompilationContext;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -43,9 +42,9 @@ public class HaxeCompilerProcessHandler extends BaseOSProcessHandler {
 
   final CompilationContext context;
 
-  public HaxeCompilerProcessHandler(@NotNull CompilationContext context,
-                                    @NotNull Process process,
-                                    /*@NotNull*/ String commandLine,
+  public HaxeCompilerProcessHandler(CompilationContext context,
+                                    Process process,
+                                    /**/ String commandLine,
                                     @Nullable Charset charset) {
     super(process, commandLine, charset);
     this.context = context;
@@ -84,7 +83,7 @@ public class HaxeCompilerProcessHandler extends BaseOSProcessHandler {
   }
 
   @Override
-  public void notifyTextAvailable(@NotNull String text, @NotNull Key outputType) {
+  public void notifyTextAvailable(String text, Key outputType) {
     super.notifyTextAvailable(text, outputType);
     if(text.trim().length()>0) {// avoid empty lines
       context.handleOutput(new String[]{text});

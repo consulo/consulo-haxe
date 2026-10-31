@@ -27,7 +27,7 @@ import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
 import consulo.language.psi.PsiDirectory;
 import consulo.language.psi.PsiElement;
 import consulo.util.collection.SmartList;
-import com.intellij.util.TriConsumer;
+import consulo.util.lang.TriConsumer;
 import consulo.util.collection.ContainerUtil;
 import icons.HaxeIcons;
 

@@ -20,7 +20,7 @@ package com.intellij.plugins.haxe.runner.debugger.flash;
 import com.intellij.flex.model.bc.BuildConfigurationNature;
 import com.intellij.flex.model.bc.OutputType;
 import com.intellij.flex.model.bc.TargetPlatform;
-import com.intellij.lang.javascript.flex.projectStructure.model.*;
+
 import consulo.content.bundle.Sdk;
 
 import lombok.CustomLog;

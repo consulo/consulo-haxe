@@ -17,7 +17,11 @@
  */
 package com.intellij.plugins.haxe.codeInspection;
 
-import com.intellij.codeInspection.*;
+import consulo.language.editor.inspection.LocalInspectionTool;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.inspection.ProblemHighlightType;
+import consulo.language.editor.inspection.scheme.InspectionManager;
 import consulo.project.Project;
 import consulo.util.lang.function.Condition;
 import consulo.util.io.FileUtil;
@@ -25,10 +29,10 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.XmlRecursiveElementVisitor;
-import com.intellij.psi.xml.XmlAttribute;
-import com.intellij.psi.xml.XmlFile;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlRecursiveElementVisitor;
+import consulo.xml.language.psi.XmlAttribute;
+import consulo.xml.language.psi.XmlFile;
+import consulo.xml.language.psi.XmlTag;
 import consulo.util.collection.ContainerUtil;
 
 import java.util.ArrayList;

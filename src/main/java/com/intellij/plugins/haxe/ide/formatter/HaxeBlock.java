@@ -18,7 +18,14 @@
  */
 package com.intellij.plugins.haxe.ide.formatter;
 
-import com.intellij.formatting.*;
+import consulo.language.codeStyle.ASTBlock;
+import consulo.language.codeStyle.Alignment;
+import consulo.language.codeStyle.Block;
+import consulo.language.codeStyle.ChildAttributes;
+import consulo.language.codeStyle.Indent;
+import consulo.language.codeStyle.Spacing;
+import consulo.language.codeStyle.Wrap;
+import consulo.language.codeStyle.WrapType;
 import consulo.language.codeStyle.template.BlockWithParent;
 import consulo.language.ast.ASTNode;
 import consulo.document.util.TextRange;

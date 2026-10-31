@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
 import consulo.project.DumbService;
 import consulo.project.Project;
 import consulo.util.io.FileUtil;
@@ -26,6 +25,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The compiler's answer to "is this member referenced anywhere?" via
@@ -41,7 +45,9 @@ import org.jspecify.annotations.Nullable;
  * elsewhere therefore retires the UNUSED verdicts it may contradict (see
  * {@link HaxeUsageVerdictCache}).
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerUsageService {
 
@@ -59,6 +65,7 @@ public final class HaxeCompilerUsageService {
   private final Set<Key> hydrating = ConcurrentHashMap.newKeySet();
   private final Map<Key, Long> failedAt = new ConcurrentHashMap<>();
 
+  @Inject
   public HaxeCompilerUsageService(Project project) {
     this.project = project;
     project.getMessageBus().connect().subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {

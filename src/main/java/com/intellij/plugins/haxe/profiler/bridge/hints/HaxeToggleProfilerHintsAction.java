@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.hints;
 
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.language.editor.CommonDataKeys;

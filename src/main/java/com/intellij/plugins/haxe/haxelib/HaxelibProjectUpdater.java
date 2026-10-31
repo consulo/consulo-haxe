@@ -18,14 +18,13 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.ide.highlighter.XmlFileType;
+import consulo.xml.language.XmlFileType;
 import com.intellij.notification.NotificationGroupManager;
 import consulo.ui.NotificationType;
 import consulo.disposer.Disposable;
 import consulo.application.Application;
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectTracker;
+import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
 import consulo.module.Module;
 import consulo.ide.impl.idea.openapi.module.ModuleUtil;
 import consulo.application.progress.ProgressIndicator;
@@ -34,7 +33,11 @@ import consulo.application.progress.Task;
 import consulo.project.DumbService;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import com.intellij.openapi.roots.*;
+import consulo.content.OrderRootType;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.ModifiableRootModel;
+import consulo.module.content.layer.orderEntry.DependencyScope;
+import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
 import consulo.module.content.internal.ProjectRootManagerEx;
 import consulo.content.library.Library;
 import consulo.content.library.LibraryTable;
@@ -57,7 +60,7 @@ import com.intellij.plugins.haxe.util.*;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
-import com.intellij.psi.xml.XmlFile;
+import consulo.xml.language.psi.XmlFile;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.io.LocalFileFinder;
@@ -90,7 +93,6 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 public class HaxelibProjectUpdater {
 
   static {      // Take this out when finished debugging.
-    log.setLevel(LogLevel.DEBUG);
   }
 
   /**

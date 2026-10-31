@@ -2,11 +2,11 @@ package com.intellij.plugins.haxe.profiler.bridge;
 
 import consulo.application.progress.ProgressIndicator;
 import com.intellij.plugins.haxe.HaxeProfilerBundle;
-import com.intellij.profiler.api.Failure;
-import com.intellij.profiler.api.ProfilerData;
-import com.intellij.profiler.api.ProfilerDumpFileParser;
-import com.intellij.profiler.api.ProfilerDumpFileParsingResult;
-import com.intellij.profiler.api.Success;
+import consulo.execution.profiler.Failure;
+import consulo.execution.profiler.ProfilerData;
+import consulo.execution.profiler.ProfilerDumpFileParser;
+import consulo.execution.profiler.ProfilerDumpFileParsingResult;
+import consulo.execution.profiler.Success;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;

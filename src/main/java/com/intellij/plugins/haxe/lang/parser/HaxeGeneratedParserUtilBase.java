@@ -19,7 +19,7 @@ package com.intellij.plugins.haxe.lang.parser;
 import consulo.language.parser.PsiBuilder;
 import consulo.language.parser.WhitespaceSkippedCallback;
 import consulo.language.impl.parser.GeneratedParserUtilBase;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import consulo.language.ast.IElementType;
@@ -238,11 +238,11 @@ public class HaxeGeneratedParserUtilBase extends GeneratedParserUtilBase {
     return false;
   }
 
-  private static final com.intellij.openapi.util.Key<Stack<Boolean>> SEMICOLON_RULE_STATE = new Key<>("SEMICOLON_RULE_STATE");
-  private static final com.intellij.openapi.util.Key<Stack<Boolean>> COLLECTION_INITIALIZER_STATE = new Key<>("COLLECTION_INITIALIZER_STATE");
-  private static final com.intellij.openapi.util.Key<Stack<Boolean>> MAP_INIT_STATE = new Key<>("MAP_INIT_STATE");
-  private static final com.intellij.openapi.util.Key<Integer> MAP_INIT_EXPRESSION_COUNTER = new Key<>("HAS_INIT_EXPRESSION_COUNTER");
-  private static final com.intellij.openapi.util.Key<Boolean> MAP_INIT_EXPRESSION_STATE = new Key<>("MAP_INIT_EXPRESSION_STATE");
+  private static final consulo.util.dataholder.Key<Stack<Boolean>> SEMICOLON_RULE_STATE = new Key<>("SEMICOLON_RULE_STATE");
+  private static final consulo.util.dataholder.Key<Stack<Boolean>> COLLECTION_INITIALIZER_STATE = new Key<>("COLLECTION_INITIALIZER_STATE");
+  private static final consulo.util.dataholder.Key<Stack<Boolean>> MAP_INIT_STATE = new Key<>("MAP_INIT_STATE");
+  private static final consulo.util.dataholder.Key<Integer> MAP_INIT_EXPRESSION_COUNTER = new Key<>("HAS_INIT_EXPRESSION_COUNTER");
+  private static final consulo.util.dataholder.Key<Boolean> MAP_INIT_EXPRESSION_STATE = new Key<>("MAP_INIT_EXPRESSION_STATE");
 
   private static Stack<Boolean> getFlagStack(PsiBuilder builder_, Key<Stack<Boolean>> flag) {
     Stack<Boolean> stack = builder_.getUserData(flag);

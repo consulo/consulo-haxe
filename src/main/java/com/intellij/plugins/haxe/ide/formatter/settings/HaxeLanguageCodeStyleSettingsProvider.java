@@ -21,7 +21,11 @@ package com.intellij.plugins.haxe.ide.formatter.settings;
 import consulo.language.codeStyle.setting.IndentOptionsEditor;
 import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.psi.codeStyle.*;
+import consulo.language.codeStyle.CodeStyleSettings;
+import consulo.language.codeStyle.CustomCodeStyleSettings;
+import consulo.language.codeStyle.DocCommentSettings;
+import consulo.language.codeStyle.setting.CodeStyleSettingsCustomizable;
+import consulo.language.codeStyle.setting.LanguageCodeStyleSettingsProvider;
 import org.intellij.lang.annotations.Language;
 import org.jspecify.annotations.Nullable;
 

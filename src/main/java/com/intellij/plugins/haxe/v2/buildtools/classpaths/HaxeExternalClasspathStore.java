@@ -5,9 +5,8 @@ import consulo.application.ApplicationManager;
 import consulo.ui.ModalityState;
 import consulo.application.ReadAction;
 import consulo.application.WriteAction;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
-import com.intellij.openapi.project.RootsChangeRescanningInfo;
+import consulo.project.RootsChangeRescanningInfo;
 import consulo.module.content.ProjectFileIndex;
 import consulo.module.content.internal.ProjectRootManagerEx;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
@@ -19,6 +18,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Every module's external classpaths ({@link HaxeExternalClasspaths}) as the
@@ -28,12 +32,15 @@ import java.util.stream.Stream;
  * A change makes the platform re-read the project roots, then drops the
  * resolve scopes and rehighlights.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeExternalClasspathStore {
 
   private final Project project;
   private volatile Map<String, List<ExternalClasspath>> byModuleName = Map.of();
 
+  @Inject
   public HaxeExternalClasspathStore(Project project) {
     this.project = project;
   }

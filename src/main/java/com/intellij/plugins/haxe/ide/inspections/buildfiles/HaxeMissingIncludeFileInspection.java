@@ -9,10 +9,10 @@ import com.intellij.plugins.haxe.v2.buildsystem.HaxeProjectXmlFiles;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildFileIncludes;
 import consulo.language.psi.PsiElementVisitor;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.XmlElementVisitor;
-import com.intellij.psi.xml.XmlAttribute;
-import com.intellij.psi.xml.XmlAttributeValue;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlElementVisitor;
+import consulo.xml.language.psi.XmlAttribute;
+import consulo.xml.language.psi.XmlAttributeValue;
+import consulo.xml.language.psi.XmlTag;
 
 /// An `<include path>` (legacy `name`) of a Lime, OpenFL or NME project file,
 /// or of a library's include file, naming nothing on disk: the path itself, or a folder without the

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
 import consulo.application.AllIcons;
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.configurable.SearchableConfigurable;

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.display.protocol;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * One item of a {@code display/completion} result, reduced to what a lookup

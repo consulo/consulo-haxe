@@ -5,7 +5,7 @@ import consulo.module.ModuleManager;
 import consulo.language.util.ModuleUtilCore;
 import consulo.project.Project;
 import consulo.module.content.ProjectFileIndex;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.module.content.ModuleRootManager;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.util.HaxeReadActions;

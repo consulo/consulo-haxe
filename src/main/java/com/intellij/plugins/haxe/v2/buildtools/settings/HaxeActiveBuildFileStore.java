@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
@@ -9,6 +8,11 @@ import consulo.util.lang.StringUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The project's single active build file. A file's conditional compilation is
@@ -17,7 +21,9 @@ import java.util.List;
  * one, and the default build file of its container when that container has no
  * build command. Stored in {@code .idea/haxeBuildConfig.xml}.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeActiveBuildFiles", storages = @Storage("haxeBuildConfig.xml"))
 public final class HaxeActiveBuildFileStore implements PersistentStateComponent<HaxeActiveBuildFileStore.State> {
 
@@ -28,6 +34,7 @@ public final class HaxeActiveBuildFileStore implements PersistentStateComponent<
   private final @Nullable Project project;
   private State state = new State();
 
+  @Inject
   public HaxeActiveBuildFileStore(Project project) {
     this.project = project;
   }

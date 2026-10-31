@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.ide.hierarchy;
 
-import com.intellij.codeInsight.TargetElementUtil;
+import consulo.language.editor.TargetElementUtil;
 import com.intellij.codeInsight.TargetElementUtilBase;
 import consulo.language.editor.CommonDataKeys;
 import consulo.dataContext.DataContext;
@@ -27,7 +27,11 @@ import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.lang.psi.impl.AnonymousHaxeTypeImpl;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.resolve.ResolveState;
 import consulo.language.psi.PsiMultiReference;
 import consulo.language.impl.psi.LeafPsiElement;
 import consulo.language.psi.resolve.PsiScopeProcessor;

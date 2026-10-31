@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.application.ApplicationManager;
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.util.lang.StringUtil;
@@ -17,6 +16,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * The configurable target lists of the lime/openfl/nme build systems
@@ -27,7 +30,9 @@ import java.util.stream.Collectors;
  * target flag consume THIS list. Application-level: targets describe the
  * machine's toolchains, not one project.
  */
-@Service(Service.Level.APP)
+@ServiceAPI(ComponentScope.APPLICATION)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeFrameworkTargets", storages = @Storage("haxe-framework-targets.xml"))
 public final class HaxeFrameworkTargetSettings implements PersistentStateComponent<HaxeFrameworkTargetSettings.PersistedState> {
 

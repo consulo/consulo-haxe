@@ -5,7 +5,7 @@ import com.intellij.plugins.haxe.HaxeProfilerBundle;
 import com.intellij.plugins.haxe.profiler.bridge.HaxeStreamDumpParser;
 import com.intellij.plugins.haxe.profiler.bridge.data.HaxeSamplingProfilerData;
 import com.intellij.plugins.haxe.profiler.hl.HlProfDumpTranslator;
-import com.intellij.profiler.api.ProfilerDumpFileParser;
+import consulo.execution.profiler.ProfilerDumpFileParser;
 import com.intellij.profiler.api.SignatureBasedProfilerDumpParserProvider;
 
 import java.nio.charset.StandardCharsets;

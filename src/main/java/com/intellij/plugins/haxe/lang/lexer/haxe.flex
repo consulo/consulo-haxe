@@ -4,19 +4,14 @@ import consulo.language.lexer.FlexLexer;
 import consulo.language.ast.IElementType;
 import java.util.*;
 import java.lang.reflect.Field;
-import org.jetbrains.annotations.NotNull;
 import com.intellij.plugins.haxe.lang.lexer.HaxeConditionalCompilationLexerSupport;
 
 import consulo.project.Project;
 import consulo.logging.Logger;
-import com.intellij.openapi.diagnostic.LogLevel;
 
 %%
 %{
     static final Logger log = consulo.logging.Logger.getInstance(_HaxeLexer.class);
-         static {      // Take this out when finished debugging.
-             log.setLevel(LogLevel.DEBUG);
-         }
 
         private static final class State {
             final int lBraceCount;

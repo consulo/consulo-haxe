@@ -7,7 +7,11 @@ import com.intellij.plugins.haxe.lang.psi.stubs.index.specialized.HaxeClassInher
 import com.intellij.plugins.haxe.lang.psi.stubs.index.specialized.HaxeTypedefInheritanceStubIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.stubs.*;
+import consulo.language.psi.stub.IndexSink;
+import consulo.language.psi.stub.StubElement;
+import consulo.language.psi.stub.StubInputStream;
+import consulo.language.psi.stub.StubOutputStream;
+import consulo.language.psi.stub.StubSerializer;
 import consulo.language.ast.IElementType;
 import consulo.index.io.StringRef;
 

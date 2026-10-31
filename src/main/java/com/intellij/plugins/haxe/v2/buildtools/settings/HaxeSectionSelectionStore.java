@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.component.persist.StoragePathMacros;
@@ -12,6 +11,11 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Remembers which {@code --next} compilation section of an hxml the user works
@@ -22,7 +26,9 @@ import java.util.TreeMap;
  * compiler's own display mode. Workspace file: a per-developer setting, like
  * the target choice it mirrors.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeToolWindowSections", storages = @Storage(StoragePathMacros.WORKSPACE_FILE))
 public final class HaxeSectionSelectionStore implements PersistentStateComponent<HaxeSectionSelectionStore.State> {
 
@@ -33,6 +39,7 @@ public final class HaxeSectionSelectionStore implements PersistentStateComponent
   private final @Nullable Project project;
   private State state = new State();
 
+  @Inject
   public HaxeSectionSelectionStore(Project project) {
     this.project = project;
   }

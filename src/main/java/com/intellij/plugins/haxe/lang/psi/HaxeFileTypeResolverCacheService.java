@@ -1,9 +1,8 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import consulo.disposer.Disposable;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.application.util.LowMemoryWatcher;
 import consulo.component.util.SimpleModificationTracker;
 import consulo.language.psi.PsiFile;
@@ -16,6 +15,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 import static consulo.language.psi.PsiModificationTracker.MODIFICATION_COUNT;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * Experimental resolve caching for Type psi elements
@@ -23,7 +26,9 @@ import static consulo.language.psi.PsiModificationTracker.MODIFICATION_COUNT;
  * the only exception to this rule is TypeParameters as multiple methods can have typeParameters with the same name.
  * this cache should hopefully reduce the need to look trough imports and same package files for Types already resolved.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeFileTypeResolverCacheService implements Disposable {
 
     private static final Key<CachedValue<ConcurrentMap<String, HaxeClass>>> RESOLVE_CACHE_KEY = Key.create("HAXE_TYPE_RESOLVE_CACHE");

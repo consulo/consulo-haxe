@@ -23,7 +23,7 @@ import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeImportModel;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.PsiPackage;
+import consulo.language.psi.PsiPackage;
 import consulo.language.psi.PsiWhiteSpace;
 import consulo.util.collection.SmartList;
 import consulo.util.collection.MultiMap;

@@ -15,7 +15,10 @@ import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.application.util.function.Processor;
-import com.intellij.util.indexing.*;
+import consulo.index.io.DataIndexer;
+import consulo.index.io.ID;
+import consulo.language.psi.stub.FileBasedIndex;
+import consulo.language.psi.stub.FileContent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;

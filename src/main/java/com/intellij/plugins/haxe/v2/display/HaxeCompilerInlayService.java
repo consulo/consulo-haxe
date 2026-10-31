@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.display;
 
 import consulo.disposer.Disposable;
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.application.util.SystemInfo;
 import consulo.util.lang.StringUtil;
@@ -38,6 +37,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The compilation server as the only source of type inlays. Field, parameter
@@ -66,7 +70,9 @@ import java.util.concurrent.ExecutorService;
  * a compiler feature there, {@link HaxeCompilerTypeInlayProvider} runs and
  * the IDE's type-hint providers stay silent.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerInlayService implements Disposable {
 
@@ -85,6 +91,7 @@ public final class HaxeCompilerInlayService implements Disposable {
   private final ExecutorService executor = AppExecutorUtil.createBoundedApplicationPoolExecutor("Haxe compiler inlays", 1);
   @Nullable private volatile Map<String, String> testTypeTexts;
 
+  @Inject
   public HaxeCompilerInlayService(Project project) {
     this.project = project;
   }

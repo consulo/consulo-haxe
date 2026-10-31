@@ -16,27 +16,29 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.module.Module;
 import consulo.ide.impl.idea.openapi.module.ModuleUtil;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import com.intellij.openapi.roots.*;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.ModuleRootModel;
+import consulo.module.content.layer.OrderEnumerator;
 import consulo.content.library.Library;
 import consulo.content.library.LibraryTable;
 import consulo.content.library.LibraryTablesRegistrar;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.util.io.FileUtil;
-import com.intellij.openapi.vfs.*;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.util.HaxeEventLogUtil;
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.util.HaxeFileUtil;
 import com.intellij.plugins.haxe.util.HaxeStringUtil;
-import com.intellij.psi.xml.XmlDocument;
-import com.intellij.psi.xml.XmlFile;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlDocument;
+import consulo.xml.language.psi.XmlFile;
+import consulo.xml.language.psi.XmlTag;
 import consulo.application.util.function.Processor;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
@@ -59,7 +61,6 @@ public class HaxelibUtil {
   }
 
   static {      // Take this out when finished debugging.
-    log.setLevel(LogLevel.DEBUG);
   }
 
   static Key<VirtualFile> HaxelibRootKey = new Key<VirtualFile>("Haxelib.rootDirectory");

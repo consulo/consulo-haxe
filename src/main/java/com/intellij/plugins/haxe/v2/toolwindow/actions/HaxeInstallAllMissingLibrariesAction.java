@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import consulo.ui.NotificationType;
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.application.progress.ProgressIndicator;
 import consulo.ui.ex.action.DumbAwareAction;

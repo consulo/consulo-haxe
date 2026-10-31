@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.ide.annotator;
 import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.language.editor.annotation.Annotator;
 import consulo.application.dumb.DumbAware;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.ide.annotator.semantics.AnnotatorUtil;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;

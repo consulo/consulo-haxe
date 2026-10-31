@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;

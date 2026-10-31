@@ -15,7 +15,9 @@ import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduce
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
 import com.intellij.plugins.haxe.model.HaxeModel;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import consulo.language.codeStyle.CodeStyleManager;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.editor.refactoring.introduce.inplace.InplaceVariableIntroducer;

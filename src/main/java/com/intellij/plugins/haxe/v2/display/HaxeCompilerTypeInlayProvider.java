@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import com.intellij.codeInsight.hints.declarative.*;
+
 import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.ide.hint.types.HaxeTypeHintAnchors;
 import com.intellij.plugins.haxe.lang.psi.*;

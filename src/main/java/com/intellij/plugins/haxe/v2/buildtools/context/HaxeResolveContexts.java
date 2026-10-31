@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.v2.buildtools.context;
 
-import com.intellij.openapi.components.Service;
 import consulo.module.Module;
 import consulo.project.Project;
 import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
@@ -22,6 +21,11 @@ import java.util.List;
 import java.util.HashSet;
 import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxeLibraryGraph;
 import java.util.Set;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Which build each file is analysed under. Ownership is by path: among the
@@ -40,7 +44,9 @@ import java.util.Set;
  * change of the project roots and an edit of an hxml or xml file. A build
  * writing its output does not.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeResolveContexts {
 
   /**
@@ -66,6 +72,7 @@ public final class HaxeResolveContexts {
 
   private final Project project;
 
+  @Inject
   public HaxeResolveContexts(Project project) {
     this.project = project;
   }

@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.language.editor.annotation.HighlightSeverity;
-import com.intellij.openapi.components.Service;
 import consulo.document.Document;
 import consulo.codeEditor.Editor;
 import consulo.document.FileDocumentManager;
@@ -21,6 +20,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * The part the compiler-diagnostics annotators share: deciding whether a
@@ -58,7 +61,9 @@ final class HaxeDiagnosticsFetcher {
    * as the fallback for transient failures; the service is disposed with its
    * project.
    */
-  @Service(Service.Level.PROJECT)
+  @ServiceAPI(ComponentScope.PROJECT)
+  @ServiceImpl
+  @Singleton
   static final class Cache {
     private final Map<String, CacheEntry> entries = new ConcurrentHashMap<>();
 

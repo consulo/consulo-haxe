@@ -1,10 +1,9 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
 import consulo.project.DumbService;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.component.util.SimpleModificationTracker;
 import consulo.util.lang.StringUtil;
 import consulo.virtualFileSystem.VirtualFile;
@@ -35,6 +34,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The compiler-backed last resort of {@code HaxeResolver}. When static
@@ -60,7 +64,9 @@ import org.jspecify.annotations.Nullable;
  * until the PSI, a display-context input or the blueprints change; an answer
  * computed while a recursion guard tripped is not.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerResolveService {
 
@@ -110,6 +116,7 @@ public final class HaxeCompilerResolveService {
   private final Map<HaxeReference, FallbackAnswer> answers = new ConcurrentHashMap<>();
   private volatile long answersStamp;
 
+  @Inject
   public HaxeCompilerResolveService(Project project) {
     this.project = project;
   }

@@ -28,7 +28,8 @@ import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
 
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiElement;
 import com.intellij.psi.javadoc.PsiDocComment;
 import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;

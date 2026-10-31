@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.buildtools;
 
 import consulo.disposer.Disposable;
 import consulo.application.ReadAction;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileManager;
@@ -11,7 +10,7 @@ import consulo.virtualFileSystem.event.VFileDeleteEvent;
 import consulo.virtualFileSystem.event.VFileEvent;
 import consulo.virtualFileSystem.event.VFileMoveEvent;
 import consulo.virtualFileSystem.event.VFilePropertyChangeEvent;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import consulo.application.util.concurrent.AppExecutorUtil;
 import consulo.util.collection.ContainerUtil;
 import org.jspecify.annotations.Nullable;
@@ -22,6 +21,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Per-project memo of {@link HaxeToolConfigs#findConfigDirectory}. An action's
@@ -31,7 +35,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * opening on. A tool config appearing, vanishing, moving or renamed, or a
  * directory renamed, moved or gone, drops every answer.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeToolConfigDetector implements Disposable {
 
   private static final Set<String> CONFIG_NAMES = Set.of(HaxeToolConfigs.CHECKSTYLE_CONFIG_NAME, HaxeToolConfigs.FORMATTER_CONFIG_NAME);
@@ -49,6 +55,7 @@ public final class HaxeToolConfigDetector implements Disposable {
     return project.getService(HaxeToolConfigDetector.class);
   }
 
+  @Inject
   public HaxeToolConfigDetector(Project project) {
     this.project = project;
     project.getMessageBus().connect(this).subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {

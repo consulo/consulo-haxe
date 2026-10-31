@@ -17,7 +17,8 @@ package com.intellij.plugins.haxe.ide.refactoring.memberPushDown;
 
 import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiReference;
 import consulo.language.psi.search.ReferencesSearch;
 import com.intellij.psi.util.InheritanceUtil;
 import consulo.language.editor.refactoring.RefactoringBundle;

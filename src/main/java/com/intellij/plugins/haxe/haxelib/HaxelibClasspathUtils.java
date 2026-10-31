@@ -21,7 +21,6 @@ package com.intellij.plugins.haxe.haxelib;
 
 import com.google.common.base.Joiner;
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.module.Module;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
@@ -62,7 +61,6 @@ import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.HAXE_STD_P
 public class HaxelibClasspathUtils {
 
   static {
-    log.setLevel(LogLevel.DEBUG);
   }
 
   /**

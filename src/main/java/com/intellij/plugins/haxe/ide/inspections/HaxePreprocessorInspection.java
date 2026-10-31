@@ -17,7 +17,11 @@
  */
 package com.intellij.plugins.haxe.ide.inspections;
 
-import com.intellij.codeInspection.*;
+import consulo.language.editor.inspection.LocalInspectionTool;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.inspection.ProblemHighlightType;
+import consulo.language.editor.inspection.scheme.InspectionManager;
 import consulo.language.ast.ASTNode;
 import consulo.language.ast.FileASTNode;
 import com.intellij.plugins.haxe.HaxeBundle;

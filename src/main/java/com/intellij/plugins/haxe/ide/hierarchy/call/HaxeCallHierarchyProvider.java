@@ -22,7 +22,6 @@ import consulo.language.editor.hierarchy.HierarchyBrowser;
 import consulo.language.editor.hierarchy.HierarchyProvider;
 import com.intellij.ide.hierarchy.call.CallHierarchyBrowser;
 import consulo.dataContext.DataContext;
-import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 
@@ -40,7 +39,6 @@ public class HaxeCallHierarchyProvider implements HierarchyProvider {
 
   static {
     log.info("Loaded HaxeCallHierarchyProvider");
-    log.setLevel(LogLevel.DEBUG);
   }
 
   /**

@@ -7,7 +7,7 @@ import consulo.application.AllIcons;
 import consulo.language.editor.WriteCommandAction;
 import consulo.document.Document;
 import consulo.document.util.TextRange;
-import com.intellij.openapi.util.text.Strings;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.ide.documentation.providers.HaxeMetadataDocumentations;
 
 import javax.swing.*;

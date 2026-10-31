@@ -21,9 +21,8 @@ package com.intellij.plugins.haxe.lang.psi.impl;
 import consulo.language.ast.ASTNode;
 import consulo.language.Language;
 import consulo.navigation.ItemPresentation;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeType;
@@ -34,7 +33,13 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiElementVisitor;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiInvalidElementAccessException;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiReference;
+import consulo.language.psi.resolve.ResolveState;
 import consulo.language.psi.resolve.PsiScopeProcessor;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.content.scope.SearchScope;
@@ -63,7 +68,6 @@ import javax.swing.*;
 public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
 
   static {
-    log.setLevel(LogLevel.DEBUG);
   }
   public static final HaxePsiPrimitiveType DYNAMIC = new HaxePsiPrimitiveType("Dynamic", PsiAnnotation.EMPTY_ARRAY);
 

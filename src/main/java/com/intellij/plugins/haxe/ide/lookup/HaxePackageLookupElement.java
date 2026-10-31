@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.ide.lookup;
 import consulo.language.editor.completion.lookup.PrioritizedLookupElement;
 import consulo.language.editor.completion.lookup.LookupElement;
 import com.intellij.codeInsight.lookup.PackageLookupItem;
-import com.intellij.psi.PsiPackage;
+import consulo.language.psi.PsiPackage;
 import lombok.Getter;
 
 import java.util.ArrayList;

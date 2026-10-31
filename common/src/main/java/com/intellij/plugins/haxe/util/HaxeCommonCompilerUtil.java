@@ -18,10 +18,11 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.execution.process.*;
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.util.text.StringUtil;
+import consulo.process.event.ProcessEvent;
+import consulo.process.event.ProcessListener;
+import consulo.logging.Logger;
+import consulo.util.io.FileUtil;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeCommonBundle;
 import com.intellij.plugins.haxe.HaxeCompilerBundle;
 import com.intellij.plugins.haxe.compilation.HaxeCompilerProcessHandler;
@@ -31,9 +32,7 @@ import com.intellij.plugins.haxe.config.OpenFLTarget;
 import com.intellij.plugins.haxe.module.HaxeModuleSettingsBase;
 import com.intellij.util.BooleanValueHolder;
 import com.intellij.util.PathUtilRt;
-import com.intellij.util.text.StringTokenizer;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.PropertyKey;
+import consulo.util.lang.text.StringTokenizer;
 
 import java.io.File;
 import java.io.IOException;
@@ -103,7 +102,7 @@ public class HaxeCommonCompilerUtil {
 
         processHandler.addProcessListener(new ProcessListener() {
           @Override
-          public void processTerminated(@NotNull ProcessEvent event) {
+          public void processTerminated(ProcessEvent event) {
             int exitcode = event.getExitCode();
             hasErrors.setValue(exitcode != 0);
             if (exitcode < 0) {
@@ -207,7 +206,7 @@ public class HaxeCommonCompilerUtil {
   }
 
   private static boolean verifyNonEmptyString(String s, CompilationContext context,
-                                              @PropertyKey(resourceBundle = HaxeCommonBundle.BUNDLE) String propertyKey) {
+                                              String propertyKey) {
     if (s == null || s.isEmpty()) {
       context.errorHandler(HaxeCommonBundle.message(propertyKey, context.getModuleName()));
       return false;
@@ -216,7 +215,6 @@ public class HaxeCommonCompilerUtil {
   }
 
 
-  @NotNull
   private static String calculateWorkingPath(CompilationContext context) {
     HaxeModuleSettingsBase settings = context.getModuleSettings();
 

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
-import com.intellij.diagram.AbstractDiagramElementManager;
+import consulo.diagram.AbstractDiagramElementManager;
 import com.intellij.diagram.DiagramBuilder;
 import consulo.application.AllIcons;
 import consulo.dataContext.DataContext;

@@ -6,7 +6,7 @@ import consulo.process.internal.OSProcessHandler;
 import consulo.process.event.ProcessEvent;
 import consulo.process.event.ProcessListener;
 import consulo.process.ProcessOutputType;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.process.io.BaseOutputReader;
 import org.jspecify.annotations.Nullable;
 

@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
-import com.intellij.profiler.api.configurations.ProfilerConfigurationState;
+import consulo.execution.profiler.configuration.ProfilerConfigurationState;
 
 /** The user-visible name every Haxe profiler configuration state carries. */
 public abstract class HaxeProfilerConfigurationStateBase implements ProfilerConfigurationState {

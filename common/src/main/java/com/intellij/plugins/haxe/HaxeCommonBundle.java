@@ -18,9 +18,7 @@
  */
 package com.intellij.plugins.haxe;
 
-import com.intellij.AbstractBundle;
-import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.PropertyKey;
+import consulo.component.util.localize.AbstractBundle;
 
 import java.lang.ref.Reference;
 import java.lang.ref.SoftReference;
@@ -32,10 +30,9 @@ import java.util.ResourceBundle;
 public class HaxeCommonBundle {
   private static Reference<ResourceBundle> ourBundle;
 
-  @NonNls
   public static final String BUNDLE = "messages.HaxeCommonBundle";
 
-  public static String message(@PropertyKey(resourceBundle = BUNDLE) String key, Object... params) {
+  public static String message(String key, Object... params) {
     return AbstractBundle.message(getBundle(), key, params);
   }
 

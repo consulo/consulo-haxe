@@ -18,16 +18,15 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.diagnostic.Logger;
-import com.intellij.openapi.module.Module;
-import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.projectRoots.SdkAdditionalData;
-import com.intellij.openapi.roots.ModuleRootManager;
-import com.intellij.openapi.util.SystemInfo;
-import com.intellij.openapi.util.io.FileUtil;
+import consulo.logging.Logger;
+import consulo.module.Module;
+import consulo.content.bundle.Sdk;
+import consulo.content.bundle.SdkAdditionalData;
+import consulo.module.content.ModuleRootManager;
+import consulo.application.util.SystemInfo;
+import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkAdditionalDataBase;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.util.List;
@@ -104,7 +103,6 @@ public class HaxeSdkUtilBase {
     return null;
   }
 
-  @NotNull
   private static String getEnvironmentPathPatch(@Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     String result = "";
     String pathsep = SystemInfo.isWindows ? ";" : ":";
@@ -132,7 +130,6 @@ public class HaxeSdkUtilBase {
     return result;
   }
 
-  @NotNull
   public static ProcessBuilder createProcessBuilder(List<String> commandLine, @Nullable File workingDirectory, @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     final ProcessBuilder processBuilder = new ProcessBuilder(commandLine);
 
@@ -146,8 +143,7 @@ public class HaxeSdkUtilBase {
   }
 
   /** The folder holding the SDK's compiler ({@code <home>/bin} in the layouts that have one), else the home itself. */
-  @NotNull
-  private static String compilerFolder(@NotNull String sdkHome) {
+  private static String compilerFolder(String sdkHome) {
     String compilerPath = getCompilerPathByFolderPath(sdkHome);
     return compilerPath == null ? sdkHome : new File(compilerPath).getParent();
   }
@@ -157,8 +153,7 @@ public class HaxeSdkUtilBase {
    * modified in place and returned. The entry is found whatever its case
    * (Windows spells it {@code Path}); without one the folders alone form it.
    */
-  @NotNull
-  public static Map<String,String> patchEnvironment(@NotNull Map<String,String> env, @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
+  public static Map<String,String> patchEnvironment(Map<String,String> env, @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     if (haxeSdkData != null) {
       String pathvar = pathVariableIn(env);
       String current = env.get(pathvar);
@@ -168,8 +163,7 @@ public class HaxeSdkUtilBase {
   }
 
   /** The PATH key as {@code env} spells it, else the platform's spelling. */
-  @NotNull
-  private static String pathVariableIn(@NotNull Map<String, String> env) {
+  private static String pathVariableIn(Map<String, String> env) {
     for (String key : env.keySet()) {
       if (key.equalsIgnoreCase("PATH")) return key;
     }

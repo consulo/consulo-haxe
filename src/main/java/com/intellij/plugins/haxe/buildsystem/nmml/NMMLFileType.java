@@ -17,8 +17,8 @@
  */
 package com.intellij.plugins.haxe.buildsystem.nmml;
 
-import com.intellij.ide.highlighter.XmlLikeFileType;
-import com.intellij.lang.xml.XMLLanguage;
+import consulo.xml.language.XmlLikeFileType;
+import consulo.xml.language.XMLLanguage;
 import com.intellij.plugins.haxe.HaxeBundle;
 
 import javax.swing.*;

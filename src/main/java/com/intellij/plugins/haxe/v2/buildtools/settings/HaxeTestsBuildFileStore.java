@@ -1,12 +1,11 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
 import consulo.util.lang.StringUtil;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -14,6 +13,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Predicate;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Per-container (module / project root) "tests build files": the build files
@@ -21,7 +25,9 @@ import java.util.function.Predicate;
  * runs. A container may hold SEVERAL — one per sub-project or framework.
  * Shares {@code .idea/haxeBuildConfig.xml} with the other build-settings stores.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeTestsBuildFiles", storages = @Storage("haxeBuildConfig.xml"))
 public final class HaxeTestsBuildFileStore implements PersistentStateComponent<HaxeTestsBuildFileStore.State> {
 
@@ -38,6 +44,7 @@ public final class HaxeTestsBuildFileStore implements PersistentStateComponent<H
   private final @Nullable Project project;
   private State state = new State();
 
+  @Inject
   public HaxeTestsBuildFileStore(Project project) {
     this.project = project;
   }

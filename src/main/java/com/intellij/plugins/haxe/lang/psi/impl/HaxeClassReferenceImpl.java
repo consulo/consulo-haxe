@@ -38,7 +38,6 @@ import lombok.CustomLog;
 public class HaxeClassReferenceImpl extends HaxeReferenceImpl {
 
   //static {      // Take this out when finished debugging.
-  //  log.setLevel(LogLevel.DEBUG);
   //}
 
 

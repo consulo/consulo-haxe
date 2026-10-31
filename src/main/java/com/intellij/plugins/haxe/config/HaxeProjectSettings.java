@@ -18,7 +18,9 @@
  */
 package com.intellij.plugins.haxe.config;
 
-import com.intellij.openapi.components.*;
+import consulo.component.persist.PersistentStateComponent;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
 import consulo.project.Project;
 import consulo.util.lang.function.Condition;
 import consulo.util.lang.StringUtil;

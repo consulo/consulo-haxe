@@ -19,7 +19,10 @@
  */
 package com.intellij.plugins.haxe.ide.info;
 
-import com.intellij.lang.parameterInfo.*;
+import consulo.language.editor.parameterInfo.CreateParameterInfoContext;
+import consulo.language.editor.parameterInfo.ParameterInfoHandler;
+import consulo.language.editor.parameterInfo.ParameterInfoUIContext;
+import consulo.language.editor.parameterInfo.UpdateParameterInfoContext;
 import consulo.util.lang.function.Condition;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;

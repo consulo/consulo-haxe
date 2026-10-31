@@ -21,7 +21,7 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
 import consulo.localHistory.LocalHistory;
-import com.intellij.history.LocalHistoryAction;
+import consulo.localHistory.LocalHistoryAction;
 import consulo.language.findUsage.DescriptiveNameUtil;
 import consulo.language.editor.CommonDataKeys;
 import consulo.dataContext.DataContext;
@@ -34,7 +34,11 @@ import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import com.intellij.plugins.haxe.ide.refactoring.memberPullUp.PullUpConflictsUtil;
 
-import com.intellij.psi.*;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.SmartPointerManager;
+import consulo.language.psi.SmartPsiElementPointer;
 import com.intellij.refactoring.HelpID;
 import consulo.language.editor.refactoring.action.RefactoringActionHandler;
 import consulo.language.editor.refactoring.RefactoringBundle;

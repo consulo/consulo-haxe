@@ -18,7 +18,6 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import consulo.disposer.Disposable;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.module.Module;
 import consulo.content.bundle.Sdk;
 import lombok.CustomLog;
@@ -44,7 +43,6 @@ import java.util.Hashtable;
 public class ProjectLibraryCacheManager implements Disposable {
 
   static {
-    log.setLevel(LogLevel.DEBUG);
   }
 
 

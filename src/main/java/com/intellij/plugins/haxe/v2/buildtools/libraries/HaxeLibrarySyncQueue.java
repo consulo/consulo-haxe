@@ -1,8 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The project's library syncs, one at a time: requests arriving while a sync
@@ -11,7 +15,9 @@ import org.jspecify.annotations.Nullable;
  * and each file's evaluation calls back when it lands; without the folding,
  * every landing would start one sync per sync waiting on it.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeLibrarySyncQueue {
 
   private final HaxeCoalescingRunner runs;
@@ -20,6 +26,7 @@ public final class HaxeLibrarySyncQueue {
   // registers nothing new
   private final Runnable resyncRequest = () -> request(null);
 
+  @Inject
   public HaxeLibrarySyncQueue(Project project) {
     runs = new HaxeCoalescingRunner(onDone -> HaxeLibrarySync.runOnce(project, onDone));
   }

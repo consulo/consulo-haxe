@@ -1,9 +1,12 @@
 package com.intellij.plugins.haxe.v2.buildtools.libraries;
 
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 
 import java.util.Map;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * The library defines the compiler receives per {@code -lib}: {@code haxelib
@@ -13,7 +16,9 @@ import java.util.Map;
  * each build file, the entries of that build file's libraries. In-memory only: a fresh
  * session has no library defines until the first sync lands.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 public final class HaxeLibraryDefinesStore {
 
   /** container id -> dependency name -> (define name -> value: the version, or {@code 1} when haxelib printed none). */

@@ -15,12 +15,11 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.util.io.FileUtil;
-import com.intellij.openapi.vfs.LocalFileSystem;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.openapi.vfs.VirtualFileManager;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -111,7 +110,7 @@ public class HaxeFileUtil {
    * @return
    */
   @Nullable
-  public static String joinPath(@NotNull String... strings) {
+  public static String joinPath(String... strings) {
     if (null == strings || 0 == strings.length) {
       return null;
     }
@@ -123,7 +122,6 @@ public class HaxeFileUtil {
    * @param path Path to split.
    * @return a list of strings, or Collections.EMPTY_LIST if path was null or empty.
    */
-  @NotNull
   public static List<String> splitPath(@Nullable String path) {
     if (null == path || path.isEmpty()) {
       return Collections.EMPTY_LIST;
@@ -173,7 +171,6 @@ public class HaxeFileUtil {
    * converts back slashes to forward slashes
    * removes double slashes inside the path, e.g. "x/y//z" => "x/y/z"
    */
-  @NotNull
   public static String normalize(String path) {
     if (null == path) {
       return "";

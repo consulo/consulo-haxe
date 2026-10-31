@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
 import consulo.application.AllIcons;
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.application.ReadAction;
 import consulo.ui.fileChooser.FileChooser;
@@ -11,7 +11,7 @@ import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.ui.ex.action.DumbAwareAction;
 import consulo.project.Project;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.module.content.ModuleRootManager;
 import consulo.ui.ex.awt.Messages;
 import consulo.virtualFileSystem.VirtualFile;

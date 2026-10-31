@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.references;
 
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.application.util.SystemInfo;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;

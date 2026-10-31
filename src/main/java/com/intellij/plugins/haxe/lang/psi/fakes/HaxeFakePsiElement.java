@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.lang.psi.fakes;
 
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import consulo.language.psi.SyntheticElement;
 import consulo.language.impl.psi.FakePsiElement;

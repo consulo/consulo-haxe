@@ -9,11 +9,14 @@ import consulo.ui.NotificationType;
 import consulo.disposer.Disposable;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.ide.impl.idea.openapi.ui.MessageDialogBuilder;
 import com.intellij.plugins.haxe.HaxeBundle;
 import java.util.concurrent.atomic.AtomicBoolean;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * The trust gate in front of everything that can execute PROJECT-AUTHORED
@@ -124,7 +127,9 @@ public final class HaxeProjectTrust {
    * Once-per-session dedupe for the background-evaluation warning; doubles
    * as the project-lifetime parent for the app-bus trust subscription.
    */
-  @Service(Service.Level.PROJECT)
+  @ServiceAPI(ComponentScope.PROJECT)
+  @ServiceImpl
+  @Singleton
   static final class SessionState implements Disposable {
     final AtomicBoolean warned = new AtomicBoolean();
 

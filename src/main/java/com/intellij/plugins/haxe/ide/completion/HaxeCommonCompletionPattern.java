@@ -16,7 +16,10 @@
  */
 package com.intellij.plugins.haxe.ide.completion;
 
-import com.intellij.patterns.*;
+import consulo.language.pattern.InitialPatternCondition;
+import consulo.language.pattern.PlatformPatterns;
+import consulo.language.pattern.PsiElementPattern;
+import consulo.language.pattern.StandardPatterns;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -125,10 +128,8 @@ public class HaxeCommonCompletionPattern {
 
     static {
       // Use when you want to see the match pattern and parents.
-      //   log.setLevel(LogLevel.DEBUG);
 
       // Use when you want the full local PSI tree (two parents up)
-      //  log.setLevel(LogLevel.TRACE);
 
     }
 

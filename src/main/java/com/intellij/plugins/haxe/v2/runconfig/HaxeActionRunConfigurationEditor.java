@@ -15,7 +15,7 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
 import consulo.ui.ex.awt.JBTextField;
 import com.intellij.ui.dsl.listCellRenderer.BuilderKt;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import consulo.ui.util.FormBuilder;
 import org.jspecify.annotations.Nullable;
 

@@ -3,10 +3,10 @@ package com.intellij.plugins.haxe.v2.testing.run;
 import consulo.process.ProcessOutputType;
 import consulo.execution.test.TestConsoleProperties;
 import consulo.execution.test.sm.runner.OutputToGeneralTestEventsConverter;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestNameLocation;
-import com.intellij.util.PathUtil;
+import consulo.util.io.PathUtil;
 import jetbrains.buildServer.messages.serviceMessages.ServiceMessageVisitor;
 import org.jspecify.annotations.Nullable;
 

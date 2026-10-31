@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.ide.impl.idea.openapi.application.PathManager;
-import com.intellij.openapi.components.Service;
 import consulo.application.util.SystemInfo;
 import consulo.util.lang.StringUtil;
 import consulo.util.io.FileUtil;
@@ -25,6 +24,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /// Produces `-D dump=pretty` typed-AST dumps of a build context, which the
 /// generated-code preview renders as the post-macro program. A dump needs a
@@ -36,7 +40,9 @@ import java.util.stream.Stream;
 /// One dump pass writes every module of the compilation, so the first
 /// navigation pays for all later ones. Results are cached per context and
 /// reused until the next code change. Background threads only.
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeGeneratedDumpService {
 
@@ -65,6 +71,7 @@ public final class HaxeGeneratedDumpService {
   private final Project project;
   private final Map<String, DumpState> states = new ConcurrentHashMap<>();
 
+  @Inject
   public HaxeGeneratedDumpService(Project project) {
     this.project = project;
   }

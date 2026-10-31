@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import consulo.process.ExecutionException;
 import consulo.ui.NotificationType;
-import com.intellij.openapi.components.Service;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
 import consulo.util.lang.StringUtil;
@@ -19,6 +18,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Runs the project's haxe compilation servers ({@code haxe --server-listen <port>}, {@code --wait} on haxe 3).
@@ -29,13 +33,16 @@ import java.nio.file.Path;
  * of its own. The first compile that connects through an assignment starts
  * its server. The process mechanics live in {@link HaxeServerProcessManager}.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilationServerManager extends HaxeServerProcessManager<HaxeServerProcess> {
 
   /** The managed server always runs on the local machine; every client connects to loopback. */
   public static final String SERVER_HOST = "127.0.0.1";
 
+  @Inject
   public HaxeCompilationServerManager(Project project) {
     super(project);
   }

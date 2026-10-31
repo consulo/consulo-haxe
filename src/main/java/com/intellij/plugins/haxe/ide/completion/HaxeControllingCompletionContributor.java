@@ -18,7 +18,11 @@
 package com.intellij.plugins.haxe.ide.completion;
 
 import com.google.common.collect.Sets;
-import com.intellij.codeInsight.completion.*;
+import consulo.language.editor.completion.CompletionContributor;
+import consulo.language.editor.completion.CompletionParameters;
+import consulo.language.editor.completion.CompletionResult;
+import consulo.language.editor.completion.CompletionResultSet;
+import consulo.language.editor.completion.CompletionType;
 import consulo.language.editor.completion.lookup.LookupElement;
 import consulo.module.Module;
 import consulo.ide.impl.idea.openapi.module.ModuleUtil;

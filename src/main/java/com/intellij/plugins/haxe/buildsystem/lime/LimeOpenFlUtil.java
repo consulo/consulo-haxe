@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.buildsystem.lime;
 
 import com.intellij.plugins.haxe.buildsystem.ProjectXmlVocabulary;
-import com.intellij.psi.xml.XmlDocument;
-import com.intellij.psi.xml.XmlFile;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlDocument;
+import consulo.xml.language.psi.XmlFile;
+import consulo.xml.language.psi.XmlTag;
 import lombok.experimental.UtilityClass;
 import org.jspecify.annotations.Nullable;
 

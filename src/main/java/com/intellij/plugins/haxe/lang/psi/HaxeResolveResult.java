@@ -48,7 +48,6 @@ public class HaxeResolveResult implements Cloneable {
 
 
   //static {      // Take this out when finished debugging.
-  //  log.setLevel(LogLevel.DEBUG);
   //}
 
   private static ThreadLocalCounter debugNestCountForCreate = new ThreadLocalCounter("debugNestCountForCreate");

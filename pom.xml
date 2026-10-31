@@ -43,14 +43,43 @@
     <properties>
         <!-- TODO remove Lombok (upstream intellij-haxe uses it); kept for now to minimize merge diff -->
         <lombok.version>1.18.48</lombok.version>
+        <!-- third-party libraries used by upstream (gradle/libs.versions.toml) -->
+        <jackson.version>3.2.3</jackson.version>
+        <commonmark.version>0.21.0</commonmark.version>
     </properties>
 
     <build>
         <plugins>
             <plugin>
+                <!-- upstream gradle sub-projects compiled into the plugin -->
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>add-upstream-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>common/src/main/java</source>
+                                <source>display-protocol/src/main/java</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
+                    <excludes>
+                        <!-- TODO not ported yet: no Consulo API (IntelliJ Ultimate profiler / diagrams); debuggers move to consulo-dap -->
+                        <exclude>com/intellij/plugins/haxe/profiler/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/runner/debugger/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/v2/diagram/**</exclude>
+                    </excludes>
                     <compilerArgs combine.children="append">
                         <!-- TODO remove after upstream port compiles -->
                         <arg>-Xmaxerrs</arg>
@@ -102,6 +131,41 @@
     </build>
 
     <dependencies>
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>tools.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-xml</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark</artifactId>
+            <version>${commonmark.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark-ext-autolink</artifactId>
+            <version>${commonmark.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark-ext-gfm-tables</artifactId>
+            <version>${commonmark.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-text</artifactId>
+            <version>1.14.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-compress</artifactId>
+            <version>1.26.2</version>
+        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

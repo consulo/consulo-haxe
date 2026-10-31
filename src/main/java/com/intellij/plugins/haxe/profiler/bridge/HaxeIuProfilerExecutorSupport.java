@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge;
 
 import consulo.execution.executor.Executor;
-import com.intellij.execution.executors.RunExecutorSettings;
+import consulo.execution.executor.RunExecutorSettings;
 import consulo.logging.Logger;
 import consulo.application.util.SystemInfo;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
@@ -12,7 +12,7 @@ import com.intellij.plugins.haxe.profiler.bridge.hxcpp.HaxeHxcppProfilerConfigur
 import com.intellij.plugins.haxe.profiler.bridge.js.HaxeJsProfilerConfigurationState;
 import com.intellij.plugins.haxe.profiler.bridge.tracy.HaxeHxcppTracyProfilerConfigurationState;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeSystemPaths;
-import com.intellij.profiler.DefaultProfilerExecutorGroup;
+import consulo.execution.profiler.DefaultProfilerExecutorGroup;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;

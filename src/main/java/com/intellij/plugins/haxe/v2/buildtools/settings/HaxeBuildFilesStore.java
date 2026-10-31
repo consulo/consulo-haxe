@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
@@ -9,6 +8,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * Manual corrections to build file auto-detection, per container: files the user
@@ -17,7 +21,9 @@ import java.util.List;
  * stores. The known build files decide the active one's single-file fallback, so
  * every change publishes {@link HaxeBuildSettingsListener}.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeBuildFiles", storages = @Storage("haxeBuildConfig.xml"))
 public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeBuildFilesStore.State> {
 
@@ -34,6 +40,7 @@ public final class HaxeBuildFilesStore implements PersistentStateComponent<HaxeB
   private final @Nullable Project project;
   private State state = new State();
 
+  @Inject
   public HaxeBuildFilesStore(Project project) {
     this.project = project;
   }

@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.util;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,14 +41,13 @@ public final class HaxeEnvironmentVariables {
 
   /** The variable's value in the running IDE's environment; {@code null} when it is unset or blank. */
   @Nullable
-  public static String value(@NotNull String name) {
+  public static String value(String name) {
     String value = System.getenv(name);
     return value != null && !value.isBlank() ? value : null;
   }
 
   /** The entries of a path-list variable in the running IDE's environment, in order; empty when it is unset. */
-  @NotNull
-  public static List<String> pathList(@NotNull String name) {
+  public static List<String> pathList(String name) {
     return parsePathList(value(name));
   }
 
@@ -60,7 +58,6 @@ public final class HaxeEnvironmentVariables {
    * the segment after it ({@code C:\haxe\std;D:\libs} is two entries). Blank entries are dropped;
    * {@code null} gives an empty list.
    */
-  @NotNull
   public static List<String> parsePathList(@Nullable String value) {
     if (value == null) return Collections.emptyList();
     // a ';' or ':' separator; -1 keeps the empty segments a trailing separator produces

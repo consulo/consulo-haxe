@@ -17,7 +17,6 @@
  */
 package com.intellij.plugins.haxe.lang.lexer;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.util.HaxeConditionalExpression;
 
@@ -41,7 +40,6 @@ import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
 @CustomLog
 public class HaxeConditionalCompilationLexerSupport {
   static {      // Take this out when finished debugging.
-    log.setLevel(LogLevel.DEBUG);
   }
 
   /**

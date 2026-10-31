@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.ApplicationManager;
 import consulo.application.ReadAction;
-import com.intellij.openapi.components.Service;
 import consulo.module.Module;
 import consulo.module.ModuleManager;
 import consulo.project.DumbService;
@@ -30,6 +29,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The compiler's catalog of generated types: every type the compilation
@@ -47,7 +51,9 @@ import org.jspecify.annotations.Nullable;
  * module cache stays empty until a real compile, so the fill first compiles
  * each context once ({@code --no-output}).
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerTypeCatalogService {
 
@@ -76,6 +82,7 @@ public final class HaxeCompilerTypeCatalogService {
   /** Limits fill attempts while the catalog stays empty for a legitimate reason (no contexts, server off). */
   private volatile long lastFillScheduledAt;
 
+  @Inject
   public HaxeCompilerTypeCatalogService(Project project) {
     this.project = project;
   }

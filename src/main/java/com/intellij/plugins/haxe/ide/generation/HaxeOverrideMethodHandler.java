@@ -18,7 +18,6 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
@@ -38,7 +37,6 @@ public class HaxeOverrideMethodHandler extends BaseHaxeGenerateHandler {
 
   static {
     log.info("Loaded HaxeOverrideMethodHandler");
-    log.setLevel(LogLevel.DEBUG);
   }
 
   @Override

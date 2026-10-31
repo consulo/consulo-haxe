@@ -18,9 +18,8 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.module.Module;
-import com.intellij.openapi.project.ProjectUtil;
+import consulo.project.util.ProjectUtil;
 import consulo.content.bundle.Sdk;
 import consulo.virtualFileSystem.VirtualFile;
 import lombok.CustomLog;
@@ -39,7 +38,6 @@ import java.util.*;
 public final class ModuleLibraryCache {
 
   static {
-    log.setLevel(LogLevel.DEBUG);
   }
   private final Hashtable<String, List<HaxeLibrary>> myCache;
   private final Sdk mySdk;

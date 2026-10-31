@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.server;
 
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.display.client.JsonRpcDisplayClient;
 import com.intellij.plugins.haxe.display.haxe3.Haxe3DisplayClient;
 import com.intellij.plugins.haxe.display.protocol.server.ServerMemory;

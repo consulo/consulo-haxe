@@ -2,16 +2,21 @@ package com.intellij.plugins.haxe.ide.documentation.settings;
 
 import consulo.application.ApplicationManager;
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * Editor behavior inside doc comments, all opt-out: code fence injection,
  * markup highlighting (tags and inline code), tag completion and the
  * enter-key indentation continuation.
  */
-@Service(Service.Level.APP)
+@ServiceAPI(ComponentScope.APPLICATION)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeDocSettings", storages = @Storage("haxe-docs.xml"))
 public final class HaxeDocSettings implements PersistentStateComponent<HaxeDocSettings.State> {
 

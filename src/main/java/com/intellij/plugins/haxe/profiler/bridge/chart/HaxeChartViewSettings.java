@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.bridge.chart;
 
 import consulo.component.persist.PersistentStateComponent;
-import com.intellij.openapi.components.Service;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.component.persist.StoragePathMacros;
@@ -11,6 +10,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * The user's Call Chart arrangement — band order, band heights and collapsed
@@ -20,7 +23,9 @@ import java.util.Map;
  * collapsed. A per-user preference, so it lives in the workspace file,
  * never in shared project settings.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @State(name = "HaxeProfilerChartView", storages = @Storage(StoragePathMacros.WORKSPACE_FILE))
 public final class HaxeChartViewSettings implements PersistentStateComponent<HaxeChartViewSettings.State> {
 

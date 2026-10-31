@@ -22,9 +22,9 @@ import com.intellij.plugins.haxe.v2.buildtools.libraries.HaxelibMutations;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiElementVisitor;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.XmlElementVisitor;
-import com.intellij.psi.xml.XmlAttributeValue;
-import com.intellij.psi.xml.XmlTag;
+import consulo.xml.language.psi.XmlElementVisitor;
+import consulo.xml.language.psi.XmlAttributeValue;
+import consulo.xml.language.psi.XmlTag;
 import consulo.util.collection.ContainerUtil;
 import org.jspecify.annotations.Nullable;
 

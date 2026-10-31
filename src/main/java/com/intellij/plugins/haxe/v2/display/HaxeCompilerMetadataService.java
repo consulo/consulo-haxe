@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
 import consulo.project.DumbService;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
@@ -17,6 +16,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
 
 /**
  * The compiler's metadata registry ({@code display/metadata}): the built-in
@@ -31,7 +35,9 @@ import org.jspecify.annotations.Nullable;
  * so it is keyed by the server's identity: the shared server's port, or the
  * loopback port of a dedicated display process.
  */
-@Service(Service.Level.PROJECT)
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxeCompilerMetadataService {
 
@@ -47,6 +53,7 @@ public final class HaxeCompilerMetadataService {
   // modules with different SDKs run several servers, each with its own registry
   private final Map<Integer, Registry> registries = new ConcurrentHashMap<>();
 
+  @Inject
   public HaxeCompilerMetadataService(Project project) {
     this.project = project;
   }

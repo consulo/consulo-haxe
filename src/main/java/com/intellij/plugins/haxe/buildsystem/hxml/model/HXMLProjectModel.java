@@ -15,7 +15,6 @@
  */
 package com.intellij.plugins.haxe.buildsystem.hxml.model;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileSystem;
@@ -41,7 +40,6 @@ import static java.util.function.Predicate.not;
 public class HXMLProjectModel {
 
   static {
-    log.setLevel(LogLevel.INFO);
   }
   public static final String SWF_NAME = "-swf";
   public static final String SWF_VERSION = "-swf-version";

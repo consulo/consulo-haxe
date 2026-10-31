@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.ide.documentation.providers;
 
-import com.intellij.model.Pointer;
+import consulo.component.util.pointer.Pointer;
 import consulo.application.ReadAction;
 import consulo.project.Project;
 import consulo.application.util.HtmlBuilder;
@@ -8,7 +8,7 @@ import consulo.application.util.HtmlChunk;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.platform.backend.documentation.DocumentationResult;
 import com.intellij.platform.backend.documentation.DocumentationTarget;
-import com.intellij.platform.backend.presentation.TargetPresentation;
+import consulo.navigation.TargetPresentation;
 import com.intellij.plugins.haxe.display.protocol.CompletionItem;
 import com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationRenderer;
 import com.intellij.plugins.haxe.util.HaxeDocumentationUtil;

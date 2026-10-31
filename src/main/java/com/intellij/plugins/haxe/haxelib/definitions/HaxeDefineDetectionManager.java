@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.haxelib.definitions;
 
 import consulo.disposer.Disposable;
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.module.Module;
 import consulo.ide.impl.idea.openapi.module.ModuleUtil;
 import consulo.project.Project;
@@ -19,7 +18,7 @@ import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlUndefineValu
 import com.intellij.plugins.haxe.ide.module.HaxeModuleSettings;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
-import com.intellij.psi.xml.XmlFile;
+import consulo.xml.language.psi.XmlFile;
 import lombok.CustomLog;
 
 import java.util.*;
@@ -35,7 +34,6 @@ import static java.util.function.Predicate.not;
 public class HaxeDefineDetectionManager implements Disposable {
 
   static {
-    log.setLevel(LogLevel.DEBUG);
   }
 
 

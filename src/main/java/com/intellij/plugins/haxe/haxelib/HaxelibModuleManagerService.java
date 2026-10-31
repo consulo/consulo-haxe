@@ -18,9 +18,7 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.Service;
-import com.intellij.openapi.diagnostic.LogLevel;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectTracker;
+import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
 import consulo.module.Module;
 import consulo.module.event.ModuleListener;
 import consulo.project.Project;
@@ -29,16 +27,21 @@ import com.intellij.plugins.haxe.haxelib.definitions.HaxeDefineDetectionManager;
 import lombok.CustomLog;
 
 import java.util.List;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
 
 /**
  * Manage the module lifecycle, primarily for class path info.
  */
-@Service
+@ServiceAPI(ComponentScope.APPLICATION)
+@ServiceImpl
+@Singleton
 @CustomLog
 public final class HaxelibModuleManagerService implements ProjectManagerListener, ModuleListener {
 
   static {      // Take this out when finished debugging.
-    log.setLevel(LogLevel.INFO);
   }
 
   public HaxelibModuleManagerService() { }

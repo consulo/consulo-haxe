@@ -5,7 +5,7 @@ import consulo.process.event.ProcessEvent;
 import consulo.process.ProcessHandler;
 import consulo.process.event.ProcessListener;
 import consulo.process.ProcessOutputTypes;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.application.util.function.ThrowableComputable;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeForwardingProcessInput;
 import org.jspecify.annotations.Nullable;

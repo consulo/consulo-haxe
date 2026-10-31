@@ -19,7 +19,7 @@ package com.intellij.plugins.haxe.util;
 
 import consulo.application.ApplicationManager;
 import consulo.ui.ModalityState;
-import com.intellij.openapi.externalSystem.autoimport.ExternalSystemProjectTracker;
+import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
 import consulo.application.progress.ProgressIndicator;
 import consulo.application.progress.ProgressManager;
 import consulo.application.progress.Task;

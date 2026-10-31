@@ -21,7 +21,7 @@ import consulo.application.HelpManager;
 import consulo.project.Project;
 import consulo.util.lang.Comparing;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
-import com.intellij.psi.*;
+import consulo.language.psi.PsiElement;
 import consulo.ide.impl.psi.statistics.StatisticsInfo;
 import consulo.ide.impl.psi.statistics.StatisticsManager;
 import com.intellij.psi.util.MethodSignature;

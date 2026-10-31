@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.execution.console;
 
 import consulo.execution.ui.console.ConsoleFilterProviderEx;
-import com.intellij.execution.filters.Filter;
+import consulo.execution.ui.console.Filter;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.config.HaxeProjectSettings;
 import consulo.language.psi.scope.GlobalSearchScope;

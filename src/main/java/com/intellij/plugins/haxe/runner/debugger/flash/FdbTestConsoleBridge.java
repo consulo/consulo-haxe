@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.runner.debugger.flash;
 
-import com.intellij.execution.filters.Filter;
+import consulo.execution.ui.console.Filter;
 import consulo.execution.ui.console.HyperlinkInfo;
 import consulo.process.ProcessHandler;
 import consulo.process.ProcessOutputTypes;
@@ -8,7 +8,7 @@ import consulo.execution.ui.console.ConsoleView;
 import consulo.execution.ui.console.ConsoleViewContentType;
 import consulo.ui.ex.action.AnAction;
 import consulo.ide.impl.idea.openapi.util.Disposer;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import javax.swing.JComponent;
 import org.jspecify.annotations.Nullable;
 

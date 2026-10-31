@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.model.type;
 
 import consulo.project.Project;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.component.util.ModificationTracker;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;

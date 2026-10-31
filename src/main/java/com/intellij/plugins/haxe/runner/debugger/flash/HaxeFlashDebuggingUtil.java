@@ -36,7 +36,7 @@ import com.intellij.lang.javascript.flex.run.LauncherParameters;
 import com.intellij.lang.javascript.flex.sdk.FlexSdkUtils;
 import consulo.module.Module;
 import consulo.content.bundle.Sdk;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebugProcess;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;

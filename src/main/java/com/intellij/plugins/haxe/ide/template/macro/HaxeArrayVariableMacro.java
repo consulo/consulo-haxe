@@ -17,7 +17,11 @@
  */
 package com.intellij.plugins.haxe.ide.template.macro;
 
-import com.intellij.codeInsight.template.*;
+import consulo.ide.impl.idea.codeInsight.template.PsiElementResult;
+import consulo.language.editor.template.Expression;
+import consulo.language.editor.template.ExpressionContext;
+import consulo.language.editor.template.Result;
+import consulo.language.editor.template.macro.Macro;
 import consulo.util.lang.function.Condition;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;

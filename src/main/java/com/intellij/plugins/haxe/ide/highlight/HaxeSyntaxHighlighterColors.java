@@ -20,7 +20,7 @@ package com.intellij.plugins.haxe.ide.highlight;
 
 import consulo.codeEditor.DefaultLanguageHighlighterColors;
 import consulo.codeEditor.HighlighterColors;
-import com.intellij.openapi.editor.XmlHighlighterColors;
+import consulo.xml.editor.XmlHighlighterColors;
 import consulo.codeEditor.CodeInsightColors;
 import consulo.colorScheme.TextAttributesKey;
 import com.intellij.plugins.haxe.HaxeLanguage;

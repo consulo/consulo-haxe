@@ -6,7 +6,7 @@ import consulo.fileEditor.event.FileEditorManagerListener;
 import consulo.virtualFileSystem.fileType.FileTypeRegistry;
 import consulo.project.Project;
 import consulo.project.startup.StartupManager;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.util.HaxeReadActions;

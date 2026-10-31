@@ -13,7 +13,6 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Process-tree termination helpers built only on the JDK's ProcessHandle API, so they can be
@@ -33,7 +32,7 @@ public final class HaxeProcessTreeUtil {
    * On Unix this delivers SIGTERM, giving the toolchain a chance to clean up;
    * on Windows there is no graceful equivalent and processes are terminated outright.
    */
-  public static void destroyProcessTree(@NotNull Process process) {
+  public static void destroyProcessTree(Process process) {
     // snapshot the descendants before touching the root: once the root dies,
     // children are re-parented and can no longer be enumerated through it
     process.descendants().forEach(ProcessHandle::destroy);
@@ -43,7 +42,7 @@ public final class HaxeProcessTreeUtil {
   /**
    * Forcibly kill the process and all of its descendants (SIGKILL / TerminateProcess).
    */
-  public static void killProcessTree(@NotNull Process process) {
+  public static void killProcessTree(Process process) {
     process.descendants().forEach(ProcessHandle::destroyForcibly);
     process.destroyForcibly();
   }

@@ -17,7 +17,9 @@
 package com.intellij.plugins.haxe.ide.folding;
 
 import consulo.application.ApplicationManager;
-import com.intellij.openapi.components.*;
+import consulo.component.persist.PersistentStateComponent;
+import consulo.component.persist.State;
+import consulo.component.persist.Storage;
 import consulo.util.xml.serializer.XmlSerializerUtil;
 
 @State(name = "HaxeFoldingSettings", storages = @Storage("editor.codeinsight.xml"))

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.v2.diagram;
 
-import com.intellij.diagram.*;
-import com.intellij.diagram.extras.DiagramExtras;
+
+import consulo.diagram.DiagramExtras;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;

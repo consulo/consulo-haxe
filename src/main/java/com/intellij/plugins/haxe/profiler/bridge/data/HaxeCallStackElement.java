@@ -15,7 +15,7 @@ import com.intellij.plugins.haxe.util.HaxeQnameResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.navigation.Navigatable;
-import com.intellij.profiler.api.BaseCallStackElement;
+import consulo.execution.profiler.BaseCallStackElement;
 import consulo.language.psi.NavigatablePsiElement;
 import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;

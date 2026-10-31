@@ -17,7 +17,6 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.logging.Logger;
 import lombok.CustomLog;
 
@@ -61,7 +60,6 @@ public final class HaxeDebugTimeLog {
 
   public HaxeDebugTimeLog(@Nullable String messagePrefix, Since since) {
     this(HaxeDebugLogUtil.getLogger(messagePrefix), since);
-    myLog.setLevel(LogLevel.DEBUG);
   }
 
   public HaxeDebugTimeLog(Logger log, Since since) {

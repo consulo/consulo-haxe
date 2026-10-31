@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.runner.debugger.browser;
 
 import consulo.webBrowser.WebBrowser;
-import com.intellij.ide.browsers.WebBrowserManager;
+import consulo.webBrowser.WebBrowserManager;
 import com.intellij.plugins.haxe.runner.debugger.browser.BrowserRunConfiguration.BrowserFamily;
 import java.nio.file.Files;
 import java.nio.file.Path;

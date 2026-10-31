@@ -8,7 +8,7 @@ import consulo.language.editor.annotation.HighlightSeverity;
 import consulo.language.impl.parser.GeneratedParserUtilBase;
 import consulo.colorScheme.TextAttributesKey;
 import consulo.application.dumb.DumbAware;
-import com.intellij.openapi.util.Key;
+import consulo.util.dataholder.Key;
 import consulo.util.lang.Pair;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeComponentType;

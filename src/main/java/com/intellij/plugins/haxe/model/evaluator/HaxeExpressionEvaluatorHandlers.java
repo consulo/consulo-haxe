@@ -20,7 +20,7 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.util.*;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiPackage;
+import consulo.language.psi.PsiPackage;
 import consulo.language.psi.PsiReference;
 import consulo.language.impl.psi.LazyParseablePsiElement;
 import consulo.language.ast.IElementType;

@@ -5,7 +5,7 @@ import consulo.ide.impl.idea.ide.actions.RevealFileAction;
 import consulo.ui.NotificationType;
 import consulo.ui.ex.action.ActionManager;
 import com.intellij.openapi.actionSystem.ActionUiKind;
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import consulo.ui.ex.action.ActionUpdateThread;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DefaultActionGroup;

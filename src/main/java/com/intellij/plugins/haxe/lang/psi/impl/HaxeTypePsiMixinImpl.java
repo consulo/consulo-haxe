@@ -20,7 +20,6 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
 import consulo.language.ast.ASTNode;
-import com.intellij.openapi.diagnostic.LogLevel;
 import com.intellij.plugins.haxe.lang.psi.HaxeType;
 import com.intellij.plugins.haxe.lang.psi.HaxeTypePsiMixin;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
@@ -37,7 +36,6 @@ import org.jspecify.annotations.Nullable;
 public class HaxeTypePsiMixinImpl extends HaxeContainerStubPsiElementBase implements HaxeTypePsiMixin {
 
   static {
-    log.setLevel(LogLevel.DEBUG);
   }
 
   public HaxeTypePsiMixinImpl(ASTNode node) {

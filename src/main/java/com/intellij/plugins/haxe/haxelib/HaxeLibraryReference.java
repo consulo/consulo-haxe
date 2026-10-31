@@ -15,7 +15,6 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import com.intellij.openapi.diagnostic.LogLevel;
 import consulo.module.Module;
 import consulo.content.library.Library;
 import lombok.CustomLog;
@@ -38,7 +37,6 @@ import static com.intellij.plugins.haxe.haxelib.HaxelibSemVer.*;
 public class HaxeLibraryReference {
 
   static {      // Take this out when finished debugging.
-    log.setLevel(LogLevel.DEBUG);
   }
 
   private final static Pattern haxeLibNamePattern = Pattern.compile(HaxelibNameUtil.startsWith + "(.*):(.*)");
