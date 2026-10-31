@@ -4,7 +4,7 @@ import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
 import consulo.language.codeStyle.CodeStyleSettings;
 import consulo.ui.ex.awt.TitledSeparator;
 import consulo.ui.ex.awt.JBCheckBox;
-import consulo.ui.util.FormBuilder;
+import consulo.ui.ex.awt.FormBuilder;
 import org.intellij.lang.annotations.Language;
 import org.jspecify.annotations.Nullable;
 

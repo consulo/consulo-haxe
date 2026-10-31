@@ -241,7 +241,7 @@ public class HaxeLibrary {
     }
 
     HaxeClasspath cp = getClasspathEntries();
-    VirtualFile[] sources = lib.getFiles(SourcesOrderRootType.getInstance());
+    VirtualFile[] sources = lib.getFiles(SourcesOrderRootType.ID);
     for (VirtualFile file : sources) {
       if (!cp.containsUrl(file.getUrl())) {
         return false;

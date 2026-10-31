@@ -596,7 +596,7 @@ public final class HaxeDefineContextService implements Disposable, HaxeBuildSett
   private String readStdHlVersion(String containerId) {
     Sdk sdk = HaxeToolPathResolver.resolveSdk(project, containerId);
     if (sdk == null) return null;
-    for (VirtualFile root : sdk.getRootProvider().getFiles(SourcesOrderRootType.getInstance())) {
+    for (VirtualFile root : sdk.getRootProvider().getFiles(SourcesOrderRootType.ID)) {
       VirtualFile versionFile = root.findFileByRelativePath("hl/hl_version");
       if (versionFile == null) continue;
       try {

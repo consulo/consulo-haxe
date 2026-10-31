@@ -102,8 +102,8 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
       return;
     }
     for (VirtualFile stdRoot : findStdRoots(sdkRoot)) {
-      modificator.addRoot(stdRoot, SourcesOrderRootType.getInstance());
-      modificator.addRoot(stdRoot, BinariesOrderRootType.getInstance());
+      modificator.addRoot(stdRoot, SourcesOrderRootType.ID);
+      modificator.addRoot(stdRoot, BinariesOrderRootType.ID);
     }
   }
 

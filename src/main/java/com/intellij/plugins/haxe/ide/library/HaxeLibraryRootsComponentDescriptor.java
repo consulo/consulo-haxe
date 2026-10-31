@@ -20,7 +20,6 @@ package com.intellij.plugins.haxe.ide.library;
 import consulo.module.Module;
 import consulo.project.ProjectBundle;
 import com.intellij.openapi.projectRoots.ui.Util;
-import com.intellij.openapi.roots.JavadocOrderRootType;
 import consulo.content.OrderRootType;
 import consulo.content.library.ui.AttachRootButtonDescriptor;
 import consulo.content.library.ui.LibraryRootsComponentDescriptor;
@@ -39,6 +38,7 @@ import consulo.content.library.ui.DefaultLibraryRootsComponentDescriptor;
 import consulo.diff.old.Util;
 import consulo.content.base.SourcesOrderRootType;
 import consulo.content.base.BinariesOrderRootType;
+import consulo.content.base.DocumentationOrderRootType;
 
 /**
  * @author: Fedor.Korotkov
@@ -52,8 +52,8 @@ public class HaxeLibraryRootsComponentDescriptor extends LibraryRootsComponentDe
   @Override
   public List<? extends RootDetector> getRootDetectors() {
     return Arrays.asList(
-      new HaxeLibRootDetector(SourcesOrderRootType.getInstance(), HaxeBundle.message("sources.root.detector.sources.name")),
-      new HaxeLibRootDetector(BinariesOrderRootType.getInstance(), HaxeBundle.message("sources.root.detector.classes.name"))
+      new HaxeLibRootDetector(SourcesOrderRootType.ID, HaxeBundle.message("sources.root.detector.sources.name")),
+      new HaxeLibRootDetector(BinariesOrderRootType.ID, HaxeBundle.message("sources.root.detector.classes.name"))
     );
   }
 
@@ -64,7 +64,7 @@ public class HaxeLibraryRootsComponentDescriptor extends LibraryRootsComponentDe
 
   private static class AttachUrlJavadocDescriptor extends AttachRootButtonDescriptor {
     private AttachUrlJavadocDescriptor() {
-      super(JavadocOrderRootType.getInstance(), ProjectBundle.message("module.libraries.javadoc.url.button"));
+      super(DocumentationOrderRootType.ID, ProjectBundle.message("module.libraries.javadoc.url.button"));
     }
 
     @Override

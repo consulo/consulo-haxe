@@ -204,7 +204,7 @@ public class HaxelibNotifier {
 
   private static GeneralCommandLine getCommandForLibInstall(Module module, String libName, String libVersion) {
     final Sdk sdk = HaxelibSdkUtils.lookupSdk(module.getProject());
-    String workDir = ProjectUtil.guessModuleDir(module).getPath();
+    String workDir = module.getModuleDir().getPath();
     String haxelibPath = getHaxelibPath(sdk);
 
     GeneralCommandLine commandLine = new GeneralCommandLine();

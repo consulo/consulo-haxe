@@ -85,7 +85,7 @@ public final class ModuleLibraryCache {
 
   @Nullable
   public VirtualFile getHaxelibWorkDirectory() {
-    return ProjectUtil.guessModuleDir(myModule);
+    return myModule.getModuleDir();
   }
 
 

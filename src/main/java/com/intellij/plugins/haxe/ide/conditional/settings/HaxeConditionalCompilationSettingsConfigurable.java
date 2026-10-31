@@ -6,7 +6,7 @@ import consulo.project.Project;
 import consulo.project.ProjectManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.ui.JBIntSpinner;
-import consulo.ui.util.FormBuilder;
+import consulo.ui.ex.awt.FormBuilder;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;

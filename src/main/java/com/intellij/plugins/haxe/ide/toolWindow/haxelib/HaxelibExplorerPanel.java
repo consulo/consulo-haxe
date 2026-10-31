@@ -745,7 +745,7 @@ public final class HaxelibExplorerPanel extends BorderLayoutPanel implements Dis
       // haxeModule() guarantees a configured SDK; lookupSdk's fallback would probe a process
       Sdk sdk = ModuleRootManager.getInstance(module).getSdk();
       if (sdk == null) return null;
-      VirtualFile moduleDir = ProjectUtil.guessModuleDir(module);
+      VirtualFile moduleDir = module.getModuleDir();
       VirtualFile root = HaxelibUtil.getLibraryBasePath(sdk, moduleDir);
       return root == null ? null : Path.of(root.getPath());
     });

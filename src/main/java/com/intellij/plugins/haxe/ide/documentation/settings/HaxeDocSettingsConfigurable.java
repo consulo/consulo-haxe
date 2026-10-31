@@ -8,7 +8,7 @@ import consulo.project.ProjectManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.language.psi.PsiManager;
 import consulo.ui.ex.awt.JBCheckBox;
-import consulo.ui.util.FormBuilder;
+import consulo.ui.ex.awt.FormBuilder;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;

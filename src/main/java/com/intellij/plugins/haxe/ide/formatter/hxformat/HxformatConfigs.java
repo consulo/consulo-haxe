@@ -85,7 +85,7 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
   @Inject
   public HxformatConfigs(Project project) {
     this.project = project;
-    project.getMessageBus().connect().subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {
+    project.getMessageBus().connect().subscribe(BulkFileListener.class, new BulkFileListener() {
       @Override
       public void after(List<? extends VFileEvent> events) {
         for (VFileEvent event : events) {

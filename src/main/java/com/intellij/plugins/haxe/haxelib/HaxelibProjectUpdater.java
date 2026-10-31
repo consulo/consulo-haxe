@@ -387,8 +387,8 @@ public class HaxelibProjectUpdater {
                       timeLog.stamp("Skipping classpath for " + newLibrary.getName() + ", no directory entry for " + url);
                     }
                     else {
-                      libraryModifiableModel.addRoot(directory, BinariesOrderRootType.getInstance());
-                      libraryModifiableModel.addRoot(directory, SourcesOrderRootType.getInstance());
+                      libraryModifiableModel.addRoot(directory, BinariesOrderRootType.ID);
+                      libraryModifiableModel.addRoot(directory, SourcesOrderRootType.ID);
                     }
                     return true;
                   }
@@ -1051,8 +1051,8 @@ public class HaxelibProjectUpdater {
               assert newItem.isAvailable(); // Should have been removed if unavailable.
               libraryByName = projectModifiableModel.createLibrary(newItem.getName());  // TODO: Presentable Name??
               Library.ModifiableModel libraryModifiableModel = libraryByName.getModifiableModel();
-              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), BinariesOrderRootType.getInstance());
-              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), SourcesOrderRootType.getInstance());
+              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), BinariesOrderRootType.ID);
+              libraryModifiableModel.addRoot(newItem.getLibrary().getSourceRoot().getUrl(), SourcesOrderRootType.ID);
               libraryModifiableModel.commit();
 
               timeLog.stamp("Added library " + libraryByName.getName());

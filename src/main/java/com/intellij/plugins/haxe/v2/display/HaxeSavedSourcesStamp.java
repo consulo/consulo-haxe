@@ -31,7 +31,7 @@ public final class HaxeSavedSourcesStamp implements Disposable {
 
   @Inject
   public HaxeSavedSourcesStamp(Project project) {
-    project.getMessageBus().connect(this).subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {
+    project.getMessageBus().connect(this).subscribe(BulkFileListener.class, new BulkFileListener() {
       @Override
       public void after(List<? extends VFileEvent> events) {
         if (ContainerUtil.exists(events, HaxeSavedSourcesStamp::isHaxeSourceChange)) {

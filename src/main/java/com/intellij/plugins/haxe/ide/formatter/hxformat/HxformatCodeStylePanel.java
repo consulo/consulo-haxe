@@ -5,7 +5,7 @@ import com.intellij.plugins.haxe.ide.formatter.settings.HaxeOptionsPreviewPanelB
 import consulo.language.codeStyle.CodeStyleSettings;
 import consulo.ui.ex.awt.JBCheckBox;
 import consulo.ui.ex.awt.JBLabel;
-import consulo.ui.util.FormBuilder;
+import consulo.ui.ex.awt.FormBuilder;
 import consulo.ui.ex.awt.UIUtil;
 import org.jspecify.annotations.Nullable;
 

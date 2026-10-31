@@ -59,7 +59,7 @@ public final class HaxeToolConfigDetector implements Disposable {
   @Inject
   public HaxeToolConfigDetector(Project project) {
     this.project = project;
-    project.getMessageBus().connect(this).subscribe(VirtualFileManager.VFS_CHANGES, new BulkFileListener() {
+    project.getMessageBus().connect(this).subscribe(BulkFileListener.class, new BulkFileListener() {
       @Override
       public void after(List<? extends VFileEvent> events) {
         if (ContainerUtil.exists(events, HaxeToolConfigDetector::changesScope)) forget();

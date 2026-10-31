@@ -186,7 +186,7 @@ public class HaxelibCacheManager implements Disposable {
     if (!HaxelibSdkUtils.isValidHaxeSdk(sdk)) {
       return null;
     }
-    VirtualFile moduleDir = HaxeReadActions.compute(() -> ProjectUtil.guessModuleDir(module));
+    VirtualFile moduleDir = HaxeReadActions.compute(() -> module.getModuleDir());
     return new SdkContext(sdk, moduleDir);
   }
 

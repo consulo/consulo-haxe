@@ -121,7 +121,7 @@ public final class HaxeBuildClasspaths {
       if (name == null || !name.startsWith(HaxeLibrarySync.MANAGED_PREFIX)) {
         return true;
       }
-      for (VirtualFile root : library.getFiles(SourcesOrderRootType.getInstance())) {
+      for (VirtualFile root : library.getFiles(SourcesOrderRootType.ID)) {
         if (root.isDirectory()) {
           directories.add(root.getPath());
         }

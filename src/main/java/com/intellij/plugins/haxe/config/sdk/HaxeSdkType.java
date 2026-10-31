@@ -27,7 +27,6 @@ import consulo.content.bundle.SdkModel;
 import consulo.content.bundle.SdkModificator;
 import consulo.content.bundle.SdkType;
 import com.intellij.openapi.projectRoots.impl.ProjectJdkImpl;
-import com.intellij.openapi.roots.JavadocOrderRootType;
 import consulo.content.OrderRootType;
 import consulo.util.jdom.JDOMUtil;
 import consulo.application.util.SystemInfo;
@@ -44,6 +43,7 @@ import consulo.annotation.component.ExtensionImpl;
 import consulo.content.bundle.SdkTable;
 import consulo.content.base.SourcesOrderRootType;
 import consulo.content.base.BinariesOrderRootType;
+import consulo.content.base.DocumentationOrderRootType;
 
 @ExtensionImpl
 public class HaxeSdkType extends SdkType {
@@ -95,7 +95,7 @@ public class HaxeSdkType extends SdkType {
 
   @Override
   public boolean isRootTypeApplicable(OrderRootType type) {
-    return type == SourcesOrderRootType.getInstance() || type == BinariesOrderRootType.getInstance() || type == JavadocOrderRootType.getInstance();
+    return type == SourcesOrderRootType.ID || type == BinariesOrderRootType.ID || type == DocumentationOrderRootType.ID;
   }
 
   @Override

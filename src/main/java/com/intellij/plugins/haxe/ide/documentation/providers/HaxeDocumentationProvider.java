@@ -271,9 +271,9 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
       String signature = genericListPart.getText();
       builder.br()
         .appendRaw(renderer.languageHighlighting(signature))
-        .append(HtmlChunk.Element.tag("i"))
+        .append(HtmlChunk.tag("i"))
         .append(" (Type parameter)")
-        .append(HtmlChunk.Element.tag("/i"))
+        .append(HtmlChunk.tag("/i"))
         .br();
       HaxeGenericParam paramList = (HaxeGenericParam)genericListPart.getParent();
       PsiElement parent = paramList.getParent();
@@ -470,9 +470,9 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
     if (component instanceof HaxeParameter parameter) {
       builder.br()
         .appendRaw(renderer.languageHighlighting(parameter.getText()))
-        .append(HtmlChunk.Element.tag("i"))
+        .append(HtmlChunk.tag("i"))
         .append(" (Parameter)")
-        .append(HtmlChunk.Element.tag("/i"));
+        .append(HtmlChunk.tag("/i"));
 
       PsiElement parent = parameter.getParent().getParent();
       if (parent instanceof HaxeMethodDeclaration methodDeclaration) {
@@ -531,7 +531,7 @@ public class HaxeDocumentationProvider implements DocumentationProvider {
     if (result != null && !result.isUnknown()) {
       Color color = DefaultLanguageHighlighterColors.LINE_COMMENT.getDefaultAttributes().getForegroundColor();
       HtmlChunk.Element element = new HtmlBuilder().append("(Type: " + result.getType().withoutConstantValue() + ")")
-        .wrapWith(HtmlChunk.Element.tag("code").attr("color", "#" + colorToHex(color))).wrapWith(HtmlChunk.Element.tag("i"));
+        .wrapWith(HtmlChunk.tag("code").attr("color", "#" + colorToHex(color))).wrapWith(HtmlChunk.tag("i"));
 
       builder.append(" ").append(element).br();
     }

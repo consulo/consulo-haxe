@@ -65,7 +65,7 @@ public class PsiFileUtils {
     for (Module module : modules) {
       Sdk sdk = ModuleRootManager.getInstance(module).getSdk();
       if (null != sdk) {
-        roots.addAll(Arrays.asList(sdk.getRootProvider().getFiles(BinariesOrderRootType.getInstance())));
+        roots.addAll(Arrays.asList(sdk.getRootProvider().getFiles(BinariesOrderRootType.ID)));
       }
       // issue #387: add roots from external libraries. Skipping non-library
       // entries loses nothing: module-source entries answer empty for CLASSES
@@ -75,7 +75,7 @@ public class PsiFileUtils {
       // directly.
       for (OrderEntry entry : ModuleRootManager.getInstance(module).getOrderEntries()) {
         if (entry instanceof LibraryOrSdkOrderEntry libraryOrSdkEntry) {
-          Collections.addAll(roots, libraryOrSdkEntry.getRootFiles(BinariesOrderRootType.getInstance()));
+          Collections.addAll(roots, libraryOrSdkEntry.getRootFiles(BinariesOrderRootType.ID));
         }
       }
     }

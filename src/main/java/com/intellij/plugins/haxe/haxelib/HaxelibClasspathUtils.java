@@ -86,7 +86,7 @@ public class HaxelibClasspathUtils {
       // libs that aren't haxelibs.
       //
       if (!HaxelibNameUtil.isManagedLibrary(library.getName())) {
-        OrderRootType interestingRootTypes[] = {SourcesOrderRootType.getInstance(), BinariesOrderRootType.getInstance()};
+        OrderRootType interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
         for (OrderRootType rootType : interestingRootTypes) {
           for (String url : library.getUrls(rootType)) {
             if (!classpath.containsUrl(url)) {  // The if just keeps us from churning.
@@ -144,7 +144,7 @@ public class HaxelibClasspathUtils {
   private static HaxeClasspath loadClasspathFrom(LibraryTable libraryTable) {
     HaxeClasspath classpath = new HaxeClasspath();
     Library[] libraries = libraryTable.getLibraries();
-    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.getInstance(), BinariesOrderRootType.getInstance()};
+    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
     for (Library library : libraries) {
       for (OrderRootType rootType : interestingRootTypes) {
         for (String url : library.getUrls(rootType)) {
@@ -181,7 +181,7 @@ public class HaxelibClasspathUtils {
   public static HaxeClasspath getSdkClasspath(Sdk sdk) {
     HaxeClasspath classpath = new HaxeClasspath();
     RootProvider rootProvider = sdk.getRootProvider();
-    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.getInstance(), BinariesOrderRootType.getInstance()};
+    OrderRootType interestingRootTypes[] = {SourcesOrderRootType.ID, BinariesOrderRootType.ID};
     for (OrderRootType rootType : interestingRootTypes) {
       for (VirtualFile file : rootProvider.getFiles(rootType)) {
         if (!classpath.containsUrl(file.getUrl())) {
