@@ -31,7 +31,7 @@ import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifier;
 import consulo.language.psi.resolve.ResolveState;
 import consulo.language.impl.ast.CompositeElement;
 import consulo.language.psi.resolve.PsiScopeProcessor;

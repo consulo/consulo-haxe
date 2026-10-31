@@ -4,7 +4,7 @@ import consulo.application.ReadAction;
 import consulo.component.ProcessCanceledException;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiClassType;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.language.psi.search.DefinitionsScopedSearch;
 import lombok.CustomLog;

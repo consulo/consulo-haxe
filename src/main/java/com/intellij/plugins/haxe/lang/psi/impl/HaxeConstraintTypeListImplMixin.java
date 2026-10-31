@@ -7,8 +7,8 @@ import com.intellij.plugins.haxe.model.HaxeAnonymousTypeModel;
 import com.intellij.plugins.haxe.model.HaxeConstraintTypeListModel;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
-import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiIdentifier;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;

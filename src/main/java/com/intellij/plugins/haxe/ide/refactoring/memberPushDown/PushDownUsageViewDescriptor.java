@@ -15,7 +15,7 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.memberPushDown;
 
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiElement;
 import consulo.language.editor.refactoring.RefactoringBundle;
 import consulo.usage.UsageViewBundle;

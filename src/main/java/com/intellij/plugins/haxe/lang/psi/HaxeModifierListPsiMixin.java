@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiModifierList;
+import consulo.haxe.java.psi.PsiModifierList;
 
 /**
  * Created by ebishton on 10/1/14.

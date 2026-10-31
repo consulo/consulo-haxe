@@ -41,6 +41,10 @@ import lombok.CustomLog;
 
 import java.util.*;
 import java.util.HashMap;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
 
 /**
  * Created by ebishton on 11/5/14.

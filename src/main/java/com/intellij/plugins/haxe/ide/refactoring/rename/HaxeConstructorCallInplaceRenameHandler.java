@@ -5,7 +5,7 @@ import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.ide.refactoring.HaxeRefactoringSupportProvider;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodPsiMixin;
 import com.intellij.plugins.haxe.lang.psi.HaxeNewExpression;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;

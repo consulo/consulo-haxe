@@ -1,9 +1,9 @@
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.psi.PsiAnnotation;
+import consulo.haxe.java.psi.PsiAnnotation;
 import com.intellij.psi.PsiNameHelper;
-import com.intellij.psi.PsiType;
-import com.intellij.psi.PsiTypeVisitor;
+import consulo.haxe.java.psi.PsiType;
+import consulo.haxe.java.psi.PsiTypeVisitor;
 import consulo.language.psi.scope.GlobalSearchScope;
 import org.jspecify.annotations.Nullable;
 

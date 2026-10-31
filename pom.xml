@@ -79,6 +79,12 @@
                         <exclude>com/intellij/plugins/haxe/profiler/**</exclude>
                         <exclude>com/intellij/plugins/haxe/runner/debugger/**</exclude>
                         <exclude>com/intellij/plugins/haxe/v2/diagram/**</exclude>
+                        <!-- TODO built on IntelliJ Java refactoring/hierarchy framework, needs Haxe re-implementation -->
+                        <exclude>com/intellij/plugins/haxe/ide/refactoring/extractSuperclass/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/ide/refactoring/extractInterface/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/ide/refactoring/memberPullUp/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/ide/refactoring/memberPushDown/**</exclude>
+                        <exclude>com/intellij/plugins/haxe/ide/hierarchy/call/**</exclude>
                     </excludes>
                     <compilerArgs combine.children="append">
                         <!-- TODO remove after upstream port compiles -->

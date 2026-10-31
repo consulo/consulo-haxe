@@ -18,7 +18,7 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
-import com.intellij.psi.PsiParameter;
+import consulo.haxe.java.psi.PsiParameter;
 
 /**
  * Created by ebishton on 9/27/14.

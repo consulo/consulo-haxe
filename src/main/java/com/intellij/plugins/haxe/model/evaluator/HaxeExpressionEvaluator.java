@@ -52,6 +52,8 @@ import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionUsageUtil.
 import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionUsageUtil.searchReferencesForTypeParameters;
 import static com.intellij.plugins.haxe.model.type.HaxeMacroTypeUtil.getTypeDefinition;
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.getExpectedTypeForReturn;
+import consulo.haxe.java.psi.PsiCodeBlock;
+import consulo.haxe.java.psi.PsiStatement;
 
 @CustomLog
 public class HaxeExpressionEvaluator {

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.scope.LocalSearchScope;
 import consulo.language.psi.util.PsiTreeUtil;

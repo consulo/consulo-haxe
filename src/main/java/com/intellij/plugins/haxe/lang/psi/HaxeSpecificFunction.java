@@ -22,7 +22,7 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.util.HaxePresentableUtil;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiParameter;
+import consulo.haxe.java.psi.PsiParameter;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;

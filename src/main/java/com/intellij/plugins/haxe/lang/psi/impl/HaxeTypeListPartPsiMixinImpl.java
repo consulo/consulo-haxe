@@ -26,8 +26,8 @@ import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiInvalidElementAccessException;
 import com.intellij.psi.impl.PsiSuperMethodImplUtil;
-import com.intellij.psi.impl.source.tree.java.PsiTypeParameterImpl;
-import com.intellij.psi.javadoc.PsiDocComment;
+import consulo.haxe.java.psi.PsiTypeParameterImpl;
+import consulo.haxe.java.psi.PsiDocComment;
 import consulo.language.psi.stub.IStubElementType;
 import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;
@@ -38,6 +38,19 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import consulo.haxe.java.psi.HierarchicalMethodSignature;
+import consulo.haxe.java.psi.PsiAnnotation;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClassInitializer;
+import consulo.haxe.java.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiReferenceList;
+import consulo.haxe.java.psi.PsiSubstitutor;
+import consulo.haxe.java.psi.PsiTypeParameter;
+import consulo.haxe.java.psi.PsiTypeParameterList;
+import consulo.haxe.java.psi.PsiTypeParameterListOwner;
 
 /**
  * Created by ebishton on 10/22/14.

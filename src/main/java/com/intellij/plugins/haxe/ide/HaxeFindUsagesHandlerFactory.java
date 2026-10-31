@@ -26,7 +26,7 @@ import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFileSystemItem;
-import com.intellij.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiMethod;
 import consulo.language.psi.PsiReference;
 
 public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {

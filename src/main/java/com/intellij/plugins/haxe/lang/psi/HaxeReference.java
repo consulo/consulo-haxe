@@ -19,8 +19,8 @@
 package com.intellij.plugins.haxe.lang.psi;
 
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiJavaCodeReferenceElement;
-import com.intellij.psi.PsiType;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiType;
 import org.jspecify.annotations.Nullable;
 
 /**

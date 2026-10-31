@@ -17,8 +17,8 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiClassType;
-import com.intellij.psi.PsiReferenceList;
+import consulo.haxe.java.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiReferenceList;
 
 import java.util.List;
 

@@ -250,6 +250,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.v2.wizard;
   exports consulo.haxe;
   exports consulo.haxe.icon;
+  exports consulo.haxe.java.psi;
   exports consulo.haxe.localize;
   exports consulo.haxe.module.extension;
   exports consulo.haxe.module.extension.packageSupport;

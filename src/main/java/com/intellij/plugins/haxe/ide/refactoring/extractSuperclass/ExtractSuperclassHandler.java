@@ -54,6 +54,8 @@ import lombok.CustomLog;
 
 import javax.swing.*;
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMember;
 
 @CustomLog
 public class ExtractSuperclassHandler implements RefactoringActionHandler, ExtractSuperclassDialog.Callback, ElementsHandler {

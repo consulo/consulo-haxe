@@ -35,9 +35,9 @@ import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
 import com.intellij.psi.impl.PsiImplUtil;
 import com.intellij.psi.impl.PsiSuperMethodImplUtil;
-import com.intellij.psi.javadoc.PsiDocComment;
+import consulo.haxe.java.psi.PsiDocComment;
 import consulo.language.ast.IElementType;
-import com.intellij.psi.util.MethodSignature;
+import consulo.haxe.java.psi.MethodSignature;
 import com.intellij.psi.util.MethodSignatureBackedByPsiMethod;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.CustomLog;
@@ -45,6 +45,18 @@ import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.haxe.java.psi.HierarchicalMethodSignature;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiCodeBlock;
+import consulo.haxe.java.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiParameterList;
+import consulo.haxe.java.psi.PsiReferenceList;
+import consulo.haxe.java.psi.PsiSubstitutor;
+import consulo.haxe.java.psi.PsiType;
+import consulo.haxe.java.psi.PsiTypeElement;
+import consulo.haxe.java.psi.PsiTypeParameter;
+import consulo.haxe.java.psi.PsiTypeParameterList;
 
 
 /**

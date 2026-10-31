@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiIdentifier;
 
 /**
  * Created by ebishton on 9/27/14.

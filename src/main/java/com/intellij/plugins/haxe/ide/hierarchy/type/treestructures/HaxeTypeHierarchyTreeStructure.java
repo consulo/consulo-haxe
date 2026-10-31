@@ -20,7 +20,7 @@ package com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
 import consulo.project.Project;
 
 import com.intellij.plugins.haxe.ide.hierarchy.type.HaxeTypeHierarchyNodeDescriptor;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 
 /**
  * Created by srikanthg on 10/23/14.

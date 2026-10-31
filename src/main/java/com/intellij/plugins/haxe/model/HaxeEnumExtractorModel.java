@@ -7,7 +7,7 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeSwitchSubjectTypeCache;
 import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiParameter;
+import consulo.haxe.java.psi.PsiParameter;
 import consulo.application.util.CachedValuesManager;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;

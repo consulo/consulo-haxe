@@ -41,6 +41,7 @@ import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
 import java.util.*;
 import java.util.function.Consumer;
+import consulo.haxe.java.psi.PsiClass;
 
 /**
  *  Mostly a Copy of jetbrains com.intellij.codeInsight.editorActions.CopyPasteReferenceProcessor but with Haxe specific types

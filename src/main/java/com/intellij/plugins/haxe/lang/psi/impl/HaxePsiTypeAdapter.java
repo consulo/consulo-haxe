@@ -54,6 +54,10 @@ import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
+import consulo.haxe.java.psi.PsiAnnotation;
+import consulo.haxe.java.psi.PsiArrayType;
+import consulo.haxe.java.psi.PsiType;
+import consulo.haxe.java.psi.PsiTypeVisitor;
 
 /**
  * A class to encapsulate/override PsiType so that its interface can be used with Haxe.

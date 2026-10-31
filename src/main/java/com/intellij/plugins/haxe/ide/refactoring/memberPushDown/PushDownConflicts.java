@@ -31,6 +31,14 @@ import consulo.util.collection.MultiMap;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiExpression;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiType;
 
 public class PushDownConflicts {
   private final PsiClass myClass;

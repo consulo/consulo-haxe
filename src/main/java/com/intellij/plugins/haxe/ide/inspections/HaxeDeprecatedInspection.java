@@ -30,7 +30,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiIdentifier;
 import consulo.util.collection.ArrayUtil;
 import org.jspecify.annotations.Nullable;
 

@@ -30,7 +30,7 @@ import com.intellij.plugins.haxe.util.HaxeAbstractEnumUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.javadoc.PsiDocComment;
+import consulo.haxe.java.psi.PsiDocComment;
 import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
@@ -40,6 +40,11 @@ import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import static com.intellij.plugins.haxe.metadata.psi.HaxeMeta.OPTIONAL;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiExpression;
+import consulo.haxe.java.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiType;
+import consulo.haxe.java.psi.PsiTypeElement;
 
 /**
  * Created by srikanthg on 10/9/14.

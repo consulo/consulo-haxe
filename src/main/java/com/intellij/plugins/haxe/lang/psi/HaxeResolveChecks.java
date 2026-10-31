@@ -54,6 +54,7 @@ import static com.intellij.plugins.haxe.util.HaxeResolveUtil.*;
 import static com.intellij.plugins.haxe.util.HaxeStringUtil.elide;
 import static com.intellij.plugins.haxe.lang.psi.HaxeResolver.EMPTY_LIST;
 import static com.intellij.plugins.haxe.lang.psi.HaxeResolver.MAX_DEBUG_MESSAGE_LENGTH;
+import consulo.haxe.java.psi.PsiParameter;
 
 /**
  * The individual checks {@link HaxeResolver} runs, in its order, to resolve a

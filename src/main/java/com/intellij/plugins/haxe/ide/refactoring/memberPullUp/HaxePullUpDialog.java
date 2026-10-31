@@ -24,7 +24,7 @@ import com.intellij.plugins.haxe.HaxeRefactoringBundle;
 import consulo.language.psi.PsiElement;
 import consulo.ide.impl.psi.statistics.StatisticsInfo;
 import consulo.ide.impl.psi.statistics.StatisticsManager;
-import com.intellij.psi.util.MethodSignature;
+import consulo.haxe.java.psi.MethodSignature;
 import com.intellij.psi.util.MethodSignatureUtil;
 import com.intellij.psi.util.PsiUtil;
 import com.intellij.psi.util.TypeConversionUtil;
@@ -51,6 +51,13 @@ import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifierListOwner;
+import consulo.haxe.java.psi.PsiSubstitutor;
 
 /**
  * Created by Boch on 09.03.2015.

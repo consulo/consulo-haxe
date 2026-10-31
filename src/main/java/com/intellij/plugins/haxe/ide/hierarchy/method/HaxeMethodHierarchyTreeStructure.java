@@ -37,6 +37,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifierListOwner;
 
 /**
  * Created by ebishton on 11/1/14.

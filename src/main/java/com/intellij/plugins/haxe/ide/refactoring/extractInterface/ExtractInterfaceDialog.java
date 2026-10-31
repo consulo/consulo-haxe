@@ -45,6 +45,11 @@ import consulo.util.collection.ArrayUtil;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
 
 class ExtractInterfaceDialog extends JavaExtractSuperBaseDialog {
 

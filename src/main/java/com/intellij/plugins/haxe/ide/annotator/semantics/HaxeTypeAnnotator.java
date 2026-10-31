@@ -10,7 +10,7 @@ import com.intellij.plugins.haxe.model.HaxeGenericParamModel;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiIdentifier;
 
 import java.util.List;
 

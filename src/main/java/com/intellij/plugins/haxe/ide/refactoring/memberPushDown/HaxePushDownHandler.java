@@ -38,6 +38,8 @@ import com.intellij.refactoring.util.classMembers.MemberInfo;
 import com.intellij.refactoring.util.classMembers.MemberInfoStorage;
 
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMember;
 
 /**
  * Created by Boch on 14.03.2015.

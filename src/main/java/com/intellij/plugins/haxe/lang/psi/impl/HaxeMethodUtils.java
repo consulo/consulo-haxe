@@ -17,9 +17,9 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiMethod;
-import com.intellij.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
 import com.intellij.psi.search.searches.DeepestSuperMethodsSearch;
 import com.intellij.psi.search.searches.SuperMethodsSearch;
 import com.intellij.psi.util.MethodSignatureBackedByPsiMethod;

@@ -27,6 +27,8 @@ import java.util.List;
 
 import static com.intellij.plugins.haxe.ide.inspections.unused.HaxeUnusedDeclarationsFixes.createAddKeepMetaFix;
 import static com.intellij.plugins.haxe.ide.inspections.unused.HaxeUnusedDeclarationsFixes.createRemoveMethodFix;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiField;
 
 public class HaxeUnusedMethodInspection extends LocalInspectionTool {
 

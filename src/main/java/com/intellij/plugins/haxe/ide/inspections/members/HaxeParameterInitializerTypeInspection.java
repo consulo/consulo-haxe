@@ -9,7 +9,7 @@ import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeSemanticsUtil;
 import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.*;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
 import java.util.Collection;

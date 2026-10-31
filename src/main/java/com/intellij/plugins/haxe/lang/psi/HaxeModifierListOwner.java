@@ -17,8 +17,8 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiModifier;
-import com.intellij.psi.PsiModifierListOwner;
+import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifierListOwner;
 import org.jspecify.annotations.Nullable;
 
 /**

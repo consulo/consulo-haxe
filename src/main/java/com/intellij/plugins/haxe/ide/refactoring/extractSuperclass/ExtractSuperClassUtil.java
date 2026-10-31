@@ -57,6 +57,23 @@ import java.util.Map;
 import java.util.Set;
 
 import static com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil.*;
+import consulo.haxe.java.psi.MethodSignature;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiCodeBlock;
+import consulo.haxe.java.psi.PsiExpression;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifierList;
+import consulo.haxe.java.psi.PsiParameter;
+import consulo.haxe.java.psi.PsiParameterList;
+import consulo.haxe.java.psi.PsiReferenceList;
+import consulo.haxe.java.psi.PsiStatement;
+import consulo.haxe.java.psi.PsiSubstitutor;
+import consulo.haxe.java.psi.PsiType;
+import consulo.haxe.java.psi.PsiTypeParameter;
+import consulo.haxe.java.psi.PsiTypeParameterList;
 
 /**
  * @author dsl

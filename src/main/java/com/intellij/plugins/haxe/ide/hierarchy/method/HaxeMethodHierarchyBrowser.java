@@ -23,7 +23,7 @@ import com.intellij.ide.hierarchy.method.MethodHierarchyBrowser;
 import consulo.project.Project;
 
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiMethod;
 import lombok.CustomLog;
 
 /**

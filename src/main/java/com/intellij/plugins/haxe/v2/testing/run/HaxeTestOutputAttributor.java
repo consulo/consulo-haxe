@@ -14,7 +14,7 @@ import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.testing.HaxeTestNameLocation;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.language.psi.PsiManager;
-import com.intellij.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiMethod;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;

@@ -23,11 +23,15 @@ import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.impl.internal.psi.PsiManagerEx;
-import com.intellij.psi.impl.source.PsiReferenceListImpl;
+import consulo.haxe.java.psi.PsiReferenceListImpl;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiReferenceList;
 
 /**
  * @author: Srikanth.Ganapavarapu

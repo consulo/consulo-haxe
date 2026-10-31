@@ -54,6 +54,8 @@ import java.util.function.Consumer;
 import static com.intellij.plugins.haxe.ide.documentation.HaxeDocumentationSignatureUtil.*;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOC_COMMENT;
 import static consulo.ui.ex.awt.UIUtil.colorToHex;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMember;
 
 /**
  * @author: Fedor.Korotkov

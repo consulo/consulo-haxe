@@ -66,6 +66,8 @@ import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator.
 import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator.findIteratorType;
 import static com.intellij.plugins.haxe.util.HaxeDebugLogUtil.traceAs;
 import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMember;
 
 /**
  * @author: Fedor.Korotkov

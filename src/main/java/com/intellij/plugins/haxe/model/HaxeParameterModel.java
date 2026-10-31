@@ -32,7 +32,7 @@ import com.intellij.plugins.haxe.model.type.*;
 import com.intellij.plugins.haxe.model.type.HaxeArgument;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMember;
 import consulo.language.psi.util.PsiTreeUtil;
 import lombok.EqualsAndHashCode;
 import org.jspecify.annotations.Nullable;

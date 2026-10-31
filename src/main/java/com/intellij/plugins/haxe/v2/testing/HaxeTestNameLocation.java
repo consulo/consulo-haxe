@@ -10,7 +10,7 @@ import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildClasspaths;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
-import com.intellij.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiMethod;
 import consulo.language.psi.scope.GlobalSearchScope;
 import org.jspecify.annotations.Nullable;
 

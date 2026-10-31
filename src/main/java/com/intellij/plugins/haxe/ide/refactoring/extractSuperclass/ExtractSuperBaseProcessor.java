@@ -42,6 +42,10 @@ import lombok.CustomLog;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
 
 /**
  * @author dsl

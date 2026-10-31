@@ -20,7 +20,7 @@ import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxeTypeDefImpl;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiMethod;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 

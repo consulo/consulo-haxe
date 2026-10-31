@@ -22,13 +22,13 @@ import consulo.language.Language;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import consulo.language.psi.PsiComment;
-import com.intellij.psi.PsiDocCommentOwner;
+import consulo.haxe.java.psi.PsiDocCommentOwner;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.impl.source.javadoc.PsiDocCommentImpl;
+import consulo.haxe.java.psi.PsiDocCommentImpl;
 import consulo.language.impl.ast.SharedImplUtil;
-import com.intellij.psi.javadoc.PsiDocComment;
-import com.intellij.psi.javadoc.PsiDocTag;
+import consulo.haxe.java.psi.PsiDocComment;
+import consulo.haxe.java.psi.PsiDocTag;
 
 
 /**

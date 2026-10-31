@@ -61,6 +61,21 @@ import java.util.*;
 
 import static com.intellij.plugins.haxe.ide.refactoring.MoveUpDownUtil.collectRelatedDocsAndMetadata;
 import static com.intellij.plugins.haxe.ide.refactoring.MoveUpDownUtil.addMetadataAndDocs;
+import consulo.haxe.java.psi.PsiAnnotation;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiCodeBlock;
+import consulo.haxe.java.psi.PsiExpression;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifierListOwner;
+import consulo.haxe.java.psi.PsiParameter;
+import consulo.haxe.java.psi.PsiParameterList;
+import consulo.haxe.java.psi.PsiReferenceList;
+import consulo.haxe.java.psi.PsiStatement;
+import consulo.haxe.java.psi.PsiSubstitutor;
 
 /**
  * Created by Max Medvedev on 10/3/13

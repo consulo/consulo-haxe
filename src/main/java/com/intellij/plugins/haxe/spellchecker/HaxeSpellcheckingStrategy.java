@@ -8,7 +8,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiNamedElement;
-import com.intellij.psi.javadoc.PsiDocComment;
+import consulo.haxe.java.psi.PsiDocComment;
 import com.intellij.spellchecker.DocCommentTokenizer;
 import com.intellij.spellchecker.NamedElementTokenizer;
 import com.intellij.spellchecker.inspections.SpellCheckingInspection;
@@ -18,6 +18,7 @@ import consulo.language.spellcheker.tokenizer.Tokenizer;
 import java.util.Set;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOUBLE_QUOTE;
+import consulo.haxe.java.psi.PsiMethod;
 
 
 public class HaxeSpellcheckingStrategy extends SpellcheckingStrategy implements DumbAware {

@@ -25,7 +25,7 @@ import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeSubtypesHierarchyTreeStructure;
 import com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeSupertypesHierarchyTreeStructure;
 import com.intellij.plugins.haxe.ide.hierarchy.type.treestructures.HaxeTypeHierarchyTreeStructure;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 

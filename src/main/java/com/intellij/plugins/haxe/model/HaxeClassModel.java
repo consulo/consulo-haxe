@@ -44,6 +44,9 @@ import java.util.*;
 
 import static com.intellij.plugins.haxe.HaxeComponentType.*;
 import static com.intellij.plugins.haxe.model.type.HaxeTypeResolver.getTypeFromFunctionType;
+import consulo.haxe.java.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiModifierList;
 
 public class HaxeClassModel implements HaxeCommonMembersModel {
   public final HaxeClass haxeClass;

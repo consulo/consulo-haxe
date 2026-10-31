@@ -22,6 +22,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMember;
 
 public class HaxeDocumentationCodeVisitor extends AbstractVisitor {
 

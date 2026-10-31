@@ -35,6 +35,10 @@ import consulo.application.util.query.Query;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiCodeBlock;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
 
 /**
  * Created by ebishton on 1/12/15.

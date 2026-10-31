@@ -30,7 +30,7 @@ import com.intellij.plugins.haxe.ide.hierarchy.method.HaxeMethodHierarchyNodeDes
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeExternClassDeclaration;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiFile;
 import consulo.desktop.awt.uiOld.LayeredIcon;
 import org.jspecify.annotations.Nullable;

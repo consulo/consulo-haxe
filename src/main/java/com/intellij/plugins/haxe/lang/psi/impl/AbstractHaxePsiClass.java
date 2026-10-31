@@ -43,10 +43,10 @@ import com.intellij.psi.impl.InheritanceImplUtil;
 import com.intellij.psi.impl.PsiClassImplUtil;
 import com.intellij.psi.impl.PsiImplUtil;
 import com.intellij.psi.impl.PsiSuperMethodImplUtil;
-import com.intellij.psi.impl.source.PsiImmediateClassType;
+import consulo.haxe.java.psi.PsiImmediateClassType;
 import com.intellij.psi.impl.source.tree.ChildRole;
-import com.intellij.psi.impl.source.tree.java.PsiTypeParameterListImpl;
-import com.intellij.psi.javadoc.PsiDocComment;
+import consulo.haxe.java.psi.PsiTypeParameterListImpl;
+import consulo.haxe.java.psi.PsiDocComment;
 import com.intellij.psi.stubs.StubBuildCachedValuesManager;
 import consulo.language.ast.IElementType;
 import consulo.application.util.CachedValueProvider;
@@ -61,6 +61,17 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
+import consulo.haxe.java.psi.EmptySubstitutor;
+import consulo.haxe.java.psi.HierarchicalMethodSignature;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClassInitializer;
+import consulo.haxe.java.psi.PsiClassType;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiSubstitutor;
+import consulo.haxe.java.psi.PsiTypeParameter;
+import consulo.haxe.java.psi.PsiTypeParameterList;
 
 /**
  * @author: Fedor.Korotkov

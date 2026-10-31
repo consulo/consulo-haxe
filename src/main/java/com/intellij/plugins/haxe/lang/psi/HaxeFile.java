@@ -48,6 +48,8 @@ import java.util.List;
 
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.MODULE;
 import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.PACKAGE_STATEMENT;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiModifier;
 
 public class HaxeFile extends PsiFileBase
   implements HaxeModifierListOwner, PsiClassOwner {

@@ -42,6 +42,7 @@ import consulo.language.psi.stub.StubElement;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
 
 /**
  * @author: Fedor.Korotkov

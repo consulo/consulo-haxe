@@ -43,7 +43,7 @@ import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiReference;
 import consulo.language.psi.ResolveResult;
 import consulo.language.impl.psi.LeafPsiElement;
-import com.intellij.psi.infos.CandidateInfo;
+import consulo.haxe.java.psi.CandidateInfo;
 import consulo.language.psi.resolve.PsiScopeProcessor;
 import consulo.language.ast.IElementType;
 import consulo.language.psi.util.PsiTreeUtil;
@@ -59,6 +59,10 @@ import static com.intellij.plugins.haxe.model.evaluator.HaxeExpressionEvaluator.
 import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.ARRAY;
 import static com.intellij.plugins.haxe.model.type.SpecificTypeReference.CLASS;
 import static com.intellij.plugins.haxe.util.HaxeDebugLogUtil.traceAs;
+import consulo.haxe.java.psi.EmptySubstitutor;
+import consulo.haxe.java.psi.JavaResolveResult;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiType;
 
 @CustomLog
 abstract public class HaxeReferenceImpl extends HaxeStubBasedPsiElementBase<HaxeReferenceExpressionStub> implements HaxeExpression, HaxeReference {

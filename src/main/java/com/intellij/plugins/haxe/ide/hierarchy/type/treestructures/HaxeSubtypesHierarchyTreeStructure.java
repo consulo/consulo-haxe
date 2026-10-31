@@ -25,7 +25,7 @@ import consulo.application.progress.ProgressIndicatorProvider;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.hierarchy.type.HaxeTypeHierarchyNodeDescriptor;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.util.collection.ArrayUtil;
 
 import java.util.*;

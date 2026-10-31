@@ -43,6 +43,10 @@ import consulo.util.collection.MultiMap;
 
 import java.util.ArrayList;
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
 
 /**
  * Created by as3boyan on 10.09.14.

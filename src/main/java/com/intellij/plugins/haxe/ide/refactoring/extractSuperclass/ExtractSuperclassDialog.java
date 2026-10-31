@@ -17,9 +17,9 @@ package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
-import com.intellij.psi.PsiClass;
-import com.intellij.psi.PsiMember;
-import com.intellij.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
 import com.intellij.refactoring.HelpID;
 import com.intellij.refactoring.JavaRefactoringSettings;
 import consulo.language.editor.refactoring.RefactoringBundle;

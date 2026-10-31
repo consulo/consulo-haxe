@@ -22,7 +22,7 @@ import com.intellij.plugins.haxe.lang.psi.HaxeTypeListPart;
 import com.intellij.plugins.haxe.lang.psi.HaxeTypeParamPsiMixin;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import com.intellij.psi.PsiTypeParameter;
+import consulo.haxe.java.psi.PsiTypeParameter;
 import consulo.language.psi.stub.IStubElementType;
 import consulo.language.ast.IElementType;
 

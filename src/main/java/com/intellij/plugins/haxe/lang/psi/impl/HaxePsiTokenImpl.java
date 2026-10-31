@@ -19,7 +19,7 @@ import consulo.application.Application;
 import consulo.application.ApplicationManager;
 import com.intellij.openapi.application.impl.ApplicationImpl;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiToken;
-import com.intellij.psi.impl.source.tree.java.PsiJavaTokenImpl;
+import consulo.haxe.java.psi.PsiJavaTokenImpl;
 import consulo.language.ast.IElementType;
 
 /**

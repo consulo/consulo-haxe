@@ -21,8 +21,8 @@ import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxePackageStatementPsiMixin;
 import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxePackageStub;
-import com.intellij.psi.PsiJavaCodeReferenceElement;
-import com.intellij.psi.PsiModifierList;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiModifierList;
 import consulo.language.psi.stub.IStubElementType;
 import consulo.language.ast.IElementType;
 

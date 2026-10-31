@@ -49,6 +49,17 @@ import consulo.util.collection.MultiMap;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.haxe.java.psi.MethodSignature;
+import consulo.haxe.java.psi.PsiAnnotation;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifierList;
+import consulo.haxe.java.psi.PsiModifierListOwner;
+import consulo.haxe.java.psi.PsiSubstitutor;
 
 public class PullUpConflictsUtil {
   private PullUpConflictsUtil() {}

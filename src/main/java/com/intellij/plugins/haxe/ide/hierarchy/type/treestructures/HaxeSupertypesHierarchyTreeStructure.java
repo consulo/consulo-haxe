@@ -23,7 +23,7 @@ import consulo.ui.ex.tree.NodeDescriptor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.hierarchy.type.HaxeTypeHierarchyNodeDescriptor;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiElement;
 import consulo.content.scope.SearchScope;
 import consulo.util.collection.ArrayUtil;

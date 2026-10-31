@@ -34,6 +34,12 @@ import org.jspecify.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
+import consulo.haxe.java.psi.PsiCodeBlock;
+import consulo.haxe.java.psi.PsiExpression;
+import consulo.haxe.java.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiParameterList;
+import consulo.haxe.java.psi.PsiType;
+import consulo.haxe.java.psi.PsiTypeElement;
 
 /**
  * @author: Srikanth.Ganapavarapu

@@ -12,7 +12,7 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.impl.light.LightModifierList;
+import consulo.haxe.java.psi.LightModifierList;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.Nullable;
 

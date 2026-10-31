@@ -13,7 +13,7 @@ import consulo.language.editor.annotation.HighlightSeverity;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
-import com.intellij.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiIdentifier;
 import org.jspecify.annotations.Nullable;
 import com.intellij.plugins.haxe.ide.inspections.HaxeInspection;
 

@@ -18,7 +18,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiModifier;
 import org.intellij.lang.annotations.MagicConstant;
 
 /**

@@ -22,6 +22,7 @@ import consulo.language.impl.psi.stub.StubBasedPsiElementBase;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.haxe.java.psi.PsiModifier;
 
 /**
  * Stub-aware base class mirroring functionality from HaxePsiCompositeElementImpl.

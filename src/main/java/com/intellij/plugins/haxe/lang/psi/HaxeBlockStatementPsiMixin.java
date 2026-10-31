@@ -17,7 +17,7 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import com.intellij.psi.PsiCodeBlock;
+import consulo.haxe.java.psi.PsiCodeBlock;
 
 /**
  * Created by ebishton on 10/16/14.

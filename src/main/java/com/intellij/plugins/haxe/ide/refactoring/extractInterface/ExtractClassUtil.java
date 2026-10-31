@@ -18,7 +18,7 @@ package com.intellij.plugins.haxe.ide.refactoring.extractInterface;
 import consulo.application.impl.internal.ApplicationNamesInfo;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
-import com.intellij.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClass;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.SmartPsiElementPointer;
 import com.intellij.refactoring.JavaRefactoringSettings;

@@ -61,6 +61,15 @@ import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiField;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiModifier;
+import consulo.haxe.java.psi.PsiReferenceList;
+import consulo.haxe.java.psi.PsiSubstitutor;
+import consulo.haxe.java.psi.PsiType;
+import consulo.haxe.java.psi.PsiTypeParameter;
 
 @CustomLog
 public class PullUpProcessor extends BaseRefactoringProcessor implements PullUpData {

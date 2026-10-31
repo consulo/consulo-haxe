@@ -4,8 +4,8 @@ import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiMember;
-import com.intellij.psi.impl.source.JavaDummyHolder;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.haxe.java.psi.JavaDummyHolder;
 import consulo.language.impl.psi.LazyParseablePsiElement;
 
 import java.util.ArrayList;

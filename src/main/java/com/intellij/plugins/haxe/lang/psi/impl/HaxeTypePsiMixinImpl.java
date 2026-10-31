@@ -23,7 +23,7 @@ import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeType;
 import com.intellij.plugins.haxe.lang.psi.HaxeTypePsiMixin;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeEmptyContainerStub;
-import com.intellij.psi.PsiType;
+import consulo.haxe.java.psi.PsiType;
 import consulo.language.psi.stub.IStubElementType;
 import consulo.language.ast.IElementType;
 import lombok.CustomLog;

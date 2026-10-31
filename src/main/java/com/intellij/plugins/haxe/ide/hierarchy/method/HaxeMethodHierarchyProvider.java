@@ -26,7 +26,7 @@ import consulo.dataContext.DataContext;
 import com.intellij.plugins.haxe.ide.hierarchy.HaxeHierarchyUtils;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import consulo.language.psi.PsiElement;
-import com.intellij.psi.PsiMethod;
+import consulo.haxe.java.psi.PsiMethod;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 

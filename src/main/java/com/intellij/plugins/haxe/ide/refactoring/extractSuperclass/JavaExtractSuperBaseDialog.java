@@ -45,6 +45,7 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import consulo.haxe.java.psi.PsiClass;
 
 /**
  * @author dsl

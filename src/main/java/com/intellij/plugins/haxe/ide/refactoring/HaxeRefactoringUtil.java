@@ -29,7 +29,7 @@ import com.intellij.plugins.haxe.lang.psi.fakes.HaxeSyntheticDeclarations;
 import com.intellij.plugins.haxe.lang.psi.impl.ComponentNameScopeProcessor;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import com.intellij.psi.PsiMember;
+import consulo.haxe.java.psi.PsiMember;
 import consulo.language.psi.resolve.ResolveState;
 import consulo.language.codeStyle.CodeStyleManager;
 import consulo.language.ast.IElementType;
