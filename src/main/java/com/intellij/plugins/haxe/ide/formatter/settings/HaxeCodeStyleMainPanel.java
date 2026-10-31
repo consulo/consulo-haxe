@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,16 +17,25 @@
  */
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
+import com.intellij.application.options.TabbedLanguageCodeStylePanel;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import consulo.language.codeStyle.CodeStyleSettings;
-import consulo.language.codeStyle.ui.setting.TabbedLanguageCodeStylePanel;
+import com.intellij.plugins.haxe.ide.formatter.hxformat.HxformatCodeStylePanel;
+import com.intellij.psi.codeStyle.CodeStyleSettings;
 
 /**
  * @author: Fedor.Korotkov
  */
-public class HaxeCodeStyleMainPanel extends TabbedLanguageCodeStylePanel
-{
+public class HaxeCodeStyleMainPanel extends TabbedLanguageCodeStylePanel {
   protected HaxeCodeStyleMainPanel(CodeStyleSettings currentSettings, CodeStyleSettings settings) {
     super(HaxeLanguage.INSTANCE, currentSettings, settings);
+  }
+
+  @Override
+  protected void initTabs(CodeStyleSettings settings) {
+    super.initTabs(settings);
+    addTab(new HaxeWrapRulesCodeStylePanel(settings));
+    addTab(new HaxeImportsCodeStylePanel(settings));
+    addTab(new HaxeConditionalCompilationPanel(settings));
+    addTab(new HxformatCodeStylePanel(settings));
   }
 }

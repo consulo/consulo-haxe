@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,31 +17,30 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.codeEditor.Editor;
-import consulo.fileEditor.structureView.StructureViewBuilder;
-import consulo.fileEditor.structureView.StructureViewModel;
-import consulo.fileEditor.structureView.TreeBasedStructureViewBuilder;
-import consulo.language.Language;
-import consulo.language.editor.structureView.PsiStructureViewFactory;
-import consulo.language.psi.PsiFile;
-
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
+import com.intellij.ide.structureView.StructureViewBuilder;
+import com.intellij.ide.structureView.StructureViewModel;
+import com.intellij.ide.structureView.TreeBasedStructureViewBuilder;
+import com.intellij.lang.PsiStructureViewFactory;
+import com.intellij.openapi.editor.Editor;
+import com.intellij.plugins.haxe.lang.psi.HaxeFile;
+import com.intellij.psi.PsiFile;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
-@ExtensionImpl
 public class HaxeStructureViewFactory implements PsiStructureViewFactory {
   @Override
   public StructureViewBuilder getStructureViewBuilder(final PsiFile psiFile) {
+    if (!(psiFile instanceof HaxeFile)) {
+      return null;
+    }
     return new TreeBasedStructureViewBuilder() {
+      @NotNull
       @Override
-      @Nonnull
       public StructureViewModel createStructureViewModel(@Nullable Editor editor) {
-        return new HaxeStructureViewModel(psiFile);
+        return new HaxeStructureViewModel(psiFile, editor);
       }
 
       @Override
@@ -47,11 +48,5 @@ public class HaxeStructureViewFactory implements PsiStructureViewFactory {
         return false;
       }
     };
-  }
-
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
   }
 }

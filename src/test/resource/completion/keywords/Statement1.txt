@@ -1,4 +1,0 @@
-BASIC 1 INCLUDES
-var
-function
-while

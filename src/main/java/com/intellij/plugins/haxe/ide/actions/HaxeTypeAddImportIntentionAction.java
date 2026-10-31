@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,131 +17,143 @@
  */
 package com.intellij.plugins.haxe.ide.actions;
 
+import com.intellij.codeInsight.hint.HintManager;
+import com.intellij.codeInsight.hint.QuestionAction;
+import com.intellij.codeInsight.intention.preview.IntentionPreviewInfo;
+import com.intellij.codeInsight.navigation.PsiTargetNavigator;
+import com.intellij.codeInspection.HintAction;
+import com.intellij.codeInspection.LocalQuickFix;
+import com.intellij.codeInspection.ProblemDescriptor;
+import com.intellij.lang.injection.InjectedLanguageManager;
+import com.intellij.openapi.application.ApplicationManager;
+import com.intellij.openapi.command.CommandProcessor;
+import com.intellij.openapi.command.WriteCommandAction;
+import com.intellij.openapi.editor.Editor;
+import com.intellij.openapi.project.Project;
+import com.intellij.openapi.util.TextRange;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponent;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
-import consulo.application.Result;
-import consulo.codeEditor.Editor;
-import consulo.codeEditor.EditorPopupHelper;
-import consulo.document.util.TextRange;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.language.editor.WriteCommandAction;
-import consulo.language.editor.hint.HintManager;
-import consulo.language.editor.hint.QuestionAction;
-import consulo.language.editor.inspection.LocalQuickFix;
-import consulo.language.editor.inspection.ProblemDescriptor;
-import consulo.language.editor.intention.HintAction;
-import consulo.language.editor.ui.DefaultPsiElementCellRenderer;
-import consulo.language.editor.ui.PopupNavigationUtil;
-import consulo.language.inject.InjectedLanguageManager;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.resolve.PsiElementProcessor;
-import consulo.language.util.IncorrectOperationException;
-import consulo.localize.LocalizeValue;
-import consulo.project.Project;
-import consulo.ui.ex.popup.JBPopup;
-import consulo.undoRedo.CommandProcessor;
-import jakarta.annotation.Nonnull;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiFile;
+import com.intellij.psi.search.PsiElementProcessor;
+import com.intellij.psi.util.PsiUtilCore;
+import com.intellij.util.IncorrectOperationException;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 public class HaxeTypeAddImportIntentionAction implements HintAction, QuestionAction, LocalQuickFix {
-    private final List<HaxeComponent> candidates;
-    private final PsiElement myType;
-    private Editor myEditor;
+  private final List<HaxeComponent> candidates;
+  private final PsiElement myType;
+  private Editor myEditor;
 
-    public HaxeTypeAddImportIntentionAction(@Nonnull PsiElement type, @Nonnull List<HaxeComponent> components) {
-        myType = type;
-        candidates = components;
+  public HaxeTypeAddImportIntentionAction(@NotNull PsiElement type, @NotNull List<HaxeComponent> components) {
+    myType = type;
+    candidates = components;
+  }
+
+  @Override
+  public boolean showHint(@NotNull Editor editor) {
+    myEditor = editor;
+    TextRange range = InjectedLanguageManager.getInstance(myType.getProject()).injectedToHost(myType, myType.getTextRange());
+    HintManager.getInstance().showQuestionHint(editor, getText(), range.getStartOffset(), range.getEndOffset(), this);
+    return true;
+  }
+
+  @NotNull
+  @Override
+  public String getText() {
+    if (candidates.size() > 1) {
+      final HaxeClass haxeClass = (HaxeClass)candidates.iterator().next();
+      return HaxeBundle.message("add.import.multiple.candidates", haxeClass.getQualifiedName());
     }
+    else if (candidates.size() == 1) {
+      final HaxeClass haxeClass = (HaxeClass)candidates.iterator().next();
+      return haxeClass.getQualifiedName() + " ?";
+    }
+    return "";
+  }
 
-    @Override
-    public boolean showHint(@Nonnull Editor editor) {
-        myEditor = editor;
-        TextRange range = InjectedLanguageManager.getInstance(myType.getProject()).injectedToHost(myType, myType.getTextRange());
-        HintManager.getInstance().showQuestionHint(editor, getText(), range.getStartOffset(), range.getEndOffset(), this);
+  @NotNull
+  @Override
+  public String getName() {
+    return getText();
+  }
+
+  @NotNull
+  @Override
+  public String getFamilyName() {
+    return getText();
+  }
+
+  @Override
+  public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
+    invoke(project, myEditor, descriptor.getPsiElement().getContainingFile());
+  }
+
+  @Override
+  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile file) {
+    return myType.isValid();
+  }
+
+  @Override
+  public void invoke(@NotNull final Project project, final Editor editor, PsiFile file) throws IncorrectOperationException {
+    if (candidates.size() > 1) {
+      PsiElement[] psiElements = candidates.toArray(new PsiElement[0]);
+      PsiElementProcessor<PsiElement> processor = element -> {
+        CommandProcessor.getInstance().executeCommand(project, () -> doImport(element), getClass().getName(), this);
         return true;
+      };
+      ApplicationManager.getApplication().invokeLater(() -> {
+      new PsiTargetNavigator<>(psiElements)
+        .createPopup(project, HaxeBundle.message("choose.class.to.import.title"), processor)
+        .showInBestPositionFor(editor);
+      });
     }
-
-    @Nonnull
-    @Override
-    public LocalizeValue getText() {
-        if (candidates.size() > 1) {
-            final HaxeClass haxeClass = (HaxeClass) candidates.iterator().next();
-            return HaxeLocalize.addImportMultipleCandidates(haxeClass.getQualifiedName());
-        }
-        else if (candidates.size() == 1) {
-            final HaxeClass haxeClass = (HaxeClass) candidates.iterator().next();
-            return LocalizeValue.localizeTODO(haxeClass.getQualifiedName() + " ?");
-        }
-        return LocalizeValue.empty();
+    else if (!candidates.isEmpty())  {
+      doImport(candidates.iterator().next());
     }
+  }
 
-    @Nonnull
-    @Override
-    public LocalizeValue getName() {
-        return getText();
+  private void doImport(final PsiElement component) {
+    PsiFile file = myType.getContainingFile();
+
+    WriteCommandAction.writeCommandAction(myType.getProject(), file)
+      .run(() -> {
+        // addImport records the import on the fragment (not its text) in the
+        // evaluate window; inserts a statement in an ordinary file
+        HaxeAddImportHelper.addImport(((HaxeClass)component).getQualifiedName(), file);
+        PsiUtilCore.ensureValid(file);
+      });
+  }
+
+  @Override
+  public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile original) {
+    PsiFile file = (PsiFile)original.copy();
+
+    HaxeComponent next = candidates.iterator().next();
+    if (next instanceof HaxeClass haxeClass) {
+      HaxeAddImportHelper.addImport((haxeClass).getQualifiedName(), file);
+      return new IntentionPreviewInfo.CustomDiff(HaxeFileType.INSTANCE, null, original.getText(), file.getText(), true);
     }
+    return HintAction.super.generatePreview(project, editor, file);
+  }
 
-    @Override
-    public void applyFix(@Nonnull Project project, @Nonnull ProblemDescriptor descriptor) {
-        invoke(project, myEditor, descriptor.getPsiElement().getContainingFile());
-    }
+  @Override
+  public boolean startInWriteAction() {
+    return true;
+  }
 
-    @Override
-    public boolean isAvailable(@Nonnull Project project, Editor editor, PsiFile file) {
-        return myType.isValid();
-    }
-
-    @Override
-    public void invoke(@Nonnull final Project project, final Editor editor, PsiFile file) throws IncorrectOperationException {
-        if (candidates.size() > 1) {
-            JBPopup popup = PopupNavigationUtil.getPsiElementPopup(
-                candidates.toArray(new PsiElement[candidates.size()]),
-                new DefaultPsiElementCellRenderer(),
-                HaxeLocalize.chooseClassToImportTitle().get(),
-                new PsiElementProcessor<PsiElement>() {
-                    public boolean execute(@Nonnull final PsiElement element) {
-                        CommandProcessor.getInstance().executeCommand(
-                            project,
-                            () -> doImport(editor, element),
-                            getClass().getName(),
-                            this
-                        );
-                        return false;
-                    }
-                }
-            );
-
-            EditorPopupHelper.getInstance().showPopupInBestPositionFor(editor, popup);
-        }
-        else {
-            doImport(editor, candidates.iterator().next());
-        }
-    }
-
-    private void doImport(final Editor editor, final PsiElement component) {
-        new WriteCommandAction(myType.getProject(), myType.getContainingFile()) {
-            @Override
-            protected void run(Result result) throws Throwable {
-                HaxeAddImportHelper.addImport(((HaxeClass) component).getQualifiedName(), myType.getContainingFile());
-            }
-        }.execute();
-    }
-
-    @Override
-    public boolean startInWriteAction() {
-        return true;
-    }
-
-    @Override
-    public boolean execute() {
-        final PsiFile containingFile = myType.getContainingFile();
-        invoke(containingFile.getProject(), myEditor, containingFile);
-        return true;
-    }
+  @Override
+  public boolean execute() {
+    final PsiFile containingFile = myType.getContainingFile();
+    invoke(containingFile.getProject(), myEditor, containingFile);
+    return true;
+  }
 }

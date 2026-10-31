@@ -1,5 +1,9 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017-2017 Ilya Malanin
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,20 +19,24 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
+import com.intellij.codeInsight.FileModificationService;
+import com.intellij.lang.ASTNode;
+import com.intellij.openapi.editor.Editor;
+import com.intellij.openapi.project.Project;
 import com.intellij.plugins.haxe.ide.HaxeNamedElementNode;
+import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import consulo.codeEditor.Editor;
-import consulo.language.editor.FileModificationService;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.PsiParserFacade;
-import consulo.language.util.IncorrectOperationException;
-import consulo.project.Project;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiFile;
+import com.intellij.psi.PsiParserFacade;
+import com.intellij.util.IncorrectOperationException;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
 import java.util.*;
+
+import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.PRCURLY;
 
 /**
  * @author: Fedor.Korotkov
@@ -41,32 +49,53 @@ abstract public class BaseCreateMethodsFix<T extends HaxeNamedComponent> {
 
   public BaseCreateMethodsFix(final HaxeClass haxeClass) {
     myHaxeClass = haxeClass;
-    specializations = HaxeClassResolveResult.create(haxeClass).getSpecialization();
+    specializations = HaxeResolveResult.create(haxeClass).getSpecialization();
   }
 
   protected void evalAnchor(@Nullable Editor editor, PsiFile file) {
     if (editor == null) return;
     final int caretOffset = editor.getCaretModel().getOffset();
+    PsiElement bodyPsi = null;
     if (myHaxeClass instanceof HaxeClassDeclaration) {
-      final HaxeClassBody body = ((HaxeClassDeclaration)myHaxeClass).getClassBody();
-      assert body != null;
-      for (PsiElement child : body.getChildren()) {
-        if (child.getTextOffset() > caretOffset) return;
+      bodyPsi = ((HaxeClassDeclaration)myHaxeClass).getClassBody();
+    }
+    else if (myHaxeClass instanceof HaxeInterfaceDeclaration) {
+      bodyPsi = ((HaxeInterfaceDeclaration)myHaxeClass).getInterfaceBody();
+    }
+    if (null != bodyPsi) {
+      for (PsiElement child : bodyPsi.getChildren()) {
+        if (child.getTextOffset() > caretOffset) break;
         anchor = child;
       }
-      return;
+      if (null != anchor) return;
+
+      // If we got here, either the caret wasn't on an element in the class body, or
+      // the class is empty (of composite elements). Place ourselves at the whitespace
+      // just before the closing bracket, or after the last detected position if there
+      // is no closing bracket.
+      ASTNode lastChild = bodyPsi.getNode().getLastChildNode();
+      if (null != lastChild && lastChild.getElementType() == PRCURLY) {
+        ASTNode prev = lastChild.getTreePrev();
+        if (null != prev) {
+          lastChild = prev;
+        }
+      }
+      if (null != lastChild) {
+        anchor = lastChild.getPsi();
+        if (null != anchor) return;
+      }
     }
+
     anchor = file.findElementAt(caretOffset);
   }
 
   /**
    * must be called not in write action
    */
-  public void beforeInvoke(@Nonnull final Project project, final Editor editor, final PsiFile file) {
+  public void beforeInvoke(@NotNull final Project project, final Editor editor, final PsiFile file) {
   }
 
-  public void invoke(@Nonnull final Project project, final Editor editor, final PsiFile file) throws IncorrectOperationException
-  {
+  public void invoke(@NotNull final Project project, final Editor editor, final PsiFile file) throws IncorrectOperationException {
     if (!FileModificationService.getInstance().prepareFileForWrite(file)) return;
     evalAnchor(editor, file);
     processElements(project, getElementsToProcess());
@@ -77,6 +106,7 @@ abstract public class BaseCreateMethodsFix<T extends HaxeNamedComponent> {
       anchor = doAddMethodsForOne(project, buildFunctionsText(e), anchor);
       modifyElement(e);
     }
+    anchor = addNewlineIfNoneBeforeEndCurly(anchor);
   }
 
   protected void modifyElement(T element) {
@@ -86,15 +116,11 @@ abstract public class BaseCreateMethodsFix<T extends HaxeNamedComponent> {
 
   public PsiElement doAddMethodsForOne(final Project project, final String functionsText, PsiElement anchor)
     throws IncorrectOperationException {
-    if (functionsText != null && functionsText.length() > 0) {
+    if (functionsText != null && !functionsText.isEmpty()) {
       List<HaxeNamedComponent> elements = HaxeElementGenerator.createNamedSubComponentsFromText(project, functionsText);
-      final PsiElement insert = myHaxeClass instanceof HaxeClassDeclaration ?
-                                ((HaxeClassDeclaration)myHaxeClass).getClassBody() : myHaxeClass;
+      final PsiElement insert = myHaxeClass.getModel().getBodyPsi();
       assert insert != null;
       for (PsiElement element : elements) {
-        if (element instanceof HaxeVarDeclarationPart) {
-          element = element.getParent();
-        }
         anchor = insert.addAfter(element, anchor);
         anchor = afterAddHandler(element, anchor);
       }
@@ -102,9 +128,29 @@ abstract public class BaseCreateMethodsFix<T extends HaxeNamedComponent> {
     return anchor;
   }
 
+  protected PsiElement addNewlineIfAnchorIsAtOpenCurly(PsiElement anchor) {
+    if (anchor.getNode().getElementType() == HaxeTokenTypes.PLCURLY) {
+      final PsiElement endingNewLineNode =
+              PsiParserFacade.getInstance(anchor.getProject()).createWhiteSpaceFromText("\n");
+      anchor = anchor.getParent().addAfter(endingNewLineNode, anchor);
+    }
+    return anchor;
+  }
+
+  protected PsiElement addNewlineIfNoneBeforeEndCurly(PsiElement anchor) {
+    ASTNode next = anchor.getNode().getTreeNext();
+    if (next.getElementType() == PRCURLY) {
+      final PsiElement endingNewLineNode =
+              PsiParserFacade.getInstance(anchor.getProject()).createWhiteSpaceFromText("\n");
+      anchor = anchor.getParent().addAfter(endingNewLineNode, anchor);
+    }
+    return anchor;
+  }
+
+  /** Called for *each* element that is added. */
   protected PsiElement afterAddHandler(PsiElement element, PsiElement anchor) {
     final PsiElement newLineNode =
-      PsiParserFacade.SERVICE.getInstance(element.getProject()).createWhiteSpaceFromText("\n\n");
+      PsiParserFacade.getInstance(element.getProject()).createWhiteSpaceFromText("\n\n");
     anchor.getParent().addBefore(newLineNode, anchor);
     return anchor;
   }
@@ -123,7 +169,7 @@ abstract public class BaseCreateMethodsFix<T extends HaxeNamedComponent> {
   }
 
   public Set<T> getElementsToProcess() {
-    final T[] objects = (T[])elementsToProcess.toArray(new HaxeNamedComponent[elementsToProcess.size()]);
+    final T[] objects = (T[])elementsToProcess.toArray(new HaxeNamedComponent[0]);
     final Comparator<T> tComparator = new Comparator<T>() {
       public int compare(final T o1, final T o2) {
         return o1.getTextOffset() - o2.getTextOffset();

@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,24 +17,22 @@
  */
 package com.intellij.plugins.haxe.ide;
 
+import com.intellij.codeInsight.generation.ClassMember;
+import com.intellij.codeInsight.generation.MemberChooserObject;
+import com.intellij.codeInsight.generation.PsiElementMemberChooserObject;
+import com.intellij.navigation.ItemPresentation;
+import com.intellij.openapi.util.Iconable;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import consulo.component.util.Iconable;
-import consulo.language.editor.generation.ClassMember;
-import consulo.language.editor.generation.MemberChooserObject;
-import consulo.language.editor.generation.PsiElementMemberChooserObject;
-import consulo.language.icon.IconDescriptorUpdaters;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.navigation.ItemPresentation;
-
-import jakarta.annotation.Nullable;
+import com.intellij.psi.util.PsiTreeUtil;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeNamedElementNode extends PsiElementMemberChooserObject implements ClassMember {
   public HaxeNamedElementNode(final HaxeNamedComponent haxeNamedComponent) {
-    super(haxeNamedComponent, buildPresentationText(haxeNamedComponent), IconDescriptorUpdaters.getIcon(haxeNamedComponent, Iconable.ICON_FLAG_VISIBILITY));
+    super(haxeNamedComponent, buildPresentationText(haxeNamedComponent), haxeNamedComponent.getIcon(Iconable.ICON_FLAG_VISIBILITY));
   }
 
   @Nullable

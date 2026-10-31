@@ -1,5 +1,9 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017-2017 Ilya Malanin
+ * Copyright 2019 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,12 +19,13 @@
  */
 package com.intellij.plugins.haxe;
 
-import jakarta.annotation.Nullable;
-
-import consulo.application.AllIcons;
+import com.intellij.icons.AllIcons;
 import com.intellij.plugins.haxe.lang.psi.*;
-import consulo.language.psi.PsiElement;
-import consulo.ui.image.Image;
+import com.intellij.psi.PsiElement;
+import icons.HaxeIcons;
+import org.jetbrains.annotations.Nullable;
+
+import javax.swing.*;
 
 /**
  * @author: Fedor.Korotkov
@@ -28,48 +33,81 @@ import consulo.ui.image.Image;
 public enum HaxeComponentType {
   CLASS(0) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.Class;
+    public Icon getIcon() {
+      return icons.HaxeIcons.Class;
+    }
+    @Override
+    public Icon getCompletionIcon() {
+      return HaxeIcons.Class;
     }
   }, ENUM(1) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.Enum;
+    public Icon getIcon() {
+      return icons.HaxeIcons.Enum;
+    }
+    @Override
+    public Icon getCompletionIcon() {
+      return HaxeIcons.Enum;
     }
   }, INTERFACE(2) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.Interface;
+    public Icon getIcon() {
+      return icons.HaxeIcons.Interface;
+    }
+    @Override
+    public Icon getCompletionIcon() {
+      return HaxeIcons.Interface;
     }
   }, FUNCTION(3) {
     @Override
-    public Image getIcon() {
+    public Icon getIcon() {
       return AllIcons.Nodes.Function;
     }
   }, METHOD(4) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.Method;
+    public Icon getIcon() {
+      return HaxeIcons.Method;
     }
   }, VARIABLE(5) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.Variable;
+    public Icon getIcon() {
+      return HaxeIcons.Variable;
     }
   }, FIELD(6) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.Field;
+    public Icon getIcon() {
+      return HaxeIcons.Field;
     }
   }, PARAMETER(7) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.Parameter;
+    public Icon getIcon() {
+      return HaxeIcons.Parameter;
     }
   }, TYPEDEF(8) {
     @Override
-    public Image getIcon() {
-      return AllIcons.Nodes.TypeAlias;
+    public Icon getIcon() {
+      return HaxeIcons.Typedef;
+    }
+  }, CLASSVARIABLE(9) {
+    @Override
+    public Icon getIcon() {
+      return  HaxeIcons.Field;
+    }
+  }, TYPE_PARAMETER(10) {
+    public Icon getIcon() {
+      return HaxeIcons.Class;
+    }
+  }, MODULE(11) {
+    public Icon getIcon() {
+      return HaxeIcons.Module;
+    }
+  }, ABSTRACT(12) {
+    public Icon getIcon() {
+      return HaxeIcons.Abstract;
+    }
+  }, ANONYMOUS_TYPE(13) {
+    public Icon getIcon() {
+      return HaxeIcons.Anonymous;
     }
   };
 
@@ -83,7 +121,11 @@ public enum HaxeComponentType {
     return myKey;
   }
 
-  public abstract Image getIcon();
+  public abstract Icon getIcon();
+
+  public Icon getCompletionIcon() {
+    return getIcon();
+  }
 
   public static boolean isVariable(@Nullable HaxeComponentType type) {
     return type == VARIABLE || type == PARAMETER || type == FIELD;
@@ -111,48 +153,85 @@ public enum HaxeComponentType {
         return PARAMETER;
       case 8:
         return TYPEDEF;
+      case 9:
+        return CLASSVARIABLE;
+      case 10:
+        return TYPE_PARAMETER;
+      case 11:
+        return MODULE;
+      case 12:
+        return ABSTRACT;
+      case 13:
+        return ANONYMOUS_TYPE;
     }
     return null;
   }
 
+  /*
+    TODO MLO: we should try to avoid this one for now as instanceOf  used heavily and  causes slowdowns due to bug:
+    https://bugs.openjdk.org/browse/JDK-8180450
+     there is a pending backport to java 21 but already released versions of intellij might never be updated.
+    https://github.com/openjdk/jdk21u-dev/pull/1090
+   */
   @Nullable
   public static HaxeComponentType typeOf(PsiElement element) {
     if (element instanceof HaxeClassDeclaration ||
-        element instanceof HaxeExternClassDeclaration ||
-        element instanceof HaxeGenericListPart ||
-        element instanceof HaxeAbstractClassDeclaration) {
+        element instanceof HaxeExternClassDeclaration) {
       return CLASS;
+    }
+    if(element instanceof HaxeObjectLiteral ||
+       element instanceof HaxeAnonymousType) {
+      return ANONYMOUS_TYPE;
+    }
+    if (element instanceof HaxeAbstractTypeDeclaration) {
+      return ABSTRACT;
     }
     if (element instanceof HaxeEnumDeclaration) {
       return ENUM;
     }
-    if (element instanceof HaxeInterfaceDeclaration) {
+    if (element instanceof HaxeInterfaceDeclaration ||
+        element instanceof HaxeExternInterfaceDeclaration) {
       return INTERFACE;
     }
     if (element instanceof HaxeTypedefDeclaration) {
       return TYPEDEF;
     }
-    if (element instanceof HaxeFunctionDeclarationWithAttributes ||
-        element instanceof HaxeExternFunctionDeclaration ||
-        element instanceof HaxeFunctionPrototypeDeclarationWithAttributes) {
+    if (element instanceof HaxeMethodDeclaration ||
+        element instanceof HaxeEnumValueDeclarationConstructor) {
       return METHOD;
     }
     if (element instanceof HaxeLocalFunctionDeclaration ||
         element instanceof HaxeFunctionLiteral) {
       return FUNCTION;
     }
-    if (element instanceof HaxeVarDeclarationPart ||
-        element instanceof HaxeEnumValueDeclaration ||
-        element instanceof HaxeAnonymousTypeField) {
+    if (element instanceof HaxeFieldDeclaration ||
+        element instanceof HaxeEnumValueDeclarationField ||
+        element instanceof HaxeAnonymousTypeField ||
+        element instanceof HaxeObjectLiteralElement
+    ) {
       return FIELD;
     }
-    if (element instanceof HaxeLocalVarDeclarationPart ||
-        element instanceof HaxeForStatement) {
+    if (element instanceof HaxeLocalVarDeclaration ||
+        element instanceof HaxeForStatement ||
+        element instanceof HaxeEnumExtractedValueReference ||
+        element instanceof HaxeValueIterator || // default iterator
+        element instanceof HaxeIteratorkey || // keyValueIterator
+        element instanceof HaxeIteratorValue // keyValueIterator
+    ) {
       return VARIABLE;
     }
     if (element instanceof HaxeParameter) {
       return PARAMETER;
     }
+    if (element instanceof HaxeGenericListPart ||
+        element instanceof HaxeGenericConstraintPart
+    ) {
+      return TYPE_PARAMETER;
+    }
+    if (element instanceof HaxeModule ) {
+      return MODULE;
+    }
+
     return null;
   }
 
@@ -172,19 +251,23 @@ public enum HaxeComponentType {
       return null;
     }
     switch (type) {
-      case TYPEDEF:
       case CLASS:
+            if (element instanceof HaxeGenericListPart) {
+              return ((HaxeGenericListPart)element).getName();
+            }
+            return ((HaxeClass) element).getQualifiedName();
+      case TYPEDEF:
       case ENUM:
       case INTERFACE:
-        return ((HaxeClass)element).getQualifiedName();
+            return ((HaxeClass) element).getQualifiedName();
       case FUNCTION:
       case METHOD:
       case FIELD:
       case VARIABLE:
       case PARAMETER:
-        return ((HaxeNamedComponent)element).getName();
+            return ((HaxeNamedComponent) element).getName();
       default:
-        return null;
+            return null;
     }
   }
 }

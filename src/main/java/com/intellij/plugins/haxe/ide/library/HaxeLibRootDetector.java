@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,18 +17,18 @@
  */
 package com.intellij.plugins.haxe.ide.library;
 
+import com.intellij.openapi.progress.ProgressIndicator;
+import com.intellij.openapi.roots.OrderRootType;
+import com.intellij.openapi.roots.libraries.ui.RootDetector;
+import com.intellij.openapi.vfs.JarFileSystem;
+import com.intellij.openapi.vfs.VfsUtilCore;
+import com.intellij.openapi.vfs.VirtualFile;
+import com.intellij.openapi.vfs.VirtualFileVisitor;
 import com.intellij.plugins.haxe.HaxeFileType;
-import consulo.application.progress.ProgressIndicator;
-import consulo.content.OrderRootType;
-import consulo.content.library.ui.RootDetector;
-import consulo.localize.LocalizeValue;
-import consulo.virtualFileSystem.VirtualFile;
-import consulo.virtualFileSystem.archive.ArchiveFileSystem;
-import consulo.virtualFileSystem.util.VirtualFileUtil;
-import consulo.virtualFileSystem.util.VirtualFileVisitor;
+import com.intellij.plugins.haxe.haxelib.HaxelibRepositoryLayout;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -35,25 +37,25 @@ import java.util.List;
  * @author: Fedor.Korotkov
  */
 public class HaxeLibRootDetector extends RootDetector {
-  protected HaxeLibRootDetector(String rootType, LocalizeValue presentableRootTypeName) {
+  protected HaxeLibRootDetector(OrderRootType rootType, String presentableRootTypeName) {
     super(rootType, false, presentableRootTypeName);
   }
 
-  @Nonnull
+  @NotNull
   @Override
-  public Collection<VirtualFile> detectRoots(@Nonnull VirtualFile rootCandidate, @Nonnull ProgressIndicator progressIndicator) {
+  public Collection<VirtualFile> detectRoots(@NotNull VirtualFile rootCandidate, @NotNull ProgressIndicator progressIndicator) {
     List<VirtualFile> result = new ArrayList<VirtualFile>();
     collectRoots(rootCandidate, result, progressIndicator);
     return result;
   }
 
   public static void collectRoots(VirtualFile file, final List<VirtualFile> result, @Nullable final ProgressIndicator progressIndicator) {
-    if (file.getFileSystem() instanceof ArchiveFileSystem) {
+    if (file.getFileSystem() instanceof JarFileSystem) {
       return;
     }
-    VirtualFileUtil.visitChildrenRecursively(file, new VirtualFileVisitor() {
+    VfsUtilCore.visitChildrenRecursively(file, new VirtualFileVisitor() {
       @Override
-      public boolean visitFile(@Nonnull VirtualFile file) {
+      public boolean visitFile(@NotNull VirtualFile file) {
         if (progressIndicator != null) {
           progressIndicator.checkCanceled();
         }
@@ -62,7 +64,7 @@ public class HaxeLibRootDetector extends RootDetector {
           progressIndicator.setText2(file.getPresentableUrl());
         }
 
-        if (file.findChild(".current") != null) {
+        if (file.findChild(HaxelibRepositoryLayout.CURRENT_VERSION_FILE_NAME) != null) {
           for (VirtualFile child : file.getChildren()) {
             if (child.isDirectory() && containsHaxeFiles(child)) {
               result.add(child);
@@ -77,10 +79,10 @@ public class HaxeLibRootDetector extends RootDetector {
   }
 
   private static boolean containsHaxeFiles(final VirtualFile dir) {
-    final VirtualFileVisitor.Result result = VirtualFileUtil.visitChildrenRecursively(dir, new VirtualFileVisitor() {
-      @Nonnull
+    final VirtualFileVisitor.Result result = VfsUtilCore.visitChildrenRecursively(dir, new VirtualFileVisitor() {
+      @NotNull
       @Override
-      public Result visitFileEx(@Nonnull VirtualFile file) {
+      public Result visitFileEx(@NotNull VirtualFile file) {
         return !file.isDirectory() && HaxeFileType.DEFAULT_EXTENSION.equalsIgnoreCase(file.getExtension()) ? skipTo(dir) : CONTINUE;
       }
     });

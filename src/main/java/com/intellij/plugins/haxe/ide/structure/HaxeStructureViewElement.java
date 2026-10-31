@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,28 +17,31 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
-import consulo.fileEditor.structureView.StructureViewTreeElement;
-import consulo.fileEditor.structureView.tree.TreeElement;
-import consulo.language.psi.PsiElement;
-import consulo.navigation.ItemPresentation;
-import consulo.navigation.NavigationItem;
+import com.intellij.ide.structureView.StructureViewTreeElement;
+import com.intellij.ide.structureView.impl.java.AccessLevelProvider;
+import com.intellij.ide.util.treeView.smartTree.SortableTreeElement;
+import com.intellij.ide.util.treeView.smartTree.TreeElement;
+import com.intellij.navigation.ItemPresentation;
+import com.intellij.navigation.NavigationItem;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
+import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.language.psi.PsiFile;
-import consulo.fileEditor.structureView.tree.SortableTreeElement;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiFile;
+import com.intellij.psi.util.PsiUtil;
+import com.intellij.util.OpenSourceUtil;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.annotation.Nullable;
-
 /**
  * @author: Fedor.Korotkov
  */
-public class HaxeStructureViewElement implements StructureViewTreeElement/*, AccessLevelProvider*/, SortableTreeElement
-{
+public class HaxeStructureViewElement implements StructureViewTreeElement, AccessLevelProvider, SortableTreeElement {
   private final PsiElement myElement;
 
   public HaxeStructureViewElement(final PsiElement element) {
@@ -50,8 +55,8 @@ public class HaxeStructureViewElement implements StructureViewTreeElement/*, Acc
 
   @Override
   public void navigate(boolean requestFocus) {
-    if (myElement instanceof NavigationItem) {
-      ((NavigationItem)myElement).navigate(requestFocus);
+    if (myElement instanceof NavigationItem item) {
+      OpenSourceUtil.navigate(requestFocus, item);
     }
   }
 
@@ -65,12 +70,14 @@ public class HaxeStructureViewElement implements StructureViewTreeElement/*, Acc
     return myElement instanceof NavigationItem && ((NavigationItem)myElement).canNavigateToSource();
   }
 
+  //FIXME override @NotNull with a @Nullable!
   @Nullable
   @Override
   public ItemPresentation getPresentation() {
     return myElement instanceof NavigationItem ? ((NavigationItem)myElement).getPresentation() : null;
   }
 
+  @NotNull
   @Override
   public TreeElement[] getChildren() {
     if (!myElement.isValid()) {
@@ -84,20 +91,20 @@ public class HaxeStructureViewElement implements StructureViewTreeElement/*, Acc
     }
     else if (myElement instanceof HaxeClass) {
       final HaxeClass haxeClass = (HaxeClass)myElement;
-      for (HaxeClass superClass : HaxeResolveUtil.tyrResolveClassesByQName(haxeClass.getExtendsList())) {
+      for (HaxeClass superClass : HaxeResolveUtil.tryResolveClassesByQName(haxeClass.getHaxeExtendsList())) {
         result.add(new HaxeStructureViewElement(superClass));
       }
-      for (HaxeClass superInterface : HaxeResolveUtil.tyrResolveClassesByQName(haxeClass.getImplementsList())) {
+      for (HaxeClass superInterface : HaxeResolveUtil.tryResolveClassesByQName(haxeClass.getHaxeImplementsList())) {
         result.add(new HaxeStructureViewElement(superInterface));
       }
-      for (HaxeNamedComponent subNamedComponent : HaxeResolveUtil.getNamedSubComponentsInOrder(haxeClass)) {
+      for (HaxeNamedComponent subNamedComponent : HaxeNamedSubComponentUtil.getNamedSubComponentsInOrder(haxeClass)) {
         result.add(new HaxeStructureViewElement(subNamedComponent));
       }
     }
-    return result.toArray(new TreeElement[result.size()]);
+    return result.toArray(new TreeElement[0]);
   }
 
- /* @Override
+  @Override
   public int getAccessLevel() {
     HaxeNamedComponent namedComponent = null;
     if (myElement instanceof HaxeNamedComponent) {
@@ -112,8 +119,9 @@ public class HaxeStructureViewElement implements StructureViewTreeElement/*, Acc
   @Override
   public int getSubLevel() {
     return 0;
-  }   */
+  }
 
+  @NotNull
   @Override
   public String getAlphaSortKey() {
     final String result = myElement instanceof NavigationItem ? ((NavigationItem)myElement).getName() : null;

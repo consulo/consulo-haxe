@@ -1,5 +1,6 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2018 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,23 +16,31 @@
  */
 package com.intellij.plugins.haxe.ide.editor;
 
+import com.intellij.codeInsight.AutoPopupController;
+import com.intellij.codeInsight.CodeInsightSettings;
+import com.intellij.codeInsight.completion.CompletionType;
+import com.intellij.codeInsight.editorActions.TypedHandlerUtil;
+import com.intellij.codeInsight.editorActions.TypedHandlerDelegate;
+import com.intellij.openapi.editor.Editor;
+import com.intellij.openapi.fileTypes.FileType;
+import com.intellij.openapi.project.Project;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiCompositeElement;
+import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeType;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.codeEditor.Editor;
-import consulo.language.editor.action.TypedHandlerDelegate;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.project.Project;
-import consulo.virtualFileSystem.fileType.FileType;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiFile;
+import com.intellij.psi.tree.TokenSet;
+import com.intellij.psi.util.PsiTreeUtil;
+import org.jetbrains.annotations.NotNull;
 
-import jakarta.annotation.Nonnull;
-
-@ExtensionImpl(id = "haxe")
 public class HaxeTypedHandler extends TypedHandlerDelegate {
+  private static final TokenSet INVALID_INSIDE_REFERENCE =
+    TokenSet.create(HaxeTokenTypes.OSEMI, HaxeTokenTypes.PLCURLY, HaxeTokenTypes.PRCURLY);
+
   private boolean myAfterTypeOrComponentName = false;
   private boolean myAfterDollar = false;
 
@@ -47,6 +56,12 @@ public class HaxeTypedHandler extends TypedHandlerDelegate {
     if (c == '{') {
       myAfterDollar = checkAfterDollarInString(file, editor.getCaretModel().getOffset());
     }
+    if (c == '>') {
+      if (CodeInsightSettings.getInstance().AUTOINSERT_PAIR_BRACKET &&
+          TypedHandlerUtil.handleGenericGT(editor, HaxeTokenTypes.OLESS, HaxeTokenTypes.OGREATER, INVALID_INSIDE_REFERENCE)) {
+        return Result.STOP;
+      }
+    }
     return super.beforeCharTyped(c, project, editor, file, fileType);
   }
 
@@ -58,17 +73,41 @@ public class HaxeTypedHandler extends TypedHandlerDelegate {
 
   private static boolean checkAfterDollarInString(PsiFile file, int offset) {
     PsiElement at = file.findElementAt(offset - 1);
-    final String text = at != null ? at.getText() : "";
-    return text.endsWith("$") && PsiTreeUtil.getParentOfType(at, HaxePsiCompositeElement.class) != null;
+    if (at != null) {
+      HaxeStringLiteralExpression type = PsiTreeUtil.getParentOfType(at, HaxeStringLiteralExpression.class);
+      if (type != null) {
+        final String text = at.getText();
+        return text.endsWith("$") && PsiTreeUtil.getParentOfType(at, HaxePsiCompositeElement.class) != null;
+      }
+    }
+    return false;
+  }
+
+  @NotNull
+  @Override
+  public Result checkAutoPopup(char charTyped, @NotNull Project project, @NotNull Editor editor, @NotNull PsiFile file) {
+
+    int offset = editor.getCaretModel().getOffset();
+    PsiElement prevElement = file.findElementAt(offset-1);
+    if (prevElement == null || prevElement.getLanguage() != HaxeLanguage.INSTANCE) {
+      return Result.CONTINUE;
+    }
+
+    if (isAutoPopChar(charTyped) || (isAutoPopSpace(charTyped) && isAutoPopChar(prevElement))) {
+      AutoPopupController.getInstance(project).scheduleAutoPopup(editor, CompletionType.SMART, null);
+      return Result.STOP;
+    }
+    return super.checkAutoPopup(charTyped, project, editor, file);
   }
 
   @Override
-  public Result charTyped(char c, Project project, Editor editor, @Nonnull PsiFile file) {
+  public Result charTyped(char c, Project project, Editor editor, @NotNull PsiFile file) {
     String textToInsert = null;
     if (c == '<' && myAfterTypeOrComponentName) {
       myAfterTypeOrComponentName = false;
       textToInsert = ">";
-    } else if (c == '{' && myAfterDollar) {
+    }
+    else if (c == '{' && myAfterDollar) {
       myAfterDollar = false;
       textToInsert = "}";
     }
@@ -81,5 +120,19 @@ public class HaxeTypedHandler extends TypedHandlerDelegate {
       }
     }
     return super.charTyped(c, project, editor, file);
+  }
+
+  private static boolean isAutoPopChar(char charTyped) {
+    return charTyped == ':';
+  }
+
+  private static boolean isAutoPopChar(PsiElement element) {
+    if (null == element) { return false; }
+    final String text = element.getText();
+    return null != text && text.length() == 1 && isAutoPopChar(text.charAt(0));
+  }
+
+  private static boolean isAutoPopSpace(char charTyped) {
+    return charTyped == ' ' || charTyped == '\t';
   }
 }

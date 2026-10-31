@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,48 +17,55 @@
  */
 package com.intellij.plugins.haxe.ide.actions;
 
-import com.intellij.plugins.haxe.HaxeIcons;
+import com.intellij.ide.actions.CreateFileFromTemplateAction;
+import com.intellij.ide.actions.CreateFileFromTemplateDialog;
+import com.intellij.ide.fileTemplates.FileTemplate;
+import com.intellij.openapi.actionSystem.DataContext;
+import com.intellij.openapi.actionSystem.LangDataKeys;
+import com.intellij.openapi.module.Module;
+import com.intellij.openapi.project.Project;
+import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
-import consulo.application.dumb.DumbAware;
-import consulo.dataContext.DataContext;
-import consulo.fileTemplate.FileTemplate;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.haxe.module.extension.HaxeModuleExtension;
-import consulo.ide.action.CreateFileFromTemplateAction;
-import consulo.ide.action.CreateFileFromTemplateDialog;
-import consulo.language.editor.LangDataKeys;
-import consulo.language.psi.PsiDirectory;
-import consulo.language.util.ModuleUtilCore;
-import consulo.localize.LocalizeValue;
-import consulo.module.Module;
-import consulo.project.Project;
+import com.intellij.plugins.haxe.util.HaxeModuleDetection;
+import com.intellij.psi.PsiDirectory;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
-public class CreateNMMLFileAction extends CreateFileFromTemplateAction implements DumbAware {
+public class CreateNMMLFileAction extends CreateFileFromTemplateAction {
   public CreateNMMLFileAction() {
-    super(HaxeLocalize.createNmmlFileAction(), HaxeLocalize.createNmmlFileActionDescription(), HaxeIcons.Nmml_16);
+    super(HaxeBundle.message("create.nmml.file.action"), HaxeBundle.message("create.nmml.file.action.description"),
+          icons.HaxeIcons.NMML_LOGO);
   }
 
   @Override
   protected boolean isAvailable(DataContext dataContext) {
-    final Module module = dataContext.getData(LangDataKeys.MODULE);
-    return super.isAvailable(dataContext) && module != null && ModuleUtilCore.getExtension(module, HaxeModuleExtension.class) != null;
+    final Module module = LangDataKeys.MODULE.getData(dataContext);
+    return super.isAvailable(dataContext) && module != null && HaxeModuleDetection.isHaxeModule(module);
   }
 
   @Override
   protected void buildDialog(Project project, PsiDirectory directory, CreateFileFromTemplateDialog.Builder builder) {
-    builder.setTitle(HaxeLocalize.createNmmlFileAction());
-    for (FileTemplate fileTemplate : HaxeFileTemplateUtil.getNMMLTemplates()) {
+    builder.setTitle(HaxeBundle.message("create.nmml.file.action"));
+    for (FileTemplate fileTemplate : HaxeFileTemplateUtil.getNMMLTemplates(project)) {
       final String templateName = fileTemplate.getName();
       final String shortName = HaxeFileTemplateUtil.getTemplateShortName(templateName);
-      builder.addKind(LocalizeValue.of(shortName), HaxeIcons.Nmml_16, templateName);
+      builder.addKind(shortName, icons.HaxeIcons.NMML_LOGO, templateName);
     }
   }
 
   @Override
-  protected LocalizeValue getActionName(PsiDirectory directory, String newName, String templateName) {
-    return HaxeLocalize.createNmmlFileAction();
+  protected String getActionName(PsiDirectory directory, String newName, String templateName) {
+    return HaxeBundle.message("create.nmml.file.action");
+  }
+
+  @Override
+  public int hashCode() {
+    return 0;
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    return obj instanceof CreateNMMLFileAction;
   }
 }

@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,17 +17,17 @@
  */
 package com.intellij.plugins.haxe.util;
 
+import com.intellij.openapi.util.Key;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.resolve.PsiScopeProcessor;
-import consulo.language.psi.resolve.ResolveState;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.util.dataholder.Key;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.ResolveState;
+import com.intellij.psi.scope.PsiScopeProcessor;
+import com.intellij.psi.util.PsiTreeUtil;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
@@ -41,10 +43,9 @@ public class HaxeMacroUtil {
     final Set<HaxeComponentName> result = new HashSet<HaxeComponentName>();
     PsiTreeUtil.treeWalkUp(new PsiScopeProcessor() {
       @Override
-      public boolean execute(@Nonnull PsiElement element, ResolveState state) {
-        if (element instanceof HaxeNamedComponent) {
-          final HaxeNamedComponent haxeNamedComponent = (HaxeNamedComponent)element;
-          if (haxeNamedComponent.getComponentName() != null && HaxeComponentType.isVariable(HaxeComponentType.typeOf(haxeNamedComponent))) {
+      public boolean execute(@NotNull PsiElement element, ResolveState state) {
+        if (element instanceof HaxeNamedComponent haxeNamedComponent) {
+          if (haxeNamedComponent.getComponentName() != null && HaxeComponentType.isVariable(haxeNamedComponent.getComponentType())) {
             result.add(haxeNamedComponent.getComponentName());
           }
         }
@@ -52,7 +53,7 @@ public class HaxeMacroUtil {
       }
 
       @Override
-      public <T> T getHint(@Nonnull Key<T> hintKey) {
+      public <T> T getHint(@NotNull Key<T> hintKey) {
         return null;
       }
 

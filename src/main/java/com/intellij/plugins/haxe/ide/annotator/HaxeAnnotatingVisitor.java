@@ -1,5 +1,9 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017-2017 Ilya Malanin
+ * Copyright 2018-2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,78 +19,128 @@
  */
 package com.intellij.plugins.haxe.ide.annotator;
 
+import com.intellij.openapi.progress.ProgressIndicatorProvider;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.language.editor.annotation.AnnotationHolder;
-import consulo.language.editor.annotation.Annotator;
-import consulo.language.psi.PsiElement;
-import jakarta.annotation.Nonnull;
+import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
+import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.util.PsiTreeUtil;
+import org.jetbrains.annotations.NotNull;
 
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.Set;
 
 /**
  * @author: Fedor.Korotkov
  */
-public class HaxeAnnotatingVisitor extends HaxeVisitor implements Annotator
-{
-  private static final Set<String> BUILTIN = new HashSet<String>(Arrays.asList(
-    "trace", "__call__", "__vmem_set__", "__vmem_get__", "__vmem_sign__", "__global__", "_global", "__foreach__"
-  ));
-  private AnnotationHolder myHolder = null;
+public abstract class HaxeAnnotatingVisitor extends HaxeVisitor {
+  /** Magic calls without a declaration anywhere; those with a synthetic one (trace, __js__ ...) resolve like any member. */
+  private static final Set<String> BUILTIN = Set.of(
+    "$type", "__call__", "__vmem_set__", "__vmem_get__", "__vmem_sign__", "__global__", "_global", "__foreach__");
 
   @Override
-  public void annotate(@Nonnull PsiElement element, @Nonnull AnnotationHolder holder) {
-    assert myHolder == null;
-    myHolder = holder;
-    try {
-      element.accept(this);
-    }
-    finally {
-      myHolder = null;
-    }
-  }
-
-  @Override
-  public void visitReferenceExpression(@Nonnull HaxeReferenceExpression reference) {
+  public void visitReferenceExpression(@NotNull HaxeReferenceExpression reference) {
     if (reference.getTokenType() != HaxeTokenTypes.REFERENCE_EXPRESSION) {
       return; // call, array access, this, literal, etc
     }
-    final HaxeReference leftSiblingReference = HaxeResolveUtil.getLeftReference(reference);
-    final PsiElement referenceTarget = reference.resolve();
-    if (referenceTarget != null) {
-      return; // OK
+
+    if (isInsidePackageStatement(reference) || isBuiltInMethod(reference)) return;
+
+    checkDeprecatedVarCall(reference);
+
+    PsiElement resolve = reference.resolve();
+    if (resolve == null) {
+      handleUnresolvedReference(reference);
+    }
+    if(resolve instanceof HaxeModule module) {
+      String name = module.getName();
+      if(Character.isLowerCase(name.charAt(0))) {
+        handleInncorrectModuleName(reference);
+      }
     }
 
-    if (BUILTIN.contains(reference.getText()) &&
-        reference.getParent() instanceof HaxeCallExpression &&
-        !(reference.getParent().getParent() instanceof HaxeReference)) {
-      return;
+    super.visitReferenceExpression(reference);
+  }
+
+  private boolean isBuiltInMethod(@NotNull HaxeReferenceExpression reference) {
+    return BUILTIN.contains(reference.getReferenceName()) &&
+           reference.getParent() instanceof HaxeCallExpression &&
+           !(reference.getParent().getParent() instanceof HaxeReference);
+  }
+
+  private boolean isInsidePackageStatement(@NotNull HaxeReferenceExpression reference) {
+    return PsiTreeUtil.getParentOfType(reference, HaxePackageStatement.class) != null;
+
+  }
+
+  @Override
+  public void visitMethodDeclaration(@NotNull HaxeMethodDeclaration functionDeclaration) {
+    if (functionDeclaration.isDeprecated()) {
+      handleDeprecatedFunctionDeclaration(functionDeclaration);
     }
 
-    if (!(reference.getParent() instanceof HaxeReference) && !(reference.getParent() instanceof HaxePackageStatement)) {
-      // whole reference expression
-      myHolder.createErrorAnnotation(reference, HaxeLocalize.cannotResolveReference().get());
-    }
-    final PsiElement leftSiblingReferenceTarget = leftSiblingReference == null ? null : leftSiblingReference.resolve();
-    if (leftSiblingReference != null && leftSiblingReferenceTarget == null) {
-      return; // already bad
+    super.visitMethod(functionDeclaration);
+  }
+
+  @Override
+  public void visitCallExpression(@NotNull HaxeCallExpression o) {
+    final PsiElement child = o.getFirstChild();
+    if (child instanceof HaxeReferenceExpression referenceExpression) {
+      final PsiElement reference = referenceExpression.resolve();
+
+      if (reference instanceof HaxeMethodDeclaration functionDeclaration) {
+        if (functionDeclaration.isDeprecated()) {
+          handleDeprecatedCallExpression(referenceExpression);
+        }
+      }
     }
 
-    // check all parents (ex. com.reference.Bar)
-    PsiElement parent = reference.getParent();
-    while (parent instanceof HaxeReference) {
-      if (((HaxeReference)parent).resolve() != null) return;
-      parent = parent.getParent();
-    }
+    super.visitCallExpression(o);
+  }
 
-    if (parent instanceof HaxePackageStatement) {
-      return; // package
+  @Override
+  public void visitFieldDeclaration(@NotNull HaxeFieldDeclaration fieldDeclaration) {
+    if (fieldDeclaration.isDeprecated()) {
+      handleDeprecatedFieldDeclaration(fieldDeclaration);
     }
+    super.visitFieldDeclaration(fieldDeclaration);
+  }
 
-    myHolder.createErrorAnnotation(reference, HaxeLocalize.cannotResolveReference().get());
+  @Override
+  public void visitElement(PsiElement element) {
+    ProgressIndicatorProvider.checkCanceled();
+    // inactive conditional branches are analysis-exempt: descending would run
+    // resolve and usage searches over code that is not part of the build
+    if (element instanceof HaxeInactiveBody) return;
+    element.acceptChildren(this);
+  }
+
+  protected void handleUnresolvedReference(HaxeReferenceExpression reference) {
+  }
+
+  protected void handleInncorrectModuleName(HaxeReferenceExpression reference) {
+  }
+
+  protected void handleDeprecatedFunctionDeclaration(HaxeMethodDeclaration functionDeclaration) {
+  }
+
+  protected void handleDeprecatedCallExpression(HaxeReferenceExpression referenceExpression) {
+  }
+
+  protected void handleDeprecatedFieldDeclaration(HaxeFieldDeclaration varDeclaration) {
+  }
+
+  private void checkDeprecatedVarCall(HaxeReferenceExpression referenceExpression) {
+    PsiElement reference = referenceExpression.resolve();
+
+    if (reference instanceof HaxeFieldDeclaration varDeclaration) {
+      if (varDeclaration.isDeprecated()) {
+        handleDeprecatedCallExpression(referenceExpression);
+      }
+    }
+  }
+
+  private boolean isDeprecatedMeta(@NotNull HaxeMeta meta) {
+    return meta.isType(HaxeMeta.DEPRECATED);
   }
 }

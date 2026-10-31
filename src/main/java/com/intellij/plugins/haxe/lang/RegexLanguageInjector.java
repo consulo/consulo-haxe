@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,27 +18,28 @@
  */
 package com.intellij.plugins.haxe.lang;
 
+import com.intellij.openapi.extensions.ExtensionPointName;
+import com.intellij.openapi.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.HaxeRegularExpression;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.document.util.TextRange;
-import consulo.language.inject.InjectedLanguagePlaces;
-import consulo.language.inject.LanguageInjector;
-import consulo.language.psi.PsiLanguageInjectionHost;
-import org.intellij.lang.regexp.RegExpLanguage;
-
-import jakarta.annotation.Nonnull;
+import com.intellij.psi.InjectedLanguagePlaces;
+import com.intellij.psi.LanguageInjector;
+import com.intellij.psi.PsiLanguageInjectionHost;
+import org.intellij.lang.regexp.ecmascript.EcmaScriptRegexpLanguage;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * @author: Fedor.Korotkov
  */
-@ExtensionImpl
 public class RegexLanguageInjector implements LanguageInjector {
+  // Same name as LanguageInjector uses.  Duplicated for testing because registerExtensionPoint got more restrictive.
+  public static final ExtensionPointName<RegexLanguageInjector> EXTENSION_POINT_NAME = ExtensionPointName.create("com.intellij.languageInjector");
+
   @Override
-  public void injectLanguages(@Nonnull PsiLanguageInjectionHost host, @Nonnull InjectedLanguagePlaces injectionPlacesRegistrar) {
+  public void getLanguagesToInject(@NotNull PsiLanguageInjectionHost host, @NotNull InjectedLanguagePlaces injectionPlacesRegistrar) {
     if (host instanceof HaxeRegularExpression) {
       final String text = host.getText();
       final TextRange textRange = new TextRange(text.indexOf('/') + 1, text.lastIndexOf('/'));
-      injectionPlacesRegistrar.addPlace(RegExpLanguage.INSTANCE, textRange, null, null);
+      injectionPlacesRegistrar.addPlace(EcmaScriptRegexpLanguage.INSTANCE, textRange, null, null);
     }
   }
 }

@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,47 +18,93 @@
  */
 package com.intellij.plugins.haxe.ide;
 
+import com.intellij.lang.cacheBuilder.WordsScanner;
+import com.intellij.lang.findUsages.FindUsagesProvider;
 import com.intellij.plugins.haxe.HaxeComponentType;
-import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
-import consulo.language.findUsage.FindUsagesProvider;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.util.PsiTreeUtil;
+import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 
-import jakarta.annotation.Nonnull;
+import com.intellij.psi.PsiElement;
+import lombok.CustomLog;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Optional;
 
 /**
  * @author: Fedor.Korotkov
  */
-@ExtensionImpl
+@CustomLog
 public class HaxeFindUsagesProvider implements FindUsagesProvider {
+
   @Override
-  public boolean canFindUsagesFor(@Nonnull PsiElement psiElement) {
-    return PsiTreeUtil.getParentOfType(psiElement, HaxeNamedComponent.class, false) != null;
+  public WordsScanner getWordsScanner() {
+    return null;
   }
 
-  @Nonnull
-  public String getType(@Nonnull final PsiElement element) {
-    final String result = HaxeComponentType.getName(element.getParent());
-    return result == null ? "reference" : result;
+  @Override
+  public boolean canFindUsagesFor(@NotNull PsiElement psiElement) {
+    boolean ret = false;
+    PsiElement parent = HaxeFindUsagesUtil.getTargetElement(psiElement);
+    if (null != parent) {
+      ret = true;
+    }
+    if (log.isDebugEnabled()) {
+      log.debug("canFindUsagesFor(" + debugId(psiElement) + ")->" + (ret ? "true" : "false"));
+    }
+    return ret;
   }
 
-  @Nonnull
-  public String getDescriptiveName(@Nonnull final PsiElement element) {
-    final String result = HaxeComponentType.getPresentableName(element.getParent());
-    return result == null ? "" : result;
+  @Override
+  public String getHelpId(@NotNull PsiElement psiElement) {
+    return null;
   }
 
-  @Nonnull
-  public String getNodeText(@Nonnull final PsiElement element, final boolean useFullName) {
+  @NotNull
+  public String getType(@NotNull final PsiElement element) {
+    String result = HaxeComponentType.getName(HaxeFindUsagesUtil.getTargetElement(element));
+    if (null == result) {
+      result = "reference";
+    }
+    if (log.isDebugEnabled()) {
+      log.debug("getType(" + debugId(element) + ")->" + result);
+    }
+    return result;
+  }
+
+  @NotNull
+  public String getDescriptiveName(@NotNull final PsiElement element) {
+    String result = HaxeComponentType.getPresentableName(HaxeFindUsagesUtil.getTargetElement(element));
+    if (null == result) {
+      result = "";
+    }
+    return result;
+  }
+
+  @NotNull
+  public String getNodeText(@NotNull final PsiElement element, final boolean useFullName) {
+    PsiElement parent = HaxeFindUsagesUtil.getTargetElement(element);
+    if (null != parent) {
+      if (useFullName) {
+        if (parent instanceof HaxeClass haxeClass) {
+          return Optional.ofNullable(haxeClass.getQualifiedName()).orElse(parent.getText());
+        }
+      }
+    }
     return element.getText();
   }
 
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
+  /**
+   * Get a useful debug value from an element.
+   * XXX: Should check whether element is a HaxePsiElement type and call a specific debug method there?
+   *
+   * @param psiElement
+   * @return ID for debug logging.
+   */
+  private static String debugId(final PsiElement psiElement) {
+    String s = psiElement.toString();
+    if (s.length() > DEBUG_ID_LEN) {
+      s = s.substring(0, DEBUG_ID_LEN);
+    }
+    return s.replaceAll("\n", " ");
   }
+  private static final int DEBUG_ID_LEN = 80;
 }

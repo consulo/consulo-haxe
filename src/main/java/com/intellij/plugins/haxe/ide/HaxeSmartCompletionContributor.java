@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,59 +18,50 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.codeInsight.completion.*;
+import com.intellij.codeInsight.lookup.LookupElementBuilder;
+import com.intellij.patterns.PsiElementPattern;
 import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.model.type.HaxeGenericResolverUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
-import consulo.language.editor.completion.*;
-import consulo.language.editor.completion.lookup.LookupElementBuilder;
-import consulo.language.pattern.PsiElementPattern;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.ProcessingContext;
+import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.util.PsiTreeUtil;
+import com.intellij.util.ProcessingContext;
+import org.jetbrains.annotations.NotNull;
 
-import jakarta.annotation.Nonnull;
-
-import static consulo.language.pattern.PlatformPatterns.psiElement;
+import static com.intellij.patterns.PlatformPatterns.psiElement;
 
 /**
  * @author: Fedor.Korotkov
  */
-@ExtensionImpl
 public class HaxeSmartCompletionContributor extends CompletionContributor {
   public HaxeSmartCompletionContributor() {
     final PsiElementPattern.Capture<PsiElement> idInExpression =
-        psiElement().withSuperParent(1, HaxeIdentifier.class).withSuperParent(2, HaxeReference.class);
+      psiElement().withSuperParent(1, HaxeIdentifier.class).withSuperParent(2, HaxeReference.class);
     extend(CompletionType.SMART,
-        idInExpression.and(psiElement().withSuperParent(3, HaxeVarInit.class)),
-        new CompletionProvider() {
-          @Override
-          public void addCompletions(@Nonnull CompletionParameters parameters,
-                                     ProcessingContext context,
-                                     @Nonnull CompletionResultSet result) {
-            tryAddVariantsForEnums(result, parameters.getPosition());
-          }
-        });
+           idInExpression.and(psiElement().withSuperParent(3, HaxeVarInit.class)),
+           new CompletionProvider<CompletionParameters>() {
+             @Override
+             protected void addCompletions(@NotNull CompletionParameters parameters,
+                                           ProcessingContext context,
+                                           @NotNull CompletionResultSet result) {
+               tryAddVariantsForEnums(result, parameters.getPosition());
+             }
+           });
   }
 
-  private static void tryAddVariantsForEnums(CompletionResultSet result, @Nonnull PsiElement element) {
+  private static void tryAddVariantsForEnums(CompletionResultSet result, @NotNull PsiElement element) {
     final HaxeVarInit varInit = PsiTreeUtil.getParentOfType(element, HaxeVarInit.class);
     assert varInit != null;
-    final HaxeClassResolveResult resolveResult =
-        HaxeResolveUtil.tryResolveClassByTypeTag(varInit.getParent(), HaxeGenericSpecialization.EMPTY);
+    final HaxeResolveResult resolveResult =
+      HaxeResolveUtil.tryResolveClassByTypeTag(varInit.getParent(), HaxeGenericResolverUtil.generateResolverFromScopeParents(element).getSpecialization(element));
     final HaxeClass haxeClass = resolveResult.getHaxeClass();
     if (haxeClass instanceof HaxeEnumDeclaration) {
       final String className = haxeClass.getName();
-      for (HaxeNamedComponent component : HaxeResolveUtil.getNamedSubComponents(haxeClass)) {
+      for (HaxeNamedComponent component : HaxeNamedSubComponentUtil.getNamedSubComponentsFromClassType(haxeClass)) {
         result.addElement(LookupElementBuilder.create(className + "." + component.getName()));
       }
     }
-  }
-
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
   }
 }

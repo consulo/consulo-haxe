@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,8 +17,7 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.localize.LocalizeValue;
+import com.intellij.plugins.haxe.HaxeBundle;
 
 /**
  * @author: Fedor.Korotkov
@@ -26,8 +27,8 @@ public class HaxeGenerateGetterAction extends BaseHaxeGenerateAction {
   protected BaseHaxeGenerateHandler getGenerateHandler() {
     return new HaxeGenerateAccessorHandler(CreateGetterSetterFix.Strategy.GETTER) {
       @Override
-      protected LocalizeValue getTitle() {
-        return HaxeLocalize.fieldsToGenerateGetters();
+      protected String getTitle() {
+        return HaxeBundle.message("fields.to.generate.getters");
       }
     };
   }

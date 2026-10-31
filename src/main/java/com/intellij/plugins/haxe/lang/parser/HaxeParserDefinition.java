@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,68 +18,59 @@
  */
 package com.intellij.plugins.haxe.lang.parser;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.lang.ASTNode;
+import com.intellij.lang.ParserDefinition;
+import com.intellij.lang.PsiParser;
+import com.intellij.lexer.Lexer;
+import com.intellij.openapi.project.Project;
 import com.intellij.plugins.haxe.lang.lexer.HaxeLexer;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
+import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.plugins.haxe.lang.psi.impl.HaxeTokenTypesFactory;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
-import consulo.language.ast.ASTNode;
-import consulo.language.ast.IFileElementType;
-import consulo.language.ast.TokenSet;
-import consulo.language.file.FileViewProvider;
-import consulo.language.lexer.Lexer;
-import consulo.language.parser.ParserDefinition;
-import consulo.language.parser.PsiParser;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
-import consulo.language.version.LanguageVersion;
-import jakarta.annotation.Nonnull;
+import com.intellij.psi.FileViewProvider;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiFile;
+import com.intellij.psi.tree.IFileElementType;
+import com.intellij.psi.tree.TokenSet;
+import org.jetbrains.annotations.NotNull;
 
-@ExtensionImpl
-public class HaxeParserDefinition implements ParserDefinition
-{
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
+public class HaxeParserDefinition implements ParserDefinition {
+
+  @NotNull
+  public Lexer createLexer(Project project) {
+    return new HaxeLexer(project);
   }
 
-  @Nonnull
-  public Lexer createLexer(LanguageVersion languageVersion) {
-    return new HaxeLexer();
-  }
-
-  public PsiParser createParser(LanguageVersion languageVersion) {
-    return new HaxeParser();
+  public PsiParser createParser(Project project) {
+    return new HaxeParserWrapper();
   }
 
   public IFileElementType getFileNodeType() {
     return HaxeTokenTypeSets.HAXE_FILE;
   }
 
-  @Nonnull
-  public TokenSet getWhitespaceTokens(LanguageVersion languageVersion) {
+  @NotNull
+  public TokenSet getWhitespaceTokens() {
     return HaxeTokenTypeSets.WHITESPACES;
   }
 
-  @Nonnull
-  public TokenSet getCommentTokens(LanguageVersion languageVersion) {
+  @NotNull
+  public TokenSet getCommentTokens() {
     return HaxeTokenTypeSets.COMMENTS;
   }
 
-  @Nonnull
-  public TokenSet getStringLiteralElements(LanguageVersion languageVersion) {
+  @NotNull
+  public TokenSet getStringLiteralElements() {
     return HaxeTokenTypeSets.STRINGS;
   }
 
-  @Nonnull
+  @NotNull
   public PsiElement createElement(ASTNode node) {
-    return HaxeTokenTypesFactory.createElement(node);
+    return HaxeTokenTypes.Factory.createElement(node);
   }
 
-  public PsiFile createFile(FileViewProvider viewProvider) {
+  @NotNull
+  public PsiFile createFile(@NotNull FileViewProvider viewProvider) {
     return new HaxeFile(viewProvider);
   }
 }

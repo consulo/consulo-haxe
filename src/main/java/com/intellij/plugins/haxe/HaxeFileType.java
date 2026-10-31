@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,19 +17,17 @@
  */
 package com.intellij.plugins.haxe;
 
-import consulo.util.io.CharsetToolkit;
-import consulo.virtualFileSystem.VirtualFile;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.language.file.LanguageFileType;
-import consulo.localize.LocalizeValue;
-import consulo.ui.image.Image;
+import com.intellij.openapi.fileTypes.LanguageFileType;
+import com.intellij.openapi.vfs.VirtualFile;
 import org.jetbrains.annotations.NonNls;
+import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
-import jakarta.annotation.Nonnull;
+import javax.swing.*;
+import java.nio.charset.StandardCharsets;
 
-public class HaxeFileType extends LanguageFileType
-{
-  public static final HaxeFileType HAXE_FILE_TYPE = new HaxeFileType();
+public class HaxeFileType extends LanguageFileType {
+  public static final HaxeFileType INSTANCE = new HaxeFileType();
 
   @NonNls
   public static final String DEFAULT_EXTENSION = "hx";
@@ -36,33 +36,30 @@ public class HaxeFileType extends LanguageFileType
     super(HaxeLanguage.INSTANCE);
   }
 
-  @Override
-  @Nonnull
-  public String getId() {
-    return "HAXE";
-  }
-
-  @Override
+  @NotNull
   @NonNls
-  @Nonnull
-  public LocalizeValue getDescription() {
-    return HaxeLocalize.haxeFileTypeDescription();
+  public String getName() {
+    return HaxeBundle.message("haxe.file.type.name");
   }
 
-  @Override
-  @Nonnull
+  @NonNls
+  @NotNull
+  public String getDescription() {
+    return HaxeBundle.message("haxe.file.type.description");
+  }
+
+  @NotNull
   @NonNls
   public String getDefaultExtension() {
     return DEFAULT_EXTENSION;
   }
 
-  @Override
-  public Image getIcon() {
-    return HaxeIcons.Haxe;
+  public Icon getIcon() {
+    return icons.HaxeIcons.HAXE_LOGO;
   }
 
   @Override
-  public String getCharset(@Nonnull VirtualFile file, byte[] content) {
-    return CharsetToolkit.UTF8;
+  public String getCharset(@NotNull VirtualFile file, byte @NonNull [] content) {
+    return StandardCharsets.UTF_8.name();
   }
 }

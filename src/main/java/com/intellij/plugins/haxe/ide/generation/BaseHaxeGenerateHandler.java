@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,32 +17,35 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.codeInsight.FileModificationService;
+import com.intellij.ide.util.MemberChooser;
+import com.intellij.lang.LanguageCodeInsightActionHandler;
+import com.intellij.openapi.application.ApplicationManager;
+import com.intellij.openapi.command.CommandProcessor;
+import com.intellij.openapi.editor.Editor;
+import com.intellij.openapi.project.Project;
 import com.intellij.plugins.haxe.ide.HaxeNamedElementNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeClassDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import consulo.application.ApplicationManager;
-import consulo.codeEditor.Editor;
-import consulo.language.Language;
-import consulo.language.editor.FileModificationService;
-import consulo.language.editor.action.LanguageCodeInsightActionHandler;
-import consulo.language.editor.generation.ClassMember;
-import consulo.language.editor.generation.MemberChooserBuilder;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
-import consulo.localize.LocalizeValue;
-import consulo.logging.Logger;
-import consulo.project.Project;
-import consulo.ui.annotation.RequiredUIAccess;
-import consulo.undoRedo.CommandProcessor;
-import consulo.util.collection.ContainerUtil;
+import com.intellij.plugins.haxe.util.HaxeDebugLogUtil;
 
-import jakarta.annotation.Nonnull;
+import com.intellij.psi.PsiFile;
+import com.intellij.psi.util.PsiTreeUtil;
+import com.intellij.util.Function;
+import com.intellij.util.IncorrectOperationException;
+import com.intellij.util.containers.ContainerUtil;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import javax.swing.*;
+import javax.swing.event.TreeSelectionEvent;
+import javax.swing.event.TreeSelectionListener;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -52,38 +57,34 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
     return file instanceof HaxeFile;
   }
 
-  @Nonnull
   @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
-  }
-
-  @RequiredUIAccess
-  @Override
-  public void invoke(@Nonnull Project project, @Nonnull Editor editor, @Nonnull PsiFile file) {
+  public void invoke(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile file) {
     if (!FileModificationService.getInstance().prepareFileForWrite(file)) return;
     final HaxeClass haxeClass =
-        PsiTreeUtil.getParentOfType(file.findElementAt(editor.getCaretModel().getOffset()), HaxeClassDeclaration.class);
+      PsiTreeUtil.getStubOrPsiParentOfType(file.findElementAt(editor.getCaretModel().getOffset()), HaxeClass.class);
     if (haxeClass == null) return;
 
     final List<HaxeNamedComponent> candidates = new ArrayList<HaxeNamedComponent>();
     collectCandidates(haxeClass, candidates);
 
+    List<HaxeNamedElementNode> selectedElements = Collections.emptyList();
     if (ApplicationManager.getApplication().isUnitTestMode()) {
-      List<HaxeNamedElementNode> selectedElements = ContainerUtil.map(candidates, HaxeNamedElementNode::new);
-
-      final BaseCreateMethodsFix createMethodsFix = createFix(haxeClass);
-      doInvoke(project, editor, file, selectedElements, createMethodsFix);
-    } else if (!candidates.isEmpty()) {
-      final MemberChooserBuilder<HaxeNamedElementNode> chooser = createMemberChooserDialog(project, haxeClass, candidates, getTitle());
-
-      chooser.showAsync(project, dataHolder -> {
-        List elements = dataHolder.getUserData(ClassMember.KEY_OF_LIST);
-
-        final BaseCreateMethodsFix createMethodsFix = createFix(haxeClass);
-        doInvoke(project, editor, file, elements, createMethodsFix);
+      selectedElements = ContainerUtil.map(candidates, new Function<HaxeNamedComponent, HaxeNamedElementNode>() {
+        @Override
+        public HaxeNamedElementNode fun(HaxeNamedComponent namedComponent) {
+          return new HaxeNamedElementNode(namedComponent);
+        }
       });
     }
+    else if (!candidates.isEmpty()) {
+      final MemberChooser<HaxeNamedElementNode> chooser =
+        createMemberChooserDialog(project, haxeClass, candidates, getTitle());
+      chooser.show();
+      selectedElements = chooser.getSelectedElements();
+    }
+
+    final BaseCreateMethodsFix createMethodsFix = createFix(haxeClass);
+    doInvoke(project, editor, file, selectedElements, createMethodsFix);
   }
 
   protected void doInvoke(final Project project,
@@ -100,43 +101,77 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
           public void run() {
             try {
               createMethodsFix.invoke(project, editor, file);
-            } catch (IncorrectOperationException ex) {
-              Logger.getInstance(getClass().getName()).error(ex);
+            }
+            catch (IncorrectOperationException ex) {
+              HaxeDebugLogUtil.getLogger(getClass().getName()).error(ex);
             }
           }
         });
       }
     };
 
-    if (!CommandProcessor.getInstance().hasCurrentCommand()) {
+    if (CommandProcessor.getInstance().getCurrentCommand() == null) {
       CommandProcessor.getInstance().executeCommand(project, runnable, getClass().getName(), null);
-    } else {
+    }
+    else {
       runnable.run();
     }
   }
 
   protected abstract BaseCreateMethodsFix createFix(HaxeClass haxeClass);
 
-  protected abstract LocalizeValue getTitle();
+  protected abstract String getTitle();
 
   abstract void collectCandidates(HaxeClass aClass, List<HaxeNamedComponent> candidates);
 
+  @Nullable
+  protected JComponent getOptionsComponent(HaxeClass jsClass, final Collection<HaxeNamedComponent> candidates) {
+    return null;
+  }
 
   @Override
   public boolean startInWriteAction() {
     return true;
   }
 
-  protected MemberChooserBuilder<HaxeNamedElementNode> createMemberChooserDialog(final Project project,
-                                                                                 final HaxeClass haxeClass,
-                                                                                 final Collection<HaxeNamedComponent> candidates,
-                                                                                 LocalizeValue title) {
-    HaxeNamedElementNode[] nodes = ContainerUtil.map(candidates, HaxeNamedElementNode::new).toArray(new HaxeNamedElementNode[candidates.size()]);
+  protected MemberChooser<HaxeNamedElementNode> createMemberChooserDialog(final Project project,
+                                                                          final HaxeClass haxeClass,
+                                                                          final Collection<HaxeNamedComponent> candidates,
+                                                                          String title) {
+    final MemberChooser<HaxeNamedElementNode> chooser = new MemberChooser<HaxeNamedElementNode>(
+      ContainerUtil.map(candidates, new Function<HaxeNamedComponent, HaxeNamedElementNode>() {
+        @Override
+        public HaxeNamedElementNode fun(HaxeNamedComponent namedComponent) {
+          return new HaxeNamedElementNode(namedComponent);
+        }
+      }).toArray(new HaxeNamedElementNode[candidates.size()]), false, true, project, false) {
 
-    MemberChooserBuilder<HaxeNamedElementNode> builder = MemberChooserBuilder.create(nodes);
+      protected void init() {
+        super.init();
+        myTree.addTreeSelectionListener(new TreeSelectionListener() {
+          public void valueChanged(final TreeSelectionEvent e) {
+            setOKActionEnabled(myTree.getSelectionCount() > 0);
+          }
+        });
+      }
 
-    builder.withTitle(title);
+      protected JComponent createCenterPanel() {
+        final JComponent superComponent = super.createCenterPanel();
+        final JComponent optionsComponent = getOptionsComponent(haxeClass, candidates);
+        if (optionsComponent == null) {
+          return superComponent;
+        }
+        else {
+          final JPanel panel = new JPanel(new BorderLayout());
+          panel.add(superComponent, BorderLayout.CENTER);
+          panel.add(optionsComponent, BorderLayout.SOUTH);
+          return panel;
+        }
+      }
+    };
 
-    return builder;
+    chooser.setTitle(title);
+    chooser.setCopyJavadocVisible(false);
+    return chooser;
   }
 }

@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,38 +17,35 @@
  */
 package com.intellij.plugins.haxe.ide.template.macro;
 
-import consulo.annotation.component.ExtensionImpl;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.language.editor.template.Expression;
-import consulo.language.editor.template.ExpressionContext;
-import consulo.language.editor.template.Result;
-import consulo.language.editor.template.macro.Macro;
-import consulo.localize.LocalizeValue;
-import jakarta.annotation.Nonnull;
+import com.intellij.codeInsight.template.Expression;
+import com.intellij.codeInsight.template.ExpressionContext;
+import com.intellij.codeInsight.template.Macro;
+import com.intellij.codeInsight.template.Result;
+import com.intellij.plugins.haxe.HaxeBundle;
+import org.jetbrains.annotations.NotNull;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
-@ExtensionImpl
 public class HaxeSuggestVariableNameMacro extends Macro {
-    @Override
-    public String getName() {
-        return "haxeSuggestVariableName";
-    }
+  @Override
+  public String getName() {
+    return "haxeSuggestVariableName";
+  }
 
-    @Override
-    public LocalizeValue getPresentableName() {
-        return HaxeLocalize.macroHaxeVariableName();
-    }
+  @Override
+  public String getPresentableName() {
+    return HaxeBundle.message("macro.haxe.variable.name");
+  }
 
-    @Nonnull
-    @Override
-    public String getDefaultValue() {
-        return "o";
-    }
+  @NotNull
+  @Override
+  public String getDefaultValue() {
+    return "o";
+  }
 
-    @Override
-    public Result calculateResult(@Nonnull Expression[] params, ExpressionContext context) {
-        return null;
-    }
+  @Override
+  public Result calculateResult(@NotNull Expression[] params, ExpressionContext context) {
+    return null;
+  }
 }

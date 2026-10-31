@@ -1,5 +1,9 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017 Eric Bishton
+ * Copyright 2018 Ilya Malanin
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,22 +19,30 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
+import com.intellij.lang.ASTNode;
+import com.intellij.openapi.util.TextRange;
 import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.document.util.TextRange;
-import consulo.language.ast.ASTNode;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiReference;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
-import consulo.util.collection.ArrayUtil;
 
-import jakarta.annotation.Nonnull;
+import com.intellij.plugins.haxe.util.HaxeResolveUtil;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiReference;
+import com.intellij.psi.util.PsiTreeUtil;
+import com.intellij.util.ArrayUtil;
+import com.intellij.util.IncorrectOperationException;
+import lombok.CustomLog;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * @author: Fedor.Korotkov
  */
-public class HaxeClassReferenceImpl extends HaxeExpressionImpl implements HaxeReference {
+@CustomLog
+public class HaxeClassReferenceImpl extends HaxeReferenceImpl {
+
+  //static {      // Take this out when finished debugging.
+  //  log.setLevel(LogLevel.DEBUG);
+  //}
+
+
   public HaxeClassReferenceImpl(ASTNode node) {
     super(node);
   }
@@ -56,7 +68,7 @@ public class HaxeClassReferenceImpl extends HaxeExpressionImpl implements HaxeRe
     return null;
   }
 
-  @Nonnull
+  @NotNull
   @Override
   public String getCanonicalText() {
     return getText();
@@ -68,14 +80,12 @@ public class HaxeClassReferenceImpl extends HaxeExpressionImpl implements HaxeRe
   }
 
   @Override
-  public PsiElement handleElementRename(String newElementName) throws IncorrectOperationException
-  {
+  public PsiElement handleElementRename(String newElementName) throws IncorrectOperationException {
     return this;
   }
 
   @Override
-  public PsiElement bindToElement(@Nonnull PsiElement element) throws IncorrectOperationException
-  {
+  public PsiElement bindToElement(@NotNull PsiElement element) throws IncorrectOperationException {
     return this;
   }
 
@@ -84,21 +94,25 @@ public class HaxeClassReferenceImpl extends HaxeExpressionImpl implements HaxeRe
     return false;
   }
 
-  @Nonnull
+  @NotNull
   @Override
   public Object[] getVariants() {
     return ArrayUtil.EMPTY_OBJECT_ARRAY;
   }
 
-  @Nonnull
+  @NotNull
   @Override
-  public HaxeClassResolveResult resolveHaxeClass() {
+  public HaxeResolveResult resolveHaxeClass() {
+    if(log.isTraceEnabled()) log.trace("Resolving " + getText());
     final HaxeFunctionType functionType = PsiTreeUtil.getChildOfType(this, HaxeFunctionType.class);
     HaxeTypeOrAnonymous typeOrAnonymous = PsiTreeUtil.getChildOfType(this, HaxeTypeOrAnonymous.class);
-    if (functionType != null && !functionType.getTypeOrAnonymousList().isEmpty()) {
-      typeOrAnonymous = functionType.getTypeOrAnonymousList().iterator().next();
+    if (functionType != null) {
+      HaxeFunctionReturnType returnType = functionType.getFunctionReturnType();
+      if(returnType != null && returnType.getTypeOrAnonymous() != null) {
+          typeOrAnonymous = returnType.getTypeOrAnonymous();
+      }
     }
     final HaxeType type = typeOrAnonymous != null ? typeOrAnonymous.getType() : PsiTreeUtil.getChildOfType(this, HaxeType.class);
-    return HaxeClassResolveResult.create(HaxeResolveUtil.tryResolveClassByQName(type));
+    return HaxeResolveResult.create(HaxeResolveUtil.tryResolveClassByQName(type));
   }
 }

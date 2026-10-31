@@ -1,5 +1,7 @@
 <!--
   ~ Copyright 2000-2013 JetBrains s.r.o.
+  ~ Copyright 2014-2014 AS3Boyan
+  ~ Copyright 2014-2014 Elias Ku
   ~
   ~ Licensed under the Apache License, Version 2.0 (the "License");
   ~ you may not use this file except in compliance with the License.
@@ -13,9 +15,8 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<idea-plugin version="2">
+<idea-plugin>
   <extensions defaultExtensionNs="com.intellij">
-    <plugins.haxe.module.config implementation="com.intellij.plugins.haxe.runner.debugger.HaxeFlexSDKExtension"/>
     <flex.breakpoint.type.provider
         implementation="com.intellij.plugins.haxe.runner.debugger.HaxeBreakpointType$HaxeBreakpointTypeProvider"/>
   </extensions>

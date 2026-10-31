@@ -1,4 +1,0 @@
-haXe File
-  PACKAGE_STATEMENT
-    PsiElement(package)('package')
-    PsiElement(;)(';')

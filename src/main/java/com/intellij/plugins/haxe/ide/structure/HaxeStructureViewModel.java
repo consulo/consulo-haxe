@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,31 +17,31 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
+import com.intellij.ide.IdeBundle;
+import com.intellij.ide.structureView.StructureViewModel;
+import com.intellij.ide.structureView.StructureViewModelBase;
+import com.intellij.ide.structureView.StructureViewTreeElement;
+import com.intellij.ide.structureView.impl.java.VisibilitySorter;
+import com.intellij.ide.util.treeView.smartTree.*;
+import com.intellij.openapi.editor.Editor;
+import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import consulo.application.AllIcons;
-import consulo.fileEditor.structureView.StructureViewModel;
-import consulo.fileEditor.structureView.StructureViewTreeElement;
-import consulo.fileEditor.structureView.tree.ActionPresentation;
-import consulo.fileEditor.structureView.tree.ActionPresentationData;
-import consulo.fileEditor.structureView.tree.Filter;
-import consulo.fileEditor.structureView.tree.TreeElement;
-import consulo.ide.IdeBundle;
-import consulo.language.editor.structureView.StructureViewModelBase;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
+import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiFile;
+import com.intellij.util.PlatformIcons;
 import org.jetbrains.annotations.NonNls;
-
-import jakarta.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
  */
 public class HaxeStructureViewModel extends StructureViewModelBase implements StructureViewModel.ElementInfoProvider {
-  public HaxeStructureViewModel(@Nonnull PsiFile psiFile) {
-    super(psiFile, new HaxeStructureViewElement(psiFile));
-   // withSorters(Sorter.ALPHA_SORTER, VisibilitySorter.INSTANCE);
+  public HaxeStructureViewModel(@NotNull PsiFile psiFile, @Nullable Editor editor) {
+    super(psiFile, editor, new HaxeStructureViewElement(psiFile));
+    withSorters(Sorter.ALPHA_SORTER, VisibilitySorter.INSTANCE);
     withSuitableClasses(HaxeNamedComponent.class, HaxeClass.class);
   }
 
@@ -48,7 +50,7 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
     return false;
   }
 
-  @Nonnull
+  @NotNull
   @Override
   public Filter[] getFilters() {
     return new Filter[]{ourFieldsFilter};
@@ -70,8 +72,8 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
     @NonNls public static final String ID = "SHOW_FIELDS";
 
     public boolean isVisible(TreeElement treeNode) {
-      if (!(treeNode instanceof HaxeStructureViewElement)) return true;
-      final PsiElement element = ((HaxeStructureViewElement)treeNode).getRealElement();
+      if (!(treeNode instanceof HaxeStructureViewElement structureViewElement)) return true;
+      final PsiElement element = structureViewElement.getRealElement();
 
       if (HaxeComponentType.typeOf(element) == HaxeComponentType.FIELD) {
         return false;
@@ -84,12 +86,16 @@ public class HaxeStructureViewModel extends StructureViewModelBase implements St
       return true;
     }
 
-    @Nonnull
+    @NotNull
     public ActionPresentation getPresentation() {
-      return new ActionPresentationData(IdeBundle.message("action.structureview.show.fields"),  null, AllIcons.Nodes.Field);
+      return new ActionPresentationData(
+        HaxeBundle.message("action.structureview.show.fields"),
+        null,
+        PlatformIcons.FIELD_ICON
+      );
     }
 
-    @Nonnull
+    @NotNull
     public String getName() {
       return ID;
     }

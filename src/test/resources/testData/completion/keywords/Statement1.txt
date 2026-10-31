@@ -1,0 +1,8 @@
+:INCLUDE
+var
+function
+while (<CARET>)
+
+:EXCLUDE
+else
+catch

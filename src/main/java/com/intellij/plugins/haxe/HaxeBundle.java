@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,23 +17,27 @@
  */
 package com.intellij.plugins.haxe;
 
-import consulo.util.lang.ref.SoftReference;
-import consulo.application.CommonBundle;
+import com.intellij.AbstractBundle;
+import com.intellij.DynamicBundle;
 import org.jetbrains.annotations.NonNls;
 import org.jetbrains.annotations.PropertyKey;
 
 import java.lang.ref.Reference;
+import java.lang.ref.SoftReference;
 import java.util.ResourceBundle;
 
-@Deprecated
-public class HaxeBundle {
+public class HaxeBundle extends DynamicBundle {
   private static Reference<ResourceBundle> ourBundle;
 
   @NonNls
-  private static final String BUNDLE = "com.intellij.plugins.haxe.HaxeBundle";
+  private static final String BUNDLE = "messages.HaxeBundle";
+
+  public HaxeBundle() {
+    super(BUNDLE);
+  }
 
   public static String message(@PropertyKey(resourceBundle = BUNDLE) String key, Object... params) {
-    return CommonBundle.message(getBundle(), key, params);
+    return  AbstractBundle.message(getBundle(), key, params);
   }
 
   private static ResourceBundle getBundle() {
@@ -41,7 +47,7 @@ public class HaxeBundle {
 
     if (bundle == null) {
       bundle = ResourceBundle.getBundle(BUNDLE);
-      ourBundle = new SoftReference<ResourceBundle>(bundle);
+      ourBundle = new SoftReference<>(bundle);
     }
     return bundle;
   }

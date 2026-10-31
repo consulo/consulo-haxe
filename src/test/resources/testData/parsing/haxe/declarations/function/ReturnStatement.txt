@@ -1,0 +1,24 @@
+Haxe File
+  MODULE
+    CLASS_DECLARATION
+      HaxePsiToken:class('class')
+      COMPONENT_NAME
+        IDENTIFIER
+          HaxePsiToken:ID('Main')
+      CLASS_BODY
+        HaxePsiToken:{('{')
+        METHOD_DECLARATION
+          HaxePsiToken:function('function')
+          COMPONENT_NAME
+            IDENTIFIER
+              HaxePsiToken:ID('test')
+          HaxePsiToken:(('(')
+          PARAMETER_LIST
+            <empty list>
+          HaxePsiToken:)(')')
+          RETURN_STATEMENT
+            HaxePsiToken:return('return')
+            CONSTANT_EXPRESSION
+              HaxePsiToken:LITINT('1')
+            HaxePsiToken:;(';')
+        HaxePsiToken:}('}')

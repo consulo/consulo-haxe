@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2018 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,34 +18,36 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
+import com.intellij.lang.CodeDocumentationAwareCommenter;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.CodeDocumentationAwareCommenter;
-import consulo.language.Language;
-import consulo.language.ast.IElementType;
-import consulo.language.psi.PsiComment;
-
-import jakarta.annotation.Nonnull;
+import com.intellij.psi.PsiComment;
+import com.intellij.psi.tree.IElementType;
 
 /**
  * @author: Fedor.Korotkov
  */
-@ExtensionImpl
 public class HaxeCommenter implements CodeDocumentationAwareCommenter {
+
+  public static final String SINGLE_LINE_PREFIX = "//";
+  public static final String BLOCK_COMMENT_PREFIX = "/*";
+  public static final String BLOCK_COMMENT_SUFFIX = "*/";
+  public static final String DOC_COMMENT_PREFIX = "/**";
+  public static final String DOC_COMMENT_LINE_PREFIX = "*";
+  public static final String DOC_COMMENT_SUFFIX = "**/";
+
   @Override
   public String getLineCommentPrefix() {
-    return "//";
+    return SINGLE_LINE_PREFIX;
   }
 
   @Override
   public String getBlockCommentPrefix() {
-    return "/*";
+    return BLOCK_COMMENT_PREFIX;
   }
 
   @Override
   public String getBlockCommentSuffix() {
-    return "*/";
+    return BLOCK_COMMENT_SUFFIX;
   }
 
   @Override
@@ -72,27 +77,21 @@ public class HaxeCommenter implements CodeDocumentationAwareCommenter {
 
   @Override
   public String getDocumentationCommentPrefix() {
-    return "/**";
+    return DOC_COMMENT_PREFIX;
   }
 
   @Override
   public String getDocumentationCommentLinePrefix() {
-    return "*";
+    return DOC_COMMENT_LINE_PREFIX;
   }
 
   @Override
   public String getDocumentationCommentSuffix() {
-    return "**/";
+    return DOC_COMMENT_SUFFIX;
   }
 
   @Override
   public boolean isDocumentationComment(PsiComment element) {
     return element.getTokenType() == HaxeTokenTypeSets.DOC_COMMENT;
-  }
-
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
   }
 }

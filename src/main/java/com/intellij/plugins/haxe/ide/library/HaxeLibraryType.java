@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,57 +17,75 @@
  */
 package com.intellij.plugins.haxe.ide.library;
 
-import com.intellij.plugins.haxe.HaxeIcons;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.application.Application;
-import consulo.content.library.*;
-import consulo.content.library.ui.LibraryEditorComponent;
-import consulo.content.library.ui.LibraryPropertiesEditor;
-import consulo.content.library.ui.LibraryRootsComponentDescriptor;
-import consulo.ui.image.Image;
-import jakarta.annotation.Nonnull;
+import com.intellij.openapi.module.Module;
+import com.intellij.openapi.module.ModuleType;
+import com.intellij.openapi.project.Project;
+import com.intellij.openapi.roots.libraries.*;
+import com.intellij.openapi.roots.libraries.ui.LibraryEditorComponent;
+import com.intellij.openapi.roots.libraries.ui.LibraryPropertiesEditor;
+import com.intellij.openapi.roots.libraries.ui.LibraryRootsComponentDescriptor;
+import com.intellij.openapi.roots.ui.configuration.FacetsProvider;
+import com.intellij.openapi.vfs.VirtualFile;
+import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+import javax.swing.*;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
-@ExtensionImpl
 public class HaxeLibraryType extends LibraryType<DummyLibraryProperties> {
-    public static final PersistentLibraryKind<DummyLibraryProperties> HAXE_LIBRARY = new PersistentLibraryKind<>("haXe") {
-        @Nonnull
-        @Override
-        public DummyLibraryProperties createDefaultProperties() {
-            return new DummyLibraryProperties();
-        }
+  public static final PersistentLibraryKind<DummyLibraryProperties> HAXE_LIBRARY =
+    new PersistentLibraryKind<DummyLibraryProperties>("Haxe") {
+      @NotNull
+      @Override
+      public DummyLibraryProperties createDefaultProperties() {
+        return new DummyLibraryProperties();
+      }
     };
 
-    public HaxeLibraryType() {
-        super(HAXE_LIBRARY);
-    }
+  public HaxeLibraryType() {
+    super(HAXE_LIBRARY);
+  }
 
-    @Nonnull
-    @Override
-    public String getCreateActionName() {
-        return "haXe";
-    }
+  @NotNull
+  @Override
+  public String getCreateActionName() {
+    return "Haxe";
+  }
 
-    @Nonnull
-    @Override
-    public LibraryRootsComponentDescriptor createLibraryRootsComponentDescriptor() {
-        return new HaxeLibraryRootsComponentDescriptor();
-    }
+  @Override
+  public boolean isSuitableModule(@NotNull Module module, @NotNull FacetsProvider facetsProvider) {
+    return ModuleType.get(module).equals(HaxeModuleType.getInstance());
+  }
 
-    @Override
-    public LibraryPropertiesEditor createPropertiesEditor(@Nonnull LibraryEditorComponent<DummyLibraryProperties> component) {
-        return null;
-    }
+  @Override
+  public NewLibraryConfiguration createNewLibrary(@NotNull JComponent parentComponent,
+                                                  @Nullable VirtualFile contextDirectory,
+                                                  @NotNull Project project) {
 
-    @Override
-    public Image getIcon() {
-        return HaxeIcons.Haxe;
-    }
+    return LibraryTypeService.getInstance()
+      .createLibraryFromFiles(createLibraryRootsComponentDescriptor(), parentComponent, contextDirectory, this, project);
+  }
 
-    public static HaxeLibraryType getInstance() {
-        return Application.get().getExtensionPoint(LibraryType.class).findExtension(HaxeLibraryType.class);
-    }
+  @NotNull
+  @Override
+  public LibraryRootsComponentDescriptor createLibraryRootsComponentDescriptor() {
+    return new HaxeLibraryRootsComponentDescriptor();
+  }
+
+  @Override
+  public LibraryPropertiesEditor createPropertiesEditor(@NotNull LibraryEditorComponent<DummyLibraryProperties> component) {
+    return null;
+  }
+
+  @Override
+  public @Nullable Icon getIcon(@Nullable DummyLibraryProperties properties) {
+    return icons.HaxeIcons.HAXE_LOGO;
+  }
+
+  public static HaxeLibraryType getInstance() {
+    return LibraryType.EP_NAME.findExtension(HaxeLibraryType.class);
+  }
 }
