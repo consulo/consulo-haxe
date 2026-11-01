@@ -65,6 +65,8 @@
                             <sources>
                                 <source>common/src/main/java</source>
                                 <source>display-protocol/src/main/java</source>
+                                <source>debuggers/dap-protocol/src/main/java</source>
+                                <source>debuggers/eval-debugger/src/main/java</source>
                             </sources>
                         </configuration>
                     </execution>

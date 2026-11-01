@@ -1,6 +1,6 @@
 package com.intellij.plugins.haxe.runner.debugger.dap;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Builds the access-path EXPRESSION for a variable-tree node

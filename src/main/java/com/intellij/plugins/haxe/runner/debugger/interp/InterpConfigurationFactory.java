@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
+import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 import consulo.execution.configuration.ConfigurationFactory;
 import consulo.execution.configuration.ConfigurationType;
 import consulo.execution.configuration.RunConfiguration;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import icons.HaxeIcons;
-import javax.swing.Icon;
 
 /**
  * The Haxe INTERPRETER flavour of the Haxe run configuration group
@@ -22,13 +22,13 @@ public class InterpConfigurationFactory extends ConfigurationFactory {
   }
 
   @Override
-  public String getName() {
-    return HaxeDebuggerBundle.message("interp.runner.configuration.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeDebuggerBundle.messageValue("interp.runner.configuration.name");
   }
 
   @Override
-  public Icon getIcon() {
-    return HaxeIcons.DEBUGGER_EVAL;
+  public Image getIcon() {
+    return icons.HaxeIcons.DEBUGGER_EVAL;
   }
 
   @Override

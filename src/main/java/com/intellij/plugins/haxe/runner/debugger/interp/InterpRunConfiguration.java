@@ -1,5 +1,10 @@
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
+import consulo.process.ProcessHandler;
+import consulo.execution.process.ProcessTerminatedListener;
+import consulo.execution.configuration.CommandLineState;
+import consulo.execution.configuration.fragment.RunConfigurationFragment;
 import consulo.process.ExecutionException;
 import consulo.execution.executor.Executor;
 import consulo.execution.configuration.ConfigurationFactory;
@@ -10,20 +15,16 @@ import consulo.execution.configuration.RuntimeConfigurationError;
 import consulo.execution.RuntimeConfigurationException;
 import consulo.execution.runner.ExecutionEnvironment;
 import consulo.module.Module;
-import consulo.execution.configuration.ui.SettingsEditor;
 import consulo.project.Project;
 import consulo.util.xml.serializer.InvalidDataException;
 import consulo.util.xml.serializer.JDOMExternalizerUtil;
 import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.config.HaxeTarget;
-import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
 import com.intellij.plugins.haxe.v2.buildsystem.HxmlFileParser;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
-import com.intellij.plugins.haxe.v2.runconfig.HaxeLaunchScopes;
-import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.process.cmd.ParametersListUtil;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -73,8 +74,8 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
   }
 
   @Override
-  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
-    return new InterpRunConfigurationEditor(getProject());
+  public List<RunConfigurationFragment<?>> createFragments() {
+    return List.of(new InterpCompilationFragment());
   }
 
   @Override
@@ -91,7 +92,14 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
   public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     HaxeProjectTrust.requireTrustForRun(getProject());
     requireModule();
-    return new DapCommandLineRunningState(env, () -> createCommandLine(List.of()));
+    return new CommandLineState(env) {
+      @Override
+      protected ProcessHandler startProcess() throws ExecutionException {
+        ProcessHandler handler = DapExecutableRunConfigurationBase.startProcessHandler(createCommandLine(List.of()));
+        ProcessTerminatedListener.attach(handler, getProject());
+        return handler;
+      }
+    };
   }
 
   // --- resolution ---
@@ -101,7 +109,7 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
    * (e.g. the debugger define) inserted BEFORE the trailing {@code --interp}
    * so they always belong to the compilation itself.
    */
-  GeneralCommandLine createCommandLine(List<String> extraArguments) throws ExecutionException {
+  public GeneralCommandLine createCommandLine(List<String> extraArguments) throws ExecutionException {
     if (compilerArguments.isBlank()) {
       throw new ExecutionException(HaxeDebuggerBundle.message("interp.runner.no.arguments"));
     }
@@ -140,19 +148,7 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
     return workingDirectory.isBlank() ? baseDirectory() : resolveAgainstModule(workingDirectory);
   }
 
-  /**
-   * Console links resolve inside the named hxml's classpaths, else the working
-   * directory, before the project at large. The interpreter has no build step
-   * to take them from: the compile is the run.
-   */
-  @Override
-  public GlobalSearchScope getSearchScope() {
-    Path workDirectory = resolveWorkingDirectory();
-    Path hxml = namedHxml(workDirectory);
-    if (hxml != null) return HaxeLaunchScopes.forBuildFile(getProject(), hxml.toString());
-    List<String> directories = workDirectory == null ? List.of() : List.of(workDirectory.toString());
-    return HaxeLaunchScopes.forDirectories(getProject(), directories);
-  }
+  // Consulo: TODO upstream scopes console links to the named hxml's classpaths (HaxeLaunchScopes, still in legacy/)
 
   /** The first argument naming an existing hxml, resolved against the working directory as the compiler does. */
   private @Nullable Path namedHxml(@Nullable Path workDirectory) {
