@@ -17,6 +17,7 @@ package com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
 
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
+import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.document.FileDocumentManager;
 import consulo.execution.configuration.RunProfile;
@@ -72,7 +73,7 @@ public class HxcppIntellijDebugRunner extends DefaultProgramRunner {
     Project project = env.getProject();
     HxcppIntellijRunConfiguration configuration = (HxcppIntellijRunConfiguration)env.getRunProfile();
     Module module = configuration.requireModule();
-    List<String> sourceDirectories = sourceDirectories(module);
+    List<String> sourceDirectories = sourceDirectories(configuration, module);
 
     FileDocumentManager.getInstance().saveAllDocuments();
 
@@ -116,8 +117,10 @@ public class HxcppIntellijDebugRunner extends DefaultProgramRunner {
     }
   }
 
-  // Consulo: upstream takes the build step's classpaths; the module's source roots stand in for them
-  private static List<String> sourceDirectories(Module module) {
+  /** The build step's classpaths; without a build step the module's source roots stand in for them. */
+  private static List<String> sourceDirectories(HxcppIntellijRunConfiguration configuration, Module module) {
+    List<String> buildStepDirectories = HaxeActionBeforeRunTaskProvider.buildStepSourceDirectories(configuration);
+    if (!buildStepDirectories.isEmpty()) return buildStepDirectories;
     List<String> directories = new ArrayList<>();
     for (VirtualFile root : ModuleRootManager.getInstance(module).getSourceRoots()) {
       directories.add(root.getPath());

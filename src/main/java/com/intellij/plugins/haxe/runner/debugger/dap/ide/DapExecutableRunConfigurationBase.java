@@ -20,6 +20,7 @@ import consulo.util.xml.serializer.JDOMExternalizerUtil;
 import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.v2.buildtools.HxcppExecutables;
+import com.intellij.plugins.haxe.v2.runconfig.HaxeActionBeforeRunTaskProvider;
 import consulo.process.cmd.ParametersListUtil;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -129,8 +130,7 @@ public abstract class DapExecutableRunConfigurationBase extends DapRunConfigurat
    */
   public @Nullable Path resolveExecutableOrNull() {
     if (executablePath.isBlank()) return null;
-    // Consulo: TODO ${executable} comes from the Haxe build step (HaxeActionBeforeRunTaskProvider, still in legacy/)
-    if (usesBuiltExecutable()) return null;
+    if (usesBuiltExecutable()) return HaxeActionBeforeRunTaskProvider.builtExecutable(this);
     return resolveAgainstModule(executablePath);
   }
 

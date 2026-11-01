@@ -7,6 +7,7 @@ open module com.intellij.plugins.haxe {
 
   requires consulo.application.api;
   requires consulo.application.content.api;
+  requires consulo.build.ui.api;
   requires consulo.base.icon.library;
   requires consulo.code.editor.api;
   requires consulo.color.scheme.api;
@@ -238,6 +239,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.v2.compiler.settings.ui;
   exports com.intellij.plugins.haxe.v2.display;
   exports com.intellij.plugins.haxe.v2.editor;
+  exports com.intellij.plugins.haxe.v2.runconfig;
   exports com.intellij.plugins.haxe.v2.testing;
   exports consulo.haxe;
   exports consulo.haxe.annotator;
