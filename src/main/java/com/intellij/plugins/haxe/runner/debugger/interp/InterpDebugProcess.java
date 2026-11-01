@@ -15,6 +15,14 @@
  */
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
+import consulo.virtualFileSystem.util.VirtualFileUtil;
+import consulo.execution.debugger.dap.protocol.event.StoppedEvent;
+import consulo.execution.debugger.dap.protocol.StackTraceResult;
+import consulo.execution.debugger.dap.protocol.StackTraceArguments;
+import consulo.execution.debugger.dap.protocol.StackFrame;
+import consulo.execution.debugger.dap.protocol.Breakpoint;
 import com.intellij.plugins.haxe.runner.debugger.HaxeBreakpointType;
 import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerEditorsProvider;
 import com.intellij.plugins.haxe.runner.debugger.dap.HaxeSourceMappingDAP;
@@ -23,6 +31,7 @@ import com.intellij.plugins.haxe.runner.debugger.dap.transport.DapConnection;
 import com.intellij.plugins.haxe.runner.debugger.eval.EvalDebugAdapter;
 import consulo.component.ProcessCanceledException;
 import consulo.execution.debug.XDebugSession;
+import consulo.execution.debug.breakpoint.XLineBreakpoint;
 import consulo.execution.debug.breakpoint.XLineBreakpointType;
 import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
 import consulo.execution.debugger.dap.DAPDebugProcess;
@@ -57,6 +66,8 @@ public class InterpDebugProcess extends DAPDebugProcess {
   private final ProcessHandler myProcessHandler;
   private final List<String> mySourceDirectories;
   private final XDebuggerEditorsProvider myEditorsProvider = new HaxeDebuggerEditorsProvider();
+  /** The adapter's id of each breakpoint, from its setBreakpoints answers. */
+  private final Map<XLineBreakpoint<?>, Integer> myBreakpointIds = new ConcurrentHashMap<>();
 
   public InterpDebugProcess(XDebugSession session,
                             EvalDebugAdapter adapter,
@@ -108,6 +119,55 @@ public class InterpDebugProcess extends DAPDebugProcess {
       }
       return file != null ? file.getPath() : null;
     });
+  }
+
+  @Override
+  protected void updateBreakpointState(XLineBreakpoint<?> lineBreakpoint, Breakpoint breakpoint) {
+    if (breakpoint.id != null) {
+      myBreakpointIds.put(lineBreakpoint, breakpoint.id);
+    }
+    super.updateBreakpointState(lineBreakpoint, breakpoint);
+  }
+
+  /**
+   * The eval VM reports a breakpoint stop without naming the breakpoint, and
+   * without the id the session treats the stop as a plain suspension (no log
+   * message, no "don't suspend"): the id is recovered from the top frame's
+   * position before the stop is handled.
+   */
+  @Override
+  protected void onStopped(StoppedEvent event) {
+    boolean unnamedBreakpoint = "breakpoint".equals(event.reason)
+                                && (event.hitBreakpointIds == null || event.hitBreakpointIds.length == 0);
+    if (!unnamedBreakpoint) {
+      super.onStopped(event);
+      return;
+    }
+    StackTraceArguments arguments = new StackTraceArguments();
+    arguments.threadId = event.threadId == null ? 0 : event.threadId;
+    arguments.levels = 1;
+    getDAP().stackTrace(arguments).whenComplete((trace, error) -> {
+      Integer id = trace == null ? null : breakpointAt(trace);
+      if (id != null) {
+        event.hitBreakpointIds = new int[]{id};
+      }
+      super.onStopped(event);
+    });
+  }
+
+  private @Nullable Integer breakpointAt(StackTraceResult trace) {
+    if (trace.stackFrames == null || trace.stackFrames.length == 0) return null;
+    StackFrame top = trace.stackFrames[0];
+    if (top.source == null || top.source.path == null) return null;
+    String path = FileUtil.toSystemIndependentName(top.source.path);
+    int line = createContext().lineMapper().fromDAP(top.line);
+    for (Map.Entry<XLineBreakpoint<?>, Integer> entry : myBreakpointIds.entrySet()) {
+      XLineBreakpoint<?> breakpoint = entry.getKey();
+      if (breakpoint.getLine() == line && path.equals(FileUtil.toSystemIndependentName(VirtualFileUtil.urlToPath(breakpoint.getFileUrl())))) {
+        return entry.getValue();
+      }
+    }
+    return null;
   }
 
   @Override
