@@ -16,69 +16,60 @@
 package com.intellij.plugins.haxe.ide;
 
 import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.plugins.haxe.HaxeIcons;
 import com.intellij.plugins.haxe.nmml.NMMLFileType;
-import consulo.application.AllIcons;
 import consulo.fileTemplate.FileTemplate;
 import consulo.fileTemplate.FileTemplateManager;
+import consulo.haxe.icon.HaxeIconGroup;
+import consulo.platform.base.icon.PlatformIconGroup;
 import consulo.ui.image.Image;
 import consulo.util.collection.ContainerUtil;
 import consulo.util.collection.SmartList;
-import consulo.util.lang.function.Condition;
 
 import jakarta.annotation.Nonnull;
+
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 public class HaxeFileTemplateUtil {
-  private final static String HAXE_TEMPLATE_PREFIX = "Haxe ";
+    private final static String HAXE_TEMPLATE_PREFIX = "Haxe ";
 
-  public static List<FileTemplate> getApplicableTemplates() {
-    return getApplicableTemplates(new Condition<FileTemplate>() {
-      @Override
-      public boolean value(FileTemplate fileTemplate) {
-        return HaxeFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension());
-      }
-    });
-  }
-
-  public static List<FileTemplate> getNMMLTemplates() {
-    return getApplicableTemplates(new consulo.util.lang.function.Condition<FileTemplate>() {
-      @Override
-      public boolean value(FileTemplate fileTemplate) {
-        return NMMLFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension());
-      }
-    });
-  }
-
-  public static List<FileTemplate> getApplicableTemplates(consulo.util.lang.function.Condition<FileTemplate> filter) {
-    List<FileTemplate> applicableTemplates = new SmartList<FileTemplate>();
-    applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance().getInternalTemplates(), filter));
-    applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance().getAllTemplates(), filter));
-    return applicableTemplates;
-  }
-
-  public static String getTemplateShortName(String templateName) {
-    if (templateName.startsWith(HAXE_TEMPLATE_PREFIX)) {
-      return templateName.substring(HAXE_TEMPLATE_PREFIX.length());
+    public static List<FileTemplate> getApplicableTemplates() {
+        return getApplicableTemplates(fileTemplate -> HaxeFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension()));
     }
-    return templateName;
-  }
 
-  @Nonnull
-  public static Image getTemplateIcon(String name) {
-    name = getTemplateShortName(name);
-    if ("Class".equals(name)) {
-      return AllIcons.Nodes.Class;
+    public static List<FileTemplate> getNMMLTemplates() {
+        return getApplicableTemplates(fileTemplate -> NMMLFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension()));
     }
-    else if ("Interface".equals(name)) {
-      return AllIcons.Nodes.Interface;
+
+    public static List<FileTemplate> getApplicableTemplates(Predicate<FileTemplate> filter) {
+        List<FileTemplate> applicableTemplates = new SmartList<>();
+        applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance().getInternalTemplates(), filter));
+        applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance().getAllTemplates(), filter));
+        return applicableTemplates;
     }
-    else if ("Enum".equals(name)) {
-      return AllIcons.Nodes.Enum;
+
+    public static String getTemplateShortName(String templateName) {
+        if (templateName.startsWith(HAXE_TEMPLATE_PREFIX)) {
+            return templateName.substring(HAXE_TEMPLATE_PREFIX.length());
+        }
+        return templateName;
     }
-    return HaxeIcons.Haxe;
-  }
+
+    @Nonnull
+    public static Image getTemplateIcon(String name) {
+        name = getTemplateShortName(name);
+        if ("Class".equals(name)) {
+            return PlatformIconGroup.nodesClass();
+        }
+        else if ("Interface".equals(name)) {
+            return PlatformIconGroup.nodesInterface();
+        }
+        else if ("Enum".equals(name)) {
+            return PlatformIconGroup.nodesEnum();
+        }
+        return HaxeIconGroup.haxe();
+    }
 }

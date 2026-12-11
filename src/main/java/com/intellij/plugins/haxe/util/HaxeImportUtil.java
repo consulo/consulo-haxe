@@ -17,24 +17,16 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-import jakarta.annotation.Nonnull;
-
-import consulo.util.lang.function.Condition;
-import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementRegular;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementWithInSupport;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementWithWildcard;
-import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.plugins.haxe.lang.psi.HaxeRecursiveVisitor;
-import com.intellij.plugins.haxe.lang.psi.HaxeReference;
-import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
+import com.intellij.plugins.haxe.lang.psi.*;
+import consulo.annotation.access.RequiredReadAction;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.util.collection.ContainerUtil;
+import jakarta.annotation.Nonnull;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * Created by fedorkorotkov.
@@ -43,21 +35,18 @@ public class HaxeImportUtil
 {
 	public static List<HaxeImportStatementRegular> findUnusedImports(PsiFile file)
 	{
-		final List<HaxeClass> classesInFile = getReferencedClasses(file);
+		List<HaxeClass> classesInFile = getReferencedClasses(file);
 
-		List<HaxeImportStatementRegular> filteredUsefulImports = new ArrayList<HaxeImportStatementRegular>();
+		List<HaxeImportStatementRegular> filteredUsefulImports = new ArrayList<>();
 
 		List<HaxeImportStatementRegular> allImportStatements = UsefulPsiTreeUtil.getAllImportStatements(file);
-		final List<HaxeImportStatementRegular> usefulImportStatements = ContainerUtil.findAll(allImportStatements,
-				new consulo.util.lang.function.Condition<HaxeImportStatementRegular>()
-		{
-			@Override
-			public boolean value(HaxeImportStatementRegular statement)
-			{
-				final HaxeImportStatementRegular regularImport = statement;
+		List<HaxeImportStatementRegular> usefulImportStatements = ContainerUtil.findAll(
+			allImportStatements,
+			statement -> {
+				HaxeImportStatementRegular regularImport = statement;
 				if(regularImport != null)
 				{
-					final HaxeReferenceExpression referenceExpression = regularImport.getReferenceExpression();
+					HaxeReferenceExpression referenceExpression = regularImport.getReferenceExpression();
 
 					if(referenceExpression.resolve() == null)
 					{
@@ -74,29 +63,25 @@ public class HaxeImportUtil
 				}
 				return false;
 			}
-		});
+		);
 
 		boolean alreadyAdded = false;
 
-		for(int i = 0; i < usefulImportStatements.size(); i++)
-		{
-			for(int j = 0; j < filteredUsefulImports.size(); j++)
-			{
-				if(usefulImportStatements.get(i).getReferenceExpression().getText().equals(filteredUsefulImports.get(j).getReferenceExpression()
-						.getText()))
-				{
+		for (HaxeImportStatementRegular usefulImportStatement : usefulImportStatements) {
+			for (HaxeImportStatementRegular filteredUsefulImport : filteredUsefulImports) {
+				if (usefulImportStatement.getReferenceExpression().getText()
+					.equals(filteredUsefulImport.getReferenceExpression().getText())) {
 					alreadyAdded = true;
 					break;
 				}
 			}
 
-			if(!alreadyAdded)
-			{
-				filteredUsefulImports.add(usefulImportStatements.get(i));
+			if (!alreadyAdded) {
+				filteredUsefulImports.add(usefulImportStatement);
 			}
 		}
 
-		List<HaxeImportStatementRegular> uselessImportStatements = new ArrayList<HaxeImportStatementRegular>(allImportStatements);
+		List<HaxeImportStatementRegular> uselessImportStatements = new ArrayList<>(allImportStatements);
 		uselessImportStatements.removeAll(filteredUsefulImports);
 
 		return uselessImportStatements;
@@ -104,7 +89,7 @@ public class HaxeImportUtil
 
 	public static List<HaxeClass> getReferencedClasses(PsiFile file)
 	{
-		final List<HaxeClass> classesInFile = new ArrayList<HaxeClass>();
+		final List<HaxeClass> classesInFile = new ArrayList<>();
 		file.acceptChildren(new HaxeRecursiveVisitor()
 		{
 			@Override
@@ -144,10 +129,11 @@ public class HaxeImportUtil
 
 	public static List<HaxeImportStatementWithInSupport> findUnusedInImports(PsiFile file)
 	{
-		final List<String> referencesInFile = new ArrayList<String>();
+		final List<String> referencesInFile = new ArrayList<>();
 		file.acceptChildren(new HaxeRecursiveVisitor()
 		{
 			@Override
+			@RequiredReadAction
 			public void visitElement(PsiElement element)
 			{
 				super.visitElement(element);
@@ -176,18 +162,13 @@ public class HaxeImportUtil
 			}
 		});
 
-		List<HaxeImportStatementWithInSupport> filteredUsefulImports = new ArrayList<HaxeImportStatementWithInSupport>();
+		List<HaxeImportStatementWithInSupport> filteredUsefulImports = new ArrayList<>();
 
 		List<HaxeImportStatementWithInSupport> allImportStatementWithInSupports = UsefulPsiTreeUtil.getAllInImportStatements(file);
-		List<HaxeImportStatementWithInSupport> usefulImportStatementWithInSupports = ContainerUtil.findAll(allImportStatementWithInSupports,
-				new consulo.util.lang.function.Condition<HaxeImportStatementWithInSupport>()
-		{
-			@Override
-			public boolean value(HaxeImportStatementWithInSupport importStatementWithInSupport)
-			{
-				return referencesInFile.contains(importStatementWithInSupport.getIdentifier().getText());
-			}
-		});
+		List<HaxeImportStatementWithInSupport> usefulImportStatementWithInSupports = ContainerUtil.findAll(
+			allImportStatementWithInSupports,
+			importStatementWithInSupport -> referencesInFile.contains(importStatementWithInSupport.getIdentifier().getText())
+		);
 
 		boolean alreadyAdded = false;
 
@@ -195,9 +176,10 @@ public class HaxeImportUtil
 		{
 			for(int j = 0; j < filteredUsefulImports.size(); j++)
 			{
-				if(usefulImportStatementWithInSupports.get(i).getReferenceExpression().getText().equals(filteredUsefulImports.get(j)
-						.getReferenceExpression().getText()) && usefulImportStatementWithInSupports.get(i).getIdentifier().getText().equals
-						(filteredUsefulImports.get(j).getIdentifier().getText()))
+				if(usefulImportStatementWithInSupports.get(i).getReferenceExpression().getText()
+					.equals(filteredUsefulImports.get(j).getReferenceExpression().getText())
+					&& usefulImportStatementWithInSupports.get(i).getIdentifier().getText()
+					.equals(filteredUsefulImports.get(j).getIdentifier().getText()))
 				{
 					alreadyAdded = true;
 					break;
@@ -210,8 +192,7 @@ public class HaxeImportUtil
 			}
 		}
 
-		List<HaxeImportStatementWithInSupport> uselessImportStatements = new ArrayList<HaxeImportStatementWithInSupport>
-				(allImportStatementWithInSupports);
+		List<HaxeImportStatementWithInSupport> uselessImportStatements = new ArrayList<>(allImportStatementWithInSupports);
 		uselessImportStatements.removeAll(filteredUsefulImports);
 
 		return uselessImportStatements;
@@ -219,8 +200,8 @@ public class HaxeImportUtil
 
 	public static List<HaxeImportStatementWithWildcard> findUnusedInImportsWithWildcards(PsiFile file)
 	{
-		final List<HaxeClass> classesInFile = new ArrayList<HaxeClass>();
-		final List<HaxeReference> referenceList = new ArrayList<HaxeReference>();
+		final List<HaxeClass> classesInFile = new ArrayList<>();
+		final List<HaxeReference> referenceList = new ArrayList<>();
 		file.acceptChildren(new HaxeRecursiveVisitor()
 		{
 			@Override
@@ -263,15 +244,12 @@ public class HaxeImportUtil
 
 		classesInFile.removeAll(alreadyImportedClassList);
 
-		List<HaxeImportStatementWithWildcard> filteredUsefulImports = new ArrayList<HaxeImportStatementWithWildcard>();
+		List<HaxeImportStatementWithWildcard> filteredUsefulImports = new ArrayList<>();
 
 		List<HaxeImportStatementWithWildcard> allImportStatementsWithWildcard = UsefulPsiTreeUtil.getAllImportStatementsWithWildcard(file);
-		List<HaxeImportStatementWithWildcard> usefulImportStatementWithInSupports = ContainerUtil.findAll(allImportStatementsWithWildcard,
-				new Condition<HaxeImportStatementWithWildcard>()
-		{
-			@Override
-			public boolean value(HaxeImportStatementWithWildcard importStatementWithInSupport)
-			{
+		List<HaxeImportStatementWithWildcard> usefulImportStatementWithInSupports = ContainerUtil.findAll(
+			allImportStatementsWithWildcard,
+			importStatementWithInSupport -> {
 				String qName = UsefulPsiTreeUtil.getQNameForImportStatementWithWildcardType(importStatementWithInSupport);
 				boolean wildcardForType = UsefulPsiTreeUtil.isImportStatementWildcardForType(qName);
 
@@ -303,40 +281,36 @@ public class HaxeImportUtil
 
 				return false;
 			}
-		});
+		);
 
 		boolean alreadyAdded = false;
 
-		for(int i = 0; i < usefulImportStatementWithInSupports.size(); i++)
-		{
-			for(int j = 0; j < filteredUsefulImports.size(); j++)
-			{
-				if(usefulImportStatementWithInSupports.get(i).getReferenceExpression().getText().equals(filteredUsefulImports.get(j)
-						.getReferenceExpression().getText()))
-				{
+		for (HaxeImportStatementWithWildcard usefulImportStatementWithInSupport : usefulImportStatementWithInSupports) {
+			for (HaxeImportStatementWithWildcard filteredUsefulImport : filteredUsefulImports) {
+				if (usefulImportStatementWithInSupport.getReferenceExpression().getText()
+					.equals(filteredUsefulImport.getReferenceExpression().getText())) {
 					alreadyAdded = true;
 					break;
 				}
 			}
 
-			if(!alreadyAdded)
-			{
-				filteredUsefulImports.add(usefulImportStatementWithInSupports.get(i));
+			if (!alreadyAdded) {
+				filteredUsefulImports.add(usefulImportStatementWithInSupport);
 			}
 		}
 
-		List<HaxeImportStatementWithWildcard> uselessImportStatements = new ArrayList<HaxeImportStatementWithWildcard>
-				(allImportStatementsWithWildcard);
+		List<HaxeImportStatementWithWildcard> uselessImportStatements = new ArrayList<>(allImportStatementsWithWildcard);
 		uselessImportStatements.removeAll(filteredUsefulImports);
 
 		return uselessImportStatements;
 	}
 
+	@RequiredReadAction
 	public static List<HaxeClass> getAlreadyImportedClasses(PsiFile file, List<HaxeClass> classesInFile)
 	{
 		List<HaxeImportStatementRegular> importStatements = UsefulPsiTreeUtil.getAllImportStatements(file);
 
-		List<HaxeClass> alreadyImportedClassList = new ArrayList<HaxeClass>();
+		List<HaxeClass> alreadyImportedClassList = new ArrayList<>();
 
 		for(HaxeImportStatementRegular importStatementRegular : importStatements)
 		{
@@ -362,11 +336,13 @@ public class HaxeImportUtil
 		return alreadyImportedClassList;
 	}
 
-	public static List<HaxeClass> getClassesUsedFromImportStatementWithWildcard(PsiFile file,
-			HaxeImportStatementWithWildcard importStatementWithWildcard)
+	@RequiredReadAction
+	public static List<HaxeClass> getClassesUsedFromImportStatementWithWildcard(
+		PsiFile file,
+		HaxeImportStatementWithWildcard importStatementWithWildcard)
 	{
-		List<HaxeClass> classesForImportStatementWithWildcard = UsefulPsiTreeUtil.getClassesForImportStatementWithWildcard
-				(importStatementWithWildcard);
+		List<HaxeClass> classesForImportStatementWithWildcard =
+			UsefulPsiTreeUtil.getClassesForImportStatementWithWildcard(importStatementWithWildcard);
 
 		final List<HaxeClass> referencedClasses = getReferencedClasses(file);
 		List<HaxeClass> alreadyImportedClasses = getAlreadyImportedClasses(file, referencedClasses);
@@ -374,15 +350,10 @@ public class HaxeImportUtil
 		referencedClasses.removeAll(alreadyImportedClasses);
 		classesForImportStatementWithWildcard.removeAll(alreadyImportedClasses);
 
-		List<HaxeClass> classesUsedClassesFromImportStatementWithWildcard = ContainerUtil.findAll(classesForImportStatementWithWildcard,
-				new consulo.util.lang.function.Condition<HaxeClass>()
-		{
-			@Override
-			public boolean value(HaxeClass haxeClass)
-			{
-				return referencedClasses.contains(haxeClass);
-			}
-		});
+		List<HaxeClass> classesUsedClassesFromImportStatementWithWildcard = ContainerUtil.findAll(
+			classesForImportStatementWithWildcard,
+			haxeClass -> referencedClasses.contains(haxeClass)
+		);
 
 		return classesUsedClassesFromImportStatementWithWildcard;
 	}
