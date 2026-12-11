@@ -17,48 +17,32 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
-
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.lang.psi.*;
+import consulo.annotation.access.RequiredReadAction;
 import consulo.application.util.query.Query;
 import consulo.language.ast.ASTNode;
-import consulo.language.psi.PsiComment;
-import consulo.language.psi.PsiFile;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.*;
+import consulo.language.psi.util.PsiTreeUtil;
 import consulo.module.content.DirectoryIndex;
 import consulo.project.Project;
 import consulo.util.collection.ArrayUtil;
 import consulo.util.collection.SmartList;
-import consulo.util.lang.function.Condition;
-import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
-import com.intellij.plugins.haxe.lang.psi.HaxeIdentifier;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementRegular;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementWithInSupport;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementWithWildcard;
-import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.plugins.haxe.lang.psi.HaxePsiCompositeElement;
-import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiManager;
-import consulo.language.psi.PsiWhiteSpace;
-import consulo.language.ast.IElementType;
-import consulo.language.psi.util.PsiTreeUtil;
 import consulo.virtualFileSystem.VirtualFile;
+import jakarta.annotation.Nonnull;
+import jakarta.annotation.Nullable;
+
+import java.util.*;
+import java.util.function.Predicate;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 public class UsefulPsiTreeUtil
 {
 	@Nullable
+	@RequiredReadAction
 	public static PsiElement getFirstChildSkipWhiteSpacesAndComments(@Nullable PsiElement root)
 	{
 		if(root == null)
@@ -76,40 +60,29 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nullable
+	@RequiredReadAction
 	public static PsiElement getPrevSiblingSkipWhiteSpacesAndComments(@Nullable PsiElement sibling, boolean strictly)
 	{
-		return getPrevSiblingSkipingCondition(sibling, new Condition<PsiElement>()
-		{
-			@Override
-			public boolean value(PsiElement element)
-			{
-				return isWhitespaceOrComment(element);
-			}
-		}, strictly);
+		return getPrevSiblingSkipingCondition(sibling, UsefulPsiTreeUtil::isWhitespaceOrComment, strictly);
 	}
 
 	@Nullable
+	@RequiredReadAction
 	public static PsiElement getPrevSiblingSkipWhiteSpaces(@Nullable PsiElement sibling, boolean strictly)
 	{
-		return getPrevSiblingSkipingCondition(sibling, new Condition<PsiElement>()
-		{
-			@Override
-			public boolean value(PsiElement element)
-			{
-				return element instanceof PsiWhiteSpace;
-			}
-		}, strictly);
+		return getPrevSiblingSkipingCondition(sibling, element -> element instanceof PsiWhiteSpace, strictly);
 	}
 
 	@Nullable
-	public static PsiElement getPrevSiblingSkipingCondition(@Nullable PsiElement sibling, Condition<PsiElement> condition, boolean strictly)
+	@RequiredReadAction
+	public static PsiElement getPrevSiblingSkipingCondition(@Nullable PsiElement sibling, Predicate<PsiElement> condition, boolean strictly)
 	{
 		if(sibling == null)
 		{
 			return null;
 		}
 		PsiElement result = strictly ? sibling.getPrevSibling() : sibling;
-		while(result != null && condition.value(result))
+		while(result != null && condition.test(result))
 		{
 			result = result.getPrevSibling();
 		}
@@ -137,6 +110,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nullable
+	@RequiredReadAction
 	public static HaxeImportStatementRegular findImportByClassName(@Nonnull PsiElement psiElement, String className)
 	{
 		final List<HaxeImportStatementRegular> haxeImportStatementList = getAllImportStatements(psiElement);
@@ -151,6 +125,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nullable
+	@RequiredReadAction
 	public static HaxeImportStatementWithInSupport findImportWithInByClassName(@Nonnull PsiElement psiElement, String className)
 	{
 		final List<HaxeImportStatementWithInSupport> haxeImportStatementList = getAllInImportStatements(psiElement);
@@ -165,6 +140,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static boolean importStatementForClassName(HaxeImportStatementRegular importStatement, String className)
 	{
 		final HaxeImportStatementRegular regularImport = importStatement;
@@ -179,6 +155,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static boolean importInStatementForClassName(HaxeImportStatementWithInSupport importStatementWithInSupport, String classname)
 	{
 		HaxeIdentifier identifier = importStatementWithInSupport.getIdentifier();
@@ -191,6 +168,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static String getQNameForImportStatementWithWildcardType(HaxeImportStatementWithWildcard importStatement)
 	{
 		final HaxeExpression expression = importStatement.getReferenceExpression();
@@ -200,6 +178,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static boolean importStatementWithWildcardTypeForClassName(HaxeImportStatementWithWildcard importStatement, String className)
 	{
 		if(importStatement != null)
@@ -212,6 +191,7 @@ public class UsefulPsiTreeUtil
 
 
 	@Nonnull
+	@RequiredReadAction
 	public static String getPackageStatementForImportStatementWithWildcard(HaxeImportStatementWithWildcard importStatementWithWildcard)
 	{
 		String text = importStatementWithWildcard.getReferenceExpression().getText();
@@ -220,6 +200,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static List<HaxeClass> getClassesForImportStatementWithWildcard(HaxeImportStatementWithWildcard importStatementWithWildcard)
 	{
 		List<HaxeClass> classList = new ArrayList<HaxeClass>();
@@ -253,6 +234,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static boolean importStatementWithWildcardForClassName(HaxeImportStatementWithWildcard importStatementWithWildcard, String classname)
 	{
 		if(!Character.isUpperCase(classname.charAt(0)))
@@ -295,6 +277,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nullable
+	@RequiredReadAction
 	public static String findHelperOwnerQName(PsiElement context, String className)
 	{
 		for(HaxeImportStatementRegular importStatement : getAllImportStatements(context))
@@ -316,10 +299,11 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static List<HaxeImportStatementRegular> getAllImportStatements(PsiElement element)
 	{
-		final HaxeImportStatementRegular[] haxeImportStatements = PsiTreeUtil.getChildrenOfType(element.getContainingFile(),
-				HaxeImportStatementRegular.class);
+		final HaxeImportStatementRegular[] haxeImportStatements =
+			PsiTreeUtil.getChildrenOfType(element.getContainingFile(), HaxeImportStatementRegular.class);
 		if(haxeImportStatements != null)
 		{
 			return Arrays.asList(haxeImportStatements);
@@ -328,10 +312,11 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static List<HaxeImportStatementWithInSupport> getAllInImportStatements(PsiElement element)
 	{
-		final HaxeImportStatementWithInSupport[] haxeImportStatements = PsiTreeUtil.getChildrenOfType(element.getContainingFile(),
-				HaxeImportStatementWithInSupport.class);
+		final HaxeImportStatementWithInSupport[] haxeImportStatements =
+			PsiTreeUtil.getChildrenOfType(element.getContainingFile(), HaxeImportStatementWithInSupport.class);
 		if(haxeImportStatements != null)
 		{
 			return Arrays.asList(haxeImportStatements);
@@ -340,10 +325,11 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static List<HaxeImportStatementWithWildcard> getAllImportStatementsWithWildcard(PsiElement element)
 	{
-		final HaxeImportStatementWithWildcard[] haxeImportStatements = PsiTreeUtil.getChildrenOfType(element.getContainingFile(),
-				HaxeImportStatementWithWildcard.class);
+		final HaxeImportStatementWithWildcard[] haxeImportStatements =
+			PsiTreeUtil.getChildrenOfType(element.getContainingFile(), HaxeImportStatementWithWildcard.class);
 		if(haxeImportStatements != null)
 		{
 			return Arrays.asList(haxeImportStatements);
@@ -358,6 +344,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static List<HaxeNamedComponent> getImportStatementWithWildcardTypeNamedSubComponents(HaxeImportStatementWithWildcard
 			importStatementWithWildcard,
 			PsiFile psiFile)
@@ -371,7 +358,7 @@ public class UsefulPsiTreeUtil
 
 			if(haxeClass != null)
 			{
-				List<HaxeNamedComponent> namedComponents = new ArrayList<HaxeNamedComponent>();
+				List<HaxeNamedComponent> namedComponents = new ArrayList<>();
 
 				for(HaxeNamedComponent namedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass))
 				{
@@ -396,10 +383,11 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nonnull
+	@RequiredReadAction
 	public static <T extends PsiElement> List<T> getSubnodesOfType(@Nullable PsiElement element, @Nonnull Class<T> aClass)
 	{
-		final List<T> result = new ArrayList<T>();
-		final Queue<PsiElement> queue = new LinkedList<PsiElement>();
+		final List<T> result = new ArrayList<>();
+		final Queue<PsiElement> queue = new LinkedList<>();
 		queue.add(element);
 		while(!queue.isEmpty())
 		{
@@ -417,7 +405,7 @@ public class UsefulPsiTreeUtil
 		{
 			return null;
 		}
-		final List<PsiElement> result = new ArrayList<PsiElement>();
+		final List<PsiElement> result = new ArrayList<>();
 		while(element != null)
 		{
 			result.add(element);
@@ -436,6 +424,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nullable
+	@RequiredReadAction
 	public static HaxePsiCompositeElement getChildOfType(@Nullable HaxePsiCompositeElement element, @Nullable IElementType elementType)
 	{
 		if(element == null)
@@ -453,6 +442,7 @@ public class UsefulPsiTreeUtil
 	}
 
 	@Nullable
+	@RequiredReadAction
 	public static <T extends PsiElement> T[] getChildrenOfType(@Nullable PsiElement element,
 																					@Nonnull Class<T> aClass,
 																					@Nullable PsiElement lastParent)
@@ -473,7 +463,7 @@ public class UsefulPsiTreeUtil
 			{
 				if(result == null)
 				{
-					result = new SmartList<T>();
+					result = new SmartList<>();
 				}
 				//noinspection unchecked
 				result.add((T) child);
@@ -482,6 +472,7 @@ public class UsefulPsiTreeUtil
 		return result == null ? null : ArrayUtil.toObjectArray(result, aClass);
 	}
 
+	@RequiredReadAction
 	public static boolean importStatementForClass(@Nonnull HaxeImportStatementRegular importStatement, @Nonnull HaxeClass haxeClass)
 	{
 		final HaxeImportStatementRegular regularImport = importStatement;

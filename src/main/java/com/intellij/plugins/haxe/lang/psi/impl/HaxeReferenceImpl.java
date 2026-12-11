@@ -25,6 +25,8 @@ import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.annotation.access.RequiredWriteAction;
 import consulo.document.util.TextRange;
 import consulo.haxe.module.extension.HaxeModuleExtension;
 import consulo.language.ast.ASTNode;
@@ -38,11 +40,10 @@ import consulo.language.util.IncorrectOperationException;
 import consulo.util.collection.ArrayUtil;
 import consulo.util.collection.ContainerUtil;
 import consulo.util.io.FileUtil;
-import consulo.util.lang.function.Condition;
 import consulo.virtualFileSystem.VirtualFile;
-
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -55,6 +56,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
   }
 
   @Override
+  @RequiredReadAction
   public PsiElement getElement() {
     return this;
   }
@@ -65,6 +67,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
   }
 
   @Override
+  @RequiredReadAction
   public TextRange getRangeInElement() {
     final TextRange textRange = getTextRange();
     return new TextRange(0, textRange.getEndOffset() - textRange.getStartOffset());
@@ -82,6 +85,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
   }
 
   @Override
+  @RequiredReadAction
   public PsiElement resolve() {
     final ResolveResult[] resolveResults = multiResolve(true);
 
@@ -92,6 +96,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
 
   @Nonnull
   @Override
+  @RequiredReadAction
   public ResolveResult[] multiResolve(boolean incompleteCode) {
     final List<? extends PsiElement> elements = ResolveCache.getInstance(getProject()).resolveWithCaching(this, HaxeResolver.INSTANCE, true,
         incompleteCode);
@@ -100,6 +105,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
 
   @Nonnull
   @Override
+  @RequiredReadAction
   public HaxeClassResolveResult resolveHaxeClass() {
     if (this instanceof HaxeThisExpression) {
       return HaxeClassResolveResult.create(PsiTreeUtil.getParentOfType(this, HaxeClass.class));
@@ -132,7 +138,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
       boolean sameClass = false;
       boolean implementOrExtendSameClass = false;
       HaxeClass haxeClass = null;
-      List<HaxeType> commonTypeList = new ArrayList<HaxeType>();
+      List<HaxeType> commonTypeList = new ArrayList<>();
       List<HaxeExpression> haxeExpressionList = expressionList.getExpressionList();
       if (!haxeExpressionList.isEmpty()) {
         isMap = true;
@@ -170,7 +176,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
             }
 
             if (haxeClass != null && !haxeClass.equals(haxeClassResolveResultHaxeClass)) {
-              List<HaxeType> haxeTypeList = new ArrayList<HaxeType>();
+              List<HaxeType> haxeTypeList = new ArrayList<>();
               haxeTypeList.addAll(haxeClass.getImplementsList());
               haxeTypeList.addAll(haxeClass.getExtendsList());
 
@@ -288,11 +294,13 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
   }
 
   @Nonnull
+  @RequiredReadAction
   private static HaxeClassResolveResult tryGetLeftResolveResult(HaxeExpression expression) {
     final HaxeReference[] childReferences = PsiTreeUtil.getChildrenOfType(expression, HaxeReference.class);
     final HaxeReference leftReference = childReferences != null ? childReferences[0] : null;
-    return leftReference != null ? leftReference.resolveHaxeClass() : HaxeClassResolveResult.create(PsiTreeUtil.getParentOfType(expression,
-        HaxeClass.class));
+    return leftReference != null
+      ? leftReference.resolveHaxeClass()
+      : HaxeClassResolveResult.create(PsiTreeUtil.getParentOfType(expression, HaxeClass.class));
   }
 
   @Nullable
@@ -339,6 +347,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
   }
 
   @Override
+  @RequiredWriteAction
   public PsiElement handleElementRename(String newElementName) throws IncorrectOperationException {
     PsiElement element = this;
     if (getText().indexOf('.') != -1) {
@@ -355,15 +364,17 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
   }
 
   @Override
+  @RequiredWriteAction
   public PsiElement bindToElement(@Nonnull PsiElement element) throws IncorrectOperationException {
     if (element instanceof HaxeFile) {
       bindToFile(element);
-    } else if (element instanceof PsiPackage) {
-      bindToPackage((PsiPackage) element);
+    } else if (element instanceof PsiPackage psiPackage) {
+      bindToPackage(psiPackage);
     }
     return this;
   }
 
+  @RequiredWriteAction
   private void bindToPackage(PsiPackage element) {
     final HaxeImportStatementRegular importStatement = HaxeElementGenerator.createImportStatementFromPath(getProject(),
         element.getQualifiedName());
@@ -372,13 +383,14 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
     replace(referenceExpression);
   }
 
+  @RequiredWriteAction
   private void bindToFile(PsiElement element) {
     String destinationPackage = element.getUserData(HaxeFileMoveHandler.destinationPackageKey);
     if (destinationPackage == null) {
       destinationPackage = "";
     }
-    final String importPath = (destinationPackage.isEmpty() ? "" : destinationPackage + ".") + FileUtil.getNameWithoutExtension(((HaxeFile)
-        element).getName());
+    final String importPath = (destinationPackage.isEmpty() ? "" : destinationPackage + ".") +
+        FileUtil.getNameWithoutExtension(((HaxeFile) element).getName());
 
     if (resolve() == null) {
       if (getParent() instanceof HaxeImportStatementRegular && !destinationPackage.isEmpty()) {
@@ -411,6 +423,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
   }
 
   @Override
+  @RequiredReadAction
   public boolean isReferenceTo(PsiElement element) {
     final PsiElement resolve = resolve();
     if (element instanceof HaxeFile &&
@@ -425,8 +438,9 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
 
   @Nonnull
   @Override
+  @RequiredReadAction
   public Object[] getVariants() {
-    final Set<HaxeComponentName> suggestedVariants = new HashSet<HaxeComponentName>();
+    final Set<HaxeComponentName> suggestedVariants = new HashSet<>();
 
 
     // if not first in chain
@@ -468,23 +482,21 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
     return variants;
   }
 
+  @RequiredReadAction
   private void addImportStatementWithWildcardTypeClassVariants(Set<HaxeComponentName> suggestedVariants, PsiFile psiFile) {
-    List<PsiElement> importStatementWithWildcardList = ContainerUtil.findAll(psiFile.getChildren(), new Condition<PsiElement>() {
-      @Override
-      public boolean value(PsiElement element) {
-        return element instanceof HaxeImportStatementWithWildcard;
-      }
-    });
+    List<PsiElement> importStatementWithWildcardList =
+      ContainerUtil.findAll(psiFile.getChildren(), element -> element instanceof HaxeImportStatementWithWildcard);
 
     for (PsiElement element : importStatementWithWildcardList) {
-      List<HaxeNamedComponent> namedSubComponents = UsefulPsiTreeUtil.getImportStatementWithWildcardTypeNamedSubComponents(
-          (HaxeImportStatementWithWildcard) element, psiFile);
+      List<HaxeNamedComponent> namedSubComponents =
+        UsefulPsiTreeUtil.getImportStatementWithWildcardTypeNamedSubComponents((HaxeImportStatementWithWildcard) element, psiFile);
       for (HaxeNamedComponent namedComponent : namedSubComponents) {
         suggestedVariants.add(namedComponent.getComponentName());
       }
     }
   }
 
+  @RequiredReadAction
   private void addChildClassVariants(Set<HaxeComponentName> variants, HaxeClass haxeClass) {
     if (haxeClass != null) {
       PsiFile psiFile = haxeClass.getContainingFile();
@@ -507,12 +519,13 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
     }
   }
 
+  @RequiredReadAction
   private static void addUsingVariants(Set<HaxeComponentName> variants, @Nullable HaxeClass ourClass, List<HaxeClass> classes) {
     for (HaxeClass haxeClass : classes) {
       for (HaxeNamedComponent haxeNamedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass)) {
         if (haxeNamedComponent.isPublic() && haxeNamedComponent.isStatic() && haxeNamedComponent.getComponentName() != null) {
-          final HaxeClassResolveResult resolveResult = HaxeResolveUtil.findFirstParameterClass(haxeNamedComponent);
-          final boolean needToAdd = resolveResult.getHaxeClass() == null || resolveResult.getHaxeClass() == ourClass;
+          HaxeClassResolveResult resolveResult = HaxeResolveUtil.findFirstParameterClass(haxeNamedComponent);
+          boolean needToAdd = resolveResult.getHaxeClass() == null || resolveResult.getHaxeClass() == ourClass;
           if (needToAdd) {
             variants.add(haxeNamedComponent.getComponentName());
           }
@@ -521,31 +534,34 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
     }
   }
 
+  @RequiredReadAction
   private static void addClassVariants(Set<HaxeComponentName> suggestedVariants, @Nullable HaxeClass haxeClass, boolean filterByAccess) {
     if (haxeClass == null) {
       return;
     }
     for (HaxeNamedComponent namedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass)) {
-      final boolean needFilter = filterByAccess && !namedComponent.isPublic();
+      boolean needFilter = filterByAccess && !namedComponent.isPublic();
       if (!needFilter && namedComponent.getComponentName() != null) {
         suggestedVariants.add(namedComponent.getComponentName());
       }
     }
   }
 
+  @RequiredReadAction
   private static void addClassStaticMembersVariants(Set<HaxeComponentName> suggestedVariants, @Nullable HaxeClass haxeClass,
                                                     boolean filterByAccess) {
     if (haxeClass == null) {
       return;
     }
     for (HaxeNamedComponent namedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass)) {
-      final boolean needFilter = filterByAccess && !namedComponent.isPublic();
+      boolean needFilter = filterByAccess && !namedComponent.isPublic();
       if (!needFilter && namedComponent.isStatic() && namedComponent.getComponentName() != null) {
         suggestedVariants.add(namedComponent.getComponentName());
       }
     }
   }
 
+  @RequiredReadAction
   private static void addClassNonStaticMembersVariants(Set<HaxeComponentName> suggestedVariants,
                                                        @Nullable HaxeClass haxeClass,
                                                        boolean filterByAccess) {
@@ -553,7 +569,7 @@ public abstract class HaxeReferenceImpl extends HaxeExpressionImpl implements Ha
       return;
     }
     for (HaxeNamedComponent namedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass)) {
-      final boolean needFilter = filterByAccess && !namedComponent.isPublic();
+      boolean needFilter = filterByAccess && !namedComponent.isPublic();
       if (!needFilter && !namedComponent.isStatic() && namedComponent.getComponentName() != null) {
         suggestedVariants.add(namedComponent.getComponentName());
       }

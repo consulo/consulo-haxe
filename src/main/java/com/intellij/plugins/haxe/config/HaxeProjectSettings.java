@@ -25,7 +25,6 @@ import consulo.ide.ServiceManager;
 import consulo.project.Project;
 import consulo.util.collection.ContainerUtil;
 import consulo.util.lang.StringUtil;
-import consulo.util.lang.function.Condition;
 import jakarta.inject.Singleton;
 import org.jdom.Element;
 
@@ -41,43 +40,38 @@ import java.util.Set;
 @ServiceAPI(ComponentScope.PROJECT)
 @ServiceImpl
 public class HaxeProjectSettings implements PersistentStateComponent<Element> {
-  public static final String HAXE_SETTINGS = "HaxeProjectSettings";
-  public static final String DEFINES = "defines";
-  private String myCompilerDefinitions = "";
+    public static final String HAXE_SETTINGS = "HaxeProjectSettings";
+    public static final String DEFINES = "defines";
+    private String myCompilerDefinitions = "";
 
-  public Set<String> getUserCompilerDefinitionsAsSet() {
-    return new HashSet<String>(Arrays.asList(getCompilerDefinitions()));
-  }
-
-  public static HaxeProjectSettings getInstance(Project project) {
-    return ServiceManager.getService(project, HaxeProjectSettings.class);
-  }
-
-  public String[] getCompilerDefinitions() {
-    return myCompilerDefinitions.split(",");
-  }
-
-  public void setCompilerDefinitions(String[] compilerDefinitions) {
-    this.myCompilerDefinitions = StringUtil.join(ContainerUtil.filter(compilerDefinitions, new Condition<String>() {
-      @Override
-      public boolean value(String s) {
-        return s != null && !s.isEmpty();
-      }
-    }), ",");
-  }
-
-  @Override
-  public void loadState(Element state) {
-    myCompilerDefinitions = state.getAttributeValue(DEFINES, "");
-  }
-
-  @Override
-  public Element getState() {
-    if (myCompilerDefinitions.isEmpty()) {
-      return null;
+    public Set<String> getUserCompilerDefinitionsAsSet() {
+        return new HashSet<>(Arrays.asList(getCompilerDefinitions()));
     }
-    final Element element = new Element(HAXE_SETTINGS);
-    element.setAttribute(DEFINES, myCompilerDefinitions);
-    return element;
-  }
+
+    public static HaxeProjectSettings getInstance(Project project) {
+        return ServiceManager.getService(project, HaxeProjectSettings.class);
+    }
+
+    public String[] getCompilerDefinitions() {
+        return myCompilerDefinitions.split(",");
+    }
+
+    public void setCompilerDefinitions(String[] compilerDefinitions) {
+        this.myCompilerDefinitions = StringUtil.join(ContainerUtil.filter(compilerDefinitions, s -> s != null && !s.isEmpty()), ",");
+    }
+
+    @Override
+    public void loadState(Element state) {
+        myCompilerDefinitions = state.getAttributeValue(DEFINES, "");
+    }
+
+    @Override
+    public Element getState() {
+        if (myCompilerDefinitions.isEmpty()) {
+            return null;
+        }
+        Element element = new Element(HAXE_SETTINGS);
+        element.setAttribute(DEFINES, myCompilerDefinitions);
+        return element;
+    }
 }

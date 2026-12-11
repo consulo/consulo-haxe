@@ -31,7 +31,6 @@ import consulo.localize.LocalizeValue;
 import consulo.project.Project;
 import consulo.util.collection.ContainerUtil;
 import consulo.util.io.FileUtil;
-import consulo.util.lang.function.Condition;
 import consulo.xml.language.XMLLanguage;
 import consulo.xml.language.psi.XmlAttribute;
 import consulo.xml.language.psi.XmlFile;
@@ -81,12 +80,9 @@ public class NMEBuildDirectoryInspection extends LocalInspectionTool {
         MyVisitor visitor = new MyVisitor();
         file.accept(visitor);
 
-        if (ContainerUtil.exists(visitor.getResult(), new Condition<XmlTag>() {
-            @Override
-            public boolean value(XmlTag tag) {
-                final XmlAttribute ifAttribute = tag.getAttribute("if");
-                return "debug".equals(ifAttribute != null ? ifAttribute.getValue() : null);
-            }
+        if (ContainerUtil.exists(visitor.getResult(), tag -> {
+            XmlAttribute ifAttribute = tag.getAttribute("if");
+            return "debug".equals(ifAttribute != null ? ifAttribute.getValue() : null);
         })) {
             // all good
             return ProblemDescriptor.EMPTY_ARRAY;
@@ -151,7 +147,7 @@ public class NMEBuildDirectoryInspection extends LocalInspectionTool {
         }
 
         private void appendValue(XmlTag element, String release) {
-            XmlAttribute outAttribute = ((XmlTag) element).getAttribute("value");
+            XmlAttribute outAttribute = element.getAttribute("value");
             if (outAttribute != null) {
                 outAttribute.setValue(outAttribute.getValue() + "/" + release);
             }

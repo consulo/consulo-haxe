@@ -17,36 +17,43 @@ package com.intellij.plugins.haxe.ide;
 
 import com.intellij.plugins.haxe.ide.index.HaxeComponentIndex;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponent;
+import consulo.annotation.access.RequiredReadAction;
 import consulo.annotation.component.ExtensionImpl;
-import consulo.application.util.function.Processor;
 import consulo.content.scope.SearchScope;
 import consulo.ide.navigation.GotoClassOrTypeContributor;
 import consulo.language.psi.search.FindSymbolParameters;
 import consulo.language.psi.stub.FileBasedIndex;
 import consulo.language.psi.stub.IdFilter;
 import consulo.navigation.NavigationItem;
-
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
+
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeClassContributor implements GotoClassOrTypeContributor {
-  @Override
-  public void processNames(@Nonnull Processor<String> processor, @Nonnull SearchScope searchScope, @Nullable IdFilter idFilter) {
-    FileBasedIndex.getInstance().processAllKeys(HaxeComponentIndex.HAXE_COMPONENT_INDEX, processor, searchScope, idFilter);
-  }
-
-  @Override
-  public void processElementsWithName(@Nonnull String name, @Nonnull Processor<NavigationItem> processor, @Nonnull FindSymbolParameters findSymbolParameters) {
-    List<HaxeComponent> itemsByName = HaxeComponentIndex.getItemsByName(name, findSymbolParameters.getProject(), findSymbolParameters.getSearchScope());
-    for (HaxeComponent haxeComponent : itemsByName) {
-      if (!processor.process(haxeComponent)) {
-        break;
-      }
+    @Override
+    public void processNames(@Nonnull Predicate<String> processor, @Nonnull SearchScope searchScope, @Nullable IdFilter idFilter) {
+        FileBasedIndex.getInstance().processAllKeys(HaxeComponentIndex.HAXE_COMPONENT_INDEX, processor, searchScope, idFilter);
     }
-  }
+
+    @Override
+    @RequiredReadAction
+    public void processElementsWithName(
+        @Nonnull String name,
+        @Nonnull Predicate<NavigationItem> processor,
+        @Nonnull FindSymbolParameters findSymbolParameters
+    ) {
+        List<HaxeComponent> itemsByName =
+            HaxeComponentIndex.getItemsByName(name, findSymbolParameters.getProject(), findSymbolParameters.getSearchScope());
+        for (HaxeComponent haxeComponent : itemsByName) {
+            if (!processor.test(haxeComponent)) {
+                break;
+            }
+        }
+    }
 }

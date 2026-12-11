@@ -20,133 +20,105 @@ package com.intellij.plugins.haxe.lang.psi.impl;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
+import consulo.annotation.access.RequiredReadAction;
 import consulo.language.ast.ASTNode;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.util.collection.ContainerUtil;
 import consulo.util.io.FileUtil;
-import consulo.util.lang.function.Condition;
-
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
+
 import java.util.List;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
-public abstract class AbstractHaxePsiClass extends AbstractHaxeNamedComponent implements HaxeClass
-{
-	public AbstractHaxePsiClass(@Nonnull ASTNode node)
-	{
-		super(node);
-	}
+public abstract class AbstractHaxePsiClass extends AbstractHaxeNamedComponent implements HaxeClass {
+    public AbstractHaxePsiClass(@Nonnull ASTNode node) {
+        super(node);
+    }
 
-	@Override
-	public HaxeNamedComponent getTypeComponent()
-	{
-		return this;
-	}
+    @Override
+    public HaxeNamedComponent getTypeComponent() {
+        return this;
+    }
 
-	@Nonnull
-	@Override
-	public String getQualifiedName()
-	{
-		final String name = getName();
-		if(getParent() == null)
-		{
-			return name == null ? "" : name;
-		}
-		final String fileName = FileUtil.getNameWithoutExtension(getContainingFile().getName());
-		String packageName = HaxeResolveUtil.getPackageName(getContainingFile());
-		if(notPublicClass(name, fileName))
-		{
-			packageName = HaxeResolveUtil.joinQName(packageName, fileName);
-		}
-		return HaxeResolveUtil.joinQName(packageName, name);
-	}
+    @Nonnull
+    @Override
+    @RequiredReadAction
+    public String getQualifiedName() {
+        String name = getName();
+        if (getParent() == null) {
+            return name == null ? "" : name;
+        }
+        String fileName = FileUtil.getNameWithoutExtension(getContainingFile().getName());
+        String packageName = HaxeResolveUtil.getPackageName(getContainingFile());
+        if (notPublicClass(name, fileName)) {
+            packageName = HaxeResolveUtil.joinQName(packageName, fileName);
+        }
+        return HaxeResolveUtil.joinQName(packageName, name);
+    }
 
-	private boolean notPublicClass(String name, String fileName)
-	{
-		if(this instanceof HaxeExternClassDeclaration)
-		{
-			return false;
-		}
-		return !fileName.equals(name) && HaxeResolveUtil.findComponentDeclaration(getContainingFile(), fileName) != null;
-	}
+    private boolean notPublicClass(String name, String fileName) {
+        if (this instanceof HaxeExternClassDeclaration) {
+            return false;
+        }
+        return !fileName.equals(name) && HaxeResolveUtil.findComponentDeclaration(getContainingFile(), fileName) != null;
+    }
 
-	@Override
-	public boolean isInterface()
-	{
-		return HaxeComponentType.typeOf(this) == HaxeComponentType.INTERFACE;
-	}
+    @Override
+    public boolean isInterface() {
+        return HaxeComponentType.typeOf(this) == HaxeComponentType.INTERFACE;
+    }
 
-	@Nonnull
-	@Override
-	public List<HaxeType> getExtendsList()
-	{
-		return HaxeResolveUtil.findExtendsList(PsiTreeUtil.getChildOfType(this, HaxeInheritList.class));
-	}
+    @Nonnull
+    @Override
+    @RequiredReadAction
+    public List<HaxeType> getExtendsList() {
+        return HaxeResolveUtil.findExtendsList(PsiTreeUtil.getChildOfType(this, HaxeInheritList.class));
+    }
 
-	@Nonnull
-	@Override
-	public List<HaxeType> getImplementsList()
-	{
-		return HaxeResolveUtil.getImplementsList(PsiTreeUtil.getChildOfType(this, HaxeInheritList.class));
-	}
+    @Nonnull
+    @Override
+    @RequiredReadAction
+    public List<HaxeType> getImplementsList() {
+        return HaxeResolveUtil.getImplementsList(PsiTreeUtil.getChildOfType(this, HaxeInheritList.class));
+    }
 
-	@Nonnull
-	@Override
-	public List<HaxeNamedComponent> getMethods()
-	{
-		final List<HaxeNamedComponent> result = HaxeResolveUtil.findNamedSubComponents(this);
-		return HaxeResolveUtil.filterNamedComponentsByType(result, HaxeComponentType.METHOD);
-	}
+    @Nonnull
+    @Override
+    public List<HaxeNamedComponent> getMethods() {
+        List<HaxeNamedComponent> result = HaxeResolveUtil.findNamedSubComponents(this);
+        return HaxeResolveUtil.filterNamedComponentsByType(result, HaxeComponentType.METHOD);
+    }
 
-	@Nonnull
-	@Override
-	public List<HaxeNamedComponent> getFields()
-	{
-		final List<HaxeNamedComponent> result = HaxeResolveUtil.findNamedSubComponents(this);
-		return HaxeResolveUtil.filterNamedComponentsByType(result, HaxeComponentType.FIELD);
-	}
+    @Nonnull
+    @Override
+    public List<HaxeNamedComponent> getFields() {
+        List<HaxeNamedComponent> result = HaxeResolveUtil.findNamedSubComponents(this);
+        return HaxeResolveUtil.filterNamedComponentsByType(result, HaxeComponentType.FIELD);
+    }
 
-	@Nonnull
-	@Override
-	public List<HaxeVarDeclaration> getVarDeclarations()
-	{
-		final List<HaxeVarDeclaration> result = HaxeResolveUtil.getClassVarDeclarations(this);
-		return result;
-	}
+    @Nonnull
+    @Override
+    public List<HaxeVarDeclaration> getVarDeclarations() {
+        List<HaxeVarDeclaration> result = HaxeResolveUtil.getClassVarDeclarations(this);
+        return result;
+    }
 
-	@Nullable
-	@Override
-	public HaxeNamedComponent findFieldByName(@Nonnull final String name)
-	{
-		return ContainerUtil.find(getFields(), new Condition<HaxeNamedComponent>()
-		{
-			@Override
-			public boolean value(HaxeNamedComponent component)
-			{
-				return name.equals(component.getName());
-			}
-		});
-	}
+    @Nullable
+    @Override
+    public HaxeNamedComponent findFieldByName(@Nonnull String name) {
+        return ContainerUtil.find(getFields(), component -> name.equals(component.getName()));
+    }
 
-	@Override
-	public HaxeNamedComponent findMethodByName(@Nonnull final String name)
-	{
-		return ContainerUtil.find(getMethods(), new consulo.util.lang.function.Condition<HaxeNamedComponent>()
-		{
-			@Override
-			public boolean value(HaxeNamedComponent component)
-			{
-				return name.equals(component.getName());
-			}
-		});
-	}
+    @Override
+    public HaxeNamedComponent findMethodByName(@Nonnull String name) {
+        return ContainerUtil.find(getMethods(), component -> name.equals(component.getName()));
+    }
 
-	@Override
-	public boolean isGeneric()
-	{
-		return getGenericParam() != null;
-	}
+    @Override
+    public boolean isGeneric() {
+        return getGenericParam() != null;
+    }
 }
