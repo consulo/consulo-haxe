@@ -223,7 +223,6 @@ public class HaxeResolveUtil {
         classes.addAll(Arrays.asList(rootHaxeClasses));
         while (!classes.isEmpty()) {
             HaxeClass haxeClass = classes.pollFirst();
-            String name = haxeClass.getName();
             for (HaxeNamedComponent namedComponent : getNamedSubComponents(haxeClass)) {
                 if (namedComponent.getName() != null) {
                     unfilteredResult.add(namedComponent);
@@ -274,7 +273,7 @@ public class HaxeResolveUtil {
         else if (haxeClass instanceof HaxeTypedefDeclaration typedefDecl) {
             HaxeTypeOrAnonymous typeOrAnonymous = ContainerUtil.getFirstItem(typedefDecl.getTypeOrAnonymousList());
             if (typeOrAnonymous != null && typeOrAnonymous.getAnonymousType() != null) {
-                typeOrAnonymous.getAnonymousType();
+                return getNamedSubComponents(typeOrAnonymous.getAnonymousType());
             }
             else if (typeOrAnonymous != null) {
                 HaxeClass typeClass = getHaxeClassResolveResult(typeOrAnonymous.getType()).getHaxeClass();
@@ -289,7 +288,7 @@ public class HaxeResolveUtil {
             if (typeFieldList != null) {
                 result.addAll(typeFieldList.getAnonymousTypeFieldList());
             }
-            body = ((HaxeAnonymousType) haxeClass).getAnonymousTypeBody().getInterfaceBody();
+            body = anonymousType.getAnonymousTypeBody().getInterfaceBody();
         }
         if (body == null) {
             return result;
@@ -469,11 +468,7 @@ public class HaxeResolveUtil {
     public static List<HaxeClass> tyrResolveClassesByQName(@Nonnull List<HaxeType> types) {
         List<HaxeClass> result = new ArrayList<>();
         for (HaxeType haxeType : types) {
-            String text = haxeType.getText();
-            HaxeClass haxeClass = tryResolveClassByQName(haxeType);
-            if (haxeClass != null) {
-                result.add(haxeClass);
-            }
+            ContainerUtil.addIfNotNull(result, tryResolveClassByQName(haxeType));
         }
         return result;
     }

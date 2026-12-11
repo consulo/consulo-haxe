@@ -65,9 +65,8 @@ public class HaxeImportUtil
 			}
 		);
 
-		boolean alreadyAdded = false;
-
 		for (HaxeImportStatementRegular usefulImportStatement : usefulImportStatements) {
+			boolean alreadyAdded = false;
 			for (HaxeImportStatementRegular filteredUsefulImport : filteredUsefulImports) {
 				if (usefulImportStatement.getReferenceExpression().getText()
 					.equals(filteredUsefulImport.getReferenceExpression().getText())) {
@@ -127,6 +126,7 @@ public class HaxeImportUtil
 		return classesInFile;
 	}
 
+	@RequiredReadAction
 	public static List<HaxeImportStatementWithInSupport> findUnusedInImports(PsiFile file)
 	{
 		final List<String> referencesInFile = new ArrayList<>();
@@ -170,25 +170,20 @@ public class HaxeImportUtil
 			importStatementWithInSupport -> referencesInFile.contains(importStatementWithInSupport.getIdentifier().getText())
 		);
 
-		boolean alreadyAdded = false;
-
-		for(int i = 0; i < usefulImportStatementWithInSupports.size(); i++)
-		{
-			for(int j = 0; j < filteredUsefulImports.size(); j++)
-			{
-				if(usefulImportStatementWithInSupports.get(i).getReferenceExpression().getText()
-					.equals(filteredUsefulImports.get(j).getReferenceExpression().getText())
-					&& usefulImportStatementWithInSupports.get(i).getIdentifier().getText()
-					.equals(filteredUsefulImports.get(j).getIdentifier().getText()))
-				{
+		for (HaxeImportStatementWithInSupport usefulImportStatementWithInSupport : usefulImportStatementWithInSupports) {
+			boolean alreadyAdded = false;
+			for (HaxeImportStatementWithInSupport filteredUsefulImport : filteredUsefulImports) {
+				if (usefulImportStatementWithInSupport.getReferenceExpression().getText()
+					.equals(filteredUsefulImport.getReferenceExpression().getText())
+					&& usefulImportStatementWithInSupport.getIdentifier().getText()
+					.equals(filteredUsefulImport.getIdentifier().getText())) {
 					alreadyAdded = true;
 					break;
 				}
 			}
 
-			if(!alreadyAdded)
-			{
-				filteredUsefulImports.add(usefulImportStatementWithInSupports.get(i));
+			if (!alreadyAdded) {
+				filteredUsefulImports.add(usefulImportStatementWithInSupport);
 			}
 		}
 
@@ -198,6 +193,7 @@ public class HaxeImportUtil
 		return uselessImportStatements;
 	}
 
+	@RequiredReadAction
 	public static List<HaxeImportStatementWithWildcard> findUnusedInImportsWithWildcards(PsiFile file)
 	{
 		final List<HaxeClass> classesInFile = new ArrayList<>();
@@ -273,8 +269,8 @@ public class HaxeImportUtil
 				}
 				else
 				{
-					List<HaxeClass> classesForImportStatementWithWildcard = UsefulPsiTreeUtil.getClassesForImportStatementWithWildcard
-							(importStatementWithInSupport);
+					List<HaxeClass> classesForImportStatementWithWildcard =
+						UsefulPsiTreeUtil.getClassesForImportStatementWithWildcard(importStatementWithInSupport);
 
 					return !classesInFile.isEmpty() && !Collections.disjoint(classesInFile, classesForImportStatementWithWildcard);
 				}
@@ -283,9 +279,8 @@ public class HaxeImportUtil
 			}
 		);
 
-		boolean alreadyAdded = false;
-
 		for (HaxeImportStatementWithWildcard usefulImportStatementWithInSupport : usefulImportStatementWithInSupports) {
+			boolean alreadyAdded = false;
 			for (HaxeImportStatementWithWildcard filteredUsefulImport : filteredUsefulImports) {
 				if (usefulImportStatementWithInSupport.getReferenceExpression().getText()
 					.equals(filteredUsefulImport.getReferenceExpression().getText())) {
@@ -322,12 +317,9 @@ public class HaxeImportUtil
 				{
 					for(HaxeClass haxeClass : classesInFile)
 					{
-						if(haxeClass.getContainingFile() == psiElement.getContainingFile())
-						{
-							if(!alreadyImportedClassList.contains(haxeClass))
-							{
-								alreadyImportedClassList.add(haxeClass);
-							}
+						if (haxeClass.getContainingFile() == psiElement.getContainingFile()
+							&& !alreadyImportedClassList.contains(haxeClass)) {
+							alreadyImportedClassList.add(haxeClass);
 						}
 					}
 				}

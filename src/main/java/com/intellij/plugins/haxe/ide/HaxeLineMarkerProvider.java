@@ -69,7 +69,7 @@ public class HaxeLineMarkerProvider implements LineMarkerProvider {
     private static void collectClassMarkers(Collection<LineMarkerInfo> result, @Nonnull HaxeClass haxeClass) {
         List<HaxeClass> supers = HaxeResolveUtil.tyrResolveClassesByQName(haxeClass.getExtendsList());
         supers.addAll(HaxeResolveUtil.tyrResolveClassesByQName(haxeClass.getImplementsList()));
-        List<HaxeNamedComponent> superItems = HaxeResolveUtil.findNamedSubComponents(supers.toArray(new HaxeClass[supers.size()]));
+        List<HaxeNamedComponent> superItems = HaxeResolveUtil.findNamedSubComponents(supers.toArray(HaxeClass[]::new));
 
         List<HaxeClass> subClasses = HaxeInheritanceDefinitionsSearchExecutor.getItemsByQName(haxeClass);
         List<HaxeNamedComponent> subItems = new ArrayList<>();
@@ -126,7 +126,7 @@ public class HaxeLineMarkerProvider implements LineMarkerProvider {
             icon,
             Pass.UPDATE_ALL,
             thisElement -> {
-                HaxeClass superHaxeClass = PsiTreeUtil.getParentOfType(namedComponent, HaxeClass.class);
+                HaxeClass superHaxeClass = PsiTreeUtil.getParentOfType(filteredSuperItems.get(0), HaxeClass.class);
                 if (superHaxeClass == null) {
                     return "null";
                 }
