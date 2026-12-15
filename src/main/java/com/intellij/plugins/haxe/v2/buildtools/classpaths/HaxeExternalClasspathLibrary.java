@@ -13,9 +13,10 @@ import consulo.ui.image.Image;
 /**
  * One external classpath folder outside every module.
  * <p>
- * TODO Consulo: upstream extends IntelliJ {@code JavaSyntheticLibrary} (missing in Consulo), shown under
- *  External Libraries and registered as package roots; here it is a plain holder of the folder, indexed
- *  through {@link HaxeExternalClasspathLibraryProvider}.
+ * Consulo: upstream extends IntelliJ {@code JavaSyntheticLibrary}, which Consulo does not have (see
+ * {@link HaxeExternalClasspathLibraryProvider}); here it holds the folder, indexed through
+ * {@link HaxeExternalClasspathLibraryProvider} and presented under External Libraries by
+ * {@link HaxeExternalClasspathTreeStructureProvider}.
  */
 final class HaxeExternalClasspathLibrary implements ItemPresentation {
 
@@ -23,6 +24,10 @@ final class HaxeExternalClasspathLibrary implements ItemPresentation {
 
   HaxeExternalClasspathLibrary(VirtualFile directory) {
     this.directory = directory;
+  }
+
+  VirtualFile getDirectory() {
+    return directory;
   }
 
   List<VirtualFile> getSourceRoots() {

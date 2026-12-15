@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.plugins.haxe.config.sdk.ui.FlexSdkSelector;
 import com.intellij.plugins.haxe.config.sdk.ui.HaxeRuntimeSettingsControls;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver.InheritedRuntimeDefaults;
 import consulo.disposer.Disposable;
@@ -49,8 +48,6 @@ public final class HaxeBuildToolsSettingsPanel {
   private final FileChooserTextBoxBuilder.Controller myNekoField;
   private final FileChooserTextBoxBuilder.Controller myHashlinkField;
   private final FileChooserTextBoxBuilder.Controller myNodeField;
-  private final FileChooserTextBoxBuilder.Controller myFlashPlayerField;
-  private final FlexSdkSelector myFlexSdkSelector;
   private final CheckBox myServerEnabledCheckBox;
   private final TextBox myServerPortField;
   private final TextBox myServerArgumentsField;
@@ -81,8 +78,6 @@ public final class HaxeBuildToolsSettingsPanel {
     myNekoField = executableField(uiDisposable, "haxe.build.tools.neko.chooser.title");
     myHashlinkField = executableField(uiDisposable, "haxe.build.tools.hashlink.chooser.title");
     myNodeField = executableField(uiDisposable, "haxe.build.tools.node.chooser.title");
-    myFlashPlayerField = executableField(uiDisposable, "haxe.build.tools.flash.player.chooser.title");
-    myFlexSdkSelector = new FlexSdkSelector(HaxeBundle.messageValue("haxe.build.tools.flex.sdk.auto"));
     myServerEnabledCheckBox = CheckBox.create(HaxeBundle.messageValue("haxe.build.tools.server.enabled"));
     myServerPortField = TextBox.create();
     myServerArgumentsField = TextBox.create();
@@ -103,8 +98,7 @@ public final class HaxeBuildToolsSettingsPanel {
                     .addLabeled(HaxeBundle.messageValue("haxe.build.tools.neko.path"), myNekoField.getComponent())
                     .addLabeled(HaxeBundle.messageValue("haxe.build.tools.hashlink.path"), myHashlinkField.getComponent())
                     .addLabeled(HaxeBundle.messageValue("haxe.build.tools.node.path"), myNodeField.getComponent())
-                    .addLabeled(HaxeBundle.messageValue("haxe.build.tools.flash.player.path"), myFlashPlayerField.getComponent())
-                    .addLabeled(HaxeBundle.messageValue("haxe.build.tools.flex.sdk"), myFlexSdkSelector.getComponent())
+                    // Consulo: no Flash player / Flex SDK rows - the Flash/AIR support lives in legacy/
                     .build());
     overrides.add(comment("haxe.build.tools.runtime.overrides.hint"));
     myRuntimeOverridesGroup = FoldoutLayout.create(HaxeBundle.messageValue("haxe.build.tools.runtime.overrides"), overrides, false);
@@ -167,7 +161,6 @@ public final class HaxeBuildToolsSettingsPanel {
     HaxeRuntimeSettingsControls.warnUnlessRunnable(myNekoField.getComponent(), "neko", parentDisposable);
     HaxeRuntimeSettingsControls.warnUnlessRunnable(myHashlinkField.getComponent(), "hl", parentDisposable);
     HaxeRuntimeSettingsControls.warnUnlessRunnable(myNodeField.getComponent(), "node", parentDisposable);
-    HaxeRuntimeSettingsControls.warnUnlessRunnable(myFlashPlayerField.getComponent(), null, parentDisposable);
   }
 
   /** Fires on every SDK selection change (including programmatic resets); recompute the inherited defaults there. */
@@ -182,13 +175,6 @@ public final class HaxeBuildToolsSettingsPanel {
     HaxeRuntimeSettingsControls.setInheritedDefault(myNekoField, defaults.neko());
     HaxeRuntimeSettingsControls.setInheritedDefault(myHashlinkField, defaults.hashlink());
     HaxeRuntimeSettingsControls.setInheritedDefault(myNodeField, defaults.node());
-    HaxeRuntimeSettingsControls.setInheritedDefault(myFlashPlayerField, defaults.flashPlayer());
-
-    String flexSdkName = defaults.flexSdkName();
-    LocalizeValue emptyText = flexSdkName != null
-                              ? HaxeBundle.messageValue("haxe.build.tools.flex.sdk.inherited", flexSdkName)
-                              : HaxeBundle.messageValue("haxe.build.tools.flex.sdk.auto");
-    myFlexSdkSelector.setEmptyText(emptyText);
   }
 
   @RequiredUIAccess
@@ -212,17 +198,12 @@ public final class HaxeBuildToolsSettingsPanel {
   @RequiredUIAccess
   public void resetRuntimeOverrides(String nekoPath,
                                     String hashlinkPath,
-                                    String nodePath,
-                                    String flashPlayerPath,
-                                    String flexSdkName) {
+                                    String nodePath) {
     myNekoField.setValue(nekoPath);
     myHashlinkField.setValue(hashlinkPath);
     myNodeField.setValue(nodePath);
-    myFlashPlayerField.setValue(flashPlayerPath);
-    myFlexSdkSelector.setSelectedName(flexSdkName);
 
-    boolean anyOverride = !nekoPath.isBlank() || !hashlinkPath.isBlank() || !nodePath.isBlank()
-                          || !flashPlayerPath.isBlank() || !flexSdkName.isBlank();
+    boolean anyOverride = !nekoPath.isBlank() || !hashlinkPath.isBlank() || !nodePath.isBlank();
     myRuntimeOverridesGroup.setState(anyOverride);
   }
 
@@ -287,13 +268,7 @@ public final class HaxeBuildToolsSettingsPanel {
   }
 
   @RequiredUIAccess
-  public String getFlashPlayerPath() {
-    return myFlashPlayerField.getValue().trim();
-  }
 
-  public String getFlexSdkName() {
-    return myFlexSdkSelector.getSelectedName();
-  }
 
   private static String text(TextBox field) {
     String value = field.getValue();

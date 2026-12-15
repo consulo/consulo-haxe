@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.profiler.js;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -25,7 +25,7 @@ public final class JsSourceMap {
   private record Entry(int generatedColumn, int sourceIndex, int sourceLine) {}
 
   /** A mapped source position; {@code line} is 1-based, matching the model's convention. */
-  public record Position(@NotNull String file, int line) {}
+  public record Position(String file, int line) {}
 
   private final List<String> sourcePaths;
   private final List<List<Entry>> lines;
@@ -36,8 +36,7 @@ public final class JsSourceMap {
   }
 
   /** Parses {@code mapFile}, resolving relative source paths against its directory. */
-  @NotNull
-  public static JsSourceMap parse(@NotNull Path mapFile) throws IOException {
+  public static JsSourceMap parse(Path mapFile) throws IOException {
     JsonNode map;
     try {
       map = new ObjectMapper().readTree(Files.readString(mapFile));
@@ -101,7 +100,7 @@ public final class JsSourceMap {
    * is dropped.
    */
   @Nullable
-  public static String pathOfFileUrl(@NotNull String url) {
+  public static String pathOfFileUrl(String url) {
     if (!url.startsWith("file://")) return null;
     String path = url.substring("file://".length());
     boolean slashBeforeDrive = path.length() > 2 && path.charAt(0) == '/' && path.charAt(2) == ':';

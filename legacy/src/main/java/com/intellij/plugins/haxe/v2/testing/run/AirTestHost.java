@@ -2,13 +2,13 @@ package com.intellij.plugins.haxe.v2.testing.run;
 
 import consulo.process.ExecutionException;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.plugins.haxe.runner.debugger.flash.AdlLaunches;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeSystemPaths;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -33,13 +33,20 @@ final class AirTestHost {
   private AirTestHost() {
   }
 
-  /** {@code adl [-nodebug] <descriptor> <content root>} ({@link AdlLaunches#command}) — the content root is the swf's own directory (see class doc for the modes). */
+  /** {@code adl [-nodebug] <descriptor> <content root>} — the content root is the swf's own directory (see class doc for the modes). */
+  // Consulo: the command of runner/debugger/flash/AdlLaunches#command, built here (Flash debugging is ported separately)
   static List<String> command(String adlExecutable,
                               Path descriptor,
                               Path contentRoot,
                               boolean debugLaunch) {
-    return AdlLaunches.command(Path.of(adlExecutable), List.of(), descriptor, contentRoot, debugLaunch, List.of())
-      .getCommandLineList(null);
+    List<String> command = new ArrayList<>();
+    command.add(adlExecutable);
+    if (!debugLaunch) {
+      command.add("-nodebug");
+    }
+    command.add(descriptor.toString());
+    command.add(contentRoot.toString());
+    return command;
   }
 
   /**

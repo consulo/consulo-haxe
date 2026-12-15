@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.jetbrains.annotations.NotNull;
 
 import static com.intellij.plugins.haxe.profiler.io.LittleEndian.*;
 
@@ -43,7 +42,7 @@ final class HxtSampleAccumulator {
   }
 
   /** Reads one FRAME payload; the next frame's window starts at this frame's stamp. */
-  void readFrame(byte @NotNull [] payload) throws IOException {
+  void readFrame(byte [] payload) throws IOException {
     DataInputStream data = new DataInputStream(new ByteArrayInputStream(payload));
     double stamp = readDoubleLe(data);
     int gcTimeUs = readIntLe(data);
@@ -129,8 +128,7 @@ final class HxtSampleAccumulator {
   }
 
   /** The capture read so far; list copies, safe to hand to another thread. */
-  @NotNull
-  ProfilerSnapshot snapshot(@NotNull String target, int version) {
+  ProfilerSnapshot snapshot(String target, int version) {
     List<ProfilerThread> threads = List.of(ProfilerThread.main());
     return new ProfilerSnapshot(target, version, tickHz, threads, List.copyOf(samples),
                                 List.copyOf(events), List.copyOf(memory));

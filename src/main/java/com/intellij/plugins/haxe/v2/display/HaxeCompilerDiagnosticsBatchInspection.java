@@ -7,6 +7,8 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.localize.LocalizeValue;
 import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.language.editor.inspection.ProblemsHolder;
+import consulo.language.psi.PsiElementVisitor;
 
 // Consulo: top-level - the component binding generator does not handle nested classes (was HaxeCompilerDiagnosticsBatchInspections.*)
 @ExtensionImpl
@@ -35,6 +37,11 @@ public class HaxeCompilerDiagnosticsBatchInspection extends LocalInspectionTool 
   @Override
   public boolean isEnabledByDefault() {
     return true;
+  }
+
+  @Override
+  public PsiElementVisitor buildVisitor(ProblemsHolder holder, boolean isOnTheFly) {
+    return HaxeCompilerDiagnosticsBatchInspections.batchVisitor(holder, isOnTheFly, HaxeCompilerDiagnosticsAnnotator::new);
   }
 
   @Override

@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.profiler.hxt;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
@@ -56,8 +55,7 @@ public final class HxtSessionTranslator {
    * ({@link HxtZoneStore}; zone captures are too big to load whole, so they
    * need the file rather than a stream).
    */
-  @NotNull
-  public static HxtCapture translateCapture(@NotNull Path file) throws IOException {
+  public static HxtCapture translateCapture(Path file) throws IOException {
     int version;
     try (InputStream in = new BufferedInputStream(Files.newInputStream(file))) {
       version = HxtFormat.readHeader(new DataInputStream(in)).version();
@@ -74,8 +72,7 @@ public final class HxtSessionTranslator {
   }
 
   /** The v1 (sampled) view of a stream; zone captures need {@link #translateCapture} with the file. */
-  @NotNull
-  public static ProfilerSnapshot translate(@NotNull InputStream in) throws IOException {
+  public static ProfilerSnapshot translate(InputStream in) throws IOException {
     DataInputStream data = new DataInputStream(in);
     HxtFormat.Header header = HxtFormat.readHeader(data);
     if (header.version() != SAMPLES_VERSION) {

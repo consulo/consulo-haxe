@@ -117,6 +117,10 @@ public class HaxeDocumentationProvider implements LanguageDocumentationProvider 
 
   @Override
   public String generateDoc(PsiElement element, PsiElement originalElement) {
+    // Consulo: metadata and compiler-completion docs are fake elements rendered by their own providers
+    if (element instanceof HaxeMetadataDocumentationTarget || element instanceof HaxeCompilerCompletionDocumentationTarget) {
+      return null;
+    }
     HtmlBuilder mainBuilder = new HtmlBuilder();
 
     if (element instanceof HaxeTypeListPart part) {

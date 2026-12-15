@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.profiler.hl;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.model.ProfilerEvent;
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
 import com.intellij.plugins.haxe.profiler.model.ProfilerThread;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.model.StackSample;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -54,8 +54,7 @@ public final class HlProfDumpTranslator {
   private HlProfDumpTranslator() {
   }
 
-  @NotNull
-  public static ProfilerSnapshot translate(@NotNull InputStream in) throws IOException {
+  public static ProfilerSnapshot translate(InputStream in) throws IOException {
     Reader reader = new Reader(in);
     byte[] magic = reader.readBytes(4);
     boolean isProf = magic[0] == 'P' && magic[1] == 'R' && magic[2] == 'O' && magic[3] == 'F';
@@ -143,7 +142,6 @@ public final class HlProfDumpTranslator {
     return internElement(parse, fileId, line, description);
   }
 
-  @NotNull
   private static Element resolveBackReference(Parse parse, int fileId, int line) throws ProfilerFormatException {
     FileElements elements = fileId < parse.fileElements.size() ? parse.fileElements.get(fileId) : null;
     Element element = elements == null ? null : elements.byLine.get(line);
@@ -159,7 +157,6 @@ public final class HlProfDumpTranslator {
    * sampled across its body would split into one node per line downstream.
    * The line KEY still maps to the merged element so back-references resolve.
    */
-  @NotNull
   private static Element internElement(Parse parse, int fileId, int line, String description) {
     while (parse.fileElements.size() <= fileId) {
       parse.fileElements.add(new FileElements());
@@ -188,7 +185,6 @@ public final class HlProfDumpTranslator {
    * closure markers are dropped and {@code .__constructor__} reads as the
    * {@code .new} the user wrote.
    */
-  @NotNull
   private static Element parseDescription(String description) {
     Element element = new Element();
     element.symbol = description;
@@ -234,7 +230,6 @@ public final class HlProfDumpTranslator {
     }
   }
 
-  @NotNull
   private static ProfilerSnapshot snapshot(int version, int samplesPerSecond, Parse parse) {
     List<ProfilerThread> threads = new ArrayList<>();
     boolean first = true;
@@ -255,7 +250,6 @@ public final class HlProfDumpTranslator {
   }
 
   /** Reverses the dump's leaf-first order into the model's root-first one. */
-  @NotNull
   private static StackSample freeze(RawSample raw, Map<Element, StackFrame> frozen) {
     List<StackFrame> frames = new ArrayList<>(raw.frames().size());
     for (int i = raw.frames().size() - 1; i >= 0; i--) {
@@ -275,7 +269,6 @@ public final class HlProfDumpTranslator {
       this.in = in;
     }
 
-    @NotNull
     byte[] readBytes(int count) throws IOException {
       if (count < 0) {
         throw new ProfilerFormatException("Corrupt dump: negative length " + count);
@@ -310,7 +303,6 @@ public final class HlProfDumpTranslator {
       return scratch.getDouble(0);
     }
 
-    @NotNull
     String readUtf16(int units) throws IOException {
       return new String(readBytes(units * 2), StandardCharsets.UTF_16LE);
     }

@@ -47,7 +47,8 @@ public interface HaxeTokenTypeSets {
   IElementType PROPERTY_SET = new HaxeElementType("set");
 
   IElementType IS_KEYWORD = new HaxeElementType("is");
-  IElementType IN_KEYWORD = new HaxeElementType("in");
+  // Consulo: the "in" token of the grammar - every HaxeElementType is a stub type and a second one would clash on the external id "haxe.in"
+  IElementType IN_KEYWORD = OIN;
 
   IElementType AS_KEYWORD = new HaxeElementType("as");
 

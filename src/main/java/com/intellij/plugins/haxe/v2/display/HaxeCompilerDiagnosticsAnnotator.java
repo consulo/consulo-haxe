@@ -2,8 +2,6 @@ package com.intellij.plugins.haxe.v2.display;
 
 import consulo.language.editor.intention.IntentionAction;
 import consulo.language.editor.inspection.ProblemHighlightType;
-import consulo.language.editor.annotation.AnnotationBuilder;
-import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.document.Document;
 import consulo.document.util.TextRange;
 import consulo.virtualFileSystem.VirtualFile;
@@ -50,7 +48,7 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
     return settings.isDiagnosticsErrorsEnabled();
   }
 
-  // Consulo: ExternalAnnotator has no paired batch inspection; kept for the batch inspections' short names
+  // Consulo: ExternalAnnotator has no paired batch inspection; the paired inspection calls checkFileInBatch itself
   public String getPairedBatchInspectionShortName() {
     return HaxeCompilerDiagnosticsBatchInspections.ERRORS_SHORT_NAME;
   }
@@ -76,26 +74,21 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
   }
 
   @Override
-  protected void annotate(AnnotationHolder holder, PsiFile file, Document document,
-                          Diagnostic diagnostic, TextRange range) {
+  protected Finding describe(PsiFile file, Document document, Diagnostic diagnostic, TextRange range) {
     String message = HaxeDiagnosticsFetcher.messageOf(diagnostic);
-    AnnotationBuilder builder = holder.newAnnotation(HaxeDiagnosticsFetcher.severityOf(diagnostic), HaxeCompilerMessages.plainText(message))
-      .tooltip(HaxeCompilerMessages.html(message))
-      .range(range);
-    switch (diagnostic.kind()) {
-      case UNRESOLVED_IDENTIFIER -> builder = builder.highlightType(ProblemHighlightType.LIKE_UNKNOWN_SYMBOL);
-      case DEPRECATION_WARNING -> builder = builder.highlightType(ProblemHighlightType.LIKE_DEPRECATED);
-      default -> {
-      }
-    }
+    ProblemHighlightType highlightType = switch (diagnostic.kind()) {
+      case UNRESOLVED_IDENTIFIER -> ProblemHighlightType.LIKE_UNKNOWN_SYMBOL;
+      case DEPRECATION_WARNING -> ProblemHighlightType.LIKE_DEPRECATED;
+      default -> null;
+    };
+    List<IntentionAction> fixes = new ArrayList<>();
     IntentionAction modernize = modernizeFixFor(file, diagnostic, range);
     if (modernize != null) {
-      builder = builder.withFix(modernize);
+      fixes.add(modernize);
     }
-    for (IntentionAction fix : compilerFixesFor(document, diagnostic, range)) {
-      builder = builder.withFix(fix);
-    }
-    builder.create();
+    fixes.addAll(compilerFixesFor(document, diagnostic, range));
+    return new Finding(HaxeDiagnosticsFetcher.severityOf(diagnostic), HaxeCompilerMessages.plainText(message),
+                       HaxeCompilerMessages.html(message), range, highlightType, fixes);
   }
 
   /**

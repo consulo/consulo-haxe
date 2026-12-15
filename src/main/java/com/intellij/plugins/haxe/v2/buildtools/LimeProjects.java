@@ -154,24 +154,9 @@ public final class LimeProjects {
     List<String> command = new ArrayList<>(List.of(haxelib, "run", toolFor(type), actionName, file.getName()));
     List<String> targetFlags = selectedTargetFlags(project, type, file);
     command.addAll(targetFlags);
-    command.addAll(airSdkDefine(project, targetFlags));
+    // Consulo: no -DAIR_SDK from a Flex/AIR SDK entry - the Flash/AIR support lives in legacy/;
+    // lime's air target reads AIR_SDK from its own config or the environment
     return command;
-  }
-
-  /**
-   * The air target's packaging and launch tools live in the AIR SDK, which
-   * the lime tool locates through the AIR_SDK define - without it every air
-   * action fails with "You must define AIR_SDK". The configured Flex/AIR SDK
-   * entry's home supplies it; a CLI define lands after the project xml's, so
-   * the IDE's SDK selection wins over a value hardcoded there. Attached -D
-   * spelling: the two-word form trips a lime bug duplicating the value.
-   */
-  private static List<String> airSdkDefine(Project project, List<String> targetFlags) {
-    if (!targetFlags.contains("air")) return List.of();
-    String flexSdkName = HaxeToolPathResolver.resolveFlexSdkName(project, null);
-    Sdk sdk = flexSdkName == null ? null : SdkTable.getInstance().findSdk(flexSdkName);
-    if (sdk == null || sdk.getHomePath() == null) return List.of();
-    return List.of(AIR_SDK_DEFINE_PREFIX + sdk.getHomePath());
   }
 
   /**
@@ -253,7 +238,7 @@ public final class LimeProjects {
    * 8.3.2's air packaging GUARDS on the AIR_SDK define but READS the value
    * from project.environment - only a real environment variable lands in
    * both maps, so the CLI define alone crashes the packaging step on a null
-   * path. The injected define (see {@link #airSdkDefine}) is mirrored into
+   * path. An injected define (upstream's airSdkDefine) is mirrored into
    * the process environment; commands without it get no additions.
    */
   public static Map<String, String> commandEnvironment(List<String> command) {

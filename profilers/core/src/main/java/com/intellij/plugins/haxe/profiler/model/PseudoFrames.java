@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.model;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
 
@@ -24,12 +23,12 @@ public final class PseudoFrames {
   }
 
   /** Whether a stack ROOTED here means the thread was not executing application code. */
-  public static boolean isIdle(@NotNull String symbol) {
+  public static boolean isIdle(String symbol) {
     return NOT_APPLICATION_CODE.contains(symbol);
   }
 
   /** GC work however a collector spells it: the pseudo-frames, or hxcpp's own GC entry points sitting mid-stack. */
-  public static boolean isGc(@NotNull String symbol) {
+  public static boolean isGc(String symbol) {
     return GC.equals(symbol) || "[mark]".equals(symbol) || "[sweep]".equals(symbol) || symbol.startsWith("GC::");
   }
 }

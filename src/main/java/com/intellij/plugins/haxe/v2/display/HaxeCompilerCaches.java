@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
+import consulo.application.WriteAction;
 import consulo.language.editor.DaemonCodeAnalyzer;
 import consulo.application.ApplicationManager;
 import consulo.ui.ModalityState;
@@ -37,13 +38,13 @@ public final class HaxeCompilerCaches {
     HaxeCompilerUsageService.getInstance(project).clearCaches();
     HaxeCompilerHoverTypes.getInstance(project).clearCaches();
     HaxeCompilerTypeLookupService.getInstance(project).clearCaches();
-    // Consulo: HaxeCompilerInlayService (compiler type inlays) moved to legacy, not ported
+    HaxeCompilerInlayService.getInstance(project).clearCaches();
     HaxeGeneratedDumpService.getInstance(project).clearCaches();
 
     HaxeGeneratedCodePreview.clearCaches();
     HaxeDiagnosticsFetcher.clearCache(project);
 
-    PsiManager.getInstance(project).dropPsiCaches();
+    WriteAction.run(() -> PsiManager.getInstance(project).dropPsiCaches());
     DaemonCodeAnalyzer.getInstance(project).restart(reason);
   }
 
@@ -68,7 +69,7 @@ public final class HaxeCompilerCaches {
   public static void dropPsiCachesAndRestartLater(Project project, String reason) {
     Runnable restart = () -> {
       HaxeResolveCaches.clear(project);
-      PsiManager.getInstance(project).dropPsiCaches();
+      WriteAction.run(() -> PsiManager.getInstance(project).dropPsiCaches());
       DaemonCodeAnalyzer.getInstance(project).restart(reason);
     };
     ApplicationManager.getApplication().invokeLater(restart, ModalityState.nonModal(), project.getDisposed());

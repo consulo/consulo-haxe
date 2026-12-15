@@ -6,7 +6,6 @@ import com.intellij.plugins.haxe.profiler.model.TimelineEvent;
 import com.intellij.plugins.haxe.profiler.tracy.TracyEventReader;
 import com.intellij.plugins.haxe.profiler.tracy.TracySession;
 import com.intellij.plugins.haxe.profiler.tracy.TracySourceLocation;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -127,11 +126,11 @@ public final class HxtZoneWriter implements TracyEventReader.ZoneSink {
   private long flushedZones;
   private long baseNs;
 
-  public HxtZoneWriter(@NotNull OutputStream out, double epochSeconds) throws IOException {
+  public HxtZoneWriter(OutputStream out, double epochSeconds) throws IOException {
     this(out, epochSeconds, FINAL_LEVEL);
   }
 
-  public HxtZoneWriter(@NotNull OutputStream out, double epochSeconds, int level) throws IOException {
+  public HxtZoneWriter(OutputStream out, double epochSeconds, int level) throws IOException {
     this.out = out;
     this.level = level;
     // the tick rate is meaningless for exact zones
@@ -140,7 +139,7 @@ public final class HxtZoneWriter implements TracyEventReader.ZoneSink {
   }
 
   @Override
-  public void zone(int threadId, int depth, long startNs, long endNs, @NotNull TracySourceLocation location) {
+  public void zone(int threadId, int depth, long startNs, long endNs, TracySourceLocation location) {
     Integer index = locationIndex.computeIfAbsent(location, key -> locationIndex.size());
     chunk.putInt(threadId);
     chunk.putShort((short)Math.min(depth, 0xFFFF));
@@ -189,7 +188,7 @@ public final class HxtZoneWriter implements TracyEventReader.ZoneSink {
    * reader sees it.
    */
   @Override
-  public void series(TracyEventReader.@NotNull SeriesBatch batch) {
+  public void series(TracyEventReader.SeriesBatch batch) {
     try {
       writeSeries(batch, 0);
       out.flush();
@@ -208,7 +207,7 @@ public final class HxtZoneWriter implements TracyEventReader.ZoneSink {
    * the file's are raw, so the base is added back. Call once, after the
    * read returned the session.
    */
-  public void finish(@NotNull TracySession session) throws IOException {
+  public void finish(TracySession session) throws IOException {
     flushChunk();
     TracyEventReader.SeriesBatch remainder =
       new TracyEventReader.SeriesBatch(session.frameMarksNs(), session.plots(), session.cpuUsage(),

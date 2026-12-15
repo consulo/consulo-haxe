@@ -115,7 +115,7 @@ public final class HaxeExternalClasspathStore {
       ModuleManager.getInstance(project).getModifiableModel().commit();
     });
     readSyntheticLibraries();
-    PsiManager.getInstance(project).dropPsiCaches();
+    WriteAction.run(() -> PsiManager.getInstance(project).dropPsiCaches());
     DaemonCodeAnalyzer.getInstance(project).restart("haxe: external classpaths changed");
   }
 

@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.tracy.wire;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+
 
 import java.util.List;
 
@@ -43,13 +43,11 @@ public enum TracyProtocolVersion {
   }
 
   /** The Tracy release line speaking this version, for messages ("0.13"). */
-  @NotNull
   public String tracyRelease() {
     return tracyRelease;
   }
 
   /** How this version's bytes decode; loads the item table on first use. */
-  @NotNull
   public TracyWireFormat format() {
     TracyWireFormat loaded = format;
     if (loaded == null) {
@@ -60,7 +58,6 @@ public enum TracyProtocolVersion {
   }
 
   /** This version's wire ordinals and item sizes. */
-  @NotNull
   public TracyQueueTable table() {
     return format().table();
   }

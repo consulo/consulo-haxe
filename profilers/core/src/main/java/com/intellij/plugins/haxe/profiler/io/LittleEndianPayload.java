@@ -4,7 +4,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import org.jetbrains.annotations.NotNull;
 
 /** Little-endian assembly of one record's bytes, the write side of {@link LittleEndian}. */
 public final class LittleEndianPayload {
@@ -41,14 +40,14 @@ public final class LittleEndianPayload {
   }
 
   /** A u16 length followed by the string's UTF-8 bytes. */
-  public LittleEndianPayload string16(@NotNull String value) {
+  public LittleEndianPayload string16(String value) {
     byte[] utf8 = value.getBytes(StandardCharsets.UTF_8);
     u16(utf8.length);
     bytes.writeBytes(utf8);
     return this;
   }
 
-  public LittleEndianPayload raw(byte @NotNull [] value) {
+  public LittleEndianPayload raw(byte [] value) {
     bytes.writeBytes(value);
     return this;
   }
@@ -57,7 +56,7 @@ public final class LittleEndianPayload {
     return bytes.size();
   }
 
-  public void writeTo(@NotNull OutputStream out) throws IOException {
+  public void writeTo(OutputStream out) throws IOException {
     bytes.writeTo(out);
   }
 }

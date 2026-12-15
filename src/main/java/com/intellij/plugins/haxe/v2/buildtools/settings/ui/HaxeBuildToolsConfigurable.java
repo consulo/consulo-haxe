@@ -1,5 +1,7 @@
 package com.intellij.plugins.haxe.v2.buildtools.settings.ui;
 
+import consulo.configurable.StandardConfigurableIds;
+import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfigurations;
 import jakarta.inject.Inject;
 import consulo.configurable.ProjectConfigurable;
 import consulo.ui.annotation.RequiredUIAccess;
@@ -43,7 +45,8 @@ public final class HaxeBuildToolsConfigurable implements ProjectConfigurable, Se
   // Consulo: registration metadata from upstream plugin.xml
   @Override
   public String getParentId() {
-    return "build";
+    // Consulo: no "Build, Execution, Deployment | Build Tools" group - the page sits under Execution
+    return StandardConfigurableIds.EXECUTION_GROUP;
   }
 
 
@@ -109,8 +112,6 @@ public final class HaxeBuildToolsConfigurable implements ProjectConfigurable, Se
            || !panel.getNekoPath().equals(settings.getNekoPath())
            || !panel.getHashlinkPath().equals(settings.getHashlinkPath())
            || !panel.getNodePath().equals(settings.getNodePath())
-           || !panel.getFlashPlayerPath().equals(settings.getFlashPlayerPath())
-           || !panel.getFlexSdkName().equals(settings.getFlexSdkName())
            || panel.isServerEnabled() != settings.isCompilationServerEnabled()
            || panel.getServerPort() != settings.getCompilationServerPort()
            || !panel.getServerArguments().equals(settings.getCompilationServerArguments())
@@ -144,8 +145,6 @@ public final class HaxeBuildToolsConfigurable implements ProjectConfigurable, Se
     settings.setNekoPath(panel.getNekoPath());
     settings.setHashlinkPath(panel.getHashlinkPath());
     settings.setNodePath(panel.getNodePath());
-    settings.setFlashPlayerPath(panel.getFlashPlayerPath());
-    settings.setFlexSdkName(panel.getFlexSdkName());
 
     settings.setCompilationServerEnabled(panel.isServerEnabled());
     settings.setCompilationServerPort(panel.getServerPort());
@@ -157,8 +156,7 @@ public final class HaxeBuildToolsConfigurable implements ProjectConfigurable, Se
       // artifact-target test configurations persist their compile arguments in
       // the before-run step - resync, or the toggle only applies after a
       // configuration edit
-      // TODO Consulo: test run configurations are not ported yet
-      // HaxeTestRunConfigurations.resyncCompileSteps(project);
+      HaxeTestRunConfigurations.resyncCompileSteps(project);
     }
 
     if (serverConfigChanged) {
@@ -203,9 +201,7 @@ public final class HaxeBuildToolsConfigurable implements ProjectConfigurable, Se
     panel.reset(getHaxeSdkNames(), settings.getSdkName(), settings.getHaxelibPath());
     panel.resetRuntimeOverrides(settings.getNekoPath(),
                                 settings.getHashlinkPath(),
-                                settings.getNodePath(),
-                                settings.getFlashPlayerPath(),
-                                settings.getFlexSdkName());
+                                settings.getNodePath());
     panel.resetServerFields(settings.isCompilationServerEnabled(),
                             settings.getCompilationServerPort(),
                             settings.getCompilationServerArguments());

@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.profiler.js;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.hxt.HxtSessionWriter;
 import com.intellij.plugins.haxe.profiler.hxt.HxtSessionWriter.WeightedStack;
 import com.intellij.plugins.haxe.profiler.js.CpuProfileTranslator.NodeTree;
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.model.PseudoFrames;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -45,7 +45,7 @@ public final class CpuProfileSessionBuilder {
   /** Source maps for the scripts samples land in; null or a null result leaves that script's positions unmapped. */
   public interface SourceMaps {
     @Nullable
-    JsSourceMap forScript(@NotNull String scriptUrl);
+    JsSourceMap forScript(String scriptUrl);
   }
 
   private final HxtSessionWriter writer;
@@ -57,11 +57,11 @@ public final class CpuProfileSessionBuilder {
   /** Rebased frame stamps observed past a segment's flush boundary; they cut the NEXT segment's gap. */
   private final List<Long> carriedFrameStampsUs = new ArrayList<>();
 
-  public CpuProfileSessionBuilder(@NotNull OutputStream out) {
+  public CpuProfileSessionBuilder(OutputStream out) {
     this(out, null);
   }
 
-  public CpuProfileSessionBuilder(@NotNull OutputStream out, @Nullable SourceMaps sourceMaps) {
+  public CpuProfileSessionBuilder(OutputStream out, @Nullable SourceMaps sourceMaps) {
     writer = new HxtSessionWriter(out, CpuProfileTranslator.TARGET);
     this.sourceMaps = sourceMaps;
   }
@@ -71,7 +71,7 @@ public final class CpuProfileSessionBuilder {
   }
 
   /** A segment without observed frames or a heap reading: one collection-window record. */
-  public void appendSegment(@NotNull String profileJson) throws IOException {
+  public void appendSegment(String profileJson) throws IOException {
     appendSegment(profileJson, List.of(), 0, 0);
   }
 
@@ -81,7 +81,7 @@ public final class CpuProfileSessionBuilder {
    * clock, unrebased); {@code heapUsedBytes}/{@code heapTotalBytes} ride
    * every record of the segment — pass 0 totals when nothing was polled.
    */
-  public void appendSegment(@NotNull String profileJson, @NotNull List<Long> frameStampsUs,
+  public void appendSegment(String profileJson, List<Long> frameStampsUs,
                             long heapUsedBytes, long heapTotalBytes) throws IOException {
     JsonNode profile;
     try {

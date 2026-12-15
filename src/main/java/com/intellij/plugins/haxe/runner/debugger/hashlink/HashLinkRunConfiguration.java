@@ -23,6 +23,11 @@ import consulo.util.xml.serializer.InvalidDataException;
 import consulo.util.xml.serializer.JDOMExternalizerUtil;
 import consulo.util.xml.serializer.WriteExternalException;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
+import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
+import com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport;
+import com.intellij.plugins.haxe.profiler.HaxeProfilerProcessUi;
+import com.intellij.plugins.haxe.profiler.HaxeProfilingNotifier;
+import consulo.project.DumbService;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,11 +38,14 @@ import org.jspecify.annotations.Nullable;
 /// SDK and source lookup) plus the compiled `.hl` to execute. When the
 /// .hl path is left empty it is auto-detected from the module's build
 /// (`-hl <out>.hl` in the hxml or compiler arguments).
-public class HashLinkRunConfiguration extends DapRunConfigurationBase {
+public class HashLinkRunConfiguration extends DapRunConfigurationBase implements HaxeProfilableRunConfiguration {
   private static final String HL_FILE = "hlFile";
   private static final String WORKING_DIRECTORY = "workingDirectory";
   private static final String USE_CUSTOM_HL_BINARY = "useCustomHlBinary";
   private static final String CUSTOM_HL_BINARY = "customHlBinary";
+
+  /** The dump file name hashlink's profiler writes into the process working directory. */
+  public static final String PROFILER_DUMP_FILE_NAME = "hlprofile.dump";
 
   private String hlFilePath = "";
   private String workingDirectory = "";
@@ -84,7 +92,22 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase {
     customHlBinaryPath = path == null ? "" : path;
   }
 
-  // Consulo: profiling (upstream HaxeProfilableRunConfiguration) is not ported yet
+  @Override
+  public Lane profilingLane() {
+    return Lane.HASHLINK;
+  }
+
+  /**
+   * This configuration always launches HL output, so profiling is ready
+   * whenever the configuration could run at all — the gate only mirrors
+   * Run/Debug's graying while the project is indexing. Which configuration
+   * the buttons act on is the run widget's SELECTION; the tool window's
+   * target dropdown is not consulted.
+   */
+  @Override
+  public boolean isProfilingReady() {
+    return !DumbService.isDumb(getProject());
+  }
 
   // --- ModuleBasedConfiguration ---
 
@@ -136,29 +159,49 @@ public class HashLinkRunConfiguration extends DapRunConfigurationBase {
   // exist yet.
   @Override
   public RunProfileState getState(Executor executor, ExecutionEnvironment env) {
+    // non-null exactly when the "Run with Profiler" executor launched us
+    // with the HashLink profiler configuration selected
+    Integer profilerSamples = HaxeProfilerExecutorSupport.hashlinkSamplesFor(executor);
     return new CommandLineState(env) {
       @Override
       protected ProcessHandler startProcess() throws ExecutionException {
         ProcessHandler handler = Application.get().getInstance(ProcessHandlerBuilderFactory.class)
-          .newBuilder(createRunCommandLine())
+          .newBuilder(createRunCommandLine(profilerSamples))
           .colored()
           .killable()
           .build();
         ProcessTerminatedListener.attach(handler, getProject());
+        if (profilerSamples != null) {
+          // the sampler is in-process and live from launch
+          Path dumpPath = expectedDumpPath();
+          HaxeProfilerProcessUi.Session session = HaxeProfilerProcessUi.notifyAttached(getProject(), getName(), dumpPath);
+          HaxeProfilingNotifier.watch(getProject(), handler, dumpPath, "haxe.profiler.dump.missing", session);
+        }
         return handler;
       }
     };
   }
 
-  private GeneralCommandLine createRunCommandLine() throws ExecutionException {
+  private GeneralCommandLine createRunCommandLine(@Nullable Integer profilerSamples) throws ExecutionException {
     Module module = requireModule();
     Path hlExecutable = resolveHlExecutable(module);
     Path hlProgram = resolveProgram(module);
     Path workDir = effectiveWorkingDirectory(module);
-    return new GeneralCommandLine()
-      .withExePath(hlExecutable.toString())
+    GeneralCommandLine commandLine = new GeneralCommandLine().withExePath(hlExecutable.toString());
+    if (profilerSamples != null) {
+      // hidden VM flag; must come BEFORE the program path. The dump is only
+      // written on clean exit - see HaxeProfilingNotifier.
+      commandLine.withParameters("--profile", String.valueOf(profilerSamples));
+    }
+    return commandLine
       .withParameters(hlProgram.toString())
       .withWorkDirectory(workDir.toString());
+  }
+
+  /** Where this run's dump will appear: hashlink writes it into the process working directory. */
+  private Path expectedDumpPath() throws ExecutionException {
+    Module module = requireModule();
+    return effectiveWorkingDirectory(module).resolve(PROFILER_DUMP_FILE_NAME);
   }
 
   /**

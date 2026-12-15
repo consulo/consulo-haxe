@@ -38,6 +38,8 @@ import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMethodModel;
+import com.intellij.plugins.haxe.v2.display.HaxeGeneratedPreviewTarget;
+import consulo.language.pom.PomTargetPsiElement;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiReference;
@@ -53,7 +55,6 @@ import java.util.Set;
 /**
  * Consulo: upstream's TargetElementEvaluatorEx2 maps onto {@link TargetElementUtilExtender} (application wide, so every
  * hook checks for Haxe first).
- * TODO Consulo: upstream's getGotoDeclarationTarget (generated-code preview wrappers) has no extender hook
  */
 public class HaxeTargetElementEvaluator implements TargetElementUtilExtender {
   @Nullable
@@ -93,5 +94,19 @@ public class HaxeTargetElementEvaluator implements TargetElementUtilExtender {
       return null;
     }
     return ref.resolve();
+  }
+
+  /**
+   * Go-to-declaration navigates to a target's navigation element itself and
+   * never calls its navigate(); a generated-code preview wrapper stays the
+   * target, or the caret would land on the previewed declaration instead of
+   * the preview opening.
+   */
+  @Nullable
+  @Override
+  public PsiElement getGotoDeclarationTarget(PsiElement element, @Nullable PsiElement navElement) {
+    boolean previewWrapper = element instanceof PomTargetPsiElement wrapper && wrapper.getTarget() instanceof HaxeGeneratedPreviewTarget;
+    // Consulo: null lets the next extender (and finally navElement) decide, as upstream's super call did
+    return previewWrapper ? element : null;
   }
 }

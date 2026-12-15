@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.model;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -13,5 +12,5 @@ import java.util.List;
  * @param time seconds since the target's own capture epoch
  * @param inGc the sample was taken during a collector pause (HashLink's major GC)
  */
-public record StackSample(double time, int threadId, @NotNull List<StackFrame> frames, long weight, boolean inGc) {
+public record StackSample(double time, int threadId, List<StackFrame> frames, long weight, boolean inGc) {
 }

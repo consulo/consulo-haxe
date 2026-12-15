@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.profiler.tracy;
 
 import com.intellij.plugins.haxe.profiler.model.TimelineEvent;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyWelcome;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Map;
@@ -25,16 +24,16 @@ import java.util.Map;
  * system tracing needs. Unmatched zone ends happen when the connection
  * started mid-zone; they are counted, not errors.
  */
-public record TracySession(@NotNull TracyWelcome welcome,
-                           @NotNull List<TracyZone> zones,
-                           @NotNull List<Long> frameMarksNs,
-                           @NotNull Map<String, List<PlotPoint>> plots,
-                           @NotNull Map<String, List<PlotPoint>> memoryCurves,
-                           @NotNull List<GcSweep> gcSweeps,
-                           @NotNull List<TimelineEvent> events,
-                           @NotNull List<PlotPoint> cpuUsage,
-                           @NotNull List<PlotPoint> processCpu,
-                           @NotNull Map<Integer, String> threadNames,
+public record TracySession(TracyWelcome welcome,
+                           List<TracyZone> zones,
+                           List<Long> frameMarksNs,
+                           Map<String, List<PlotPoint>> plots,
+                           Map<String, List<PlotPoint>> memoryCurves,
+                           List<GcSweep> gcSweeps,
+                           List<TimelineEvent> events,
+                           List<PlotPoint> cpuUsage,
+                           List<PlotPoint> processCpu,
+                           Map<Integer, String> threadNames,
                            long durationNs,
                            int unmatchedZoneEnds) {
 

@@ -1,0 +1,39 @@
+package com.intellij.plugins.haxe.runner.debugger;
+
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.ToggleAction;
+import consulo.application.dumb.DumbAware;
+import com.intellij.plugins.haxe.HaxeDebuggerBundle;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
+/**
+ * The Variables-view settings (gear) toggle "Expression stepping", shown for
+ * EVAL debug sessions only (the interpreter has a position per expression
+ * node; compiled targets step by line). On: every step is one raw
+ * sub-expression step and the editor highlights the exact expression about
+ * to run. SESSION-scoped, not persisted — it is an investigation mode, and a
+ * fresh session starts in normal line stepping.
+ */
+public final class HaxeExpressionSteppingToggleAction extends ToggleAction implements DumbAware {
+  private final Supplier<Boolean> state;
+  private final Consumer<Boolean> push;
+
+  public HaxeExpressionSteppingToggleAction(Supplier<Boolean> state, Consumer<Boolean> push) {
+    super(HaxeDebuggerBundle.messageValue("haxe.debugger.expression.stepping"),
+          HaxeDebuggerBundle.messageValue("haxe.debugger.expression.stepping.description"), null);
+    this.state = state;
+    this.push = push;
+  }
+
+  @Override
+  public boolean isSelected(AnActionEvent e) {
+    return state.get();
+  }
+
+  @Override
+  public void setSelected(AnActionEvent e, boolean selected) {
+    push.accept(selected);
+  }
+
+}

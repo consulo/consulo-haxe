@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
+import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfiguration;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildsystem.HaxeBuildFile;
@@ -38,9 +39,8 @@ import java.util.List;
  * <p>
  * Consulo: a before-run fragment editor in unified UI, hosted by the platform's
  * dialog (upstream's HaxeActionBeforeRunDialog with its .form).
- * Consulo: TODO a test configuration's step is derived from its tests file and
- * filter - the editor then showed it read-only with a note; test run
- * configurations are not ported yet.
+ * A test configuration's step is derived from its tests file and filter: the
+ * editor shows it read-only with a note, an edit would be resynced away.
  */
 final class HaxeActionBeforeRunEditor implements RunConfigurationFragmentEditor<Task> {
 
@@ -53,6 +53,7 @@ final class HaxeActionBeforeRunEditor implements RunConfigurationFragmentEditor<
   private final TextBox argumentsField;
   private final CheckBox injectDebugCheckBox;
   private final Label injectDebugPreview;
+  private final boolean derived;
 
   @RequiredUIAccess
   HaxeActionBeforeRunEditor(RunConfiguration configuration, Debugger debugger, Disposable parent) {
@@ -80,6 +81,13 @@ final class HaxeActionBeforeRunEditor implements RunConfigurationFragmentEditor<
     injectDebugCheckBox = CheckBox.create(HaxeDebuggerBundle.messageValue("haxe.before.run.dialog.inject.debug"));
     injectDebugPreview = Label.create();
     injectDebugPreview.setForegroundColor(ComponentColors.DISABLED_TEXT);
+    derived = configuration instanceof HaxeTestRunConfiguration;
+    if (derived) {
+      fileField.getComponent().setEnabled(false);
+      actionField.setEnabled(false);
+      argumentsField.setEnabled(false);
+      injectDebugCheckBox.setEnabled(false);
+    }
   }
 
   @RequiredUIAccess
@@ -90,6 +98,9 @@ final class HaxeActionBeforeRunEditor implements RunConfigurationFragmentEditor<
     layout.addLabeled(HaxeDebuggerBundle.messageValue("haxe.before.run.dialog.arguments"), argumentsField);
     layout.addUnlabeled(injectDebugCheckBox);
     layout.addUnlabeled(injectDebugPreview);
+    if (derived) {
+      layout.addUnlabeled(Label.create(HaxeDebuggerBundle.messageValue("haxe.before.run.dialog.derived")));
+    }
   }
 
   @RequiredUIAccess
@@ -111,6 +122,7 @@ final class HaxeActionBeforeRunEditor implements RunConfigurationFragmentEditor<
   @RequiredUIAccess
   @Override
   public void apply(Task task) {
+    if (derived) return;
     task.setBuildFilePath(currentBuildFilePath());
     task.setActionName(StringUtil.notNullize(actionField.getValue()).trim());
     task.setExtraArguments(StringUtil.notNullize(argumentsField.getValue()).trim());
@@ -151,7 +163,7 @@ final class HaxeActionBeforeRunEditor implements RunConfigurationFragmentEditor<
     else {
       injectDebugPreview.setText(HaxeDebuggerBundle.messageValue("haxe.before.run.dialog.inject.debug.none"));
     }
-    injectDebugCheckBox.setEnabled(hasAdditions);
+    injectDebugCheckBox.setEnabled(hasAdditions && !derived);
   }
 
   /**

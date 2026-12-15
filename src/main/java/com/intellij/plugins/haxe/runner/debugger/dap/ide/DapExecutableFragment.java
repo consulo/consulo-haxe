@@ -25,6 +25,7 @@ import consulo.fileChooser.FileChooserDescriptorFactory;
 import consulo.fileChooser.FileChooserTextBoxBuilder;
 import consulo.localize.LocalizeValue;
 import consulo.project.Project;
+import consulo.ui.Label;
 import consulo.ui.TextBox;
 import consulo.ui.annotation.RequiredUIAccess;
 
@@ -36,6 +37,17 @@ import consulo.ui.annotation.RequiredUIAccess;
  * Consulo: a run configuration fragment instead of upstream's settings forms.
  */
 public class DapExecutableFragment implements RunConfigurationFragment<DapExecutableRunConfigurationBase> {
+  private final LocalizeValue myExecutableHint;
+
+  public DapExecutableFragment() {
+    this(LocalizeValue.empty());
+  }
+
+  /** @param executableHint secondary text under the executable field (upstream's executable hint label) */
+  public DapExecutableFragment(LocalizeValue executableHint) {
+    myExecutableHint = executableHint;
+  }
+
   @Override
   public String getId() {
     return "haxeExecutable";
@@ -74,6 +86,9 @@ public class DapExecutableFragment implements RunConfigurationFragment<DapExecut
       @Override
       public void addRows(RunConfigurationFragmentLayout layout) {
         layout.addLabeled(HaxeDebuggerBundle.messageValue("hxcpp.runner.editor.executable"), executableField.getComponent());
+        if (myExecutableHint.isNotEmpty()) {
+          layout.addUnlabeled(Label.create(myExecutableHint));
+        }
         layout.addLabeled(HaxeDebuggerBundle.messageValue("hxcpp.runner.editor.working.directory"),
                           workingDirectoryField.getComponent());
         layout.addLabeled(HaxeDebuggerBundle.messageValue("hxcpp.runner.editor.program.arguments"), argumentsField);

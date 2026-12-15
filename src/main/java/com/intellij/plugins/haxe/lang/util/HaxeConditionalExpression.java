@@ -15,6 +15,11 @@
  */
 package com.intellij.plugins.haxe.lang.util;
 
+import java.util.LinkedHashMap;
+import consulo.module.Module;
+import consulo.language.util.ModuleUtilCore;
+import consulo.haxe.module.extension.HaxeModuleExtension;
+import com.intellij.plugins.haxe.util.HaxeReadActions;
 import consulo.language.impl.ast.ASTFactory;
 import consulo.language.ast.ASTNode;
 import consulo.application.ApplicationManager;
@@ -725,7 +730,7 @@ public class HaxeConditionalExpression {
       if (userData != null) return userData;
     }
     Map<String, String> own = file == null ? null : HaxeDefineContextService.getInstance(project).definesForSource(file);
-    return own != null ? own : projectDefinitions(project);
+    return withModuleDefines(project, file, own != null ? own : projectDefinitions(project));
   }
 
   /** {@link #definitionsFor(Project, VirtualFile)} for a PSI file; a copy (completion) counts as its original, a light file has none. */
@@ -749,11 +754,28 @@ public class HaxeConditionalExpression {
     }
     HaxeDefineContextService service = HaxeDefineContextService.getInstance(project);
     Map<String, String> own = file == null ? null : service.definesForLexing(file);
-    if (own != null) return own;
+    if (own != null) return withModuleDefines(project, file, own);
     // as projectDefinitions does, unit tests never read the active build's set
     if (ApplicationManager.getApplication().isUnitTestMode()) return projectDefinitions(project);
     Map<String, String> active = service.activeDefinesForLexing();
-    return active != null ? active : projectDefinitions(project);
+    return withModuleDefines(project, file, active != null ? active : projectDefinitions(project));
+  }
+
+  /**
+   * Consulo: the defines set on the file's Haxe module extension, applied over
+   * those of its build - what a {@code -D} added to that module's compile does.
+   */
+  public static Map<String, String> withModuleDefines(Project project, @Nullable VirtualFile file, Map<String, String> base) {
+    if (file == null || project.isDisposed()) return base;
+    Map<String, String> moduleDefines = HaxeReadActions.compute(() -> {
+      Module module = ModuleUtilCore.findModuleForFile(file, project);
+      HaxeModuleExtension extension = module == null ? null : ModuleUtilCore.getExtension(module, HaxeModuleExtension.class);
+      return extension == null ? Map.<String, String>of() : extension.getDefinesMap();
+    });
+    if (moduleDefines.isEmpty()) return base;
+    Map<String, String> result = new LinkedHashMap<>(base);
+    result.putAll(moduleDefines);
+    return result;
   }
 
   /** {@link #definitionsForLexing(Project, VirtualFile)} for a PSI file. */

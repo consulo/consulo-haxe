@@ -15,15 +15,13 @@
  */
 package com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
 
-import com.intellij.plugins.haxe.runner.debugger.HaxeBreakpointType;
-import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerEditorsProvider;
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.PsiResolvedSmartStepHandler;
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.HaxeDapDebugProcess;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
 import com.intellij.plugins.haxe.runner.debugger.dap.HaxeSourceMappingDAP;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapSourceResolver;
 import consulo.component.ProcessCanceledException;
 import consulo.execution.debug.XDebugSession;
-import consulo.execution.debug.breakpoint.XLineBreakpointType;
-import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
-import consulo.execution.debugger.dap.DAPDebugProcess;
 import consulo.execution.debugger.dap.protocol.DAP;
 import consulo.execution.debugger.dap.protocol.DAPFactory;
 import consulo.execution.ui.ExecutionConsole;
@@ -50,7 +48,7 @@ import java.util.concurrent.CompletableFuture;
  * {@code configurationDone}. The accepted connection is the launch, so there
  * is no launch request.
  */
-public class HxcppIntellijDebugProcess extends DAPDebugProcess {
+public class HxcppIntellijDebugProcess extends HaxeDapDebugProcess {
   private static final Logger LOG = Logger.getInstance(HxcppIntellijDebugProcess.class);
 
   /** Env vars read by the haxelib's Config.resolve (env beats defines beats defaults). */
@@ -63,7 +61,6 @@ public class HxcppIntellijDebugProcess extends DAPDebugProcess {
   private final ServerSocket myListener;
   private final ProcessHandler myProcessHandler;
   private final List<String> mySourceDirectories;
-  private final XDebuggerEditorsProvider myEditorsProvider = new HaxeDebuggerEditorsProvider();
 
   public HxcppIntellijDebugProcess(XDebugSession session,
                                    ServerSocket listener,
@@ -75,20 +72,28 @@ public class HxcppIntellijDebugProcess extends DAPDebugProcess {
     mySourceDirectories = List.copyOf(sourceDirectories);
   }
 
-  @Override
-  protected XLineBreakpointType<?> getLineBreakpointType() {
-    return HaxeBreakpointType.getInstance();
-  }
 
   @Override
   protected String getAdapterId() {
     return "hxcpp";
   }
 
+  // Consulo: upstream HxcppIntellijBackend's capability flags
   @Override
-  public XDebuggerEditorsProvider getEditorsProvider() {
-    return myEditorsProvider;
+  protected boolean supportsExceptionFilters() {
+    return true; // uncaught/critical (see the server's initialize capabilities)
   }
+
+  @Override
+  protected @Nullable XSmartStepIntoHandler<?> createSmartStepIntoHandler() {
+    return new PsiResolvedSmartStepHandler(this); // the server implements custom/stepIntoFunction
+  }
+
+  @Override
+  protected boolean supportsToStringRendering() {
+    return true; // the server implements custom/setToStringRendering
+  }
+
 
   @Override
   protected DAP createDAP(DAPFactory factory) {

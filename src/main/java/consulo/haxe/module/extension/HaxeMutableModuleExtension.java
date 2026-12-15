@@ -15,6 +15,13 @@
  */
 package consulo.haxe.module.extension;
 
+import java.util.List;
+import java.util.ArrayList;
+import consulo.ui.style.ComponentColors;
+import consulo.ui.layout.LabeledLayout;
+import consulo.ui.Label;
+import consulo.ui.TextBox;
+import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.content.bundle.Sdk;
 import consulo.disposer.Disposable;
 import consulo.module.content.layer.ModuleRootLayer;
@@ -46,7 +53,43 @@ public class HaxeMutableModuleExtension extends HaxeModuleExtension implements M
 	{
 		VerticalLayout layout = VerticalLayout.create();
 		layout.add(ModuleExtensionBundleBoxBuilder.createAndDefine(this, disposable, runnable).build());
+
+		TextBox definesBox = TextBox.create(String.join(" ", myDefines));
+		definesBox.addValueListener(event ->
+		{
+			setDefines(splitDefines(event.getValue()));
+			runnable.run();
+		});
+		layout.add(LabeledLayout.create(HaxeBundle.messageValue("haxe.module.defines.label"), definesBox));
+		Label hint = Label.create(HaxeBundle.messageValue("haxe.module.defines.hint"));
+		hint.setForegroundColor(ComponentColors.DISABLED_TEXT);
+		layout.add(hint);
 		return layout;
+	}
+
+	public void setDefines(List<String> defines)
+	{
+		myDefines.clear();
+		myDefines.addAll(defines);
+	}
+
+	/** Space, comma or semicolon separated; a {@code -D} prefix is accepted, as on the command line. */
+	public static List<String> splitDefines(@Nullable String text)
+	{
+		List<String> defines = new ArrayList<>();
+		if(text == null)
+		{
+			return defines;
+		}
+		for(String part : text.split("[\\s,;]+"))
+		{
+			String define = part.startsWith("-D") ? part.substring(2) : part;
+			if(!define.isEmpty() && !define.equals("-D"))
+			{
+				defines.add(define);
+			}
+		}
+		return defines;
 	}
 
 	@Override

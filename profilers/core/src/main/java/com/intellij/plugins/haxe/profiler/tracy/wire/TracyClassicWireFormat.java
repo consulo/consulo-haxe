@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.tracy.wire;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -26,13 +25,13 @@ final class TracyClassicWireFormat implements TracyWireFormat {
   private final TracyQueueTable table;
   private final boolean welcomeHasDelay;
 
-  TracyClassicWireFormat(@NotNull TracyQueueTable table, boolean welcomeHasDelay) {
+  TracyClassicWireFormat(TracyQueueTable table, boolean welcomeHasDelay) {
     this.table = table;
     this.welcomeHasDelay = welcomeHasDelay;
   }
 
   @Override
-  public @NotNull TracyQueueTable table() {
+  public TracyQueueTable table() {
     return table;
   }
 
@@ -48,7 +47,7 @@ final class TracyClassicWireFormat implements TracyWireFormat {
    * hostInfo[1024].
    */
   @Override
-  public @NotNull TracyWelcome parseWelcome(byte @NotNull [] welcome, @NotNull TracyProtocolVersion version) {
+  public TracyWelcome parseWelcome(byte [] welcome, TracyProtocolVersion version) {
     ByteBuffer buffer = ByteBuffer.wrap(welcome).order(ByteOrder.LITTLE_ENDIAN);
     double timerMul = buffer.getDouble();
     long initBegin = buffer.getLong();
@@ -74,20 +73,20 @@ final class TracyClassicWireFormat implements TracyWireFormat {
   }
 
   @Override
-  public long zoneDelta(@NotNull TracyQueueType type, @NotNull DataInputStream in) throws IOException {
+  public long zoneDelta(TracyQueueType type, DataInputStream in) throws IOException {
     return readLongLe(in);
   }
 
   /** Wire order: 64-bit delta, then the thread. */
   @Override
-  public long callstackSampleDelta(@NotNull TracyQueueType type, @NotNull DataInputStream in) throws IOException {
+  public long callstackSampleDelta(TracyQueueType type, DataInputStream in) throws IOException {
     long delta = readLongLe(in);
     skipFully(in, 4);
     return delta;
   }
 
   @Override
-  public int payloadLength(@NotNull TracyQueueType type, @NotNull DataInputStream in) throws IOException {
+  public int payloadLength(TracyQueueType type, DataInputStream in) throws IOException {
     return switch (type.payload()) {
       case NONE -> 0;
       case U8 -> in.readUnsignedByte();
@@ -97,7 +96,7 @@ final class TracyClassicWireFormat implements TracyWireFormat {
   }
 
   @Override
-  public boolean messageFromProgram(@NotNull DataInputStream in) {
+  public boolean messageFromProgram(DataInputStream in) {
     return true;
   }
 }

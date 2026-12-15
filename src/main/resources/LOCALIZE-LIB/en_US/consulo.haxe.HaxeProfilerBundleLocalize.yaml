@@ -200,3 +200,7 @@ haxe.profiler.dump.open:
     text: "Open in Profiler"
 haxe.profiler.dump.missing:
     text: "No profiler snapshot was written (exit code {0}). HashLink only dumps when the process exits cleanly or the application calls hl.Profile.event(Dump) — stopping the run from the IDE discards the data."
+haxe.profiler.parse.progress:
+    text: "Reading profiler results"
+haxe.profiler.tracy.elevation.prompt:
+    text: "Profiling with process CPU tracing needs administrator rights"

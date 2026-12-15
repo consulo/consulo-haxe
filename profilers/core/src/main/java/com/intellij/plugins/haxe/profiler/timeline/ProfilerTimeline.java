@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.profiler.timeline;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.model.ProfilerEvent;
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.model.StackSample;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +31,7 @@ public final class ProfilerTimeline {
    * all), keeping sibling positions time-true.
    */
   public record FlameNode(@Nullable StackFrame frame, long startUs, long endUs, int samples,
-                          @NotNull List<FlameNode> children, boolean idle) {
+                          List<FlameNode> children, boolean idle) {
     public long durationUs() {
       return endUs - startUs;
     }
@@ -52,7 +52,7 @@ public final class ProfilerTimeline {
   }
 
   /** The capture's epoch: the earliest sample or event timestamp, 0 for an empty capture. */
-  public static double captureStartSeconds(@NotNull ProfilerSnapshot snapshot) {
+  public static double captureStartSeconds(ProfilerSnapshot snapshot) {
     double start = Double.MAX_VALUE;
     for (StackSample sample : snapshot.samples()) {
       start = Math.min(start, sample.time());
@@ -74,8 +74,7 @@ public final class ProfilerTimeline {
    * {@code maxDepth} fold into their ancestor (the flamegraph tab still has
    * the full depth).
    */
-  @NotNull
-  public static FlameNode flameTree(@NotNull ProfilerSnapshot snapshot, int threadId, int maxDepth) {
+  public static FlameNode flameTree(ProfilerSnapshot snapshot, int threadId, int maxDepth) {
     return flameTree(snapshot, threadId, maxDepth, Long.MIN_VALUE / 2, Long.MAX_VALUE / 2);
   }
 
@@ -86,8 +85,7 @@ public final class ProfilerTimeline {
    * thread's whole sampled range, so the chart's axis and scroll bounds
    * stay session-wide.
    */
-  @NotNull
-  public static FlameNode flameTree(@NotNull ProfilerSnapshot snapshot, int threadId, int maxDepth,
+  public static FlameNode flameTree(ProfilerSnapshot snapshot, int threadId, int maxDepth,
                                     long fromUs, long toUs) {
     long periodUs = periodUs(snapshot.samplesPerSecond());
     long gapUs = samplingGapUs(periodUs);
@@ -147,7 +145,7 @@ public final class ProfilerTimeline {
    * the level does not reach it — the call chart's hit test.
    */
   @Nullable
-  public static FlameNode nodeAt(@NotNull FlameNode root, long timeUs, int level) {
+  public static FlameNode nodeAt(FlameNode root, long timeUs, int level) {
     if (timeUs < root.startUs() || timeUs >= root.endUs()) return null;
     FlameNode current = root;
     for (int i = 0; i < level; i++) {
@@ -162,8 +160,7 @@ public final class ProfilerTimeline {
    * extended one sampling period like the flame runs; a clean sample or a
    * sampling gap ends the span.
    */
-  @NotNull
-  public static List<UsSpan> gcSpans(@NotNull ProfilerSnapshot snapshot, int threadId) {
+  public static List<UsSpan> gcSpans(ProfilerSnapshot snapshot, int threadId) {
     long periodUs = periodUs(snapshot.samplesPerSecond());
     long gapUs = samplingGapUs(periodUs);
     double start = captureStartSeconds(snapshot);
@@ -199,8 +196,7 @@ public final class ProfilerTimeline {
    * span per completed frame, between consecutive markers. Empty when the
    * app emits no frame events.
    */
-  @NotNull
-  public static List<UsSpan> frameSpans(@NotNull ProfilerSnapshot snapshot, int threadId) {
+  public static List<UsSpan> frameSpans(ProfilerSnapshot snapshot, int threadId) {
     double start = captureStartSeconds(snapshot);
     List<UsSpan> spans = new ArrayList<>();
     double previousFrameEnd = Double.NaN;
@@ -222,8 +218,7 @@ public final class ProfilerTimeline {
    * frame with the reported width, clamped so spans never overlap: the
    * DURATION is exact, the position only frame-accurate.
    */
-  @NotNull
-  public static List<UsSpan> gcSpansFromEvents(@NotNull ProfilerSnapshot snapshot) {
+  public static List<UsSpan> gcSpansFromEvents(ProfilerSnapshot snapshot) {
     double start = captureStartSeconds(snapshot);
     List<UsSpan> spans = new ArrayList<>();
     long previousEndUs = 0;
@@ -254,9 +249,8 @@ public final class ProfilerTimeline {
    * children leave part of {@code [startUs, endUs)} uncovered, so sibling
    * positions stay time-true.
    */
-  @NotNull
   public static FlameNode flameNode(@Nullable StackFrame frame, long startUs, long endUs, int samples,
-                                    @NotNull List<FlameNode> children) {
+                                    List<FlameNode> children) {
     List<FlameNode> tiled = new ArrayList<>(children.size());
     long covered = startUs;
     for (FlameNode child : children) {
@@ -282,8 +276,7 @@ public final class ProfilerTimeline {
    * an idle filler (a filler is no call); empty when the time lies outside
    * the capture.
    */
-  @NotNull
-  public static List<FlameNode> pathTo(@NotNull FlameNode root, long timeUs, int level) {
+  public static List<FlameNode> pathTo(FlameNode root, long timeUs, int level) {
     List<FlameNode> path = new ArrayList<>();
     FlameNode current = root;
     for (int i = 0; i < level; i++) {
@@ -296,7 +289,7 @@ public final class ProfilerTimeline {
 
   /** Binary search over the time-ordered children; null in a coverage gap. */
   @Nullable
-  private static FlameNode childAt(@NotNull FlameNode parent, long timeUs) {
+  private static FlameNode childAt(FlameNode parent, long timeUs) {
     List<FlameNode> children = parent.children();
     int low = 0;
     int high = children.size() - 1;
@@ -317,7 +310,7 @@ public final class ProfilerTimeline {
   }
 
   /** How many levels of runs hang below the root — the call chart's row count. */
-  public static int treeDepth(@NotNull FlameNode root) {
+  public static int treeDepth(FlameNode root) {
     int deepest = 0;
     for (FlameNode child : root.children()) {
       deepest = Math.max(deepest, treeDepth(child) + 1);

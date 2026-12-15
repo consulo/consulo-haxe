@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.language.editor.inspection.ProblemHighlightType;
-import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.document.Document;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -12,6 +11,7 @@ import consulo.language.psi.PsiFile;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import consulo.language.Language;
 import consulo.annotation.component.ExtensionImpl;
+import java.util.List;
 
 /**
  * Unused imports reported by the compiler's {@code display/diagnostics},
@@ -34,7 +34,7 @@ public class HaxeCompilerUnusedImportAnnotator extends HaxeCompilerDiagnosticsAn
     return settings.isDiagnosticsUnusedImportsEnabled();
   }
 
-  // Consulo: ExternalAnnotator has no paired batch inspection; kept for the batch inspections' short names
+  // Consulo: ExternalAnnotator has no paired batch inspection; the paired inspection calls checkFileInBatch itself
   public String getPairedBatchInspectionShortName() {
     return HaxeCompilerDiagnosticsBatchInspections.UNUSED_IMPORT_SHORT_NAME;
   }
@@ -45,14 +45,10 @@ public class HaxeCompilerUnusedImportAnnotator extends HaxeCompilerDiagnosticsAn
   }
 
   @Override
-  protected void annotate(AnnotationHolder holder, PsiFile file, Document document,
-                          Diagnostic diagnostic, TextRange range) {
+  protected Finding describe(PsiFile file, Document document, Diagnostic diagnostic, TextRange range) {
     String fixName = HaxeBundle.message("haxe.diagnostics.fix.remove.import");
     HaxeReplaceRangeQuickFix fix = new HaxeReplaceRangeQuickFix(fixName, range, document.getText(range), "");
-    holder.newAnnotation(HaxeDiagnosticsFetcher.severityOf(diagnostic), HaxeBundle.message("haxe.diagnostics.unused.import"))
-      .range(range)
-      .highlightType(ProblemHighlightType.LIKE_UNUSED_SYMBOL)
-      .withFix(fix)
-      .create();
+    return new Finding(HaxeDiagnosticsFetcher.severityOf(diagnostic), HaxeBundle.message("haxe.diagnostics.unused.import"),
+                       null, range, ProblemHighlightType.LIKE_UNUSED_SYMBOL, List.of(fix));
   }
 }

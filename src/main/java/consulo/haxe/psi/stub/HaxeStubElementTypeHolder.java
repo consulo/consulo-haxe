@@ -15,18 +15,25 @@
  */
 package consulo.haxe.psi.stub;
 
+import com.intellij.plugins.haxe.lang.lexer.HaxeDocTokenTypes;
+import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.language.ast.IElementType;
 import consulo.language.psi.stub.ObjectStubSerializerProvider;
 import consulo.language.psi.stub.StubElementTypeHolder;
 import org.jspecify.annotations.Nullable;
 
-import java.lang.reflect.Field;
 import java.util.List;
 
 /**
- * Makes sure the Haxe element types (all of them are {@link consulo.language.psi.stub.IStubElementType}s)
+ * Makes sure the Haxe element types ({@link HaxeTokenTypes}, {@link HaxeTokenTypeSets}, {@link HaxeDocTokenTypes})
  * are created before stub index initialization.
+ * <p>
+ * Not every field of {@link HaxeTokenTypes} is a stub type ({@code EMBEDDED_META} is a
+ * {@link com.intellij.plugins.haxe.lang.lexer.HaxeEmbeddedElementType}), so the fields are not handed
+ * to {@code allFromStaticFields}, which casts each one. Without an external id prefix the stub types
+ * register themselves when created and the returned list is not used - loading the interface is enough.
  */
 @ExtensionImpl
 public class HaxeStubElementTypeHolder extends StubElementTypeHolder<HaxeTokenTypes> {
@@ -37,6 +44,13 @@ public class HaxeStubElementTypeHolder extends StubElementTypeHolder<HaxeTokenTy
 
     @Override
     public List<ObjectStubSerializerProvider> loadSerializers() {
-        return allFromStaticFields(HaxeTokenTypes.class, Field::get);
+        // touching a field initializes its interface, which creates the element types declared there:
+        // every HaxeElementType is a stub type, the hand-written token sets included
+        List<IElementType> touched = List.of(
+            HaxeTokenTypes.ABSTRACT_BODY,
+            HaxeTokenTypeSets.CONDITIONAL_ERROR,
+            HaxeDocTokenTypes.DOC_START
+        );
+        return List.of();
     }
 }

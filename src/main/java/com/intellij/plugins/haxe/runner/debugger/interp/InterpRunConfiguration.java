@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
+import consulo.haxe.module.extension.HaxeModuleExtension;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
 import consulo.process.ProcessHandler;
 import consulo.execution.process.ProcessTerminatedListener;
@@ -120,6 +121,8 @@ public class InterpRunConfiguration extends DapRunConfigurationBase {
       .withExePath(resolveCompiler(module))
       .withWorkDirectory(workDirectory != null ? workDirectory.toString() : null);
     commandLine.addParameters(arguments);
+    // Consulo: the module's own defines, as the editor's #if evaluation uses them
+    commandLine.addParameters(HaxeModuleExtension.defineArgumentsOf(module));
     commandLine.addParameters(extraArguments);
     if (runAsInterpreter && !declaresInterp(arguments, workDirectory)) {
       commandLine.addParameter(HxmlFileParser.INTERP_FLAG);

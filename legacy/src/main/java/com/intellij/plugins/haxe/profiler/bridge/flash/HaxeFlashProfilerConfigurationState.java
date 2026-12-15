@@ -1,6 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.flash;
 
 import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationStateBase;
+import org.jspecify.annotations.Nullable;
 
 /**
  * State of one "Flash Profiler" configuration: its user-visible name. The
@@ -10,7 +11,7 @@ import com.intellij.plugins.haxe.profiler.bridge.HaxeProfilerConfigurationStateB
  */
 public final class HaxeFlashProfilerConfigurationState extends HaxeProfilerConfigurationStateBase {
 
-  public HaxeFlashProfilerConfigurationState(String displayName) {
+  public HaxeFlashProfilerConfigurationState(@Nullable String displayName) {
     super(displayName);
   }
 

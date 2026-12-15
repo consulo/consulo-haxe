@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.model;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -16,11 +15,11 @@ import java.util.List;
  * @param formatVersion    the source format's own version stamp
  * @param samplesPerSecond the sampling rate the capture ran at; 0 when the source does not record one
  */
-public record ProfilerSnapshot(@NotNull String target,
+public record ProfilerSnapshot(String target,
                                int formatVersion,
                                int samplesPerSecond,
-                               @NotNull List<ProfilerThread> threads,
-                               @NotNull List<StackSample> samples,
-                               @NotNull List<ProfilerEvent> events,
-                               @NotNull List<ProfilerMemorySample> memory) {
+                               List<ProfilerThread> threads,
+                               List<StackSample> samples,
+                               List<ProfilerEvent> events,
+                               List<ProfilerMemorySample> memory) {
 }

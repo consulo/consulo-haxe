@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.runner.debugger.flash;
 
 import consulo.process.ExecutionException;
 import consulo.process.cmd.GeneralCommandLine;
-import consulo.util.io.FileUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 
 import java.io.IOException;
@@ -64,9 +63,12 @@ public final class AdlLaunches {
       }
       // deleteOnExit: adl reads the copy at launch only, but its lifetime is
       // unknown here - IDE-exit cleanup bounds the per-launch dirs to one session
-      Path directory = FileUtil.createTempDirectory("haxe-air-run", null, true).toPath();
+      // Consulo: the JDK temp directory; the deleteOnExit below cleans the copy
+      Path directory = Files.createTempDirectory("haxe-air-run");
+      directory.toFile().deleteOnExit();
       Path copy = directory.resolve(descriptor.getFileName());
       Files.writeString(copy, modified);
+      copy.toFile().deleteOnExit();
       return copy;
     }
     catch (IOException e) {

@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.profiler.tracy.connect;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.tracy.TracyEventReader;
 import com.intellij.plugins.haxe.profiler.tracy.TracySession;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyLz4Stream;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyWelcome;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -72,8 +72,8 @@ public final class TracyLiveCapture implements AutoCloseable {
    * version the strategy had.
    */
   @Nullable
-  public static TracyLiveCapture connect(int port, @NotNull TracyVersionStrategy strategy,
-                                         @NotNull BooleanSupplier keepTrying) throws IOException {
+  public static TracyLiveCapture connect(int port, TracyVersionStrategy strategy,
+                                         BooleanSupplier keepTrying) throws IOException {
     List<TracyProtocolVersion> refused = new ArrayList<>();
     while (keepTrying.getAsBoolean()) {
       TracyProtocolVersion candidate = strategy.next(refused);
@@ -103,7 +103,6 @@ public final class TracyLiveCapture implements AutoCloseable {
   }
 
   /** The client's welcome, protocol version included. */
-  @NotNull
   public TracyWelcome welcome() {
     return welcome;
   }
@@ -114,7 +113,6 @@ public final class TracyLiveCapture implements AutoCloseable {
    * out of the returned session, so a minutes-long capture spools to disk
    * instead of filling the heap.
    */
-  @NotNull
   public TracySession capture(TracyEventReader.@Nullable ZoneSink zoneSink) throws IOException {
     try (socket) {
       TracyEventReader.Hooks hooks = new TracyEventReader.Hooks() {
@@ -225,7 +223,7 @@ public final class TracyLiveCapture implements AutoCloseable {
     }
   }
 
-  private static void closeQuietly(@NotNull Socket socket) {
+  private static void closeQuietly(Socket socket) {
     try {
       socket.close();
     }

@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.hxcpp;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -11,7 +10,7 @@ import java.util.List;
  * file/line positions, no absolute durations. Entries keep the report's
  * order (total share, descending).
  */
-public record HxcppProfileReport(@NotNull List<Entry> entries) {
+public record HxcppProfileReport(List<Entry> entries) {
 
   /**
    * One profiled function, shares of the whole run. {@code totalPercent}
@@ -19,14 +18,14 @@ public record HxcppProfileReport(@NotNull List<Entry> entries) {
    * BELOW it — a leaf always executing its own code reports total 0.00%
    * with a large self. Inclusive time is approximately total + self.
    */
-  public record Entry(@NotNull String symbol, double totalPercent, double selfPercent,
-                      @NotNull List<Callee> callees) {
+  public record Entry(String symbol, double totalPercent, double selfPercent,
+                      List<Callee> callees) {
   }
 
   /**
    * A callee's share of its CALLER's attribution mass (callees + the
    * caller's own code), as the report prints it — not a share of the run.
    */
-  public record Callee(@NotNull String symbol, double percentOfCaller) {
+  public record Callee(String symbol, double percentOfCaller) {
   }
 }

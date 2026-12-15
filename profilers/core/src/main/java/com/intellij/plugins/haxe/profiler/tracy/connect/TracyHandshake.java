@@ -3,7 +3,6 @@ package com.intellij.plugins.haxe.profiler.tracy.connect;
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyWelcome;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -30,9 +29,8 @@ public final class TracyHandshake {
   private TracyHandshake() {
   }
 
-  @NotNull
-  public static TracyWelcome perform(@NotNull InputStream in, @NotNull OutputStream out,
-                                     @NotNull TracyProtocolVersion version) throws IOException {
+  public static TracyWelcome perform(InputStream in, OutputStream out,
+                                     TracyProtocolVersion version) throws IOException {
     out.write(SHIBBOLETH);
     byte[] wireVersion = new byte[4];
     ByteBuffer.wrap(wireVersion).order(ByteOrder.LITTLE_ENDIAN).putInt(version.wire());

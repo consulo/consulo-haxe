@@ -92,7 +92,7 @@ public class HaxeCreateTypeDialogBuilder {
         if (myDefaultText != null) {
             TextBox textField = contentPanel.getTextField();
             textField.setValue(myDefaultText);
-            // TODO Consulo: TextBox has no selectAll()
+            textField.selectAll();
         }
 
         // Consulo: errors are reported through the panel validator instead of setError()

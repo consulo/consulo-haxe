@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.model;
 
-import org.jetbrains.annotations.NotNull;
 
 /**
  * An event on the capture's time axis — emitted by the profiled application
@@ -11,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
  *
  * @param time seconds since the target's own capture epoch
  */
-public record ProfilerEvent(double time, int threadId, int code, @NotNull String data) {
+public record ProfilerEvent(double time, int threadId, int code, String data) {
 
   /** End-of-frame marker; the Frames lane and frame-duration series read these. */
   public static final int FRAME_CODE = 0;

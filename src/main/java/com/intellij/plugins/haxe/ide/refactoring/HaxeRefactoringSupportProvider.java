@@ -38,6 +38,16 @@ import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
+ * <p>
+ * Consulo: upstream's Extract Interface / Extract Superclass / Pull Up / Push Down handlers (still in
+ * legacy/src/main/java/com/intellij/plugins/haxe/ide/refactoring) subclass IntelliJ's Java refactorings
+ * (JavaPullUpHandler, PullUpProcessor, PullUpHelper, PushDownProcessor, ExtractSuperBaseProcessor,
+ * TurnRefsToSuperProcessor, MemberInfo, MemberInfoStorage, RefactoringHierarchyUtil, ...) and pass HaxeClass as an
+ * IntelliJ PsiClass. Consulo has those processors only in consulo-java, typed on consulo-java's own Java PSI
+ * (com.intellij.java.language.psi.PsiClass), which the Haxe PSI does not implement (it implements the
+ * consulo.haxe.java.psi shim). The base refactoring API offers only the UI side (PullUpDialogBase,
+ * ExtractSuperBaseDialog, MemberSelectionPanelBase, MemberInfoBase, BaseRefactoringProcessor), so those handlers
+ * stay unregistered.
  */
 @ExtensionImpl
 public class HaxeRefactoringSupportProvider extends RefactoringSupportProvider {
@@ -105,14 +115,14 @@ public class HaxeRefactoringSupportProvider extends RefactoringSupportProvider {
   @Nullable
   @Override
   public RefactoringActionHandler getExtractInterfaceHandler() {
-    // TODO Consulo: ExtractInterfaceHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    // TODO Consulo platform: no language-agnostic ExtractSuperBaseProcessor / TurnRefsToSuperProcessor (see class doc)
     return super.getExtractInterfaceHandler();
   }
 
   @Nullable
   @Override
   public RefactoringActionHandler getExtractSuperClassHandler() {
-    // TODO Consulo: ExtractSuperclassHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    // TODO Consulo platform: no language-agnostic ExtractSuperBaseProcessor / ExtractSuperClassUtil (see class doc)
     return super.getExtractSuperClassHandler();
   }
 
@@ -137,14 +147,14 @@ public class HaxeRefactoringSupportProvider extends RefactoringSupportProvider {
   @Nullable
   @Override
   public RefactoringActionHandler getPullUpHandler() {
-    // TODO Consulo: HaxePullUpHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    // TODO Consulo platform: no language-agnostic PullUpProcessor / PullUpHelper / MemberInfo (see class doc)
     return super.getPullUpHandler();
   }
 
   @Nullable
   @Override
   public RefactoringActionHandler getPushDownHandler() {
-    // TODO Consulo: HaxePushDownHandler is built on the IntelliJ Java refactoring framework - not ported yet
+    // TODO Consulo platform: no language-agnostic PushDownProcessor / MemberInfo (see class doc)
     return super.getPushDownHandler();
   }
 }

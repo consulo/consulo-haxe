@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.profiler.tracy.connect;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,33 +22,30 @@ public final class TracyVersionStrategy {
   private final Supplier<@Nullable TracyProtocolVersion> announced;
 
   private TracyVersionStrategy(@Nullable TracyProtocolVersion pinned,
-                               @NotNull Supplier<@Nullable TracyProtocolVersion> announced) {
+                               Supplier<@Nullable TracyProtocolVersion> announced) {
     this.pinned = pinned;
     this.announced = announced;
   }
 
   /** Only this version is offered; a refusal ends the capture. */
-  @NotNull
-  public static TracyVersionStrategy pinned(@NotNull TracyProtocolVersion version) {
+  public static TracyVersionStrategy pinned(TracyProtocolVersion version) {
     return new TracyVersionStrategy(version, () -> null);
   }
 
   /** The probe ladder, with whatever {@code announced} reports (the broadcast) tried first. */
-  @NotNull
-  public static TracyVersionStrategy detect(@NotNull Supplier<@Nullable TracyProtocolVersion> announced) {
+  public static TracyVersionStrategy detect(Supplier<@Nullable TracyProtocolVersion> announced) {
     return new TracyVersionStrategy(null, announced);
   }
 
   /** The next version to offer given the ones already refused; null once every candidate was tried. */
   @Nullable
-  public TracyProtocolVersion next(@NotNull List<TracyProtocolVersion> refused) {
+  public TracyProtocolVersion next(List<TracyProtocolVersion> refused) {
     for (TracyProtocolVersion candidate : candidates()) {
       if (!refused.contains(candidate)) return candidate;
     }
     return null;
   }
 
-  @NotNull
   List<TracyProtocolVersion> candidates() {
     if (pinned != null) return List.of(pinned);
     List<TracyProtocolVersion> candidates = new ArrayList<>();

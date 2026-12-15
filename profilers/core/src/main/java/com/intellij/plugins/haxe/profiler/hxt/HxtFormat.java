@@ -11,7 +11,6 @@ import java.util.Arrays;
 import java.util.zip.DataFormatException;
 import java.util.zip.Deflater;
 import java.util.zip.Inflater;
-import org.jetbrains.annotations.NotNull;
 
 import static com.intellij.plugins.haxe.profiler.io.LittleEndian.*;
 
@@ -30,7 +29,7 @@ final class HxtFormat {
   static final int CHUNK_BOUNDS_BYTES = 4 + 8 + 8 + 8;
 
   /** The file header: {@code 'H','X','T','S', u16 version, u32 tickHz, f64 startStamp, u16 + utf8 target}. */
-  record Header(int version, int tickHz, double startStamp, @NotNull String target) {
+  record Header(int version, int tickHz, double startStamp, String target) {
 
     /** The header's size in the file, where the first record starts. */
     long byteLength() {
@@ -41,8 +40,7 @@ final class HxtFormat {
   private HxtFormat() {
   }
 
-  @NotNull
-  static Header readHeader(@NotNull DataInputStream in) throws IOException {
+  static Header readHeader(DataInputStream in) throws IOException {
     byte[] magic = in.readNBytes(MAGIC.length);
     if (!Arrays.equals(magic, MAGIC)) {
       throw new ProfilerFormatException("not an HXTS telemetry session");
@@ -54,7 +52,7 @@ final class HxtFormat {
   }
 
   /** Returns the bytes written. */
-  static int writeHeader(@NotNull OutputStream out, @NotNull Header header) throws IOException {
+  static int writeHeader(OutputStream out, Header header) throws IOException {
     LittleEndianPayload bytes = new LittleEndianPayload()
       .raw(MAGIC)
       .u16(header.version())
@@ -66,7 +64,7 @@ final class HxtFormat {
   }
 
   /** Writes one framed record; returns the bytes written. */
-  static int writeRecord(@NotNull OutputStream out, int type, @NotNull LittleEndianPayload payload) throws IOException {
+  static int writeRecord(OutputStream out, int type, LittleEndianPayload payload) throws IOException {
     LittleEndianPayload header = new LittleEndianPayload()
       .u8(type)
       .i32(payload.size());
@@ -76,7 +74,7 @@ final class HxtFormat {
   }
 
   /** One independent raw DEFLATE stream of {@code raw[0, length)}. */
-  static byte @NotNull [] deflate(byte @NotNull [] raw, int length, int level) {
+  static byte [] deflate(byte [] raw, int length, int level) {
     Deflater deflater = new Deflater(level);
     deflater.setInput(raw, 0, length);
     deflater.finish();
@@ -90,7 +88,7 @@ final class HxtFormat {
   }
 
   /** Inflates {@code compressed[0, compressedLength)} into exactly {@code rawLength} bytes of {@code raw}. */
-  static void inflate(byte @NotNull [] compressed, int compressedLength, byte @NotNull [] raw, int rawLength)
+  static void inflate(byte [] compressed, int compressedLength, byte [] raw, int rawLength)
     throws IOException {
     Inflater inflater = new Inflater();
     inflater.setInput(compressed, 0, compressedLength);

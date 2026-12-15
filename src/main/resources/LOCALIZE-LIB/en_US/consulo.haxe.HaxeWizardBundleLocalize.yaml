@@ -1,17 +1,21 @@
-haxe.wizard.add.sample.comment:
-    text: "Creates src/Main.hx and a build.hxml registered as the active build file"
-haxe.wizard.cannot.create.content.root:
-    text: "Cannot create module content root at {0}"
-haxe.wizard.generator.name:
-    text: "Haxe Template"
-haxe.wizard.template.group:
-    text: "Haxe project"
+haxe.wizard.group.name:
+    text: "Haxe"
 haxe.wizard.sdk.label:
     text: "Haxe SDK:"
-haxe.wizard.template.label:
-    text: "Template:"
 haxe.wizard.template.empty:
     text: "Empty"
+haxe.wizard.template.hxml:
+    text: "HXML"
+haxe.wizard.template.lime:
+    text: "Lime"
+haxe.wizard.template.openfl:
+    text: "OpenFL"
+haxe.wizard.template.nme:
+    text: "NME"
+haxe.wizard.template.haxelib:
+    text: "Haxelib"
+haxe.wizard.follows.project.name:
+    text: "Project name"
 haxe.wizard.target.label:
     text: "Target:"
 haxe.wizard.hxml.target.hashlink.vm:
@@ -58,8 +62,12 @@ haxe.wizard.app.title.label:
     text: "Application name:"
 haxe.wizard.app.package.label:
     text: "Package:"
+haxe.wizard.app.package.placeholder:
+    text: "com.example.<project name>"
 haxe.wizard.window.label:
     text: "Window size:"
+haxe.wizard.size.separator:
+    text: "x"
 haxe.wizard.fps.label:
     text: "FPS:"
 haxe.wizard.haxelib.repo.label:
