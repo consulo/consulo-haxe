@@ -11,7 +11,6 @@ import com.intellij.plugins.haxe.display.protocol.FileDiagnostics;
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerProblemMarks.Update;
-import consulo.language.editor.wolfAnalyzer.Problem;
 import consulo.language.editor.wolfAnalyzer.WolfTheProblemSolver;
 import java.util.HashSet;
 import java.util.List;
@@ -41,6 +40,9 @@ import jakarta.inject.Inject;
 @Singleton
 public final class HaxeCompilerProblemMarker {
 
+  /** The external-source identity of these marks, so clearing them never clears another source's. */
+  private static final Object SOURCE = new Object();
+
   private final Project project;
   private final HaxeCompilerProblemMarks marks = new HaxeCompilerProblemMarks();
 
@@ -66,19 +68,14 @@ public final class HaxeCompilerProblemMarker {
     Set<String> sweepBroken = sweepResults == null ? null : projectFilesAmong(brokenPaths(sweepResults));
     Update update = marks.apply(editedPath, editedBroken, sweepBroken);
 
-    // TODO Consulo: WolfTheProblemSolver has no external problem sources, so the marks share the
-    //  daemon's per-file problems: a clear also drops problems the daemon found, a report is non-ignorable
     WolfTheProblemSolver problemSolver = WolfTheProblemSolver.getInstance(project);
     for (String path : update.clear()) {
       VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
-      if (file != null) problemSolver.clearProblems(file);
+      if (file != null) problemSolver.clearProblemsFromExternalSource(file, SOURCE);
     }
     for (String path : update.report()) {
       VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
-      if (file != null) {
-        Problem problem = problemSolver.convertToProblem(file, 0, 0, new String[]{"Haxe compiler errors"});
-        problemSolver.weHaveGotNonIgnorableProblems(file, List.of(problem));
-      }
+      if (file != null) problemSolver.reportProblemsFromExternalSource(file, SOURCE);
     }
   }
 

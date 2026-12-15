@@ -19,6 +19,11 @@ open module com.intellij.plugins.haxe {
   requires consulo.document.api;
   requires consulo.execution.api;
   requires consulo.execution.debug.api;
+  requires consulo.execution.test.api;
+  requires consulo.execution.test.sm.api;
+  requires build.serviceMessages;
+  requires consulo.web.browser.api;
+  requires consulo.builtin.web.server.api;
   requires consulo.execution.debugger.dap;
   requires consulo.javascript.cdt.debugger.impl;
   requires cdt.java.client;
@@ -27,6 +32,8 @@ open module com.intellij.plugins.haxe {
   requires consulo.file.editor.api;
   requires consulo.file.template.api;
   requires consulo.ide.api;
+  // TODO remove in future (CopyPastePostProcessor lives in ide-impl, as for consulo-java)
+  requires consulo.ide.impl;
   requires consulo.index.io;
   requires consulo.language.api;
   requires consulo.language.code.style.api;
@@ -40,11 +47,13 @@ open module com.intellij.plugins.haxe {
   requires consulo.logging.api;
   requires consulo.module.api;
   requires consulo.module.content.api;
+  requires consulo.module.creation.api;
   requires consulo.module.ui.api;
   requires consulo.navigation.api;
   requires consulo.platform.api;
   requires consulo.process.api;
   requires consulo.project.api;
+  requires consulo.project.ui.view.api;
   requires consulo.ui.api;
   requires consulo.ui.ex.api;
   requires consulo.ui.ex.awt.api;
@@ -56,6 +65,7 @@ open module com.intellij.plugins.haxe {
   requires consulo.util.lang;
   requires consulo.util.xml.serializer;
   requires consulo.virtual.file.system.api;
+  requires consulo.diff.api;
 
   requires com.intellij.regexp;
   requires com.intellij.xml;
@@ -80,6 +90,8 @@ open module com.intellij.plugins.haxe {
   // TODO remove this dependency in future
   requires java.desktop;
   requires forms.rt;
+  requires consulo.diagram.api;
+  requires consulo.execution.profiler.api;
 
   exports com.intellij.plugins.haxe;
   exports com.intellij.plugins.haxe.buildsystem;
@@ -116,6 +128,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.hxml.psi.impl;
   exports com.intellij.plugins.haxe.ide;
   exports com.intellij.plugins.haxe.ide.actions;
+  exports com.intellij.plugins.haxe.ide.actions.editor.copypaste;
   exports com.intellij.plugins.haxe.ide.annotator;
   exports com.intellij.plugins.haxe.ide.annotator.color;
   exports com.intellij.plugins.haxe.ide.annotator.semantics;
@@ -219,6 +232,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.module.impl;
   exports com.intellij.plugins.haxe.runner;
   exports com.intellij.plugins.haxe.runner.debugger;
+  exports com.intellij.plugins.haxe.runner.debugger.browser;
   exports com.intellij.plugins.haxe.runner.debugger.dap;
   exports com.intellij.plugins.haxe.runner.debugger.dap.client;
   exports com.intellij.plugins.haxe.runner.debugger.dap.ide;
@@ -228,9 +242,15 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.runner.debugger.dap.protocol.responses;
   exports com.intellij.plugins.haxe.runner.debugger.dap.transport;
   exports com.intellij.plugins.haxe.runner.debugger.eval;
+  exports com.intellij.plugins.haxe.runner.debugger.exceptions;
   exports com.intellij.plugins.haxe.runner.debugger.hashlink;
   exports com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
+  exports com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe;
+  exports com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe.adapter;
+  exports com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe.jsonrpc;
+  exports com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe.protocol;
   exports com.intellij.plugins.haxe.runner.debugger.interp;
+  exports com.intellij.plugins.haxe.runner.neko;
   exports com.intellij.plugins.haxe.runner.nodejs;
   exports com.intellij.plugins.haxe.spellchecker;
   exports com.intellij.plugins.haxe.util;
@@ -253,6 +273,13 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.v2.editor;
   exports com.intellij.plugins.haxe.v2.runconfig;
   exports com.intellij.plugins.haxe.v2.testing;
+  exports com.intellij.plugins.haxe.v2.testing.run;
+  exports com.intellij.plugins.haxe.v2.wizard;
+  exports com.intellij.plugins.haxe.v2.tools;
+  exports com.intellij.plugins.haxe.v2.toolwindow;
+  exports com.intellij.plugins.haxe.v2.toolwindow.actions;
+  exports com.intellij.plugins.haxe.v2.toolwindow.tree;
+  exports com.intellij.plugins.haxe.v2.toolwindow.ui;
   exports consulo.haxe;
   exports consulo.haxe.annotator;
   exports consulo.haxe.documentation;
@@ -266,5 +293,31 @@ open module com.intellij.plugins.haxe {
   exports consulo.haxe.psi.impl;
   exports consulo.haxe.psi.stub;
   exports consulo.haxe.template;
+  exports com.intellij.plugins.haxe.v2.diagram;
+  exports com.intellij.plugins.haxe.profiler;
+  exports com.intellij.plugins.haxe.profiler.bridge;
+  exports com.intellij.plugins.haxe.profiler.bridge.chart;
+  exports com.intellij.plugins.haxe.profiler.bridge.data;
+  exports com.intellij.plugins.haxe.profiler.bridge.hashlink;
+  exports com.intellij.plugins.haxe.profiler.bridge.hints;
+  exports com.intellij.plugins.haxe.profiler.bridge.hxcpp;
+  exports com.intellij.plugins.haxe.profiler.bridge.js;
+  exports com.intellij.plugins.haxe.profiler.bridge.tracy;
+  exports com.intellij.plugins.haxe.profiler.hl;
+  exports com.intellij.plugins.haxe.profiler.hxcpp;
+  exports com.intellij.plugins.haxe.profiler.hxt;
+  exports com.intellij.plugins.haxe.profiler.io;
+  exports com.intellij.plugins.haxe.profiler.js;
+  exports com.intellij.plugins.haxe.profiler.model;
+  exports com.intellij.plugins.haxe.profiler.timeline;
+  exports com.intellij.plugins.haxe.profiler.tracy;
+  exports com.intellij.plugins.haxe.profiler.tracy.connect;
+  exports com.intellij.plugins.haxe.profiler.tracy.wire;
   exports icons;
+  exports com.intellij.plugins.haxe.ide.hierarchy.call;
+  exports com.intellij.plugins.haxe.ide.hierarchy.method;
+  exports com.intellij.plugins.haxe.ide.hierarchy.type;
+  exports com.intellij.plugins.haxe.ide.hierarchy.type.treestructures;
+  exports com.intellij.plugins.haxe.ide.hint.types;
+  exports com.intellij.plugins.haxe.codeInsight.daemon;
 }

@@ -15,6 +15,9 @@
  */
 package com.intellij.plugins.haxe.runner.debugger.interp;
 
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.PsiResolvedSmartStepHandler;
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.HaxeDapDebugProcess;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 import consulo.virtualFileSystem.util.VirtualFileUtil;
@@ -23,8 +26,6 @@ import consulo.execution.debugger.dap.protocol.StackTraceResult;
 import consulo.execution.debugger.dap.protocol.StackTraceArguments;
 import consulo.execution.debugger.dap.protocol.StackFrame;
 import consulo.execution.debugger.dap.protocol.Breakpoint;
-import com.intellij.plugins.haxe.runner.debugger.HaxeBreakpointType;
-import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerEditorsProvider;
 import com.intellij.plugins.haxe.runner.debugger.dap.HaxeSourceMappingDAP;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapSourceResolver;
 import com.intellij.plugins.haxe.runner.debugger.dap.transport.DapConnection;
@@ -32,9 +33,6 @@ import com.intellij.plugins.haxe.runner.debugger.eval.EvalDebugAdapter;
 import consulo.component.ProcessCanceledException;
 import consulo.execution.debug.XDebugSession;
 import consulo.execution.debug.breakpoint.XLineBreakpoint;
-import consulo.execution.debug.breakpoint.XLineBreakpointType;
-import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
-import consulo.execution.debugger.dap.DAPDebugProcess;
 import consulo.execution.debugger.dap.protocol.DAP;
 import consulo.execution.debugger.dap.protocol.DAPFactory;
 import consulo.execution.ui.ExecutionConsole;
@@ -59,13 +57,12 @@ import java.util.List;
  * a loopback socket pair, and the session's launch request completes once the
  * VM has connected and waits before main.
  */
-public class InterpDebugProcess extends DAPDebugProcess {
+public class InterpDebugProcess extends HaxeDapDebugProcess {
   private static final Logger LOG = Logger.getInstance(InterpDebugProcess.class);
 
   private final EvalDebugAdapter myAdapter;
   private final ProcessHandler myProcessHandler;
   private final List<String> mySourceDirectories;
-  private final XDebuggerEditorsProvider myEditorsProvider = new HaxeDebuggerEditorsProvider();
   /** The adapter's id of each breakpoint, from its setBreakpoints answers. */
   private final Map<XLineBreakpoint<?>, Integer> myBreakpointIds = new ConcurrentHashMap<>();
 
@@ -79,19 +76,37 @@ public class InterpDebugProcess extends DAPDebugProcess {
     mySourceDirectories = List.copyOf(sourceDirectories);
   }
 
-  @Override
-  protected XLineBreakpointType<?> getLineBreakpointType() {
-    return HaxeBreakpointType.getInstance();
-  }
 
   @Override
   protected String getAdapterId() {
     return "haxe-eval";
   }
 
+  // Consulo: upstream InterpDapBackend's capability flags. The exception
+  // filters stay ON even with every exception breakpoint disabled: the VM's
+  // default is to stop on every throw, the adapter maps the filter words onto
+  // the VM's setExceptionOptions.
   @Override
-  public XDebuggerEditorsProvider getEditorsProvider() {
-    return myEditorsProvider;
+  protected boolean supportsExceptionFilters() {
+    return true;
+  }
+
+  // the adapter emulates custom/stepIntoFunction via sub-expression stepping
+  @Override
+  protected @Nullable XSmartStepIntoHandler<?> createSmartStepIntoHandler() {
+    return new PsiResolvedSmartStepHandler(this);
+  }
+
+  @Override
+  protected boolean supportsExpressionStepping() {
+    return true;
+  }
+
+
+  /** The eval VM dies on a condition it cannot parse, so only one well-formed expression is let through. */
+  @Override
+  protected @Nullable String conditionProblem(String condition) {
+    return InterpConditionValidator.problem(getSession().getProject(), condition);
   }
 
   @Override

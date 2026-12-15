@@ -7,6 +7,7 @@ import consulo.execution.configuration.ConfigurationFactory;
 import consulo.execution.configuration.RunConfiguration;
 import consulo.execution.configuration.RuntimeConfigurationError;
 import consulo.execution.RuntimeConfigurationException;
+import consulo.localize.LocalizeValue;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
@@ -44,10 +45,10 @@ public abstract class HaxeRuntimeRunConfiguration extends DapExecutableRunConfig
   /** The editor's hint under the executable field. */
   protected abstract String executableHint();
 
-  // Consulo: TODO the editor's executable hint (executableHint) - the shared executable fragment shows none
+  // Consulo: the shared executable fragment replaces upstream's HaxeRuntimeRunConfigurationEditor
   @Override
   public List<RunConfigurationFragment<?>> createFragments() {
-    return List.of(new DapExecutableFragment());
+    return List.of(new DapExecutableFragment(LocalizeValue.of(executableHint())));
   }
 
   private boolean usesResolvedRuntime() {

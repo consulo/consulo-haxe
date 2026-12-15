@@ -15,14 +15,22 @@
  */
 package com.intellij.plugins.haxe.runner.debugger.hashlink;
 
-import com.intellij.plugins.haxe.runner.debugger.HaxeBreakpointType;
-import com.intellij.plugins.haxe.runner.debugger.HaxeDebuggerEditorsProvider;
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.AdapterTargetsSmartStepHandler;
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.HaxeDapDebugProcess;
+import consulo.execution.debug.step.XSmartStepIntoHandler;
 import com.intellij.plugins.haxe.runner.debugger.dap.HaxeSourceMappingDAP;
 import consulo.component.ProcessCanceledException;
 import consulo.execution.debug.XDebugSession;
-import consulo.execution.debug.breakpoint.XLineBreakpointType;
-import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
-import consulo.execution.debugger.dap.DAPDebugProcess;
+import consulo.execution.debug.XSourcePosition;
+import consulo.execution.debug.icon.ExecutionDebugIconGroup;
+import consulo.execution.debug.ui.XDebugTabLayouter;
+import consulo.execution.debugger.dap.protocol.Scope;
+import consulo.execution.debugger.dap.protocol.ScopesArguments;
+import consulo.execution.debugger.dap.protocol.Variable;
+import consulo.execution.debugger.dap.protocol.VariablesArguments;
+import consulo.execution.ui.layout.PlaceInGrid;
+import consulo.execution.ui.layout.RunnerLayoutUi;
+import consulo.ui.ex.content.Content;
 import consulo.execution.debugger.dap.protocol.DAP;
 import consulo.execution.debugger.dap.protocol.DAPFactory;
 import consulo.execution.debugger.dap.protocol.LaunchRequestArguments;
@@ -55,7 +63,7 @@ import java.util.concurrent.TimeUnit;
  * it; here the adapter launches the program, whose output arrives as DAP
  * {@code output} events.
  */
-public class HashLinkDebugProcess extends DAPDebugProcess {
+public class HashLinkDebugProcess extends HaxeDapDebugProcess {
   private static final Logger LOG = Logger.getInstance(HashLinkDebugProcess.class);
 
   private static final String LOCALHOST = "127.0.0.1";
@@ -68,7 +76,6 @@ public class HashLinkDebugProcess extends DAPDebugProcess {
   private final Path myProgram;
   private final Path myWorkingDirectory;
   private final List<String> mySourceDirectories;
-  private final XDebuggerEditorsProvider myEditorsProvider = new HaxeDebuggerEditorsProvider();
 
   private volatile @Nullable ProcessHandler myAdapterHandler;
 
@@ -86,20 +93,33 @@ public class HashLinkDebugProcess extends DAPDebugProcess {
     mySourceDirectories = List.copyOf(sourceDirectories);
   }
 
-  @Override
-  protected XLineBreakpointType<?> getLineBreakpointType() {
-    return HaxeBreakpointType.getInstance();
-  }
 
   @Override
   protected String getAdapterId() {
     return "hashlink";
   }
 
+  // Consulo: upstream HashLinkBackend's capability flags
   @Override
-  public XDebuggerEditorsProvider getEditorsProvider() {
-    return myEditorsProvider;
+  protected boolean supportsExceptionFilters() {
+    return true;
   }
+
+  @Override
+  protected String anyThrowFilterId() {
+    return "all";
+  }
+
+  @Override
+  protected String criticalFilterId() {
+    return "vm"; // VM-raised errors: null access, out-of-bounds, cast, ...
+  }
+
+  @Override
+  protected @Nullable XSmartStepIntoHandler<?> createSmartStepIntoHandler() {
+    return new AdapterTargetsSmartStepHandler(this);
+  }
+
 
   @Override
   protected DAP createDAP(DAPFactory factory) {
@@ -122,6 +142,48 @@ public class HashLinkDebugProcess extends DAPDebugProcess {
     return new HaxeSourceMappingDAP(factory.createSocketDAP(LOCALHOST, port), (source, frame) -> {
       VirtualFile file = HashLinkSourceResolver.resolve(project, source.path, frame.name, mySourceDirectories);
       return file != null ? file.getPath() : null;
+    }, requestHooks());
+  }
+
+  /** Qualifies bare class names against the frame's file: the adapter resolves class-qualified statics only by full name. */
+  @Override
+  protected String qualifyExpression(@Nullable XSourcePosition position, String expression) {
+    return HashLinkExpressionQualifier.qualify(getSession().getProject(), position, expression);
+  }
+
+  /** The "Registers" tab: the adapter's Registers scope of the selected frame. */
+  @Override
+  public XDebugTabLayouter createTabLayouter() {
+    return new XDebugTabLayouter() {
+      @Override
+      public void registerAdditionalContent(RunnerLayoutUi ui) {
+        HashLinkRegistersPanel panel = new HashLinkRegistersPanel(HashLinkDebugProcess.this);
+        getSession().addSessionListener(panel);
+
+        Content content = ui.createContent("HashLinkRegisters", panel, "Registers", ExecutionDebugIconGroup.nodeValue(), null);
+        content.setCloseable(false);
+        ui.addContent(content, 0, PlaceInGrid.center, false);
+      }
+    };
+  }
+
+  /** The variables of the frame's {@code registers} scope; empty without one. */
+  CompletableFuture<List<Variable>> requestRegisters(int frameId) {
+    DAP dap = getDAP();
+    return dap.scopes(new ScopesArguments(frameId)).thenCompose(scopes -> {
+      Scope registers = null;
+      if (scopes != null && scopes.scopes != null) {
+        for (Scope scope : scopes.scopes) {
+          if ("registers".equals(scope.presentationHint)) {
+            registers = scope;
+          }
+        }
+      }
+      if (registers == null) {
+        return CompletableFuture.completedFuture(List.of());
+      }
+      return dap.variables(new VariablesArguments(registers.variablesReference))
+        .thenApply(result -> result == null || result.variables == null ? List.<Variable>of() : List.of(result.variables));
     });
   }
 

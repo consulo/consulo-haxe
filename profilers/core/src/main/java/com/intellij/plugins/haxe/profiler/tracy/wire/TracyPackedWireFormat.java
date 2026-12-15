@@ -1,6 +1,5 @@
 package com.intellij.plugins.haxe.profiler.tracy.wire;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -29,12 +28,12 @@ final class TracyPackedWireFormat implements TracyWireFormat {
   /** The table, welcome layout and plain reads are the classic format's. */
   private final TracyClassicWireFormat classic;
 
-  TracyPackedWireFormat(@NotNull TracyQueueTable table) {
+  TracyPackedWireFormat(TracyQueueTable table) {
     classic = new TracyClassicWireFormat(table, false);
   }
 
   @Override
-  public @NotNull TracyQueueTable table() {
+  public TracyQueueTable table() {
     return classic.table();
   }
 
@@ -44,12 +43,12 @@ final class TracyPackedWireFormat implements TracyWireFormat {
   }
 
   @Override
-  public @NotNull TracyWelcome parseWelcome(byte @NotNull [] welcome, @NotNull TracyProtocolVersion version) {
+  public TracyWelcome parseWelcome(byte [] welcome, TracyProtocolVersion version) {
     return classic.parseWelcome(welcome, version);
   }
 
   @Override
-  public long zoneDelta(@NotNull TracyQueueType type, @NotNull DataInputStream in) throws IOException {
+  public long zoneDelta(TracyQueueType type, DataInputStream in) throws IOException {
     return switch (type) {
       case ZoneBegin16, ZoneBeginCallstack16, ZoneEnd16 -> readU16Le(in);
       case ZoneBegin32, ZoneBeginCallstack32, ZoneEnd32 -> readDelta32(in);
@@ -61,7 +60,7 @@ final class TracyPackedWireFormat implements TracyWireFormat {
 
   /** Wire order: thread, then the packed delta. */
   @Override
-  public long callstackSampleDelta(@NotNull TracyQueueType type, @NotNull DataInputStream in) throws IOException {
+  public long callstackSampleDelta(TracyQueueType type, DataInputStream in) throws IOException {
     skipFully(in, 4);
     return switch (type) {
       case CallstackSample16, CallstackSampleContextSwitch16 -> readU16Le(in);
@@ -71,22 +70,22 @@ final class TracyPackedWireFormat implements TracyWireFormat {
   }
 
   @Override
-  public int payloadLength(@NotNull TracyQueueType type, @NotNull DataInputStream in) throws IOException {
+  public int payloadLength(TracyQueueType type, DataInputStream in) throws IOException {
     int length = classic.payloadLength(type, in);
     boolean offset = type == TracyQueueType.SingleStringData || type == TracyQueueType.SecondStringData;
     return offset ? length + STRING_LENGTH_OFFSET_8BIT : length;
   }
 
   @Override
-  public boolean messageFromProgram(@NotNull DataInputStream in) throws IOException {
+  public boolean messageFromProgram(DataInputStream in) throws IOException {
     return (in.readUnsignedByte() & MESSAGE_SOURCE_MASK) == 0;
   }
 
-  private static long readDelta32(@NotNull DataInputStream in) throws IOException {
+  private static long readDelta32(DataInputStream in) throws IOException {
     return Integer.toUnsignedLong(readIntLe(in)) + TIME_OFFSET_16BIT;
   }
 
-  private static long readDelta64(@NotNull DataInputStream in) throws IOException {
+  private static long readDelta64(DataInputStream in) throws IOException {
     long delta = readLongLe(in);
     return delta >= 0 ? delta + TIME_OFFSET_32BIT : delta;
   }

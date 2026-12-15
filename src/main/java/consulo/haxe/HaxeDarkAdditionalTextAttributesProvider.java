@@ -17,22 +17,22 @@ public class HaxeDarkAdditionalTextAttributesProvider implements EditorColorSche
     @Override
     public void extend(Builder builder) {
         builder.add(HaxeSyntaxHighlighterColors.CONDITIONALLY_NOT_COMPILED, AttributesFlyweightBuilder.create()
-            .withForeground(new RGBColor(0x38, 0x49, 0x2E))
+            .withForeground(new RGBColor(0x89, 0xB2, 0x70))
             .build());
 
         builder.add(HaxeSyntaxHighlighterColors.DEFINED_VAR, AttributesFlyweightBuilder.create()
-            .withForeground(new RGBColor(0x38, 0x49, 0x2E))
+            .withForeground(new RGBColor(0x57, 0xAF, 0x20))
             .withBoldFont()
             .build());
 
         builder.add(HaxeSyntaxHighlighterColors.UNDEFINED_VAR, AttributesFlyweightBuilder.create()
-            .withForeground(new RGBColor(0x38, 0x49, 0x2E))
+            .withForeground(new RGBColor(0x61, 0x7F, 0x50))
             .build());
     }
 
     @Nonnull
     @Override
     public String getColorSchemeId() {
-        return EditorColorsScheme.DEFAULT_SCHEME_NAME;
+        return EditorColorsScheme.DARCULA_SCHEME_NAME;
     }
 }

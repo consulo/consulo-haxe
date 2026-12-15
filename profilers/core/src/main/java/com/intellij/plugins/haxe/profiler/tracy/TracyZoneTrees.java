@@ -4,7 +4,6 @@ import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.FlameNode;
 import com.intellij.plugins.haxe.profiler.timeline.ProfilerTimeline.UsSpan;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -23,8 +22,7 @@ public final class TracyZoneTrees {
   }
 
   /** Builds the flame tree from one thread's START-ORDERED zones (windowed loads sort before calling). */
-  @NotNull
-  public static FlameNode treeFromOrdered(@NotNull List<TracyZone> ordered, long durationNs) {
+  public static FlameNode treeFromOrdered(List<TracyZone> ordered, long durationNs) {
     Builder root = new Builder(null, 0, Math.max(durationNs / 1000, 1));
     Deque<Builder> open = new ArrayDeque<>();
     for (TracyZone zone : ordered) {
@@ -50,8 +48,7 @@ public final class TracyZoneTrees {
    * frame (lime/openfl do); a plain hxcpp run has no caller and its lane
    * stays empty.
    */
-  @NotNull
-  public static List<UsSpan> frameSpans(@NotNull TracySession session) {
+  public static List<UsSpan> frameSpans(TracySession session) {
     List<UsSpan> spans = new ArrayList<>();
     Long previous = null;
     for (long markNs : session.frameMarksNs()) {
@@ -63,7 +60,6 @@ public final class TracyZoneTrees {
     return spans;
   }
 
-  @NotNull
   private static StackFrame frameOf(TracySourceLocation location) {
     String file = location.file().isEmpty() ? null : location.file();
     return new StackFrame(location.function(), file, location.line() > 0 ? location.line() : StackFrame.NO_LINE);

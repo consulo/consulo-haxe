@@ -25,13 +25,12 @@ public final class HaxeLaunchSearchScope extends DelegatingGlobalSearchScope {
 
   /**
    * The directories a lookup through {@code scope} tries first; empty for a
-   * scope with no build behind it. A console receives the run profile's scope
-   * wrapped in a lazy {@link DelegatingGlobalSearchScope}, so the wrappers are
-   * unwrapped until this class appears.
+   * scope with no build behind it.
+   * Consulo: upstream unwraps the lazy {@link DelegatingGlobalSearchScope} that IntelliJ's ExecutionSearchScopes puts
+   * around the run profile's scope. Consulo hands the scope to the console as is
+   * (TextConsoleBuilderFactory#createBuilder(Project, SearchScope)), so there is no wrapper to unwrap.
    */
   public static List<VirtualFile> preferredDirectoriesOf(GlobalSearchScope scope) {
-    GlobalSearchScope current = scope;
-    // TODO Consulo: DelegatingGlobalSearchScope does not expose its delegate, so a wrapped launch scope is not unwrapped
-    return current instanceof HaxeLaunchSearchScope launch ? launch.preferredDirectories : List.of();
+    return scope instanceof HaxeLaunchSearchScope launch ? launch.preferredDirectories : List.of();
   }
 }

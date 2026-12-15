@@ -41,7 +41,10 @@ import consulo.content.bundle.Sdk;
 import consulo.content.bundle.SdkAdditionalData;
 import consulo.content.bundle.SdkModel;
 import consulo.content.bundle.SdkModificator;
+import consulo.content.bundle.PlatformAwareSdkType;
 import consulo.content.bundle.SdkType;
+import consulo.platform.Platform;
+import java.util.function.Consumer;
 import consulo.application.Application;
 import java.nio.file.Path;
 import java.util.Collection;
@@ -65,7 +68,7 @@ import consulo.content.base.BinariesOrderRootType;
 import consulo.content.base.DocumentationOrderRootType;
 
 @ExtensionImpl
-public class HaxeSdkType extends SdkType {
+public class HaxeSdkType extends PlatformAwareSdkType {
 
   // Consulo: the id stays "HAXE_SDK" so SDKs configured with the earlier Consulo plugin keep working
   private static final Set<String> ourAllowedRootTypeIds = Set.of(BinariesOrderRootType.ID, SourcesOrderRootType.ID, DocumentationOrderRootType.ID);
@@ -78,27 +81,42 @@ public class HaxeSdkType extends SdkType {
     return Application.get().getExtensionPoint(SdkType.class).findExtensionOrFail(HaxeSdkType.class);
   }
 
+  // Consulo: the toolkit is probed by running its compiler here - only the local machine is supported
+
   @Override
-  public String suggestSdkName(String currentSdkName, String sdkHome) {
-    return HaxeBundle.message("haxe.sdk.name.suggest", getVersionString(sdkHome));
+  public String suggestSdkName(Platform platform, @Nullable String currentSdkName, Path path) {
+    return HaxeBundle.message("haxe.sdk.name.suggest", getVersionString(platform, path));
   }
 
   @Override
-  public String getVersionString(String sdkHome) {
-    if (sdkHome == null) return "(Haxe version not found)";
-    final HaxeSdkData haxeSdkData = HaxeSdkUtil.testHaxeSdk(sdkHome);
+  public @Nullable String getVersionString(Platform platform, Path path) {
+    if (platform != Platform.current()) {
+      return null;
+    }
+    HaxeSdkData haxeSdkData = HaxeSdkUtil.testHaxeSdk(path.toString());
     return haxeSdkData != null ? haxeSdkData.getVersion() : null;
   }
 
+  // Consulo: the toolkit found on this machine (HAXEPATH, HAXE_STD_PATH or the PATH compiler) is a predefined bundle
   @Override
-  public Collection<String> suggestHomePaths() {
-    String homePath = HaxeSdkUtil.suggestHomePath();
-    return homePath == null ? List.of() : List.of(homePath);
+  public boolean canCreatePredefinedSdks(Platform platform) {
+    return platform == Platform.current();
   }
 
   @Override
-  public boolean isValidSdkHome(String path) {
-    return HaxeSdkUtil.testHaxeSdk(path) != null;
+  public void collectHomePaths(Platform platform, Consumer<Path> pathConsumer) {
+    if (platform != Platform.current()) {
+      return;
+    }
+    String homePath = HaxeSdkUtil.suggestHomePath();
+    if (homePath != null) {
+      pathConsumer.accept(Path.of(homePath));
+    }
+  }
+
+  @Override
+  public boolean isValidSdkHome(Platform platform, Path path) {
+    return platform == Platform.current() && HaxeSdkUtil.testHaxeSdk(path.toString()) != null;
   }
 
   @Override
@@ -159,26 +177,11 @@ public class HaxeSdkType extends SdkType {
   }
 
   @Override
-  public FileChooserDescriptor getHomeChooserDescriptor() {
-    final FileChooserDescriptor result = super.getHomeChooserDescriptor();
-    if (SystemInfo.isMac) {
+  public FileChooserDescriptor getHomeChooserDescriptor(Platform platform) {
+    FileChooserDescriptor result = super.getHomeChooserDescriptor(platform);
+    if (platform.os().isMac()) {
       result.withShowHiddenFiles(true); // TODO: Test on a mac: converted for v15.
     }
     return result;
-  }
-
-  /**
-   * Try to automatically setup Haxe SDK if it's not configured yet.
-   */
-  public void ensureSdk() {
-    SdkTable sdkTable = SdkTable.getInstance();
-    if(sdkTable.getSdksOfType(this).isEmpty()) {
-      String homePath = HaxeSdkUtil.suggestHomePath();
-      if(homePath != null) {
-        Sdk sdk = sdkTable.createSdk(Path.of(homePath), suggestSdkName(null, homePath), this);
-        setupSdkPaths(sdk);
-        ApplicationManager.getApplication().runWriteAction(() -> sdkTable.addSdk(sdk));
-      }
-    }
   }
 }

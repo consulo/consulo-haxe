@@ -1,8 +1,8 @@
 package com.intellij.plugins.haxe.profiler.tracy.connect;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -32,7 +32,7 @@ public final class TracyBroadcastListener implements AutoCloseable {
   private static final int MAX_MESSAGE_SIZE = HEADER_SIZE + 64;
 
   /** One client's announcement: its data port, protocol version and process. */
-  public record Announcement(int listenPort, int protocolVersion, long pid, @NotNull String programName) {
+  public record Announcement(int listenPort, int protocolVersion, long pid, String programName) {
   }
 
   private final DatagramSocket socket;
@@ -97,7 +97,7 @@ public final class TracyBroadcastListener implements AutoCloseable {
    * Null for other broadcast layouts or a short datagram.
    */
   @Nullable
-  static Announcement parse(byte @NotNull [] data, int offset, int length) {
+  static Announcement parse(byte [] data, int offset, int length) {
     if (length < HEADER_SIZE) return null;
     ByteBuffer buffer = ByteBuffer.wrap(data, offset, length).order(ByteOrder.LITTLE_ENDIAN);
     int broadcastVersion = buffer.getShort() & 0xFFFF;

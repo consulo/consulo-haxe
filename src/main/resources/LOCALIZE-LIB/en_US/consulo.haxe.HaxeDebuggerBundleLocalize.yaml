@@ -376,3 +376,27 @@ haxe.before.run.debug.server.installed:
     text: "{0} haxelib installed - start debugging again"
 haxe.before.run.debug.server.install.failed:
     text: "Installing the {0} haxelib failed"
+haxe.debugger.exception.breakpoints.title:
+    text: "Haxe Exception Breakpoints"
+haxe.debugger.exception.breakpoint.any:
+    text: "Any exception"
+haxe.debugger.exception.breakpoint.typed:
+    text: "Exception: {0}"
+haxe.debugger.exception.breakpoint.add.message:
+    text: "Exception class (fully-qualified or simple name):"
+haxe.debugger.exception.breakpoint.add.title:
+    text: "Add Haxe Exception Breakpoint"
+haxe.debugger.exception.breakpoint.caught:
+    text: "Caught exception"
+haxe.debugger.exception.breakpoint.uncaught:
+    text: "Uncaught exception"
+haxe.debugger.exception.breakpoint.critical:
+    text: "Critical errors (null access, out-of-bounds, ...)"
+haxe.debugger.exception.breakpoint.notifications:
+    text: "Notifications"
+browser.runner.javascript.debugger.missing:
+    text: "Debugging in the browser needs the JavaScript plugin's browser debugger (JavaScript Debug)"
+browser.runner.editor.default.browser:
+    text: "Default"
+browser.runner.content.root.not.served:
+    text: "The built-in web server cannot serve {0}: the content directory must be inside the project"

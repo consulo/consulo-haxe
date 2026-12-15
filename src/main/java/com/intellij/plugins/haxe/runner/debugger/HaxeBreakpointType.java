@@ -19,7 +19,9 @@ package com.intellij.plugins.haxe.runner.debugger;
 
 import com.intellij.plugins.haxe.HaxeBundle;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.execution.debug.XDebuggerUtil;
 import consulo.execution.debug.breakpoint.XBreakpointProperties;
+import consulo.execution.debug.breakpoint.ui.XBreakpointGroupingRule;
 import consulo.execution.debug.breakpoint.XLineBreakpoint;
 import consulo.execution.debug.breakpoint.XLineBreakpointType;
 import consulo.execution.debug.evaluation.XDebuggerEditorsProvider;
@@ -27,6 +29,8 @@ import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
 import jakarta.inject.Inject;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * Line breakpoints in Haxe sources, shared by every Haxe debug target.
@@ -49,6 +53,16 @@ public class HaxeBreakpointType extends XLineBreakpointType<XBreakpointPropertie
   @Override
   public @Nullable XBreakpointProperties createBreakpointProperties(VirtualFile file, int line) {
     return null;
+  }
+
+  @Override
+  public List<XBreakpointGroupingRule<XLineBreakpoint<XBreakpointProperties>, ?>> getGroupingRules() {
+    return XDebuggerUtil.getInstance().getGroupingByFileRuleAsList();
+  }
+
+  @Override
+  public String getBreakpointsDialogHelpTopic() {
+    return "reference.dialogs.breakpoints";
   }
 
   @Override

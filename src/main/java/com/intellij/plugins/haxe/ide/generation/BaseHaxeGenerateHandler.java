@@ -41,7 +41,6 @@ import consulo.language.util.IncorrectOperationException;
 import consulo.util.collection.ContainerUtil;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -89,6 +88,8 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
             if (member instanceof HaxeNamedElementNode node) selectedElements.add(node);
           }
         }
+        // upstream keeps OK disabled while nothing is selected
+        if (selectedElements.isEmpty()) return;
         final BaseCreateMethodsFix createMethodsFix = createFix(haxeClass);
         doInvoke(project, editor, file, selectedElements, createMethodsFix);
       });
@@ -136,9 +137,13 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
 
   abstract void collectCandidates(HaxeClass aClass, List<HaxeNamedComponent> candidates);
 
-  @Nullable
-  protected JComponent getOptionsComponent(HaxeClass jsClass, final Collection<HaxeNamedComponent> candidates) {
-    return null;
+  /**
+   * Consulo: upstream's Swing getOptionsComponent() hook (overridden by no generator) maps onto
+   * {@link MemberChooserBuilder#withOption} checkboxes, whose values come back in the chooser's data holder.
+   */
+  protected void addOptions(MemberChooserBuilder<HaxeNamedElementNode> builder,
+                            HaxeClass haxeClass,
+                            Collection<HaxeNamedComponent> candidates) {
   }
 
   @Override
@@ -155,7 +160,8 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
     MemberChooserBuilder<HaxeNamedElementNode> builder = MemberChooserBuilder.create(nodes);
     builder.withMultipleSelection();
     builder.withTitle(LocalizeValue.of(title));
-    // TODO Consulo: MemberChooserBuilder cannot host the extra getOptionsComponent() panel, nor disable OK on empty selection
+    // Consulo: no withEmptySelection(), so an empty choice is not accepted (upstream disables OK on it)
+    addOptions(builder, haxeClass, candidates);
     return builder;
   }
 }

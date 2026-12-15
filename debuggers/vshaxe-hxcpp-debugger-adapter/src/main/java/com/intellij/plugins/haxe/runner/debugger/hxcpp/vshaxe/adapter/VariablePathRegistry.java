@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe.adapter;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Maps live variablesReferences to the expression path of their container

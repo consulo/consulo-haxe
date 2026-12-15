@@ -3,20 +3,16 @@ package com.intellij.plugins.haxe.v2.buildtools;
 import consulo.process.PathEnvironmentVariableUtil;
 import consulo.project.Project;
 import consulo.content.bundle.Sdk;
-import com.intellij.plugins.haxe.config.sdk.HaxeSdkData;
 import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
-import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeBuildToolSettings;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import org.jspecify.annotations.Nullable;
 
 import java.io.File;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.AIR_SDK;
 import consulo.content.bundle.SdkTable;
 
 /**
@@ -95,65 +91,11 @@ public final class HaxeToolPathResolver {
     return tool.inheritedDefault(findSdk(project, preferredSdkName), HaxeRuntimeTool.PROCESS_ENVIRONMENT);
   }
 
-  /**
-   * Absolute path to the standalone Flash player (projector) launching plain
-   * swf runs and debug sessions: the Build Tools override when set, else the
-   * SDK's configured player; null when neither resolves. The projector has
-   * no canonical executable name, so there is no PATH fallback.
-   */
-  @Nullable
-  public static String resolveFlashPlayerExecutable(Project project, @Nullable String preferredSdkName) {
-    String configured = HaxeBuildToolSettings.getInstance(project).getFlashPlayerPath();
-    if (!configured.isEmpty()) {
-      return configured;
-    }
-    Sdk sdk = findSdk(project, preferredSdkName);
-    if (sdk != null && sdk.getSdkAdditionalData() instanceof HaxeSdkData data && !data.getFlashPlayerPath().isBlank()) {
-      return data.getFlashPlayerPath();
-    }
-    return null;
-  }
-
-  /**
-   * The Flex/AIR SDK name the flash-family lanes use: the Build Tools
-   * override when set, else the Haxe SDK's runtimes reference, or null when
-   * neither is set. The name points at an entry of the IDE's SDK table
-   * (owned by the optional Flash plugin); callers resolve it there and
-   * handle a vanished entry themselves.
-   */
-  @Nullable
-  public static String resolveFlexSdkName(Project project, @Nullable String preferredSdkName) {
-    String configured = HaxeBuildToolSettings.getInstance(project).getFlexSdkName();
-    if (!configured.isEmpty()) {
-      return configured;
-    }
-    Sdk sdk = findSdk(project, preferredSdkName);
-    if (sdk != null && sdk.getSdkAdditionalData() instanceof HaxeSdkData data && !data.getFlexSdkName().isEmpty()) {
-      return data.getFlexSdkName();
-    }
-    return null;
-  }
-
-  /**
-   * The effective Flex/AIR SDK name for a run configuration: the
-   * configuration's own selection when non-blank, else
-   * {@link #resolveFlexSdkName}; empty when neither resolves.
-   */
-  public static String flexSdkNameOrEmpty(Project project, @Nullable String override) {
-    if (override != null && !override.isBlank()) {
-      return override;
-    }
-    String resolved = resolveFlexSdkName(project, null);
-    return resolved != null ? resolved : "";
-  }
-
   /** What empty Build Tools overrides inherit, for display as grayed defaults. Null members mean nothing resolves. */
   public record InheritedRuntimeDefaults(@Nullable String haxelib,
                                          @Nullable String neko,
                                          @Nullable String hashlink,
-                                         @Nullable String node,
-                                         @Nullable String flashPlayer,
-                                         @Nullable String flexSdkName) {
+                                         @Nullable String node) {
   }
 
   /**
@@ -169,17 +111,12 @@ public final class HaxeToolPathResolver {
       List<Sdk> haxeSdks = SdkTable.getInstance().getSdksOfType(HaxeSdkType.getInstance());
       sdk = haxeSdks.isEmpty() ? null : haxeSdks.getFirst();
     }
-    HaxeSdkData data = sdk != null && sdk.getSdkAdditionalData() instanceof HaxeSdkData sdkData ? sdkData : null;
 
-    String flashPlayer = data == null || data.getFlashPlayerPath().isBlank() ? null : data.getFlashPlayerPath();
-    String flexSdkName = data == null || data.getFlexSdkName().isEmpty() ? null : data.getFlexSdkName();
     return new InheritedRuntimeDefaults(
       HaxeRuntimeTool.HAXELIB.inheritedDefault(sdk, HaxeRuntimeTool.PROCESS_ENVIRONMENT),
       HaxeRuntimeTool.NEKO.inheritedDefault(sdk, HaxeRuntimeTool.PROCESS_ENVIRONMENT),
       HaxeRuntimeTool.HASHLINK.inheritedDefault(sdk, HaxeRuntimeTool.PROCESS_ENVIRONMENT),
-      HaxeRuntimeTool.NODE.inheritedDefault(sdk, HaxeRuntimeTool.PROCESS_ENVIRONMENT),
-      flashPlayer,
-      flexSdkName);
+      HaxeRuntimeTool.NODE.inheritedDefault(sdk, HaxeRuntimeTool.PROCESS_ENVIRONMENT));
   }
 
   /** The executable a PATH lookup picks (absolute), or null. */
@@ -187,37 +124,6 @@ public final class HaxeToolPathResolver {
   public static String pathDetectedExecutable(String executableName) {
     File onPath = PathEnvironmentVariableUtil.findInPath(HaxeSdkUtilBase.getExecutableName(executableName));
     return onPath != null ? onPath.getAbsolutePath() : null;
-  }
-
-  /**
-   * Absolute path to the Flex/AIR SDK's adl (the AIR debug launcher hosting
-   * flash-family test runs): from the resolved Flex/AIR SDK entry's bin,
-   * else an AIR_SDK environment variable's bin (the same variable the lime
-   * air builds consume); null when neither yields an existing executable.
-   */
-  @Nullable
-  public static String resolveAdlExecutable(Project project) {
-    String flexSdkName = resolveFlexSdkName(project, null);
-    Sdk sdk = flexSdkName == null ? null : SdkTable.getInstance().findSdk(flexSdkName);
-    if (sdk != null && sdk.getHomePath() != null) {
-      Path adl = adlInSdk(sdk.getHomePath());
-      if (Files.isRegularFile(adl)) {
-        return adl.toString();
-      }
-    }
-    String airSdkHome = HaxeEnvironmentVariables.value(AIR_SDK);
-    if (airSdkHome != null) {
-      Path adl = adlInSdk(airSdkHome);
-      if (Files.isRegularFile(adl)) {
-        return adl.toString();
-      }
-    }
-    return null;
-  }
-
-  /** Where a Flex/AIR SDK keeps its adl, whether or not it exists. */
-  public static Path adlInSdk(String sdkHome) {
-    return Path.of(sdkHome, "bin", HaxeSdkUtilBase.getExecutableName("adl"));
   }
 
   /** The named SDK when registered, else {@link #findConfiguredSdk}. */

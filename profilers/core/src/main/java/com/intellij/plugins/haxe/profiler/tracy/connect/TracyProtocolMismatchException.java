@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.profiler.tracy.connect;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * The client answered the handshake with {@code HandshakeProtocolMismatch}:
@@ -13,12 +12,11 @@ public final class TracyProtocolMismatchException extends ProfilerFormatExceptio
 
   private final TracyProtocolVersion offered;
 
-  public TracyProtocolMismatchException(@NotNull TracyProtocolVersion offered) {
+  public TracyProtocolMismatchException(TracyProtocolVersion offered) {
     super("tracy client refused protocol " + offered.wire());
     this.offered = offered;
   }
 
-  @NotNull
   public TracyProtocolVersion offered() {
     return offered;
   }

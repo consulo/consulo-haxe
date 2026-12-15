@@ -11,9 +11,7 @@ File and Code Templates | **Other** — and the platform docs state the name
 is "historical and not specifically tied to J2EE technology":
 https://plugins.jetbrains.com/docs/intellij/providing-file-templates.html#other
 
-The `Haxe Project *.ft` templates here are the files the "Haxe Template"
-project generator scaffolds (see `v2/wizard/`), surfaced as the
-"Haxe project" group in the Other tab by `HaxeProjectTemplatesFactory`,
-which is registered on the `com.intellij.fileTemplateGroup` extension
-point. They use plain `${VAR}` substitution (no Velocity — see
-`HaxeTemplateFiles.render`), so `#` lines in hxml templates stay literal.
+The `Haxe Project *.ft` templates here are the files the "Haxe" group of
+the New Project / New Module wizard scaffolds (see `v2/wizard/`). They use
+plain `${VAR}` substitution (no Velocity — see `HaxeTemplateFiles.render`),
+so `#` lines in hxml templates stay literal.

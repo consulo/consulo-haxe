@@ -91,8 +91,6 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
            !myHaxeAdditionalConfigurablePanel.getHlBinPath().equals(haxeSdkData.getHlBinPath()) ||
            !myHaxeAdditionalConfigurablePanel.getHaxelibPath().equals(haxeSdkData.getHaxelibPath()) ||
            !myHaxeAdditionalConfigurablePanel.getNodeBinPath().equals(haxeSdkData.getNodeBinPath()) ||
-           !myHaxeAdditionalConfigurablePanel.getFlashPlayerPath().equals(haxeSdkData.getFlashPlayerPath()) ||
-           !myHaxeAdditionalConfigurablePanel.getFlexSdkName().equals(haxeSdkData.getFlexSdkName()) ||
            myHaxeAdditionalConfigurablePanel.getRemoveCompletionDuplicatesFlag() ^ haxeSdkData.getRemoveCompletionDuplicatesFlag();
   }
 
@@ -113,8 +111,11 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
     newData.setHlBinPath(FileUtil.toSystemIndependentName(myHaxeAdditionalConfigurablePanel.getHlBinPath()));
     newData.setHaxelibPath(FileUtil.toSystemIndependentName(myHaxeAdditionalConfigurablePanel.getHaxelibPath()));
     newData.setNodeBinPath(FileUtil.toSystemIndependentName(myHaxeAdditionalConfigurablePanel.getNodeBinPath()));
-    newData.setFlashPlayerPath(FileUtil.toSystemIndependentName(myHaxeAdditionalConfigurablePanel.getFlashPlayerPath()));
-    newData.setFlexSdkName(myHaxeAdditionalConfigurablePanel.getFlexSdkName());
+    // Consulo: no Flash player / Flex SDK fields (the Flash/AIR support lives in legacy/) - stored values are kept
+    if (haxeSdkData != null) {
+      newData.setFlashPlayerPath(haxeSdkData.getFlashPlayerPath());
+      newData.setFlexSdkName(haxeSdkData.getFlexSdkName());
+    }
     newData.setRemoveCompletionDuplicatesFlag(myHaxeAdditionalConfigurablePanel.getRemoveCompletionDuplicatesFlag());
 
     final SdkModificator modificator = mySdk.getSdkModificator();
@@ -149,8 +150,6 @@ public class HaxeAdditionalConfigurable implements AdditionalDataConfigurable {
       myHaxeAdditionalConfigurablePanel.setHaxelibPath(toSystemDependentName(haxelibPath));
 
       myHaxeAdditionalConfigurablePanel.setNodeBinPath(toSystemDependentName(haxeSdkData.getNodeBinPath()));
-      myHaxeAdditionalConfigurablePanel.setFlashPlayerPath(toSystemDependentName(haxeSdkData.getFlashPlayerPath()));
-      myHaxeAdditionalConfigurablePanel.setFlexSdkName(haxeSdkData.getFlexSdkName());
 
       final boolean bRemoveDuplicates = haxeSdkData.getRemoveCompletionDuplicatesFlag();
       myHaxeAdditionalConfigurablePanel.setRemoveCompletionDuplicatesFlag(bRemoveDuplicates);

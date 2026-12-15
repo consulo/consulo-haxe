@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.hxt;
 
 import com.intellij.plugins.haxe.profiler.io.LittleEndianPayload;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -41,9 +40,9 @@ public final class HxtSessionWriter {
    * is {@code symbol} or {@code symbol(path/File.hx:123)}; the reader parses
    * a position suffix back into file and line.
    */
-  public record WeightedStack(@NotNull List<String> rootFirstStack, long weightUs) {}
+  public record WeightedStack(List<String> rootFirstStack, long weightUs) {}
 
-  public HxtSessionWriter(@NotNull OutputStream out, @NotNull String target) {
+  public HxtSessionWriter(OutputStream out, String target) {
     this.out = out;
     this.target = target;
   }
@@ -54,13 +53,13 @@ public final class HxtSessionWriter {
 
   /** A display-frame window with a heap reading; see {@link #writeFrame(double, long, long, long, List, int)}. */
   public void writeFrame(double stampSeconds, long gcUs, long usedBytes, long reservedBytes,
-                         @NotNull List<WeightedStack> samples) throws IOException {
+                         List<WeightedStack> samples) throws IOException {
     writeFrame(stampSeconds, gcUs, usedBytes, reservedBytes, samples, 0);
   }
 
   /** One frame window ending at {@code stampSeconds}; {@code samples} tile it edge to edge in order. */
   public void writeFrame(double stampSeconds, long gcUs, long usedBytes, long reservedBytes,
-                         @NotNull List<WeightedStack> samples, int flags) throws IOException {
+                         List<WeightedStack> samples, int flags) throws IOException {
     if (!headerWritten) {
       headerWritten = true;
       // transcoded sources rebase their clock to the session start

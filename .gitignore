@@ -28,3 +28,7 @@ replay_pid*.log
 # Consulo / Maven
 target/
 .consulo/
+
+# Consulo sandbox (mvn consulo:run-desktop-awt-fork)
+/sandbox/
+/plugin/sandbox/

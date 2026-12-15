@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.profiler.tracy;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.model.TimelineEvent;
 import com.intellij.plugins.haxe.profiler.tracy.wire.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.TestOnly;
-import org.jetbrains.annotations.Nullable;
 
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -168,7 +167,7 @@ public final class TracyEventReader {
    * reader collects, sorts and rebases the zones into the session itself.
    */
   public interface ZoneSink {
-    void zone(int threadId, int depth, long startNs, long endNs, @NotNull TracySourceLocation location);
+    void zone(int threadId, int depth, long startNs, long endNs, TracySourceLocation location);
 
     /**
      * One increment of the small series, delivered while the capture
@@ -176,7 +175,7 @@ public final class TracyEventReader {
      * nanoseconds, like the zones. Only sent when a sink is attached;
      * without one the series stay in the returned session.
      */
-    default void series(@NotNull SeriesBatch batch) {
+    default void series(SeriesBatch batch) {
     }
 
     default void finished(long baseNs) {
@@ -193,14 +192,14 @@ public final class TracyEventReader {
    * buckets wait until no open on-core interval can reach back into them.
    * Thread names list the newly resolved ones.
    */
-  public record SeriesBatch(@NotNull List<Long> frameMarksNs,
-                            @NotNull Map<String, List<TracySession.PlotPoint>> plots,
-                            @NotNull List<TracySession.PlotPoint> cpuUsage,
-                            @NotNull List<TracySession.PlotPoint> processCpu,
-                            @NotNull Map<String, List<TracySession.PlotPoint>> memoryCurves,
-                            @NotNull List<TracySession.GcSweep> gcSweeps,
-                            @NotNull List<TimelineEvent> events,
-                            @NotNull Map<Integer, String> threadNames) {
+  public record SeriesBatch(List<Long> frameMarksNs,
+                            Map<String, List<TracySession.PlotPoint>> plots,
+                            List<TracySession.PlotPoint> cpuUsage,
+                            List<TracySession.PlotPoint> processCpu,
+                            Map<String, List<TracySession.PlotPoint>> memoryCurves,
+                            List<TracySession.GcSweep> gcSweeps,
+                            List<TimelineEvent> events,
+                            Map<Integer, String> threadNames) {
     public boolean isEmpty() {
       return frameMarksNs.isEmpty() && plots.isEmpty() && cpuUsage.isEmpty() && processCpu.isEmpty()
              && memoryCurves.isEmpty() && gcSweeps.isEmpty() && events.isEmpty() && threadNames.isEmpty();
@@ -208,9 +207,7 @@ public final class TracyEventReader {
   }
 
   /** The strict collecting form the fixture tests read zones with; a corrupt stream fails loud. */
-  @TestOnly
-  @NotNull
-  public static TracySession read(@NotNull InputStream decompressed, @NotNull TracyWelcome welcome) throws IOException {
+  public static TracySession read(InputStream decompressed, TracyWelcome welcome) throws IOException {
     return readSession(decompressed, welcome, NO_HOOKS, null, false);
   }
 
@@ -220,9 +217,8 @@ public final class TracyEventReader {
    * the returned session keeps only the thread names, duration and
    * unmatched-end count.
    */
-  @NotNull
-  public static TracySession read(@NotNull InputStream decompressed, @NotNull TracyWelcome welcome,
-                                  @NotNull Hooks hooks, @NotNull ZoneSink zoneSink) throws IOException {
+  public static TracySession read(InputStream decompressed, TracyWelcome welcome,
+                                  Hooks hooks, ZoneSink zoneSink) throws IOException {
     return readSession(decompressed, welcome, hooks, zoneSink, false);
   }
 
@@ -234,9 +230,8 @@ public final class TracyEventReader {
    * capture. The strict {@code read} forms exist for the fixture tests,
    * where a corrupt stream must fail loud.
    */
-  @NotNull
-  public static TracySession readSalvaging(@NotNull InputStream decompressed, @NotNull TracyWelcome welcome,
-                                           @NotNull Hooks hooks,
+  public static TracySession readSalvaging(InputStream decompressed, TracyWelcome welcome,
+                                           Hooks hooks,
                                            TracyEventReader.@Nullable ZoneSink zoneSink) throws IOException {
     return readSession(decompressed, welcome, hooks, zoneSink, true);
   }

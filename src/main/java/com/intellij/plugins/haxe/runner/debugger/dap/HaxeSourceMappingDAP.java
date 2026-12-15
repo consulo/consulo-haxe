@@ -15,10 +15,12 @@
  */
 package com.intellij.plugins.haxe.runner.debugger.dap;
 
+import consulo.application.util.concurrent.AppExecutorUtil;
 import consulo.execution.debugger.dap.protocol.*;
 import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -28,6 +30,11 @@ import java.util.function.Supplier;
  * classpath root ({@code Main.hx}, {@code pkg/Foo.hx}) - while the platform
  * DAP layer opens {@code source.path} as a local file; the resolver maps the
  * recorded path to the project file.
+ * <p>
+ * Optional {@link RequestHooks} rewrite evaluated expressions and breakpoint
+ * conditions before they reach the adapter (upstream's
+ * {@code DapBackend.qualifyExpression}); the rewrite may need a read action, so
+ * it runs on a sequential pooled executor, which keeps the requests in order.
  */
 public final class HaxeSourceMappingDAP implements DAP {
   /** The local path of a frame's recorded source, or null to leave the frame as it came. */
@@ -36,12 +43,29 @@ public final class HaxeSourceMappingDAP implements DAP {
     @Nullable String resolve(Source source, StackFrame frame);
   }
 
+  /** Rewrites of the expressions a request carries; called on a pooled thread, may block on a read action. */
+  public interface RequestHooks {
+    /** The expression an {@code evaluate} request sends in the frame. */
+    String evaluatedExpression(String expression, @Nullable Integer frameId);
+
+    /** The condition a {@code setBreakpoints} request sends for the breakpoint at the source path and adapter line. */
+    String breakpointCondition(String condition, String sourcePath, int dapLine);
+  }
+
   private final DAP myDelegate;
   private final SourceResolver myResolver;
+  private final @Nullable RequestHooks myHooks;
+  private final @Nullable ExecutorService myRewriteExecutor;
 
   public HaxeSourceMappingDAP(DAP delegate, SourceResolver resolver) {
+    this(delegate, resolver, null);
+  }
+
+  public HaxeSourceMappingDAP(DAP delegate, SourceResolver resolver, @Nullable RequestHooks hooks) {
     myDelegate = delegate;
     myResolver = resolver;
+    myHooks = hooks;
+    myRewriteExecutor = hooks == null ? null : AppExecutorUtil.createBoundedApplicationPoolExecutor("Haxe DAP request rewrite", 1);
   }
 
   private StackTraceResult mapSources(StackTraceResult result) {
@@ -88,7 +112,23 @@ public final class HaxeSourceMappingDAP implements DAP {
 
   @Override
   public CompletableFuture<SetBreakpointsResult> setBreakpoints(SetBreakpointsArguments arguments) {
-    return myDelegate.setBreakpoints(arguments);
+    RequestHooks hooks = myHooks;
+    if (hooks == null || myRewriteExecutor == null) {
+      return myDelegate.setBreakpoints(arguments);
+    }
+    return CompletableFuture.runAsync(() -> rewriteConditions(hooks, arguments), myRewriteExecutor)
+      .thenCompose(ignored -> myDelegate.setBreakpoints(arguments));
+  }
+
+  private static void rewriteConditions(RequestHooks hooks, SetBreakpointsArguments arguments) {
+    if (arguments.breakpoints == null || arguments.source == null || arguments.source.path == null) {
+      return;
+    }
+    for (SourceBreakpoint breakpoint : arguments.breakpoints) {
+      if (breakpoint.condition != null && !breakpoint.condition.isBlank()) {
+        breakpoint.condition = hooks.breakpointCondition(breakpoint.condition, arguments.source.path, breakpoint.line);
+      }
+    }
   }
 
   @Override
@@ -138,7 +178,13 @@ public final class HaxeSourceMappingDAP implements DAP {
 
   @Override
   public CompletableFuture<EvaluateResult> evaluate(EvaluateArguments arguments) {
-    return myDelegate.evaluate(arguments);
+    RequestHooks hooks = myHooks;
+    if (hooks == null || myRewriteExecutor == null || arguments.expression == null) {
+      return myDelegate.evaluate(arguments);
+    }
+    return CompletableFuture.runAsync(() -> arguments.expression = hooks.evaluatedExpression(arguments.expression, arguments.frameId),
+                                      myRewriteExecutor)
+      .thenCompose(ignored -> myDelegate.evaluate(arguments));
   }
 
   @Override

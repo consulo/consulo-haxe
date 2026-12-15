@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.hxt;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * What an HXTS session file holds, by container version: v1 files carry a
@@ -12,9 +11,9 @@ import org.jetbrains.annotations.NotNull;
  */
 public sealed interface HxtCapture {
 
-  record Samples(@NotNull ProfilerSnapshot snapshot) implements HxtCapture {
+  record Samples(ProfilerSnapshot snapshot) implements HxtCapture {
   }
 
-  record Zones(@NotNull HxtZoneStore store) implements HxtCapture {
+  record Zones(HxtZoneStore store) implements HxtCapture {
   }
 }

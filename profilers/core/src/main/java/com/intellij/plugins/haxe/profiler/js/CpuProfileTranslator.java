@@ -1,12 +1,12 @@
 package com.intellij.plugins.haxe.profiler.js;
 
+import org.jspecify.annotations.Nullable;
+
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
 import com.intellij.plugins.haxe.profiler.model.ProfilerThread;
 import com.intellij.plugins.haxe.profiler.model.StackFrame;
 import com.intellij.plugins.haxe.profiler.model.StackSample;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -45,8 +45,7 @@ public final class CpuProfileTranslator {
   private CpuProfileTranslator() {
   }
 
-  @NotNull
-  public static ProfilerSnapshot translate(@NotNull InputStream in) throws IOException {
+  public static ProfilerSnapshot translate(InputStream in) throws IOException {
     JsonNode profile;
     try {
       profile = new ObjectMapper().readTree(in);
@@ -78,14 +77,13 @@ public final class CpuProfileTranslator {
   }
 
   /** Whether a sample on this function is the engine idling: {@code (idle)} or {@code (program)}. */
-  static boolean isIdleNode(@NotNull String function) {
+  static boolean isIdleNode(String function) {
     return IDLE_NODE.equals(function) || PROGRAM_NODE.equals(function);
   }
 
   /** Builds a model frame from one raw V8 call frame; the session builder swaps in a source-mapping variant. */
   interface FrameResolver {
-    @NotNull
-    StackFrame resolve(@NotNull String functionName, @NotNull String url, int line0, int column0);
+    StackFrame resolve(String functionName, String url, int line0, int column0);
   }
 
   /** One profile's node table: id lookups, parent links and cached root paths. Shared with {@link CpuProfileSessionBuilder}. */

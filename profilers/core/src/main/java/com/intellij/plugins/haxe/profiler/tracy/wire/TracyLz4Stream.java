@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.profiler.tracy.wire;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import org.apache.commons.compress.compressors.lz4.BlockLZ4CompressorInputStream;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.ByteArrayInputStream;
 import java.io.EOFException;
@@ -32,7 +31,7 @@ public final class TracyLz4Stream extends InputStream {
   private byte[] frame = NOTHING;
   private int position;
 
-  public TracyLz4Stream(@NotNull InputStream source) {
+  public TracyLz4Stream(InputStream source) {
     this.source = source;
   }
 
@@ -43,7 +42,7 @@ public final class TracyLz4Stream extends InputStream {
   }
 
   @Override
-  public int read(byte @NotNull [] buffer, int offset, int length) throws IOException {
+  public int read(byte [] buffer, int offset, int length) throws IOException {
     if (length == 0) return 0;
     if (!ensureData()) return -1;
     int count = Math.min(length, frame.length - position);

@@ -1,5 +1,13 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
+import consulo.module.Module;
+import consulo.execution.configuration.ModuleBasedConfiguration;
+import consulo.haxe.module.extension.HaxeModuleExtension;
+import com.intellij.plugins.haxe.v2.buildtools.HaxeDebugAdditions;
+import com.intellij.plugins.haxe.config.HaxeTarget;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.v2.testing.run.HaxeTestRunConfiguration;
+import com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe.HxcppVshaxeRunConfiguration;
 import com.dslplatform.json.CompiledJson;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
@@ -187,8 +195,7 @@ public final class HaxeActionBeforeRunTaskProvider implements BeforeRunFragment<
 
   // Consulo: the platform hosts the editor in its own dialog (upstream's configureTask
   // showed HaxeActionBeforeRunDialog)
-  // Consulo: TODO a test configuration's step is derived from its tests file and
-  // filter (read-only editor) - test run configurations are not ported yet
+  // a test configuration's step is derived from its tests file and filter: the editor shows it read-only
   @RequiredUIAccess
   @Override
   public RunConfigurationFragmentEditor<Task> createEditor(RunConfiguration configuration, Disposable parent) {
@@ -222,17 +229,20 @@ public final class HaxeActionBeforeRunTaskProvider implements BeforeRunFragment<
     }
 
     HaxeUnsavedDocuments.saveAll();
-    // Consulo: TODO test compiles derive their arguments at LAUNCH and an hxml
-    // single-run (gutter) compile arrives fully formed through its template -
-    // test run configurations are not ported yet, so every compile is a plain
-    // action compile here
-    if (!runBeforeActions(project, task)) return false;
-    HaxeCompileCommands.@Nullable Resolved resolved = resolveCompile(project, task);
+    // test compiles derive their arguments at LAUNCH - the task's stored
+    // snapshot goes stale when the framework/reporter wiring evolves. An
+    // hxml single-run (gutter) compile arrives fully formed: its generated
+    // main replaces the build's own, so the action-plus-file resolution and
+    // the section scoping must not touch it.
+    boolean templateCompile = configuration instanceof HaxeTestRunConfiguration testConfiguration
+                              && testConfiguration.compilesThroughTemplate();
+    if (!templateCompile && !runBeforeActions(project, task)) return false;
+    HaxeCompileCommands.@Nullable Resolved resolved = resolveCompile(project, configuration, task, templateCompile);
     if (resolved == null) return false;
     // a chain-only action did its work in the actions it runs first
     if (resolved.chainOnly()) return true;
 
-    List<String> command = compileCommand(project, configuration, environment.getExecutor(), task, resolved);
+    List<String> command = compileCommand(project, configuration, environment.getExecutor(), task, templateCompile, resolved);
     if (command == null) return false;
     if (configuration instanceof UserDataHolder holder) {
       holder.putUserData(LAST_COMPILE, command);
@@ -267,12 +277,27 @@ public final class HaxeActionBeforeRunTaskProvider implements BeforeRunFragment<
   }
 
   /** The compile to run, or null when it does not resolve (the user was notified). */
-  private static HaxeCompileCommands.@Nullable Resolved resolveCompile(Project project, Task task) {
-    String extraArguments = task.getExtraArguments();
-    String buildFilePath = task.getBuildFilePath();
-    String actionName = task.getActionName();
-    HaxeCompileCommands.@Nullable Resolved resolved =
-      HaxeReadActions.compute(() -> HaxeCompileCommands.resolveAction(project, buildFilePath, actionName, extraArguments));
+  private static HaxeCompileCommands.@Nullable Resolved resolveCompile(Project project,
+                                                                     RunConfiguration configuration,
+                                                                     Task task,
+                                                                     boolean templateCompile) {
+    HaxeCompileCommands.@Nullable Resolved resolved;
+    if (templateCompile) {
+      resolved = ((HaxeTestRunConfiguration)configuration).resolveSingleRunCompile();
+    }
+    else {
+      String extraArguments = configuration instanceof HaxeTestRunConfiguration testConfiguration
+                              ? testConfiguration.currentCompileArguments()
+                              : task.getExtraArguments();
+      if (extraArguments == null) {
+        String buildFileName = PathUtil.getFileName(task.getBuildFilePath());
+        notifyFailure(project, HaxeBundle.message("haxe.test.single.unresolvable", buildFileName));
+        return null;
+      }
+      String buildFilePath = task.getBuildFilePath();
+      String actionName = task.getActionName();
+      resolved = HaxeReadActions.compute(() -> HaxeCompileCommands.resolveAction(project, buildFilePath, actionName, extraArguments));
+    }
     if (resolved == null) {
       notifyFailure(project, HaxeDebuggerBundle.message("haxe.before.run.unresolvable", task.getBuildFilePath()));
     }
@@ -289,22 +314,44 @@ public final class HaxeActionBeforeRunTaskProvider implements BeforeRunFragment<
                                              RunConfiguration configuration,
                                              Executor executor,
                                              Task task,
+                                             boolean templateCompile,
                                              HaxeCompileCommands.Resolved resolved) {
-    List<String> command = new ArrayList<>(baseCommand(project, task, resolved));
+    List<String> command = new ArrayList<>(baseCommand(project, task, templateCompile, resolved));
     boolean debug = DefaultDebugExecutor.EXECUTOR_ID.equals(executor.getId());
     if (debug && task.isInjectDebugArguments()) {
       Debugger debugger = debuggerOf(configuration);
-      // Consulo: TODO a single-run (template) compile takes the plain haxe spelling
-      // of the additions - test run configurations are not ported yet
-      List<String> additions = debugAdditions(project, task.getBuildFilePath(), debugger);
+      // a single-run compile is a DIRECT haxe compile whatever the build
+      // system, so its additions use the haxe spelling - the tool spellings
+      // (lime's --haxelib=) are unknown options to haxe itself
+      List<String> additions = templateCompile
+                               ? singleRunDebugAdditions(project, task.getBuildFilePath(), debugger)
+                               : debugAdditions(project, task.getBuildFilePath(), debugger);
       if (additions != null) {
         if (!ensureHxcppDebugServerInstalled(project, additions, debugger)) return null;
         command.addAll(additions);
       }
     }
-    // Consulo: TODO profiling launches add the profiler's compile additions
-    // (hxcpp telemetry/tracy, hl, flash, js) - the profiler is not ported yet
+    List<String> moduleDefines = moduleDefineArguments(project, configuration, task);
+    if (!moduleDefines.isEmpty()) {
+      command.addAll(moduleDefines);
+    }
+    List<String> profilingAdditions = profilingAdditions(project, configuration, executor, task);
+    if (profilingAdditions != null) {
+      command.addAll(profilingAdditions);
+    }
     return HaxeCompileCommands.connectIfEnabled(project, resolved.containerId(), resolved.connectEligible(), command);
+  }
+
+  /**
+   * Consulo: the defines of the configuration's module (its Haxe module extension),
+   * in the build system's spelling - the editor's #if evaluation uses them too.
+   */
+  private static List<String> moduleDefineArguments(Project project, RunConfiguration configuration, Task task) {
+    Module module = configuration instanceof ModuleBasedConfiguration<?> moduleBased ? moduleBased.getConfigurationModule().getModule() : null;
+    List<String> plain = HaxeModuleExtension.defineArgumentsOf(module);
+    if (plain.isEmpty()) return plain;
+    HaxeBuildFile buildFile = HaxeReadActions.compute(() -> HaxeBuildFileScanner.findBuildFile(project, task.getBuildFilePath()));
+    return buildFile == null ? plain : HaxeBuildSystem.of(buildFile.type()).forwardedArguments(plain);
   }
 
   /**
@@ -417,8 +464,9 @@ public final class HaxeActionBeforeRunTaskProvider implements BeforeRunFragment<
   /** The compile command; a section-scoped suite run narrows it to the selected section. */
   private static List<String> baseCommand(Project project,
                                           Task task,
+                                          boolean templateCompile,
                                           HaxeCompileCommands.Resolved resolved) {
-    if (!task.isSectionScoped()) return resolved.command();
+    if (templateCompile || !task.isSectionScoped()) return resolved.command();
     return HaxeReadActions.compute(() -> sectionScopedCommand(project, task.getBuildFilePath(), resolved.command()));
   }
 
@@ -473,14 +521,48 @@ public final class HaxeActionBeforeRunTaskProvider implements BeforeRunFragment<
   }
 
   /**
+   * The compile additions a PROFILING launch injects — the hxcpp telemetry
+   * entry's defines plus its start/stop bootstrap, the tracy entry's plain
+   * defines, the flash entry's telemetry opt-in, or the browser entry's
+   * source-map emission — in the build system's tool spelling; null on every
+   * non-profiling launch.
+   */
+  @Nullable
+  private static List<String> profilingAdditions(Project project,
+                                                 RunConfiguration configuration,
+                                                 Executor executor,
+                                                 Task task) {
+    HaxeBuildFile buildFile = HaxeReadActions.compute(() -> HaxeBuildFileScanner.findBuildFile(project, task.getBuildFilePath()));
+    if (buildFile == null) return null;
+    List<String> plain = plainProfilingAdditions(configuration, executor);
+    return plain == null ? null : HaxeBuildSystem.of(buildFile.type()).forwardedArguments(plain);
+  }
+
+  /** The profiler's additions in plain haxe spelling; null when the executor is no profiler of the configuration's lane. */
+  @Nullable
+  private static List<String> plainProfilingAdditions(RunConfiguration configuration, Executor executor) {
+    if (configuration instanceof com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij.HxcppIntellijRunConfiguration hxcpp) {
+      Path dumpPath = hxcpp.expectedDumpPath();
+      if (dumpPath == null) return null;
+      List<String> telemetry = com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport.hxcppProfilingAdditions(executor, dumpPath);
+      return telemetry != null ? telemetry : com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport.hxcppTracyAdditions(executor);
+    }
+    if (configuration instanceof com.intellij.plugins.haxe.runner.debugger.hashlink.HashLinkRunConfiguration) {
+      return com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport.hlProfilingAdditions(executor);
+    }
+    // Consulo: TODO the browser configuration's js additions - BrowserRunConfiguration is not ported yet
+    return null;
+  }
+
+  /**
    * The debugger the configuration attaches on Debug - it picks the hxcpp
    * server lib and the Flash debugger tag of the debug build. Everything
    * without a dedicated debugger (HashLink, browser, AIR, HXCPP (IntelliJ),
    * tests) takes the default additions.
    */
   static Debugger debuggerOf(RunConfiguration configuration) {
-    // Consulo: TODO HXCPP (vshaxe) -> HXCPP_VSHAXE, legacy HXCPP -> HXCPP_LEGACY and
-    // Flash Player -> FLASH_PLAYER - those configurations are not ported yet
+    if (configuration instanceof HxcppVshaxeRunConfiguration) return Debugger.HXCPP_VSHAXE;
+    // Consulo: TODO legacy HXCPP -> HXCPP_LEGACY and Flash Player -> FLASH_PLAYER - those configurations are not ported yet
     return Debugger.DEFAULT;
   }
 
@@ -491,6 +573,19 @@ public final class HaxeActionBeforeRunTaskProvider implements BeforeRunFragment<
     if (buildFile == null) return null;
     return HaxeReadActions.compute(
       () -> HaxeBuildSystem.of(buildFile.type()).debugCompileAdditions(project, buildFile, debugger));
+  }
+
+  /** Debug additions for a single-run compile: always the plain haxe spelling for the selected target (see the call site). */
+  @Nullable
+  private static List<String> singleRunDebugAdditions(Project project,
+                                                      String buildFilePath,
+                                                      Debugger debugger) {
+    HaxeBuildFile buildFile = HaxeReadActions.compute(() -> HaxeBuildFileScanner.findBuildFile(project, buildFilePath));
+    if (buildFile == null) return null;
+    return HaxeReadActions.compute(() -> {
+      HaxeTarget target = HaxeBuildSystem.of(buildFile.type()).launchTarget(project, buildFile);
+      return target != null ? HaxeDebugAdditions.forTarget(target, debugger) : null;
+    });
   }
 
   /**

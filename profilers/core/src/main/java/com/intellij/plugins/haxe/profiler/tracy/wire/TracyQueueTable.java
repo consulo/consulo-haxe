@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.profiler.tracy.wire;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -34,8 +34,7 @@ public final class TracyQueueTable {
     }
   }
 
-  @NotNull
-  static TracyQueueTable load(@NotNull TracyProtocolVersion version) {
+  static TracyQueueTable load(TracyProtocolVersion version) {
     String resource = "/tracy/queue-v" + version.wire() + ".txt";
     try (InputStream in = TracyQueueTable.class.getResourceAsStream(resource)) {
       if (in == null) throw new IllegalStateException("missing tracy queue table " + resource);
@@ -46,8 +45,7 @@ public final class TracyQueueTable {
     }
   }
 
-  @NotNull
-  static TracyQueueTable parse(@NotNull String text) {
+  static TracyQueueTable parse(String text) {
     // one item per line; the resource is written with LF endings
     String[] lines = text.strip().split("\n");
     TracyQueueType[] types = new TracyQueueType[lines.length];
@@ -68,17 +66,17 @@ public final class TracyQueueTable {
   }
 
   /** The type's wire ordinal in this version, or -1 when the version does not define it. */
-  public int ordinalOf(@NotNull TracyQueueType type) {
+  public int ordinalOf(TracyQueueType type) {
     return ordinalByType.getOrDefault(type, -1);
   }
 
   /** Whether this version has the item at all (older versions lack the ones added later). */
-  public boolean defines(@NotNull TracyQueueType type) {
+  public boolean defines(TracyQueueType type) {
     return ordinalByType.containsKey(type);
   }
 
   /** The item's fixed size on the wire, including the ordinal byte; payload data (see {@link TracyQueueType#payload()}) follows it. */
-  public int wireSize(@NotNull TracyQueueType type) {
+  public int wireSize(TracyQueueType type) {
     Integer ordinal = ordinalByType.get(type);
     if (ordinal == null) throw new IllegalArgumentException(type + " is not part of this protocol version");
     return sizeByOrdinal[ordinal];

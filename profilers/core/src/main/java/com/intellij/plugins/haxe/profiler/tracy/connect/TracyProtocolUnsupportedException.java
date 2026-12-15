@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.profiler.tracy.connect;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -11,12 +10,11 @@ public final class TracyProtocolUnsupportedException extends ProfilerFormatExcep
 
   private final List<TracyProtocolVersion> refused;
 
-  public TracyProtocolUnsupportedException(@NotNull List<TracyProtocolVersion> refused) {
+  public TracyProtocolUnsupportedException(List<TracyProtocolVersion> refused) {
     super("tracy client refused every offered protocol version: " + refused);
     this.refused = List.copyOf(refused);
   }
 
-  @NotNull
   public List<TracyProtocolVersion> refused() {
     return refused;
   }

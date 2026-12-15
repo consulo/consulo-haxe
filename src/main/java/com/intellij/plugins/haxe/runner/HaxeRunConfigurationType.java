@@ -18,9 +18,12 @@
 package com.intellij.plugins.haxe.runner;
 
 import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.runner.debugger.browser.BrowserConfigurationFactory;
 import com.intellij.plugins.haxe.runner.debugger.hashlink.HashLinkConfigurationFactory;
 import com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij.HxcppIntellijConfigurationFactory;
+import com.intellij.plugins.haxe.runner.debugger.hxcpp.vshaxe.HxcppVshaxeConfigurationFactory;
 import com.intellij.plugins.haxe.runner.debugger.interp.InterpConfigurationFactory;
+import com.intellij.plugins.haxe.runner.neko.NekoConfigurationFactory;
 import com.intellij.plugins.haxe.runner.nodejs.NodeConfigurationFactory;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.application.Application;
@@ -31,7 +34,7 @@ import consulo.execution.configuration.ConfigurationTypeBase;
 /**
  * The Haxe run configurations, one factory per target.
  * <p>
- * Consulo: only the ported targets are registered - see legacy/ for the rest.
+ * Consulo: only the ported targets are registered - see legacy/ for the rest (Flash and AIR included).
  */
 @ExtensionImpl
 public class HaxeRunConfigurationType extends ConfigurationTypeBase {
@@ -42,8 +45,12 @@ public class HaxeRunConfigurationType extends ConfigurationTypeBase {
           icons.HaxeIcons.HAXE_LOGO);
     addFactory(new HashLinkConfigurationFactory(this));
     addFactory(new HxcppIntellijConfigurationFactory(this));
+    addFactory(new HxcppVshaxeConfigurationFactory(this));
     addFactory(new InterpConfigurationFactory(this));
     addFactory(new NodeConfigurationFactory(this));
+    addFactory(new com.intellij.plugins.haxe.v2.runconfig.HaxeActionConfigurationFactory(this));
+    addFactory(new NekoConfigurationFactory(this));
+    addFactory(new BrowserConfigurationFactory(this));
   }
 
   public static HaxeRunConfigurationType getInstance() {

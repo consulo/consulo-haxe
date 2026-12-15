@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.profiler.hxt;
 
 import com.intellij.plugins.haxe.profiler.io.LittleEndianPayload;
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -33,7 +32,7 @@ public final class HxtZoneRecompressor {
   private HxtZoneRecompressor() {
   }
 
-  public static void recompress(@NotNull Path file, int level) throws IOException {
+  public static void recompress(Path file, int level) throws IOException {
     Path temp = file.resolveSibling(file.getFileName() + ".recompress");
     try (DataInputStream in = new DataInputStream(new BufferedInputStream(Files.newInputStream(file)));
          OutputStream out = new BufferedOutputStream(Files.newOutputStream(temp))) {

@@ -32,6 +32,7 @@ import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.type.*;
 import consulo.execution.debug.XDebugSession;
 import consulo.execution.debug.XDebuggerManager;
+import consulo.javascript.debugger.cdt.CDTProcessBase;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
@@ -100,9 +101,12 @@ public class HaxeUnresolvedSymbolInspection extends LocalInspectionTool {
     // completion, so the red markers would only cry wolf.
     if (file instanceof HaxeExpressionCodeFragment) {
       XDebugSession session = XDebuggerManager.getInstance(file.getProject()).getCurrentSession();
+      // Consulo: upstream asks DapDebugProcess#evaluatesAgainstForeignRuntime (true for the node and browser
+      // backends); here the JavaScript runtimes are debugged over consulo-javascript's Chrome DevTools processes
+      // (HaxeNodeDebugProcess, the browser's BrowserCDTDebugProcess), while the DAP sessions (hashlink, hxcpp,
+      // interp) run haxe native runtimes that match the PSI and keep the strict checks
       if (session != null
-          // TODO Consulo: debuggers are not ported yet (runner/debugger, DapDebugProcess#evaluatesAgainstForeignRuntime)
-          && false) {
+          && session.getDebugProcess() instanceof CDTProcessBase) {
         return null;
       }
     }

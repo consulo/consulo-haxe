@@ -2222,7 +2222,8 @@ public final class HaxeResolveChecks {
 
   static List<? extends PsiElement> checkIsFullyQualifiedStatement(HaxeReference reference) {
     if (reference instanceof HaxeReferenceExpression) {
-      HaxeStatementPsiMixin parent = (HaxeStatementPsiMixin)PsiTreeUtil.getParentOfType(reference,
+      // Consulo: no cast - the package statement is not a HaxeStatementPsiMixin (own mixin in haxe.bnf)
+      PsiElement parent = PsiTreeUtil.getParentOfType(reference,
                                                                HaxePackageStatement.class,
                                                                HaxeImportStatement.class,
                                                                HaxeUsingStatement.class);

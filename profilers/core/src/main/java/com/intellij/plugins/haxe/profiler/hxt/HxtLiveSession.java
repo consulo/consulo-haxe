@@ -2,7 +2,6 @@ package com.intellij.plugins.haxe.profiler.hxt;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
 import com.intellij.plugins.haxe.profiler.model.ProfilerSnapshot;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
@@ -40,8 +39,7 @@ public final class HxtLiveSession {
   }
 
   /** Opens a file whose v1 header is already on disk; records start streaming in via {@link #poll}. */
-  @NotNull
-  public static HxtLiveSession open(@NotNull Path file) throws IOException {
+  public static HxtLiveSession open(Path file) throws IOException {
     try (InputStream in = new BufferedInputStream(Files.newInputStream(file))) {
       HxtFormat.Header header = HxtFormat.readHeader(new DataInputStream(in));
       if (header.version() != HxtSessionTranslator.SAMPLES_VERSION) {
@@ -80,7 +78,6 @@ public final class HxtLiveSession {
   }
 
   /** The capture accumulated so far; list copies, safe to hand to another thread. */
-  @NotNull
   public ProfilerSnapshot snapshot() {
     return capture.snapshot(header.target(), header.version());
   }

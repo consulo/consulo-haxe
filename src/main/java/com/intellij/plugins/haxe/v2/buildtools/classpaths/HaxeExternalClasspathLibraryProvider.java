@@ -15,21 +15,26 @@ import consulo.annotation.component.ExtensionImpl;
  * ({@link HaxeExternalClasspathStore}): one synthetic library per folder,
  * with nothing written to the module setup.
  * <p>
- * TODO Consulo: upstream is an IntelliJ {@code AdditionalLibraryRootsProvider} (missing in Consulo). The closest
- *  API is {@link IndexableSetContributor}: the folders are indexed, but not listed under External Libraries and
- *  not part of the libraries scope; {@link #getRootsToWatch(Project)} is not used by the platform.
+ * Consulo: upstream is an IntelliJ {@code AdditionalLibraryRootsProvider}. Consulo indexes extra roots through
+ * {@link IndexableSetContributor} (as consulo-perl5's PerlLibraryProvider does), the folders are listed under
+ * External Libraries by {@link HaxeExternalClasspathTreeStructureProvider}, and resolution reaches them through
+ * the resolve/use scope enlargers. The roots change the store fires re-reads them, so upstream's
+ * getRootsToWatch has no counterpart.
+ * TODO Consulo platform: no project-level additional library roots in the root index (IntelliJ's
+ *  AdditionalLibraryRootsProvider / SyntheticLibrary), so ProjectFileIndex#isInLibrary and the libraries scope
+ *  do not cover these folders.
  */
 @ExtensionImpl
 public final class HaxeExternalClasspathLibraryProvider extends IndexableSetContributor {
 
   public Collection<HaxeExternalClasspathLibrary> getAdditionalProjectLibraries(Project project) {
+    return librariesOf(project);
+  }
+
+  static List<HaxeExternalClasspathLibrary> librariesOf(Project project) {
     return outsideModuleDirectories(project).stream()
       .map(HaxeExternalClasspathLibrary::new)
       .toList();
-  }
-
-  public Collection<VirtualFile> getRootsToWatch(Project project) {
-    return outsideModuleDirectories(project);
   }
 
   @Override

@@ -148,8 +148,13 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
 
     //Specifies the path to `std` directory in SDK. Used by Haxe compiler.
     List<String> stdPaths = HaxeEnvironmentVariables.pathList(HAXE_STD_PATH);
+    // Distribution packages split the std library from the binary (/usr/share/haxe/std, /usr/bin/haxe):
+    // the SDK home is the compiler's folder, so the std parent counts only when the compiler is there.
     if(!stdPaths.isEmpty()) {
-      return new File(stdPaths.getFirst()).getParent();
+      String stdParent = new File(stdPaths.getFirst()).getParent();
+      if (stdParent != null && getCompilerPathByFolderPath(stdParent) != null) {
+        return stdParent;
+      }
     }
 
     //Try to locate SDK path relative to the compiler executable.

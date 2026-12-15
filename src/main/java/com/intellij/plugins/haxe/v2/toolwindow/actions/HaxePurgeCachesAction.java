@@ -1,0 +1,32 @@
+package com.intellij.plugins.haxe.v2.toolwindow.actions;
+
+import consulo.ui.ex.action.AnActionWithSyncUpdate;
+import consulo.application.AllIcons;
+import consulo.ui.ex.action.AnActionEvent;
+import consulo.ui.ex.action.DumbAwareAction;
+import consulo.project.Project;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.v2.buildtools.HaxeBuildCaches;
+
+/** Tool window button that drops every cached value ({@link HaxeBuildCaches#purge}); the tree follows the clear. */
+public final class HaxePurgeCachesAction extends DumbAwareAction implements AnActionWithSyncUpdate {
+
+  public HaxePurgeCachesAction() {
+    super(HaxeBundle.message("haxe.toolwindow.purge.caches.text"),
+          HaxeBundle.message("haxe.toolwindow.purge.caches.description"),
+          AllIcons.Actions.GC);
+  }
+
+  @Override
+  public void actionPerformed(AnActionEvent e) {
+    Project project = e.getData(Project.KEY);
+    if (project == null) return;
+    HaxeBuildCaches.purge(project);
+  }
+
+  @Override
+  public void update(AnActionEvent e) {
+    e.getPresentation().setEnabled(e.getData(Project.KEY) != null);
+  }
+
+}

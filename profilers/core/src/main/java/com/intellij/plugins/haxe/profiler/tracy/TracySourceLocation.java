@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.tracy;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -13,14 +12,13 @@ import java.nio.charset.StandardCharsets;
  * name ({@code ProfPump.burn}) and {@code file} with the .hx path, so it
  * maps directly onto the resolver's symbol conventions.
  */
-public record TracySourceLocation(@NotNull String function, @NotNull String file, int line, int color) {
+public record TracySourceLocation(String function, String file, int line, int color) {
 
   /**
    * Parses the SourceLocationPayload blob (its 2-byte length prefix already
    * stripped by the client): u32 color, u32 line, function\0, file[\0 name].
    */
-  @NotNull
-  static TracySourceLocation parse(byte @NotNull [] blob) throws IOException {
+  static TracySourceLocation parse(byte [] blob) throws IOException {
     if (blob.length < 8) throw new ProfilerFormatException("source location payload too short: " + blob.length);
     ByteBuffer header = ByteBuffer.wrap(blob).order(ByteOrder.LITTLE_ENDIAN);
     int color = header.getInt(0);

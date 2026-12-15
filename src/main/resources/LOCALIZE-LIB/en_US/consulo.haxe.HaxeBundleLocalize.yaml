@@ -2038,3 +2038,37 @@ haxe.roots.offer.message:
     text: "Mark folders based on {0}? Its classpath directories become source roots and its output locations are excluded."
 haxe.haxelib.sync.notification.group:
     text: "Haxelib Synchronization"
+haxe.module.defines.label:
+    text: "Conditional compilation defines:"
+haxe.module.defines.hint:
+    text: "Separated by spaces, e.g. js debug foo=2 - added to the defines of the build file when evaluating #if"
+haxe.tools.group.text:
+    text: "Haxe Tools"
+haxe.tools.format.file.text:
+    text: "Format File"
+haxe.tools.format.file.description:
+    text: "Format this file with the formatter haxelib"
+haxe.tools.check.formatting.text:
+    text: "Check Formatting"
+haxe.tools.check.formatting.description:
+    text: "Check this file's formatting without changing it"
+haxe.tools.show.formatting.diff.text:
+    text: "Show Formatting Diff"
+haxe.tools.show.formatting.diff.description:
+    text: "Diff this file against the formatter's output without changing it"
+haxe.tools.run.checkstyle.text:
+    text: "Run Checkstyle"
+haxe.tools.run.checkstyle.description:
+    text: "Lint this file with the checkstyle haxelib"
+haxe.register.build.file.action.text:
+    text: "Add as Haxe Build File"
+haxe.register.build.file.action.description:
+    text: "Register this file as a Haxe build file of a module"
+haxe.build.make.failed:
+    text: "The Haxe build did not succeed ({0})"
+haxe.test.browser.unsupported:
+    text: "Browser-hosted test runs (lime/openfl html5) are not supported yet - choose a non-browser target for the tests build"
+copy.paste.reference.notification:
+    text: "{0} {0, choice, 1#import was|2#imports were} added<p><a href=\"show\">Review Added Imports...</a>"
+dialog.import.on.paste.title3:
+    text: "Select Imports to Remove"

@@ -31,6 +31,7 @@ import com.intellij.plugins.haxe.config.sdk.HaxeSdkType;
 import lombok.CustomLog;
 
 import java.nio.file.Files;
+import consulo.platform.Platform;
 import java.nio.file.Path;
 import consulo.language.util.ModuleUtilCore;
 import consulo.haxe.module.extension.HaxeModuleExtension;
@@ -55,7 +56,7 @@ public class HaxelibSdkUtils {
       HaxeSdkType sdkType = HaxeSdkType.getInstance();
       String path = HaxeSdkUtil.suggestHomePath();
       if (path != null) {
-        defaultSDK = SdkTable.getInstance().createSdk(Path.of(path), sdkType.suggestSdkName(null, path), sdkType);
+        defaultSDK = SdkTable.getInstance().createSdk(Path.of(path), sdkType.suggestSdkName(Platform.current(), null, Path.of(path)), sdkType);
       } else {
         defaultSDK = SdkTable.getInstance().createSdk("Haxe SDK not found", sdkType);
       }

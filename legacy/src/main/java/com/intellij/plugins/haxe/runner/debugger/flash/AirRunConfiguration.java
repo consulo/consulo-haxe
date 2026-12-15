@@ -13,10 +13,14 @@ import consulo.process.event.ProcessEvent;
 import consulo.process.ProcessHandler;
 import consulo.process.event.ProcessListener;
 import consulo.execution.runner.ExecutionEnvironment;
-import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.execution.configuration.CommandLineState;
+import consulo.execution.configuration.fragment.RunConfigurationFragment;
+import consulo.execution.process.ProcessTerminatedListener;
 import consulo.project.DumbService;
 import consulo.project.Project;
-import com.intellij.openapi.projectRoots.ProjectJdkTable;
+import consulo.content.bundle.SdkTable;
+import consulo.execution.RunManager;
+import consulo.execution.RunnerAndConfigurationSettings;
 import consulo.content.bundle.Sdk;
 import consulo.util.xml.serializer.InvalidDataException;
 import consulo.util.xml.serializer.JDOMExternalizerUtil;
@@ -25,7 +29,7 @@ import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.profiler.HaxeProfilableRunConfiguration;
 import com.intellij.plugins.haxe.profiler.HaxeProfilerExecutorSupport;
 import com.intellij.plugins.haxe.profiler.HaxeTelemetryCapture;
-import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import consulo.process.cmd.ParametersListUtil;
@@ -44,6 +48,9 @@ import org.jspecify.annotations.Nullable;
  * plugin must be installed, the SDK registered) while adl launches the app.
  * A lime/openfl {@code air} build exports the descriptor at the export root
  * with the content (swf) in {@code bin/} beside it.
+ * <p>
+ * Consulo: Run and profiling are ported; debugging needs the IntelliJ Flash/Flex
+ * plugin's fdb debugger (upstream's AirDebugRunner, still in legacy/), which Consulo has no equivalent of.
  */
 public class AirRunConfiguration extends DapRunConfigurationBase implements HaxeProfilableRunConfiguration {
   /** The telemetry session the IDE receiver persists beside the descriptor. */
@@ -107,8 +114,8 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
   }
 
   @Override
-  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
-    return new AirRunConfigurationEditor(getProject());
+  public List<RunConfigurationFragment<?>> createFragments() {
+    return List.of(new AirRunConfigurationEditor());
   }
 
   @Override
@@ -152,10 +159,11 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
     HaxeTelemetryCapture.Handle capture = profiling
                                           ? HaxeTelemetryCapture.startCapture(getProject(), getName(), profilerSessionPath(), Lane.FLASH)
                                           : null;
-    return new DapCommandLineRunningState(env, () -> profiledAdlCommandLine(capture)) {
+    return new CommandLineState(env) {
       @Override
       protected ProcessHandler startProcess() throws ExecutionException {
-        ProcessHandler handler = super.startProcess();
+        ProcessHandler handler = DapExecutableRunConfigurationBase.startProcessHandler(profiledAdlCommandLine(capture));
+        ProcessTerminatedListener.attach(handler, getProject());
         if (capture != null) {
           handler.addProcessListener(new ProcessListener() {
             @Override
@@ -180,7 +188,7 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
    * instead). The runtime finds the receiver through {@code ~/.telemetry.cfg},
    * installed by the capture, so the command line carries nothing extra.
    */
-  private GeneralCommandLine profiledAdlCommandLine(@Nullable HaxeTelemetryCapture.Handle capture) throws ExecutionException {
+  private GeneralCommandLine profiledAdlCommandLine(HaxeTelemetryCapture.@Nullable Handle capture) throws ExecutionException {
     return createAdlCommandLine(capture != null);
   }
 
@@ -201,6 +209,12 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
     List<String> options = ParametersListUtil.parse(adlOptions);
     List<String> programArguments = ParametersListUtil.parse(programParameters);
     return AdlLaunches.command(resolveAdl(), options, descriptor, contentRoot, debugLaunch, programArguments);
+  }
+
+  /** Consulo: "allow parallel run" lives on the run settings (not singleton), not on the configuration. */
+  private boolean isAllowRunningInParallel() {
+    RunnerAndConfigurationSettings settings = RunManager.getInstance(getProject()).findSettings(this);
+    return settings != null && !settings.isSingleton();
   }
 
   // --- resolution ---
@@ -239,11 +253,11 @@ public class AirRunConfiguration extends DapRunConfigurationBase implements Haxe
    * {@link HaxeToolPathResolver#resolveAdlExecutable} (the Build Tools / Haxe
    * SDK entry, then the AIR_SDK environment variable). Null when none yields an
    * existing executable. Debug needs a registered SDK regardless - the debugger
-   * comes from it ({@link AirDebugRunner}).
+   * comes from it (upstream's AirDebugRunner).
    */
   @Nullable
   private Path findAdl() {
-    Sdk ownSdk = flexSdkName.isBlank() ? null : ProjectJdkTable.getInstance().findJdk(flexSdkName);
+    Sdk ownSdk = flexSdkName.isBlank() ? null : SdkTable.getInstance().findSdk(flexSdkName);
     if (ownSdk != null && ownSdk.getHomePath() != null) {
       Path adl = HaxeToolPathResolver.adlInSdk(ownSdk.getHomePath());
       if (Files.isRegularFile(adl)) return adl;

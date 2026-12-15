@@ -7,7 +7,6 @@ import com.intellij.plugins.haxe.profiler.tracy.TracySession;
 import com.intellij.plugins.haxe.profiler.tracy.TracySourceLocation;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyProtocolVersion;
 import com.intellij.plugins.haxe.profiler.tracy.wire.TracyWelcome;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
@@ -57,12 +56,12 @@ public final class HxtZoneStore {
   }
 
   /** One captured thread, its resolved name and how many zones it closed. */
-  public record ThreadEntry(int id, @NotNull String name, long zoneCount) {
+  public record ThreadEntry(int id, String name, long zoneCount) {
   }
 
   /** Receives zones from a scan; times are session-relative nanoseconds. */
   public interface ZoneConsumer {
-    void zone(int threadId, int depth, long startNs, long endNs, @NotNull TracySourceLocation location);
+    void zone(int threadId, int depth, long startNs, long endNs, TracySourceLocation location);
   }
 
   private HxtZoneStore(Path file, TracySession session, List<TracySourceLocation> locations,
@@ -79,8 +78,7 @@ public final class HxtZoneStore {
   }
 
   /** Indexes the file: chunk offsets and bounds, the source-location table and every small record. */
-  @NotNull
-  public static HxtZoneStore open(@NotNull Path file) throws IOException {
+  public static HxtZoneStore open(Path file) throws IOException {
     String programName = "";
     long pid = 0;
     long epoch = 0;
@@ -301,13 +299,11 @@ public final class HxtZoneStore {
   }
 
   /** The capture minus its zones (the zone list is always empty — zones come from {@link #scanZones}). */
-  @NotNull
   public TracySession session() {
     return session;
   }
 
   /** The capture file this store serves from — a live view reopens it as it grows. */
-  @NotNull
   public Path file() {
     return file;
   }
@@ -322,7 +318,6 @@ public final class HxtZoneStore {
   }
 
   /** The captured threads, busiest first. */
-  @NotNull
   public List<ThreadEntry> threads() {
     return threads;
   }
@@ -335,7 +330,7 @@ public final class HxtZoneStore {
    * match are never read. {@code threadId} of -1 accepts every thread.
    */
   public void scanZones(int threadId, long fromNs, long toNs, long minDurationNs,
-                        @NotNull ZoneConsumer consumer) throws IOException {
+                        ZoneConsumer consumer) throws IOException {
     long rawFrom = fromNs == 0 ? Long.MIN_VALUE : baseNs + fromNs;
     long rawTo = toNs == Long.MAX_VALUE ? Long.MAX_VALUE : baseNs + toNs;
     try (RandomAccessFile access = new RandomAccessFile(file.toFile(), "r")) {
@@ -358,7 +353,7 @@ public final class HxtZoneStore {
    * unfiltered — the incremental feed a live view folds so a refresh only
    * ever inflates the NEWLY appended chunks, not the whole file.
    */
-  public void scanZonesFromChunk(int fromChunk, @NotNull ZoneConsumer consumer) throws IOException {
+  public void scanZonesFromChunk(int fromChunk, ZoneConsumer consumer) throws IOException {
     try (RandomAccessFile access = new RandomAccessFile(file.toFile(), "r")) {
       ChunkBuffers buffers = new ChunkBuffers();
       for (int i = Math.max(fromChunk, 0); i < chunks.size(); i++) {
@@ -433,7 +428,7 @@ public final class HxtZoneStore {
     }
 
     @Override
-    public int read(byte @NotNull [] buffer, int offset, int length) throws IOException {
+    public int read(byte [] buffer, int offset, int length) throws IOException {
       int read = in.read(buffer, offset, length);
       if (read > 0) position += read;
       return read;

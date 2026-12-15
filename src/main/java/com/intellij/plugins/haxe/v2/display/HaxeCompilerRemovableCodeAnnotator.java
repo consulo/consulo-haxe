@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.v2.display;
 
 import consulo.language.editor.inspection.ProblemHighlightType;
-import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.document.Document;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -13,6 +12,7 @@ import consulo.language.psi.PsiFile;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import consulo.language.Language;
 import consulo.annotation.component.ExtensionImpl;
+import java.util.List;
 
 /**
  * Unused code reported by the compiler's {@code display/diagnostics}: unused
@@ -37,7 +37,7 @@ public class HaxeCompilerRemovableCodeAnnotator extends HaxeCompilerDiagnosticsA
     return settings.isDiagnosticsRemovableCodeEnabled();
   }
 
-  // Consulo: ExternalAnnotator has no paired batch inspection; kept for the batch inspections' short names
+  // Consulo: ExternalAnnotator has no paired batch inspection; the paired inspection calls checkFileInBatch itself
   public String getPairedBatchInspectionShortName() {
     return HaxeCompilerDiagnosticsBatchInspections.REMOVABLE_CODE_SHORT_NAME;
   }
@@ -48,16 +48,12 @@ public class HaxeCompilerRemovableCodeAnnotator extends HaxeCompilerDiagnosticsA
   }
 
   @Override
-  protected void annotate(AnnotationHolder holder, PsiFile file, Document document,
-                          Diagnostic diagnostic, TextRange range) {
+  protected Finding describe(PsiFile file, Document document, Diagnostic diagnostic, TextRange range) {
     TextRange removal = removalRange(document, diagnostic, range);
     String message = messageOf(diagnostic);
-    holder.newAnnotation(HaxeDiagnosticsFetcher.severityOf(diagnostic), HaxeCompilerMessages.plainText(message))
-      .tooltip(HaxeCompilerMessages.html(message))
-      .range(range)
-      .highlightType(ProblemHighlightType.LIKE_UNUSED_SYMBOL)
-      .withFix(fixFor(diagnostic, document, removal))
-      .create();
+    return new Finding(HaxeDiagnosticsFetcher.severityOf(diagnostic), HaxeCompilerMessages.plainText(message),
+                       HaxeCompilerMessages.html(message), range, ProblemHighlightType.LIKE_UNUSED_SYMBOL,
+                       List.of(fixFor(diagnostic, document, removal)));
   }
 
   private static HaxeReplaceRangeQuickFix fixFor(Diagnostic diagnostic, Document document,

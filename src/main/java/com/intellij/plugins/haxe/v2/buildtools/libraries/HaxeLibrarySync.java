@@ -236,7 +236,7 @@ public final class HaxeLibrarySync {
    * the module gets the sync's libraries once it is converted.
    */
   private static boolean legacyEngineOwns(Project project, Module module) {
-    // Consulo: no V1/V2 module type split; upstream's HaxeV1Migrator.isLegacy is the Haxe module type check
+    // Consulo: no V1/V2 module type split and no V1 migration; upstream's V1 check (HaxeV1Migrator.isLegacy) is the Haxe module type check
     if (!HaxeModuleType.isHaxeModule(module)) return false;
     if (HaxelibProjectUpdater.tracksProject(project)) return true;
     for (OrderEntry entry : ModuleRootManager.getInstance(module).getOrderEntries()) {

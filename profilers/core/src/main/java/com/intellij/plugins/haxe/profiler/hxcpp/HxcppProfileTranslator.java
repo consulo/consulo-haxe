@@ -1,7 +1,6 @@
 package com.intellij.plugins.haxe.profiler.hxcpp;
 
 import com.intellij.plugins.haxe.profiler.model.ProfilerFormatException;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -30,8 +29,7 @@ public final class HxcppProfileTranslator {
   private HxcppProfileTranslator() {
   }
 
-  @NotNull
-  public static HxcppProfileReport translate(@NotNull InputStream in) throws IOException {
+  public static HxcppProfileReport translate(InputStream in) throws IOException {
     BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
     List<HxcppProfileReport.Entry> entries = new ArrayList<>();
 

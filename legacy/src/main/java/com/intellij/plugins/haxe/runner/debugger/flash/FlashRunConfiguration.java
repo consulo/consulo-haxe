@@ -10,18 +10,22 @@ import consulo.execution.configuration.RuntimeConfigurationError;
 import consulo.execution.RuntimeConfigurationException;
 import consulo.execution.RuntimeConfigurationWarning;
 import consulo.execution.runner.ExecutionEnvironment;
-import consulo.execution.configuration.ui.SettingsEditor;
+import consulo.execution.configuration.CommandLineState;
+import consulo.execution.configuration.fragment.RunConfigurationFragment;
+import consulo.execution.process.ProcessTerminatedListener;
+import consulo.process.ProcessHandler;
 import consulo.project.Project;
 import consulo.util.xml.serializer.InvalidDataException;
 import consulo.util.xml.serializer.JDOMExternalizerUtil;
 import consulo.util.xml.serializer.WriteExternalException;
 import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapCommandLineRunningState;
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapRunConfigurationBase;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import org.jdom.Element;
 import org.jspecify.annotations.Nullable;
 
@@ -30,6 +34,9 @@ import org.jspecify.annotations.Nullable;
  * whose debugger drives the session (the Flash/Flex plugin must be installed
  * for debugging). Plain Run launches the swf with the configured player
  * executable.
+ * <p>
+ * Consulo: only Run is ported; debugging needs the IntelliJ Flash/Flex plugin's
+ * fdb debugger ({@code FlashDebugRunner}, still in legacy/), which Consulo has no equivalent of.
  */
 public class FlashRunConfiguration extends DapRunConfigurationBase {
   private static final String SWF_FILE = "swfFile";
@@ -84,8 +91,8 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   }
 
   @Override
-  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
-    return new FlashRunConfigurationEditor(getProject());
+  public List<RunConfigurationFragment<?>> createFragments() {
+    return List.of(new FlashRunConfigurationEditor());
   }
 
   @Override
@@ -111,7 +118,14 @@ public class FlashRunConfiguration extends DapRunConfigurationBase {
   @Override
   public RunProfileState getState(Executor executor, ExecutionEnvironment env) throws ExecutionException {
     requireModule();
-    return new DapCommandLineRunningState(env, this::createRunCommandLine);
+    return new CommandLineState(env) {
+      @Override
+      protected ProcessHandler startProcess() throws ExecutionException {
+        ProcessHandler handler = DapExecutableRunConfigurationBase.startProcessHandler(createRunCommandLine());
+        ProcessTerminatedListener.attach(handler, getProject());
+        return handler;
+      }
+    };
   }
 
   private GeneralCommandLine createRunCommandLine() throws ExecutionException {
