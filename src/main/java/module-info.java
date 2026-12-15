@@ -20,6 +20,9 @@ open module com.intellij.plugins.haxe {
   requires consulo.execution.api;
   requires consulo.execution.debug.api;
   requires consulo.execution.debugger.dap;
+  requires consulo.javascript.cdt.debugger.impl;
+  requires cdt.java.client;
+  requires consulo.http.api;
   requires consulo.file.chooser.api;
   requires consulo.file.editor.api;
   requires consulo.file.template.api;
@@ -228,6 +231,7 @@ open module com.intellij.plugins.haxe {
   exports com.intellij.plugins.haxe.runner.debugger.hashlink;
   exports com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij;
   exports com.intellij.plugins.haxe.runner.debugger.interp;
+  exports com.intellij.plugins.haxe.runner.nodejs;
   exports com.intellij.plugins.haxe.spellchecker;
   exports com.intellij.plugins.haxe.util;
   exports com.intellij.plugins.haxe.util.ui;

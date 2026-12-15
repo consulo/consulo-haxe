@@ -21,6 +21,7 @@ import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.runner.debugger.hashlink.HashLinkConfigurationFactory;
 import com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij.HxcppIntellijConfigurationFactory;
 import com.intellij.plugins.haxe.runner.debugger.interp.InterpConfigurationFactory;
+import com.intellij.plugins.haxe.runner.nodejs.NodeConfigurationFactory;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.application.Application;
 import consulo.execution.configuration.ConfigurationFactory;
@@ -42,6 +43,7 @@ public class HaxeRunConfigurationType extends ConfigurationTypeBase {
     addFactory(new HashLinkConfigurationFactory(this));
     addFactory(new HxcppIntellijConfigurationFactory(this));
     addFactory(new InterpConfigurationFactory(this));
+    addFactory(new NodeConfigurationFactory(this));
   }
 
   public static HaxeRunConfigurationType getInstance() {

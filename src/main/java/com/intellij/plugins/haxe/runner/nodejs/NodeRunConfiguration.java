@@ -4,7 +4,6 @@ import consulo.execution.configuration.ConfigurationFactory;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.HaxeRuntimeRunConfiguration;
-import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
 import org.jspecify.annotations.Nullable;
 
@@ -38,10 +37,5 @@ public class NodeRunConfiguration extends HaxeRuntimeRunConfiguration {
   @Override
   protected String executableHint() {
     return HaxeDebuggerBundle.message("node.runner.editor.executable.hint");
-  }
-
-  @Override
-  protected AdapterPin debugAdapter() {
-    return AdapterPin.JS_DEBUG;
   }
 }

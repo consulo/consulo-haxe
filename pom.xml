@@ -44,7 +44,7 @@
         <!-- TODO remove Lombok (upstream intellij-haxe uses it); kept for now to minimize merge diff -->
         <lombok.version>1.18.48</lombok.version>
         <!-- third-party libraries used by upstream (gradle/libs.versions.toml) -->
-        <jackson.version>3.2.3</jackson.version>
+        <jackson3.version>3.2.3</jackson3.version>
         <commonmark.version>0.21.0</commonmark.version>
     </properties>
 
@@ -101,6 +101,7 @@
                         <dependency>consulo.json</dependency>
                         <dependency>com.intellij.spellchecker</dependency>
                         <dependency>consulo.dap</dependency>
+                        <dependency>consulo.javascript</dependency>
                     </dependencies>
                     <packaging>
                         <skip>${dev.mode}</skip>
@@ -161,12 +162,12 @@
         <dependency>
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>${jackson.version}</version>
+            <version>${jackson3.version}</version>
         </dependency>
         <dependency>
             <groupId>tools.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-xml</artifactId>
-            <version>${jackson.version}</version>
+            <version>${jackson3.version}</version>
         </dependency>
         <dependency>
             <groupId>org.commonmark</groupId>
@@ -347,6 +348,24 @@
         <dependency>
             <groupId>consulo.plugin</groupId>
             <artifactId>consulo.dap.api</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>consulo.plugin</groupId>
+            <artifactId>consulo.javascript-cdt.debugger.impl</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>consulo.internal.com.github.kklisura.cdt</groupId>
+            <artifactId>cdt-java-client</artifactId>
+            <version>4.0.2</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>consulo</groupId>
+            <artifactId>consulo-http-api</artifactId>
             <version>${project.version}</version>
             <scope>provided</scope>
         </dependency>

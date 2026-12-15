@@ -1,15 +1,15 @@
 package com.intellij.plugins.haxe.runner;
 
+import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableFragment;
+import consulo.execution.configuration.fragment.RunConfigurationFragment;
 import consulo.process.ExecutionException;
 import consulo.execution.configuration.ConfigurationFactory;
 import consulo.execution.configuration.RunConfiguration;
 import consulo.execution.configuration.RuntimeConfigurationError;
 import consulo.execution.RuntimeConfigurationException;
-import consulo.execution.configuration.ui.SettingsEditor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
 import com.intellij.plugins.haxe.runner.debugger.dap.ide.DapExecutableRunConfigurationBase;
-import com.intellij.plugins.haxe.runner.debugger.javascript.AdapterPin;
 import consulo.process.cmd.ParametersListUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -44,15 +44,10 @@ public abstract class HaxeRuntimeRunConfiguration extends DapExecutableRunConfig
   /** The editor's hint under the executable field. */
   protected abstract String executableHint();
 
-  /** The DAP adapter the Debug executor needs, offered for download in the editor; null for a runtime debugged without one. */
-  @Nullable
-  protected AdapterPin debugAdapter() {
-    return null;
-  }
-
+  // Consulo: TODO the editor's executable hint (executableHint) - the shared executable fragment shows none
   @Override
-  public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
-    return new HaxeRuntimeRunConfigurationEditor(getProject(), executableHint(), debugAdapter());
+  public List<RunConfigurationFragment<?>> createFragments() {
+    return List.of(new DapExecutableFragment());
   }
 
   private boolean usesResolvedRuntime() {

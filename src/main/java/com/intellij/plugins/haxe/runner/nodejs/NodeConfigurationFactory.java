@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.runner.nodejs;
 
+import consulo.ui.image.Image;
+import consulo.localize.LocalizeValue;
 import consulo.execution.configuration.ConfigurationFactory;
 import consulo.execution.configuration.ConfigurationType;
 import consulo.execution.configuration.RunConfiguration;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeDebuggerBundle;
-import icons.HaxeIcons;
 
-import javax.swing.Icon;
 
 /** The Node.js flavour of the Haxe run configuration group; {@link NodeRunner} keys on its configurations. */
 public class NodeConfigurationFactory extends ConfigurationFactory {
@@ -17,13 +17,13 @@ public class NodeConfigurationFactory extends ConfigurationFactory {
   }
 
   @Override
-  public String getName() {
-    return HaxeDebuggerBundle.message("node.runner.configuration.name");
+  public LocalizeValue getDisplayName() {
+    return HaxeDebuggerBundle.messageValue("node.runner.configuration.name");
   }
 
   @Override
-  public Icon getIcon() {
-    return HaxeIcons.HAXE_LOGO;
+  public Image getIcon() {
+    return icons.HaxeIcons.HAXE_LOGO;
   }
 
   @Override
