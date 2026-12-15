@@ -1,5 +1,9 @@
 package com.intellij.plugins.haxe.v2.display;
 
+import consulo.navigation.Navigatable;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
 import consulo.application.ApplicationManager;
 import consulo.fileEditor.FileEditor;
 import consulo.fileEditor.TextEditor;
@@ -91,18 +95,8 @@ public final class HaxeGeneratedPreviewTarget implements PsiTarget, PomNamedTarg
   }
 
   @Override
-  public boolean canNavigate() {
-    return true;
-  }
-
-  @Override
-  public boolean canNavigateToSource() {
-    return true;
-  }
-
-  @Override
-  public void navigate(boolean requestFocus) {
-    open(new PreviewRequest(previewedElement.getProject(), context, spot, NO_LINE));
+  public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+    return Navigatable.uiNavigation(request -> open(new PreviewRequest(previewedElement.getProject(), context, spot, NO_LINE)));
   }
 
   /**

@@ -50,7 +50,7 @@ public final class HaxeShowPostMacroFileAction extends AnAction implements AnAct
     if (preview == null) return;
     PsiElement target = HaxeGeneratedPreviewTarget.createElement(preview.previewed(), preview.context(), preview.spot());
     Navigatable descriptor = EditSourceUtil.getDescriptor(target);
-    if (descriptor != null) OpenSourceUtil.navigate(true, descriptor);
+    if (descriptor != null) OpenSourceUtil.navigate(e.getData(Project.KEY), true, descriptor);
   }
 
   /** The Haxe source the event names when a build macro reaches it and the compiler can serve it; null otherwise. Read action. */

@@ -1,5 +1,6 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
+import consulo.ui.ex.OpenSourceUtil;
 import consulo.ui.ex.action.AnAction;
 import consulo.navigation.OpenFileDescriptor;
 import consulo.ui.ex.action.DumbAwareAction;
@@ -39,7 +40,7 @@ class HxformatStatusBarContributor implements CodeStyleStatusBarUIContributor {
   public AnAction @Nullable [] getActions(PsiFile file) {
     Project project = file.getProject();
     AnAction openConfig = DumbAwareAction.create(HaxeCodeStyleBundle.message("hxformat.status.bar.open.config"),
-                                                 e -> OpenFileDescriptorFactory.getInstance(project).newBuilder(configFile).build().navigate(true));
+                                                 e -> OpenSourceUtil.navigate(project, true, OpenFileDescriptorFactory.getInstance(project).newBuilder(configFile).build()));
     return new AnAction[]{openConfig};
   }
 

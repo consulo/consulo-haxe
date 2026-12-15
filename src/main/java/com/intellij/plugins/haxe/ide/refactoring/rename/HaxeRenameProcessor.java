@@ -15,7 +15,6 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.rename;
 
-import consulo.application.ApplicationManager;
 import consulo.codeEditor.Editor;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
@@ -36,9 +35,13 @@ import org.jspecify.annotations.Nullable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
-import static consulo.ui.ex.awt.Messages.*;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.project.Project;
+import consulo.ui.MessageBoxBuilder;
+import consulo.ui.MessageButtonRole;
+import consulo.ui.annotation.RequiredUIAccess;
 import consulo.ui.ex.awt.Messages;
 
 /**
@@ -148,55 +151,74 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
 
 
   @Override
+  @RequiredUIAccess
   public void prepareRenaming(PsiElement element, String newName, Map<PsiElement, String> allRenames) {
-    if(element instanceof HaxeComponentName componentName) {
-      if(componentName.getParent() instanceof HaxeClass haxeClass) {
-        element = haxeClass;
-      }
-    }
+    prepareRenaming(element, newName, allRenames, true);
+  }
 
-    if (element instanceof HaxeModule haxeModule) {
+  @Override
+  @RequiredUIAccess
+  public CompletableFuture<?> prepareRenamingAsync(PsiElement element, String newName, Map<PsiElement, String> allRenames) {
+    return prepareRenaming(element, newName, allRenames, false);
+  }
+
+  @RequiredUIAccess
+  private CompletableFuture<?> prepareRenaming(PsiElement element, String newName, Map<PsiElement, String> allRenames, boolean answerNow) {
+    PsiElement target = element instanceof HaxeComponentName componentName && componentName.getParent() instanceof HaxeClass haxeClass
+                        ? haxeClass
+                        : element;
+
+    if (target instanceof HaxeModule haxeModule) {
       addRenameFile(allRenames, haxeModule, newName);
       HaxeClass mainClass = findMainClass(haxeModule);
       if(mainClass != null) {
-        int response = askRenameMain(mainClass, "module");
-        if(response == Messages.YES) {
-           addRenameMain(allRenames, mainClass, newName);
-        }else if(response == Messages.CANCEL) {
-          allRenames.clear();
-          return;
-        }
+        return answer(askRenameMain(mainClass, "module"), answerNow).thenAccept(response -> {
+          if (response == Messages.YES) {
+            addRenameMain(allRenames, mainClass, newName);
+          }
+          else if (response == Messages.CANCEL) {
+            allRenames.clear();
+            return;
+          }
+          super.prepareRenaming(target, newName, allRenames);
+        });
       }
     }
-    else  if(element instanceof HaxeFile haxeFile) {
+    else  if(target instanceof HaxeFile haxeFile) {
       HaxeModule module = findModule(haxeFile);
       if(module != null) {
         addRenameModule(allRenames, module, newName);
         HaxeClass mainClass = findMainClass(module);
         if (mainClass != null) {
-          int response = askRenameMain(mainClass, "file");
-          if (response == Messages.YES) {
-            addRenameMain(allRenames, mainClass, dropFileExtension(newName));
-          } else if (response == Messages.CANCEL) {
-            allRenames.clear();
-            return;
-          }
+          return answer(askRenameMain(mainClass, "file"), answerNow).thenAccept(response -> {
+            if (response == Messages.YES) {
+              addRenameMain(allRenames, mainClass, dropFileExtension(newName));
+            }
+            else if (response == Messages.CANCEL) {
+              allRenames.clear();
+              return;
+            }
+            super.prepareRenaming(target, newName, allRenames);
+          });
         }
       }
-    } else if (element instanceof HaxeClass haxeClass) {
+    } else if (target instanceof HaxeClass haxeClass) {
       if(isMainClass(haxeClass)) {
         HaxeModule module = findModule(haxeClass);
         boolean gotMembers = hasModuleMembers(module);
         if (gotMembers) {
-          int response = askRenameModule(module);
-          if (response == Messages.YES) {
-            addRenameFile(allRenames, module, newName);
-            addRenameModule(allRenames, module, newName);
-            //TODO if answer is NO, then references might have to add module name to be correctly resolved
-          } else if (response == Messages.CANCEL) {
-            allRenames.clear();
-            return;
-          }
+          return answer(askRenameModule(module), answerNow).thenAccept(response -> {
+            if (response == Messages.YES) {
+              addRenameFile(allRenames, module, newName);
+              addRenameModule(allRenames, module, newName);
+              //TODO if answer is NO, then references might have to add module name to be correctly resolved
+            }
+            else if (response == Messages.CANCEL) {
+              allRenames.clear();
+              return;
+            }
+            super.prepareRenaming(target, newName, allRenames);
+          });
         }else {
           // if no other module members are present, we also want to rename the file
           addRenameFile(allRenames, module, newName);
@@ -204,7 +226,12 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
       }
     }
 
-    super.prepareRenaming(element, newName, allRenames);
+    super.prepareRenaming(target, newName, allRenames);
+    return CompletableFuture.completedFuture(null);
+  }
+
+  private static CompletableFuture<Integer> answer(CompletableFuture<Integer> question, boolean answerNow) {
+    return answerNow ? CompletableFuture.completedFuture(question.getNow(Messages.NO)) : question;
   }
 
   @Override
@@ -259,27 +286,35 @@ public class HaxeRenameProcessor extends RenamePsiElementProcessor {
 
 
 
-  private int askRenameModule(HaxeModule module) {
-    if(ApplicationManager.getApplication().isUnitTestMode()) {
-      return alsoRenameAnswer;
-    }
-    return showYesNoCancelDialog(module.getProject(),
-            HaxeRefactoringBundle.message("also.rename.module.message"),
-            HaxeRefactoringBundle.message("also.rename.module.title"),
-            YES_BUTTON, NO_BUTTON, CANCEL_BUTTON,
-            getQuestionIcon());
-
+  @RequiredUIAccess
+  private CompletableFuture<Integer> askRenameModule(HaxeModule module) {
+    return ask(module.getProject(),
+               HaxeRefactoringBundle.message("also.rename.module.title"),
+               HaxeRefactoringBundle.message("also.rename.module.message"));
   }
 
-  private int askRenameMain(PsiElement mainClass, String type) {
-    if(ApplicationManager.getApplication().isUnitTestMode()) {
-      return alsoRenameAnswer;
+  @RequiredUIAccess
+  private CompletableFuture<Integer> askRenameMain(PsiElement mainClass, String type) {
+    return ask(mainClass.getProject(),
+               HaxeRefactoringBundle.message("also.rename.class.title"),
+               HaxeRefactoringBundle.message("also.rename.class.message", type));
+  }
+
+  @RequiredUIAccess
+  private static CompletableFuture<Integer> ask(Project project, String title, String message) {
+    if(project.getApplication().isUnitTestMode()) {
+      return CompletableFuture.completedFuture(alsoRenameAnswer);
     }
-    return showYesNoCancelDialog(mainClass.getProject(),
-            HaxeRefactoringBundle.message("also.rename.class.message", type),
-            HaxeRefactoringBundle.message("also.rename.class.title"),
-            YES_BUTTON, NO_BUTTON, CANCEL_BUTTON,
-            getQuestionIcon());
+    return MessageBoxBuilder.<Integer>create()
+      .asQuestion()
+      .title(LocalizeValue.of(title))
+      .text(LocalizeValue.of(message))
+      .button(MessageButtonRole.YES, Messages.YES)
+      .asDefaultButton()
+      .button(MessageButtonRole.NO, Messages.NO)
+      .button(MessageButtonRole.CANCEL, Messages.CANCEL)
+      .asExitButton()
+      .showAsync(project);
   }
 
   private void addRenameFile(Map<PsiElement, String> allRenames, HaxeModule haxeModule, String newName) {

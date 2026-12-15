@@ -17,6 +17,12 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.navigation.Navigatable;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import consulo.fileEditor.structureView.StructureViewTreeElement;
 import consulo.fileEditor.structureView.tree.SortableTreeElement;
 import consulo.fileEditor.structureView.tree.TreeElement;
@@ -29,7 +35,6 @@ import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.ui.ex.OpenSourceUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -55,20 +60,14 @@ public class HaxeStructureViewElement implements StructureViewTreeElement, Sorta
   }
 
   @Override
-  public void navigate(boolean requestFocus) {
-    if (myElement instanceof NavigationItem item) {
-      OpenSourceUtil.navigate(requestFocus, item);
-    }
+  public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+    return myElement instanceof NavigationItem item ? item.navigateAsync() : Navigatable.noNavigation();
   }
 
+  @RequiredReadAction
   @Override
-  public boolean canNavigate() {
-    return myElement instanceof NavigationItem && ((NavigationItem)myElement).canNavigate();
-  }
-
-  @Override
-  public boolean canNavigateToSource() {
-    return myElement instanceof NavigationItem && ((NavigationItem)myElement).canNavigateToSource();
+  public NavigateOptions calcNavigateOptions() {
+    return myElement instanceof NavigationItem item ? item.calcNavigateOptions() : NavigateOptions.NONE;
   }
 
   //FIXME override with a @Nullable!

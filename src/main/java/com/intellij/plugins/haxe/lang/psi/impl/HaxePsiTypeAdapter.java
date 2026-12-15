@@ -18,6 +18,11 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import consulo.language.ast.ASTNode;
 import consulo.language.Language;
 import consulo.navigation.ItemPresentation;
@@ -48,7 +53,6 @@ import consulo.language.ast.IElementType;
 import consulo.language.psi.PsiUtilCore;
 import consulo.util.collection.ArrayFactory;
 import consulo.language.util.IncorrectOperationException;
-import consulo.ui.ex.OpenSourceUtil;
 import lombok.CustomLog;
 
 import org.jspecify.annotations.Nullable;
@@ -322,18 +326,14 @@ public class HaxePsiTypeAdapter extends PsiType implements HaxeType {
   }
 
   @Override
-  public void navigate(boolean requestFocus) {
-    OpenSourceUtil.navigate(requestFocus, myType);
+  public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+    return myType.navigateAsync();
   }
 
+  @RequiredReadAction
   @Override
-  public boolean canNavigate() {
-    return myType.canNavigate();
-  }
-
-  @Override
-  public boolean canNavigateToSource() {
-    return myType.canNavigateToSource();
+  public NavigateOptions calcNavigateOptions() {
+    return myType.calcNavigateOptions();
   }
 
   @Override

@@ -17,6 +17,8 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.navigation.NavigateOptions;
 import consulo.language.ast.ASTNode;
 import consulo.language.Language;
 import consulo.project.Project;
@@ -76,14 +78,10 @@ public class HaxePsiDocComment extends PsiDocCommentImpl implements PsiDocCommen
     return mOwnerComponent.getProject();
   }
 
+  @RequiredReadAction
   @Override
-  public boolean canNavigateToSource() {
-    return mOwnerComponent.canNavigateToSource();
-  }
-
-  @Override
-  public boolean canNavigate() {
-    return mOwnerComponent.canNavigate();
+  public NavigateOptions calcNavigateOptions() {
+    return mOwnerComponent.calcNavigateOptions();
   }
 
   @Override

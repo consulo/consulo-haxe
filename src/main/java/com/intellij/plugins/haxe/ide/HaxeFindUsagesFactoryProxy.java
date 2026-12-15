@@ -11,6 +11,10 @@ import com.intellij.plugins.haxe.v2.display.HaxeCompilerFindUsagesHandler;
 import com.intellij.plugins.haxe.v2.display.HaxeCompilerNavigationService;
 import consulo.language.psi.PsiElement;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.ui.annotation.RequiredUIAccess;
+import org.jspecify.annotations.Nullable;
+
+import java.util.concurrent.CompletableFuture;
 
 /**
  * The registered Find Usages factory: it hands out the compiler-backed
@@ -48,5 +52,13 @@ public final class HaxeFindUsagesFactoryProxy extends FindUsagesHandlerFactory {
     if (!HaxeCompilerNavigationService.getInstance(project).ensureAvailable(virtualFile)) return FindUsagesHandler.NULL_HANDLER;
     PsiElement target = HaxeFindUsagesUtil.getTargetElement(element);
     return new HaxeCompilerFindUsagesHandler(target != null ? target : element);
+  }
+
+  @Override
+  @RequiredUIAccess
+  public CompletableFuture<@Nullable FindUsagesHandler> createFindUsagesHandlerAsync(PsiElement element, boolean forHighlightUsages) {
+    boolean useCompiler = !forHighlightUsages && HaxeCompilerSettings.getInstance(project).usesCompilerFindUsages();
+    if (useCompiler) return CompletableFuture.completedFuture(createFindUsagesHandler(element, false));
+    return staticFactory.createFindUsagesHandlerAsync(element, forHighlightUsages);
   }
 }

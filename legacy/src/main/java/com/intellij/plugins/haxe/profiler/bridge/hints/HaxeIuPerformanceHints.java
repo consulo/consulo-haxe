@@ -1,6 +1,7 @@
 package com.intellij.plugins.haxe.profiler.bridge.hints;
 
-import consulo.ide.impl.idea.ide.util.PropertiesComponent;
+import consulo.application.ApplicationPropertiesComponent;
+
 import consulo.application.ApplicationManager;
 import consulo.logging.Logger;
 import consulo.codeEditor.Editor;
@@ -57,11 +58,11 @@ public class HaxeIuPerformanceHints implements PerformanceHintsManagerListener {
 
   /** The user's show/hide choice, kept across sessions and captures. */
   static boolean hintsVisible() {
-    return PropertiesComponent.getInstance().getBoolean(HINTS_VISIBLE_PROPERTY, true);
+    return ApplicationPropertiesComponent.getInstance().getBoolean(HINTS_VISIBLE_PROPERTY, true);
   }
 
   static void setHintsVisible(boolean visible) {
-    PropertiesComponent.getInstance().setValue(HINTS_VISIBLE_PROPERTY, visible, true);
+    ApplicationPropertiesComponent.getInstance().setValue(HINTS_VISIBLE_PROPERTY, visible, true);
   }
 
   @Override

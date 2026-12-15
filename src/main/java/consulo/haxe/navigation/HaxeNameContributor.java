@@ -15,7 +15,7 @@
  */
 package consulo.haxe.navigation;
 
-import consulo.application.util.function.Processor;
+import java.util.function.Predicate;
 import consulo.content.scope.SearchScope;
 import consulo.ide.navigation.ChooseByNameContributorEx;
 import consulo.language.psi.search.FindSymbolParameters;
@@ -37,19 +37,19 @@ public interface HaxeNameContributor extends ChooseByNameContributorEx {
   NavigationItem[] getItemsByName(String name, String pattern, Project project, boolean includeNonProjectItems);
 
   @Override
-  default void processNames(Processor<String> processor, SearchScope scope, @Nullable IdFilter filter) {
+  default void processNames(Predicate<String> processor, SearchScope scope, @Nullable IdFilter filter) {
     if (!(scope instanceof ProjectAwareSearchScope projectScope)) return;
     Project project = projectScope.getProject();
     if (project == null) return;
     for (String name : getNames(project, projectScope.isSearchInLibraries())) {
-      if (!processor.process(name)) return;
+      if (!processor.test(name)) return;
     }
   }
 
   @Override
-  default void processElementsWithName(String name, Processor<NavigationItem> processor, FindSymbolParameters parameters) {
+  default void processElementsWithName(String name, Predicate<NavigationItem> processor, FindSymbolParameters parameters) {
     for (NavigationItem item : getItemsByName(name, parameters.getCompletePattern(), parameters.getProject(), parameters.isSearchInLibraries())) {
-      if (!processor.process(item)) return;
+      if (!processor.test(item)) return;
     }
   }
 }

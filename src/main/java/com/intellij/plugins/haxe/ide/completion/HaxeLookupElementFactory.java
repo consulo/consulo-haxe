@@ -62,7 +62,7 @@ public class HaxeLookupElementFactory {
 
 
     if (presentation != null) {
-      icon = presentation.getIcon(false);
+      icon = presentation.getIcon();
       presentableText = presentation.getPresentableText().get();
     }
 
@@ -96,7 +96,7 @@ public class HaxeLookupElementFactory {
 
     ItemPresentation presentation = namedComponent.getPresentation();
     if (presentation != null) {
-      icon = presentation.getIcon(false);
+      icon = presentation.getIcon();
       presentableText = presentation.getPresentableText().get();
     }
 

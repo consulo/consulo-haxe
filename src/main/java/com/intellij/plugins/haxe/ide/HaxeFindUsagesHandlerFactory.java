@@ -27,6 +27,13 @@ import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFileSystemItem;
 import consulo.haxe.java.psi.PsiMethod;
 import consulo.language.psi.PsiReference;
+import consulo.localize.LocalizeValue;
+import consulo.ui.MessageBoxBuilder;
+import consulo.ui.MessageButtonRole;
+import consulo.ui.annotation.RequiredUIAccess;
+import org.jspecify.annotations.Nullable;
+
+import java.util.concurrent.CompletableFuture;
 
 public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {
 
@@ -85,6 +92,36 @@ public class HaxeFindUsagesHandlerFactory extends FindUsagesHandlerFactory {
       return new HaxeFindUsagesHandler(target != null ? target : element);
     }
     return FindUsagesHandler.NULL_HANDLER;
+  }
+
+  @Override
+  @RequiredUIAccess
+  public CompletableFuture<@Nullable FindUsagesHandler> createFindUsagesHandlerAsync(PsiElement element, boolean forHighlightUsages) {
+    if (forHighlightUsages || !canFindUsages(element)) {
+      return CompletableFuture.completedFuture(createFindUsagesHandler(element, forHighlightUsages));
+    }
+    PsiElement target = HaxeFindUsagesUtil.getTargetElement(element);
+    if (target instanceof PsiReference reference && reference.resolve() instanceof HaxeMethod method) {
+      target = method;
+    }
+    if (target instanceof HaxeMethod haxeMethod) {
+      PsiMethod[] supers = haxeMethod.findSuperMethods();
+      if (supers.length != 0) {
+        return MessageBoxBuilder.<@Nullable FindUsagesHandler>create()
+          .asQuestion()
+          .title(LocalizeValue.localizeTODO("Find Method Callers"))
+          .text(LocalizeValue.localizeTODO(
+            "Method is implemented in a base class or interface.  Would you like to find callers of the base class(es)?"))
+          .button(MessageButtonRole.YES, LocalizeValue.localizeTODO(BASE_CLASS), new HaxeFindUsagesHandler(supers[supers.length - 1]))
+          .asDefaultButton()
+          .button(MessageButtonRole.NO, LocalizeValue.localizeTODO(CURRENT_CLASS), new HaxeFindUsagesHandler(haxeMethod))
+          .button(MessageButtonRole.YES_TO_ALL, LocalizeValue.localizeTODO(ANCESTOR_CLASSES), new HaxeFindUsagesHandler(haxeMethod, supers))
+          .button(MessageButtonRole.CANCEL, FindUsagesHandler.NULL_HANDLER)
+          .asExitButton()
+          .showAsync(element.getProject());
+      }
+    }
+    return CompletableFuture.completedFuture(new HaxeFindUsagesHandler(target != null ? target : element));
   }
 
   //

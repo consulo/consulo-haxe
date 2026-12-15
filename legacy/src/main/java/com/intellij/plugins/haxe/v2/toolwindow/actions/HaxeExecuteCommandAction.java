@@ -1,10 +1,11 @@
 package com.intellij.plugins.haxe.v2.toolwindow.actions;
 
+import consulo.project.ProjectPropertiesComponent;
+
 import com.intellij.plugins.haxe.v2.buildtools.HaxeContainers;
 import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeEnvironmentStore;
 import icons.HaxeIcons;
 import consulo.application.AllIcons;
-import consulo.ide.impl.idea.ide.util.PropertiesComponent;
 import consulo.ui.ex.action.AnActionEvent;
 import consulo.ui.ex.action.DumbAwareAction;
 import consulo.project.Project;
@@ -40,7 +41,7 @@ public final class HaxeExecuteCommandAction extends DumbAwareAction {
     Project project = e.getProject();
     if (project == null) return;
 
-    PropertiesComponent properties = PropertiesComponent.getInstance(project);
+    PropertiesComponent properties = ProjectPropertiesComponent.getInstance(project);
     String lastArguments = properties.getValue(LAST_COMMAND_KEY, DEFAULT_ARGUMENTS);
     String arguments = Messages.showInputDialog(project,
                                                 HaxeBundle.message("haxe.toolwindow.execute.prompt"),

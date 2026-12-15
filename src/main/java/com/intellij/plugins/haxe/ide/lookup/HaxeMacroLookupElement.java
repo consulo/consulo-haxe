@@ -73,7 +73,7 @@ public class HaxeMacroLookupElement extends LookupElement implements HaxeLookupE
     if (!isFunctionType) {
       final ItemPresentation myComponentNamePresentation = myComponentName.getPresentation();
       if (myComponentNamePresentation != null) {
-        icon = myComponentNamePresentation.getIcon(true);
+        icon = myComponentNamePresentation.getIcon();
       }
       else {
         // TODO functionType references should perhaps have its own icon?
