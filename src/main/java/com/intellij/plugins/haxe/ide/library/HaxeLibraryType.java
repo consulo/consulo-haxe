@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,57 +17,58 @@
  */
 package com.intellij.plugins.haxe.ide.library;
 
-import com.intellij.plugins.haxe.HaxeIcons;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.application.Application;
-import consulo.content.library.*;
+import consulo.content.library.DummyLibraryProperties;
+import consulo.content.library.LibraryType;
+import consulo.content.library.PersistentLibraryKind;
 import consulo.content.library.ui.LibraryEditorComponent;
 import consulo.content.library.ui.LibraryPropertiesEditor;
 import consulo.content.library.ui.LibraryRootsComponentDescriptor;
-import consulo.ui.image.Image;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.Nullable;
 
+import consulo.ui.image.Image;
+import consulo.application.Application;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeLibraryType extends LibraryType<DummyLibraryProperties> {
-    public static final PersistentLibraryKind<DummyLibraryProperties> HAXE_LIBRARY = new PersistentLibraryKind<>("haXe") {
-        @Nonnull
-        @Override
-        public DummyLibraryProperties createDefaultProperties() {
-            return new DummyLibraryProperties();
-        }
+  public static final PersistentLibraryKind<DummyLibraryProperties> HAXE_LIBRARY =
+    new PersistentLibraryKind<DummyLibraryProperties>("Haxe") {
+      @Override
+      public DummyLibraryProperties createDefaultProperties() {
+        return new DummyLibraryProperties();
+      }
     };
 
-    public HaxeLibraryType() {
-        super(HAXE_LIBRARY);
-    }
+  public HaxeLibraryType() {
+    super(HAXE_LIBRARY);
+  }
 
-    @Nonnull
-    @Override
-    public String getCreateActionName() {
-        return "haXe";
-    }
+  @Override
+  public String getCreateActionName() {
+    return "Haxe";
+  }
 
-    @Nonnull
-    @Override
-    public LibraryRootsComponentDescriptor createLibraryRootsComponentDescriptor() {
-        return new HaxeLibraryRootsComponentDescriptor();
-    }
+  // Consulo: no isSuitableModule()/FacetsProvider; createNewLibrary() default already uses the roots component descriptor
 
-    @Override
-    public LibraryPropertiesEditor createPropertiesEditor(@Nonnull LibraryEditorComponent<DummyLibraryProperties> component) {
-        return null;
-    }
+  @Override
+  public LibraryRootsComponentDescriptor createLibraryRootsComponentDescriptor() {
+    return new HaxeLibraryRootsComponentDescriptor();
+  }
 
-    @Override
-    public Image getIcon() {
-        return HaxeIcons.Haxe;
-    }
+  @Override
+  public LibraryPropertiesEditor createPropertiesEditor(LibraryEditorComponent<DummyLibraryProperties> component) {
+    return null;
+  }
 
-    public static HaxeLibraryType getInstance() {
-        return Application.get().getExtensionPoint(LibraryType.class).findExtension(HaxeLibraryType.class);
-    }
+  @Override
+  public @Nullable Image getIcon() {
+    return icons.HaxeIcons.HAXE_LOGO;
+  }
+
+  public static HaxeLibraryType getInstance() {
+    return Application.get().getExtensionPoint(LibraryType.class).findExtension(HaxeLibraryType.class);
+  }
 }

@@ -1,0 +1,111 @@
+package com.intellij.plugins.haxe.v2.buildtools;
+
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.language.util.ModuleUtilCore;
+import consulo.project.Project;
+import consulo.module.content.ProjectFileIndex;
+import consulo.project.util.ProjectUtil;
+import consulo.module.content.ModuleRootManager;
+import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.util.HaxeReadActions;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Container identity for the v2 build model. A container is what environment
+ * settings, compile commands and tool-window sections attach to: a module,
+ * or the project root for files outside every module.
+ */
+public final class HaxeContainers {
+
+  /** Container id for the project root when no module owns the project base dir. */
+  public static final String PROJECT_ROOT_CONTAINER = "/project-root";
+
+  private HaxeContainers() {
+  }
+
+  /** The container a build file belongs to: its module's name, or the project-root container. */
+  public static String containerIdFor(Project project, VirtualFile file) {
+    Module module = ModuleUtilCore.findModuleForFile(file, project);
+    return module != null ? module.getName() : PROJECT_ROOT_CONTAINER;
+  }
+
+  /** True for the project-root container (which has no backing module). */
+  public static boolean isProjectRoot(String containerId) {
+    return PROJECT_ROOT_CONTAINER.equals(containerId);
+  }
+
+  /**
+   * The container's root directory: the module's first content root; the
+   * project base dir for the project-root container (or when the id names no
+   * module).
+   */
+  @Nullable
+  public static VirtualFile containerRootDir(Project project, String containerId) {
+    Module module = ModuleManager.getInstance(project).findModuleByName(containerId);
+    if (module != null) {
+      VirtualFile[] contentRoots = ModuleRootManager.getInstance(module).getContentRoots();
+      if (contentRoots.length > 0) return contentRoots[0];
+    }
+    return project.getBaseDir();
+  }
+
+  /** {@link #containerRootDir} as a path. */
+  @Nullable
+  public static String containerRootPath(Project project, String containerId) {
+    VirtualFile root = containerRootDir(project, containerId);
+    return root == null ? null : root.getPath();
+  }
+
+  /** The project base directory's path. */
+  @Nullable
+  public static String projectRootPath(Project project) {
+    VirtualFile baseDir = project.getBaseDir();
+    return baseDir == null ? null : baseDir.getPath();
+  }
+
+  /**
+   * The ids of the containers the tool window can show: the project node's
+   * container first, then every other module.
+   */
+  public static List<String> containerIds(Project project) {
+    String projectNode = projectNodeContainerId(project);
+    List<String> ids = new ArrayList<>();
+    ids.add(projectNode);
+    for (Module module : ModuleManager.getInstance(project).getModules()) {
+      if (!module.getName().equals(projectNode)) ids.add(module.getName());
+    }
+    return ids;
+  }
+
+  /**
+   * The id of the container the tool window's project node stands for: the
+   * module owning the project base dir, else the project-root container.
+   * Project-wide tool runs (installs, the installed-library list) use it, so
+   * they follow that container's environment SDK. Takes the read lock when
+   * the caller holds none.
+   */
+  public static String projectNodeContainerId(Project project) {
+    Module rootModule = HaxeReadActions.compute(() -> projectRootModule(project));
+    return rootModule != null ? rootModule.getName() : PROJECT_ROOT_CONTAINER;
+  }
+
+  /** The container's name as the tool window shows it: the project's name for the project node, the module name otherwise. */
+  public static String displayName(Project project, String containerId) {
+    return containerId.equals(projectNodeContainerId(project)) ? project.getName() : containerId;
+  }
+
+  /**
+   * The module whose content root is the project base dir, or null: that
+   * module IS the project, its build files belong to the project node and it
+   * gets no module row of its own.
+   */
+  @Nullable
+  public static Module projectRootModule(Project project) {
+    VirtualFile baseDir = project.getBaseDir();
+    return baseDir == null ? null : ProjectFileIndex.getInstance(project).getModuleForFile(baseDir);
+  }
+}

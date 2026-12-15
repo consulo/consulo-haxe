@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,29 +17,28 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
+import consulo.language.ast.ASTNode;
+import consulo.document.util.TextRange;
+import com.intellij.plugins.haxe.lang.psi.HaxeFieldDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeRegularExpression;
-import com.intellij.plugins.haxe.lang.psi.HaxeVarDeclarationPart;
 import com.intellij.plugins.haxe.lang.psi.HaxeVarInit;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import consulo.document.util.TextRange;
-import consulo.language.ast.ASTNode;
 import consulo.language.psi.LiteralTextEscaper;
 import consulo.language.psi.PsiLanguageInjectionHost;
 import org.intellij.lang.regexp.DefaultRegExpPropertiesProvider;
 import org.intellij.lang.regexp.psi.RegExpChar;
+import org.intellij.lang.regexp.psi.RegExpElement;
 import org.intellij.lang.regexp.psi.RegExpGroup;
 import org.intellij.lang.regexp.psi.RegExpNamedGroupRef;
-
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 public class HaxeRegularExpressionImpl extends HaxeReferenceImpl implements HaxeRegularExpression {
   private final DefaultRegExpPropertiesProvider myPropertiesProvider;
 
-  public HaxeRegularExpressionImpl(@Nonnull ASTNode node) {
+  public HaxeRegularExpressionImpl(ASTNode node) {
     super(node);
     myPropertiesProvider = DefaultRegExpPropertiesProvider.getInstance();
   }
@@ -48,37 +49,32 @@ public class HaxeRegularExpressionImpl extends HaxeReferenceImpl implements Haxe
   }
 
   @Override
-  public PsiLanguageInjectionHost updateText(@Nonnull String text) {
+  public PsiLanguageInjectionHost updateText(String text) {
     ASTNode node = getNode();
     ASTNode parent = node.getTreeParent();
-    final HaxeVarDeclarationPart varDeclarationPart = HaxeElementGenerator.createVarDeclarationPart(getProject(), "a=" + text);
-    final HaxeVarInit varInit = varDeclarationPart.getVarInit();
+    final HaxeFieldDeclaration fieldDeclaration = HaxeElementGenerator.createVarDeclaration(getProject(), "a=" + text);
+    final HaxeVarInit varInit = fieldDeclaration.getVarInit();
     final ASTNode outerNode = varInit == null ? null : varInit.getNode();
     assert outerNode != null;
     parent.replaceChild(node, outerNode);
 
-    return (PsiLanguageInjectionHost) outerNode.getPsi();
+    return (PsiLanguageInjectionHost)outerNode.getPsi();
   }
 
-  @Nonnull
   @Override
   public LiteralTextEscaper<? extends PsiLanguageInjectionHost> createLiteralTextEscaper() {
     return new LiteralTextEscaper<HaxeRegularExpression>(this) {
       @Override
-      public boolean decode(@Nonnull TextRange rangeInsideHost, @Nonnull StringBuilder outChars) {
+      public boolean decode(TextRange rangeInsideHost, StringBuilder outChars) {
         outChars.append(myHost.getText(), rangeInsideHost.getStartOffset(), rangeInsideHost.getEndOffset());
         return true;
       }
 
       @Override
-      public int getOffsetInHost(int offsetInDecoded, @Nonnull TextRange rangeInsideHost) {
+      public int getOffsetInHost(int offsetInDecoded, TextRange rangeInsideHost) {
         int offset = offsetInDecoded + rangeInsideHost.getStartOffset();
-        if (offset < rangeInsideHost.getStartOffset()) {
-          offset = rangeInsideHost.getStartOffset();
-        }
-        if (offset > rangeInsideHost.getEndOffset()) {
-          offset = rangeInsideHost.getEndOffset();
-        }
+        if (offset < rangeInsideHost.getStartOffset()) offset = rangeInsideHost.getStartOffset();
+        if (offset > rangeInsideHost.getEndOffset()) offset = rangeInsideHost.getEndOffset();
         return offset;
       }
 
@@ -89,15 +85,15 @@ public class HaxeRegularExpressionImpl extends HaxeReferenceImpl implements Haxe
     };
   }
 
-  @Nonnull
+  // Consulo: RegExpLanguageHost is an extension grouped by host class
   @Override
   public Class getHostClass() {
-    return getClass();
+    return HaxeRegularExpressionImpl.class;
   }
 
   @Override
   public boolean characterNeedsEscaping(char c) {
-    return false;
+    return c == '/';
   }
 
   @Override
@@ -121,21 +117,20 @@ public class HaxeRegularExpressionImpl extends HaxeReferenceImpl implements Haxe
   }
 
   @Override
-  public boolean supportsNamedGroupRefSyntax(RegExpNamedGroupRef regExpNamedGroupRef) {
+  public boolean supportsNamedGroupRefSyntax(RegExpNamedGroupRef ref) {
     return false;
   }
 
   @Override
-  public boolean supportsExtendedHexCharacter(RegExpChar regExpChar) {
+  public boolean supportsExtendedHexCharacter(RegExpChar aChar) {
     return false;
   }
 
   @Override
-  public boolean isValidCategory(@Nonnull String category) {
+  public boolean isValidCategory(String category) {
     return myPropertiesProvider.isValidCategory(category);
   }
 
-  @Nonnull
   @Override
   public String[][] getAllKnownProperties() {
     return myPropertiesProvider.getAllKnownProperties();
@@ -147,9 +142,21 @@ public class HaxeRegularExpressionImpl extends HaxeReferenceImpl implements Haxe
     return myPropertiesProvider.getPropertyDescription(name);
   }
 
-  @Nonnull
   @Override
   public String[][] getKnownCharacterClasses() {
     return myPropertiesProvider.getKnownCharacterClasses();
   }
+
+  //@Override
+  //public @Nullable HaxeExpression getExpression() {
+  //  return null; //TODO ?
+  //}
+
+  // HaxeLiteralExpression
+  //@Nullable
+  //@Override
+  //public HaxeBlockStatement getBlockStatement() {
+  //  return HaxeStatementUtils.getBlockStatement(this);
+  //}
+
 }

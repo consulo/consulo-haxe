@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,7 +22,7 @@ import consulo.language.Language;
 public class HaxeLanguage extends Language {
   public static HaxeLanguage INSTANCE = new HaxeLanguage();
 
-  private HaxeLanguage() {
-    super("HAXE");
+  protected HaxeLanguage() {
+    super("Haxe");
   }
 }

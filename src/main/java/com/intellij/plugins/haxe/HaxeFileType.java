@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,54 +17,43 @@
  */
 package com.intellij.plugins.haxe;
 
-import consulo.util.io.CharsetToolkit;
-import consulo.virtualFileSystem.VirtualFile;
-import consulo.haxe.localize.HaxeLocalize;
 import consulo.language.file.LanguageFileType;
-import consulo.localize.LocalizeValue;
+import consulo.virtualFileSystem.VirtualFile;
+
+import javax.swing.*;
+import java.nio.charset.StandardCharsets;
 import consulo.ui.image.Image;
-import org.jetbrains.annotations.NonNls;
+import consulo.localize.LocalizeValue;
 
-import jakarta.annotation.Nonnull;
+public class HaxeFileType extends LanguageFileType {
+  public static final HaxeFileType INSTANCE = new HaxeFileType();
 
-public class HaxeFileType extends LanguageFileType
-{
-  public static final HaxeFileType HAXE_FILE_TYPE = new HaxeFileType();
-
-  @NonNls
   public static final String DEFAULT_EXTENSION = "hx";
 
   private HaxeFileType() {
     super(HaxeLanguage.INSTANCE);
   }
 
+  // Consulo: FileType#getId is upstream's (non-localized) file type name
   @Override
-  @Nonnull
   public String getId() {
-    return "HAXE";
+    return "Haxe";
   }
 
-  @Override
-  @NonNls
-  @Nonnull
   public LocalizeValue getDescription() {
-    return HaxeLocalize.haxeFileTypeDescription();
+    return HaxeBundle.messageValue("haxe.file.type.description");
   }
 
-  @Override
-  @Nonnull
-  @NonNls
   public String getDefaultExtension() {
     return DEFAULT_EXTENSION;
   }
 
-  @Override
   public Image getIcon() {
-    return HaxeIcons.Haxe;
+    return icons.HaxeIcons.HAXE_LOGO;
   }
 
   @Override
-  public String getCharset(@Nonnull VirtualFile file, byte[] content) {
-    return CharsetToolkit.UTF8;
+  public String getCharset(VirtualFile file, byte [] content) {
+    return StandardCharsets.UTF_8.name();
   }
 }

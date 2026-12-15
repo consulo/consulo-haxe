@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2019-2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,36 +18,50 @@
  */
 package com.intellij.plugins.haxe.ide.highlight;
 
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.BAD_TOKENS;
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.CONDITIONALLY_NOT_COMPILED;
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.DOC_COMMENT;
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.KEYWORDS;
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.MML_COMMENT;
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.MSL_COMMENT;
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.OPERATORS;
-import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
+import consulo.language.lexer.Lexer;
+import consulo.colorScheme.TextAttributesKey;
+import consulo.language.editor.highlight.SyntaxHighlighterBase;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.lang.lexer.HaxeHighlightingLexer;
+import com.intellij.plugins.haxe.metadata.lexer.HaxeMetadataTokenTypes;
+import consulo.language.ast.IElementType;
+import consulo.language.ast.TokenSet;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import jakarta.annotation.Nonnull;
+import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets.*;
+import static com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes.*;
 
-import consulo.colorScheme.TextAttributesKey;
-import consulo.language.editor.highlight.SyntaxHighlighterBase;
-import com.intellij.plugins.haxe.lang.lexer.HaxeLexer;
-import consulo.language.ast.IElementType;
-import consulo.language.lexer.Lexer;
-
+/**
+ * Highlights *lexer* tokens. (Not PSI elements!) It does not highlight parsed entities, per se.
+ */
 public class HaxeSyntaxHighlighter extends SyntaxHighlighterBase {
   private static final Map<IElementType, TextAttributesKey> ATTRIBUTES = new HashMap<IElementType, TextAttributesKey>();
+  private final Project myProject;
+  // the file being highlighted; null for the color settings page
+  @Nullable
+  private final VirtualFile myFile;
+
+  public HaxeSyntaxHighlighter(Project project) {
+    this(project, null);
+  }
+
+  public HaxeSyntaxHighlighter(Project project, @Nullable VirtualFile file) {
+    myProject = project;
+    myFile = file;
+  }
 
   static {
-    safeMap(ATTRIBUTES, KEYWORDS, HaxeSyntaxHighlighterColors.KEYWORD);
-    safeMap(ATTRIBUTES, OPERATORS, HaxeSyntaxHighlighterColors.OPERATION_SIGN);
+    fillMap(ATTRIBUTES, KEYWORDS, HaxeSyntaxHighlighterColors.KEYWORD);
+    fillMap(ATTRIBUTES, OPERATORS, HaxeSyntaxHighlighterColors.OPERATION_SIGN);
 
     ATTRIBUTES.put(LITINT, HaxeSyntaxHighlighterColors.NUMBER);
     ATTRIBUTES.put(LITHEX, HaxeSyntaxHighlighterColors.NUMBER);
     ATTRIBUTES.put(LITOCT, HaxeSyntaxHighlighterColors.NUMBER);
+    ATTRIBUTES.put(LITBIN, HaxeSyntaxHighlighterColors.NUMBER);
     ATTRIBUTES.put(KFALSE, HaxeSyntaxHighlighterColors.NUMBER);
     ATTRIBUTES.put(KTRUE, HaxeSyntaxHighlighterColors.NUMBER);
     ATTRIBUTES.put(LITFLOAT, HaxeSyntaxHighlighterColors.NUMBER);
@@ -52,6 +69,8 @@ public class HaxeSyntaxHighlighter extends SyntaxHighlighterBase {
     ATTRIBUTES.put(OPEN_QUOTE, HaxeSyntaxHighlighterColors.STRING);
     ATTRIBUTES.put(CLOSING_QUOTE, HaxeSyntaxHighlighterColors.STRING);
     ATTRIBUTES.put(REGULAR_STRING_PART, HaxeSyntaxHighlighterColors.STRING);
+    ATTRIBUTES.put(ESCAPED_STRING_PART, HaxeSyntaxHighlighterColors.STRING_ESCAPE);
+    ATTRIBUTES.put(STRING_INVALID_ESCAPE, HaxeSyntaxHighlighterColors.INVALID_STRING_ESCAPE);
 
     ATTRIBUTES.put(PLPAREN, HaxeSyntaxHighlighterColors.PARENTHS);
     ATTRIBUTES.put(PRPAREN, HaxeSyntaxHighlighterColors.PARENTHS);
@@ -71,15 +90,46 @@ public class HaxeSyntaxHighlighter extends SyntaxHighlighterBase {
     ATTRIBUTES.put(DOC_COMMENT, HaxeSyntaxHighlighterColors.DOC_COMMENT);
 
     fillMap(ATTRIBUTES, BAD_TOKENS, HaxeSyntaxHighlighterColors.BAD_CHARACTER);
-	fillMap(ATTRIBUTES, CONDITIONALLY_NOT_COMPILED, HaxeSyntaxHighlighterColors.CONDITIONALLY_NOT_COMPILED);
+    // the CC color covers directives and their conditions only; branch BODIES
+    // stay default text at the lexer level, so freshly typed dead code shows
+    // as plain text until HaxeInactiveCodeDimAnnotator repaints it dimmed
+    fillMap(ATTRIBUTES,
+            TokenSet.andNot(CONDITIONALLY_NOT_COMPILED, TokenSet.create(PPBODY)),
+            HaxeSyntaxHighlighterColors.CONDITIONALLY_NOT_COMPILED);
+
+    ATTRIBUTES.put(HaxeMetadataTokenTypes.CT_META_PREFIX,  HaxeSyntaxHighlighterColors.METADATA);
+    ATTRIBUTES.put(HaxeMetadataTokenTypes.RT_META_PREFIX, HaxeSyntaxHighlighterColors.METADATA);
+    ATTRIBUTES.put(HaxeMetadataTokenTypes.META_TYPE, HaxeSyntaxHighlighterColors.METADATA);
+    ATTRIBUTES.put(HaxeMetadataTokenTypes.PLPAREN, HaxeSyntaxHighlighterColors.METADATA);
+    ATTRIBUTES.put(HaxeMetadataTokenTypes.PRPAREN,  HaxeSyntaxHighlighterColors.METADATA);
+    ATTRIBUTES.put(HaxeMetadataTokenTypes.INVALID_META_CHARACTER, HaxeSyntaxHighlighterColors.BAD_CHARACTER);
+    ATTRIBUTES.put(HaxeMetadataTokenTypes.EXTRA_DATA, HaxeSyntaxHighlighterColors.BLOCK_COMMENT);
+
+
+    ATTRIBUTES.put(XML_TAG_START, HaxeSyntaxHighlighterColors.INLINE_XML);
+    ATTRIBUTES.put(XML_TAG_END, HaxeSyntaxHighlighterColors.INLINE_XML);
+
+    ATTRIBUTES.put(XML_SUB_TAG_START, HaxeSyntaxHighlighterColors.INLINE_XML);
+    ATTRIBUTES.put(XML_SUB_TAG_CONTAINER_END, HaxeSyntaxHighlighterColors.INLINE_XML);
+    ATTRIBUTES.put(XML_SUB_TAG_EMPTY_END, HaxeSyntaxHighlighterColors.INLINE_XML);
+
+    ATTRIBUTES.put(XML_MARKUP_ATTRIBUTE_NAME, HaxeSyntaxHighlighterColors.INLINE_XML_ATTRIBUTE_NAME);
   }
 
-  @Nonnull
+  /**
+   * The lexer-level color for a token type; null when the type has no dedicated key.
+   * Used by the inactive-branch dim annotator, whose tokens never reach the
+   * highlighting lexer with their real types (dead code lexes as one PPBODY blob).
+   */
+  @Nullable
+  public static TextAttributesKey tokenAttributesKey(IElementType tokenType) {
+    return ATTRIBUTES.get(tokenType);
+  }
+
   public Lexer getHighlightingLexer() {
-    return new HaxeLexer();
+    return new HaxeHighlightingLexer(myProject, myFile);
   }
 
-  @Nonnull
   public TextAttributesKey[] getTokenHighlights(IElementType tokenType) {
     return pack(ATTRIBUTES.get(tokenType));
   }

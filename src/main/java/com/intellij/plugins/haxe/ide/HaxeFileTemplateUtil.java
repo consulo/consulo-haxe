@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,61 +17,111 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.plugins.haxe.nmml.NMMLFileType;
 import consulo.fileTemplate.FileTemplate;
 import consulo.fileTemplate.FileTemplateManager;
-import consulo.haxe.icon.HaxeIconGroup;
-import consulo.platform.base.icon.PlatformIconGroup;
-import consulo.ui.image.Image;
-import consulo.util.collection.ContainerUtil;
+import consulo.fileTemplate.FileTemplateUtil;
+import consulo.project.Project;
+import consulo.util.lang.function.Condition;
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiElement;
 import consulo.util.collection.SmartList;
+import consulo.util.lang.TriConsumer;
+import consulo.util.collection.ContainerUtil;
+import icons.HaxeIcons;
 
-import jakarta.annotation.Nonnull;
-
+import javax.swing.*;
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.Properties;
+import consulo.ui.image.Image;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 public class HaxeFileTemplateUtil {
-    private final static String HAXE_TEMPLATE_PREFIX = "Haxe ";
+  private final static String HAXE_TEMPLATE_PREFIX = "Haxe";
 
-    public static List<FileTemplate> getApplicableTemplates() {
-        return getApplicableTemplates(fileTemplate -> HaxeFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension()));
+  // Internal file-template names: must match the <internalFileTemplate> entries
+  // in plugin.xml and the fileTemplates/internal/*.ft file names.
+  public static final String CLASS_TEMPLATE = "Haxe Class";
+  public static final String INTERFACE_TEMPLATE = "Haxe Interface";
+  public static final String ENUM_TEMPLATE = "Haxe Enum";
+  public static final String ABSTRACT_TEMPLATE = "Haxe Abstract";
+
+  public static final List<String> TYPE_TEMPLATE_NAMES = List.of(
+    CLASS_TEMPLATE,
+    INTERFACE_TEMPLATE,
+    ENUM_TEMPLATE,
+    ABSTRACT_TEMPLATE
+  );
+
+  public static List<FileTemplate> getApplicableTemplates(Project project) {
+    return getApplicableTemplates(project, fileTemplate -> HaxeFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension()));
+  }
+
+  public static List<FileTemplate> getNMMLTemplates(Project project) {
+    return getApplicableTemplates(project, fileTemplate -> NMMLFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension()));
+  }
+
+  public static List<FileTemplate> getApplicableTemplates(Project project, Condition<FileTemplate> filter) {
+    List<FileTemplate> applicableTemplates = new SmartList<FileTemplate>();
+    applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance(project).getInternalTemplates(), filter));
+    applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance(project).getAllTemplates(), filter));
+    return applicableTemplates;
+  }
+
+  /** Offers each template as a kind: its short name, its icon and the template name the kind creates from. */
+  public static void addTemplateKinds(List<FileTemplate> templates, TriConsumer<String, Image, String> addKind) {
+    for (FileTemplate fileTemplate : templates) {
+      String templateName = fileTemplate.getName();
+      addKind.accept(getTemplateShortName(templateName), getTemplateIcon(templateName), templateName);
+    }
+  }
+
+  public static String getTemplateShortName(String templateName) {
+    if (templateName.startsWith(HAXE_TEMPLATE_PREFIX)) {
+      // template names follow the platform's spaced convention ("Haxe Class")
+      return templateName.substring(HAXE_TEMPLATE_PREFIX.length()).trim();
+    }
+    return templateName;
+  }
+
+  public static Image getTemplateIcon(String name) {
+    name = getTemplateShortName(name);
+    if ("Class".equals(name)) {
+      return HaxeIcons.Class;
+    }
+    else if ("Interface".equals(name)) {
+      return HaxeIcons.Interface;
+    }
+    else if ("Enum".equals(name)) {
+      return HaxeIcons.Enum;
+    }
+    else if ("Abstract".equals(name)) {
+      return HaxeIcons.Abstract;
+    }
+    else if ("Module".equals(name)) {
+      return HaxeIcons.Module;
     }
 
-    public static List<FileTemplate> getNMMLTemplates() {
-        return getApplicableTemplates(fileTemplate -> NMMLFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension()));
-    }
+    return HaxeIcons.HAXE_LOGO;
+  }
 
-    public static List<FileTemplate> getApplicableTemplates(Predicate<FileTemplate> filter) {
-        List<FileTemplate> applicableTemplates = new SmartList<>();
-        applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance().getInternalTemplates(), filter));
-        applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance().getAllTemplates(), filter));
-        return applicableTemplates;
-    }
+  public static PsiElement createType(String className,
+                                      String generics,
+                                      String packageName,
+                                      PsiDirectory directory,
+                                      String templateName,
+                                      java.lang.@org.jspecify.annotations.Nullable ClassLoader classLoader) throws Exception {
 
-    public static String getTemplateShortName(String templateName) {
-        if (templateName.startsWith(HAXE_TEMPLATE_PREFIX)) {
-            return templateName.substring(HAXE_TEMPLATE_PREFIX.length());
-        }
-        return templateName;
-    }
+    Project project = directory.getProject();
+    final Properties props = new Properties(FileTemplateManager.getInstance(project).getDefaultProperties());
+    props.setProperty(FileTemplate.ATTRIBUTE_NAME, className + generics);
+    props.setProperty(FileTemplate.ATTRIBUTE_PACKAGE_NAME, packageName);
 
-    @Nonnull
-    public static Image getTemplateIcon(String name) {
-        name = getTemplateShortName(name);
-        if ("Class".equals(name)) {
-            return PlatformIconGroup.nodesClass();
-        }
-        else if ("Interface".equals(name)) {
-            return PlatformIconGroup.nodesInterface();
-        }
-        else if ("Enum".equals(name)) {
-            return PlatformIconGroup.nodesEnum();
-        }
-        return HaxeIconGroup.haxe();
-    }
+    final FileTemplate template = FileTemplateManager.getInstance(project).getInternalTemplate(templateName);
+
+    return FileTemplateUtil.createFromTemplate(template, className, props, directory, classLoader);
+  }
 }

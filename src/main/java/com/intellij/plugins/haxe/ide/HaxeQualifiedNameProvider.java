@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,18 +18,23 @@
  */
 package com.intellij.plugins.haxe.ide;
 
+import consulo.language.editor.QualifiedNameProvider;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.util.EditorModificationUtil;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.editor.QualifiedNameProvider;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiNamedElement;
 import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
-import jakarta.annotation.Nullable;
+import java.util.List;
+import consulo.codeEditor.util.EditorModificationUtil;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
@@ -36,10 +44,10 @@ public class HaxeQualifiedNameProvider implements QualifiedNameProvider {
   @Override
   public PsiElement adjustElementToCopy(PsiElement element) {
     if (element instanceof HaxeCallExpression) {
-      element = ((HaxeCallExpression) element).getExpression();
+      element = ((HaxeCallExpression)element).getExpression();
     }
     if (element instanceof HaxeReference) {
-      element = ((HaxeReference) element).resolve();
+      element = ((HaxeReference)element).resolve();
     }
     if (element instanceof HaxeComponentName) {
       return element.getParent();
@@ -49,13 +57,13 @@ public class HaxeQualifiedNameProvider implements QualifiedNameProvider {
 
   @Override
   public String getQualifiedName(PsiElement element) {
-    if (element instanceof HaxeClass) {
-      return ((HaxeClass) element).getQualifiedName();
+    if (element instanceof HaxeClass haxeClass) {
+      return haxeClass.getQualifiedName();
     }
     final HaxeComponentType componentType = HaxeComponentType.typeOf(element);
     if (componentType == HaxeComponentType.METHOD || componentType == HaxeComponentType.FIELD) {
-      final String name = ((HaxeComponent) element).getName();
-      final HaxeClass haxeClass = PsiTreeUtil.getParentOfType(element, HaxeClass.class, true);
+      final String name = ((PsiNamedElement)element).getName();
+      final HaxeClass haxeClass = PsiTreeUtil.getStubOrPsiParentOfType(element, HaxeClass.class);
       if (name != null && haxeClass != null) {
         return haxeClass.getQualifiedName() + "#" + name;
       }
@@ -69,19 +77,25 @@ public class HaxeQualifiedNameProvider implements QualifiedNameProvider {
     final int index = fqn.indexOf("#");
     if (index == -1) {
       final HaxeClass haxeClass =
-          HaxeResolveUtil.findClassByQName(fqn, PsiManager.getInstance(project), GlobalSearchScope.projectScope(project));
+        HaxeResolveUtil.findClassByQName(fqn, PsiManager.getInstance(project), GlobalSearchScope.projectScope(project));
       return haxeClass == null ? null : haxeClass.getComponentName();
     }
     final HaxeClass haxeClass =
-        HaxeResolveUtil.findClassByQName(fqn.substring(0, index), PsiManager.getInstance(project), GlobalSearchScope.projectScope(project));
+      HaxeResolveUtil.findClassByQName(fqn.substring(0, index), PsiManager.getInstance(project), GlobalSearchScope.projectScope(project));
     if (haxeClass == null) {
       return null;
     }
     final String memberName = fqn.substring(index + 1);
-    HaxeNamedComponent namedComponent = haxeClass.findMethodByName(memberName);
-    if (namedComponent == null) {
-      namedComponent = haxeClass.findFieldByName(memberName);
+    List<HaxeNamedComponent> haxeMethodByName = haxeClass.findHaxeMethodByName(memberName, null);
+    if (haxeMethodByName.isEmpty()) {
+      return haxeClass.findHaxeFieldByName(memberName, null);
+    }else {
+      return haxeMethodByName.getFirst();
     }
-    return namedComponent == null ? null : namedComponent.getComponentName();
+  }
+
+  @Override
+  public void insertQualifiedName(String fqn, PsiElement element, Editor editor, Project project) {
+    EditorModificationUtil.insertStringAtCaret(editor, fqn);
   }
 }

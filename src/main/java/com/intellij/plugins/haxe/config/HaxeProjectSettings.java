@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017-2019 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,63 +18,130 @@
  */
 package com.intellij.plugins.haxe.config;
 
-import consulo.annotation.component.ComponentScope;
-import consulo.annotation.component.ServiceAPI;
-import consulo.annotation.component.ServiceImpl;
 import consulo.component.persist.PersistentStateComponent;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
-import consulo.ide.ServiceManager;
 import consulo.project.Project;
-import consulo.util.collection.ContainerUtil;
+import consulo.util.lang.function.Condition;
 import consulo.util.lang.StringUtil;
-import jakarta.inject.Singleton;
+import com.intellij.plugins.haxe.util.HaxeModificationTracker;
+import com.intellij.plugins.haxe.util.HaxeTrackedModifiable;
+import consulo.util.collection.ContainerUtil;
 import org.jdom.Element;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
+@State(
+  name = "HaxeProjectSettings",
+  storages = {
+    @Storage("haxe.xml")
+  }
+)
 @Singleton
-@State(name = "HaxeProjectSettings", storages = @Storage("haxe.xml"))
-@ServiceAPI(ComponentScope.PROJECT)
 @ServiceImpl
-public class HaxeProjectSettings implements PersistentStateComponent<Element> {
-    public static final String HAXE_SETTINGS = "HaxeProjectSettings";
-    public static final String DEFINES = "defines";
-    private String myCompilerDefinitions = "";
+@ServiceAPI(ComponentScope.PROJECT)
+public class HaxeProjectSettings implements PersistentStateComponent<Element>, HaxeTrackedModifiable {
+  public static final String HAXE_SETTINGS = "HaxeProjectSettings";
+  public static final String DEFINES = "defines";
+  public static final String AUTO_DETECT_DEFINES = "auto_detect_defines";
+  public static final String AUTO_DETECT_REFERENCES = "auto_detect_references";
+  private String userCompilerDefinitions = "";
+  private boolean autoDetectDefinitions = true;
+  private boolean detectCodeReferencesInConsole = true;
+  private HaxeModificationTracker tracker = new HaxeModificationTracker(getClass().getName());
 
-    public Set<String> getUserCompilerDefinitionsAsSet() {
-        return new HashSet<>(Arrays.asList(getCompilerDefinitions()));
-    }
+  public Set<String> getUserCompilerDefinitionsAsSet() {
+    return new HashSet<String>(Arrays.asList(getUserCompilerDefinitions()));
+  }
 
-    public static HaxeProjectSettings getInstance(Project project) {
-        return ServiceManager.getService(project, HaxeProjectSettings.class);
-    }
+  public static HaxeProjectSettings getInstance(Project project) {
+    return project.getService(HaxeProjectSettings.class);
+  }
 
-    public String[] getCompilerDefinitions() {
-        return myCompilerDefinitions.split(",");
-    }
+  public String[] getUserCompilerDefinitions() {
+    // TODO: Bug here, if there are definitions that contain commas (e.g. mylib_version="2,4,3")
+    return userCompilerDefinitions.split(",");
+  }
 
-    public void setCompilerDefinitions(String[] compilerDefinitions) {
-        this.myCompilerDefinitions = StringUtil.join(ContainerUtil.filter(compilerDefinitions, s -> s != null && !s.isEmpty()), ",");
-    }
+  public Map<String, String> getUserCompilerDefinitionMap() {
+    Map<String, String> defintionMap = new HashMap<>();
+    String[] definitions = getUserCompilerDefinitions();
+    for (String def : definitions) {
+      if (def.trim().isEmpty()) continue;
 
-    @Override
-    public void loadState(Element state) {
-        myCompilerDefinitions = state.getAttributeValue(DEFINES, "");
-    }
+      String[] split = def.split("=", 2);
 
-    @Override
-    public Element getState() {
-        if (myCompilerDefinitions.isEmpty()) {
-            return null;
-        }
-        Element element = new Element(HAXE_SETTINGS);
-        element.setAttribute(DEFINES, myCompilerDefinitions);
-        return element;
+      // Dashes are subtraction operators, so definitions (on the command line) that
+      // contain dashes are mapped to an equivalent using underscores (when looking up definitions).
+      String key = split[0];
+      String value = split.length > 1 ? split[1] : null;
+      defintionMap.put(key, value == null ? "" : value);
+
+
     }
+    return defintionMap;
+  }
+
+  public void setUserCompilerDefinitions(String[] userCompilerDefinitions) {
+    this.userCompilerDefinitions = StringUtil.join(ContainerUtil.filter(userCompilerDefinitions, new Condition<String>() {
+      @Override
+      public boolean value(String s) {
+        return s != null && !s.isEmpty();
+      }
+    }), ",");
+    tracker.notifyUpdated();
+  }
+
+  @Override
+  public void loadState(Element state) {
+    userCompilerDefinitions = state.getAttributeValue(DEFINES, "");
+    String defines = state.getAttributeValue(AUTO_DETECT_DEFINES);
+    String references = state.getAttributeValue(AUTO_DETECT_REFERENCES);
+
+    autoDetectDefinitions = Optional.ofNullable(defines).map(Boolean::parseBoolean).orElse(true);
+    detectCodeReferencesInConsole= Optional.ofNullable(references).map(Boolean::parseBoolean).orElse(true);
+
+    tracker.notifyUpdated();
+  }
+
+  @Override
+  public Element getState() {
+    final Element element = new Element(HAXE_SETTINGS);
+    element.setAttribute(DEFINES, userCompilerDefinitions);
+    element.setAttribute(AUTO_DETECT_DEFINES, String.valueOf(autoDetectDefinitions));
+    element.setAttribute(AUTO_DETECT_REFERENCES, String.valueOf(detectCodeReferencesInConsole));
+    return element;
+  }
+
+  @Override
+  public Stamp getStamp() {
+    return tracker.getStamp();
+  }
+
+  @Override
+  public boolean isModifiedSince(Stamp s) {
+    return tracker.isModifiedSince(s);
+  }
+
+  public boolean getAutoDetectDefinitions() {
+    return autoDetectDefinitions;
+  }
+
+  public void setAutoDetectDefinitions(boolean selected) {
+    detectCodeReferencesInConsole = selected;
+  }
+  public boolean getDetectCodeReferencesInConsole() {
+    return autoDetectDefinitions;
+  }
+
+  public void setDetectCodeReferencesInConsole(boolean selected) {
+    detectCodeReferencesInConsole = selected;
+  }
 }

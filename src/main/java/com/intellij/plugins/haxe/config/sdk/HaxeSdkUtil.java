@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2019 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,29 +18,39 @@
  */
 package com.intellij.plugins.haxe.config.sdk;
 
-import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
+import consulo.application.ApplicationManager;
+import consulo.content.bundle.SdkModificator;
+import consulo.content.OrderRootType;
 import consulo.application.util.SystemInfo;
-import consulo.logging.Logger;
-import consulo.process.ExecutionException;
-import consulo.process.cmd.GeneralCommandLine;
-import consulo.process.util.CapturingProcessUtil;
-import consulo.process.util.ProcessOutput;
-import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
 import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileManager;
+import com.intellij.plugins.haxe.display.client.HaxeVersionProbe;
+import com.intellij.plugins.haxe.display.protocol.InitializeResult.SemVer;
+import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
+import com.intellij.plugins.haxe.util.HaxeFileUtil;
+import com.intellij.plugins.haxe.util.HaxeProcessUtil;
+import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
+import com.intellij.plugins.haxe.v2.buildtools.HaxeRuntimeTool;
+import com.intellij.plugins.haxe.v2.buildtools.HaxeToolPathResolver;
+import lombok.CustomLog;
+import org.jspecify.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
 import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
+import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.*;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.base.BinariesOrderRootType;
+
+@CustomLog
 public class HaxeSdkUtil extends HaxeSdkUtilBase {
-  private static final Logger LOG = Logger.getInstance(HaxeSdkUtil.class);
-  private static final Pattern VERSION_MATCHER = Pattern.compile("(\\d+(\\.\\d+)+)");
-  private static final String COMPILER_EXECUTABLE_NAME = "haxe";
-  private static final String HAXELIB_EXECUTABLE_NAME = "haxelib";
+  private static final String UNKNOWN_VERSION = "NA";
 
   @Nullable
   public static HaxeSdkData testHaxeSdk(String path) {
@@ -47,60 +60,117 @@ public class HaxeSdkUtil extends HaxeSdkUtilBase {
       return null;
     }
 
-    final GeneralCommandLine command = new GeneralCommandLine();
-    command.setExePath(exePath);
-    command.addParameter("-help");
-    command.setWorkDirectory(path);
-    command.withCharset(StandardCharsets.UTF_8);
+    // -version is the one spelling every supported compiler knows
+    List<String> command = List.of(exePath, "-version");
 
     try {
-      final ProcessOutput output = CapturingProcessUtil.execAndGetOutput(command);
-
-      if (output.getExitCode() != 0) {
-        LOG.error("haXe compiler exited with invalid exit code: " + output.getExitCode());
+      VirtualFile dir = VirtualFileManager.getInstance().findFileByUrl(HaxeFileUtil.fixUrl(path));
+      List<String> stdout = new ArrayList<>();
+      List<String> stderr = new ArrayList<>();
+      int exitCode;
+      if (ApplicationManager.getApplication().isDispatchThread()) {
+        exitCode = HaxeProcessUtil.runSynchronousProcessOnBackgroundThread(command, dir, stdout, stderr, null, true);
+      }
+      else {
+        exitCode = HaxeProcessUtil.runProcess(command, dir, stdout, stderr, null);
+      }
+      if (exitCode != 0) {
+        log.error("Haxe compiler exited with invalid exit code: " + exitCode);
         return null;
       }
 
-      final String outputString = output.getStdout();
-
-      String haxeVersion = "NA";
-      final Matcher matcher = VERSION_MATCHER.matcher(outputString);
-      if (matcher.find()) {
-        haxeVersion = matcher.group(1);
-      }
-      final HaxeSdkData haxeSdkData = new HaxeSdkData(path, haxeVersion);
+      final HaxeSdkData haxeSdkData = new HaxeSdkData(path, versionOf(stdout, stderr));
       haxeSdkData.setHaxelibPath(getHaxelibPathByFolderPath(path));
-      haxeSdkData.setNekoBinPath(suggestNekoBinPath(path));
+      haxeSdkData.setNekoBinPath(suggestNekoBinPath());
       return haxeSdkData;
     }
-    catch (ExecutionException e) {
-      LOG.info("Exception while executing the process:", e);
+    catch (Exception e) {
+      log.info("Exception while executing the process:", e);
       return null;
     }
   }
 
+  /** The version a {@code -version} answer names, {@code NA} when none: haxe 3 prints it to stderr, haxe 4 and 5 to stdout. */
+  private static String versionOf(List<String> stdout, List<String> stderr) {
+    String answer = String.join("\n", stdout) + "\n" + String.join("\n", stderr);
+    SemVer version = HaxeVersionProbe.parse(answer);
+    return version != null ? version.toString() : UNKNOWN_VERSION;
+  }
+
+  public static void setupSdkPaths(@Nullable VirtualFile sdkRoot, SdkModificator modificator) {
+    if (sdkRoot == null) {
+      return;
+    }
+    for (VirtualFile stdRoot : findStdRoots(sdkRoot)) {
+      modificator.addRoot(stdRoot, SourcesOrderRootType.ID);
+      modificator.addRoot(stdRoot, BinariesOrderRootType.ID);
+    }
+  }
+
+  /** The std folders the SDK's compiler searches that exist, in its order; a missing folder cannot be a root. */
+  private static Set<VirtualFile> findStdRoots(VirtualFile sdkRoot) {
+    Set<VirtualFile> stdRoots = new LinkedHashSet<>();
+    for (String candidate : stdFolderCandidates(sdkRoot)) {
+      VirtualFile stdRoot = findDirectory(candidate);
+      if (stdRoot != null) stdRoots.add(stdRoot);
+    }
+    return stdRoots;
+  }
+
+  private static Set<String> stdFolderCandidates(VirtualFile sdkRoot) {
+    String compilerPath = getCompilerPathByFolderPath(sdkRoot.getPath());
+    if (compilerPath == null) return Set.of();
+
+    Path compilerDirectory = HaxeStdClassPaths.compilerDirectory(Path.of(compilerPath));
+    String stdPathValue = HaxeEnvironmentVariables.value(HAXE_STD_PATH);
+    return HaxeStdClassPaths.candidates(stdPathValue, compilerDirectory, !SystemInfo.isWindows);
+  }
+
   @Nullable
-  private static String suggestNekoBinPath(@Nonnull String path) {
-    String result = System.getenv("NEKOPATH");
-    if (result == null) {
-      result = System.getenv("NEKO_INSTPATH");
+  private static VirtualFile findDirectory(String path) {
+    VirtualFile file = LocalFileSystem.getInstance().findFileByPath(path);
+    return file != null && file.isDirectory() ? file : null;
+  }
+
+  /** The neko a new SDK starts with: the one Neko's own variables name, else the PATH's. */
+  @Nullable
+  private static String suggestNekoBinPath() {
+    return HaxeRuntimeTool.NEKO.fromEnvironmentOrPath(HaxeRuntimeTool.PROCESS_ENVIRONMENT);
+  }
+
+  @Nullable
+  public static String suggestHomePath() {
+    //HAXEPATH is created by windows installer. Used by haxelib.
+    String haxePath = HaxeEnvironmentVariables.value(HAXEPATH);
+    if(haxePath != null) {
+      return haxePath;
     }
-    if (result == null && !SystemInfo.isWindows) {
-      final VirtualFile candidate = VirtualFileManager.getInstance().findFileByUrl("/usr/bin/neko");
-      if (candidate != null && candidate.exists()) {
-        return FileUtil.toSystemIndependentName(candidate.getPath());
-      }
+
+    //Specifies the path to `std` directory in SDK. Used by Haxe compiler.
+    List<String> stdPaths = HaxeEnvironmentVariables.pathList(HAXE_STD_PATH);
+    if(!stdPaths.isEmpty()) {
+      return new File(stdPaths.getFirst()).getParent();
     }
-    if (result == null) {
-      final String parentPath = new File(path).getParent();
-      result = new File(parentPath, "neko").getAbsolutePath();
+
+    //Try to locate SDK path relative to the compiler executable.
+    String compilerPath = canonicalCompilerOnPath();
+    if(compilerPath != null) {
+      return new File(compilerPath).getParent();
     }
-    if (result != null) {
-      result = new File(result, getExecutableName("neko")).getAbsolutePath();
-    }
-    if (result != null && new File(result).exists()) {
-      return FileUtil.toSystemIndependentName(result);
-    }
+
     return null;
+  }
+
+  /** The compiler a PATH lookup finds, canonical (symlinks resolved) so the SDK home derived from it is the real install; null when absent. */
+  @Nullable
+  private static String canonicalCompilerOnPath() {
+    String found = HaxeToolPathResolver.pathDetectedExecutable("haxe");
+    if (found == null) return null;
+    try {
+      return new File(found).getCanonicalPath();
+    }
+    catch (IOException e) {
+      return null;
+    }
   }
 }

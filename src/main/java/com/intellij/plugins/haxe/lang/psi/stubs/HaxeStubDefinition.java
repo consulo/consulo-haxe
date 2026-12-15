@@ -1,0 +1,71 @@
+package com.intellij.plugins.haxe.lang.psi.stubs;
+
+import consulo.language.ast.ASTNode;
+import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.lang.psi.HaxeFile;
+import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeFileStub;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.stub.StubBuilder;
+import consulo.language.psi.stub.DefaultStubBuilder;
+import consulo.haxe.psi.stub.LanguageStubDefinition;
+import consulo.language.psi.stub.PsiFileStub;
+import consulo.language.ast.IElementType;
+
+
+import static com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubFilterUtil.docsConditionalOrSpacing;
+import static com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubFilterUtil.isElementTypeToSkip;
+
+public class HaxeStubDefinition  implements LanguageStubDefinition {
+
+    @Override
+    public boolean shouldBuildStubFor(VirtualFile file) {
+        // NOTE:
+        // We have to skip anything that is part of Conditional compilation as different projects may have
+        // different flags enabled resulting in different stub trees, and since intellij currently only supports
+        // shared / application-wide indexes this will cause problems when more than one Project is open,
+        // or a project with different CC flags is opened that results in a different stub tree in an unchanged file.
+        //
+        // There is an issue for this, but Jetbrains has stated that they wont work on this anytime soon.
+        //https://youtrack.jetbrains.com/issue/IJPL-155859/Introduce-project-scoped-view-of-app-wide-indexes
+
+        return HaxeStubableFileService.isStubable(file);
+    }
+
+
+
+    @Override
+    public int getStubVersion() {
+        return HaxeStubVersions.STUB_VERSION;
+    }
+
+    @Override
+    public StubBuilder getBuilder() {
+        return new DefaultStubBuilder() {
+            @Override
+            protected PsiFileStub<?> createStubForFile(PsiFile file) {
+                String name = file.getName();
+
+                if (file instanceof HaxeFile haxeFile) {
+                    return new HaxeFileStub(haxeFile, name);
+                }
+                return new HaxeFileStub(null, name);
+            }
+
+            /**
+             * attempt at reducing stub creation for anything inside a method/function body.
+             */
+            @Override
+            public boolean skipChildProcessingWhenBuildingStubs(ASTNode parent, ASTNode node) {
+                IElementType currentType = node.getElementType();
+                IElementType parentType = parent.getElementType();
+
+                if(docsConditionalOrSpacing(currentType)) return true;
+
+                // skip method blocks (Note that methods can be created without a block as body)
+                if (isElementTypeToSkip(parentType) || isElementTypeToSkip(currentType)) return true;
+
+                return false;
+            }
+        };
+    }
+}

@@ -1,0 +1,18 @@
+package com.intellij.plugins.haxe.spellchecker;
+
+import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeStringTemplateUtils;
+import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
+import consulo.language.spellcheker.tokenizer.splitter.PlainTextTokenSplitter;
+import consulo.language.spellcheker.tokenizer.EscapeSequenceTokenizer;
+import consulo.language.spellcheker.tokenizer.TokenConsumer;
+
+public class HaxeStringLiteralTokenizer extends EscapeSequenceTokenizer<HaxeStringLiteralExpression> {
+    @Override
+    public void tokenize(HaxeStringLiteralExpression element, TokenConsumer consumer) {
+        if (HaxeStringTemplateUtils.isStringWithtemplates(element)) {
+            consumer.consumeToken(element, HaxeStringTextSplitter.getInstance());
+        } else {
+            consumer.consumeToken(element, PlainTextTokenSplitter.getInstance());
+        }
+    }
+}

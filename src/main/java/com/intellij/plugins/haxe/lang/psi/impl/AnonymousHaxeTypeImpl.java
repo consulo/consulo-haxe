@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2018 Ilya Malanin
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,30 +18,51 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.plugins.haxe.lang.psi.*;
 import consulo.language.ast.ASTNode;
+import consulo.project.Project;
+import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
+import com.intellij.plugins.haxe.model.HaxeAnonymousTypeModel;
+import com.intellij.plugins.haxe.model.type.ResultHolder;
+import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiIdentifier;
+import consulo.haxe.java.psi.PsiClassImplUtil;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
-
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @author: Fedor.Korotkov
  */
 public abstract class AnonymousHaxeTypeImpl extends AbstractHaxePsiClass implements HaxeAnonymousType {
-  public AnonymousHaxeTypeImpl(@Nonnull ASTNode node) {
+  public AnonymousHaxeTypeImpl(ASTNode node) {
     super(node);
   }
 
-  @Nonnull
+  public AnonymousHaxeTypeImpl(HaxeClassStub stub, IElementType nodeType) {
+    super(stub, nodeType);
+  }
+
   @Override
-  public List<HaxeType> getExtendsList() {
-    final HaxeTypeExtends typeExtends = getAnonymousTypeBody().getTypeExtends();
-    if (typeExtends != null) {
-      return Arrays.asList(typeExtends.getType());
-    }
-    return super.getExtendsList();
+  public List<HaxeType> getHaxeExtendsList() {
+    HaxeAnonymousTypeModel model = (HaxeAnonymousTypeModel) getModel();
+    return model.getExtensionTypesPsi();
+  }
+
+  @Override
+  public PsiClass[] getSupers() {
+    HaxeAnonymousTypeModel model = (HaxeAnonymousTypeModel) getModel();
+    return model.getExtendsTypes().stream()
+      .map(ResultHolder::getClassType)
+      .filter(Objects::nonNull)
+      .map(SpecificHaxeClassReference::getHaxeClass)
+      .filter(Objects::nonNull)
+      .toArray(PsiClass[]::new);
   }
 
   @Override
@@ -48,6 +72,28 @@ public abstract class AnonymousHaxeTypeImpl extends AbstractHaxePsiClass impleme
 
   @Override
   public HaxeGenericParam getGenericParam() {
+    // anonymous types can have generics, but they are defined in parent
+    // ex. typedef Iterator<T> = {function next():T;}
+    if (getParent() instanceof HaxeTypeOrAnonymous typeOrAnonymous) {
+      if( typeOrAnonymous.getParent() instanceof  HaxeTypedefDeclaration typedef) {
+        return typedef.getGenericParam();
+      }
+    }
     return null;
   }
+
+  @Nullable
+  @Override
+  public PsiIdentifier getNameIdentifier() {
+    // NOTE:
+    // Avoid dummy nodes (ex. HaxeDummyASTNode) here, it causes problems when PSI tree is changed
+    // if a name/identifier is needed try solving it in a model class instead.
+    return null;
+  }
+
+  @Override
+  public boolean isAnonymousType() {
+    return true;
+  }
+
 }

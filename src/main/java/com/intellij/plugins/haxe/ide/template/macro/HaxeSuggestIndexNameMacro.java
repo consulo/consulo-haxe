@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,55 +17,58 @@
  */
 package com.intellij.plugins.haxe.ide.template.macro;
 
-import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
-import com.intellij.plugins.haxe.util.HaxeMacroUtil;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.haxe.localize.HaxeLocalize;
 import consulo.language.editor.template.Expression;
 import consulo.language.editor.template.ExpressionContext;
 import consulo.language.editor.template.Result;
 import consulo.language.editor.template.TextResult;
 import consulo.language.editor.template.macro.Macro;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
+import com.intellij.plugins.haxe.util.HaxeMacroUtil;
 import consulo.language.psi.PsiElement;
-import consulo.localize.LocalizeValue;
-import consulo.navigation.NavigationItem;
+import java.util.function.Function;
 import consulo.util.collection.ContainerUtil;
-import jakarta.annotation.Nonnull;
 
 import java.util.HashSet;
 import java.util.Set;
+import consulo.localize.LocalizeValue;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeSuggestIndexNameMacro extends Macro {
-    @Override
-    public String getName() {
-        return "haxeSuggestIndexName";
-    }
+  @Override
+  public String getName() {
+    return "haxeSuggestIndexName";
+  }
 
-    @Override
-    public LocalizeValue getPresentableName() {
-        return HaxeLocalize.macroHaxeIndexName();
-    }
+  @Override
+  public LocalizeValue getPresentableName() {
+    return HaxeBundle.messageValue("macro.haxe.index.name");
+  }
 
-    @Nonnull
-    @Override
-    public String getDefaultValue() {
-        return "i";
-    }
+  @Override
+  public String getDefaultValue() {
+    return "i";
+  }
 
-    @Override
-    public Result calculateResult(@Nonnull Expression[] params, ExpressionContext context) {
-        PsiElement at = context.getPsiElementAtStartOffset();
-        Set<HaxeComponentName> variables = HaxeMacroUtil.findVariables(at);
-        Set<String> names = new HashSet<>(ContainerUtil.map(variables, NavigationItem::getName));
-        for (char i = 'i'; i < 'z'; ++i) {
-            if (!names.contains(Character.toString(i))) {
-                return new TextResult(Character.toString(i));
-            }
-        }
-        return null;
+  @Override
+  public Result calculateResult(Expression[] params, ExpressionContext context) {
+    final PsiElement at = context.getPsiElementAtStartOffset();
+    final Set<HaxeComponentName> variables = HaxeMacroUtil.findVariables(at);
+    final Set<String> names = new HashSet<String>(ContainerUtil.map(variables, new Function<HaxeComponentName, String>() {
+      @Override
+      public String apply(HaxeComponentName name) {
+        return name.getName();
+      }
+    }));
+    for (char i = 'i'; i < 'z'; ++i) {
+      if (!names.contains(Character.toString(i))) {
+        return new TextResult(Character.toString(i));
+      }
     }
+    return null;
+  }
 }

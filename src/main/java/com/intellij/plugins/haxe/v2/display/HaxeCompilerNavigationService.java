@@ -1,0 +1,111 @@
+package com.intellij.plugins.haxe.v2.display;
+
+import consulo.application.ApplicationManager;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.display.protocol.DisplayMethods;
+import com.intellij.plugins.haxe.display.protocol.FindReferencesKind;
+import com.intellij.plugins.haxe.display.protocol.Location;
+import com.intellij.plugins.haxe.util.HaxeReadActions;
+import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
+import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.DisplayContext;
+import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.FilePayload;
+import com.intellij.plugins.haxe.v2.display.HaxeCompilerDisplayService.FileRequest;
+import lombok.CustomLog;
+
+import java.util.List;
+import java.util.concurrent.Future;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
+import jakarta.inject.Singleton;
+import jakarta.inject.Inject;
+
+/**
+ * Asks the compilation server for Find Usages ({@code display/references})
+ * and go-to-declaration ({@code display/definition}) at a position in a
+ * file. Both are single, user-initiated requests that block on the network.
+ * Find Usages calls from a progress thread. Go-to-declaration calls under
+ * the read lock, so it uses the variant that runs the request on a pooled
+ * thread and waits cancelably for a bounded time. A file with unsaved
+ * changes is invalidated on the server first, because the server ignores
+ * {@code contents} for a module it has cached. An offset travels as the
+ * server counts it in the text it reads ({@link HaxeServerOffsets}).
+ *
+ * Availability is checked up front, as for completion: a file the compiler
+ * cannot serve gets no request, and a notification, shown once per project,
+ * offers to configure the server or to switch back to the IDE's features.
+ */
+@ServiceAPI(ComponentScope.PROJECT)
+@ServiceImpl
+@Singleton
+@CustomLog
+public final class HaxeCompilerNavigationService {
+
+  private final Project project;
+
+  public static HaxeCompilerNavigationService getInstance(Project project) {
+    return project.getService(HaxeCompilerNavigationService.class);
+  }
+
+  @Inject
+  public HaxeCompilerNavigationService(Project project) {
+    this.project = project;
+  }
+
+  /**
+   * Whether the compiler can answer for this file (see
+   * {@link HaxeCompilerFeatureAvailability}). A false answer shows the
+   * notification, once per project. Call in a read action; no network.
+   */
+  public boolean ensureAvailable(VirtualFile file) {
+    boolean available = HaxeCompilerFeatureAvailability.isAvailable(project, file);
+    if (!available) notifyUnavailableOnce();
+    return available;
+  }
+
+  private void notifyUnavailableOnce() {
+    HaxeCompilerNotifications.getInstance(project).notifyUnavailableOnce(
+      "haxe.compiler.ide.features.unavailable.title",
+      "haxe.compiler.ide.features.unavailable.content",
+      "haxe.compiler.ide.features.unavailable.configure",
+      "haxe.compiler.ide.features.unavailable.use.ide",
+      () -> HaxeCompilerSettings.getInstance(project).setCompilerIdeFeaturesEnabled(false));
+  }
+
+  /** Every reference of the symbol at the offset, declaration excluded; empty when the server gives none. Background thread. */
+  public List<Location> references(VirtualFile file, int offset, FindReferencesKind kind) {
+    return request(file, offset, DisplayMethods.FIND_REFERENCES,
+                   (connected, path, payload) -> connected.client().references(connected.args(), path, payload.serverOffset(), payload.contents(), kind));
+  }
+
+  /** The declarations of the symbol at the offset; empty when the server gives none. Background thread. */
+  public List<Location> definition(VirtualFile file, int offset) {
+    return request(file, offset, DisplayMethods.GOTO_DEFINITION,
+                   (connected, path, payload) -> connected.client().definition(connected.args(), path, payload.serverOffset(), payload.contents()));
+  }
+
+  /**
+   * {@link #definition} for a caller that holds the read lock and so must
+   * not block on the network: the request runs on a pooled thread while the
+   * caller waits cancelably for at most
+   * {@link HaxeCancelableFutures#ANSWER_TIMEOUT_MS}. Empty when the server
+   * gives none or the wait runs out.
+   */
+  public List<Location> definitionUnderReadLock(VirtualFile file, int offset) {
+    Future<List<Location>> request = ApplicationManager.getApplication().executeOnPooledThread(() -> definition(file, offset));
+    String label = "display/definition for " + file.getPath();
+    List<Location> answer = HaxeCancelableFutures.awaitUnderReadLock(request, HaxeCancelableFutures.ANSWER_TIMEOUT_MS, label);
+    return answer == null ? List.of() : answer;
+  }
+
+  private List<Location> request(VirtualFile file, int offset, String method, FileRequest<List<Location>> request) {
+    HaxeCompilerDisplayService displayService = HaxeCompilerDisplayService.getInstance(project);
+    DisplayContext context = HaxeReadActions.compute(() -> displayService.contextFor(file));
+    if (context == null) return List.of();
+    FilePayload payload = HaxeReadActions.compute(() -> HaxeCompilerDisplayService.payloadOf(file, offset));
+    List<Location> locations = displayService.send(context, method, file.getPath(), payload, request);
+    return locations == null ? List.of() : locations;
+  }
+
+}

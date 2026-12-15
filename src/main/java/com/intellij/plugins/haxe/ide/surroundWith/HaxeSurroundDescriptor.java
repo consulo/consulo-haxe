@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,26 +17,30 @@
  */
 package com.intellij.plugins.haxe.ide.surroundWith;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
 import consulo.language.editor.surroundWith.SurroundDescriptor;
 import consulo.language.editor.surroundWith.Surrounder;
 import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatement;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import jakarta.annotation.Nonnull;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeSurroundDescriptor implements SurroundDescriptor {
-  @Nonnull
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   public PsiElement[] getElementsToSurround(PsiFile file, int startOffset, int endOffset) {
     final List<PsiElement> path = UsefulPsiTreeUtil.getPathToParentOfType(file.findElementAt(startOffset), HaxeBlockStatement.class);
@@ -47,10 +53,9 @@ public class HaxeSurroundDescriptor implements SurroundDescriptor {
       result.add(child);
       child = child.getNextSibling();
     }
-    return result.toArray(new PsiElement[result.size()]);
+    return result.toArray(new PsiElement[0]);
   }
 
-  @Nonnull
   @Override
   public Surrounder[] getSurrounders() {
     return new Surrounder[]{
@@ -65,11 +70,5 @@ public class HaxeSurroundDescriptor implements SurroundDescriptor {
   @Override
   public boolean isExclusive() {
     return false;
-  }
-
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
   }
 }

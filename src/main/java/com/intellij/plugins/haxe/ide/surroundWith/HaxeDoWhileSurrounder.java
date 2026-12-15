@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,41 +18,40 @@
  */
 package com.intellij.plugins.haxe.ide.surroundWith;
 
-import consulo.annotation.access.RequiredReadAction;
 import consulo.document.util.TextRange;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.lang.psi.HaxeBlockStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeDoWhileStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
+import com.intellij.plugins.haxe.lang.psi.HaxeGuardedStatement;
+import com.intellij.plugins.haxe.lang.psi.impl.HaxeStatementUtils;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import consulo.haxe.localize.HaxeLocalize;
 import consulo.language.psi.PsiElement;
-import consulo.localize.LocalizeValue;
-import jakarta.annotation.Nonnull;
 
 import java.util.List;
+import consulo.localize.LocalizeValue;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 public class HaxeDoWhileSurrounder extends HaxeManyStatementsSurrounder {
-    @Nonnull
-    @Override
-    protected PsiElement doSurroundElements(PsiElement[] elements, PsiElement parent) {
-        final HaxeDoWhileStatement whileStatement =
-            (HaxeDoWhileStatement) HaxeElementGenerator.createStatementFromText(elements[0].getProject(), "do {\n} while(a);");
-        addStatements(whileStatement.getBlockStatement(), elements);
-        return whileStatement;
-    }
+  @Override
+  protected PsiElement doSurroundElements(PsiElement[] elements, PsiElement parent) {
+    final HaxeDoWhileStatement whileStatement =
+      (HaxeDoWhileStatement)HaxeElementGenerator.createStatementFromText(elements[0].getProject(), "do {\n} while(a);");
+    HaxeBlockStatement blockStatement = whileStatement.getBody().getBlockStatement();
+    addStatements(blockStatement, elements);
+    return whileStatement;
+  }
 
-    @Override
-    @RequiredReadAction
-    protected TextRange getSurroundSelectionRange(PsiElement element) {
-        final List<HaxeExpression> expressionList = ((HaxeDoWhileStatement) element).getExpressionList();
-        return expressionList.get(expressionList.size() - 1).getTextRange();
-    }
+  @Override
+  protected TextRange getSurroundSelectionRange(PsiElement element) {
+    final List<HaxeExpression> expressionList = HaxeStatementUtils.getExpressionList(element);
+    return expressionList.get(expressionList.size() - 1).getTextRange();
+  }
 
-    @Nonnull
-    @Override
-    public LocalizeValue getTemplateDescription() {
-        return HaxeLocalize.haxeSurrounderDoWhile();
-    }
+  @Override
+  public LocalizeValue getTemplateDescription() {
+    return HaxeBundle.messageValue("haxe.surrounder.do.while");
+  }
 }

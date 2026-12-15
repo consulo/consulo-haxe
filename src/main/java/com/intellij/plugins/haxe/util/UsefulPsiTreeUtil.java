@@ -2,6 +2,8 @@
  * Copyright 2000-2013 JetBrains s.r.o.
  * Copyright 2014-2014 AS3Boyan
  * Copyright 2014-2014 Elias Ku
+ * Copyright 2017-2018 Ilya Malanin
+ * Copyright 2019-2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,477 +19,420 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.plugins.haxe.lang.psi.*;
-import consulo.annotation.access.RequiredReadAction;
-import consulo.application.util.query.Query;
 import consulo.language.ast.ASTNode;
-import consulo.language.ast.IElementType;
-import consulo.language.psi.*;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.module.content.DirectoryIndex;
+import consulo.document.Document;
 import consulo.project.Project;
+import consulo.util.lang.function.Condition;
+import consulo.document.util.TextRange;
+import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
+import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.lang.util.HaxeAstUtil;
+import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
+import com.intellij.plugins.haxe.model.type.ResultHolder;
+import consulo.language.psi.PsiComment;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.ast.IElementType;
+import consulo.language.psi.util.PsiTreeUtil;
 import consulo.util.collection.ArrayUtil;
 import consulo.util.collection.SmartList;
-import consulo.virtualFileSystem.VirtualFile;
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
-import java.util.*;
-import java.util.function.Predicate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
-public class UsefulPsiTreeUtil
-{
-	@Nullable
-	@RequiredReadAction
-	public static PsiElement getFirstChildSkipWhiteSpacesAndComments(@Nullable PsiElement root)
-	{
-		if(root == null)
-		{
-			return null;
-		}
-		for(PsiElement child : root.getChildren())
-		{
-			if(!isWhitespaceOrComment(child))
-			{
-				return child;
-			}
-		}
-		return null;
-	}
+public class UsefulPsiTreeUtil {
+  @Nullable
+  public static PsiElement getFirstChildSkipWhiteSpacesAndComments(@Nullable PsiElement root) {
+    if (root == null) return null;
+    for (PsiElement child : root.getChildren()) {
+      if (!isWhitespaceOrComment(child)) {
+        return child;
+      }
+    }
+    return null;
+  }
 
-	@Nullable
-	@RequiredReadAction
-	public static PsiElement getPrevSiblingSkipWhiteSpacesAndComments(@Nullable PsiElement sibling, boolean strictly)
-	{
-		return getPrevSiblingSkipingCondition(sibling, UsefulPsiTreeUtil::isWhitespaceOrComment, strictly);
-	}
+  @Nullable
+  public static PsiElement getPrevSiblingSkipWhiteSpacesAndComments(@Nullable PsiElement sibling, boolean strictly) {
+    return getPrevSiblingSkippingCondition(sibling, UsefulPsiTreeUtil::isWhitespaceOrComment, strictly);
+  }
 
-	@Nullable
-	@RequiredReadAction
-	public static PsiElement getPrevSiblingSkipWhiteSpaces(@Nullable PsiElement sibling, boolean strictly)
-	{
-		return getPrevSiblingSkipingCondition(sibling, element -> element instanceof PsiWhiteSpace, strictly);
-	}
+  @Nullable
+  public static PsiElement getPrevSiblingSkipWhiteSpaces(@Nullable PsiElement sibling, boolean strictly) {
+    return getPrevSiblingSkippingCondition(sibling, new Condition<PsiElement>() {
+      @Override
+      public boolean value(PsiElement element) {
+        return element instanceof PsiWhiteSpace;
+      }
+    }, strictly);
+  }
 
-	@Nullable
-	@RequiredReadAction
-	public static PsiElement getPrevSiblingSkipingCondition(@Nullable PsiElement sibling, Predicate<PsiElement> condition, boolean strictly)
-	{
-		if(sibling == null)
-		{
-			return null;
-		}
-		PsiElement result = strictly ? sibling.getPrevSibling() : sibling;
-		while(result != null && condition.test(result))
-		{
-			result = result.getPrevSibling();
-		}
-		return result;
-	}
+  @Nullable
+  public static PsiElement getPrevSiblingSkippingCondition(@Nullable PsiElement sibling,
+                                                           Condition<PsiElement> condition,
+                                                           boolean strictly) {
+    if (sibling == null) return null;
+    PsiElement result = strictly ? sibling.getPrevSibling() : sibling;
+    while (result != null && condition.value(result)) {
+      result = result.getPrevSibling();
+    }
+    return result;
+  }
 
-	@Nullable
-	public static ASTNode getPrevSiblingSkipWhiteSpacesAndComments(@Nullable ASTNode sibling)
-	{
-		if(sibling == null)
-		{
-			return null;
-		}
-		ASTNode result = sibling.getTreePrev();
-		while(result != null && isWhitespaceOrComment(result.getPsi()))
-		{
-			result = result.getTreePrev();
-		}
-		return result;
-	}
+  @Nullable
+  public static PsiElement getNextSiblingSkippingCondition(@Nullable PsiElement sibling,
+                                                           Condition<PsiElement> condition,
+                                                           boolean strictly) {
+    if (sibling == null) return null;
+    PsiElement result = strictly ? sibling.getNextSibling() : sibling;
+    while (result != null && condition.value(result)) {
+      result = result.getNextSibling();
+    }
+    return result;
+  }
 
-	public static boolean isWhitespaceOrComment(PsiElement element)
-	{
-		return element instanceof PsiWhiteSpace || element instanceof PsiComment;
-	}
+  @Nullable
+  public static ASTNode getPrevSiblingSkipWhiteSpacesAndComments(@Nullable ASTNode sibling) {
+    if (sibling == null) return null;
+    ASTNode result = sibling.getTreePrev();
+    while (result != null && isWhitespaceOrComment(result)) {
+      result = result.getTreePrev();
+    }
+    return result;
+  }
+  @Nullable
+  public static ASTNode getPrevSiblingSkipWhiteSpaces(@Nullable ASTNode sibling) {
+    if (sibling == null) return null;
+    ASTNode result = sibling.getTreePrev();
+    while (result != null && isWhitespace(result.getPsi())) {
+      result = result.getTreePrev();
+    }
+    return result;
+  }
 
-	@Nullable
-	@RequiredReadAction
-	public static HaxeImportStatementRegular findImportByClassName(@Nonnull PsiElement psiElement, String className)
-	{
-		final List<HaxeImportStatementRegular> haxeImportStatementList = getAllImportStatements(psiElement);
-		for(HaxeImportStatementRegular importStatement : haxeImportStatementList)
-		{
-			if(importStatementForClassName(importStatement, className))
-			{
-				return importStatement;
-			}
-		}
-		return null;
-	}
+  @Nullable
+  public static ASTNode getNextSiblingSkipWhiteSpacesAndComments(@Nullable ASTNode sibling) {
+    if (sibling == null) return null;
+    ASTNode result = sibling.getTreeNext();
+    while (result != null && isWhitespaceOrComment(result.getPsi())) {
+      result = result.getTreeNext();
+    }
+    return result;
+  }
+  @Nullable
+  public static ASTNode getNextSiblingSkipWhiteSpaces(@Nullable ASTNode sibling) {
+    if (sibling == null) return null;
+    ASTNode result = sibling.getTreeNext();
+    while (result != null && isWhitespace(result.getPsi())) {
+      result = result.getTreeNext();
+    }
+    return result;
+  }
 
-	@Nullable
-	@RequiredReadAction
-	public static HaxeImportStatementWithInSupport findImportWithInByClassName(@Nonnull PsiElement psiElement, String className)
-	{
-		final List<HaxeImportStatementWithInSupport> haxeImportStatementList = getAllInImportStatements(psiElement);
-		for(HaxeImportStatementWithInSupport importStatement : haxeImportStatementList)
-		{
-			if(importInStatementForClassName(importStatement, className))
-			{
-				return importStatement;
-			}
-		}
-		return null;
-	}
+  @Nullable
+  public static ASTNode getNextSiblingOfType(@Nullable ASTNode sibling, IElementType... types) {
+    ASTNode next = sibling;
+    while (null != next && !HaxeAstUtil.isOfType(next, types)) {
+      next = next.getTreeNext();
+    }
+    return next;
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static boolean importStatementForClassName(HaxeImportStatementRegular importStatement, String className)
-	{
-		final HaxeImportStatementRegular regularImport = importStatement;
-		if(regularImport != null)
-		{
-			final HaxeExpression expression = regularImport.getReferenceExpression();
-			final String qName = expression.getText();
-			return qName.endsWith("." + className);
-		}
-		// TODO: other import types (inject util logic to ImportStatement?)
-		return false;
-	}
+  @Nullable
+  public static ASTNode getPrevSiblingOfType(@Nullable ASTNode sibling, IElementType... types) {
+    ASTNode prev = sibling;
+    while (null != prev && !HaxeAstUtil.isOfType(prev, types)) {
+      prev = prev.getTreePrev();
+    }
+    return prev;
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static boolean importInStatementForClassName(HaxeImportStatementWithInSupport importStatementWithInSupport, String classname)
-	{
-		HaxeIdentifier identifier = importStatementWithInSupport.getIdentifier();
-		if(identifier != null)
-		{
-			String qName = identifier.getText();
-			return qName.contentEquals(classname);
-		}
-		return false;
-	}
+  public static boolean isWhitespaceOrComment(ASTNode node) {
+    return isWhitespaceOrComment(node.getPsi());
+  }
+  public static boolean isHaxePsiToken(PsiElement element) {
+    return element instanceof HaxePsiToken;
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static String getQNameForImportStatementWithWildcardType(HaxeImportStatementWithWildcard importStatement)
-	{
-		final HaxeExpression expression = importStatement.getReferenceExpression();
-		String qName = expression.getText();
-		qName = qName.substring(0, qName.length() - 2);
-		return qName;
-	}
+  public static boolean isWhitespaceOrComment(PsiElement element) {
+    return element instanceof PsiWhiteSpace || element instanceof PsiComment;
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static boolean importStatementWithWildcardTypeForClassName(HaxeImportStatementWithWildcard importStatement, String className)
-	{
-		if(importStatement != null)
-		{
-			return getQNameForImportStatementWithWildcardType(importStatement).endsWith(className);
-		}
-		// TODO: other import types (inject util logic to ImportStatement?)
-		return false;
-	}
+  public static boolean isComment(PsiElement element) {
+    return  element instanceof PsiComment;
+  }
+
+  public static boolean isWhitespace(PsiElement element) {
+    return element instanceof PsiWhiteSpace;
+  }
+  public static boolean isWhitespaceOrCommentButNotDocs(PsiElement element) {
+    return element instanceof PsiWhiteSpace
+           || (element instanceof PsiComment comment  && comment.getTokenType() != HaxeTokenTypeSets.DOC_COMMENT);
+  }
+
+  private static void populateClassesList(List<HaxeClass> classList, Project project, VirtualFile file) {
+    VirtualFile[] files = file.getChildren();
+    for (VirtualFile virtualFile : files) {
+      if (virtualFile.getFileType().equals(HaxeFileType.INSTANCE)) {
+        PsiFile psiFile = PsiManager.getInstance(project).findFile(virtualFile);
+
+        String nameWithoutExtension = virtualFile.getNameWithoutExtension();
+
+        List<HaxeClass> haxeClassList = HaxeResolveUtil.findComponentDeclarations(psiFile);
+        for (HaxeClass haxeClass : haxeClassList) {
+          if (Objects.equals(haxeClass.getName(), nameWithoutExtension)) {
+            classList.add(haxeClass);
+          }
+        }
+      }
+    }
+  }
+
+  public static List<HaxeClass> getClassesInDirectory(Project project, VirtualFile file) {
+    List<HaxeClass> classList = new ArrayList<HaxeClass>();
+    populateClassesList(classList, project, file);
+    return classList;
+  }
+
+  @Nullable
+  public static <T> T getParentOfType(@Nullable PsiElement element, Class<? extends T> aClass) {
+    if (element == null || element instanceof PsiFile) {
+      return null;
+    }
+
+    // Don't start with the passed element.
+    element = element.getParent();
+    while (element != null && !(element instanceof PsiFile)) {
+      if (aClass.isInstance(element)) {
+        //noinspection unchecked
+        return (T)element;
+      }
+      element = element.getParent();
+    }
+    return null;
+  }
+
+  @Nullable
+  public static PsiElement getParent(@Nullable PsiElement element, IElementType elementType) {
+    if (element == null || element instanceof PsiFile) {
+      return null;
+    }
+
+    element = element.getParent();
+    while (element != null && !(element instanceof PsiFile)) {
+      if (element.getNode().getElementType() == elementType) {
+        return element;
+      }
+      element = element.getParent();
+    }
+    return null;
+  }
+
+  @Nullable
+  public static <T extends PsiElement, K extends PsiElement> T  findParentOfTypeButStopIfTypeIs(PsiElement element,  Class<T> toFind, Class<K> toStop) {
+    PsiElement parent = element.getParent();
+    while (parent != null) {
+      if (toFind.isInstance(parent)) {
+        return (T)parent;
+      }else if(toStop.isInstance(parent)) {
+        return null;
+      }
+      parent = parent.getParent();
+    }
+    return null;
+  }
 
 
-	@Nonnull
-	@RequiredReadAction
-	public static String getPackageStatementForImportStatementWithWildcard(HaxeImportStatementWithWildcard importStatementWithWildcard)
-	{
-		String text = importStatementWithWildcard.getReferenceExpression().getText();
-		String packageStatement = text.substring(0, text.length() - 2);
-		return packageStatement;
-	}
+  @Nullable
+  public static List<PsiElement> getPathToParentOfType(@Nullable PsiElement element,
+                                                       Class<? extends PsiElement> aClass) {
+    if (element == null) return null;
+    final List<PsiElement> result = new ArrayList<PsiElement>();
+    while (element != null) {
+      result.add(element);
+      if (aClass.isInstance(element)) {
+        return result;
+      }
+      if (element instanceof PsiFile) return null;
+      element = element.getParent();
+    }
 
-	@Nonnull
-	@RequiredReadAction
-	public static List<HaxeClass> getClassesForImportStatementWithWildcard(HaxeImportStatementWithWildcard importStatementWithWildcard)
-	{
-		List<HaxeClass> classList = new ArrayList<HaxeClass>();
+    return null;
+  }
 
-		String packageStatement = getPackageStatementForImportStatementWithWildcard(importStatementWithWildcard);
-		Project project = importStatementWithWildcard.getProject();
-		VirtualFile[] virtualDirectoriesForPackage = getVirtualDirectoriesForPackage(packageStatement, project);
-		for(VirtualFile file : virtualDirectoriesForPackage)
-		{
-			VirtualFile[] files = file.getChildren();
-			for(VirtualFile virtualFile : files)
-			{
-				if(virtualFile.getFileType().equals(HaxeFileType.HAXE_FILE_TYPE))
-				{
-					PsiFile psiFile = PsiManager.getInstance(project).findFile(virtualFile);
+  @Nullable
+  public static HaxePsiCompositeElement getChildOfType(@Nullable HaxePsiCompositeElement element, @Nullable IElementType elementType) {
+    if (element == null) return null;
+    for (HaxePsiCompositeElement child : PsiTreeUtil.getChildrenOfTypeAsList(element, HaxePsiCompositeElement.class)) {
+      if (child.getTokenType() == elementType) {
+        return child;
+      }
+    }
+    return null;
+  }
 
-					String nameWithoutExtension = virtualFile.getNameWithoutExtension();
+  @Nullable
+  public static <T extends PsiElement> T[] getChildrenOfType(@Nullable PsiElement element,
+                                                             Class<T> aClass,
+                                                             @Nullable PsiElement lastParent) {
+    if (element == null) return null;
 
-					List<HaxeClass> haxeClassList = HaxeResolveUtil.findComponentDeclarations(psiFile);
-					for(HaxeClass haxeClass : haxeClassList)
-					{
-						if(haxeClass.getName().equals(nameWithoutExtension))
-						{
-							classList.add(haxeClass);
-						}
-					}
-				}
-			}
-		}
-		return classList;
-	}
+    List<T> result = null;
+    for (PsiElement child = element.getFirstChild(); child != null; child = child.getNextSibling()) {
+      if (lastParent == child) {
+        break;
+      }
+      if (aClass.isInstance(child)) {
+        if (result == null) result = new SmartList<T>();
+        //noinspection unchecked
+        result.add((T)child);
+      }
+    }
+    return result == null ? null : ArrayUtil.toObjectArray(result, aClass);
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static boolean importStatementWithWildcardForClassName(HaxeImportStatementWithWildcard importStatementWithWildcard, String classname)
-	{
-		if(!Character.isUpperCase(classname.charAt(0)))
-		{
-			return false;
-		}
+  static public <T extends PsiElement> T getAncestor(PsiElement element, Class<T> clazz) {
+    if (element == null) return null;
+    // skip object literals
+    if(element instanceof HaxeObjectLiteral literal) return getAncestor(literal.getParent(), clazz);
+    if (clazz.isAssignableFrom(element.getClass())) return (T)element;
+    // detached code fragments (debugger evaluate / jump-to-source) end the parent chain at the
+    // fragment file; continue through the creation context so the walk behaves as if the
+    // fragment's text were written at that position (e.g. `this` typing in the evaluate view)
+    if (element instanceof HaxeExpressionCodeFragment fragment) return getAncestor(fragment.getContext(), clazz);
+    return getAncestor(element.getParent(), clazz);
+  }
 
-		String packageStatement = getPackageStatementForImportStatementWithWildcard(importStatementWithWildcard);
-		Project project = importStatementWithWildcard.getProject();
-		VirtualFile[] virtualDirectoriesForPackage = getVirtualDirectoriesForPackage(packageStatement, project);
-		for(VirtualFile file : virtualDirectoriesForPackage)
-		{
-			VirtualFile[] files = file.getChildren();
-			for(VirtualFile virtualFile : files)
-			{
-				if(virtualFile.getFileType().equals(HaxeFileType.HAXE_FILE_TYPE))
-				{
-					PsiFile psiFile = PsiManager.getInstance(project).findFile(virtualFile);
+  static public <T extends PsiElement> T getChild(PsiElement element, Class<T> clazz) {
+    if (element == null) return null;
+    for (PsiElement psiElement : element.getChildren()) {
+      if (clazz.isAssignableFrom(psiElement.getClass())) return (T)psiElement;
+    }
+    return null;
+  }
 
-					String nameWithoutExtension = virtualFile.getNameWithoutExtension();
+  @Nullable
+  public static PsiElement getChild(@Nullable PsiElement element, @Nullable IElementType elementType) {
+    if (element == null || elementType == null) return null;
+    for (PsiElement child : element.getChildren()) {
+      if (child.getNode().getElementType() == elementType) {
+        return child;
+      }
+    }
+    return null;
+  }
 
-					if(!nameWithoutExtension.equals(classname))
-					{
-						continue;
-					}
+  static public <T extends PsiElement> T getLastChild(PsiElement element, Class<T> clazz, @Nullable T stub) {
+    if (element == null) return stub;
+    for (PsiElement psiElement = element.getLastChild(); psiElement.getPrevSibling() != null; psiElement = psiElement.getPrevSibling()) {
+      if (clazz.isAssignableFrom(psiElement.getClass())) return (T)psiElement;
+    }
+    return stub;
+  }
 
-					List<HaxeClass> haxeClassList = HaxeResolveUtil.findComponentDeclarations(psiFile);
-					for(HaxeClass haxeClass : haxeClassList)
-					{
-						if(haxeClass.getName().equals(classname))
-						{
-							return true;
-						}
-					}
-				}
-			}
-		}
+  @Nullable
+  static public <T extends PsiElement> T getLastChild(PsiElement element, Class<T> clazz) {
+    return getLastChild(element, clazz, null);
+  }
 
-		return false;
-	}
+  static public PsiElement getToken(PsiElement element, String token) {
+    for (ASTNode node : element.getNode().getChildren(null)) {
+      if (node.getText().equals(token)) return node.getPsi();
+    }
+    return null;
+  }
 
-	@Nullable
-	@RequiredReadAction
-	public static String findHelperOwnerQName(PsiElement context, String className)
-	{
-		for(HaxeImportStatementRegular importStatement : getAllImportStatements(context))
-		{
-			final HaxeImportStatementRegular regularImport = importStatement;
-			if(regularImport != null)
-			{
-				final HaxeExpression expression = regularImport.getReferenceExpression();
-				final String qName = expression.getText();
-				final PsiElement resolve = HaxeResolveUtil.findClassByQName(qName, context);
-				if(resolve != null && HaxeResolveUtil.findComponentDeclaration(resolve.getContainingFile(), className) != null)
-				{
-					return qName;
-				}
-			}
-			// TODO: other import types (inject util logic to ImportStatement?)
-		}
-		return null;
-	}
+  static public <T extends PsiElement> T getChildWithText(PsiElement element, Class<T> clazz, String text) {
+    if (element == null) return null;
+    for (PsiElement psiElement : element.getChildren()) {
+      if (clazz.isAssignableFrom(psiElement.getClass()) && psiElement.getText().equals(text)) return (T)psiElement;
+    }
+    return null;
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static List<HaxeImportStatementRegular> getAllImportStatements(PsiElement element)
-	{
-		final HaxeImportStatementRegular[] haxeImportStatements =
-			PsiTreeUtil.getChildrenOfType(element.getContainingFile(), HaxeImportStatementRegular.class);
-		if(haxeImportStatements != null)
-		{
-			return Arrays.asList(haxeImportStatements);
-		}
-		return Collections.emptyList();
-	}
+  static public <T extends PsiElement> List<T> getChildren(PsiElement element, Class<T> clazz) {
+    if (element == null) return null;
+    ArrayList<T> ts = new ArrayList<T>();
+    for (PsiElement psiElement : element.getChildren()) {
+      if (clazz.isAssignableFrom(psiElement.getClass())) ts.add((T)psiElement);
+    }
+    return ts;
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static List<HaxeImportStatementWithInSupport> getAllInImportStatements(PsiElement element)
-	{
-		final HaxeImportStatementWithInSupport[] haxeImportStatements =
-			PsiTreeUtil.getChildrenOfType(element.getContainingFile(), HaxeImportStatementWithInSupport.class);
-		if(haxeImportStatements != null)
-		{
-			return Arrays.asList(haxeImportStatements);
-		}
-		return Collections.emptyList();
-	}
+  static public void replaceElementWithText(PsiElement element, String text) {
+    Document document = PsiDocumentManager.getInstance(element.getProject()).getDocument(element.getContainingFile());
+    TextRange range = element.getTextRange();
+    document.replaceString(range.getStartOffset(), range.getEndOffset(), text);
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static List<HaxeImportStatementWithWildcard> getAllImportStatementsWithWildcard(PsiElement element)
-	{
-		final HaxeImportStatementWithWildcard[] haxeImportStatements =
-			PsiTreeUtil.getChildrenOfType(element.getContainingFile(), HaxeImportStatementWithWildcard.class);
-		if(haxeImportStatements != null)
-		{
-			return Arrays.asList(haxeImportStatements);
-		}
-		return Collections.emptyList();
-	}
+  public static PsiElement getNextSiblingNoSpaces(PsiElement element) {
+    if (element == null) return null;
+    PsiElement sibling = element.getNextSibling();
+    while (sibling != null && sibling instanceof PsiWhiteSpace) {
+      sibling = sibling.getNextSibling();
+    }
+    return sibling;
+  }
 
-	@Nonnull
-	public static boolean isImportStatementWildcardForType(String qName)
-	{
-		return Character.isUpperCase(qName.charAt(qName.lastIndexOf(".") + 1));
-	}
+  @Nullable
+  public static PsiElement getNextSiblingSkipWhiteSpacesAndComments(@Nullable PsiElement element) {
+    if (element == null) return null;
+    PsiElement sibling = element.getNextSibling();
+    while (sibling != null && isWhitespaceOrComment(sibling)) {
+      sibling = sibling.getNextSibling();
+    }
+    return sibling;
+  }
+  @Nullable
+  public static PsiElement getPrevSiblingSkipWhiteSpacesAndComments(@Nullable PsiElement element) {
+    if (element == null) return null;
+    PsiElement sibling = element.getPrevSibling();
+    while (sibling != null && isWhitespaceOrComment(sibling)) {
+      sibling = sibling.getPrevSibling();
+    }
+    return sibling;
+  }
 
-	@Nonnull
-	@RequiredReadAction
-	public static List<HaxeNamedComponent> getImportStatementWithWildcardTypeNamedSubComponents(HaxeImportStatementWithWildcard
-			importStatementWithWildcard,
-			PsiFile psiFile)
-	{
-		String qName = getQNameForImportStatementWithWildcardType(importStatementWithWildcard);
-		boolean typeImport = isImportStatementWildcardForType(qName);
+  @Nullable
+  public static PsiElement skipParenthesizedExprUp(@Nullable PsiElement parent) {
+    while (parent instanceof HaxeParenthesizedExpression) {
+      parent = parent.getParent();
+    }
+    return parent;
+  }
 
-		if(typeImport)
-		{
-			HaxeClass haxeClass = HaxeResolveUtil.findClassByQName(qName, psiFile);
+  @Nullable
+  public static ResultHolder getExpectedTypeForReturn(HaxeReturnStatement returnStatement) {
+    HaxePsiCompositeElement compositeElement = PsiTreeUtil.getParentOfType(returnStatement, HaxeMethod.class, HaxeFunctionLiteral.class);
+    HaxeTypeTag typeTag = getTypeTagForMethodOrFunction(compositeElement);
+    if(typeTag != null) {
+      return HaxeTypeResolver.getTypeFromTypeTag(typeTag, returnStatement);
+    }
+    return null;
 
-			if(haxeClass != null)
-			{
-				List<HaxeNamedComponent> namedComponents = new ArrayList<>();
-
-				for(HaxeNamedComponent namedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass))
-				{
-					if(namedComponent.isStatic() && namedComponent.getComponentName() != null)
-					{
-						namedComponents.add(namedComponent);
-					}
-				}
-
-				return namedComponents;
-			}
-		}
-
-		return Collections.emptyList();
-	}
-
-	@Nonnull
-	public static VirtualFile[] getVirtualDirectoriesForPackage(String packageStatement, Project project)
-	{
-		Query<VirtualFile> directoriesByPackageName = DirectoryIndex.getInstance(project).getDirectoriesByPackageName(packageStatement, true);
-		return directoriesByPackageName.toArray(VirtualFile.EMPTY_ARRAY);
-	}
-
-	@Nonnull
-	@RequiredReadAction
-	public static <T extends PsiElement> List<T> getSubnodesOfType(@Nullable PsiElement element, @Nonnull Class<T> aClass)
-	{
-		final List<T> result = new ArrayList<>();
-		final Queue<PsiElement> queue = new LinkedList<>();
-		queue.add(element);
-		while(!queue.isEmpty())
-		{
-			final PsiElement currentElement = queue.poll();
-			result.addAll(PsiTreeUtil.getChildrenOfTypeAsList(currentElement, aClass));
-			Collections.addAll(queue, currentElement.getChildren());
-		}
-		return result;
-	}
-
-	@Nullable
-	public static List<PsiElement> getPathToParentOfType(@Nullable PsiElement element, @Nonnull Class<? extends PsiElement> aClass)
-	{
-		if(element == null)
-		{
-			return null;
-		}
-		final List<PsiElement> result = new ArrayList<>();
-		while(element != null)
-		{
-			result.add(element);
-			if(aClass.isInstance(element))
-			{
-				return result;
-			}
-			if(element instanceof PsiFile)
-			{
-				return null;
-			}
-			element = element.getParent();
-		}
-
-		return null;
-	}
-
-	@Nullable
-	@RequiredReadAction
-	public static HaxePsiCompositeElement getChildOfType(@Nullable HaxePsiCompositeElement element, @Nullable IElementType elementType)
-	{
-		if(element == null)
-		{
-			return null;
-		}
-		for(HaxePsiCompositeElement child : PsiTreeUtil.getChildrenOfTypeAsList(element, HaxePsiCompositeElement.class))
-		{
-			if(child.getTokenType() == elementType)
-			{
-				return child;
-			}
-		}
-		return null;
-	}
-
-	@Nullable
-	@RequiredReadAction
-	public static <T extends PsiElement> T[] getChildrenOfType(@Nullable PsiElement element,
-																					@Nonnull Class<T> aClass,
-																					@Nullable PsiElement lastParent)
-	{
-		if(element == null)
-		{
-			return null;
-		}
-
-		List<T> result = null;
-		for(PsiElement child = element.getFirstChild(); child != null; child = child.getNextSibling())
-		{
-			if(lastParent == child)
-			{
-				break;
-			}
-			if(aClass.isInstance(child))
-			{
-				if(result == null)
-				{
-					result = new SmartList<>();
-				}
-				//noinspection unchecked
-				result.add((T) child);
-			}
-		}
-		return result == null ? null : ArrayUtil.toObjectArray(result, aClass);
-	}
-
-	@RequiredReadAction
-	public static boolean importStatementForClass(@Nonnull HaxeImportStatementRegular importStatement, @Nonnull HaxeClass haxeClass)
-	{
-		final HaxeImportStatementRegular regularImport = importStatement;
-		if(regularImport != null)
-		{
-			HaxeReferenceExpression importReferenceExpression = regularImport.getReferenceExpression();
-			PsiElement importTarget = importReferenceExpression.resolve();
-			if(importTarget == null)
-			{
-				return false;
-			}
-			// in case of helpers just check containing files
-			return importTarget.getContainingFile() == haxeClass.getContainingFile();
-		}
-		// TODO: other import types (inject util logic to ImportStatement?)
-		return false;
-	}
+  }
+  @Nullable
+  public static  HaxeTypeTag getTypeTagForMethodOrFunction(HaxePsiCompositeElement element) {
+    if(element instanceof HaxeMethodDeclaration declaration) {
+      return declaration.getTypeTag();
+    }
+    if(element instanceof HaxeLocalFunctionDeclaration declaration) {
+      return declaration.getTypeTag();
+    }
+    if(element instanceof HaxeFunctionLiteral functionLiteral) {
+      return functionLiteral.getTypeTag();
+    }
+    return null;
+  }
 }

@@ -1,0 +1,109 @@
+package com.intellij.plugins.haxe.model;
+
+import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.model.type.*;
+import com.intellij.plugins.haxe.model.type.HaxeArgument;
+import org.jspecify.annotations.Nullable;
+
+import java.util.LinkedList;
+import java.util.List;
+
+
+public class HaxeEnumValueConstructorModel extends HaxeMethodModel implements  HaxeEnumValueModel {
+
+  private final HaxeEnumValueDeclarationConstructor myDeclaration;
+
+  public HaxeEnumValueConstructorModel(HaxeEnumValueDeclarationConstructor declaration) {
+    super(declaration);
+    myDeclaration = declaration;
+  }
+
+
+  @Override
+  public boolean isStatic() {
+    return true;
+  }
+
+  @Override
+  public boolean isPublic() {
+    return true;
+  }
+
+  public boolean isAbstractType() {
+    return false;
+  }
+
+  public HaxeEnumValueDeclarationConstructor getEnumValuePsi() {
+    return myDeclaration;
+  }
+
+  @Nullable
+  @Override
+  public HaxeExposableModel getExhibitor() {
+    return getDeclaringClass();
+  }
+
+
+  @Override
+  public ResultHolder getResultType() {
+    return getResultType(null);
+  }
+  @Override
+  public ResultHolder getResultType(@Nullable HaxeGenericResolver resolver) {
+    return declaringEnumType(resolver);
+  }
+
+  @Override
+  public SpecificFunctionReference getFunctionType(@Nullable HaxeGenericResolver resolver) {
+    LinkedList<HaxeArgument> args = new LinkedList<>();
+    List<HaxeParameterModel> parameters = this.getParameters();
+    for (int i = 0; i < parameters.size(); i++) {
+      HaxeParameterModel param = parameters.get(i);
+      args.add(new HaxeArgument(param.getParameterPsi(), i, param.isOptional(), param.isRestOrMacroVarArg(), param.getType(resolver), param.getName()));
+    }
+    return new SpecificFunctionReference(args, getReturnType(resolver), this, getEnumValuePsi());
+  }
+
+  public ResultHolder getReturnType(@Nullable HaxeGenericResolver resolver) {
+    if(resolver == null) resolver = new HaxeGenericResolver();
+    return HaxeTypeResolver.getEnumReturnType(myDeclaration, resolver);
+  }
+
+
+  @Nullable
+  public ResultHolder getParameterType(int index, HaxeGenericResolver resolver) {
+    if (index < 0) return null;
+    List<ResultHolder> parameters = getParameterTypes();
+    if (index >= parameters.size()) return null;
+    ResultHolder holder = parameters.get(index);
+    if (holder.isTypeParameter()){
+      ResultHolder resolve = resolver.resolve(holder);
+      if(resolve != null && !resolve.isUnknown()) return resolve;
+      return holder;
+    }
+    ResultHolder[] specifics = resolver.getSpecifics();
+    if (specifics.length> 0) {
+      // drop one level of resolver as we need the resolver for the constructor argument not the result of enumValues
+      SpecificHaxeClassReference classType = specifics[0].getClassType();
+      if(classType != null) {
+        HaxeGenericResolver subResolver = classType.getGenericResolver();
+        return subResolver.resolve(holder);
+      }
+    }
+    return resolver.resolve(holder);
+  }
+
+  private List<ResultHolder> getParameterTypes() {
+    HaxeParameterList parameters = getConstructorParameters();
+    if (parameters == null) return List.of();
+    return parameters.getParameterList().stream()
+      .map(parameter -> HaxeTypeResolver.getTypeFromTypeTag(parameter.getTypeTag(), parameters))
+      .toList();
+  }
+
+  @Nullable
+  public HaxeParameterList getConstructorParameters() {
+    HaxeEnumValueDeclarationConstructor declaration = getEnumValuePsi();
+    return declaration.getParameterList();
+  }
+}

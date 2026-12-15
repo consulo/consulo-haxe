@@ -1,4 +1,30 @@
-/.consulo
-!/.consulo/codeStyleSettings.xml
-/out
-/target
+.DS_Store
+.idea/
+.intellijPlatform/
+.gradle/
+.kotlin/
+/idea/
+/build/
+**/build/
+**/src/main/gen/
+*.iml
+.project
+local-build-overrides.xml
+intellij-haxe*.jar
+
+# JVM crash/heap-dump artifacts (never commit these)
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+
+
+# provisioned debugger toolchains (downloaded by debuggerCompatibilityReport)
+/debuggerResources/
+
+# haxelib upload zips (gradlew buildHaxelibZips)
+/intellij-dap-protocol-*.zip
+/intellij-hxcpp-debug-server-*.zip
+
+# Consulo / Maven
+target/
+.consulo/

@@ -1,5 +1,9 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2018 Ilya Malanin
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,12 +19,15 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import com.intellij.plugins.haxe.lang.psi.*;
-import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.util.collection.ContainerUtil;
 import consulo.language.ast.ASTNode;
-
-import jakarta.annotation.Nonnull;
+import com.intellij.plugins.haxe.HaxeComponentType;
+import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeClassStub;
+import com.intellij.plugins.haxe.model.type.*;
+import com.intellij.plugins.haxe.util.HaxeResolveUtil;
+import consulo.language.psi.stub.IStubElementType;
+import consulo.language.ast.IElementType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -28,44 +35,73 @@ import java.util.List;
  * @author: Fedor.Korotkov
  */
 public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass implements HaxeTypedefDeclaration {
-  public AbstractHaxeTypeDefImpl(@Nonnull ASTNode node) {
+  public AbstractHaxeTypeDefImpl(ASTNode node) {
     super(node);
   }
 
-  public HaxeClassResolveResult getTargetClass() {
-    return getTargetClass(new HaxeGenericSpecialization());
+  public AbstractHaxeTypeDefImpl(HaxeClassStub stub, IElementType nodeType) {
+    super(stub, nodeType);
   }
 
-  public HaxeClassResolveResult getTargetClass(HaxeGenericSpecialization specialization) {
-    final HaxeTypeOrAnonymous haxeTypeOrAnonymous = ContainerUtil.getFirstItem(getTypeOrAnonymousList());
+  private HaxeResolveResult targetClass;
+
+  public HaxeResolveResult getTargetClass() {
+    if (targetClass != null) return targetClass;
+    targetClass = getTargetClass(new HaxeGenericSpecialization());
+    return targetClass;
+  }
+
+  @Nullable
+  public SpecificHaxeClassReference getTargetClass(HaxeGenericResolver genericResolver) {
+
+    final HaxeTypeOrAnonymous haxeTypeOrAnonymous = getTypeOrAnonymous();
     if (haxeTypeOrAnonymous == null) {
       // cause parse error
-      return HaxeClassResolveResult.create(null);
+      return null;
+    }
+
+    if (haxeTypeOrAnonymous.getAnonymousType() != null) {
+      return SpecificHaxeClassReference.withGenerics(
+        new HaxeClassReference(haxeTypeOrAnonymous.getAnonymousType().getModel(), this),
+        genericResolver == null ? ResultHolder.EMPTY : genericResolver.withoutUnknowns().getSpecificsFor(haxeTypeOrAnonymous.getAnonymousType())
+      );
+    }
+
+    ResultHolder holder = SpecificHaxeClassReference.propagateGenericsToType(haxeTypeOrAnonymous.getType(), genericResolver);
+    if (holder != null && holder.getClassType() != null) {
+      return holder.getClassType();
+    }
+    return null;
+  }
+
+  public HaxeResolveResult getTargetClass(HaxeGenericSpecialization specialization) {
+    final HaxeTypeOrAnonymous haxeTypeOrAnonymous = getTypeOrAnonymous();
+    if (haxeTypeOrAnonymous == null) {
+      // cause parse error
+      return HaxeResolveResult.createEmpty();
     }
     if (haxeTypeOrAnonymous.getAnonymousType() != null) {
-      return HaxeClassResolveResult.create(haxeTypeOrAnonymous.getAnonymousType(), specialization);
+      return HaxeResolveResult.create(haxeTypeOrAnonymous.getAnonymousType(), specialization);
     }
     return HaxeResolveUtil.getHaxeClassResolveResult(haxeTypeOrAnonymous.getType(), specialization);
   }
 
-  @Nonnull
   @Override
-  public List<HaxeType> getExtendsList() {
+  public List<HaxeType> getHaxeExtendsList() {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
     if (targetHaxeClass != null) {
-      return targetHaxeClass.getExtendsList();
+      return targetHaxeClass.getHaxeExtendsList();
     }
-    return super.getExtendsList();
+    return super.getHaxeExtendsList();
   }
 
-  @Nonnull
   @Override
-  public List<HaxeType> getImplementsList() {
+  public List<HaxeType> getHaxeImplementsList() {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
     if (targetHaxeClass != null) {
-      return targetHaxeClass.getImplementsList();
+      return targetHaxeClass.getHaxeImplementsList();
     }
-    return super.getImplementsList();
+    return super.getHaxeImplementsList();
   }
 
   @Override
@@ -77,41 +113,51 @@ public abstract class AbstractHaxeTypeDefImpl extends AbstractHaxePsiClass imple
     return super.isInterface();
   }
 
-  @Nonnull
   @Override
-  public List<HaxeNamedComponent> getMethods() {
-    final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
-    if (targetHaxeClass != null) {
-      return targetHaxeClass.getMethods();
-    }
-    return super.getMethods();
-  }
-
-  @Nonnull
-  @Override
-  public List<HaxeNamedComponent> getFields() {
-    final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
-    if (targetHaxeClass != null) {
-      return targetHaxeClass.getFields();
-    }
-    return super.getFields();
+  public boolean isTypeDef() {
+    return getComponentType() == HaxeComponentType.TYPEDEF;
   }
 
   @Override
-  public HaxeNamedComponent findFieldByName(@Nonnull String name) {
-    final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
-    if (targetHaxeClass != null) {
-      return targetHaxeClass.findFieldByName(name);
-    }
-    return super.findFieldByName(name);
+  public HaxeGenericResolver getMemberResolver(HaxeGenericResolver resolver) {
+    SpecificHaxeClassReference targetClass = getTargetClass(resolver);
+    if (targetClass != null) return targetClass.getGenericResolver();
+    return new HaxeGenericResolver();
   }
 
   @Override
-  public HaxeNamedComponent findMethodByName(@Nonnull String name) {
+  public List<HaxeMethod> getHaxeMethodsSelf(@Nullable HaxeGenericResolver resolver) {
     final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
     if (targetHaxeClass != null) {
-      return targetHaxeClass.findMethodByName(name);
+      return targetHaxeClass.getHaxeMethodsSelf(resolver);
     }
-    return super.findMethodByName(name);
+    return super.getHaxeMethodsSelf(resolver);
+  }
+
+  @Override
+  public List<HaxeNamedComponent> getHaxeFieldsSelf(@Nullable HaxeGenericResolver resolver) {
+    final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
+    if (targetHaxeClass != null) {
+      return targetHaxeClass.getHaxeFieldsSelf(resolver);
+    }
+    return super.getHaxeFieldsSelf(resolver);
+  }
+
+  @Override
+  public HaxeNamedComponent findHaxeFieldByName(String name, @Nullable HaxeGenericResolver resolver) {
+    final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
+    if (targetHaxeClass != null) {
+      return targetHaxeClass.findHaxeFieldByName(name, resolver);
+    }
+    return super.findHaxeFieldByName(name, resolver);
+  }
+
+  @Override
+  public List<HaxeNamedComponent> findHaxeMethodByName(String name, @Nullable HaxeGenericResolver resolver) {
+    final HaxeClass targetHaxeClass = getTargetClass().getHaxeClass();
+    if (targetHaxeClass != null) {
+      return targetHaxeClass.findHaxeMethodByName(name, resolver);
+    }
+    return super.findHaxeMethodByName(name, resolver);
   }
 }

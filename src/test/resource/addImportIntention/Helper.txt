@@ -1,4 +1,0 @@
-import foo.Bar.Baz;
-class Helper {
-  var bar:Baz;
-}

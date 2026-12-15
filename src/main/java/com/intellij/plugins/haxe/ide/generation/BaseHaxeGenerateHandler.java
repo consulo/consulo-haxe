@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,55 +17,56 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
+import consulo.language.editor.FileModificationService;
+import consulo.language.editor.generation.ClassMember;
+import consulo.language.editor.generation.MemberChooserBuilder;
+import consulo.language.editor.action.LanguageCodeInsightActionHandler;
+import consulo.application.ApplicationManager;
+import consulo.undoRedo.CommandProcessor;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.localize.LocalizeValue;
 import com.intellij.plugins.haxe.ide.HaxeNamedElementNode;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeClassDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import consulo.application.ApplicationManager;
-import consulo.codeEditor.Editor;
-import consulo.language.Language;
-import consulo.language.editor.FileModificationService;
-import consulo.language.editor.action.LanguageCodeInsightActionHandler;
-import consulo.language.editor.generation.ClassMember;
-import consulo.language.editor.generation.MemberChooserBuilder;
+import com.intellij.plugins.haxe.util.HaxeDebugLogUtil;
+
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
-import consulo.localize.LocalizeValue;
-import consulo.logging.Logger;
-import consulo.project.Project;
-import consulo.ui.annotation.RequiredUIAccess;
-import consulo.undoRedo.CommandProcessor;
 import consulo.util.collection.ContainerUtil;
+import org.jspecify.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * @author: Fedor.Korotkov
  */
 public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActionHandler {
-  @Override
-  public boolean isValidFor(Editor editor, PsiFile file) {
-    return file instanceof HaxeFile;
-  }
-
-  @Nonnull
+  // Consulo: language from upstream plugin.xml registration
   @Override
   public Language getLanguage() {
     return HaxeLanguage.INSTANCE;
   }
 
-  @RequiredUIAccess
   @Override
-  public void invoke(@Nonnull Project project, @Nonnull Editor editor, @Nonnull PsiFile file) {
+  public boolean isValidFor(Editor editor, PsiFile file) {
+    return file instanceof HaxeFile;
+  }
+
+  @Override
+  public void invoke(Project project, Editor editor, PsiFile file) {
     if (!FileModificationService.getInstance().prepareFileForWrite(file)) return;
     final HaxeClass haxeClass =
-        PsiTreeUtil.getParentOfType(file.findElementAt(editor.getCaretModel().getOffset()), HaxeClassDeclaration.class);
+      PsiTreeUtil.getStubOrPsiParentOfType(file.findElementAt(editor.getCaretModel().getOffset()), HaxeClass.class);
     if (haxeClass == null) return;
 
     final List<HaxeNamedComponent> candidates = new ArrayList<HaxeNamedComponent>();
@@ -71,18 +74,28 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
 
     if (ApplicationManager.getApplication().isUnitTestMode()) {
       List<HaxeNamedElementNode> selectedElements = ContainerUtil.map(candidates, HaxeNamedElementNode::new);
-
       final BaseCreateMethodsFix createMethodsFix = createFix(haxeClass);
       doInvoke(project, editor, file, selectedElements, createMethodsFix);
-    } else if (!candidates.isEmpty()) {
-      final MemberChooserBuilder<HaxeNamedElementNode> chooser = createMemberChooserDialog(project, haxeClass, candidates, getTitle());
-
+    }
+    else if (!candidates.isEmpty()) {
+      // Consulo: the member chooser is shown asynchronously
+      final MemberChooserBuilder<HaxeNamedElementNode> chooser =
+        createMemberChooserDialog(project, haxeClass, candidates, getTitle());
       chooser.showAsync(project, dataHolder -> {
-        List elements = dataHolder.getUserData(ClassMember.KEY_OF_LIST);
-
+        List<ClassMember> members = dataHolder.getUserData(ClassMember.KEY_OF_LIST);
+        List<HaxeNamedElementNode> selectedElements = new ArrayList<>();
+        if (members != null) {
+          for (ClassMember member : members) {
+            if (member instanceof HaxeNamedElementNode node) selectedElements.add(node);
+          }
+        }
         final BaseCreateMethodsFix createMethodsFix = createFix(haxeClass);
-        doInvoke(project, editor, file, elements, createMethodsFix);
+        doInvoke(project, editor, file, selectedElements, createMethodsFix);
       });
+    }
+    else {
+      final BaseCreateMethodsFix createMethodsFix = createFix(haxeClass);
+      doInvoke(project, editor, file, Collections.emptyList(), createMethodsFix);
     }
   }
 
@@ -100,27 +113,33 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
           public void run() {
             try {
               createMethodsFix.invoke(project, editor, file);
-            } catch (IncorrectOperationException ex) {
-              Logger.getInstance(getClass().getName()).error(ex);
+            }
+            catch (IncorrectOperationException ex) {
+              HaxeDebugLogUtil.getLogger(getClass().getName()).error(ex);
             }
           }
         });
       }
     };
 
-    if (!CommandProcessor.getInstance().hasCurrentCommand()) {
+    if (CommandProcessor.getInstance().getCurrentCommand() == null) {
       CommandProcessor.getInstance().executeCommand(project, runnable, getClass().getName(), null);
-    } else {
+    }
+    else {
       runnable.run();
     }
   }
 
   protected abstract BaseCreateMethodsFix createFix(HaxeClass haxeClass);
 
-  protected abstract LocalizeValue getTitle();
+  protected abstract String getTitle();
 
   abstract void collectCandidates(HaxeClass aClass, List<HaxeNamedComponent> candidates);
 
+  @Nullable
+  protected JComponent getOptionsComponent(HaxeClass jsClass, final Collection<HaxeNamedComponent> candidates) {
+    return null;
+  }
 
   @Override
   public boolean startInWriteAction() {
@@ -130,13 +149,13 @@ public abstract class BaseHaxeGenerateHandler implements LanguageCodeInsightActi
   protected MemberChooserBuilder<HaxeNamedElementNode> createMemberChooserDialog(final Project project,
                                                                                  final HaxeClass haxeClass,
                                                                                  final Collection<HaxeNamedComponent> candidates,
-                                                                                 LocalizeValue title) {
-    HaxeNamedElementNode[] nodes = ContainerUtil.map(candidates, HaxeNamedElementNode::new).toArray(new HaxeNamedElementNode[candidates.size()]);
-
+                                                                                 String title) {
+    HaxeNamedElementNode[] nodes =
+      ContainerUtil.map(candidates, HaxeNamedElementNode::new).toArray(new HaxeNamedElementNode[candidates.size()]);
     MemberChooserBuilder<HaxeNamedElementNode> builder = MemberChooserBuilder.create(nodes);
-
-    builder.withTitle(title);
-
+    builder.withMultipleSelection();
+    builder.withTitle(LocalizeValue.of(title));
+    // TODO Consulo: MemberChooserBuilder cannot host the extra getOptionsComponent() panel, nor disable OK on empty selection
     return builder;
   }
 }

@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2018 Ilya Malanin
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,15 +18,26 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.plugins.haxe.HaxeComponentType;
-import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.plugins.haxe.lang.psi.HaxeDeclarationAttribute;
-import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.plugins.haxe.lang.psi.HaxeTypeTag;
-import com.intellij.plugins.haxe.util.HaxePresentableUtil;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.util.collection.ContainerUtil;
 import consulo.util.lang.StringUtil;
+import com.intellij.plugins.haxe.HaxeComponentType;
+import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.model.HaxeFieldModel;
+import com.intellij.plugins.haxe.model.HaxeMethodModel;
+import com.intellij.plugins.haxe.model.HaxeModelTarget;
+import com.intellij.plugins.haxe.model.HaxeParameterModel;
+import com.intellij.plugins.haxe.model.type.ResultHolder;
+import com.intellij.plugins.haxe.util.HaxePresentableUtil;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.language.psi.PsiElement;
+import consulo.haxe.java.psi.PsiMember;
+import consulo.language.psi.util.PsiTreeUtil;
+import org.jspecify.annotations.Nullable;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static com.intellij.plugins.haxe.ide.inspections.intentions.HaxeIntroduceUtil.findTypesRequiringImportsForFieldAndAddToFile;
+import static com.intellij.plugins.haxe.ide.inspections.intentions.HaxeIntroduceUtil.findTypesRequiringImportsForMethodAndAddToFile;
 
 /**
  * @author: Fedor.Korotkov
@@ -38,36 +52,106 @@ public class OverrideImplementMethodFix extends BaseCreateMethodsFix<HaxeNamedCo
 
   @Override
   protected String buildFunctionsText(HaxeNamedComponent element) {
-    final HaxeComponentType componentType = HaxeComponentType.typeOf(element);
+    final HaxeComponentType componentType = element.getComponentType();
     final StringBuilder result = new StringBuilder();
-    if (override && !element.isOverride()) {
+
+    final PsiClass containingClass = element instanceof PsiMember ? ((PsiMember)element).getContainingClass() : null;
+    final boolean isInterfaceElement = containingClass != null && containingClass.isInterface();
+
+    boolean addOverride = !isInterfaceElement && override && !element.isOverride();
+    if (addOverride) {
       result.append("override ");
     }
-    final HaxeDeclarationAttribute[] declarationAttributeList = PsiTreeUtil.getChildrenOfType(element, HaxeDeclarationAttribute.class);
-    if (declarationAttributeList != null) {
-      result.append(StringUtil.join(declarationAttributeList, attribute -> attribute.getText(), " "));
+    final HaxePsiModifier[] declarationAttributeArray = PsiTreeUtil.getChildrenOfType(element, HaxePsiModifier.class);
+
+    if (declarationAttributeArray != null) {
+      List<HaxePsiModifier> declarationAttributeList =  Arrays.stream(declarationAttributeArray)
+        .filter(modifier -> !modifier.textMatches("abstract"))// keep all modifiers except abstract
+        .toList();
+
+      result.append(StringUtil.join(declarationAttributeList, PsiElement::getText, " "));
       result.append(" ");
     }
-    if (!result.toString().contains("public")) {
+    if (isInterfaceElement && !result.toString().contains("public")) {
       result.insert(0, "public ");
     }
+
     if (componentType == HaxeComponentType.FIELD) {
       result.append("var ");
       result.append(element.getName());
-    }
-    else {
+      if(element instanceof HaxeModelTarget target && target.getModel() instanceof HaxeFieldModel fieldModel) {
+        if(fieldModel.isProperty()) {
+          createAccessors(fieldModel, result);
+        }
+      }
+    } else {
       result.append("function ");
-      result.append(element.getName());
-      result.append(" (");
-      result.append(HaxePresentableUtil.getPresentableParameterList(element, specializations));
-      result.append(")");
+      appendMethodNameAndParameters(result, element, true, true);
     }
-    final HaxeTypeTag typeTag = PsiTreeUtil.getChildOfType(element, HaxeTypeTag.class);
-    if (typeTag != null) {
+    final HaxeTypeTag typeTag = PsiTreeUtil.getStubChildOfType(element, HaxeTypeTag.class);
+    String type = null;
+    if (typeTag != null && typeTag.getTypeOrAnonymous() != null) {
       result.append(":");
-      result.append(HaxePresentableUtil.buildTypeText(element, ContainerUtil.getFirstItem(typeTag.getTypeOrAnonymousList()).getType(), specializations));
+      type = HaxePresentableUtil.buildTypeText(element, typeTag.getTypeOrAnonymous().getType(), specializations);
+      result.append(type);
     }
-    result.append(componentType == HaxeComponentType.FIELD ? ";" : "{\n}");
+    if(componentType == HaxeComponentType.FIELD) {
+      result.append(";");
+    } else if (addOverride || element.isOverride()) {
+      result.append(superCallBody(element, type));
+    } else {
+      result.append(HaxeMemberStubs.bodyFor(type));
+    }
     return result.toString();
+  }
+
+  /** {@code { [return ]super.name(args); }}: an override forwards to the parent's implementation. */
+  private String superCallBody(HaxeNamedComponent element, @Nullable String returnType) {
+    StringBuilder body = new StringBuilder("{\n");
+    if (HaxeMemberStubs.returnsValue(returnType)) {
+      body.append("return ");
+    }
+    body.append("super.");
+    appendMethodNameAndParameters(body, element, false, false);
+    return body.append(";\n}").toString();
+  }
+
+  private String createAccessors(HaxeFieldModel fieldModel, StringBuilder result) {
+    result.append("(");
+    result.append(fieldModel.getGetterType().text);
+    result.append(",");
+    result.append(fieldModel.getSetterType().text);
+    result.append(")");
+    return null;
+  }
+
+  protected void modifyElement(HaxeNamedComponent component) {
+
+    if(anchor instanceof HaxeMethodDeclaration methodDeclaration) {
+      HaxeMethodModel model = methodDeclaration.getModel();
+      HaxeMethodModel ancestorMethod = model.getAncestorMethod(null);
+      if(ancestorMethod != null) {
+        List<HaxeParameterModel> parameters = model.getParameters();
+        ResultHolder returnType = model.getReturnType(null);
+
+        List<ResultHolder> knownParamTypes = ancestorMethod.getParameters().stream().map(HaxeParameterModel::getType).toList();
+        ResultHolder knownReturnType = ancestorMethod.getReturnType(null);
+
+        findTypesRequiringImportsForMethodAndAddToFile(parameters, knownParamTypes, returnType, knownReturnType, anchor.getContainingFile());
+      }
+    } else if (anchor instanceof HaxeFieldDeclaration newFieldDeclaration
+               && component instanceof HaxeFieldDeclaration sourceFieldDeclaration) {
+      if ( newFieldDeclaration.getModel() instanceof HaxeFieldModel newFieldModel
+           && sourceFieldDeclaration.getModel() instanceof HaxeFieldModel sourceFieldModel) {
+        findTypesRequiringImportsForFieldAndAddToFile(newFieldModel.getResultType(null), sourceFieldModel.getResultType(null), anchor.getContainingFile());
+      }
+    }
+  }
+
+  private void appendMethodNameAndParameters(StringBuilder buf, HaxeNamedComponent element, boolean addParametersTypes, boolean addOptionalAndDefaults) {
+    buf.append(element.getName());
+    buf.append(" (");
+    buf.append(HaxePresentableUtil.getPresentableParameterList(element, specializations, addParametersTypes, addOptionalAndDefaults));
+    buf.append(")");
   }
 }

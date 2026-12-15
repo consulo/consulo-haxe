@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017-2017 Ilya Malanin
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,60 +18,59 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import consulo.annotation.component.ComponentScope;
-import consulo.annotation.component.ServiceAPI;
-import consulo.annotation.component.ServiceImpl;
-import consulo.application.progress.ProgressIndicatorProvider;
-import consulo.ide.ServiceManager;
-import consulo.language.psi.AnyPsiChangeListener;
-import consulo.project.Project;
-import consulo.util.collection.ContainerUtil;
-import consulo.util.collection.HashingStrategy;
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
+import consulo.application.progress.ProgressIndicatorProvider;
+import consulo.project.Project;
+import consulo.language.psi.AnyPsiChangeListener;
+import consulo.util.collection.ContainerUtil;
+import consulo.component.messagebus.MessageBus;
+import org.jspecify.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.util.Map;
+import java.util.concurrent.ConcurrentMap;
+import jakarta.inject.Singleton;
+import consulo.annotation.component.ServiceImpl;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ComponentScope;
 
 /**
  * @author: Fedor.Korotkov
  */
 @Singleton
-@ServiceAPI(ComponentScope.PROJECT)
 @ServiceImpl
+@ServiceAPI(ComponentScope.PROJECT)
 public class HaxeClassResolveCache {
-  private final Map<HaxeClass, HaxeClassResolveResult> myMap = createWeakMap();
+  private final ConcurrentMap<HaxeClass, HaxeResolveResult> myMap = ContainerUtil.createConcurrentWeakMap();
 
   public static HaxeClassResolveCache getInstance(Project project) {
     ProgressIndicatorProvider.checkCanceled(); // We hope this method is being called often enough to cancel daemon processes smoothly
-    return ServiceManager.getService(project, HaxeClassResolveCache.class);
+    return project.getService(HaxeClassResolveCache.class);
   }
 
   @Inject
-  public HaxeClassResolveCache(@Nonnull Project project) {
-    project.getMessageBus().connect().subscribe(AnyPsiChangeListener.class, new AnyPsiChangeListener() {
-      @Override
-      public void beforePsiChanged(boolean isPhysical) {
-        myMap.clear();
-      }
 
-      @Override
-      public void afterPsiChanged(boolean isPhysical) {
-      }
-    });
+  public HaxeClassResolveCache(Project project) { project.getMessageBus().connect().subscribe(AnyPsiChangeListener.class, new AnyPsiChangeListener() {
+    @Override
+    public void beforePsiChanged(boolean isPhysical) {
+      myMap.clear();
+    }
+
+    @Override
+    public void afterPsiChanged(boolean isPhysical) {
+    }
+  });
   }
 
-  private static <K, V> Map<K, V> createWeakMap() {
-    return ContainerUtil.<K, V>createWeakMap(7, 0.75f, HashingStrategy.canonical());
+  /** Drops every entry; part of the plugin-wide clear ({@code HaxeResolveCaches}), which also runs on roots changes. */
+  public void clear() {
+    myMap.clear();
   }
 
-  public void put(@Nonnull HaxeClass haxeClass, @Nonnull HaxeClassResolveResult result) {
+  public void put(HaxeClass haxeClass, HaxeResolveResult result) {
     myMap.put(haxeClass, result);
   }
 
   @Nullable
-  public HaxeClassResolveResult get(HaxeClass haxeClass) {
+  public HaxeResolveResult get(HaxeClass haxeClass) {
     return myMap.get(haxeClass);
   }
 }

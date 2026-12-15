@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,52 +17,63 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import consulo.codeEditor.Editor;
+import consulo.ui.ex.action.AnActionWithSyncUpdate;
 import consulo.language.editor.LangDataKeys;
 import consulo.language.editor.PlatformDataKeys;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.project.Project;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.AnActionEvent;
-import consulo.ui.ex.action.AnActionWithSyncUpdate;
+import consulo.codeEditor.Editor;
+import consulo.project.Project;
 import consulo.util.lang.Pair;
+import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.lang.psi.HaxeClass;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.util.PsiTreeUtil;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 public abstract class BaseHaxeGenerateAction extends AnAction implements AnActionWithSyncUpdate {
 
-    public void actionPerformed(final AnActionEvent e) {
-        final Project project = e.getData(PlatformDataKeys.PROJECT);
-        assert project != null;
-        final Pair<Editor, PsiFile> editorAndPsiFile = getEditorAndPsiFile(e);
-        getGenerateHandler().invoke(project, editorAndPsiFile.first, editorAndPsiFile.second);
+  public void actionPerformed(final AnActionEvent e) {
+    final Project project = e.getData(PlatformDataKeys.PROJECT);
+    assert project != null;
+    final Pair<Editor, PsiFile> editorAndPsiFile = getEditorAndPsiFile(e);
+    getGenerateHandler().invoke(project, editorAndPsiFile.first, editorAndPsiFile.second);
+  }
+
+  private static Pair<Editor, PsiFile> getEditorAndPsiFile(final AnActionEvent e) {
+    final Project project = e.getData(PlatformDataKeys.PROJECT);
+    if (project == null) return Pair.create(null, null);
+    Editor editor = e.getData(PlatformDataKeys.EDITOR);
+    PsiFile psiFile = e.getData(LangDataKeys.PSI_FILE);
+
+    //TODO getData for PSI_FILE does not seem to work anymore?
+    if (psiFile == null && editor != null) {
+      // console/preview editors (and editors reached from tool window focus) have no backing file
+      VirtualFile file = editor.getVirtualFile();
+      if (file != null) {
+        psiFile = PsiManager.getInstance(project).findFile(file);
+      }
     }
 
-    private static Pair<Editor, PsiFile> getEditorAndPsiFile(final AnActionEvent e) {
-        final Project project = e.getData(PlatformDataKeys.PROJECT);
-        if (project == null) {
-            return Pair.create(null, null);
-        }
-        Editor editor = e.getData(PlatformDataKeys.EDITOR);
-        PsiFile psiFile = e.getData(LangDataKeys.PSI_FILE);
-        return Pair.create(editor, psiFile);
-    }
+    return Pair.create(editor, psiFile);
+  }
 
-    protected abstract BaseHaxeGenerateHandler getGenerateHandler();
+  protected abstract BaseHaxeGenerateHandler getGenerateHandler();
 
-    @Override
-    public void update(final AnActionEvent e) {
-        final Pair<Editor, PsiFile> editorAndPsiFile = getEditorAndPsiFile(e);
-        final Editor editor = editorAndPsiFile.first;
-        final PsiFile psiFile = editorAndPsiFile.second;
 
-        final int caretOffset = editor == null ? -1 : editor.getCaretModel().getOffset();
-        final boolean inClass = psiFile != null && PsiTreeUtil.getParentOfType(psiFile.findElementAt(caretOffset), HaxeClass.class) != null;
+  @Override
+  public void update(final AnActionEvent e) {
+    final Pair<Editor, PsiFile> editorAndPsiFile = getEditorAndPsiFile(e);
+    final Editor editor = editorAndPsiFile.first;
+    final PsiFile psiFile = editorAndPsiFile.second;
 
-        e.getPresentation().setEnabled(inClass);
-        e.getPresentation().setVisible(inClass);
-    }
+    final int caretOffset = editor == null ? -1 : editor.getCaretModel().getOffset();
+    final boolean inClass = psiFile != null && PsiTreeUtil.getStubOrPsiParentOfType(psiFile.findElementAt(caretOffset), HaxeClass.class) != null;
+
+    e.getPresentation().setEnabled(inClass);
+    e.getPresentation().setVisible(inClass);
+  }
 }

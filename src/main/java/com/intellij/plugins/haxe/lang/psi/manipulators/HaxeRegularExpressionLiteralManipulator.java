@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,17 +17,15 @@
  */
 package com.intellij.plugins.haxe.lang.psi.manipulators;
 
+import consulo.document.util.TextRange;
+import consulo.util.lang.StringUtil;
 import com.intellij.plugins.haxe.lang.psi.HaxeRegularExpressionLiteral;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.document.util.TextRange;
 import consulo.language.psi.AbstractElementManipulator;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.util.IncorrectOperationException;
-import consulo.util.lang.StringUtil;
-
-import jakarta.annotation.Nonnull;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by fedorkorotkov.
@@ -33,22 +33,21 @@ import jakarta.annotation.Nonnull;
 @ExtensionImpl
 public class HaxeRegularExpressionLiteralManipulator extends AbstractElementManipulator<HaxeRegularExpressionLiteral> {
   @Override
+  public Class<HaxeRegularExpressionLiteral> getElementClass() {
+    return HaxeRegularExpressionLiteral.class;
+  }
+
+  @Override
   public HaxeRegularExpressionLiteral handleContentChange(HaxeRegularExpressionLiteral element, TextRange range, String newContent)
-      throws IncorrectOperationException {
+    throws IncorrectOperationException {
     String oldText = element.getText();
     PsiFile file = element.getContainingFile();
     newContent = StringUtil.escapeSlashes(newContent);
     String newText = oldText.substring(0, range.getStartOffset()) + newContent + oldText.substring(range.getEndOffset());
     PsiElement fromText = HaxeElementGenerator.createExpressionFromText(file.getProject(), newText);
     if (fromText instanceof HaxeRegularExpressionLiteral) {
-      return (HaxeRegularExpressionLiteral) element.replace(fromText);
+      return (HaxeRegularExpressionLiteral)element.replace(fromText);
     }
     return element;
-  }
-
-  @Nonnull
-  @Override
-  public Class<HaxeRegularExpressionLiteral> getElementClass() {
-    return HaxeRegularExpressionLiteral.class;
   }
 }

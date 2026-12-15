@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,13 +17,15 @@
  */
 package com.intellij.plugins.haxe.config.sdk;
 
+import consulo.component.persist.PersistentStateComponent;
 import consulo.content.bundle.SdkAdditionalData;
 import com.intellij.plugins.haxe.config.sdk.impl.HaxeSdkAdditionalDataBaseImpl;
-import consulo.component.persist.PersistentStateComponent;
 import consulo.util.xml.serializer.XmlSerializerUtil;
+import consulo.util.xml.serializer.annotation.Transient;
 
-public class HaxeSdkData extends HaxeSdkAdditionalDataBaseImpl implements SdkAdditionalData, PersistentStateComponent<HaxeSdkData>
-{
+public class HaxeSdkData extends HaxeSdkAdditionalDataBaseImpl implements SdkAdditionalData, PersistentStateComponent<HaxeSdkData> {
+  private boolean storedInOldFormat;
+
   public HaxeSdkData() {
     super();
   }
@@ -42,5 +46,15 @@ public class HaxeSdkData extends HaxeSdkAdditionalDataBaseImpl implements SdkAdd
 
   public void loadState(HaxeSdkData state) {
     XmlSerializerUtil.copyBean(state, this);
+  }
+
+  /** Whether the stored entry this was read from differs from what {@link HaxeSdkType} writes now. */
+  @Transient
+  public boolean isStoredInOldFormat() {
+    return storedInOldFormat;
+  }
+
+  void markStoredInOldFormat() {
+    storedInOldFormat = true;
   }
 }

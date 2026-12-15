@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,29 +18,43 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.plugins.haxe.HaxeFileType;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.editor.action.FileQuoteHandler;
 import consulo.language.editor.action.SimpleTokenSetQuoteHandler;
-import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
-import consulo.language.ast.TokenType;
-import consulo.util.collection.ArrayUtil;
-import consulo.virtualFileSystem.fileType.FileType;
-
-import jakarta.annotation.Nonnull;
+import consulo.codeEditor.Editor;
+import consulo.codeEditor.HighlighterIterator;
+import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 
 /**
  * @author fedor.korotkov
  */
-@ExtensionImpl
-public class HaxeQuoteHandler extends SimpleTokenSetQuoteHandler implements FileQuoteHandler {
+public class HaxeQuoteHandler extends SimpleTokenSetQuoteHandler {
   public HaxeQuoteHandler() {
-    super(ArrayUtil.append(HaxeTokenTypeSets.STRINGS.getTypes(), TokenType.BAD_CHARACTER));
+    super(HaxeTokenTypes.OPEN_QUOTE, HaxeTokenTypes.CLOSING_QUOTE);
   }
 
-  @Nonnull
   @Override
-  public FileType getFileType() {
-    return HaxeFileType.HAXE_FILE_TYPE;
+  public boolean isClosingQuote(HighlighterIterator iterator, int offset) {
+    return HaxeTokenTypes.CLOSING_QUOTE == iterator.getTokenType()
+        && offset == iterator.getEnd() - 1;
+  }
+
+  @Override
+  public boolean isOpeningQuote(HighlighterIterator iterator, int offset) {
+    return HaxeTokenTypes.OPEN_QUOTE == iterator.getTokenType()
+        && offset == iterator.getStart();
+  }
+
+  @Override
+  public boolean hasNonClosedLiteral(Editor editor, HighlighterIterator iterator, int offset) {
+    return super.hasNonClosedLiteral(editor, iterator, offset);
+  }
+
+  @Override
+  protected boolean isNonClosedLiteral(HighlighterIterator iterator, CharSequence chars) {
+    return super.isNonClosedLiteral(iterator, chars);
+  }
+
+  @Override
+  public boolean isInsideLiteral(HighlighterIterator iterator) {
+    return super.isInsideLiteral(iterator);
   }
 }

@@ -1,0 +1,114 @@
+package com.intellij.plugins.haxe.ide.annotator.semantics;
+
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.model.HaxeClassModel;
+import com.intellij.plugins.haxe.model.HaxeGenericParamModel;
+import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
+import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
+import consulo.language.psi.PsiElement;
+import consulo.haxe.java.psi.PsiIdentifier;
+
+import java.util.List;
+
+import static com.intellij.plugins.haxe.lang.psi.HaxePsiModifier.DYNAMIC;
+
+public class HaxeTypeAnnotator implements Annotator {
+
+  @Override
+  public void annotate(PsiElement element, AnnotationHolder holder) {
+    if (AnnotatorUtil.shouldSkip(element)) return;
+
+    if (element instanceof HaxeType haxeType) {
+      check(haxeType, holder);
+    }
+  }
+
+  // type-name casing is HaxeInvalidTypeNameInspection;
+  // the parameter-count mismatches below mirror compiler errors and stay here
+  static public void check(final HaxeType type, final AnnotationHolder holder) {
+    checkValidTypeParameters(type, holder);
+  }
+
+  static public void checkValidTypeParameters(final HaxeType type, final AnnotationHolder holder) {
+    PsiElement context = type.getContext();
+    if (context == null || context.getParent() == null) return;
+    if (context instanceof HaxeNewExpression) {
+      if (type.getTypeParam() != null) {
+        checkTypeParametersForType(type, holder);
+      }
+    }
+    else if (context.getParent() instanceof HaxeTypeTag) {
+      //TODO MLO: Might not be necessary anymore ? (make test if this is actually necessary)
+//      if (context.getParent().getParent() instanceof HaxeParameter) {
+//        // if HaxeType is part of a method parameter then  type specifics are possibly inherited
+//        //  this check is currently only checking assignment to variables and arguments when calling methods
+//        return;
+//      }
+      checkTypeParametersForType(type, holder);
+    }
+  }
+
+  private static void checkTypeParametersForType(HaxeType type, AnnotationHolder holder) {
+    SpecificHaxeClassReference haxeClassReference = HaxeTypeResolver.getTypeFromType(type).getClassType();
+    if (haxeClassReference != null) {
+      if (HaxeTypeResolver.isTypeParameter(type.getReferenceExpression())) {
+        // ignoring  check if type is Type Parameter itself.
+        return;
+      }
+      HaxeClass haxeClass = haxeClassReference.getHaxeClass();
+      if (haxeClass != null) {
+        // Dynamic is special and does not require Type parameter to de specified
+        if (DYNAMIC.equalsIgnoreCase(haxeClass.getName())) return;
+        String typeName = getTypeName(type.getReferenceExpression().getIdentifier());
+        if (typeName.startsWith("$"))return; // ignore when type is from macro variable
+
+        int typeParameterCount = type.getTypeParam() == null ? 0 : type.getTypeParam().getTypeList().size();
+        int classParameterCountMin = minTypeParameters(haxeClass);
+        int classParameterCountMax = maxTypeParameters(haxeClass);
+
+        if (typeParameterCount < classParameterCountMin) {
+
+
+          holder.newAnnotation(HighlightSeverity.ERROR,
+                               HaxeBundle.message("haxe.inspections.parameter.count.mismatch.description", typeName, classParameterCountMin, typeParameterCount))
+            .range(type)
+            .create();
+        }
+        if (typeParameterCount > classParameterCountMax) {
+          if (typeName.startsWith("$"))return; // ignore when type is from macro variable
+            HaxeClassModel haxeClassModel = haxeClassReference.getHaxeClassModel();
+            if(haxeClassModel != null && haxeClassModel.isGenericBuildWithRestTypeParam()) return;
+          holder.newAnnotation(HighlightSeverity.ERROR,
+                               HaxeBundle.message("haxe.inspections.parameter.count.mismatch.description", typeName, classParameterCountMax, typeParameterCount))
+            .range(type)
+            .create();
+        }
+      }
+    }
+  }
+
+
+  static private int minTypeParameters(HaxeClass haxeClass) {
+    List<HaxeGenericParamModel> params = haxeClass.getModel().getGenericParams();
+      int required = 0;
+      for (int i = 0; i < params.size(); i++) {
+          HaxeGenericParamModel param = params.get(i);
+          if (!param.hasDefault()) {
+              // all typeParameters including those with default values are required if one or more typeParameter without a default comes after it
+              required = i+1;
+          }
+      }
+      return required;
+  }
+  static private int maxTypeParameters(HaxeClass haxeClass) {
+    return haxeClass.getModel().getGenericParams().size();
+  }
+
+  private static String getTypeName(PsiIdentifier identifier) {
+    return identifier.getText();
+  }
+}

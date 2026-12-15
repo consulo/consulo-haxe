@@ -2,6 +2,8 @@
  * Copyright 2000-2013 JetBrains s.r.o.
  * Copyright 2014-2014 AS3Boyan
  * Copyright 2014-2014 Elias Ku
+ * Copyright 2017 Eric Bishton
+ * Copyright 2017-2017 Ilya Malanin
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,71 +19,139 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.plugins.haxe.lang.psi.HaxeFile;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementRegular;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementWithInSupport;
-import com.intellij.plugins.haxe.lang.psi.HaxeImportStatementWithWildcard;
-import com.intellij.plugins.haxe.util.HaxeImportUtil;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
-import consulo.language.editor.refactoring.ImportOptimizer;
 import consulo.language.file.inject.VirtualFileWindow;
-import consulo.language.psi.PsiFile;
+import consulo.language.editor.refactoring.ImportOptimizer;
+import consulo.document.Document;
 import consulo.module.content.ProjectRootManager;
 import consulo.util.lang.EmptyRunnable;
 import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.lang.psi.HaxeFile;
+import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
+import com.intellij.plugins.haxe.model.HaxeFileModel;
+import com.intellij.plugins.haxe.model.HaxeImportModel;
+import com.intellij.plugins.haxe.util.HaxeDebugTimeLog;
+import com.intellij.plugins.haxe.util.HaxeImportUtil;
+import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
+import consulo.language.psi.PsiDocumentManager;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiWhiteSpace;
+import consulo.language.psi.PsiUtilCore;
 
-import jakarta.annotation.Nonnull;
+import java.util.ArrayList;
+import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Created by fedorkorotkov.
  */
 @ExtensionImpl
 public class HaxeImportOptimizer implements ImportOptimizer {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   public boolean supports(PsiFile file) {
     return file instanceof HaxeFile;
   }
 
-  @Nonnull
   @Override
   public Runnable processFile(final PsiFile file) {
     VirtualFile vFile = file.getVirtualFile();
-    if (vFile instanceof VirtualFileWindow) {
-      vFile = ((VirtualFileWindow) vFile).getDelegate();
-    }
+    if (vFile instanceof VirtualFileWindow) vFile = ((VirtualFileWindow)vFile).getDelegate();
     if (vFile == null || !ProjectRootManager.getInstance(file.getProject()).getFileIndex().isInSourceContent(vFile)) {
       return EmptyRunnable.INSTANCE;
     }
 
-    return new Runnable() {
-      @Override
-      public void run() {
-        optimizeImports(file);
+    return () -> optimizeImports(file);
+  }
+
+  private static void optimizeImports(final PsiFile file) {
+    HaxeDebugTimeLog timeLog = HaxeDebugTimeLog.startNew("optimizeImports for file " + file.getName(),
+                                                         HaxeDebugTimeLog.Since.StartAndPrevious);
+
+    removeUnusedImports(file);
+    reorderImports(file);
+
+    timeLog.stamp("Finished reordering imports.");
+    timeLog.print();
+  }
+
+  private static void removeUnusedImports(PsiFile file) {
+    PsiUtilCore.ensureValid(file);
+
+    for (HaxeImportStatement unusedImportStatement : HaxeImportUtil.findUnusedImports(file)) {
+      unusedImportStatement.delete();
+    }
+
+    // TODO Remove unused usings.
+  }
+
+  private static void reorderImports(final PsiFile file) {
+    HaxeFileModel fileModel = HaxeFileModel.fromElement(file);
+    List<HaxeImportStatement> allImports = fileModel.getImportStatements();
+
+    if (allImports.size() < 2) {
+      return;
+    }
+
+    final HaxeImportStatement firstImport = allImports.get(0);
+    int startOffset = firstImport.getStartOffsetInParent();
+    final HaxeImportStatement lastImport = allImports.get(allImports.size() - 1);
+    int endOffset = lastImport.getStartOffsetInParent() + lastImport.getTextLength();
+
+    // We assume the common practice of placing all imports in a single "block" at the top of a file. If there is something else (comments,
+    // code, etc) there we just stop reordering to prevent data loss.
+    for (PsiElement child : file.getChildren()) {
+      int childOffset = child.getStartOffsetInParent();
+      if (childOffset >= startOffset && childOffset <= endOffset
+          && !(child instanceof HaxeImportStatement)
+          && !(child instanceof PsiWhiteSpace)) {
+        return;
       }
-    };
-  }
-
-  private static void optimizeImports(PsiFile file) {
-    for (HaxeImportStatementRegular unusedImportStatement : HaxeImportUtil.findUnusedImports(file)) {
-      unusedImportStatement.delete();
     }
 
-    for (HaxeImportStatementWithInSupport unusedImportStatement : HaxeImportUtil.findUnusedInImports(file)) {
-      unusedImportStatement.delete();
+    List<String> sortedImports = new ArrayList<>();
+
+    for (HaxeImportStatement currentImport : allImports) {
+      sortedImports.add(currentImport.getText());
     }
 
-    for (HaxeImportStatementWithWildcard unusedImportStatement : HaxeImportUtil.findUnusedInImportsWithWildcards(file)) {
-      unusedImportStatement.delete();
+    sortedImports.sort(String::compareToIgnoreCase);
+
+    final PsiDocumentManager psiDocumentManager = PsiDocumentManager.getInstance(file.getProject());
+    final Document document = psiDocumentManager.getDocument(file);
+    if (document != null) {
+      final PsiDocumentManager documentManager = PsiDocumentManager.getInstance(file.getProject());
+
+      /* This operation trims the document if necessary (e.g. it happens with "\n" at the very beginning).
+         Need to reevaluate offsets here.
+       */
+      documentManager.doPostponedOperationsAndUnblockDocument(document);
+
+      // Reevaluating offset values according to the previous comment.
+      startOffset = firstImport.getStartOffsetInParent();
+      endOffset = lastImport.getStartOffsetInParent() + lastImport.getTextLength();
+
+      document.deleteString(startOffset, endOffset);
+
+      StringBuilder sortedImportsText = new StringBuilder();
+      for (String sortedImport : sortedImports) {
+        sortedImportsText.append(sortedImport);
+        sortedImportsText.append("\n");
+      }
+      // Removes last "\n".
+      CharSequence sortedImportsTextTrimmed = sortedImportsText.subSequence(0, sortedImportsText.length() - 1);
+
+      documentManager.doPostponedOperationsAndUnblockDocument(document);
+      document.insertString(startOffset, sortedImportsTextTrimmed);
     }
 
-    // todo: rearrange
-  }
-
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
+    // TODO Reorder usings.
   }
 }

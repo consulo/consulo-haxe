@@ -10,7 +10,6 @@ import consulo.language.psi.PsiPackageManager;
 import consulo.module.extension.ModuleExtension;
 import consulo.util.collection.ArrayFactory;
 
-import jakarta.annotation.Nonnull;
 
 /**
  * @author VISTALL
@@ -26,13 +25,11 @@ public class HaxePackageImpl extends PsiPackageBase implements HaxePackage {
     return HaxePackage.ARRAY_FACTORY;
   }
 
-  @Nonnull
   @Override
   public HaxePackage[] getSubPackages() {
     return (HaxePackage[]) super.getSubPackages();
   }
 
-  @Nonnull
   @Override
   public Language getLanguage() {
     return HaxeLanguage.INSTANCE;

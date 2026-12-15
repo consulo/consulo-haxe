@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,18 +17,17 @@
  */
 package com.intellij.plugins.haxe.ide.formatter.settings;
 
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.language.codeStyle.CodeStyleSettings;
 import consulo.language.codeStyle.ui.setting.CodeStyleAbstractConfigurable;
 import consulo.language.codeStyle.ui.setting.CodeStyleAbstractPanel;
-import jakarta.annotation.Nonnull;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.codeStyle.CodeStyleSettings;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 public class HaxeCodeStyleConfigurable extends CodeStyleAbstractConfigurable {
-  public HaxeCodeStyleConfigurable(@Nonnull CodeStyleSettings settings, CodeStyleSettings cloneSettings) {
-    super(settings, cloneSettings, HaxeLocalize.haxeTitle());
+  public HaxeCodeStyleConfigurable(CodeStyleSettings settings, CodeStyleSettings cloneSettings) {
+    super(settings, cloneSettings, HaxeLanguage.INSTANCE.getDisplayName());
   }
 
   @Override

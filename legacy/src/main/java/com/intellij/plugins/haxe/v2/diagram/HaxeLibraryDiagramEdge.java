@@ -1,0 +1,15 @@
+package com.intellij.plugins.haxe.v2.diagram;
+
+import com.intellij.diagram.DiagramEdgeBase;
+import consulo.diagram.DiagramNode;
+import consulo.diagram.DiagramRelationshipInfo;
+
+/** An arrow of the diagram; the base class carries everything and only asks to be subclassed. */
+final class HaxeLibraryDiagramEdge extends DiagramEdgeBase<HaxeLibraryDiagramElement> {
+
+  HaxeLibraryDiagramEdge(DiagramNode<HaxeLibraryDiagramElement> source,
+                         DiagramNode<HaxeLibraryDiagramElement> target,
+                         DiagramRelationshipInfo relationship) {
+    super(source, target, relationship);
+  }
+}

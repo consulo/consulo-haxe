@@ -1,8 +1,0 @@
-class Getter2 {
-  var foo(never, null):Int;
-
-    public function getFoo():Int {
-        return foo;
-    }
-
-}

@@ -1,0 +1,180 @@
+/*
+ * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.intellij.plugins.haxe.runner.debugger.flash;
+
+import com.intellij.flex.model.bc.BuildConfigurationNature;
+import com.intellij.flex.model.bc.OutputType;
+import com.intellij.flex.model.bc.TargetPlatform;
+
+import consulo.content.bundle.Sdk;
+
+import lombok.CustomLog;
+
+import javax.swing.*;
+import java.util.Collection;
+
+/**
+ * @author: Fedor.Korotkov
+ */
+@CustomLog
+public class FakeFlexBuildConfiguration implements FlexBuildConfiguration {
+  private final Sdk sdk;
+  private final String url;
+
+
+  public FakeFlexBuildConfiguration(Sdk sdk, String url) {
+    this.sdk = sdk;
+    this.url = url;
+  }
+
+  @Override
+  public Sdk getSdk() {
+    return sdk;
+  }
+
+  @Override
+  public TargetPlatform getTargetPlatform() {
+    return TargetPlatform.Web;
+  }
+
+  @Override
+  public boolean isUseHtmlWrapper() {
+    return false;
+  }
+
+  @Override
+  public String getActualOutputFilePath() {
+    return url;
+  }
+
+  @Override
+  public String getName() {
+    return null;
+  }
+
+  @Override
+  public boolean isPureAs() {
+    return false;
+  }
+
+  @Override
+  public OutputType getOutputType() {
+    return null;
+  }
+
+  @Override
+  public String getOptimizeFor() {
+    return null;
+  }
+
+  @Override
+  public String getMainClass() {
+    return null;
+  }
+
+  @Override
+  public String getOutputFileName() {
+    return null;
+  }
+
+  @Override
+  public String getOutputFolder() {
+    return null;
+  }
+
+  @Override
+  public String getWrapperTemplatePath() {
+    return null;
+  }
+
+  @Override
+  public Collection<RLMInfo> getRLMs() {
+    return null;
+  }
+
+  @Override
+  public Collection<String> getCssFilesToCompile() {
+    return null;
+  }
+
+  @Override
+  public boolean isSkipCompile() {
+    return false;
+  }
+
+  @Override
+  public Dependencies getDependencies() {
+    log.info("FakeFlexBuildConfiguration::getDependencies");
+    return new FakeFlexDependencies();
+  }
+
+  @Override
+  public CompilerOptions getCompilerOptions() {
+    return null;
+  }
+
+  @Override
+  public AirDesktopPackagingOptions getAirDesktopPackagingOptions() {
+    return null;
+  }
+
+  @Override
+  public AndroidPackagingOptions getAndroidPackagingOptions() {
+    return null;
+  }
+
+  @Override
+  public IosPackagingOptions getIosPackagingOptions() {
+    return null;
+  }
+
+  @Override
+  public Icon getIcon() {
+    return null;
+  }
+
+  @Override
+  public BuildConfigurationNature getNature() {
+    return null;
+  }
+
+  @Override
+  public boolean isTempBCForCompilation() {
+    return false;
+  }
+
+  @Override
+  public boolean isEqual(FlexBuildConfiguration other) {
+    return false;
+  }
+
+  @Override
+  public String getShortText() {
+    return null;
+  }
+
+  @Override
+  public String getDescription() {
+    return null;
+  }
+
+  @Override
+  public String getStatisticsEntry() {
+    return null;
+  }
+}

@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,26 +17,25 @@
  */
 package com.intellij.plugins.haxe.ide.library;
 
-import consulo.content.base.BinariesOrderRootType;
-import consulo.content.base.SourcesOrderRootType;
-import consulo.content.library.ui.DefaultLibraryRootsComponentDescriptor;
 import consulo.content.library.ui.RootDetector;
-import consulo.haxe.localize.HaxeLocalize;
-import jakarta.annotation.Nonnull;
+import consulo.content.library.ui.DefaultLibraryRootsComponentDescriptor;
+import com.intellij.plugins.haxe.HaxeBundle;
 
 import java.util.Arrays;
 import java.util.List;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.base.BinariesOrderRootType;
 
 /**
  * @author: Fedor.Korotkov
  */
+// Consulo: the default descriptor already provides the default root presentations and the javadoc url attach button
 public class HaxeLibraryRootsComponentDescriptor extends DefaultLibraryRootsComponentDescriptor {
-  @Nonnull
   @Override
   public List<? extends RootDetector> getRootDetectors() {
     return Arrays.asList(
-        new HaxeLibRootDetector(SourcesOrderRootType.ID, HaxeLocalize.sourcesRootDetectorSourcesName()),
-        new HaxeLibRootDetector(BinariesOrderRootType.ID, HaxeLocalize.sourcesRootDetectorClassesName())
+      new HaxeLibRootDetector(SourcesOrderRootType.ID, HaxeBundle.messageValue("sources.root.detector.sources.name")),
+      new HaxeLibRootDetector(BinariesOrderRootType.ID, HaxeBundle.messageValue("sources.root.detector.classes.name"))
     );
   }
 }

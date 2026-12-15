@@ -1,0 +1,90 @@
+haxe.wizard.add.sample.comment:
+    text: "Creates src/Main.hx and a build.hxml registered as the active build file"
+haxe.wizard.cannot.create.content.root:
+    text: "Cannot create module content root at {0}"
+haxe.wizard.generator.name:
+    text: "Haxe Template"
+haxe.wizard.template.group:
+    text: "Haxe project"
+haxe.wizard.sdk.label:
+    text: "Haxe SDK:"
+haxe.wizard.template.label:
+    text: "Template:"
+haxe.wizard.template.empty:
+    text: "Empty"
+haxe.wizard.target.label:
+    text: "Target:"
+haxe.wizard.hxml.target.hashlink.vm:
+    text: "HashLink (VM bytecode)"
+haxe.wizard.hxml.target.hashlink.c:
+    text: "HashLink (HL/C sources)"
+haxe.wizard.hxml.target.javascript:
+    text: "JavaScript"
+haxe.wizard.hxml.target.neko:
+    text: "Neko"
+haxe.wizard.hxml.target.cpp:
+    text: "C++ (hxcpp)"
+haxe.wizard.hxml.target.jvm:
+    text: "JVM (.jar)"
+haxe.wizard.hxml.target.java:
+    text: "Java (generated sources)"
+haxe.wizard.hxml.target.csharp:
+    text: "C# (generated sources)"
+haxe.wizard.hxml.target.php:
+    text: "PHP"
+haxe.wizard.hxml.target.python:
+    text: "Python"
+haxe.wizard.hxml.target.lua:
+    text: "Lua"
+haxe.wizard.hxml.target.flash:
+    text: "Flash"
+haxe.wizard.hxml.target.interp:
+    text: "Eval (interpreter)"
+haxe.wizard.main.class.label:
+    text: "Main class:"
+haxe.wizard.dce.label:
+    text: "Dead code elimination:"
+haxe.wizard.output.label:
+    text: "Output:"
+haxe.wizard.js.sourcemap.label:
+    text: "Generate source map"
+haxe.wizard.swf.header.label:
+    text: "Stage:"
+haxe.wizard.swf.color.label:
+    text: "Background:"
+haxe.wizard.swf.version.label:
+    text: "SWF version:"
+haxe.wizard.app.title.label:
+    text: "Application name:"
+haxe.wizard.app.package.label:
+    text: "Package:"
+haxe.wizard.window.label:
+    text: "Window size:"
+haxe.wizard.fps.label:
+    text: "FPS:"
+haxe.wizard.haxelib.repo.label:
+    text: "Haxelib repository:"
+haxe.wizard.haxelib.repo.global:
+    text: "Global"
+haxe.wizard.haxelib.repo.local:
+    text: "Local (.haxelib)"
+haxe.wizard.haxelib.name.label:
+    text: "Library name:"
+haxe.wizard.haxelib.license.label:
+    text: "License:"
+haxe.wizard.haxelib.version.label:
+    text: "Version:"
+haxe.wizard.haxelib.description.label:
+    text: "Description:"
+haxe.wizard.haxelib.url.label:
+    text: "URL:"
+haxe.wizard.haxelib.tags.label:
+    text: "Tags:"
+haxe.wizard.haxelib.contributors.label:
+    text: "Contributors:"
+haxe.wizard.haxelib.releasenote.label:
+    text: "Release note:"
+haxe.wizard.haxelib.list.comment:
+    text: "Comma-separated"
+haxe.wizard.haxelib.releasenote.default:
+    text: "Initial release"

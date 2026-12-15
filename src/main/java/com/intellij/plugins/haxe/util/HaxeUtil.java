@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,35 +17,47 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import com.intellij.plugins.haxe.HaxeFileType;
 import consulo.application.ApplicationManager;
+import consulo.ui.ModalityState;
+import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
 import consulo.application.progress.ProgressIndicator;
 import consulo.application.progress.ProgressManager;
 import consulo.application.progress.Task;
-import consulo.content.ContentIterator;
-import consulo.document.util.FileContentUtilCore;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.language.psi.stub.FileBasedIndex;
 import consulo.project.Project;
+import consulo.content.ContentIterator;
 import consulo.virtualFileSystem.VirtualFile;
-import jakarta.annotation.Nonnull;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.ide.projectStructure.autoimport.HaxelibAutoImport;
+import consulo.fileEditor.util.FileContentUtil;
+import consulo.language.psi.stub.FileBasedIndex;
+import lombok.CustomLog;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import consulo.fileEditor.util.FileContentUtil;
 
 /**
  * @author: Fedor.Korotkov
  */
+@CustomLog
 public class HaxeUtil {
-  public static void reparseProjectFiles(@Nonnull final Project project) {
-    Task.Backgroundable task = new Task.Backgroundable(project, HaxeLocalize.haxeProjectReparsing(), false) {
-      public void run(@Nonnull ProgressIndicator indicator) {
+  public static void reparseProjectFiles(final Project project, boolean invalidateBuildConfig) {
+    if(project.isDisposed()) {
+      log.warn("not going to reparse files - project Disposed");
+      return;
+    }
+
+    if (invalidateBuildConfig) {
+      ExternalSystemProjectTracker.getInstance(project).markDirty(HaxelibAutoImport.mySystemProjectId);
+    }
+    Task.Backgroundable task = new Task.Backgroundable(project, HaxeBundle.message("haxe.project.reparsing"), false) {
+      public void run(ProgressIndicator indicator) {
         final Collection<VirtualFile> haxeFiles = new ArrayList<VirtualFile>();
-        final VirtualFile baseDir = project.getBaseDir();
-        if (baseDir != null) {
+        if (project.getBasePath() != null) {
           FileBasedIndex.getInstance().iterateIndexableFiles(new ContentIterator() {
             public boolean processFile(VirtualFile file) {
-              if (HaxeFileType.HAXE_FILE_TYPE == file.getFileType()) {
+              if (HaxeFileType.INSTANCE == file.getFileType()) {
                 haxeFiles.add(file);
               }
               return true;
@@ -52,9 +66,13 @@ public class HaxeUtil {
         }
         ApplicationManager.getApplication().invokeAndWait(new Runnable() {
           public void run() {
-            FileContentUtilCore.reparseFiles(haxeFiles);
+            if(project.isDisposed()) {
+              log.warn("not going to reparse files - project Disposed");
+              return;
+            }
+            FileContentUtil.reparseFiles(project, haxeFiles, !project.isDefault());
           }
-        }, project.getApplication().getNoneModalityState());
+        }, ModalityState.nonModal());
       }
     };
     ProgressManager.getInstance().run(task);

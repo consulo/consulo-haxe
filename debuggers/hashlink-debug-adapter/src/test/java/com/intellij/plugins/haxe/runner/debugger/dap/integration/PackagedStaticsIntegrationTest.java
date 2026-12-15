@@ -1,0 +1,39 @@
+package com.intellij.plugins.haxe.runner.debugger.dap.integration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import com.intellij.plugins.haxe.runner.debugger.dap.protocol.Scope;
+import com.intellij.plugins.haxe.runner.debugger.dap.protocol.events.StoppedEvent;
+import java.util.Map;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/**
+ * A class's own statics resolve WITHOUT a class prefix, the way Haxe source
+ * writes them, for a PACKAGED class too. hl `$`-prefixes the LAST segment of
+ * the statics container (`pkg.Cls` keeps its statics on `pkg.$Cls`), so a
+ * naive `"$" + name` finds the container of a top-level class but never of a
+ * packaged one. Pinned: an instance frame of a packaged class sees its
+ * statics in evaluate and in the Statics scope.
+ */
+@DisplayName("HashLink debugger: packaged statics (integration)")
+public class PackagedStaticsIntegrationTest extends DapIntegrationTestBase {
+
+  @Test
+  @DisplayName("unqualified statics resolve in a packaged instance frame")
+  public void unqualifiedStaticsResolveInAPackagedInstanceFrame() throws Exception {
+    StoppedEvent stopped = runToBreakpoint(FIXTURE_DEEP, FIXTURE_DEEP_INSTANCE_LINE);
+    int frameId = topFrameId(stopped.getBody().getThreadId());
+
+    assertEquals("99", evaluated(frameId, "marker"), "static var, unqualified");
+    assertEquals("42", evaluated(frameId, "CONSTANT"), "static final, unqualified");
+
+    // the same mapping drives the Statics scope, so it must appear here too
+    Scope statics = scopeByPrefix(frameId, "Statics");
+    assertNotNull(statics, "a packaged instance frame has a Statics scope");
+    Map<String, String> byName = variablesByName(statics.getVariablesReference());
+    assertEquals("99", byName.get("marker"), "the class's static var");
+    assertEquals("42", byName.get("CONSTANT"), "the class's static final");
+  }
+}

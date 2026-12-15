@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,31 +17,38 @@
  */
 package com.intellij.plugins.haxe.ide.structure;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.codeEditor.Editor;
 import consulo.fileEditor.structureView.StructureViewBuilder;
 import consulo.fileEditor.structureView.StructureViewModel;
 import consulo.fileEditor.structureView.TreeBasedStructureViewBuilder;
-import consulo.language.Language;
 import consulo.language.editor.structureView.PsiStructureViewFactory;
+import consulo.codeEditor.Editor;
+import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.language.psi.PsiFile;
-
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeStructureViewFactory implements PsiStructureViewFactory {
+  // Consulo: language from upstream plugin.xml registration
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
   @Override
   public StructureViewBuilder getStructureViewBuilder(final PsiFile psiFile) {
+    if (!(psiFile instanceof HaxeFile)) {
+      return null;
+    }
     return new TreeBasedStructureViewBuilder() {
       @Override
-      @Nonnull
       public StructureViewModel createStructureViewModel(@Nullable Editor editor) {
-        return new HaxeStructureViewModel(psiFile);
+        return new HaxeStructureViewModel(psiFile, editor);
       }
 
       @Override
@@ -47,11 +56,5 @@ public class HaxeStructureViewFactory implements PsiStructureViewFactory {
         return false;
       }
     };
-  }
-
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
   }
 }

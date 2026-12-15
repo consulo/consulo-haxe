@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,30 +17,27 @@
  */
 package com.intellij.plugins.haxe.ide.highlight;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
 import consulo.language.editor.highlight.SyntaxHighlighter;
 import consulo.language.editor.highlight.SyntaxHighlighterFactory;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
-
-import jakarta.annotation.Nonnull;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author fedor.korotkov
  */
 @ExtensionImpl
 public class HaxeSyntaxHighlighterFactory extends SyntaxHighlighterFactory {
-  @Nonnull
-  @Override
-  public SyntaxHighlighter getSyntaxHighlighter(Project project, VirtualFile virtualFile) {
-    return new HaxeSyntaxHighlighter();
-  }
-
-  @Nonnull
+  // Consulo: language from upstream plugin.xml registration
   @Override
   public Language getLanguage() {
     return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public SyntaxHighlighter getSyntaxHighlighter(Project project, VirtualFile virtualFile) {
+    return new HaxeSyntaxHighlighter(project, virtualFile);
   }
 }

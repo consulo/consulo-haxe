@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,44 +18,65 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
+import consulo.language.editor.generation.ImplementMethodHandler;
+import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.plugins.haxe.lang.psi.HaxeFunctionPrototypeDeclarationWithAttributes;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.language.editor.generation.ImplementMethodHandler;
+import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.localize.LocalizeValue;
 
+import java.util.ArrayList;
+import java.util.Hashtable;
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeImplementMethodHandler extends BaseHaxeGenerateHandler implements ImplementMethodHandler {
+  // Consulo: language from upstream plugin.xml registration
   @Override
-  protected LocalizeValue getTitle() {
-    return HaxeLocalize.haxeImplementMethod();
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  protected String getTitle() {
+    return HaxeBundle.message("haxe.implement.method");
   }
 
   @Override
   void collectCandidates(HaxeClass haxeClass, List<HaxeNamedComponent> candidates) {
-    for (HaxeNamedComponent haxeNamedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass)) {
-      final boolean prototype = haxeNamedComponent instanceof HaxeFunctionPrototypeDeclarationWithAttributes;
-      final HaxeClass parentClass = PsiTreeUtil.getParentOfType(haxeNamedComponent, HaxeClass.class, true);
-      final boolean interfaceField = HaxeComponentType.typeOf(haxeNamedComponent) == HaxeComponentType.FIELD &&
-          HaxeComponentType.typeOf(parentClass) == HaxeComponentType.INTERFACE;
-      if (!prototype && !interfaceField) continue;
+    // Properties and variables are also part of interface declarations that must be implemented,
+    // so they can/should show up in this list.
 
-      candidates.add(haxeNamedComponent);
+    // Get all of the names and sort them into lists of class methods and interface declarations.
+    List<HaxeNamedComponent> namedComponents = HaxeNamedSubComponentUtil.getAllNamedSubComponentsFromClassType(haxeClass);
+    List<HaxeNamedComponent> interfaceMethods = new ArrayList<>();
+    Hashtable<String, HaxeNamedComponent> classMethods = new Hashtable<>();
+    for (HaxeNamedComponent component : namedComponents) {
+      final HaxeClass parentClass = PsiTreeUtil.getStubOrPsiParentOfType(component, HaxeClass.class);
+      if (parentClass != null && parentClass.getComponentType()== HaxeComponentType.CLASS) {
+        classMethods.put(component.getName(), component);
+      } else if (parentClass != null && parentClass.getComponentType() == HaxeComponentType.INTERFACE) {
+        interfaceMethods.add(component);
+      }
+    }
+
+    // Walk the interface names and make sure that a method implementation exists.
+    for (HaxeNamedComponent component : interfaceMethods) {
+      if (!classMethods.containsKey(component.getName())) {
+        candidates.add(component);
+      }
     }
   }
 
   @Override
-  protected BaseCreateMethodsFix createFix(HaxeClass haxeClass) {
+  protected BaseCreateMethodsFix<HaxeNamedComponent> createFix(HaxeClass haxeClass) {
     return new OverrideImplementMethodFix(haxeClass, false);
   }
 }

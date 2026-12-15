@@ -1,0 +1,60 @@
+<?xml version='1.0'?>
+<!--
+  ~ Copyright 2000-2013 JetBrains s.r.o.
+  ~ Copyright 2014-2020 AS3Boyan
+  ~ Copyright 2014-2014 Elias Ku
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<list>
+  <option name="HAXE_TYPE_PARAMETER">
+    <value>
+      <option name="FOREGROUND" value="507874"/>
+    </value>
+  </option>
+  <option name="HAXE_TYPE_REIFICATION">
+    <value>
+      <option name="FOREGROUND" value="b25c5e"/>
+    </value>
+  </option>
+  <option name="HAXE_CONDITIONAL_ERROR">
+    <value>
+      <option name="FOREGROUND" value="b25c5e"/>
+    </value>
+  </option>
+  <option name="HAXE_CONDITIONALLY_NOT_COMPILED">
+    <value>
+      <option name="FOREGROUND" value="89B270"/>
+    </value>
+  </option>
+  <option name="HAXE_DEFINED_VAR">
+    <value>
+      <option name="FOREGROUND" value="57AF20"/>
+      <option name="FONT_TYPE" value="1"/>
+    </value>
+  </option>
+  <option name="HAXE_UNDEFINED_VAR">
+    <value>
+      <option name="FOREGROUND" value="617F50"/>
+    </value>
+  </option>
+  <option name="HAXE_UNPARSEABLE_DATA">
+    <value>
+      <option name="BACKGROUND" value="3C3C3C"/>
+    </value>
+  </option>
+  <option name="haxe:INJECTED_LANGUAGE_FRAGMENT">
+    <value>
+    </value>
+  </option>
+</list>

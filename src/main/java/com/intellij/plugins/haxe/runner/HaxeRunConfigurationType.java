@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,68 +17,46 @@
  */
 package com.intellij.plugins.haxe.runner;
 
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.runner.debugger.hashlink.HashLinkConfigurationFactory;
+import com.intellij.plugins.haxe.runner.debugger.hxcpp.intellij.HxcppIntellijConfigurationFactory;
+import com.intellij.plugins.haxe.runner.debugger.interp.InterpConfigurationFactory;
+import com.intellij.plugins.haxe.runner.nodejs.NodeConfigurationFactory;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.application.Application;
 import consulo.execution.configuration.ConfigurationFactory;
 import consulo.execution.configuration.ConfigurationType;
-import consulo.execution.configuration.RunConfiguration;
-import consulo.haxe.icon.HaxeIconGroup;
-import consulo.haxe.localize.HaxeLocalize;
-import consulo.haxe.module.extension.HaxeModuleExtension;
-import consulo.localize.LocalizeValue;
-import consulo.module.extension.ModuleExtensionHelper;
-import consulo.project.Project;
-import consulo.ui.image.Image;
-import jakarta.annotation.Nonnull;
+import consulo.execution.configuration.ConfigurationTypeBase;
 
+/**
+ * The Haxe run configurations, one factory per target.
+ * <p>
+ * Consulo: only the ported targets are registered - see legacy/ for the rest.
+ */
 @ExtensionImpl
-public class HaxeRunConfigurationType implements ConfigurationType {
-  private final HaxeFactory configurationFactory;
-
+public class HaxeRunConfigurationType extends ConfigurationTypeBase {
   public HaxeRunConfigurationType() {
-    configurationFactory = new HaxeFactory(this);
+    super("HaxeApplicationRunConfiguration",
+          HaxeBundle.messageValue("haxe.runner.group.name"),
+          HaxeBundle.messageValue("haxe.runner.group.description"),
+          icons.HaxeIcons.HAXE_LOGO);
+    addFactory(new HashLinkConfigurationFactory(this));
+    addFactory(new HxcppIntellijConfigurationFactory(this));
+    addFactory(new InterpConfigurationFactory(this));
+    addFactory(new NodeConfigurationFactory(this));
   }
 
-  @Nonnull
   public static HaxeRunConfigurationType getInstance() {
     return Application.get().getExtensionPoint(ConfigurationType.class).findExtensionOrFail(HaxeRunConfigurationType.class);
   }
 
-  @Override
-  public LocalizeValue getDisplayName() {
-    return HaxeLocalize.runnerConfigurationName();
-  }
-
-  @Override
-  public Image getIcon() {
-    return HaxeIconGroup.haxe();
-  }
-
-  @Override
-  @Nonnull
-  public String getId() {
-    return "HaxeApplicationRunConfiguration";
-  }
-
-  @Override
-  public ConfigurationFactory[] getConfigurationFactories() {
-    return new ConfigurationFactory[]{configurationFactory};
-  }
-
-  public static class HaxeFactory extends ConfigurationFactory {
-    public HaxeFactory(ConfigurationType type) {
-      super(type);
+  /** The factory of the given flavour — for the tool window paths that create configurations. */
+  public <T extends ConfigurationFactory> T getFactory(Class<T> factoryClass) {
+    for (ConfigurationFactory factory : getConfigurationFactories()) {
+      if (factoryClass.isInstance(factory)) {
+        return factoryClass.cast(factory);
+      }
     }
-
-    @Override
-    public boolean isApplicable(@Nonnull Project project) {
-      return ModuleExtensionHelper.getInstance(project).hasModuleExtension(HaxeModuleExtension.class);
-    }
-
-    @Override
-    public RunConfiguration createTemplateConfiguration(Project project) {
-      final String name = HaxeLocalize.runnerConfigurationName().get();
-      return new HaxeApplicationConfiguration(name, project, getInstance());
-    }
+    throw new IllegalArgumentException("No factory " + factoryClass.getName());
   }
 }

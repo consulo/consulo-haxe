@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,22 +17,20 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
+import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import consulo.language.psi.PsiElement;
-import consulo.language.psi.resolve.PsiScopeProcessor;
 import consulo.language.psi.resolve.ResolveState;
-import consulo.util.dataholder.Key;
+import consulo.language.psi.resolve.PsiScopeProcessor;
+import org.jspecify.annotations.Nullable;
 
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
 import java.util.Set;
 
 /**
  * @author: Fedor.Korotkov
  */
-public class ComponentNameScopeProcessor implements PsiScopeProcessor
-{
+public class ComponentNameScopeProcessor implements PsiScopeProcessor {
   private final Set<HaxeComponentName> result;
 
   public ComponentNameScopeProcessor(Set<HaxeComponentName> result) {
@@ -38,9 +38,8 @@ public class ComponentNameScopeProcessor implements PsiScopeProcessor
   }
 
   @Override
-  public boolean execute(@Nonnull PsiElement element, ResolveState state) {
-    if (element instanceof HaxeNamedComponent) {
-      final HaxeNamedComponent haxeNamedComponent = (HaxeNamedComponent)element;
+  public boolean execute(PsiElement element, ResolveState state) {
+    if (element instanceof HaxeNamedComponent haxeNamedComponent) {
       if (haxeNamedComponent.getComponentName() != null) {
         result.add(haxeNamedComponent.getComponentName());
       }
@@ -49,7 +48,7 @@ public class ComponentNameScopeProcessor implements PsiScopeProcessor
   }
 
   @Override
-  public <T> T getHint(@Nonnull Key<T> hintKey) {
+  public <T> T getHint(Key<T> hintKey) {
     return null;
   }
 

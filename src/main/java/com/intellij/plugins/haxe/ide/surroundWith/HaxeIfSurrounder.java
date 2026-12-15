@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,37 +18,39 @@
  */
 package com.intellij.plugins.haxe.ide.surroundWith;
 
-import consulo.annotation.access.RequiredReadAction;
 import consulo.document.util.TextRange;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
+import com.intellij.plugins.haxe.lang.psi.HaxeGuard;
+import com.intellij.plugins.haxe.lang.psi.HaxeGuardedStatement;
 import com.intellij.plugins.haxe.lang.psi.HaxeIfStatement;
+import com.intellij.plugins.haxe.lang.psi.impl.HaxeStatementUtils;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import consulo.haxe.localize.HaxeLocalize;
 import consulo.language.psi.PsiElement;
 import consulo.localize.LocalizeValue;
-import jakarta.annotation.Nonnull;
 
 /**
- * @author Fedor.Korotkov
+ * @author: Fedor.Korotkov
  */
 public class HaxeIfSurrounder extends HaxeManyStatementsSurrounder {
-    @Nonnull
-    @Override
-    protected PsiElement doSurroundElements(PsiElement[] elements, PsiElement parent) {
-        final HaxeIfStatement ifStatement =
-            (HaxeIfStatement) HaxeElementGenerator.createStatementFromText(elements[0].getProject(), "if(a){\n}");
-        addStatements(ifStatement.getBlockStatementList().iterator().next(), elements);
-        return ifStatement;
-    }
+  @Override
+  protected PsiElement doSurroundElements(PsiElement[] elements, PsiElement parent) {
+    final HaxeIfStatement ifStatement =
+      (HaxeIfStatement)HaxeElementGenerator.createStatementFromText(elements[0].getProject(), "if(a){\n}");
+    final HaxeGuardedStatement guardedStatement = ifStatement.getGuardedStatement();
+    addStatements(HaxeStatementUtils.getBlockStatement(guardedStatement), elements);
+    return ifStatement;
+  }
 
-    @Override
-    @RequiredReadAction
-    protected TextRange getSurroundSelectionRange(PsiElement element) {
-        return ((HaxeIfStatement) element).getExpressionList().iterator().next().getTextRange();
-    }
+  @Override
+  protected TextRange getSurroundSelectionRange(PsiElement element) {
+    // Retrieves the expression inside of the statement guard.
+    HaxeExpression expr = HaxeStatementUtils.getGuardExpression(element);
+    return null == expr ? TextRange.EMPTY_RANGE : expr.getTextRange();
+  }
 
-    @Nonnull
-    @Override
-    public LocalizeValue getTemplateDescription() {
-        return HaxeLocalize.haxeSurrounderIf();
-    }
+  @Override
+  public LocalizeValue getTemplateDescription() {
+    return HaxeBundle.messageValue("haxe.surrounder.if");
+  }
 }

@@ -1,0 +1,106 @@
+package com.intellij.plugins.haxe.runner.debugger.dap.ide;
+
+import consulo.process.ExecutionException;
+import consulo.execution.configuration.ConfigurationFactory;
+import consulo.execution.configuration.ModuleBasedConfiguration;
+import consulo.execution.configuration.RunConfigurationModule;
+import consulo.module.Module;
+import consulo.module.ModuleManager;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import com.intellij.plugins.haxe.HaxeBundle;
+import consulo.language.psi.scope.GlobalSearchScope;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.Collection;
+import org.jdom.Element;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Base for every DAP-debugger run configuration: the module plumbing (any
+ * module is valid — it is only used for source lookup — and a fresh
+ * configuration defaults to the first one) plus the small shared helpers.
+ * Subclasses add their own fields, editor, validation and state.
+ */
+public abstract class DapRunConfigurationBase extends ModuleBasedConfiguration<RunConfigurationModule> {
+
+  protected DapRunConfigurationBase(String name, Project project, ConfigurationFactory factory) {
+    super(name, new RunConfigurationModule(project), factory);
+  }
+
+  // Consulo: TODO upstream scopes console links to the build step's classpaths (HaxeLaunchScopes, still in legacy/)
+
+  @Override
+  public Collection<Module> getValidModules() {
+    return Arrays.asList(ModuleManager.getInstance(getProject()).getModules());
+  }
+
+  @Override
+  public void onNewConfigurationCreated() {
+    super.onNewConfigurationCreated();
+    if (getConfigurationModule().getModule() == null) {
+      Module[] modules = ModuleManager.getInstance(getProject()).getModules();
+      if (modules.length > 0) {
+        setModule(modules[0]);
+      }
+    }
+  }
+
+  /** The configured module, or a clear failure when none is set. */
+  public Module requireModule() throws ExecutionException {
+    Module module = getConfigurationModule().getModule();
+    if (module == null) {
+      throw new ExecutionException(HaxeBundle.message("no.module.for.run.configuration", getName()));
+    }
+    return module;
+  }
+
+  protected static String orEmpty(@Nullable String value) {
+    return value == null ? "" : value;
+  }
+
+  /**
+   * The given path: absolute as it is, relative against {@link #baseDirectory()};
+   * null when unparseable.
+   */
+  protected @Nullable Path resolveAgainstModule(String value) {
+    return resolveAgainstModule(getConfigurationModule().getModule(), getProject(), value);
+  }
+
+  /**
+   * The module-relative path rule for callers that hold a module without a
+   * configuration (build sniffing): absolute as it is, relative against
+   * {@link #baseDirectory(Module, Project)}; null when unparseable.
+   */
+  public static @Nullable Path resolveAgainstModule(@Nullable Module module, Project project, String value) {
+    try {
+      Path path = Path.of(value);
+      if (path.isAbsolute()) {
+        return path;
+      }
+      Path base = baseDirectory(module, project);
+      return base != null ? base.resolve(path) : path;
+    } catch (InvalidPathException e) {
+      return null;
+    }
+  }
+
+  /**
+   * The folder relative paths count from: the selected module's, so a module
+   * works as a project of its own; the project folder while no module is
+   * selected; null for a project without one.
+   */
+  protected @Nullable Path baseDirectory() {
+    return baseDirectory(getConfigurationModule().getModule(), getProject());
+  }
+
+  public static @Nullable Path baseDirectory(@Nullable Module module, Project project) {
+    VirtualFile moduleDir = module != null ? module.getModuleDir() : null;
+    if (moduleDir != null) {
+      return Path.of(moduleDir.getPath());
+    }
+    String basePath = project.getBasePath();
+    return basePath != null ? Path.of(basePath) : null;
+  }
+}

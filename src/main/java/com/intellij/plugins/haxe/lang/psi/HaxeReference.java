@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2017 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,13 +18,28 @@
  */
 package com.intellij.plugins.haxe.lang.psi;
 
-import consulo.language.psi.PsiReference;
-import jakarta.annotation.Nonnull;
+import consulo.language.psi.PsiElement;
+import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
+import consulo.haxe.java.psi.PsiType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author: Fedor.Korotkov
  */
-public interface HaxeReference extends HaxeExpression, PsiReference {
-  @Nonnull
-  HaxeClassResolveResult resolveHaxeClass();
+public interface HaxeReference extends HaxeExpression, HaxeClassResolvable, PsiJavaCodeReferenceElement {
+
+
+  @Nullable
+  PsiType getPsiType();
+
+  @Nullable
+  PsiElement resolveToComponentName();
+
+  boolean resolveIsStaticExtension();
+
+  @Nullable
+  HaxeGenericSpecialization getSpecialization();
+
+  @Nullable
+  HaxeBlockStatement getBlockStatement();
 }

@@ -1,5 +1,8 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
+ * Copyright 2020 Eric Bishton
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,39 +18,66 @@
  */
 package com.intellij.plugins.haxe.ide.generation;
 
-import com.intellij.plugins.haxe.lang.psi.HaxeClass;
-import com.intellij.plugins.haxe.lang.psi.HaxeFunctionDeclarationWithAttributes;
-import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.haxe.localize.HaxeLocalize;
 import consulo.language.editor.generation.OverrideMethodHandler;
-import consulo.language.psi.util.PsiTreeUtil;
-import consulo.localize.LocalizeValue;
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.lang.psi.HaxeClass;
+import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
+import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
+import com.intellij.plugins.haxe.model.HaxeBaseMemberModel;
+import com.intellij.plugins.haxe.model.HaxeClassModel;
+import com.intellij.plugins.haxe.model.HaxeMethodModel;
+import lombok.CustomLog;
 
 import java.util.List;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
+@CustomLog
 @ExtensionImpl
 public class HaxeOverrideMethodHandler extends BaseHaxeGenerateHandler implements OverrideMethodHandler {
+  // Consulo: language from upstream plugin.xml registration
   @Override
-  protected LocalizeValue getTitle() {
-    return HaxeLocalize.haxeOverrideMethod();
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+
+  static {
+    log.info("Loaded HaxeOverrideMethodHandler");
+  }
+
+  @Override
+  protected String getTitle() {
+    return HaxeBundle.message("haxe.override.method");
   }
 
   @Override
   void collectCandidates(HaxeClass haxeClass, List<HaxeNamedComponent> candidates) {
-    for (HaxeNamedComponent haxeNamedComponent : HaxeResolveUtil.findNamedSubComponents(haxeClass)) {
-      if (!(haxeNamedComponent instanceof HaxeFunctionDeclarationWithAttributes)) continue;
-      if (haxeNamedComponent.isStatic()) continue;
-      // already
-      if (haxeNamedComponent.isOverride() && PsiTreeUtil.getParentOfType(haxeNamedComponent, HaxeClass.class) == haxeClass) continue;
-      // constructor
-      if ("new".equals(haxeNamedComponent.getName())) continue;
+    HaxeClassModel clazz = haxeClass.getModel();
 
-      candidates.add(haxeNamedComponent);
+    List<HaxeMethodModel> implemented = clazz.getMethodsSelf(null);
+    List<String> implementedNameList = implemented.stream().map(HaxeBaseMemberModel::getName).toList();
+
+    List<HaxeMethodModel> ancestorMethods = clazz.getAncestorMethods(null);
+    List<String> ancestorMethodsNames = ancestorMethods.stream().map(HaxeBaseMemberModel::getName).toList();
+
+    for (HaxeMethodModel method : ancestorMethods) {
+      if (implementedNameList.contains(method.getName()))continue; // skip implemented
+      // Only add methods that doesn't have @:final or static modifiers and also that are not constructors
+      if (
+        !method.getModifiers().hasAnyModifier(
+          HaxePsiModifier.FINAL,
+          HaxePsiModifier.FINAL_META,
+          HaxePsiModifier.STATIC
+        ) &&
+        !method.isConstructor()
+      ) {
+        candidates.add(method.getMethodPsi());
+      }
     }
   }
 

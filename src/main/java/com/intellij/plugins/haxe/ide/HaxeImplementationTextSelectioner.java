@@ -1,5 +1,7 @@
 /*
  * Copyright 2000-2013 JetBrains s.r.o.
+ * Copyright 2014-2014 AS3Boyan
+ * Copyright 2014-2014 Elias Ku
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,23 +17,27 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.document.util.TextRange;
-import consulo.language.Language;
 import consulo.language.editor.ImplementationTextSelectioner;
+import consulo.document.util.TextRange;
+import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import consulo.language.psi.PsiElement;
-
-import jakarta.annotation.Nonnull;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.language.Language;
+import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeImplementationTextSelectioner implements ImplementationTextSelectioner {
+  // Consulo: language from upstream plugin.xml registration
   @Override
-  public int getTextStartOffset(@Nonnull PsiElement element) {
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public int getTextStartOffset(PsiElement element) {
     if (element instanceof HaxeComponentName) {
       element = element.getParent();
     }
@@ -40,17 +46,11 @@ public class HaxeImplementationTextSelectioner implements ImplementationTextSele
   }
 
   @Override
-  public int getTextEndOffset(@Nonnull PsiElement element) {
+  public int getTextEndOffset(PsiElement element) {
     if (element instanceof HaxeComponentName) {
       element = element.getParent();
     }
     final TextRange textRange = element.getTextRange();
     return textRange.getEndOffset();
-  }
-
-  @Nonnull
-  @Override
-  public Language getLanguage() {
-    return HaxeLanguage.INSTANCE;
   }
 }
