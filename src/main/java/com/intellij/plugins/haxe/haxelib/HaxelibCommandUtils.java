@@ -200,7 +200,7 @@ public class HaxelibCommandUtils {
    * one line per entry. A tool that outlives the timeout is killed and the
    * output it produced so far is returned.
    */
-  public static List<String> getProcessStdout(ArrayList<String> commandLineArguments,
+  public static List<String> getProcessStdout(List<String> commandLineArguments,
                                               @Nullable File dir,
                                               @Nullable HaxeSdkAdditionalDataBase haxeSdkData) {
     GeneralCommandLine commandLine = new GeneralCommandLine(commandLineArguments)

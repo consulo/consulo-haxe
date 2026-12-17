@@ -1,31 +1,28 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension;
 
-import consulo.project.Project;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
-import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeClassFieldNameIndexer;
+import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
 import com.intellij.plugins.haxe.model.HaxeModuleModel;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.PsiManager;
-import consulo.language.psi.scope.GlobalSearchScope;
-import consulo.application.util.function.Processor;
+import consulo.annotation.component.ExtensionImpl;
 import consulo.index.io.DataIndexer;
 import consulo.index.io.ID;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.scope.GlobalSearchScope;
 import consulo.language.psi.stub.FileBasedIndex;
 import consulo.language.psi.stub.FileContent;
+import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
-import consulo.annotation.component.ExtensionImpl;
 
 @ExtensionImpl
 public class HaxeClassFieldNameFileIndex extends HaxeComponentBaseIndex {
@@ -48,33 +45,31 @@ public class HaxeClassFieldNameFileIndex extends HaxeComponentBaseIndex {
     }
 
     public static Collection<HaxePsiField> getByName(String name, Project project, @Nullable GlobalSearchScope scope) {
-
         List<HaxePsiField> elements = new ArrayList<>();
-        FileBasedIndex.getInstance().getFilesWithKey(INDEX, Set.of(name),
-                new Processor<VirtualFile>() {
-                    @Override
-                    public boolean process(VirtualFile virtualFile) {
-                        PsiFile file = PsiManager.getInstance(project).findFile(virtualFile);
-                        HaxeComponentIndexData data = FileBasedIndex.getInstance().getFileData(INDEX, virtualFile, project).get(name);
-                        String className = data.getFqn().getClassName();
-                        if (file instanceof HaxeFile haxeFile) {
-                            HaxeModule module = haxeFile.getHaxeModule();
-                            if (module != null && module.getModel() instanceof HaxeModuleModel model) {
-                                HaxeClassModel aClass = model.getClass(className);
-                                if(aClass != null) {
-                                    HaxeFieldModel member = aClass.getField(name, null);
-                                    if (member != null) {
-                                        elements.add(member.getPsiField());
-                                    }
-                                }
+        FileBasedIndex.getInstance().getFilesWithKey(
+            INDEX,
+            Set.of(name),
+            virtualFile -> {
+                HaxeComponentIndexData data = FileBasedIndex.getInstance().getFileData(INDEX, virtualFile, project).get(name);
+                String className = data.getFqn().getClassName();
+                if (PsiManager.getInstance(project).findFile(virtualFile) instanceof HaxeFile haxeFile) {
+                    HaxeModule module = haxeFile.getHaxeModule();
+                    if (module != null && module.getModel() instanceof HaxeModuleModel model) {
+                        HaxeClassModel aClass = model.getClass(className);
+                        if (aClass != null) {
+                            HaxeFieldModel member = aClass.getField(name, null);
+                            if (member != null) {
+                                elements.add(member.getPsiField());
                             }
-
                         }
-                        return true; // keep iterating; false stops at the FIRST file and drops every other candidate
                     }
-                }, scope);
+
+                }
+                return true; // keep iterating; false stops at the FIRST file and drops every other candidate
+            },
+            scope
+        );
 
         return elements;
     }
-
 }

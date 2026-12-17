@@ -1,15 +1,10 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified;
 
-import consulo.application.progress.ProgressManager;
-import consulo.project.DumbService;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeMemberLookupData;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeModuleFieldNameFileIndex;
-import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeStaticFieldNameFileIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.index.HaxeModuleFieldNameStubIndex;
-import com.intellij.plugins.haxe.lang.psi.stubs.index.HaxeStaticFieldNameStubIndex;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeMemberModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
@@ -17,18 +12,16 @@ import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiManager;
 import consulo.language.psi.scope.GlobalSearchScope;
-import consulo.language.psi.stub.StubIndex;
-import consulo.application.util.function.Processor;
 import consulo.language.psi.stub.FileBasedIndex;
+import consulo.language.psi.stub.StubIndex;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
 public class HaxeModuleFieldNameUnifiedIndex {
-
-
     public static Collection<String> getAllKeys(Project project) {
-
         Collection<String> stubKeys = StubIndex.getInstance().getAllKeys(HaxeModuleFieldNameStubIndex.KEY, project);
         Collection<String> fileKeys = FileBasedIndex.getInstance().getAllKeys(HaxeModuleFieldNameFileIndex.INDEX, project);
 
@@ -39,30 +32,20 @@ public class HaxeModuleFieldNameUnifiedIndex {
         return result;
     }
 
-
-    public static Collection<HaxePsiField> getByName(String name,
-                                                   Project project,
-                                                   @Nullable GlobalSearchScope scope) {
-
+    public static Collection<HaxePsiField> getByName(String name, Project project, @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
 
         GlobalSearchScope searchScope = scope != null ? scope : GlobalSearchScope.allScope(project);
         Collection<HaxePsiField> stubResults = HaxeModuleFieldNameStubIndex.getByName(name, project, searchScope);
         Collection<HaxePsiField> fileResults = HaxeModuleFieldNameFileIndex.getByName(name, project, searchScope);
 
-        ArrayList<HaxePsiField> result = new ArrayList<>(stubResults);
+        List<HaxePsiField> result = new ArrayList<>(stubResults);
         result.addAll(fileResults);
 
         return result;
     }
 
-
-
-    public static List<HaxeMemberLookupData> getCompletionData(String name,
-                                                               Project project,
-                                                               @Nullable GlobalSearchScope scope
-    ) {
-
+    public static List<HaxeMemberLookupData> getCompletionData(String name, Project project, @Nullable GlobalSearchScope scope) {
         GlobalSearchScope searchScope = scope != null ? scope : GlobalSearchScope.allScope(project);
 
         Collection<HaxePsiField> stubResults = HaxeModuleFieldNameStubIndex.getByName(name, project, scope);
@@ -86,8 +69,6 @@ public class HaxeModuleFieldNameUnifiedIndex {
 
         return result;
     }
-
-
 
     public static @Nullable HaxeMemberModel resolveModel(FullyQualifiedInfo qualifiedInfo, Project project, @Nullable GlobalSearchScope scope) {
         PsiManager instance = PsiManager.getInstance(project);

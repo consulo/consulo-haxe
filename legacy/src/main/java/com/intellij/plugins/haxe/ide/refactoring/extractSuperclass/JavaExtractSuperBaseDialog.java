@@ -15,42 +15,39 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
-import consulo.application.ApplicationManager;
-import consulo.project.Project;
 import com.intellij.openapi.roots.JavaProjectRootsUtil;
-import consulo.module.content.ProjectFileIndex;
-import consulo.module.content.ProjectRootManager;
-import consulo.ui.ex.awt.ComponentWithBrowseButton;
-import consulo.util.lang.Comparing;
-import consulo.application.util.function.Computable;
-import consulo.language.editor.Pass;
-import consulo.util.lang.StringUtil;
-import consulo.virtualFileSystem.VirtualFile;
-import consulo.language.psi.PsiDirectory;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.PsiManager;
-import consulo.language.psi.util.SymbolPresentationUtil;
 import com.intellij.refactoring.MoveDestination;
 import com.intellij.refactoring.PackageWrapper;
-import consulo.language.editor.refactoring.RefactoringBundle;
-import consulo.ide.impl.idea.refactoring.extractSuperclass.ExtractSuperBaseDialog;
 import com.intellij.refactoring.move.moveClassesOrPackages.DestinationFolderComboBox;
 import com.intellij.refactoring.ui.PackageNameReferenceEditorCombo;
 import com.intellij.refactoring.util.RefactoringMessageUtil;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
+import consulo.haxe.java.psi.JavaPsiFacade;
+import consulo.haxe.java.psi.PsiClass;
+import consulo.haxe.java.psi.PsiClassOwner;
+import consulo.haxe.java.psi.PsiNameHelper;
+import consulo.language.editor.Pass;
+import consulo.language.editor.refactoring.RefactoringBundle;
+import consulo.language.editor.refactoring.extractSuperclass.ExtractSuperBaseDialog;
 import consulo.language.editor.ui.awt.EditorComboBox;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiPackage;
+import consulo.language.psi.util.SymbolPresentationUtil;
+import consulo.module.content.ProjectFileIndex;
+import consulo.module.content.ProjectRootManager;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComponentWithBrowseButton;
 import consulo.ui.ex.awt.JBLabel;
+import consulo.util.lang.Comparing;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import consulo.haxe.java.psi.PsiClass;
-import consulo.haxe.java.psi.JavaPsiFacade;
-import consulo.language.editor.refactoring.extractSuperclass.ExtractSuperBaseDialog;
-import consulo.language.psi.PsiPackage;
-import consulo.haxe.java.psi.PsiClassOwner;
-import consulo.haxe.java.psi.PsiNameHelper;
 
 /**
  * @author dsl
@@ -156,12 +153,7 @@ public abstract class JavaExtractSuperBaseDialog extends ExtractSuperBaseDialog<
       myDestinationFolderComboBox.selectDirectory(new PackageWrapper(PsiManager.getInstance(myProject), targetPackageName), false);
     if (moveDestination == null) return;
 
-    myTargetDirectory = myTargetDirectory != null ? ApplicationManager.getApplication().runWriteAction(new Computable<PsiDirectory>() {
-      @Override
-      public PsiDirectory compute() {
-        return moveDestination.getTargetDirectory(myTargetDirectory);
-      }
-    }) : null;
+    myTargetDirectory = myTargetDirectory != null ? WriteAction.compute(() -> moveDestination.getTargetDirectory(myTargetDirectory)) : null;
 
     if (myTargetDirectory == null) {
       throw new OperationFailedException(""); // message already reported by PackageUtil

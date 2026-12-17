@@ -19,32 +19,28 @@
  */
 package com.intellij.plugins.haxe.ide.info;
 
-import consulo.language.editor.completion.lookup.LookupElement;
-import consulo.language.editor.parameterInfo.CreateParameterInfoContext;
-import consulo.language.editor.parameterInfo.ParameterInfoContext;
-import consulo.language.editor.parameterInfo.ParameterInfoHandler;
-import consulo.language.editor.parameterInfo.ParameterInfoUIContext;
-import consulo.language.editor.parameterInfo.UpdateParameterInfoContext;
-import consulo.util.lang.function.Condition;
+import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolverUtil;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
+import consulo.annotation.component.ExtensionImpl;
+import consulo.language.Language;
+import consulo.language.editor.completion.lookup.LookupElement;
+import consulo.language.editor.parameterInfo.*;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.util.PsiTreeUtil;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 import static com.intellij.plugins.haxe.util.UsefulPsiTreeUtil.isWhitespaceOrComment;
-import com.intellij.plugins.haxe.HaxeLanguage;
-import consulo.language.Language;
-import consulo.annotation.component.ExtensionImpl;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement, HaxeFunctionDescription> {
@@ -201,8 +197,6 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     return (HaxeExpression)PsiTreeUtil.findFirstParent(place, getContainsCondition(expressionList));
   }
 
-
-
   private int getExpressionIndexAtPlace(PsiElement place, List<HaxeExpression> list) {
     final int listSize = list.size();
 
@@ -234,12 +228,9 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     }
   }
 
-
-
   private int interpolateArgumentIndexToParameterIndex(List<HaxeExpression> arguments,
                                                        HaxeParameterDescription[] parameters,
                                                        int currentArgumentIndex) {
-
     int argumentIndex = 0;
     int recoverParameterIndex = 0;
 
@@ -312,11 +303,11 @@ public class HaxeParameterInfoHandler implements ParameterInfoHandler<PsiElement
     );
   }
 
-
-  private static Condition<PsiElement> getContainsCondition(List<HaxeExpression> expressionList) {
+  private static Predicate<PsiElement> getContainsCondition(List<HaxeExpression> expressionList) {
     return element -> element instanceof HaxeExpression && expressionList.contains(element);
   }
-  private static Condition<PsiElement> getNotCommaCondition() {
+
+  private static Predicate<PsiElement> getNotCommaCondition() {
     return element -> !(element instanceof HaxePsiToken && element.getText().equals(HaxeTokenTypes.OCOMMA.toString()));
   }
 }

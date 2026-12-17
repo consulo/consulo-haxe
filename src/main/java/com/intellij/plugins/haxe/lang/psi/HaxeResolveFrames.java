@@ -1,17 +1,17 @@
 package com.intellij.plugins.haxe.lang.psi;
 
-import consulo.application.util.function.Computable;
+import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
 import consulo.application.util.RecursionGuard;
 import consulo.application.util.RecursionManager;
-import consulo.util.lang.ref.Ref;
-import com.intellij.plugins.haxe.model.evaluator.HaxeEvaluationTaint;
 import consulo.language.psi.PsiElement;
+import consulo.util.lang.ref.SimpleReference;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /// Every resolve runs inside three nested "frames" (RecursionManager guard
 /// scopes). This class owns all of them, so HaxeResolver itself reads as
@@ -52,7 +52,6 @@ import java.util.Set;
 /// Having its own frame lets a THIRD attempt on the same reference be
 /// detected ([#restrictedResolveInProgress]) and stopped.
 final class HaxeResolveFrames {
-
   private final RecursionGuard<PsiElement> fullPipelineGuard = RecursionManager.createGuard("haxeResolveFullPipeline");
   private final RecursionGuard<PsiElement> restrictedPipelineGuard = RecursionManager.createGuard("haxeResolveRestrictedPipeline");
   private final RecursionGuard<PsiElement> cacheGateGuard = RecursionManager.createGuard("haxeResolveCacheGate");
@@ -84,8 +83,7 @@ final class HaxeResolveFrames {
    * accounting needs every resolve computed fresh.
    */
   @Nullable
-  List<? extends PsiElement> runFullPipeline(HaxeReference reference,
-                                             Computable<List<? extends PsiElement>> pipeline) {
+  List<? extends PsiElement> runFullPipeline(HaxeReference reference, Supplier<List<? extends PsiElement>> pipeline) {
     Set<HaxeReference> inProgress = fullInProgress.get();
     inProgress.add(reference);
     try {
@@ -103,12 +101,12 @@ final class HaxeResolveFrames {
    * that found nothing.
    */
   @Nullable
-  List<? extends PsiElement> runRestrictedPipeline(HaxeReference reference,
-                                                   Computable<List<? extends PsiElement>> pipeline) {
+  List<? extends PsiElement> runRestrictedPipeline(HaxeReference reference, Supplier<List<? extends PsiElement>> pipeline) {
     Set<HaxeReference> inProgress = restrictedInProgress.get();
     inProgress.add(reference);
     try {
-      Ref<List<? extends PsiElement>> computed = restrictedPipelineGuard.doPreventingRecursion(reference, false, () -> Ref.create(pipeline.get()));
+      SimpleReference<List<? extends PsiElement>> computed =
+          restrictedPipelineGuard.doPreventingRecursion(reference, false, () -> SimpleReference.create(pipeline.get()));
       return computed == null ? null : computed.get();
     } finally {
       inProgress.remove(reference);
@@ -122,9 +120,9 @@ final class HaxeResolveFrames {
    * is diverted before this frame is pushed.
    */
   @Nullable
-  List<? extends PsiElement> runCacheGated(HaxeReference reference,
-                                           Computable<List<? extends PsiElement>> cachedResolve) {
-    Ref<List<? extends PsiElement>> gated = cacheGateGuard.doPreventingRecursion(reference, false, () -> Ref.create(cachedResolve.get()));
+  List<? extends PsiElement> runCacheGated(HaxeReference reference, Supplier<List<? extends PsiElement>> cachedResolve) {
+    SimpleReference<List<? extends PsiElement>> gated =
+        cacheGateGuard.doPreventingRecursion(reference, false, () -> SimpleReference.create(cachedResolve.get()));
     return gated == null ? null : gated.get();
   }
 

@@ -1,11 +1,10 @@
 package com.intellij.plugins.haxe.ide;
 
-import consulo.language.editor.wolfAnalyzer.WolfFileProblemFilter;
-import consulo.virtualFileSystem.fileType.FileTypeRegistry;
-import consulo.util.lang.function.Condition;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.language.editor.wolfAnalyzer.WolfFileProblemFilter;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.fileType.FileTypeRegistry;
 
 /**
  * Opts haxe files into {@code WolfTheProblemSolver} tracking: without this

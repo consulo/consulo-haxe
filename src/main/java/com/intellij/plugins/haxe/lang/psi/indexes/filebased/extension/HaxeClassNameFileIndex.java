@@ -1,7 +1,5 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension;
 
-import consulo.project.Project;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeModule;
@@ -10,18 +8,20 @@ import com.intellij.plugins.haxe.lang.psi.indexes.filebased.indexer.HaxeClassNam
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeModuleModel;
-import consulo.language.psi.PsiFile;
+import consulo.annotation.component.ExtensionImpl;
+import consulo.index.io.DataIndexer;
+import consulo.index.io.ID;
 import consulo.language.psi.PsiManager;
 import consulo.language.psi.scope.GlobalSearchScope;
-import consulo.application.util.function.Processor;
-import consulo.index.io.DataIndexer;
 import consulo.language.psi.stub.FileBasedIndex;
 import consulo.language.psi.stub.FileContent;
-import consulo.index.io.ID;
+import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
-import java.util.*;
-import consulo.annotation.component.ExtensionImpl;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
 
 @ExtensionImpl
 public class HaxeClassNameFileIndex extends HaxeComponentBaseIndex {
@@ -43,41 +43,30 @@ public class HaxeClassNameFileIndex extends HaxeComponentBaseIndex {
         return new HaxeClassNameIndexer();
     }
 
-    public static Collection<HaxeComponentIndexData> getValues(String name,
-                                                                       Project project,
-                                                                       @Nullable GlobalSearchScope scope) {
+    public static Collection<HaxeComponentIndexData> getValues(String name, Project project, @Nullable GlobalSearchScope scope) {
         return FileBasedIndex.getInstance().getValues(INDEX, name, scope);
     }
 
-    public static Collection<HaxeClass> getByNameFiltered(String name,
-                                                          Project project,
-                                                          @Nullable GlobalSearchScope scope) {
-
+    public static Collection<HaxeClass> getByNameFiltered(String name, Project project, @Nullable GlobalSearchScope scope) {
         List<HaxeClass> classes = new ArrayList<>();
 
         FileBasedIndex.getInstance().getFilesWithKey(INDEX, Set.of(name),
-                new Processor<VirtualFile>() {
-                    @Override
-                    public boolean process(VirtualFile virtualFile) {
-                        PsiFile file = PsiManager.getInstance(project).findFile(virtualFile);
-                        if (file instanceof HaxeFile haxeFile) {
-                            HaxeModule module = haxeFile.getHaxeModule();
-                            if (module != null && module.getModel() instanceof HaxeModuleModel model) {
-                                HaxeClassModel aClass = model.getClass(name);
-                                if (aClass != null) {
-                                    classes.add(aClass.haxeClass);
-                                }
-                            }
-
+            virtualFile -> {
+                if (PsiManager.getInstance(project).findFile(virtualFile) instanceof HaxeFile haxeFile) {
+                    HaxeModule module = haxeFile.getHaxeModule();
+                    if (module != null && module.getModel() instanceof HaxeModuleModel model) {
+                        HaxeClassModel aClass = model.getClass(name);
+                        if (aClass != null) {
+                            classes.add(aClass.haxeClass);
                         }
-                        return true; // keep iterating; false stops at the FIRST file and drops every other candidate
                     }
-                }, scope);
 
-
-
+                }
+                return true; // keep iterating; false stops at the FIRST file and drops every other candidate
+            },
+            scope
+        );
 
         return classes;
     }
-
 }

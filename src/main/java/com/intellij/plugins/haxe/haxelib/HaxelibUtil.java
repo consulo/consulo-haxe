@@ -16,31 +16,29 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import consulo.platform.Platform;
-import consulo.module.Module;
-import consulo.language.util.ModuleUtilCore;
-import consulo.project.Project;
-import consulo.content.bundle.Sdk;
-import consulo.module.content.ModuleRootManager;
-import consulo.module.content.layer.ModuleRootModel;
-import consulo.module.content.layer.OrderEnumerator;
-import consulo.content.library.Library;
-import consulo.content.library.LibraryTable;
-import consulo.content.library.LibraryTablesRegistrar;
-import consulo.util.dataholder.Key;
-import consulo.util.io.FileUtil;
-import consulo.virtualFileSystem.LocalFileSystem;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.util.HaxeEventLogUtil;
 import com.intellij.plugins.haxe.util.HaxeExternalPaths;
 import com.intellij.plugins.haxe.util.HaxeFileUtil;
 import com.intellij.plugins.haxe.util.HaxeStringUtil;
+import consulo.content.bundle.Sdk;
+import consulo.content.library.Library;
+import consulo.content.library.LibraryTable;
+import consulo.content.library.LibraryTablesRegistrar;
+import consulo.module.Module;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.ModuleRootModel;
+import consulo.module.content.layer.OrderEnumerator;
+import consulo.platform.Platform;
+import consulo.project.Project;
+import consulo.util.dataholder.Key;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
 import consulo.xml.language.psi.XmlDocument;
 import consulo.xml.language.psi.XmlFile;
 import consulo.xml.language.psi.XmlTag;
-import consulo.application.util.function.Processor;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
@@ -247,16 +245,13 @@ public class HaxelibUtil {
     if (rootManager instanceof ModuleRootModel) {
       OrderEnumerator entries = rootManager.orderEntries();       // Can't fail.
 
-      entries.forEachLibrary(new Processor<Library>() {
-        @Override
-        public boolean process(Library library) {
-          if (library == null || library.getName() == null) return true;
-          HaxeLibraryReference ref = HaxeLibraryReference.create(module, library.getName());
-          if (null != ref) {
-            moduleLibs.add(ref);
-          }
-          return true;
+      entries.forEachLibrary(library -> {
+        if (library == null || library.getName() == null) return true;
+        HaxeLibraryReference ref = HaxeLibraryReference.create(module, library.getName());
+        if (null != ref) {
+          moduleLibs.add(ref);
         }
+        return true;
       });
     } else {
       log.assertTrue(false, "Expected a ModuleRootManagerImpl, but didn't get one.");

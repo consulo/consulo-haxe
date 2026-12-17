@@ -1,20 +1,18 @@
 package com.intellij.plugins.haxe.haxelib.definitions;
 
-import consulo.application.Application;
-import consulo.application.ApplicationManager;
-import consulo.module.Module;
-import consulo.application.progress.ProgressManager;
-import consulo.application.util.function.Computable;
-import consulo.virtualFileSystem.LocalFileSystem;
-import consulo.virtualFileSystem.VirtualFile;
-import consulo.virtualFileSystem.VirtualFileManager;
-import consulo.virtualFileSystem.VirtualFileSystem;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlDefineValue;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlHaxedefValue;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlHaxelibValue;
 import com.intellij.plugins.haxe.haxelib.definitions.tags.ProjectXmlUndefineValue;
+import consulo.application.Application;
+import consulo.application.progress.ProgressManager;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
+import consulo.module.Module;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
+import consulo.virtualFileSystem.VirtualFileSystem;
 import consulo.xml.language.psi.XmlDocument;
 import consulo.xml.language.psi.XmlFile;
 import consulo.xml.language.psi.XmlTag;
@@ -22,13 +20,13 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class ProjectXmlDefinitionsUtil {
-
   @Nullable
   public static XmlFile findProjectXml(Module module, String projectXml) {
     if (projectXml == null) return null;
-    Computable<XmlFile> computable = () -> {
+    Supplier<XmlFile> computable = () -> {
       VirtualFileSystem vfs = VirtualFileManager.getInstance().getFileSystem(LocalFileSystem.PROTOCOL);
       VirtualFile file = vfs.findFileByPath(projectXml);
       if (file == null) return null;
@@ -38,14 +36,16 @@ public class ProjectXmlDefinitionsUtil {
       }
       return null;
     };
-      Application application = ApplicationManager.getApplication();
-      if (!application.isDispatchThread() && application.isReadAccessAllowed()) {
-        return computable.compute();
-      }else {
-        return ProgressManager.getInstance().runProcessWithProgressSynchronously(() ->
-                 ApplicationManager.getApplication().isReadAccessAllowed() ? computable.compute() : application.runReadAction(computable),
-               "Reading Project configuration",
-               false, module.getProject());
+    Application application = module.getApplication();
+    if (!application.isDispatchThread() && application.isReadAccessAllowed()) {
+      return computable.get();
+    } else {
+      return ProgressManager.getInstance().runProcessWithProgressSynchronously(
+        () -> application.isReadAccessAllowed() ? computable.get() : application.runReadAction(computable),
+        "Reading Project configuration",
+        false,
+        module.getProject()
+      );
    }
   }
 
@@ -68,6 +68,7 @@ public class ProjectXmlDefinitionsUtil {
     }
     return defines;
   }
+
   public static List<ProjectXmlHaxedefValue> getHaxeDefFromProjectXmlFile(XmlFile xmlFile) {
     List<ProjectXmlHaxedefValue> defines = new ArrayList<>();
     XmlDocument document = xmlFile.getDocument();
@@ -86,6 +87,7 @@ public class ProjectXmlDefinitionsUtil {
     }
     return defines;
   }
+
   public static List<ProjectXmlUndefineValue> getUndefinesFromProjectXmlFile(XmlFile xmlFile) {
     List<ProjectXmlUndefineValue> defines = new ArrayList<>();
     XmlDocument document = xmlFile.getDocument();
@@ -104,8 +106,6 @@ public class ProjectXmlDefinitionsUtil {
     }
     return defines;
   }
-
-
 
   public static List<ProjectXmlHaxelibValue> getLibsFromProjectXmlFile(XmlFile xmlFile) {
     List<ProjectXmlHaxelibValue> haxeLibData = new ArrayList<>();
