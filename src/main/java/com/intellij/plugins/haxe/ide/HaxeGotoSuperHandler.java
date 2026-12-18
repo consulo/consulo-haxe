@@ -18,36 +18,36 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import consulo.language.editor.action.GotoSuperActionHander;
-import consulo.language.editor.DaemonBundle;
-import consulo.language.editor.action.LanguageCodeInsightActionHandler;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.util.lang.function.Condition;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeComponentName;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
-import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
+import com.intellij.plugins.haxe.util.HaxeResolveUtil;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.annotation.component.ExtensionImpl;
+import consulo.application.Application;
+import consulo.codeEditor.Editor;
+import consulo.language.Language;
+import consulo.language.editor.action.GotoSuperActionHander;
+import consulo.language.editor.localize.DaemonLocalize;
+import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
 import consulo.language.psi.NavigatablePsiElement;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import consulo.ui.annotation.RequiredUIAccess;
 import consulo.util.collection.ContainerUtil;
 
 import java.util.ArrayList;
 import java.util.List;
-import consulo.language.Language;
-import consulo.annotation.component.ExtensionImpl;
-import consulo.application.Application;
-import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
-import consulo.localize.LocalizeValue;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 @ExtensionImpl
 public class HaxeGotoSuperHandler implements GotoSuperActionHander {
@@ -58,11 +58,13 @@ public class HaxeGotoSuperHandler implements GotoSuperActionHander {
   }
 
   @Override
+  @RequiredReadAction
   public boolean isValidFor(Editor editor, PsiFile file) {
     return file.getLanguage() == HaxeLanguage.INSTANCE;
   }
 
   @Override
+  @RequiredUIAccess
   public void invoke(Project project, Editor editor, PsiFile file) {
     final PsiElement at = file.findElementAt(editor.getCaretModel().getOffset());
     final HaxeComponentName componentName = PsiTreeUtil.getParentOfType(at, HaxeComponentName.class);
@@ -87,39 +89,33 @@ public class HaxeGotoSuperHandler implements GotoSuperActionHander {
               .map(HaxeNamedComponent::getComponentName)
               .toArray(NavigatablePsiElement[]::new);
 
-      String title = DaemonBundle.message("navigation.title.subclass", namedComponent.getName(), supers.size(), ":");
+      LocalizeValue title = DaemonLocalize.navigationTitleSubclass(namedComponent.getName(), supers.size(), ":");
       String tab = "Subclasses of " + namedComponent.getName();
 
       Application.get().getInstance(PsiTargetNavigationService.class)
         .<NavigatablePsiElement>newNavigator(() -> List.of(psiElements))
-        .title(LocalizeValue.of(title))
+        .title(title)
         .findUsagesTitle(LocalizeValue.of(tab))
         .navigate(editor, editor.getProject());
     }
   }
 
-  private static void tryNavigateToSuperMethod(Editor editor,
-                                               HaxeMethod methodDeclaration,
-                                               List<HaxeNamedComponent> superItems) {
-    final String methodName = methodDeclaration.getName();
+  @RequiredUIAccess
+  private static void tryNavigateToSuperMethod(Editor editor, HaxeMethod methodDeclaration, List<HaxeNamedComponent> superItems) {
+    String methodName = methodDeclaration.getName();
     if (methodName == null) {
       return;
     }
-    final List<HaxeNamedComponent> filteredSuperItems = ContainerUtil.filter(superItems, new Condition<HaxeNamedComponent>() {
-      @Override
-      public boolean value(HaxeNamedComponent component) {
-        return methodName.equals(component.getName());
-      }
-    });
+    List<HaxeNamedComponent> filteredSuperItems =
+      ContainerUtil.filter(superItems, component -> methodName.equals(component.getName()));
     if (!filteredSuperItems.isEmpty()) {
       NavigatablePsiElement[] psiElements = HaxeResolveUtil.getComponentNames(filteredSuperItems)
-        .toArray(new NavigatablePsiElement[filteredSuperItems.size()]);
-      String title = DaemonBundle.message("navigation.title.super.method", methodName);
+        .toArray(NavigatablePsiElement[]::new);
+      LocalizeValue title = DaemonLocalize.navigationTitleSuperMethod(methodName);
       Application.get().getInstance(PsiTargetNavigationService.class)
         .<NavigatablePsiElement>newNavigator(() -> List.of(psiElements))
-        .title(LocalizeValue.of(title))
+        .title(title)
         .navigate(editor, editor.getProject());
-
     }
   }
 

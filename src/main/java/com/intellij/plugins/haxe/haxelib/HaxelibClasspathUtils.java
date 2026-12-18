@@ -20,20 +20,6 @@
 package com.intellij.plugins.haxe.haxelib;
 
 import com.google.common.base.Joiner;
-import consulo.application.ApplicationManager;
-import consulo.module.Module;
-import consulo.project.Project;
-import consulo.content.bundle.Sdk;
-import consulo.module.content.layer.ModifiableRootModel;
-import consulo.module.content.ModuleRootManager;
-import consulo.content.OrderRootType;
-import consulo.content.RootProvider;
-import consulo.content.library.Library;
-import consulo.content.library.LibraryTable;
-import consulo.content.library.LibraryTablesRegistrar;
-import consulo.application.util.function.Computable;
-import consulo.virtualFileSystem.VirtualFile;
-import consulo.virtualFileSystem.VirtualFileManager;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.psi.HXMLPsiImplUtil;
 import com.intellij.plugins.haxe.config.HaxeTarget;
@@ -41,10 +27,24 @@ import com.intellij.plugins.haxe.hxml.psi.HXMLClasspath;
 import com.intellij.plugins.haxe.ide.module.HaxeModuleSettings;
 import com.intellij.plugins.haxe.util.HaxeEnvironmentVariables;
 import com.intellij.plugins.haxe.util.HaxeSdkUtilBase;
+import consulo.application.ReadAction;
+import consulo.content.RootProvider;
+import consulo.content.base.BinariesOrderRootType;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.bundle.Sdk;
+import consulo.content.library.Library;
+import consulo.content.library.LibraryTable;
+import consulo.content.library.LibraryTablesRegistrar;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiFileFactory;
 import consulo.language.psi.util.PsiTreeUtil;
+import consulo.module.Module;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.ModifiableRootModel;
+import consulo.project.Project;
 import consulo.util.io.URLUtil;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
@@ -52,8 +52,6 @@ import java.io.File;
 import java.util.*;
 
 import static com.intellij.plugins.haxe.util.HaxeEnvironmentVariables.HAXE_STD_PATH;
-import consulo.content.base.SourcesOrderRootType;
-import consulo.content.base.BinariesOrderRootType;
 
 /**
  * Static interface to haxelib class path functionality.
@@ -121,7 +119,7 @@ public class HaxelibClasspathUtils {
    *         project (in the library pane).
    */
   public static List<String> getProjectLibraryNames(Project project, boolean filterManagedLibs) {
-    List<String> nameList = new ArrayList<String>();
+    List<String> nameList = new ArrayList<>();
     LibraryTable libraryTable = LibraryTablesRegistrar.getInstance().getLibraryTable(project);
     Library[] libraries = libraryTable.getLibraries();
     for (Library library : libraries) {
@@ -316,16 +314,14 @@ public class HaxelibClasspathUtils {
 
     ModuleLibraryCache cache = HaxelibProjectUpdater.getLibraryCache(module);
     if (cache != null && cache.libraryIsInstalled(executable)) {
-      ArrayList<String> commandLineArguments = new ArrayList<String>();
+      List<String> commandLineArguments = new ArrayList<>();
       commandLineArguments.add(HaxelibCommandUtils.getHaxelibPath(sdk));
       commandLineArguments.add("run");
       commandLineArguments.add(executable);
       commandLineArguments.add("display");
       commandLineArguments.add("flash");
 
-      List<String> strings = HaxelibCommandUtils.getProcessStdout(commandLineArguments,
-                                                                  dir,
-                                                                  HaxeSdkUtilBase.getSdkData(sdk));
+      List<String> strings = HaxelibCommandUtils.getProcessStdout(commandLineArguments, dir, HaxeSdkUtilBase.getSdkData(sdk));
       String s = Joiner.on("\n").join(strings);
       strings1 = getHXMLFileClasspaths(module.getProject(), s);
     }
@@ -371,28 +367,25 @@ public class HaxelibClasspathUtils {
       return null;
     }
 
-    return ApplicationManager.getApplication().runReadAction(new Computable<VirtualFile>() {
-      @Override
-      public VirtualFile compute() {
-        final String fixedPath = null == VirtualFileManager.extractProtocol(filePath)
-                                  ? VirtualFileManager.constructUrl(URLUtil.FILE_PROTOCOL, filePath)
-                                  : filePath;
-        VirtualFile found = VirtualFileManager.getInstance().findFileByUrl(fixedPath);
-        if (null == found) {
-          found = findFileOnOneClasspath(getImplicitClassPath(module), filePath);
-        }
-        if (null == found) {
-          found = findFileOnOneClasspath(getModuleClasspath(module), filePath);
-        }
-        if (null == found) {
-          found = findFileOnOneClasspath(getProjectLibraryClasspath(module.getProject()), filePath);
-        }
-        if (null == found) {
-          // This grabs either the module's SDK, or the inherited one, if any.
-          found = findFileOnOneClasspath(getSdkClasspath(HaxelibSdkUtils.lookupSdk(module)), filePath);
-        }
-        return found;
+    return ReadAction.compute(() -> {
+      final String fixedPath = null == VirtualFileManager.extractProtocol(filePath)
+                                ? VirtualFileManager.constructUrl(URLUtil.FILE_PROTOCOL, filePath)
+                                : filePath;
+      VirtualFile found = VirtualFileManager.getInstance().findFileByUrl(fixedPath);
+      if (null == found) {
+        found = findFileOnOneClasspath(getImplicitClassPath(module), filePath);
       }
+      if (null == found) {
+        found = findFileOnOneClasspath(getModuleClasspath(module), filePath);
+      }
+      if (null == found) {
+        found = findFileOnOneClasspath(getProjectLibraryClasspath(module.getProject()), filePath);
+      }
+      if (null == found) {
+        // This grabs either the module's SDK, or the inherited one, if any.
+        found = findFileOnOneClasspath(getSdkClasspath(HaxelibSdkUtils.lookupSdk(module)), filePath);
+      }
+      return found;
     });
   }
 
@@ -447,15 +440,11 @@ public class HaxelibClasspathUtils {
     }
 
     final VirtualFileManager vfmInstance = VirtualFileManager.getInstance();
-    final HaxeClasspath cp = ApplicationManager.getApplication().runReadAction(new Computable<HaxeClasspath>() {
-      @Override
-      public HaxeClasspath compute() {
-        return getFullClasspath(module);
-      }
-    });
+    final HaxeClasspath cp = ReadAction.compute(() -> getFullClasspath(module));
 
     class MyLambda implements HaxeClasspath.Lambda {
       public VirtualFile found;
+      @Override
       public boolean processEntry(HaxeClasspathEntry entry) {
         String dirUrl = entry.getUrl();
         if (!URLUtil.containsScheme(dirUrl)) {

@@ -1,11 +1,11 @@
 package com.intellij.plugins.haxe.model.evaluator;
 
-import consulo.application.util.function.Computable;
-import consulo.util.lang.ref.Ref;
 import consulo.application.util.RecursionGuard;
+import consulo.util.lang.ref.SimpleReference;
 import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 
 /**
  * Cross-cache dirtiness tracking. RecursionManager's {@code StackStamp} only
@@ -84,17 +84,14 @@ public final class HaxeEvaluationTaint {
    * decision, and counting them in the guard depth would only block failure
    * caching in contexts that cannot shape evaluation results.
    */
-  public static <Key, T> @Nullable T computeOrTaint(RecursionGuard<Key> guard,
-                                                    Key key,
-                                                    boolean memoize,
-                                                    Computable<T> computation) {
+  public static <Key, T> @Nullable T computeOrTaint(RecursionGuard<Key> guard, Key key, boolean memoize, Supplier<T> computation) {
     AtomicBoolean ran = new AtomicBoolean(false);
-    Ref<T> result = guard.doPreventingRecursion(key, memoize, () -> {
+    SimpleReference<T> result = guard.doPreventingRecursion(key, memoize, () -> {
       ran.set(true);
       ThreadState threadState = state.get();
       threadState.guardedDepth++;
       try {
-        return Ref.create(computation.compute());
+        return SimpleReference.create(computation.get());
       } finally {
         threadState.guardedDepth--;
       }

@@ -17,13 +17,6 @@ package com.intellij.plugins.haxe.ide.refactoring.memberPullUp;
 
 import com.intellij.codeInsight.AnnotationUtil;
 import com.intellij.codeInsight.ChangeContextUtil;
-import consulo.language.editor.PsiEquivalenceUtil;
-import consulo.language.Language;
-import consulo.application.ApplicationManager;
-import consulo.project.Project;
-import consulo.util.lang.function.Condition;
-import consulo.util.dataholder.Key;
-import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethodDeclaration;
@@ -31,54 +24,38 @@ import com.intellij.plugins.haxe.lang.psi.HaxeMethodModifier;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiModifier;
 import com.intellij.plugins.haxe.lang.psi.impl.AbstractHaxePsiClass;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.PsiManager;
-import consulo.language.psi.PsiNamedElement;
-import consulo.language.psi.PsiReference;
-import consulo.language.psi.PsiWhiteSpace;
-import consulo.language.codeStyle.CodeStyleManager;
-import consulo.language.psi.scope.LocalSearchScope;
-import consulo.language.psi.search.ReferencesSearch;
 import com.intellij.psi.util.InheritanceUtil;
 import com.intellij.psi.util.MethodSignatureUtil;
-import consulo.language.psi.util.PsiTreeUtil;
 import com.intellij.psi.util.PsiUtil;
 import com.intellij.refactoring.memberPullUp.PullUpData;
 import com.intellij.refactoring.memberPullUp.PullUpHelper;
-import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
 import com.intellij.refactoring.util.RefactoringChangeUtil;
 import com.intellij.refactoring.util.RefactoringHierarchyUtil;
 import com.intellij.refactoring.util.RefactoringUtil;
 import com.intellij.refactoring.util.classMembers.ClassMemberReferencesVisitor;
 import com.intellij.refactoring.util.classMembers.MemberInfo;
-import consulo.language.util.IncorrectOperationException;
 import com.intellij.util.VisibilityUtil;
+import consulo.application.ApplicationManager;
+import consulo.document.util.TextRange;
+import consulo.haxe.java.psi.*;
+import consulo.language.Language;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.editor.PsiEquivalenceUtil;
+import consulo.language.editor.ui.util.DocCommentPolicy;
+import consulo.language.psi.*;
+import consulo.language.psi.scope.LocalSearchScope;
+import consulo.language.psi.search.ReferencesSearch;
+import consulo.language.psi.util.PsiTreeUtil;
+import consulo.language.util.IncorrectOperationException;
+import consulo.project.Project;
+import consulo.util.dataholder.Key;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
-import static com.intellij.plugins.haxe.ide.refactoring.MoveUpDownUtil.collectRelatedDocsAndMetadata;
 import static com.intellij.plugins.haxe.ide.refactoring.MoveUpDownUtil.addMetadataAndDocs;
-import consulo.haxe.java.psi.PsiAnnotation;
-import consulo.haxe.java.psi.PsiClass;
-import consulo.haxe.java.psi.PsiCodeBlock;
-import consulo.haxe.java.psi.PsiExpression;
-import consulo.haxe.java.psi.PsiField;
-import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
-import consulo.haxe.java.psi.PsiMember;
-import consulo.haxe.java.psi.PsiMethod;
-import consulo.haxe.java.psi.PsiModifier;
-import consulo.haxe.java.psi.PsiModifierListOwner;
-import consulo.haxe.java.psi.PsiParameter;
-import consulo.haxe.java.psi.PsiParameterList;
-import consulo.haxe.java.psi.PsiReferenceList;
-import consulo.haxe.java.psi.PsiStatement;
-import consulo.haxe.java.psi.PsiSubstitutor;
-import consulo.haxe.java.psi.JavaPsiFacade;
-import consulo.haxe.java.psi.PsiElementFactory;
-import consulo.language.editor.ui.util.DocCommentPolicy;
+import static com.intellij.plugins.haxe.ide.refactoring.MoveUpDownUtil.collectRelatedDocsAndMetadata;
 
 /**
  * Created by Max Medvedev on 10/3/13
@@ -485,11 +462,7 @@ public class HaxePullUpHelper implements PullUpHelper<MemberInfo> {
             return fieldsToInitializers.get(source).movedFieldsUsed;
           }
         },
-        new Condition<PsiField>() {
-          public boolean value(PsiField object) {
-            return !initializedFields.contains(object);
-          }
-        }
+        object -> !initializedFields.contains(object)
       );
 
       for (PsiField psiField : unmovable) {

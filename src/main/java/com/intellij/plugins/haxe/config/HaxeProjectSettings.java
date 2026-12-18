@@ -18,25 +18,24 @@
  */
 package com.intellij.plugins.haxe.config;
 
+import com.intellij.plugins.haxe.util.HaxeModificationTracker;
+import com.intellij.plugins.haxe.util.HaxeTrackedModifiable;
+import consulo.annotation.component.ComponentScope;
+import consulo.annotation.component.ServiceAPI;
+import consulo.annotation.component.ServiceImpl;
 import consulo.component.persist.PersistentStateComponent;
 import consulo.component.persist.State;
 import consulo.component.persist.Storage;
 import consulo.project.Project;
-import consulo.util.lang.function.Condition;
-import consulo.util.lang.StringUtil;
-import com.intellij.plugins.haxe.util.HaxeModificationTracker;
-import com.intellij.plugins.haxe.util.HaxeTrackedModifiable;
 import consulo.util.collection.ContainerUtil;
+import consulo.util.lang.StringUtil;
+import jakarta.inject.Singleton;
 import org.jdom.Element;
 
 import java.util.*;
-import jakarta.inject.Singleton;
-import consulo.annotation.component.ServiceImpl;
-import consulo.annotation.component.ServiceAPI;
-import consulo.annotation.component.ComponentScope;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 @State(
   name = "HaxeProjectSettings",
@@ -58,7 +57,7 @@ public class HaxeProjectSettings implements PersistentStateComponent<Element>, H
   private HaxeModificationTracker tracker = new HaxeModificationTracker(getClass().getName());
 
   public Set<String> getUserCompilerDefinitionsAsSet() {
-    return new HashSet<String>(Arrays.asList(getUserCompilerDefinitions()));
+    return new HashSet<>(Arrays.asList(getUserCompilerDefinitions()));
   }
 
   public static HaxeProjectSettings getInstance(Project project) {
@@ -90,12 +89,7 @@ public class HaxeProjectSettings implements PersistentStateComponent<Element>, H
   }
 
   public void setUserCompilerDefinitions(String[] userCompilerDefinitions) {
-    this.userCompilerDefinitions = StringUtil.join(ContainerUtil.filter(userCompilerDefinitions, new Condition<String>() {
-      @Override
-      public boolean value(String s) {
-        return s != null && !s.isEmpty();
-      }
-    }), ",");
+    this.userCompilerDefinitions = StringUtil.join(ContainerUtil.filter(userCompilerDefinitions, StringUtil::isNotEmpty), ",");
     tracker.notifyUpdated();
   }
 
@@ -113,7 +107,7 @@ public class HaxeProjectSettings implements PersistentStateComponent<Element>, H
 
   @Override
   public Element getState() {
-    final Element element = new Element(HAXE_SETTINGS);
+    Element element = new Element(HAXE_SETTINGS);
     element.setAttribute(DEFINES, userCompilerDefinitions);
     element.setAttribute(AUTO_DETECT_DEFINES, String.valueOf(autoDetectDefinitions));
     element.setAttribute(AUTO_DETECT_REFERENCES, String.valueOf(detectCodeReferencesInConsole));

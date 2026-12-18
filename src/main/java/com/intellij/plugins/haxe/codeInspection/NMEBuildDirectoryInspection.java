@@ -17,29 +17,28 @@
  */
 package com.intellij.plugins.haxe.codeInspection;
 
+import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
+import consulo.annotation.component.ExtensionImpl;
 import consulo.language.editor.inspection.LocalInspectionTool;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.scheme.InspectionManager;
-import consulo.project.Project;
-import consulo.util.lang.function.Condition;
-import consulo.util.io.FileUtil;
-import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
+import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.xml.language.psi.XmlRecursiveElementVisitor;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import consulo.util.collection.ContainerUtil;
+import consulo.util.io.FileUtil;
 import consulo.xml.language.psi.XmlAttribute;
 import consulo.xml.language.psi.XmlFile;
+import consulo.xml.language.psi.XmlRecursiveElementVisitor;
 import consulo.xml.language.psi.XmlTag;
-import consulo.util.collection.ContainerUtil;
 
 import java.util.ArrayList;
 import java.util.List;
-import consulo.localize.LocalizeValue;
-import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
-import consulo.annotation.component.ExtensionImpl;
 
 /**
  * @author: Fedor.Korotkov
@@ -82,12 +81,9 @@ public class NMEBuildDirectoryInspection extends LocalInspectionTool {
     MyVisitor visitor = new MyVisitor();
     file.accept(visitor);
 
-    if (ContainerUtil.exists(visitor.getResult(), new Condition<XmlTag>() {
-      @Override
-      public boolean value(XmlTag tag) {
-        final XmlAttribute ifAttribute = tag.getAttribute("if");
-        return "debug".equals(ifAttribute != null ? ifAttribute.getValue() : null);
-      }
+    if (ContainerUtil.exists(visitor.getResult(), tag -> {
+      XmlAttribute ifAttribute = tag.getAttribute("if");
+      return "debug".equals(ifAttribute != null ? ifAttribute.getValue() : null);
     })) {
       // all good
       return ProblemDescriptor.EMPTY_ARRAY;

@@ -19,33 +19,28 @@
  */
 package com.intellij.plugins.haxe.util;
 
-import consulo.language.ast.ASTNode;
-import consulo.document.Document;
-import consulo.project.Project;
-import consulo.util.lang.function.Condition;
-import consulo.document.util.TextRange;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypeSets;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.util.HaxeAstUtil;
 import com.intellij.plugins.haxe.model.type.HaxeTypeResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
-import consulo.language.psi.PsiComment;
-import consulo.language.psi.PsiDocumentManager;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.PsiManager;
-import consulo.language.psi.PsiWhiteSpace;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
+import consulo.language.ast.ASTNode;
 import consulo.language.ast.IElementType;
+import consulo.language.psi.*;
 import consulo.language.psi.util.PsiTreeUtil;
+import consulo.project.Project;
 import consulo.util.collection.ArrayUtil;
 import consulo.util.collection.SmartList;
+import consulo.virtualFileSystem.VirtualFile;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 
 /**
@@ -70,21 +65,16 @@ public class UsefulPsiTreeUtil {
 
   @Nullable
   public static PsiElement getPrevSiblingSkipWhiteSpaces(@Nullable PsiElement sibling, boolean strictly) {
-    return getPrevSiblingSkippingCondition(sibling, new Condition<PsiElement>() {
-      @Override
-      public boolean value(PsiElement element) {
-        return element instanceof PsiWhiteSpace;
-      }
-    }, strictly);
+    return getPrevSiblingSkippingCondition(sibling, element -> element instanceof PsiWhiteSpace, strictly);
   }
 
   @Nullable
   public static PsiElement getPrevSiblingSkippingCondition(@Nullable PsiElement sibling,
-                                                           Condition<PsiElement> condition,
+                                                           Predicate<PsiElement> condition,
                                                            boolean strictly) {
     if (sibling == null) return null;
     PsiElement result = strictly ? sibling.getPrevSibling() : sibling;
-    while (result != null && condition.value(result)) {
+    while (result != null && condition.test(result)) {
       result = result.getPrevSibling();
     }
     return result;
@@ -92,11 +82,11 @@ public class UsefulPsiTreeUtil {
 
   @Nullable
   public static PsiElement getNextSiblingSkippingCondition(@Nullable PsiElement sibling,
-                                                           Condition<PsiElement> condition,
+                                                           Predicate<PsiElement> condition,
                                                            boolean strictly) {
     if (sibling == null) return null;
     PsiElement result = strictly ? sibling.getNextSibling() : sibling;
-    while (result != null && condition.value(result)) {
+    while (result != null && condition.test(result)) {
       result = result.getNextSibling();
     }
     return result;

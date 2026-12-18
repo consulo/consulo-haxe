@@ -13,18 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import consulo.language.ast.ASTNode;
-import consulo.application.ApplicationManager;
-import consulo.application.util.function.Computable;
-import com.intellij.plugins.haxe.lang.psi.*;
+import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
+import com.intellij.plugins.haxe.lang.psi.HaxeReferenceExpression;
+import com.intellij.plugins.haxe.lang.psi.HaxeStatementPsiMixin;
+import com.intellij.plugins.haxe.lang.psi.HaxeVisitor;
 import com.intellij.plugins.haxe.lang.psi.stubs.stub.HaxeImportStub;
 import com.intellij.plugins.haxe.model.HaxeImportModel;
-import consulo.language.psi.PsiElementVisitor;
-import consulo.language.psi.stub.IStubElementType;
+import consulo.application.ReadAction;
+import consulo.language.ast.ASTNode;
 import consulo.language.ast.IElementType;
+import consulo.language.psi.PsiElementVisitor;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -58,41 +59,35 @@ public abstract class HaxeImportStatementPsiMixinImpl extends HaxeStubBasedPsiEl
   }
 
   @Override
-  public boolean equals(Object obj) {
+  public boolean equals(@Nullable Object obj) {
     if (obj == null) return false;
     if (obj == this) return true;
-    if (!(obj instanceof HaxeImportStatement other)) return false;
+    if (!(obj instanceof HaxeImportStatement that)) return false;
 
     final HaxeReferenceExpression reference = getReferenceExpression();
-    final HaxeReferenceExpression otherReference = other.getReferenceExpression();
+    final HaxeReferenceExpression otherReference = that.getReferenceExpression();
 
     if (reference == null || otherReference == null) return false;
     if (!Objects.equals(reference.getText(), otherReference.getText())) return false;
 
     final boolean hasWildCard = getWildcard() != null;
-    final boolean otherHasWildCard = other.getWildcard() != null;
+    final boolean otherHasWildCard = that.getWildcard() != null;
 
     if (hasWildCard != otherHasWildCard) return false;
 
     final boolean hasAlias = getAlias() != null;
-    final boolean otherHasAlias = other.getAlias() != null;
+    final boolean otherHasAlias = that.getAlias() != null;
 
     if (hasAlias != otherHasAlias) return false;
 
     final String aliasText = hasAlias ? getAlias().getText() : null;
-    final String otherAliasText = otherHasAlias ? other.getAlias().getText() : null;
+    final String otherAliasText = otherHasAlias ? that.getAlias().getText() : null;
 
     return Objects.equals(aliasText, otherAliasText);
   }
 
   @Override
   public int hashCode() {
-    String text;
-    if(ApplicationManager.getApplication().isReadAccessAllowed()) {
-      text = getText();
-    }else {
-      text = ApplicationManager.getApplication().runReadAction((Computable<String>)this::getText);
-    }
-    return Objects.hash(text);
+    return Objects.hash(ReadAction.compute(this::getText));
   }
 }

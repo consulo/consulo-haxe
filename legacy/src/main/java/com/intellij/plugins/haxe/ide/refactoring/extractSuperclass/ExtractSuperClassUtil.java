@@ -16,67 +16,39 @@
 package com.intellij.plugins.haxe.ide.refactoring.extractSuperclass;
 
 import com.intellij.codeInsight.generation.OverrideImplementExploreUtil;
-import consulo.document.Document;
-import consulo.module.Module;
-import consulo.module.ModuleManager;
-import consulo.ide.impl.idea.openapi.module.ModuleUtil;
-import consulo.project.Project;
 import com.intellij.openapi.roots.PackageIndex;
-import consulo.module.content.ProjectRootManager;
-import consulo.ui.ex.awt.DialogWrapper;
-import consulo.util.lang.function.Condition;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil;
 import com.intellij.plugins.haxe.ide.refactoring.memberPullUp.PullUpProcessor;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeInheritList;
-import consulo.language.psi.PsiDirectory;
-import consulo.language.psi.PsiDocumentManager;
-import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiManager;
+import com.intellij.refactoring.util.classMembers.MemberInfo;
+import com.intellij.util.CommonJavaRefactoringUtil;
+import consulo.document.Document;
+import consulo.haxe.java.psi.*;
+import consulo.ide.impl.idea.openapi.module.ModuleUtil;
 import consulo.language.codeStyle.CodeStyleManager;
-import consulo.language.psi.scope.GlobalSearchScope;
-import consulo.language.psi.PsiUtilCore;
-import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.editor.refactoring.event.RefactoringEventData;
 import consulo.language.editor.refactoring.event.RefactoringEventListener;
 import consulo.language.editor.refactoring.ui.ConflictsDialog;
-import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
-import com.intellij.refactoring.util.classMembers.MemberInfo;
-import com.intellij.util.CommonJavaRefactoringUtil;
-import java.util.function.Function;
+import consulo.language.editor.ui.util.DocCommentPolicy;
+import consulo.language.psi.*;
+import consulo.language.psi.scope.GlobalSearchScope;
+import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
+import consulo.module.ModuleManager;
+import consulo.module.content.ProjectRootManager;
+import consulo.project.Project;
+import consulo.ui.ex.awt.DialogWrapper;
 import consulo.util.collection.MultiMap;
+import consulo.virtualFileSystem.VirtualFile;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
-import static com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil.*;
-import consulo.haxe.java.psi.MethodSignature;
-import consulo.haxe.java.psi.PsiClass;
-import consulo.haxe.java.psi.PsiClassType;
-import consulo.haxe.java.psi.PsiCodeBlock;
-import consulo.haxe.java.psi.PsiExpression;
-import consulo.haxe.java.psi.PsiJavaCodeReferenceElement;
-import consulo.haxe.java.psi.PsiMethod;
-import consulo.haxe.java.psi.PsiModifier;
-import consulo.haxe.java.psi.PsiModifierList;
-import consulo.haxe.java.psi.PsiParameter;
-import consulo.haxe.java.psi.PsiParameterList;
-import consulo.haxe.java.psi.PsiReferenceList;
-import consulo.haxe.java.psi.PsiStatement;
-import consulo.haxe.java.psi.PsiSubstitutor;
-import consulo.haxe.java.psi.PsiType;
-import consulo.haxe.java.psi.PsiTypeParameter;
-import consulo.haxe.java.psi.PsiTypeParameterList;
-import consulo.haxe.java.psi.JavaPsiFacade;
-import consulo.haxe.java.psi.PsiElementFactory;
-import consulo.language.editor.ui.util.DocCommentPolicy;
+import static com.intellij.plugins.haxe.ide.HaxeFileTemplateUtil.CLASS_TEMPLATE;
 
 /**
  * @author dsl
@@ -257,18 +229,13 @@ public class ExtractSuperClassUtil {
     for (final MemberInfo info : selectedMembers) {
       movedElements.add(info.getMember());
     }
-    final Condition<PsiTypeParameter> filter = new Condition<PsiTypeParameter>() {
-      @Override
-      public boolean value(PsiTypeParameter parameter) {
-        return findTypeParameterInDerived(derivedClass, parameter.getName()) == parameter;
-      }
-    };
+    final Predicate<PsiTypeParameter> filter = parameter -> findTypeParameterInDerived(derivedClass, parameter.getName()) == parameter;
     final PsiTypeParameterList typeParameterList = CommonJavaRefactoringUtil.createTypeParameterListWithUsedTypeParameters(null, filter, PsiUtilCore.toPsiElementArray(movedElements));
     final PsiTypeParameterList originalTypeParameterList = superClass.getTypeParameterList();
     assert originalTypeParameterList != null;
     //final PsiTypeParameterList newList = typeParameterList != null ? (PsiTypeParameterList)originalTypeParameterList.replace(typeParameterList) : originalTypeParameterList;
     final PsiElementFactory factory = JavaPsiFacade.getInstance(manager.getProject()).getElementFactory();
-    Map<PsiTypeParameter, PsiType> substitutionMap = new HashMap<PsiTypeParameter, PsiType>();
+    Map<PsiTypeParameter, PsiType> substitutionMap = new HashMap<>();
     //for (final PsiTypeParameter parameter : newList.getTypeParameters()) {
     //  final PsiTypeParameter parameterInDerived = findTypeParameterInDerived(derivedClass, parameter.getName());
     //  if (parameterInDerived != null) {

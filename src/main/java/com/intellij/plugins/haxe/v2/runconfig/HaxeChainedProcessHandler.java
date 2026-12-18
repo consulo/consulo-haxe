@@ -7,8 +7,8 @@ import consulo.process.ProcessHandler;
 import consulo.process.event.ProcessListener;
 import consulo.process.ProcessOutputTypes;
 import consulo.util.dataholder.Key;
-import consulo.application.util.function.ThrowableComputable;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeForwardingProcessInput;
+import consulo.util.lang.function.ThrowableSupplier;
 import org.jspecify.annotations.Nullable;
 
 import java.io.OutputStream;
@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 public final class HaxeChainedProcessHandler extends BaseProcessHandler {
 
   /** One command of the chain: the line announcing it and how to start it. */
-  public record Step(String header, ThrowableComputable<ProcessHandler, ExecutionException> start) {
+  public record Step(String header, ThrowableSupplier<ProcessHandler, ExecutionException> start) {
   }
 
   private final Deque<Step> remaining;
@@ -49,7 +49,7 @@ public final class HaxeChainedProcessHandler extends BaseProcessHandler {
     }
     notifyTextAvailable(step.header() + "\n", ProcessOutputTypes.SYSTEM);
     try {
-      ProcessHandler handler = step.start().compute();
+      ProcessHandler handler = step.start().get();
       current = handler;
       handler.addProcessListener(new StepListener());
       handler.startNotify();

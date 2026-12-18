@@ -1,38 +1,29 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.unified;
 
-import consulo.application.progress.ProgressIndicatorProvider;
-import consulo.application.progress.ProgressManager;
-import consulo.project.DumbService;
-import consulo.project.Project;
-import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeClassLookupData;
 import com.intellij.plugins.haxe.ide.lookup.indexed.data.HaxeMemberLookupData;
-import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeMethod;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.data.HaxeComponentIndexData;
-import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeClassNameFileIndex;
 import com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.HaxeStaticMethodNameFileIndex;
-import com.intellij.plugins.haxe.lang.psi.stubs.index.HaxeClassNameStubIndex;
 import com.intellij.plugins.haxe.lang.psi.stubs.index.HaxeStaticMethodNameStubIndex;
 import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
-import com.intellij.plugins.haxe.model.HaxeClassModel;
 import com.intellij.plugins.haxe.model.HaxeMemberModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
+import consulo.application.progress.ProgressManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiManager;
 import consulo.language.psi.scope.GlobalSearchScope;
-import consulo.language.psi.stub.StubIndex;
-import consulo.application.util.function.Processor;
 import consulo.language.psi.stub.FileBasedIndex;
+import consulo.language.psi.stub.StubIndex;
+import consulo.project.DumbService;
+import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import java.util.function.Predicate;
 
 public class HaxeStaticMethodNameUnifiedIndex {
-
-
     public static Collection<String> getAllKeys(Project project) {
-
         Collection<String> stubKeys = StubIndex.getInstance().getAllKeys(HaxeStaticMethodNameStubIndex.KEY, project);
         Collection<String> fileKeys = FileBasedIndex.getInstance().getAllKeys(HaxeStaticMethodNameFileIndex.INDEX, project);
 
@@ -43,26 +34,21 @@ public class HaxeStaticMethodNameUnifiedIndex {
         return result;
     }
 
-
     public static void processElements(String name,
                                        Project project,
                                        @Nullable GlobalSearchScope scope,
-                                       Processor<HaxeMethod> processor
+                                       Predicate<HaxeMethod> processor
     ) {
         Collection<HaxeMethod> byName = getByName(name, project, scope);
         for (HaxeMethod method : byName) {
             ProgressManager.checkCanceled();
-            if (!processor.process(method)) {
+            if (!processor.test(method)) {
                 return;
             }
         }
-
     }
 
-    public static Collection<HaxeMethod> getByName(String name,
-                                                   Project project,
-                                                   @Nullable GlobalSearchScope scope) {
-
+    public static Collection<HaxeMethod> getByName(String name, Project project, @Nullable GlobalSearchScope scope) {
         if (DumbService.isDumb(project)) return Collections.emptyList();
 
         GlobalSearchScope searchScope = scope != null ? scope : GlobalSearchScope.allScope(project);
@@ -75,13 +61,7 @@ public class HaxeStaticMethodNameUnifiedIndex {
         return result;
     }
 
-
-
-    public static List<HaxeMemberLookupData> getCompletionData(String name,
-                                                              Project project,
-                                                              @Nullable GlobalSearchScope scope
-    ) {
-
+    public static List<HaxeMemberLookupData> getCompletionData(String name, Project project, @Nullable GlobalSearchScope scope) {
         GlobalSearchScope searchScope = scope != null ? scope : GlobalSearchScope.allScope(project);
 
         Collection<HaxeMethod> stubResults = HaxeStaticMethodNameStubIndex.getByName(name, project, searchScope);
@@ -101,7 +81,7 @@ public class HaxeStaticMethodNameUnifiedIndex {
                 }))
                 .toList();
 
-        ArrayList<HaxeMemberLookupData> result = new ArrayList<>(listA);
+        List<HaxeMemberLookupData> result = new ArrayList<>(listA);
         result.addAll(listB);
 
         return result;

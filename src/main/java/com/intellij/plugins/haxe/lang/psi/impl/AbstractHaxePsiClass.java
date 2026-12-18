@@ -20,10 +20,6 @@
  */
 package com.intellij.plugins.haxe.lang.psi.impl;
 
-import consulo.language.ast.ASTNode;
-import consulo.project.Project;
-import consulo.util.lang.function.Condition;
-import consulo.util.lang.Pair;
 import com.intellij.plugins.haxe.HaxeComponentType;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -32,52 +28,32 @@ import com.intellij.plugins.haxe.metadata.psi.HaxeMeta;
 import com.intellij.plugins.haxe.metadata.psi.impl.HaxeMetadataTypeName;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
-
 import com.intellij.plugins.haxe.util.HaxeModuleVariants;
-import com.intellij.plugins.haxe.util.HaxeResolveUtil;
 import com.intellij.plugins.haxe.util.HaxeNamedSubComponentUtil;
+import com.intellij.plugins.haxe.util.HaxeResolveUtil;
+import consulo.application.util.CachedValueProvider;
+import consulo.haxe.java.psi.*;
+import consulo.haxe.psi.stub.StubBuildCachedValuesManager;
+import consulo.language.ast.ASTNode;
+import consulo.language.ast.IElementType;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.haxe.java.psi.InheritanceImplUtil;
-import consulo.haxe.java.psi.PsiClassImplUtil;
-import consulo.haxe.java.psi.PsiImplUtil;
-import consulo.haxe.java.psi.PsiSuperMethodImplUtil;
-import consulo.haxe.java.psi.PsiImmediateClassType;
-import consulo.haxe.java.psi.ChildRole;
-import consulo.haxe.java.psi.PsiTypeParameterListImpl;
-import consulo.haxe.java.psi.PsiDocComment;
-import consulo.language.ast.IElementType;
-import consulo.application.util.CachedValueProvider;
-import consulo.application.util.CachedValuesManager;
+import consulo.language.psi.PsiPackage;
+import consulo.language.psi.util.LanguageCachedValueUtil;
 import consulo.language.psi.util.PsiTreeUtil;
 import consulo.language.util.IncorrectOperationException;
+import consulo.project.Project;
 import consulo.util.collection.ContainerUtil;
+import consulo.util.lang.Pair;
 import lombok.CustomLog;
-
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
-import consulo.haxe.java.psi.EmptySubstitutor;
-import consulo.haxe.java.psi.HierarchicalMethodSignature;
-import consulo.haxe.java.psi.PsiClass;
-import consulo.haxe.java.psi.PsiClassInitializer;
-import consulo.haxe.java.psi.PsiClassType;
-import consulo.haxe.java.psi.PsiField;
-import consulo.haxe.java.psi.PsiIdentifier;
-import consulo.haxe.java.psi.PsiMethod;
-import consulo.haxe.java.psi.PsiSubstitutor;
-import consulo.haxe.java.psi.PsiTypeParameter;
-import consulo.haxe.java.psi.PsiTypeParameterList;
-import consulo.haxe.java.psi.JavaPsiFacade;
-import consulo.haxe.java.psi.PsiElementFactory;
-import consulo.language.psi.util.LanguageCachedValueUtil;
-import consulo.language.psi.PsiPackage;
-import consulo.haxe.psi.stub.StubBuildCachedValuesManager;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 @CustomLog
 public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<HaxeClassStub> implements HaxeClass {
@@ -333,15 +309,12 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   @Nullable
   @Override
   public HaxeNamedComponent findArrayAccessGetter(@Nullable HaxeGenericResolver resolver) {
-    HaxeNamedComponent accessor = ContainerUtil.find(getHaxeMethodsSelf(resolver), new Condition<HaxeNamedComponent>() {
-      @Override
-      public boolean value(HaxeNamedComponent component) {
-        if (component instanceof HaxeMethod method) {
-          HaxeMethodModel model = method.getModel();
-          return model != null && model.isArrayAccessor() && model.getParameterCount() == 1;
-        }
-        return false;
+    HaxeNamedComponent accessor = ContainerUtil.find(getHaxeMethodsSelf(resolver), component -> {
+      if (component instanceof HaxeMethod method) {
+        HaxeMethodModel model = method.getModel();
+        return model != null && model.isArrayAccessor() && model.getParameterCount() == 1;
       }
+      return false;
     });
     // Maybe old style getter?
     if (null == accessor) {
@@ -363,15 +336,12 @@ public abstract class AbstractHaxePsiClass extends HaxeStubBasedNamedComponent<H
   @Nullable
   @Override
   public HaxeNamedComponent findArrayAccessSetter(@Nullable HaxeGenericResolver resolver) {
-    HaxeNamedComponent accessor = ContainerUtil.find(getHaxeMethodsSelf(resolver), new Condition<HaxeNamedComponent>() {
-      @Override
-      public boolean value(HaxeNamedComponent component) {
-        if (component instanceof HaxeMethod) {
-          HaxeMethodModel model = ((HaxeMethod)component).getModel();
-          return model != null && model.isArrayAccessor() && model.getParameterCount() == 2;
-        }
-        return false;
+    HaxeNamedComponent accessor = ContainerUtil.find(getHaxeMethodsSelf(resolver), component -> {
+      if (component instanceof HaxeMethod method) {
+        HaxeMethodModel model = method.getModel();
+        return model != null && model.isArrayAccessor() && model.getParameterCount() == 2;
       }
+      return false;
     });
     // Maybe old style getter?
     if (null == accessor) {

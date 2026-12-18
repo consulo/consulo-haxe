@@ -15,48 +15,36 @@
  */
 package com.intellij.plugins.haxe.ide.refactoring.extractInterface;
 
-import consulo.application.ApplicationManager;
-import consulo.project.Project;
-import consulo.module.content.ProjectFileIndex;
-import consulo.module.content.ProjectRootManager;
-import consulo.ui.ex.awt.ComponentWithBrowseButton;
-import consulo.util.lang.Comparing;
-import consulo.application.util.function.Computable;
-import consulo.util.lang.StringUtil;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeRefactoringBundle;
+import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.ExtractSuperBaseProcessor;
+import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.JavaExtractSuperBaseDialog;
 import com.intellij.plugins.haxe.util.HaxeResolveUtil;
-import consulo.language.psi.PsiDirectory;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.PsiManager;
+import com.intellij.refactoring.ui.MemberSelectionPanel;
+import com.intellij.refactoring.ui.PackageNameReferenceEditorCombo;
+import com.intellij.refactoring.util.RefactoringMessageUtil;
+import com.intellij.refactoring.util.classMembers.MemberInfo;
+import consulo.haxe.java.psi.*;
 import consulo.language.editor.refactoring.RefactoringBundle;
 import consulo.language.editor.refactoring.classMember.DelegatingMemberInfoModel;
 import consulo.language.editor.refactoring.classMember.MemberInfoBase;
-import com.intellij.refactoring.extractSuperclass.ExtractSuperBaseProcessor;
-import com.intellij.refactoring.extractSuperclass.JavaExtractSuperBaseDialog;
-import com.intellij.refactoring.ui.MemberSelectionPanel;
-import com.intellij.refactoring.ui.PackageNameReferenceEditorCombo;
-import consulo.ide.impl.idea.refactoring.util.DocCommentPolicy;
-import com.intellij.refactoring.util.RefactoringMessageUtil;
-import com.intellij.refactoring.util.classMembers.MemberInfo;
 import consulo.language.editor.ui.awt.EditorComboBox;
+import consulo.language.editor.ui.util.DocCommentPolicy;
+import consulo.language.psi.PsiDirectory;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiManager;
+import consulo.language.psi.PsiPackage;
+import consulo.module.content.ProjectFileIndex;
+import consulo.module.content.ProjectRootManager;
+import consulo.project.Project;
+import consulo.ui.ex.awt.ComponentWithBrowseButton;
 import consulo.util.collection.ArrayUtil;
+import consulo.util.lang.Comparing;
+import consulo.util.lang.StringUtil;
+import consulo.virtualFileSystem.VirtualFile;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import consulo.haxe.java.psi.PsiClass;
-import consulo.haxe.java.psi.PsiField;
-import consulo.haxe.java.psi.PsiMember;
-import consulo.haxe.java.psi.PsiMethod;
-import consulo.haxe.java.psi.PsiModifier;
-import consulo.haxe.java.psi.JavaPsiFacade;
-import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.ExtractSuperBaseProcessor;
-import com.intellij.plugins.haxe.ide.refactoring.extractSuperclass.JavaExtractSuperBaseDialog;
-import consulo.language.editor.ui.util.DocCommentPolicy;
-import consulo.language.psi.PsiPackage;
-import consulo.haxe.java.psi.PsiClassOwner;
-import consulo.haxe.java.psi.PsiNameHelper;
 
 class ExtractInterfaceDialog extends JavaExtractSuperBaseDialog {
 
@@ -144,12 +132,7 @@ class ExtractInterfaceDialog extends JavaExtractSuperBaseDialog {
     final MoveDestination moveDestination =
       myDestinationFolderComboBox.selectDirectory(new PackageWrapper(PsiManager.getInstance(myProject), targetPackageName), false);
     if (moveDestination == null) return;
-    myTargetDirectory = myTargetDirectory != null ? ApplicationManager.getApplication().runWriteAction(new Computable<PsiDirectory>() {
-      @Override
-      public PsiDirectory compute() {
-        return moveDestination.getTargetDirectory(myTargetDirectory);
-      }
-    }) : null;
+    myTargetDirectory = myTargetDirectory != null ? WriteAction.compute(() -> moveDestination.getTargetDirectory(myTargetDirectory)) : null;
     if (myTargetDirectory == null) {
       throw new OperationFailedException(""); // message already reported by PackageUtil
     }

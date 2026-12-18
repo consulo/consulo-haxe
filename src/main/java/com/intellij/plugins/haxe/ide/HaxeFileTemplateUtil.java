@@ -17,27 +17,27 @@
  */
 package com.intellij.plugins.haxe.ide;
 
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
 import consulo.fileTemplate.FileTemplate;
 import consulo.fileTemplate.FileTemplateManager;
 import consulo.fileTemplate.FileTemplateUtil;
-import consulo.project.Project;
-import consulo.util.lang.function.Condition;
-import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.plugins.haxe.buildsystem.nmml.NMMLFileType;
 import consulo.language.psi.PsiDirectory;
 import consulo.language.psi.PsiElement;
+import consulo.project.Project;
+import consulo.ui.annotation.RequiredUIAccess;
+import consulo.ui.image.Image;
+import consulo.util.collection.ContainerUtil;
 import consulo.util.collection.SmartList;
 import consulo.util.lang.TriConsumer;
-import consulo.util.collection.ContainerUtil;
 import icons.HaxeIcons;
 
-import javax.swing.*;
 import java.util.List;
 import java.util.Properties;
-import consulo.ui.image.Image;
+import java.util.function.Predicate;
 
 /**
- * @author: Fedor.Korotkov
+ * @author Fedor.Korotkov
  */
 public class HaxeFileTemplateUtil {
   private final static String HAXE_TEMPLATE_PREFIX = "Haxe";
@@ -64,8 +64,8 @@ public class HaxeFileTemplateUtil {
     return getApplicableTemplates(project, fileTemplate -> NMMLFileType.DEFAULT_EXTENSION.equals(fileTemplate.getExtension()));
   }
 
-  public static List<FileTemplate> getApplicableTemplates(Project project, Condition<FileTemplate> filter) {
-    List<FileTemplate> applicableTemplates = new SmartList<FileTemplate>();
+  public static List<FileTemplate> getApplicableTemplates(Project project, Predicate<FileTemplate> filter) {
+    List<FileTemplate> applicableTemplates = new SmartList<>();
     applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance(project).getInternalTemplates(), filter));
     applicableTemplates.addAll(ContainerUtil.findAll(FileTemplateManager.getInstance(project).getAllTemplates(), filter));
     return applicableTemplates;
@@ -108,6 +108,7 @@ public class HaxeFileTemplateUtil {
     return HaxeIcons.HAXE_LOGO;
   }
 
+  @RequiredUIAccess
   public static PsiElement createType(String className,
                                       String generics,
                                       String packageName,
@@ -116,11 +117,11 @@ public class HaxeFileTemplateUtil {
                                       java.lang.@org.jspecify.annotations.Nullable ClassLoader classLoader) throws Exception {
 
     Project project = directory.getProject();
-    final Properties props = new Properties(FileTemplateManager.getInstance(project).getDefaultProperties());
+    Properties props = new Properties(FileTemplateManager.getInstance(project).getDefaultProperties());
     props.setProperty(FileTemplate.ATTRIBUTE_NAME, className + generics);
     props.setProperty(FileTemplate.ATTRIBUTE_PACKAGE_NAME, packageName);
 
-    final FileTemplate template = FileTemplateManager.getInstance(project).getInternalTemplate(templateName);
+    FileTemplate template = FileTemplateManager.getInstance(project).getInternalTemplate(templateName);
 
     return FileTemplateUtil.createFromTemplate(template, className, props, directory, classLoader);
   }

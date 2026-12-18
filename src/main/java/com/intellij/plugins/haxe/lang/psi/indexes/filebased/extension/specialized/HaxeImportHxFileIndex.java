@@ -1,35 +1,27 @@
 package com.intellij.plugins.haxe.lang.psi.indexes.filebased.extension.specialized;
 
-import consulo.project.Project;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeIndexUtil;
 import com.intellij.plugins.haxe.lang.psi.indexes.utils.HaxeSdkInputFilter;
 import com.intellij.plugins.haxe.lang.psi.stubs.HaxeStubableFileService;
+import consulo.annotation.component.ExtensionImpl;
+import consulo.index.io.*;
+import consulo.index.io.data.DataExternalizer;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
 import consulo.language.psi.scope.GlobalSearchScope;
-import consulo.application.util.function.Processor;
-import consulo.index.io.DataIndexer;
-import consulo.index.io.ID;
 import consulo.language.psi.stub.FileBasedIndex;
 import consulo.language.psi.stub.FileBasedIndexExtension;
 import consulo.language.psi.stub.FileContent;
-import consulo.index.io.data.DataExternalizer;
-import consulo.index.io.EnumeratorStringDescriptor;
-import consulo.index.io.KeyDescriptor;
-import consulo.index.io.VoidDataExternalizer;
+import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
-import consulo.annotation.component.ExtensionImpl;
 
 @ExtensionImpl
 public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void> {
-
     private static final ID<String, Void> INDEX = ID.create("HaxeImportHxIndex");
     private static final int INDEX_VERSION = HaxeIndexUtil.BASE_INDEX_VERSION;
-
 
     @Override
     public ID<String, Void> getName() {
@@ -58,7 +50,7 @@ public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void>
 
     @Override
     public DataIndexer<String, Void, FileContent> getIndexer() {
-        return new DataIndexer<String, Void, FileContent>() {
+        return new DataIndexer<>() {
             @Override
             public Map<String, Void> map(FileContent inputData) {
                 if (inputData.getPsiFile() instanceof HaxeFile haxeFile) {
@@ -91,16 +83,15 @@ public class HaxeImportHxFileIndex extends FileBasedIndexExtension<String, Void>
         List<HaxeFile> haxeImportFiles = new ArrayList<>();
 
         FileBasedIndex.getInstance().getFilesWithKey(INDEX, Set.of(name),
-                new Processor<VirtualFile>() {
-                    @Override
-                    public boolean process(VirtualFile virtualFile) {
-                        PsiFile file = PsiManager.getInstance(project).findFile(virtualFile);
-                        if (file instanceof HaxeFile haxeFile) {
-                            haxeImportFiles.add(haxeFile);
-                        }
-                        return true; // keep iterating; false stops at the FIRST file and drops every other candidate
-                    }
-                }, scope);
+            virtualFile -> {
+                PsiFile file = PsiManager.getInstance(project).findFile(virtualFile);
+                if (file instanceof HaxeFile haxeFile) {
+                    haxeImportFiles.add(haxeFile);
+                }
+                return true; // keep iterating; false stops at the FIRST file and drops every other candidate
+            },
+            scope
+        );
 
         return haxeImportFiles;
     }

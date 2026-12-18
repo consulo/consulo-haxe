@@ -18,35 +18,6 @@
  */
 package com.intellij.plugins.haxe.haxelib;
 
-import consulo.util.io.FileUtil;
-import consulo.virtualFileSystem.LocalFileSystem;
-import consulo.xml.language.XmlFileType;
-import consulo.project.ui.notification.NotificationType;
-import consulo.disposer.Disposable;
-import consulo.application.Application;
-import consulo.application.ApplicationManager;
-import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
-import consulo.module.Module;
-import consulo.language.util.ModuleUtilCore;
-import consulo.application.progress.ProgressIndicator;
-import consulo.application.progress.ProgressManager;
-import consulo.application.progress.Task;
-import consulo.project.DumbService;
-import consulo.project.Project;
-import consulo.content.bundle.Sdk;
-import consulo.content.OrderRootType;
-import consulo.module.content.ModuleRootManager;
-import consulo.module.content.layer.ModifiableRootModel;
-import consulo.module.content.layer.orderEntry.DependencyScope;
-import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
-import consulo.module.content.ProjectRootManager;
-import consulo.content.library.Library;
-import consulo.content.library.LibraryTable;
-import consulo.content.library.LibraryTablesRegistrar;
-import consulo.application.util.function.Computable;
-import consulo.disposer.Disposer;
-import consulo.virtualFileSystem.VirtualFile;
-import consulo.virtualFileSystem.VirtualFileManager;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.buildsystem.hxml.HXMLFileType;
 import com.intellij.plugins.haxe.buildsystem.hxml.model.HXMLProjectModel;
@@ -59,20 +30,49 @@ import com.intellij.plugins.haxe.ide.module.HaxeModuleType;
 import com.intellij.plugins.haxe.ide.projectStructure.autoimport.HaxelibAutoImport;
 import com.intellij.plugins.haxe.util.*;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeProjectTrust;
+import consulo.application.Application;
+import consulo.application.ApplicationManager;
+import consulo.application.ReadAction;
+import consulo.application.progress.ProgressIndicator;
+import consulo.application.progress.ProgressManager;
+import consulo.application.progress.Task;
+import consulo.content.base.BinariesOrderRootType;
+import consulo.content.base.SourcesOrderRootType;
+import consulo.content.bundle.Sdk;
+import consulo.content.library.Library;
+import consulo.content.library.LibraryTable;
+import consulo.content.library.LibraryTablesRegistrar;
+import consulo.disposer.Disposable;
+import consulo.disposer.Disposer;
+import consulo.externalSystem.autoimport.ExternalSystemProjectTracker;
+import consulo.haxe.HaxeNotificationGroups;
+import consulo.haxe.module.extension.HaxeModuleExtension;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiManager;
+import consulo.language.util.ModuleUtilCore;
+import consulo.module.Module;
+import consulo.module.content.ModuleRootManager;
+import consulo.module.content.layer.ModifiableRootModel;
+import consulo.module.content.layer.orderEntry.DependencyScope;
+import consulo.module.content.layer.orderEntry.LibraryOrderEntry;
+import consulo.project.DumbService;
+import consulo.project.Project;
+import consulo.project.ui.notification.NotificationType;
+import consulo.util.io.FileUtil;
+import consulo.virtualFileSystem.LocalFileSystem;
+import consulo.virtualFileSystem.VirtualFile;
+import consulo.virtualFileSystem.VirtualFileManager;
+import consulo.xml.language.XmlFileType;
 import consulo.xml.language.psi.XmlFile;
 import lombok.CustomLog;
 import org.jspecify.annotations.Nullable;
 
 import java.io.File;
-import java.util.*;
+import java.util.Collection;
+import java.util.Hashtable;
+import java.util.Iterator;
+import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import consulo.disposer.Disposer;
-import consulo.content.base.SourcesOrderRootType;
-import consulo.content.base.BinariesOrderRootType;
-import consulo.haxe.HaxeNotificationGroups;
-import consulo.haxe.module.extension.HaxeModuleExtension;
 
 
 /**
@@ -585,22 +585,19 @@ public class HaxelibProjectUpdater {
       VirtualFile file = HaxelibProjectUpdater.findLocalFile(hxmlPath);
 
       if (file != null && file.getFileType().equals(HXMLFileType.INSTANCE)) {
-        List<String> libList = ApplicationManager.getApplication().runReadAction(new Computable<>() {
-          @Override
-          public List<String> compute() {
-            VirtualFile file = HaxelibProjectUpdater.findLocalFile(hxmlPath);
-            if (file != null && file.getFileType().equals(HXMLFileType.INSTANCE)) {
-              PsiFile hxmlFile = PsiManager.getInstance(project).findFile(file);
-              if (hxmlFile != null) {
-                HXMLProjectModel hxml = new HXMLProjectModel(hxmlFile);
-                return hxml.getLibraries();
-              }
+        List<String> libList = ReadAction.compute(() -> {
+          VirtualFile vFile = HaxelibProjectUpdater.findLocalFile(hxmlPath);
+          if (vFile != null && vFile.getFileType().equals(HXMLFileType.INSTANCE)) {
+            PsiFile hxmlFile = PsiManager.getInstance(project).findFile(vFile);
+            if (hxmlFile != null) {
+              HXMLProjectModel hxml = new HXMLProjectModel(hxmlFile);
+              return hxml.getLibraries();
             }
-            return List.of();
           }
+          return List.of();
         });
-          List<HaxelibUtil.HaxeLibData> list = libList.stream().map(HaxelibProjectUpdater::toLibData).toList();
-          haxelibExternalItems.addAll(HaxelibUtil.createHaxelibsFromHaxeLibData(module, list, libManager));
+        List<HaxelibUtil.HaxeLibData> list = libList.stream().map(HaxelibProjectUpdater::toLibData).toList();
+        haxelibExternalItems.addAll(HaxelibUtil.createHaxelibsFromHaxeLibData(module, list, libManager));
       }
     }
     timeLog.stamp("Finish loading haxelibs from HXML file.");
@@ -647,18 +644,15 @@ public class HaxelibProjectUpdater {
       VirtualFile file = HaxelibProjectUpdater.findLocalFile(openFLXmlPath);
 
       if (file != null && file.getFileType().equals(XmlFileType.INSTANCE)) {
-        List<HaxelibUtil.HaxeLibData> data = ApplicationManager.getApplication().runReadAction(new Computable<>() {
-          @Override
-          public List<HaxelibUtil.HaxeLibData> compute() {
-            VirtualFile file = HaxelibProjectUpdater.findLocalFile(openFLXmlPath);
-            if (file != null && file.getFileType().equals(XmlFileType.INSTANCE)) {
-              PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
-              if (psiFile instanceof XmlFile xmlFile) {
-                return HaxelibUtil.getHaxelibDataFromXmlFile(xmlFile);
-              }
+        List<HaxelibUtil.HaxeLibData> data = ReadAction.compute(() -> {
+          VirtualFile vFile = HaxelibProjectUpdater.findLocalFile(openFLXmlPath);
+          if (vFile != null && vFile.getFileType().equals(XmlFileType.INSTANCE)) {
+            PsiFile psiFile = PsiManager.getInstance(project).findFile(vFile);
+            if (psiFile instanceof XmlFile xmlFile) {
+              return HaxelibUtil.getHaxelibDataFromXmlFile(xmlFile);
             }
-            return List.of();
           }
+          return List.of();
         });
 
         haxelibExternalItems.addAll(HaxelibUtil.createHaxelibsFromHaxeLibData(module, data, libManager));
@@ -727,18 +721,15 @@ public class HaxelibProjectUpdater {
     if (nmmlPath != null && !nmmlPath.isEmpty()) {
       doWriteAction(()->VirtualFileManager.getInstance().syncRefresh());
       //VirtualFileManager.getInstance().syncRefresh();
-      List<HaxelibUtil.HaxeLibData> data = ApplicationManager.getApplication().runReadAction(new Computable<>() {
-        @Override
-        public List<HaxelibUtil.HaxeLibData> compute() {
-          VirtualFile file = HaxelibProjectUpdater.findLocalFile(nmmlPath);
-          if (file != null && file.getFileType().equals(NMMLFileType.INSTANCE)) {
-            PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
-            if (psiFile instanceof XmlFile xmlFile) {
-              return HaxelibUtil.getHaxelibDataFromXmlFile(xmlFile);
-            }
+      List<HaxelibUtil.HaxeLibData> data = ReadAction.compute(() -> {
+        VirtualFile file = HaxelibProjectUpdater.findLocalFile(nmmlPath);
+        if (file != null && file.getFileType().equals(NMMLFileType.INSTANCE)) {
+          PsiFile psiFile = PsiManager.getInstance(project).findFile(file);
+          if (psiFile instanceof XmlFile xmlFile) {
+            return HaxelibUtil.getHaxelibDataFromXmlFile(xmlFile);
           }
-          return List.of();
         }
+        return List.of();
       });
 
       haxelibExternalItems.addAll(HaxelibUtil.createHaxelibsFromHaxeLibData(module, data, libManager));
