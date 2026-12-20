@@ -1,14 +1,14 @@
 package com.intellij.plugins.haxe.v2.runconfig;
 
-import consulo.process.ExecutionException;
-import consulo.process.event.ProcessEvent;
-import consulo.process.BaseProcessHandler;
-import consulo.process.ProcessHandler;
-import consulo.process.event.ProcessListener;
-import consulo.process.ProcessOutputTypes;
-import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeForwardingProcessInput;
-import consulo.util.lang.function.ThrowableSupplier;
+import consulo.process.BaseProcessHandler;
+import consulo.process.ExecutionException;
+import consulo.process.ProcessHandler;
+import consulo.process.ProcessOutputTypes;
+import consulo.process.event.ProcessEvent;
+import consulo.process.event.ProcessListener;
+import consulo.util.dataholder.Key;
+import consulo.util.lang.function.ThrowingSupplier;
 import org.jspecify.annotations.Nullable;
 
 import java.io.OutputStream;
@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 public final class HaxeChainedProcessHandler extends BaseProcessHandler {
 
   /** One command of the chain: the line announcing it and how to start it. */
-  public record Step(String header, ThrowableSupplier<ProcessHandler, ExecutionException> start) {
+  public record Step(String header, ThrowingSupplier<ProcessHandler, ExecutionException> start) {
   }
 
   private final Deque<Step> remaining;
@@ -49,7 +49,7 @@ public final class HaxeChainedProcessHandler extends BaseProcessHandler {
     }
     notifyTextAvailable(step.header() + "\n", ProcessOutputTypes.SYSTEM);
     try {
-      ProcessHandler handler = step.start().get();
+      ProcessHandler handler = step.start().getWithException();
       current = handler;
       handler.addProcessListener(new StepListener());
       handler.startNotify();
