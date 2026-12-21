@@ -16,7 +16,6 @@
  */
 package com.intellij.plugins.haxe.ide;
 
-import consulo.find.ui.AbstractFindUsagesDialog;
 import consulo.find.FindUsagesHandler;
 import consulo.find.FindUsagesOptions;
 import consulo.application.ReadAction;
@@ -166,11 +165,6 @@ public abstract class HaxeFindUsagesHandlerNS extends FindUsagesHandler {
     if (getterMethod != null) methods.add(getterMethod.getBasePsi());
 
     return methods.isEmpty() ? null : methods.toArray(PsiElement.EMPTY_ARRAY);
-  }
-
-  @Override
-  public AbstractFindUsagesDialog getFindUsagesDialog(boolean isSingleFile, boolean toShowInNewTab, boolean mustOpenInNewTab) {
-    return super.getFindUsagesDialog(isSingleFile, toShowInNewTab, mustOpenInNewTab);
   }
 
   @Override
