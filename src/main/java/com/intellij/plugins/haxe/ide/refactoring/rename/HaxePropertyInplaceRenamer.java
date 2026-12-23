@@ -16,7 +16,6 @@ import consulo.language.psi.PsiReference;
 import consulo.language.psi.scope.LocalSearchScope;
 import consulo.language.psi.search.ReferencesSearch;
 import consulo.language.editor.refactoring.rename.RenameProcessor;
-import consulo.language.editor.refactoring.rename.RenamePsiElementProcessor;
 import consulo.language.editor.refactoring.rename.inplace.MemberInplaceRenamer;
 import consulo.language.editor.refactoring.rename.inplace.MyLookupExpression;
 import consulo.language.editor.refactoring.rename.inplace.VariableInplaceRenamer;
@@ -24,6 +23,7 @@ import consulo.language.editor.refactoring.rename.AutomaticRenamerFactory;
 import consulo.ui.annotation.RequiredUIAccess;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -107,10 +107,18 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
     return new MyLookupExpression(property.getName(), myNameSuggestions, property, selectedElement, shouldSelectAll(), myAdvertisementText);
   }
 
-  /** Adds the family's other members in the current file, each edited from the end of its prefix to the end of its name. */
+  /**
+   * Adds the occurrences in comments and strings of the current file, edited after the prefix like the name itself,
+   * and the family's other members in the current file, each edited from the end of its prefix to the end of its name.
+   */
   @Override
   protected void collectAdditionalElementsToRename(List<Pair<PsiElement, TextRange>> stringUsages) {
-    super.collectAdditionalElementsToRename(stringUsages);
+    List<Pair<PsiElement, TextRange>> textUsages = new ArrayList<>();
+    super.collectAdditionalElementsToRename(textUsages);
+    for (Pair<PsiElement, TextRange> usage : textUsages) {
+      TextRange range = usage.getSecond();
+      stringUsages.add(Pair.create(usage.getFirst(), new TextRange(range.getStartOffset() + editedPrefix.length(), range.getEndOffset())));
+    }
     HaxePropertyFamily family = property == null ? null : HaxePropertyFamily.of(property);
     PsiFile currentFile = PsiDocumentManager.getInstance(myProject).getPsiFile(myEditor.getDocument());
     if (family == null || currentFile == null) return;
@@ -138,11 +146,7 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
   @RequiredUIAccess
   protected CompletableFuture<Boolean> performRenameInner(PsiElement element, String newName) {
     String fullName = editedPrefix + newName;
-    RenamePsiElementProcessor elementProcessor = RenamePsiElementProcessor.forElement(element);
-    // Consulo: no createRenameProcessor() hook; built as MemberInplaceRenamer.performRenameInner does
-    RenameProcessor processor = new RenameProcessor(myProject, element, fullName,
-                                                    elementProcessor.isToSearchInComments(element),
-                                                    elementProcessor.isToSearchForTextOccurrences(element));
+    RenameProcessor processor = createRenameProcessor(element, fullName);
     for (AutomaticRenamerFactory factory : AutomaticRenamerFactory.EP_NAME.getExtensionList()) {
       if (factory instanceof HaxePropertyAccessorRenamerFactory) continue;
       if (factory.getOptionName().isNotEmpty() && factory.isEnabled() && factory.isApplicable(element)) processor.addRenamerFactory(factory);
