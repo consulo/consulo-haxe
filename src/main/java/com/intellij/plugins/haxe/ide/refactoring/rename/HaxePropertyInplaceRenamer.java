@@ -21,10 +21,12 @@ import consulo.language.editor.refactoring.rename.inplace.MemberInplaceRenamer;
 import consulo.language.editor.refactoring.rename.inplace.MyLookupExpression;
 import consulo.language.editor.refactoring.rename.inplace.VariableInplaceRenamer;
 import consulo.language.editor.refactoring.rename.AutomaticRenamerFactory;
+import consulo.ui.annotation.RequiredUIAccess;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * The member renamer behind {@link HaxePropertyInplaceRenameHandler}. When
@@ -131,30 +133,22 @@ class HaxePropertyInplaceRenamer extends MemberInplaceRenamer {
    * whose new name equals its old (edited) one.
    */
   // Consulo: performRefactoringRename takes the internal StartMarkAction, so the prefix is put back here instead
+  // Consulo: the platform restores the caret once the returned rename is over
   @Override
-  protected void performRenameInner(PsiElement element, String newName) {
+  @RequiredUIAccess
+  protected CompletableFuture<Boolean> performRenameInner(PsiElement element, String newName) {
     String fullName = editedPrefix + newName;
     RenamePsiElementProcessor elementProcessor = RenamePsiElementProcessor.forElement(element);
     // Consulo: no createRenameProcessor() hook; built as MemberInplaceRenamer.performRenameInner does
     RenameProcessor processor = new RenameProcessor(myProject, element, fullName,
                                                     elementProcessor.isToSearchInComments(element),
-                                                    elementProcessor.isToSearchForTextOccurrences(element)) {
-      @Override
-      public void doRun() {
-        try {
-          super.doRun();
-        }
-        finally {
-          restoreCaretOffsetAfterRename();
-        }
-      }
-    };
+                                                    elementProcessor.isToSearchForTextOccurrences(element));
     for (AutomaticRenamerFactory factory : AutomaticRenamerFactory.EP_NAME.getExtensionList()) {
       if (factory instanceof HaxePropertyAccessorRenamerFactory) continue;
       if (factory.getOptionName().isNotEmpty() && factory.isEnabled() && factory.isApplicable(element)) processor.addRenamerFactory(factory);
     }
     if (withAccessors) familyRenames(element, fullName).forEach(processor::addElement);
-    processor.run();
+    return processor.runAsync();
   }
 
   /** The member's name identifier and its references in the file, each from {@code prefixLength} to the end of the name. */
