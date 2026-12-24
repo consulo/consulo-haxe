@@ -1,6 +1,7 @@
 package com.intellij.plugins.haxe.ide.intention;
 
 import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.WriteCommandAction;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
@@ -42,5 +43,13 @@ public class ConvertQuotesKeepingTextIntention extends BaseIntentionAction {
     if (expression == null) return;
     String commandName = HaxeBundle.message("haxe.intention.convert.quotes.command");
     WriteCommandAction.runWriteCommandAction(project, commandName, null, HaxeSurroundFixer.replaceQuotesWithSingleQuotesKeepingText(expression));
+  }
+
+  @Override
+  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile psiFile) {
+    HaxeStringLiteralExpression expression = ConvertQuotesIntention.stringLiteralAt(editor, psiFile);
+    if (expression == null) return IntentionPreviewInfo.EMPTY;
+    HaxeSurroundFixer.replaceQuotesWithSingleQuotesKeepingText(expression).run();
+    return IntentionPreviewInfo.DIFF;
   }
 }

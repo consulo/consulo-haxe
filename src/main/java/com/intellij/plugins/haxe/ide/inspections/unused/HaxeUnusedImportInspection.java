@@ -23,6 +23,7 @@ import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.scheme.InspectionManager;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.refactoring.ImportOptimizer;
 import consulo.application.ApplicationManager;
 import consulo.undoRedo.CommandProcessor;
@@ -124,6 +125,11 @@ public class HaxeUnusedImportInspection extends LocalInspectionTool {
     public void applyFix(Project project, ProblemDescriptor descriptor) {
       PsiElement psiElement = descriptor.getPsiElement();
       invoke(project, psiElement.getContainingFile());
+    }
+
+    @Override
+    public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
+      return IntentionPreviewInfo.EMPTY;
     }
 
     public void invoke(final Project project, PsiFile file) {

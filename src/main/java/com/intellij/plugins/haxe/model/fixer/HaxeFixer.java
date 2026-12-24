@@ -19,6 +19,7 @@
 package com.intellij.plugins.haxe.model.fixer;
 
 import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.codeEditor.Editor;
@@ -99,6 +100,10 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
    * machinery cannot replay on a file copy; subclasses wanting a preview
    * override the IntentionAction-side generatePreview.
    */
+  @Override
+  public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
+    return IntentionPreviewInfo.EMPTY;
+  }
 
   abstract public void run();
 }

@@ -2,6 +2,7 @@ package com.intellij.plugins.haxe.ide.inspections.intentions;
 
 import consulo.localize.LocalizeValue;
 import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeFileType;
@@ -65,6 +66,23 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
       }
     }
     return null;
+  }
+
+  @Override
+  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
+    if (myPsiElementPointer.getElement() == null) return IntentionPreviewInfo.EMPTY;
+    PsiElement target = getTargetPsi();
+    PsiElement copy = target == null ? null : copyFileAndReturnClonedPsiElement(target);
+    if (copy == null) return IntentionPreviewInfo.EMPTY;
+
+    PsiFile changedFile = perform(project, copy, editor, true);
+    // the target class may be in another file than the expression, so the text to compare with is taken from the changed file
+    PsiFile originalFile = (PsiFile)changedFile.getOriginalFile().copy();
+    // the whole files are compared to get the right line numbers, so both need identical formatting
+    CodeStyleManager codeStyleManager = CodeStyleManager.getInstance(project);
+    String originalText = codeStyleManager.reformat(originalFile, true).getText();
+    String changedText = codeStyleManager.reformat(changedFile, true).getText();
+    return new IntentionPreviewInfo.CustomDiff(HaxeFileType.INSTANCE, getPreviewName(), originalText, changedText, true);
   }
 
 

@@ -17,6 +17,7 @@
 package com.intellij.plugins.haxe.ide.intention;
 
 import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.WriteCommandAction;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
@@ -59,6 +60,14 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
     if (expression == null) return;
     String commandName = HaxeBundle.message("haxe.intention.convert.quotes.command");
     WriteCommandAction.runWriteCommandAction(project, commandName, null, HaxeSurroundFixer.exchangeQuoteType(expression));
+  }
+
+  @Override
+  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile psiFile) {
+    HaxeStringLiteralExpression expression = stringLiteralAt(editor, psiFile);
+    if (expression == null) return IntentionPreviewInfo.EMPTY;
+    HaxeSurroundFixer.exchangeQuoteType(expression).run();
+    return IntentionPreviewInfo.DIFF;
   }
 
   /** The label says what the switch does to a {@code $}: the two quote kinds differ in exactly that. */
