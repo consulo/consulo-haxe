@@ -1,7 +1,7 @@
 package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
 import consulo.language.ast.ASTNode;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Kind;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 import org.jspecify.annotations.Nullable;
@@ -28,7 +28,7 @@ final class HaxeWrapLines {
 
   /** The node's joined line; null when the node is not in a file. */
   @Nullable
-  static HaxeJoinedLine lineOf(ASTNode node, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  static HaxeJoinedLine lineOf(ASTNode node, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     HaxeJoinedLine.Context context = HaxeJoinedLine.Context.of(node, common);
     if (context == null) return null;
     HaxeJoinedLine line = context.statementLine();
@@ -50,7 +50,7 @@ final class HaxeWrapLines {
 
   /** The declarator holding the node, when its declaration list splits one per line. */
   @Nullable
-  private static ASTNode splitDeclaratorOf(ASTNode node, ASTNode statement, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static ASTNode splitDeclaratorOf(ASTNode node, ASTNode statement, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     for (ASTNode ancestor = node; ancestor != null && ancestor != statement; ancestor = ancestor.getTreeParent()) {
       if (ancestor.getElementType() != LOCAL_VAR_DECLARATION) continue;
       ASTNode list = ancestor.getTreeParent();
@@ -68,7 +68,7 @@ final class HaxeWrapLines {
    * enclosing chain explodes.
    */
   @Nullable
-  private static ASTNode explodedChainOperandOf(ASTNode node, ASTNode statement, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static ASTNode explodedChainOperandOf(ASTNode node, ASTNode statement, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     for (ASTNode ancestor = node; ancestor != null && ancestor != statement; ancestor = ancestor.getTreeParent()) {
       ASTNode parent = ancestor.getTreeParent();
       if (parent == null) return null;

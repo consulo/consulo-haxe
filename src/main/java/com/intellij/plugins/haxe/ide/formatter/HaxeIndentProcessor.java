@@ -20,7 +20,8 @@ package com.intellij.plugins.haxe.ide.formatter;
 
 import consulo.language.codeStyle.Indent;
 import consulo.language.ast.ASTNode;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.psi.PsiFile;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
@@ -41,9 +42,9 @@ public class HaxeIndentProcessor {
   private static final TokenSet ADDITIVE_CHAIN_LEVELS = TokenSet.create(ADDITIVE_EXPRESSION);
 
   private final CommonCodeStyleSettings settings;
-  private final HaxeCodeStyleSettings haxeSettings;
+  private final CodeStyleValues haxeSettings;
 
-  public HaxeIndentProcessor(CommonCodeStyleSettings settings, HaxeCodeStyleSettings haxeSettings) {
+  public HaxeIndentProcessor(CommonCodeStyleSettings settings, CodeStyleValues haxeSettings) {
     this.settings = settings;
     this.haxeSettings = haxeSettings;
   }
@@ -155,7 +156,7 @@ public class HaxeIndentProcessor {
   /** A wrapped line of a boolean ({@code &&}, {@code ||}) or additive (+, -) chain, when INDENT_WRAPPED_OPERATOR_CHAINS is on. */
   @Nullable
   private Indent wrappedOperatorChainIndent(Site site) {
-    if (!haxeSettings.INDENT_WRAPPED_OPERATOR_CHAINS) return null;
+    if (!haxeSettings.get(HaxeCodeStyle.INDENT_WRAPPED_OPERATOR_CHAINS)) return null;
     IElementType parentType = site.parentType();
     // A boolean chain's wrapped lines sit one step in from the line the chain
     // starts on. The steps of nested levels do not add up: the left-nested

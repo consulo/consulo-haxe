@@ -2,7 +2,8 @@ package com.intellij.plugins.haxe.ide.formatter.wrapping;
 
 import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.ide.formatter.HaxeIndentText;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import consulo.language.psi.PsiFile;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 
@@ -26,10 +27,10 @@ public final class HaxeMultiVarSplit {
   }
 
   /** Whether the declaration list splits one declarator per line. */
-  public static boolean splits(ASTNode declarationList, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
-    int splitWidth = haxe.MULTI_VAR_SPLIT_WIDTH;
+  public static boolean splits(ASTNode declarationList, CommonCodeStyleSettings common, CodeStyleValues haxe) {
+    int splitWidth = haxe.get(HaxeCodeStyle.MULTI_VAR_SPLIT_WIDTH);
     if (splitWidth <= 0) return false;
-    int fillItemLength = haxe.MULTI_VAR_FILL_ITEM_LENGTH;
+    int fillItemLength = haxe.get(HaxeCodeStyle.MULTI_VAR_FILL_ITEM_LENGTH);
     if (fillItemLength > 0 && shortestDeclaratorLength(declarationList) <= fillItemLength) return false;
     PsiFile file = declarationList.getPsi().getContainingFile();
     if (file == null) return false;

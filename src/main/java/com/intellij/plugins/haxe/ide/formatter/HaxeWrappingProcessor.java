@@ -26,7 +26,7 @@ import consulo.language.codeStyle.WrappingUtil;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.Nullable;
 
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeLiteralItemRules;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeLiteralItemRules.Decision;
 
@@ -45,7 +45,7 @@ import consulo.language.codeStyle.WrappingUtil;
 public class HaxeWrappingProcessor {
   private final ASTNode myNode;
   private final CommonCodeStyleSettings mySettings;
-  private final HaxeCodeStyleSettings myHaxe;
+  private final CodeStyleValues myHaxe;
   // Chop-down wrapping breaks all elements together only when they share one
   // Wrap object. The construct's own processor owns these shared wraps, and
   // nested levels reach them through the parent link.
@@ -53,7 +53,7 @@ public class HaxeWrappingProcessor {
   private Wrap sharedChainWrap;
   private HaxeWrappingProcessor parentProcessor;
 
-  public HaxeWrappingProcessor(ASTNode node, CommonCodeStyleSettings settings, HaxeCodeStyleSettings haxe) {
+  public HaxeWrappingProcessor(ASTNode node, CommonCodeStyleSettings settings, CodeStyleValues haxe) {
     myNode = node;
     mySettings = settings;
     myHaxe = haxe;

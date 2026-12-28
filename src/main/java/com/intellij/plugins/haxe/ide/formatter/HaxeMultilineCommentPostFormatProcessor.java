@@ -2,7 +2,8 @@ package com.intellij.plugins.haxe.ide.formatter;
 
 import consulo.language.ast.ASTNode;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 
 import java.util.ArrayList;
@@ -40,8 +41,8 @@ public class HaxeMultilineCommentPostFormatProcessor extends HaxeTextPostFormatP
   private static final Pattern STARS_ONLY_LINE = Pattern.compile("^\\s*\\*\\**$");
 
   @Override
-  protected boolean enabled(HaxeCodeStyleSettings settings) {
-    return settings.REINDENT_MULTILINE_COMMENTS;
+  protected boolean enabled(CodeStyleValues settings) {
+    return settings.get(HaxeCodeStyle.REINDENT_MULTILINE_COMMENTS);
   }
 
   @Override

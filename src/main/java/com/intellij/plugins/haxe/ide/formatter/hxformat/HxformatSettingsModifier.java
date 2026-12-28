@@ -3,8 +3,8 @@ package com.intellij.plugins.haxe.ide.formatter.hxformat;
 import consulo.localize.LocalizeValue;
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
-import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.haxe.localize.HaxeCodeStyleBundleLocalize;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.language.psi.PsiFile;
 import consulo.language.codeStyle.CodeStyle;
@@ -25,7 +25,7 @@ import consulo.annotation.component.ExtensionImpl;
  * The nearest config above the file wins, matching the CLI's upward search.
  * The modifier applies the hxformat default profile and then the config's
  * keys onto a copy of the settings made for the file, so no scheme is created or changed. A scheme
- * opts out through {@link HaxeCodeStyleSettings#USE_PROJECT_HXFORMAT}.
+ * opts out through {@link HaxeCodeStyle#USE_PROJECT_HXFORMAT}.
  */
 @ExtensionImpl
 public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
@@ -33,7 +33,7 @@ public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
   @Override
   public void modifySettings(CodeStyleFileLayer layer, CodeStyleSettings settings, PsiFile file) {
     if (!(file instanceof HaxeFile)) return;
-    if (!settings.getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT) return;
+    if (!HaxeCodeStyle.of(settings).get(HaxeCodeStyle.USE_PROJECT_HXFORMAT)) return;
 
     HxformatConfigs configs = HxformatConfigs.getInstance(file.getProject());
     layer.addDependency(configs.tracker());
@@ -55,19 +55,19 @@ public class HxformatSettingsModifier implements CodeStyleSettingsModifier {
   /** Decides the "may be overridden" note on the code style pages: only while a config can actually govern a file. */
   @Override
   public boolean mayOverrideSettingsOf(Project project) {
-    boolean enabled = CodeStyle.getSettings(project).getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT;
+    boolean enabled = HaxeCodeStyle.of(CodeStyle.getSettings(project)).get(HaxeCodeStyle.USE_PROJECT_HXFORMAT);
     return enabled && HxformatConfigs.getInstance(project).anyConfigAvailable();
   }
 
   /** Backs the note's Disable link; the platform applies it to the scheme and to the settings page's model. */
   @Override
   public @Nullable Consumer<CodeStyleSettings> getDisablingFunction() {
-    return settings -> settings.getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT = false;
+    return settings -> HaxeCodeStyle.of(settings).set(HaxeCodeStyle.USE_PROJECT_HXFORMAT, false);
   }
 
   @Override
   public LocalizeValue getName() {
-    return HaxeCodeStyleBundle.messageValue("hxformat.modifier.name");
+    return HaxeCodeStyleBundleLocalize.hxformatModifierName();
   }
 
   @Override

@@ -31,7 +31,8 @@ import consulo.language.ast.ASTNode;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes.MetadataRun;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeCallArgumentFill;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Kind;
@@ -72,7 +73,7 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
   private final Indent myIndent;
   private final CodeStyleSettings mySettings;
   private final CommonCodeStyleSettings myCommon;
-  private final HaxeCodeStyleSettings myHaxe;
+  private final CodeStyleValues myHaxe;
   // the alignment a call's continuation lines share (see continuationAlignmentFor), created on first use
   private Alignment myContinuationAlignment;
   // The metadata written before the node on its line. When there is any, this
@@ -102,7 +103,7 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
     mySettings = settings;
     myLeadingMetadata = leadingMetadata;
     myCommon = settings.getCommonSettings(HaxeLanguage.INSTANCE);
-    myHaxe = settings.getCustomSettings(HaxeCodeStyleSettings.class);
+    myHaxe = HaxeCodeStyle.of(settings);
     myIndentProcessor = new HaxeIndentProcessor(myCommon, myHaxe);
     mySpacingProcessor = new HaxeSpacingProcessor(node, myCommon, myHaxe);
     myWrappingProcessor = new HaxeWrappingProcessor(node, myCommon, myHaxe);
@@ -177,7 +178,7 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
    * FORMAT_DOC_COMMENTS off the comment stays a single block.
    */
   private List<Block> buildDocCommentChildren() {
-    if (!mySettings.getCustomSettings(HaxeCodeStyleSettings.class).FORMAT_DOC_COMMENTS) {
+    if (!myHaxe.get(HaxeCodeStyle.FORMAT_DOC_COMMENTS)) {
       return EMPTY;
     }
     return childBlocks((child, metadata) -> childBlock(child, metadata, Wrap.createWrap(WrapType.NONE, false), null, false));
@@ -190,8 +191,7 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
    * preserved verbatim, as haxe-formatter does in that case.
    */
   private List<Block> buildInactiveBranchChildren() {
-    HaxeCodeStyleSettings haxe = mySettings.getCustomSettings(HaxeCodeStyleSettings.class);
-    if (!(getNode().getPsi() instanceof HaxeInactiveBody body) || HaxeInactiveBranches.isPreservedVerbatim(body, haxe)) {
+    if (!(getNode().getPsi() instanceof HaxeInactiveBody body) || HaxeInactiveBranches.isPreservedVerbatim(body, myHaxe)) {
       return EMPTY;
     }
     return childBlocks((child, metadata) -> childBlock(child, metadata, createChildWrap(child), null, true));
@@ -270,7 +270,7 @@ public class HaxeBlock extends AbstractBlock implements BlockWithParent {
    */
   @Nullable
   private Alignment continuationAlignmentFor(ASTNode child) {
-    if (!myHaxe.INDENT_WRAPPED_OPERATOR_CHAINS) return null;
+    if (!myHaxe.get(HaxeCodeStyle.INDENT_WRAPPED_OPERATOR_CHAINS)) return null;
     if (isMovedArgument(child)) return continuationAlignment();
     Kind kind = Kind.ofChainLevel(myNode);
     boolean breakingOperator = kind != null && kind.isOperator(child) && HaxeOperatorChainRules.breaksBefore(kind, child, myCommon, myHaxe);

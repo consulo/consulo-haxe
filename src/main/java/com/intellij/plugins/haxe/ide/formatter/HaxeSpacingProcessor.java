@@ -24,7 +24,10 @@ import consulo.language.codeStyle.Spacing;
 import consulo.language.ast.ASTNode;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes.RegionEnd;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeBodyPlacement;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleProperty;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.*;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeLiteralItemRules.Decision;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Kind;
@@ -96,7 +99,7 @@ public class HaxeSpacingProcessor {
 
   private final ASTNode node;
   private final CommonCodeStyleSettings common;
-  private final HaxeCodeStyleSettings haxe;
+  private final CodeStyleValues haxe;
   private final IElementType elementType;
   @Nullable private final IElementType parentType;
   // Whether the node's pairs keep line breaks as written. The KEEP_LINE_BREAKS
@@ -112,7 +115,7 @@ public class HaxeSpacingProcessor {
   // (rightCurly=both); other type bodies keep their written shape.
   private final boolean expandedTypedefBody;
 
-  public HaxeSpacingProcessor(ASTNode node, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  public HaxeSpacingProcessor(ASTNode node, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     this.node = node;
     this.common = common;
     this.haxe = haxe;
@@ -191,8 +194,8 @@ public class HaxeSpacingProcessor {
     // minimum gap to whatever follows. Doc comments belong to their member
     // and are never headers.
     boolean fileHeaderComment = pair.type1() == MML_COMMENT && pair.node1().getTreePrev() == null && node.getTreeParent() == null;
-    if (fileHeaderComment && haxe.MINIMUM_BLANK_LINES_AFTER_FILE_HEADER > 0) {
-      return blankLines(haxe.MINIMUM_BLANK_LINES_AFTER_FILE_HEADER, true, common.KEEP_BLANK_LINES_IN_CODE);
+    if (fileHeaderComment && haxe.get(HaxeCodeStyle.MINIMUM_BLANK_LINES_AFTER_FILE_HEADER) > 0) {
+      return blankLines(haxe.get(HaxeCodeStyle.MINIMUM_BLANK_LINES_AFTER_FILE_HEADER), true, common.KEEP_BLANK_LINES_IN_CODE);
     }
     if (pair.type1() == PACKAGE_STATEMENT) return blankLines(common.BLANK_LINES_AFTER_PACKAGE, true, common.KEEP_BLANK_LINES_IN_CODE);
     Spacing importPair = importPairSpacing(pair);
@@ -217,12 +220,12 @@ public class HaxeSpacingProcessor {
   private Spacing importPairSpacing(Pair pair) {
     boolean imports = pair.type1() == IMPORT_STATEMENT && pair.type2() == IMPORT_STATEMENT;
     boolean usings = pair.type1() == USING_STATEMENT && pair.type2() == USING_STATEMENT;
-    if (imports && haxe.BLANK_LINES_BETWEEN_IMPORT_GROUPS > 0) {
+    if (imports && haxe.get(HaxeCodeStyle.BLANK_LINES_BETWEEN_IMPORT_GROUPS) > 0) {
       boolean sameGroup = importGroupKey(pair.node1()).equals(importGroupKey(pair.node2()));
-      int blanks = sameGroup ? 0 : haxe.BLANK_LINES_BETWEEN_IMPORT_GROUPS;
+      int blanks = sameGroup ? 0 : haxe.get(HaxeCodeStyle.BLANK_LINES_BETWEEN_IMPORT_GROUPS);
       return blankLines(blanks, false, blanks);
     }
-    if (imports || usings) return blankLines(0, true, haxe.KEEP_BLANK_LINES_BETWEEN_IMPORTS);
+    if (imports || usings) return blankLines(0, true, haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_BETWEEN_IMPORTS));
     return null;
   }
 
@@ -264,7 +267,9 @@ public class HaxeSpacingProcessor {
                             && !isImportOrUsing(pair.type2())
                             && !(directive2 && continuesImportSection(pair.node2(), pair.type2()));
     if (!sectionCloses) return null;
-    int blanks = lastSectionStatement == USING_STATEMENT ? haxe.MINIMUM_BLANK_LINES_AFTER_USING : common.BLANK_LINES_AFTER_IMPORTS;
+    int blanks = lastSectionStatement == USING_STATEMENT
+                 ? haxe.get(HaxeCodeStyle.MINIMUM_BLANK_LINES_AFTER_USING)
+                 : common.BLANK_LINES_AFTER_IMPORTS;
     return blankLines(blanks, true, common.KEEP_BLANK_LINES_IN_CODE);
   }
 
@@ -313,7 +318,7 @@ public class HaxeSpacingProcessor {
       return blankLines(common.BLANK_LINES_AFTER_IMPORTS, true, common.KEEP_BLANK_LINES_IN_CODE);
     }
     if (pair.type1() == USING_STATEMENT && pair.type2() != USING_STATEMENT) {
-      return blankLines(haxe.MINIMUM_BLANK_LINES_AFTER_USING, true, common.KEEP_BLANK_LINES_IN_CODE);
+      return blankLines(haxe.get(HaxeCodeStyle.MINIMUM_BLANK_LINES_AFTER_USING), true, common.KEEP_BLANK_LINES_IN_CODE);
     }
     return null;
   }
@@ -331,13 +336,13 @@ public class HaxeSpacingProcessor {
     // follows the around-class rules.
     boolean singleLineTypePair = isTypeDeclaration(type1) && isTypeDeclaration(type2)
                                  && !pair.node1().textContains('\n') && !pair.node2().textContains('\n');
-    if (singleLineTypePair) return blankLines(0, true, haxe.KEEP_BLANK_LINES_BETWEEN_SINGLE_LINE_TYPES);
+    if (singleLineTypePair) return blankLines(0, true, haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_BETWEEN_SINGLE_LINE_TYPES));
     // The gap between two types may contain what introduces the next one
     // (a comment, metadata, a #if) or the #end of a region between them. It
     // gets at least the around-class count and at most the between-types
     // limit. A type followed by anything else keeps its written gap.
     if (betweenTypeDeclarations(pair.node1(), pair.node2())) {
-      return blankLines(common.BLANK_LINES_AROUND_CLASS, true, haxe.KEEP_BLANK_LINES_BETWEEN_TYPES);
+      return blankLines(common.BLANK_LINES_AROUND_CLASS, true, haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_BETWEEN_TYPES));
     }
     if (isTypeDeclaration(type1)) {
       return Spacing.createSpacing(0, 0, common.BLANK_LINES_AROUND_CLASS, true, common.KEEP_BLANK_LINES_IN_CODE);
@@ -355,7 +360,7 @@ public class HaxeSpacingProcessor {
     // rule, which keeps the pair as written in a type position; that is the
     // behaviour with the setting off.
     boolean structureExtension = elementType == ANONYMOUS_TYPE_BODY && pair.type1() == PLCURLY && pair.type2() == TYPE_EXTENDS_LIST;
-    if (haxe.STRUCTURE_EXTENSION_ON_OWN_LINE && structureExtension) {
+    if (haxe.get(HaxeCodeStyle.STRUCTURE_EXTENSION_ON_OWN_LINE) && structureExtension) {
       return Spacing.createDependentLFSpacing(1, 1, node.getTextRange(), keepLineBreaks, common.KEEP_BLANK_LINES_IN_CODE);
     }
     Spacing afterBrace = afterOpeningBraceSpacing(pair);
@@ -378,7 +383,7 @@ public class HaxeSpacingProcessor {
   @Nullable
   private Spacing afterOpeningBraceSpacing(Pair pair) {
     if (pair.type1() != PLCURLY || pair.type2() == PRCURLY || !isFirstChild(pair.node1())) return null;
-    if (!isClassBodyType(elementType)) return keepCappedBlanks(haxe.KEEP_BLANK_LINES_AFTER_LBRACE);
+    if (!isClassBodyType(elementType)) return keepCappedBlanks(haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_AFTER_LBRACE));
     int lineFeeds = inTypePosition && !expandedTypedefBody ? 0 : 1 + common.BLANK_LINES_AFTER_CLASS_HEADER;
     return Spacing.createSpacing(0, 0, lineFeeds, keepLineBreaks, common.BLANK_LINES_AFTER_CLASS_HEADER);
   }
@@ -411,18 +416,20 @@ public class HaxeSpacingProcessor {
   private Spacing caseBodySpacing(Pair pair) {
     boolean caseBody = (elementType == SWITCH_CASE || elementType == DEFAULT_CASE) && pair.type2() == SWITCH_CASE_BLOCK;
     if (!caseBody) return null;
-    int setting = isExpressionSwitchCase(node) ? haxe.VALUE_CASE_BODY_PLACEMENT : haxe.CASE_BODY_PLACEMENT;
-    int placement = resolvedBodyPlacement(setting);
-    if (placement == HaxeCodeStyleSettings.BODY_PLACEMENT_NEXT_LINE) return blankLines(0, false, haxe.KEEP_BLANK_LINES_AFTER_CASE_COLON);
-    if (placement == HaxeCodeStyleSettings.BODY_PLACEMENT_SAME_LINE) return joined();
-    return Spacing.createSpacing(1, 1, 0, true, haxe.KEEP_BLANK_LINES_AFTER_CASE_COLON);
+    CodeStyleProperty<HaxeBodyPlacement> option = isExpressionSwitchCase(node)
+                                                  ? HaxeCodeStyle.VALUE_CASE_BODY_PLACEMENT
+                                                  : HaxeCodeStyle.CASE_BODY_PLACEMENT;
+    HaxeBodyPlacement placement = resolvedBodyPlacement(option);
+    if (placement == HaxeBodyPlacement.NEXT_LINE) return blankLines(0, false, haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_AFTER_CASE_COLON));
+    if (placement == HaxeBodyPlacement.SAME_LINE) return joined();
+    return Spacing.createSpacing(1, 1, 0, true, haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_AFTER_CASE_COLON));
   }
 
   /** Two adjacent block comments: emptyLines.betweenMultilineComments limits the blank lines between them. */
   @Nullable
   private Spacing stackedCommentSpacing(Pair pair) {
     boolean stacked = pair.type1() == MML_COMMENT && pair.type2() == MML_COMMENT;
-    return stacked ? keepCappedBlanks(haxe.KEEP_BLANK_LINES_BETWEEN_MULTILINE_COMMENTS) : null;
+    return stacked ? keepCappedBlanks(haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_BETWEEN_MULTILINE_COMMENTS)) : null;
   }
 
   /** Blank lines between a type's members. A comment above a member counts as part of that member. */
@@ -513,7 +520,7 @@ public class HaxeSpacingProcessor {
     boolean expressionBody = NAMED_FUNCTIONS.contains(elementType)
                              && FUNCTION_HEADER_END.contains(pair.type1())
                              && !FUNCTION_HEADER_TRAILERS.contains(pair.type2());
-    return haxe.FUNCTION_EXPRESSION_BODY_ON_NEXT_LINE && expressionBody ? lineBreak() : null;
+    return haxe.get(HaxeCodeStyle.FUNCTION_EXPRESSION_BODY_ON_NEXT_LINE) && expressionBody ? lineBreak() : null;
   }
 
   /**
@@ -526,9 +533,9 @@ public class HaxeSpacingProcessor {
   @Nullable
   private Spacing nonBlockBodySpacing(Pair pair) {
     if (isComprehension(node)) return null;
-    int placement = nonBlockBodyPlacement(pair);
-    if (placement == HaxeCodeStyleSettings.BODY_PLACEMENT_NEXT_LINE) return lineBreak();
-    if (placement == HaxeCodeStyleSettings.BODY_PLACEMENT_SAME_LINE) return joined();
+    HaxeBodyPlacement placement = nonBlockBodyPlacement(pair);
+    if (placement == HaxeBodyPlacement.NEXT_LINE) return lineBreak();
+    if (placement == HaxeBodyPlacement.SAME_LINE) return joined();
     return null;
   }
 
@@ -586,12 +593,12 @@ public class HaxeSpacingProcessor {
     if (bracketed && (type1 == PLBRACK || type2 == PRBRACK)) return spaceIf(common.SPACE_WITHIN_BRACKETS);
     // inside the ${ } braces of a string interpolation; the embedded expression follows the normal rules
     boolean interpolationBrace = elementType == LONG_TEMPLATE_ENTRY && (type1 == LONG_TEMPLATE_ENTRY_START || type2 == LONG_TEMPLATE_ENTRY_END);
-    if (interpolationBrace) return spaceIf(haxe.SPACE_WITHIN_STRING_INTERPOLATION);
+    if (interpolationBrace) return spaceIf(haxe.get(HaxeCodeStyle.SPACE_WITHIN_STRING_INTERPOLATION));
     // Type parameter and type argument brackets: never a space between the
     // name and its '<', and inside the brackets per SPACE_WITHIN_TYPE_PARAMETERS.
     if (type2 == TYPE_PARAM || type2 == GENERIC_PARAM) return spaceIf(false);
     boolean typeParams = elementType == TYPE_PARAM || elementType == GENERIC_PARAM;
-    if (typeParams && (type1 == OLESS || type2 == OGREATER)) return spaceIf(haxe.SPACE_WITHIN_TYPE_PARAMETERS);
+    if (typeParams && (type1 == OLESS || type2 == OGREATER)) return spaceIf(haxe.get(HaxeCodeStyle.SPACE_WITHIN_TYPE_PARAMETERS));
     return null;
   }
 
@@ -692,8 +699,12 @@ public class HaxeSpacingProcessor {
   @Nullable
   private Spacing literalAndValueBlockSpacing(Pair pair) {
     // the colon of an object literal field ({a: 1}), per hxformat's objectFieldColonPolicy
-    if (elementType == OBJECT_LITERAL_ELEMENT && pair.type2() == OCOLON) return spaceIf(haxe.SPACE_BEFORE_OBJECT_FIELD_COLON);
-    if (elementType == OBJECT_LITERAL_ELEMENT && pair.type1() == OCOLON) return spaceIf(haxe.SPACE_AFTER_OBJECT_FIELD_COLON);
+    if (elementType == OBJECT_LITERAL_ELEMENT && pair.type2() == OCOLON) {
+      return spaceIf(haxe.get(HaxeCodeStyle.SPACE_BEFORE_OBJECT_FIELD_COLON));
+    }
+    if (elementType == OBJECT_LITERAL_ELEMENT && pair.type1() == OCOLON) {
+      return spaceIf(haxe.get(HaxeCodeStyle.SPACE_AFTER_OBJECT_FIELD_COLON));
+    }
     Spacing ternary = elementType == TERNARY_EXPRESSION ? ternarySpacing(pair) : null;
     if (ternary != null) return ternary;
     // A block used as a value (x = { ... }) opens under the brace style like
@@ -809,13 +820,16 @@ public class HaxeSpacingProcessor {
     IElementType type1 = pair.type1();
     IElementType type2 = pair.type2();
     if (type2 == ELSE_STATEMENT) {
-      return keywordPlacement(common.SPACE_BEFORE_ELSE_KEYWORD, common.ELSE_ON_NEW_LINE, pair.node1(), haxe.IF_BODY_PLACEMENT);
+      return keywordPlacement(common.SPACE_BEFORE_ELSE_KEYWORD, common.ELSE_ON_NEW_LINE, pair.node1(), HaxeCodeStyle.IF_BODY_PLACEMENT);
     }
     if (type2 == KWHILE) {
-      return keywordPlacement(common.SPACE_BEFORE_WHILE_KEYWORD, common.WHILE_ON_NEW_LINE, pair.node1(), haxe.DO_WHILE_BODY_PLACEMENT);
+      return keywordPlacement(common.SPACE_BEFORE_WHILE_KEYWORD, common.WHILE_ON_NEW_LINE, pair.node1(),
+                              HaxeCodeStyle.DO_WHILE_BODY_PLACEMENT);
     }
     if (type2 == CATCH_STATEMENT) {
-      int precedingBody = type1 == CATCH_STATEMENT ? haxe.CATCH_BODY_PLACEMENT : haxe.TRY_BODY_PLACEMENT;
+      CodeStyleProperty<HaxeBodyPlacement> precedingBody = type1 == CATCH_STATEMENT
+                                                           ? HaxeCodeStyle.CATCH_BODY_PLACEMENT
+                                                           : HaxeCodeStyle.TRY_BODY_PLACEMENT;
       return keywordPlacement(common.SPACE_BEFORE_CATCH_KEYWORD, common.CATCH_ON_NEW_LINE, pair.node1(), precedingBody);
     }
     // "else if": the if inside the ELSE_STATEMENT
@@ -838,7 +852,7 @@ public class HaxeSpacingProcessor {
     // wrapping.callParameter and functionSignature fillLine, judged on the
     // joined line (see HaxeCallArgumentFill). A written break between
     // arguments is removed, and each argument the tool moves down starts its line.
-    if (haxe.FILL_CALL_ARGUMENTS_ON_JOINED_LINE) {
+    if (haxe.get(HaxeCodeStyle.FILL_CALL_ARGUMENTS_ON_JOINED_LINE)) {
       Spacing fill = callFillSpacing(pair);
       if (fill != null) return fill;
     }
@@ -858,14 +872,16 @@ public class HaxeSpacingProcessor {
     IElementType type1 = pair.type1();
     IElementType type2 = pair.type2();
     // the colon of a type check (expr : Type), which has its own setting apart from type hints
-    if (elementType == TYPE_CHECK_EXPR && (type1 == OCOLON || type2 == OCOLON)) return spaceIf(haxe.SPACE_AROUND_TYPE_CHECK_COLON);
+    if (elementType == TYPE_CHECK_EXPR && (type1 == OCOLON || type2 == OCOLON)) {
+      return spaceIf(haxe.get(HaxeCodeStyle.SPACE_AROUND_TYPE_CHECK_COLON));
+    }
     Spacing metadata = metadataParenSpacing(pair);
     if (metadata != null) return metadata;
     // a return's value joins the keyword's line; line breaks inside the value may remain
     boolean returnValue = elementType == RETURN_STATEMENT && type1 == KRETURN && type2 != OSEMI;
-    if (haxe.RETURN_VALUE_ON_SAME_LINE && returnValue) return joined();
-    if (type1 == OCOLON && elementType == TYPE_TAG) return spaceIf(haxe.SPACE_AFTER_TYPE_REFERENCE_COLON);
-    if (type2 == TYPE_TAG) return spaceIf(haxe.SPACE_BEFORE_TYPE_REFERENCE_COLON);
+    if (haxe.get(HaxeCodeStyle.RETURN_VALUE_ON_SAME_LINE) && returnValue) return joined();
+    if (type1 == OCOLON && elementType == TYPE_TAG) return spaceIf(haxe.get(HaxeCodeStyle.SPACE_AFTER_TYPE_REFERENCE_COLON));
+    if (type2 == TYPE_TAG) return spaceIf(haxe.get(HaxeCodeStyle.SPACE_BEFORE_TYPE_REFERENCE_COLON));
     if (type1 == OARROW) return spaceIf(arrowSpaced(pair.node1()));
     if (type2 == OARROW) return spaceIf(arrowSpaced(pair.node2()));
     return null;
@@ -882,7 +898,7 @@ public class HaxeSpacingProcessor {
     if (!insideMeta) return null;
     if (pair.type2() == HaxeMetadataTokenTypes.PLPAREN) return spaceIf(false);
     if (pair.type1() == HaxeMetadataTokenTypes.PLPAREN || pair.type2() == HaxeMetadataTokenTypes.PRPAREN) {
-      return spaceIf(haxe.SPACE_WITHIN_METADATA_PARENTHESES);
+      return spaceIf(haxe.get(HaxeCodeStyle.SPACE_WITHIN_METADATA_PARENTHESES));
     }
     return null;
   }
@@ -898,9 +914,9 @@ public class HaxeSpacingProcessor {
    */
   @Nullable
   private Spacing valueExpressionSpacing(Pair pair) {
-    int placement = valueExpressionPlacement(pair);
-    if (placement == HaxeCodeStyleSettings.BODY_PLACEMENT_SAME_LINE) return joined();
-    if (placement == HaxeCodeStyleSettings.BODY_PLACEMENT_KEEP) return writtenBreakBefore(pair.node2()) ? lineBreak() : joined();
+    HaxeBodyPlacement placement = valueExpressionPlacement(pair);
+    if (placement == HaxeBodyPlacement.SAME_LINE) return joined();
+    if (placement == HaxeBodyPlacement.KEEP) return writtenBreakBefore(pair.node2()) ? lineBreak() : joined();
     return null;
   }
 
@@ -910,45 +926,47 @@ public class HaxeSpacingProcessor {
    * when the pair is no such piece, or when the setting leaves it to the
    * statement rules.
    */
-  private int valueExpressionPlacement(Pair pair) {
+  private HaxeBodyPlacement valueExpressionPlacement(Pair pair) {
     IElementType type1 = pair.type1();
     IElementType type2 = pair.type2();
     if (elementType == IF_STATEMENT) {
       boolean conditionThenBody = type1 == GUARD && type2 == GUARDED_STATEMENT && pair.firstChildType2() != BLOCK_STATEMENT;
       boolean bodyThenElse = type1 == GUARDED_STATEMENT && type2 == ELSE_STATEMENT;
-      if (conditionThenBody) return valuePlacement(node, haxe.VALUE_IF_BODY_PLACEMENT);
-      if (bodyThenElse) return keywordAfterBodyPlacement(pair.node1(), valuePlacement(node, haxe.VALUE_IF_BODY_PLACEMENT));
+      if (conditionThenBody) return valuePlacement(node, HaxeCodeStyle.VALUE_IF_BODY_PLACEMENT);
+      if (bodyThenElse) return keywordAfterBodyPlacement(pair.node1(), valuePlacement(node, HaxeCodeStyle.VALUE_IF_BODY_PLACEMENT));
     }
     if (elementType == ELSE_STATEMENT && type1 == KELSE && type2 != BLOCK_STATEMENT && type2 != IF_STATEMENT) {
-      return valuePlacement(node.getTreeParent(), haxe.VALUE_IF_BODY_PLACEMENT);
+      return valuePlacement(node.getTreeParent(), HaxeCodeStyle.VALUE_IF_BODY_PLACEMENT);
     }
     if (elementType == TRY_STATEMENT) {
       boolean tryThenBody = type1 == KTRY && type2 != BLOCK_STATEMENT && type2 != CATCH_STATEMENT;
-      if (tryThenBody) return valuePlacement(node, haxe.VALUE_TRY_BODY_PLACEMENT);
-      if (type2 == CATCH_STATEMENT) return keywordAfterBodyPlacement(pair.node1(), valuePlacement(node, haxe.VALUE_TRY_BODY_PLACEMENT));
+      if (tryThenBody) return valuePlacement(node, HaxeCodeStyle.VALUE_TRY_BODY_PLACEMENT);
+      if (type2 == CATCH_STATEMENT) {
+        return keywordAfterBodyPlacement(pair.node1(), valuePlacement(node, HaxeCodeStyle.VALUE_TRY_BODY_PLACEMENT));
+      }
     }
     if (elementType == CATCH_STATEMENT && type1 == PRPAREN && type2 != BLOCK_STATEMENT) {
-      return valuePlacement(node.getTreeParent(), haxe.VALUE_TRY_BODY_PLACEMENT);
+      return valuePlacement(node.getTreeParent(), HaxeCodeStyle.VALUE_TRY_BODY_PLACEMENT);
     }
-    return HaxeCodeStyleSettings.BODY_PLACEMENT_NEXT_LINE;
+    return HaxeBodyPlacement.NEXT_LINE;
   }
 
   /** The resolved value placement when the statement is used as a value, else NEXT_LINE, which leaves it to the statement rules. */
-  private int valuePlacement(ASTNode statement, int setting) {
-    return isExpressionPosition(statement) ? resolvedBodyPlacement(setting) : HaxeCodeStyleSettings.BODY_PLACEMENT_NEXT_LINE;
+  private HaxeBodyPlacement valuePlacement(ASTNode statement, CodeStyleProperty<HaxeBodyPlacement> option) {
+    return isExpressionPosition(statement) ? resolvedBodyPlacement(option) : HaxeBodyPlacement.NEXT_LINE;
   }
 
   /** The placement of an else or catch after the body. After a block body Same does not apply, and the statement rules place the keyword instead. */
-  private static int keywordAfterBodyPlacement(ASTNode body, int placement) {
+  private static HaxeBodyPlacement keywordAfterBodyPlacement(ASTNode body, HaxeBodyPlacement placement) {
     boolean afterBlock = endsWithRightCurly(body);
-    return afterBlock && placement == HaxeCodeStyleSettings.BODY_PLACEMENT_SAME_LINE
-           ? HaxeCodeStyleSettings.BODY_PLACEMENT_NEXT_LINE
+    return afterBlock && placement == HaxeBodyPlacement.SAME_LINE
+           ? HaxeBodyPlacement.NEXT_LINE
            : placement;
   }
 
   /** Whether the statement is an if or try used as a value, whose pieces the value placement lays out. */
-  private boolean isValueExpression(ASTNode statement, int setting) {
-    return valuePlacement(statement, setting) != HaxeCodeStyleSettings.BODY_PLACEMENT_NEXT_LINE;
+  private boolean isValueExpression(ASTNode statement, CodeStyleProperty<HaxeBodyPlacement> option) {
+    return valuePlacement(statement, option) != HaxeBodyPlacement.NEXT_LINE;
   }
 
   /** Whether the whitespace before the node contains a line break in the source. */
@@ -962,41 +980,44 @@ public class HaxeSpacingProcessor {
    * non-block body; KEEP for any other pair. The pieces of an if or try used
    * as a value are left to the value placement.
    */
-  private int nonBlockBodyPlacement(Pair pair) {
+  private HaxeBodyPlacement nonBlockBodyPlacement(Pair pair) {
     IElementType type1 = pair.type1();
     IElementType type2 = pair.type2();
     IElementType firstChildType2 = pair.firstChildType2();
     if (elementType == IF_STATEMENT && type2 == GUARDED_STATEMENT && firstChildType2 != BLOCK_STATEMENT
-        && !isValueExpression(node, haxe.VALUE_IF_BODY_PLACEMENT)) {
-      return resolvedBodyPlacement(haxe.IF_BODY_PLACEMENT);
+        && !isValueExpression(node, HaxeCodeStyle.VALUE_IF_BODY_PLACEMENT)) {
+      return resolvedBodyPlacement(HaxeCodeStyle.IF_BODY_PLACEMENT);
     }
     if (elementType == ELSE_STATEMENT && type1 == KELSE && type2 != BLOCK_STATEMENT && type2 != IF_STATEMENT
-        && !isValueExpression(node.getTreeParent(), haxe.VALUE_IF_BODY_PLACEMENT)) {
-      return resolvedBodyPlacement(haxe.ELSE_BODY_PLACEMENT);
+        && !isValueExpression(node.getTreeParent(), HaxeCodeStyle.VALUE_IF_BODY_PLACEMENT)) {
+      return resolvedBodyPlacement(HaxeCodeStyle.ELSE_BODY_PLACEMENT);
     }
     if (type2 == DO_WHILE_BODY && firstChildType2 != BLOCK_STATEMENT) {
-      return resolvedBodyPlacement(elementType == DO_WHILE_STATEMENT ? haxe.DO_WHILE_BODY_PLACEMENT : haxe.WHILE_BODY_PLACEMENT);
+      return resolvedBodyPlacement(elementType == DO_WHILE_STATEMENT
+                                   ? HaxeCodeStyle.DO_WHILE_BODY_PLACEMENT
+                                   : HaxeCodeStyle.WHILE_BODY_PLACEMENT);
     }
     if (elementType == FOR_STATEMENT && type1 == PRPAREN && type2 != BLOCK_STATEMENT) {
-      return resolvedBodyPlacement(haxe.FOR_BODY_PLACEMENT);
+      return resolvedBodyPlacement(HaxeCodeStyle.FOR_BODY_PLACEMENT);
     }
     if (elementType == TRY_STATEMENT && type1 == KTRY && type2 != BLOCK_STATEMENT && type2 != CATCH_STATEMENT
-        && !isValueExpression(node, haxe.VALUE_TRY_BODY_PLACEMENT)) {
-      return resolvedBodyPlacement(haxe.TRY_BODY_PLACEMENT);
+        && !isValueExpression(node, HaxeCodeStyle.VALUE_TRY_BODY_PLACEMENT)) {
+      return resolvedBodyPlacement(HaxeCodeStyle.TRY_BODY_PLACEMENT);
     }
     if (elementType == CATCH_STATEMENT && type1 == PRPAREN && type2 != BLOCK_STATEMENT
-        && !isValueExpression(node.getTreeParent(), haxe.VALUE_TRY_BODY_PLACEMENT)) {
-      return resolvedBodyPlacement(haxe.CATCH_BODY_PLACEMENT);
+        && !isValueExpression(node.getTreeParent(), HaxeCodeStyle.VALUE_TRY_BODY_PLACEMENT)) {
+      return resolvedBodyPlacement(HaxeCodeStyle.CATCH_BODY_PLACEMENT);
     }
-    return HaxeCodeStyleSettings.BODY_PLACEMENT_KEEP;
+    return HaxeBodyPlacement.KEEP;
   }
 
   /** The placement with DEFAULT resolved through the IDE's own "keep control statement in one line" checkbox. */
-  private int resolvedBodyPlacement(int placement) {
-    if (placement != HaxeCodeStyleSettings.BODY_PLACEMENT_DEFAULT) return placement;
+  private HaxeBodyPlacement resolvedBodyPlacement(CodeStyleProperty<HaxeBodyPlacement> option) {
+    HaxeBodyPlacement placement = haxe.get(option);
+    if (placement != HaxeBodyPlacement.DEFAULT) return placement;
     return common.KEEP_CONTROL_STATEMENT_IN_ONE_LINE
-           ? HaxeCodeStyleSettings.BODY_PLACEMENT_KEEP
-           : HaxeCodeStyleSettings.BODY_PLACEMENT_NEXT_LINE;
+           ? HaxeBodyPlacement.KEEP
+           : HaxeBodyPlacement.NEXT_LINE;
   }
 
   private static boolean isBlankConditionToken(ASTNode leaf) {
@@ -1008,7 +1029,7 @@ public class HaxeSpacingProcessor {
     if (edge2 == PPIF) {
       if (OPENING_BRACKETS.contains(edge1)) return 0;
       boolean typeHintColon = edge1 == OCOLON && elementType == TYPE_TAG;
-      if (typeHintColon) return haxe.SPACE_AFTER_TYPE_REFERENCE_COLON ? 1 : 0;
+      if (typeHintColon) return haxe.get(HaxeCodeStyle.SPACE_AFTER_TYPE_REFERENCE_COLON) ? 1 : 0;
       return 1;
     }
     if (edge1 == PPEXPRESSION && edge2 == PPEXPRESSION) return -1;
@@ -1058,10 +1079,10 @@ public class HaxeSpacingProcessor {
   /** The spacing setting for the arrow's kind: arrow function, Haxe 4 function type or Haxe 3 function type. */
   private boolean arrowSpaced(ASTNode arrow) {
     ASTNode parent = arrow.getTreeParent();
-    if (parent == null || parent.getElementType() != FUNCTION_TYPE) return haxe.SPACE_AROUND_ARROW;
+    if (parent == null || parent.getElementType() != FUNCTION_TYPE) return haxe.get(HaxeCodeStyle.SPACE_AROUND_ARROW);
     return isHaxe4FunctionTypeArrow(arrow)
-           ? haxe.SPACE_AROUND_FUNCTION_TYPE_ARROW
-           : haxe.SPACE_AROUND_OLD_FUNCTION_TYPE_ARROW;
+           ? haxe.get(HaxeCodeStyle.SPACE_AROUND_FUNCTION_TYPE_ARROW)
+           : haxe.get(HaxeCodeStyle.SPACE_AROUND_OLD_FUNCTION_TYPE_ARROW);
   }
 
   /**
@@ -1088,7 +1109,7 @@ public class HaxeSpacingProcessor {
   }
 
   private Spacing importSectionKeepSpacing() {
-    return keepCappedBlanks(haxe.KEEP_BLANK_LINES_BETWEEN_IMPORTS);
+    return keepCappedBlanks(haxe.get(HaxeCodeStyle.KEEP_BLANK_LINES_BETWEEN_IMPORTS));
   }
 
   /** The fallback spacing with its own blank-line limit: at most one space, written line breaks kept. */
@@ -1139,7 +1160,7 @@ public class HaxeSpacingProcessor {
    */
   @Nullable
   private Spacing filledListParenSpacing(Pair pair) {
-    if (!haxe.FILL_CALL_ARGUMENTS_ON_JOINED_LINE) return null;
+    if (!haxe.get(HaxeCodeStyle.FILL_CALL_ARGUMENTS_ON_JOINED_LINE)) return null;
     boolean opening = pair.type1() == PLPAREN;
     ASTNode inner = opening ? pair.node2() : pair.node1();
     IElementType innerType = inner.getElementType();
@@ -1227,7 +1248,7 @@ public class HaxeSpacingProcessor {
    * declarations, and while the setting is off.
    */
   private int fieldGroupGap(ASTNode first, ASTNode second) {
-    int gap = haxe.BLANK_LINES_BETWEEN_FIELD_GROUPS;
+    int gap = haxe.get(HaxeCodeStyle.BLANK_LINES_BETWEEN_FIELD_GROUPS);
     if (gap <= 0) return 0;
     if (!(first.getPsi() instanceof HaxeNamedComponent left)
         || !(second.getPsi() instanceof HaxeNamedComponent right)) {
@@ -1245,14 +1266,14 @@ public class HaxeSpacingProcessor {
   private int fieldExtraGap(ASTNode first, ASTNode second) {
     int gap = fieldGroupGap(first, second);
     if (hasDocComment(first)) {
-      gap = Math.max(gap, haxe.BLANK_LINES_AFTER_DOCUMENTED_FIELD);
+      gap = Math.max(gap, haxe.get(HaxeCodeStyle.BLANK_LINES_AFTER_DOCUMENTED_FIELD));
     }
     return gap;
   }
 
   /** The blank lines between a field and the doc comment of the next field: the larger of the pair's extra gap and the before-doc-comment count. */
   private int fieldDocGap(ASTNode previousField, ASTNode documentedField) {
-    return Math.max(fieldExtraGap(previousField, documentedField), haxe.BLANK_LINES_BEFORE_FIELD_DOC_COMMENT);
+    return Math.max(fieldExtraGap(previousField, documentedField), haxe.get(HaxeCodeStyle.BLANK_LINES_BEFORE_FIELD_DOC_COMMENT));
   }
 
   /** Whether a doc comment directly precedes the declaration. Metadata between them is skipped, since a doc comment sits above the metadata. */
@@ -1348,9 +1369,10 @@ public class HaxeSpacingProcessor {
    * keyword onto the statement reads wrong; haxe-formatter keeps it on its
    * own line too. Any body placement other than KEEP forces that break.
    */
-  private Spacing keywordPlacement(boolean spaceBefore, boolean onNewLine, ASTNode before, int precedingBodySetting) {
+  private Spacing keywordPlacement(boolean spaceBefore, boolean onNewLine, ASTNode before,
+                                   CodeStyleProperty<HaxeBodyPlacement> precedingBody) {
     if (!endsWithRightCurly(before)) {
-      boolean breakBefore = onNewLine || resolvedBodyPlacement(precedingBodySetting) != HaxeCodeStyleSettings.BODY_PLACEMENT_KEEP;
+      boolean breakBefore = onNewLine || resolvedBodyPlacement(precedingBody) != HaxeBodyPlacement.KEEP;
       return spaceAndBreakIf(spaceBefore, breakBefore);
     }
     int spaces = spaceBefore ? 1 : 0;
@@ -1449,7 +1471,7 @@ public class HaxeSpacingProcessor {
       .replaceFirst(";$", "");
     // the dotted name's segments
     String[] segments = text.split("\\.");
-    int depth = Math.max(1, haxe.IMPORT_GROUP_PACKAGE_DEPTH);
+    int depth = Math.max(1, haxe.get(HaxeCodeStyle.IMPORT_GROUP_PACKAGE_DEPTH));
     int keep = Math.min(depth, segments.length);
     return String.join(".", Arrays.asList(segments).subList(0, keep));
   }

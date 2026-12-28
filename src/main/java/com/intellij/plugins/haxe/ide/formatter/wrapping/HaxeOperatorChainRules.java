@@ -4,7 +4,8 @@ import consulo.language.ast.ASTNode;
 import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.formatter.HaxeFormatterNodes;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 import consulo.language.ast.IElementType;
@@ -87,18 +88,18 @@ public final class HaxeOperatorChainRules {
       return null;
     }
 
-    Thresholds thresholds(HaxeCodeStyleSettings haxe) {
+    Thresholds thresholds(CodeStyleValues haxe) {
       return switch (this) {
         case ADDITIVE -> new Thresholds(
-          haxe.ADD_CHAIN_SPLIT_LINE_LENGTH,
-          haxe.ADD_CHAIN_SPLIT_ITEM_LENGTH,
-          haxe.ADD_CHAIN_SPLIT_ITEM_COUNT,
-          haxe.ADD_CHAIN_SPLIT_TOTAL_LENGTH);
+          haxe.get(HaxeCodeStyle.ADD_CHAIN_SPLIT_LINE_LENGTH),
+          haxe.get(HaxeCodeStyle.ADD_CHAIN_SPLIT_ITEM_LENGTH),
+          haxe.get(HaxeCodeStyle.ADD_CHAIN_SPLIT_ITEM_COUNT),
+          haxe.get(HaxeCodeStyle.ADD_CHAIN_SPLIT_TOTAL_LENGTH));
         case LOGIC -> new Thresholds(
-          haxe.BOOL_CHAIN_SPLIT_LINE_LENGTH,
-          haxe.BOOL_CHAIN_SPLIT_ITEM_LENGTH,
-          haxe.BOOL_CHAIN_SPLIT_ITEM_COUNT,
-          haxe.BOOL_CHAIN_SPLIT_TOTAL_LENGTH);
+          haxe.get(HaxeCodeStyle.BOOL_CHAIN_SPLIT_LINE_LENGTH),
+          haxe.get(HaxeCodeStyle.BOOL_CHAIN_SPLIT_ITEM_LENGTH),
+          haxe.get(HaxeCodeStyle.BOOL_CHAIN_SPLIT_ITEM_COUNT),
+          haxe.get(HaxeCodeStyle.BOOL_CHAIN_SPLIT_TOTAL_LENGTH));
       };
     }
   }
@@ -132,7 +133,7 @@ public final class HaxeOperatorChainRules {
    * whose following operand the fill moves to a new line.
    */
   public static boolean breaksBefore(Kind kind, ASTNode operator,
-                                     CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+                                     CommonCodeStyleSettings common, CodeStyleValues haxe) {
     Decision decision = decide(kind, chainRootOf(kind, operator), common, haxe);
     if (decision.split() == Split.NONE) return false;
     if (decision.split() == Split.EXPLODE) return true;
@@ -142,7 +143,7 @@ public final class HaxeOperatorChainRules {
 
   /** Whether the chain this level belongs to explodes, which starts every operand on its own line. */
   static boolean explodes(Kind kind, ASTNode chainLevel,
-                          CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+                          CommonCodeStyleSettings common, CodeStyleValues haxe) {
     ASTNode root = HaxeFormatterNodes.outermostOfKind(chainLevel, kind.chainTypes);
     return decide(kind, root, common, haxe).split() == Split.EXPLODE;
   }
@@ -152,17 +153,17 @@ public final class HaxeOperatorChainRules {
     return HaxeFormatterNodes.outermostOfKind(operator.getTreeParent(), kind.chainTypes);
   }
 
-  private static Decision decide(Kind kind, ASTNode chain, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static Decision decide(Kind kind, ASTNode chain, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     return HaxeWrapMemo.cached(chain, kind.decisionMemo, common, haxe, () -> decideRoot(kind, chain, common, haxe));
   }
 
-  private static Decision decideRoot(Kind kind, ASTNode chain, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static Decision decideRoot(Kind kind, ASTNode chain, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     Split split = splitOf(kind, chain, common, haxe);
     Set<ASTNode> fillBreaks = split == Split.FILL ? fillBreaksOf(kind, chain, common, haxe) : Set.of();
     return new Decision(split, fillBreaks);
   }
 
-  private static Split splitOf(Kind kind, ASTNode chain, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static Split splitOf(Kind kind, ASTNode chain, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     Thresholds thresholds = kind.thresholds(haxe);
     if (thresholds.allOff()) return Split.NONE;
     ASTNode holder = holderOf(chain);
@@ -203,7 +204,7 @@ public final class HaxeOperatorChainRules {
    * operator and space after it. Its new line is indented one step from the
    * chain's line and starts with the operator before it.
    */
-  private static Set<ASTNode> fillBreaksOf(Kind kind, ASTNode chain, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static Set<ASTNode> fillBreaksOf(Kind kind, ASTNode chain, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     HaxeJoinedLine line = HaxeWrapLines.lineOf(chain, common, haxe);
     if (line == null) return Set.of();
     int margin = common.getRootSettings().getRightMargin(HaxeLanguage.INSTANCE);
@@ -262,7 +263,7 @@ public final class HaxeOperatorChainRules {
    * line ends where the tool's argument fill first breaks it, at the comma
    * before the first moved argument.
    */
-  private static int measuredLineLength(ASTNode measured, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static int measuredLineLength(ASTNode measured, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     HaxeJoinedLine line = HaxeWrapLines.lineOf(measured, common, haxe);
     if (line == null) return 0;
     boolean callArguments = PARAMETER_AND_ARGUMENT_LISTS.contains(measured.getElementType()) || measured.getElementType() == NEW_EXPRESSION;

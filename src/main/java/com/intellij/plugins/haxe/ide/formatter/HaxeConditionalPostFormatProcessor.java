@@ -2,7 +2,8 @@ package com.intellij.plugins.haxe.ide.formatter;
 
 import consulo.language.codeStyle.IndentInfo;
 import consulo.language.ast.ASTNode;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 import consulo.language.ast.IElementType;
@@ -38,8 +39,8 @@ public class HaxeConditionalPostFormatProcessor extends HaxeTextPostFormatProces
   private static final TokenSet DIRECTIVES_AND_BRANCHES = TokenSet.create(PPIF, PPELSEIF, PPELSE, PPEND, PPBODY);
 
   @Override
-  protected boolean enabled(HaxeCodeStyleSettings settings) {
-    return settings.ALIGN_INACTIVE_CONDITIONAL_BRANCHES;
+  protected boolean enabled(CodeStyleValues settings) {
+    return settings.get(HaxeCodeStyle.ALIGN_INACTIVE_CONDITIONAL_BRANCHES);
   }
 
   @Override
@@ -53,7 +54,7 @@ public class HaxeConditionalPostFormatProcessor extends HaxeTextPostFormatProces
   }
 
   /** Whether block formatting owns the branch; this pass then leaves it alone. */
-  private static boolean isBlockFormatted(ASTNode leaf, HaxeCodeStyleSettings settings) {
+  private static boolean isBlockFormatted(ASTNode leaf, CodeStyleValues settings) {
     return leaf.getPsi() instanceof HaxeInactiveBody body && !HaxeInactiveBranches.isPreservedVerbatim(body, settings);
   }
 

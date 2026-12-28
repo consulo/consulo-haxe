@@ -64,7 +64,7 @@ public class HaxeDocumentationEnterHandler extends EnterHandlerDelegateAdapter {
                 }
                 String indent = getLineIndent(lineText);
 
-                CodeStyleSettings settings = CodeStyle.getSettings(file.getProject());
+                CodeStyleSettings settings = CodeStyle.getSettings(file);
                 CodeStyleSettings.IndentOptions indentOptions = settings.getIndentOptions(HaxeFileType.INSTANCE);
 
                 String docIndent = indentOptions.USE_TAB_CHARACTER ? "\t" : "   ";

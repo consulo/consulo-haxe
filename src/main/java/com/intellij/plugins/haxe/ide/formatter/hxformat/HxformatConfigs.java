@@ -16,7 +16,7 @@ import consulo.virtualFileSystem.VirtualFile;
 import consulo.virtualFileSystem.VirtualFileManager;
 import consulo.virtualFileSystem.event.BulkFileListener;
 import consulo.virtualFileSystem.event.VFileEvent;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
 import com.intellij.plugins.haxe.util.HaxeReadActions;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
 import consulo.language.codeStyle.CodeStyleSettingsManager;
@@ -166,9 +166,9 @@ public final class HxformatConfigs implements PersistentStateComponent<HxformatC
     CodeStyleSettingsManager.getInstance(project).notifyCodeStyleSettingsChanged();
   }
 
-  /** Switches the scheme's hxformat integration ({@link HaxeCodeStyleSettings#USE_PROJECT_HXFORMAT}) and re-triggers code style recalculation. */
+  /** Switches the scheme's hxformat integration ({@link HaxeCodeStyle#USE_PROJECT_HXFORMAT}) and re-triggers code style recalculation. */
   public void setIntegrationEnabled(boolean enabled) {
-    CodeStyle.getSettings(project).getCustomSettings(HaxeCodeStyleSettings.class).USE_PROJECT_HXFORMAT = enabled;
+    HaxeCodeStyle.of(CodeStyle.getSettings(project)).set(HaxeCodeStyle.USE_PROJECT_HXFORMAT, enabled);
     CodeStyleSettingsManager.getInstance(project).notifyCodeStyleSettingsChanged();
   }
 

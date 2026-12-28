@@ -3,7 +3,8 @@ package com.intellij.plugins.haxe.ide.formatter.wrapping;
 import consulo.language.ast.ASTNode;
 import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Kind;
 import com.intellij.plugins.haxe.ide.formatter.wrapping.HaxeOperatorChainRules.Thresholds;
 import consulo.language.psi.PsiElement;
@@ -23,7 +24,7 @@ import java.util.function.Supplier;
  * file's tree and text (the PSI modification count and the file's
  * modification stamp) and the settings the wrap rules read. Settings are
  * compared by VALUE, because a transient per-file settings copy has no
- * stable identity and a scheme's fields change without notice.
+ * stable identity and a scheme's values change without notice.
  */
 final class HaxeWrapMemo {
 
@@ -36,13 +37,13 @@ final class HaxeWrapMemo {
                 Thresholds additive, Thresholds logic, HaxeLiteralItemRules.AllThresholds literals,
                 int multiVarSplitWidth, int multiVarFillItemLength) {
 
-    static Inputs of(PsiFile file, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+    static Inputs of(PsiFile file, CommonCodeStyleSettings common, CodeStyleValues haxe) {
       long psiModificationCount = PsiModificationTracker.getInstance(file.getProject()).getModificationCount();
       int margin = common.getRootSettings().getRightMargin(HaxeLanguage.INSTANCE);
       return new Inputs(psiModificationCount, file.getModificationStamp(), margin, HaxeJoinedLine.tabSize(common),
                         common.METHOD_CALL_CHAIN_WRAP, common.ARRAY_INITIALIZER_WRAP,
                         Kind.ADDITIVE.thresholds(haxe), Kind.LOGIC.thresholds(haxe), HaxeLiteralItemRules.AllThresholds.of(haxe),
-                        haxe.MULTI_VAR_SPLIT_WIDTH, haxe.MULTI_VAR_FILL_ITEM_LENGTH);
+                        haxe.get(HaxeCodeStyle.MULTI_VAR_SPLIT_WIDTH), haxe.get(HaxeCodeStyle.MULTI_VAR_FILL_ITEM_LENGTH));
     }
   }
 
@@ -51,7 +52,7 @@ final class HaxeWrapMemo {
 
   /** The node's cached value under the key, recomputed when its inputs have changed. */
   static <T> T cached(ASTNode node, Key<Entry<T>> key,
-                      CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe, Supplier<T> compute) {
+                      CommonCodeStyleSettings common, CodeStyleValues haxe, Supplier<T> compute) {
     PsiElement psi = node.getPsi();
     PsiFile file = psi.getContainingFile();
     if (file == null) return compute.get();

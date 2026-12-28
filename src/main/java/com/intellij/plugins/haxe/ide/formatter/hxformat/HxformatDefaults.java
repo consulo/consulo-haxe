@@ -1,13 +1,13 @@
 package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
 
 /**
  * haxe-formatter's built-in defaults (formatter 1.18.0). They make up the
  * profile that {@link HxformatDefaultProfile#apply} installs, which an
  * imported hxformat.json then overrides. They apply only under that profile;
  * the plain scheme keeps the plugin's own defaults in
- * {@link HaxeCodeStyleSettings}.
+ * {@link HaxeCodeStyle}.
  * <p>
  * The tool prints its complete default configuration with
  * {@code haxelib run formatter --default-config <file>}, where the file must

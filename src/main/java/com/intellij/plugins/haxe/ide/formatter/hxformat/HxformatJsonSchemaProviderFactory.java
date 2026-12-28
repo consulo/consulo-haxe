@@ -2,7 +2,7 @@ package com.intellij.plugins.haxe.ide.formatter.hxformat;
 
 import consulo.project.Project;
 import consulo.virtualFileSystem.VirtualFile;
-import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
+import consulo.haxe.localize.HaxeCodeStyleBundleLocalize;
 import com.intellij.plugins.haxe.v2.buildtools.HaxeToolConfigs;
 import com.jetbrains.jsonSchema.extension.JsonSchemaFileProvider;
 import com.jetbrains.jsonSchema.extension.JsonSchemaProviderFactory;
@@ -37,7 +37,7 @@ public class HxformatJsonSchemaProviderFactory implements JsonSchemaProviderFact
 
     @Override
     public String getName() {
-      return HaxeCodeStyleBundle.message("hxformat.schema.name");
+      return HaxeCodeStyleBundleLocalize.hxformatSchemaName().get();
     }
 
     @Override

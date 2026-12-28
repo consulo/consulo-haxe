@@ -1,7 +1,8 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
 import consulo.language.ast.ASTNode;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,8 +21,8 @@ import consulo.annotation.component.ExtensionImpl;
 public class HaxeLineCommentPostFormatProcessor extends HaxeTextPostFormatProcessor {
 
   @Override
-  protected boolean enabled(HaxeCodeStyleSettings settings) {
-    return settings.ADD_LINE_COMMENT_SPACE;
+  protected boolean enabled(CodeStyleValues settings) {
+    return settings.get(HaxeCodeStyle.ADD_LINE_COMMENT_SPACE);
   }
 
   @Override

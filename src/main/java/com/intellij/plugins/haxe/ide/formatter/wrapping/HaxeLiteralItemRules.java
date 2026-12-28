@@ -4,7 +4,8 @@ import consulo.language.codeStyle.WrapType;
 import consulo.language.ast.ASTNode;
 import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 import consulo.language.codeStyle.WrappingUtil;
 import consulo.language.ast.IElementType;
@@ -70,18 +71,20 @@ public final class HaxeLiteralItemRules {
       return null;
     }
 
-    Thresholds thresholds(HaxeCodeStyleSettings haxe) {
+    Thresholds thresholds(CodeStyleValues haxe) {
       return switch (this) {
-        case ARRAY -> new Thresholds(0, haxe.ARRAY_KEEP_TOTAL_LENGTH,
-                                     haxe.ARRAY_FILL_EQUAL_ITEM_LENGTH, haxe.ARRAY_FILL_EQUAL_ITEM_COUNT,
-                                     haxe.ARRAY_FILL_ITEM_LENGTH, haxe.ARRAY_FILL_ITEM_COUNT,
-                                     haxe.ARRAY_CHOP_ITEM_LENGTH, 0, haxe.ARRAY_CHOP_ITEM_COUNT);
-        case MAP -> new Thresholds(0, haxe.MAP_KEEP_TOTAL_LENGTH,
-                                   haxe.MAP_FILL_EQUAL_ITEM_LENGTH, haxe.MAP_FILL_EQUAL_ITEM_COUNT,
-                                   haxe.MAP_FILL_ITEM_LENGTH, haxe.MAP_FILL_ITEM_COUNT,
-                                   haxe.MAP_CHOP_ITEM_LENGTH, 0, haxe.MAP_CHOP_ITEM_COUNT);
-        case OBJECT -> new Thresholds(haxe.OBJECT_KEEP_ITEM_COUNT, 0, 0, 0, 0, 0,
-                                      haxe.OBJECT_CHOP_ITEM_LENGTH, haxe.OBJECT_CHOP_TOTAL_LENGTH, haxe.OBJECT_CHOP_ITEM_COUNT);
+        case ARRAY -> new Thresholds(0, haxe.get(HaxeCodeStyle.ARRAY_KEEP_TOTAL_LENGTH),
+                                     haxe.get(HaxeCodeStyle.ARRAY_FILL_EQUAL_ITEM_LENGTH),
+                                     haxe.get(HaxeCodeStyle.ARRAY_FILL_EQUAL_ITEM_COUNT),
+                                     haxe.get(HaxeCodeStyle.ARRAY_FILL_ITEM_LENGTH), haxe.get(HaxeCodeStyle.ARRAY_FILL_ITEM_COUNT),
+                                     haxe.get(HaxeCodeStyle.ARRAY_CHOP_ITEM_LENGTH), 0, haxe.get(HaxeCodeStyle.ARRAY_CHOP_ITEM_COUNT));
+        case MAP -> new Thresholds(0, haxe.get(HaxeCodeStyle.MAP_KEEP_TOTAL_LENGTH),
+                                   haxe.get(HaxeCodeStyle.MAP_FILL_EQUAL_ITEM_LENGTH), haxe.get(HaxeCodeStyle.MAP_FILL_EQUAL_ITEM_COUNT),
+                                   haxe.get(HaxeCodeStyle.MAP_FILL_ITEM_LENGTH), haxe.get(HaxeCodeStyle.MAP_FILL_ITEM_COUNT),
+                                   haxe.get(HaxeCodeStyle.MAP_CHOP_ITEM_LENGTH), 0, haxe.get(HaxeCodeStyle.MAP_CHOP_ITEM_COUNT));
+        case OBJECT -> new Thresholds(haxe.get(HaxeCodeStyle.OBJECT_KEEP_ITEM_COUNT), 0, 0, 0, 0, 0,
+                                      haxe.get(HaxeCodeStyle.OBJECT_CHOP_ITEM_LENGTH), haxe.get(HaxeCodeStyle.OBJECT_CHOP_TOTAL_LENGTH),
+                                      haxe.get(HaxeCodeStyle.OBJECT_CHOP_ITEM_COUNT));
       };
     }
 
@@ -123,7 +126,7 @@ public final class HaxeLiteralItemRules {
 
   /** The thresholds of all three kinds, as one settings input of the cache. */
   record AllThresholds(Thresholds array, Thresholds map, Thresholds object) {
-    static AllThresholds of(HaxeCodeStyleSettings haxe) {
+    static AllThresholds of(CodeStyleValues haxe) {
       return new AllThresholds(Kind.ARRAY.thresholds(haxe), Kind.MAP.thresholds(haxe), Kind.OBJECT.thresholds(haxe));
     }
   }
@@ -138,13 +141,13 @@ public final class HaxeLiteralItemRules {
   }
 
   /** The literal's decision; NONE for a node that is no array, map or object literal, a comprehension or an empty literal. */
-  public static Decision decide(ASTNode literal, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  public static Decision decide(ASTNode literal, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     Kind kind = Kind.ofLiteral(literal);
     if (kind == null) return Decision.NONE;
     return HaxeWrapMemo.cached(literal, DECISION_MEMO, common, haxe, () -> decideLiteral(kind, literal, common, haxe));
   }
 
-  private static Decision decideLiteral(Kind kind, ASTNode literal, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static Decision decideLiteral(Kind kind, ASTNode literal, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     Thresholds t = kind.thresholds(haxe);
     if (t.allOff()) return Decision.NONE;
     List<ASTNode> itemNodes = kind.items(literal);
@@ -189,7 +192,7 @@ public final class HaxeLiteralItemRules {
     return new Items(items.size(), total, longest, equalWidths);
   }
 
-  private static boolean exceedsMargin(ASTNode literal, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static boolean exceedsMargin(ASTNode literal, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     HaxeJoinedLine line = HaxeWrapLines.lineOf(literal, common, haxe);
     int margin = common.getRootSettings().getRightMargin(HaxeLanguage.INSTANCE);
     return line != null && line.width() > margin;

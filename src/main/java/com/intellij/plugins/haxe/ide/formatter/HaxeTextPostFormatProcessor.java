@@ -4,7 +4,8 @@ import consulo.language.ast.ASTNode;
 import consulo.document.Document;
 import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;
@@ -51,7 +52,7 @@ public abstract class HaxeTextPostFormatProcessor implements PostFormatProcessor
   @Override
   public final TextRange processText(PsiFile source, TextRange rangeToReformat, CodeStyleSettings settings) {
     if (!(source instanceof HaxeFile)) return rangeToReformat;
-    HaxeCodeStyleSettings haxeSettings = settings.getCustomSettings(HaxeCodeStyleSettings.class);
+    CodeStyleValues haxeSettings = HaxeCodeStyle.of(settings);
     if (!enabled(haxeSettings)) return rangeToReformat;
     Document document = source.getViewProvider().getDocument();
     if (document == null) return rangeToReformat;
@@ -80,7 +81,7 @@ public abstract class HaxeTextPostFormatProcessor implements PostFormatProcessor
   }
 
   /** Whether the pass is switched on. */
-  protected abstract boolean enabled(HaxeCodeStyleSettings settings);
+  protected abstract boolean enabled(CodeStyleValues settings);
 
   /** Whether the pass may rewrite this node's text. */
   protected abstract boolean handles(ASTNode node);
@@ -96,7 +97,7 @@ public abstract class HaxeTextPostFormatProcessor implements PostFormatProcessor
   protected record Pass(String text,
                         TextRange range,
                         CodeStyleSettings settings,
-                        HaxeCodeStyleSettings haxeSettings) {
+                        CodeStyleValues haxeSettings) {
 
     CommonCodeStyleSettings.IndentOptions indentOptions() {
       return settings.getIndentOptions(HaxeFileType.INSTANCE);

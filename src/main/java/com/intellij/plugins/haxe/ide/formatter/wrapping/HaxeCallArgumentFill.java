@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.ide.formatter.wrapping;
 import consulo.language.ast.ASTNode;
 import consulo.util.dataholder.Key;
 import com.intellij.plugins.haxe.HaxeLanguage;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 import consulo.language.ast.IElementType;
 import org.jspecify.annotations.Nullable;
@@ -57,11 +57,11 @@ public final class HaxeCallArgumentFill {
   }
 
   /** The arguments of the list that the fill moves to a new line; empty when the joined line fits the margin. */
-  public static List<ASTNode> movedArguments(ASTNode list, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  public static List<ASTNode> movedArguments(ASTNode list, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     return HaxeWrapMemo.cached(list, BROKEN_ARGUMENTS_MEMO, common, haxe, () -> computeBrokenArguments(list, common, haxe));
   }
 
-  private static List<ASTNode> computeBrokenArguments(ASTNode list, CommonCodeStyleSettings common, HaxeCodeStyleSettings haxe) {
+  private static List<ASTNode> computeBrokenArguments(ASTNode list, CommonCodeStyleSettings common, CodeStyleValues haxe) {
     HaxeJoinedLine line = HaxeWrapLines.lineOf(list, common, haxe);
     if (line == null) return List.of();
     int margin = common.getRootSettings().getRightMargin(HaxeLanguage.INSTANCE);

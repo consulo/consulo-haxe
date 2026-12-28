@@ -3,7 +3,7 @@ package com.intellij.plugins.haxe.ide.formatter.hxformat;
 import consulo.logging.Logger;
 import consulo.component.persist.scheme.SchemeImportException;
 import consulo.component.persist.scheme.SchemeImporter;
-import com.intellij.plugins.haxe.HaxeCodeStyleBundle;
+import consulo.haxe.localize.HaxeCodeStyleBundleLocalize;
 import consulo.language.codeStyle.CodeStyleScheme;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JacksonException;
@@ -64,14 +64,14 @@ public class HxformatSchemeImporter implements SchemeImporter<CodeStyleScheme> {
 
   public @Nullable String getAdditionalImportInfo(CodeStyleScheme scheme) {
     if (lastUnsupported.isEmpty()) {
-      return HaxeCodeStyleBundle.message("hxformat.import.complete");
+      return HaxeCodeStyleBundleLocalize.hxformatImportComplete().get();
     }
     List<String> shown = lastUnsupported.subList(0, Math.min(REPORTED_KEYS_LIMIT, lastUnsupported.size()));
     String keys = String.join(", ", shown);
     if (lastUnsupported.size() > shown.size()) {
       keys += ", …";
     }
-    return HaxeCodeStyleBundle.message("hxformat.import.partial", lastUnsupported.size(), keys);
+    return HaxeCodeStyleBundleLocalize.hxformatImportPartial(lastUnsupported.size(), keys).get();
   }
 
   private static JsonNode readJson(InputStream inputStream) throws SchemeImportException {
@@ -79,7 +79,7 @@ public class HxformatSchemeImporter implements SchemeImporter<CodeStyleScheme> {
       return HxformatConfigs.readJsonTree(inputStream);
     }
     catch (IOException | JacksonException e) {
-      throw new SchemeImportException(HaxeCodeStyleBundle.message("hxformat.import.parse.error", e.getMessage()));
+      throw new SchemeImportException(HaxeCodeStyleBundleLocalize.hxformatImportParseError(e.getMessage()).get());
     }
   }
 }

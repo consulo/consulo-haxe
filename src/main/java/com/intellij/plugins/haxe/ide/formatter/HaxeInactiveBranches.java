@@ -1,7 +1,8 @@
 package com.intellij.plugins.haxe.ide.formatter;
 
 import consulo.language.ast.ASTNode;
-import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyleSettings;
+import com.intellij.plugins.haxe.ide.formatter.settings.HaxeCodeStyle;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeInactiveBody;
 import consulo.language.psi.util.PsiTreeUtil;
 
@@ -19,12 +20,12 @@ public final class HaxeInactiveBranches {
   private HaxeInactiveBranches() {
   }
 
-  public static boolean isPreservedVerbatim(HaxeInactiveBody body, HaxeCodeStyleSettings settings) {
-    return !settings.FORMAT_INACTIVE_BRANCHES || !body.hasCleanParse();
+  public static boolean isPreservedVerbatim(HaxeInactiveBody body, CodeStyleValues settings) {
+    return !settings.get(HaxeCodeStyle.FORMAT_INACTIVE_BRANCHES) || !body.hasCleanParse();
   }
 
   /** Whether the node lies inside an inactive branch that stays as written. */
-  public static boolean isInsidePreservedBranch(ASTNode node, HaxeCodeStyleSettings settings) {
+  public static boolean isInsidePreservedBranch(ASTNode node, CodeStyleValues settings) {
     HaxeInactiveBody body = PsiTreeUtil.getParentOfType(node.getPsi(), HaxeInactiveBody.class);
     return body != null && isPreservedVerbatim(body, settings);
   }
