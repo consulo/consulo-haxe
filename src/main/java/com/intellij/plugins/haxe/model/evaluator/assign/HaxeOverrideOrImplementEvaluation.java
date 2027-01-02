@@ -1,8 +1,5 @@
 package com.intellij.plugins.haxe.model.evaluator.assign;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.annotation.HighlightSeverity;
-import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.annotator.HaxeProblemReporter;
 import com.intellij.plugins.haxe.model.*;
@@ -10,6 +7,9 @@ import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.type.HaxeGenericResolver;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
+import consulo.document.util.TextRange;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.psi.PsiElement;
 import org.jspecify.annotations.Nullable;
 
@@ -335,7 +335,7 @@ public class HaxeOverrideOrImplementEvaluation {
 }
 
 record Annotation(HighlightSeverity severity, String message, TextRange textRange,
-                  @Nullable IntentionAction fix) {
+                  @Nullable LocalQuickFix fix) {
 
     void create(HaxeProblemReporter reporter) {
         HaxeProblemReporter.Problem problem = reporter.problem(severity, message).range(textRange);

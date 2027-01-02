@@ -15,12 +15,11 @@
  */
 package com.intellij.plugins.haxe.ide.quickfix;
 
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.EditorQuickFixOnPsiElement;
 import consulo.language.psi.PsiElement;
 import org.jspecify.annotations.Nullable;
-import consulo.localize.LocalizeValue;
 
-abstract public class HaxeFixAndIntentionAction extends LocalQuickFixAndIntentionActionOnPsiElement {
+abstract public class HaxeFixAndIntentionAction extends EditorQuickFixOnPsiElement {
   protected HaxeFixAndIntentionAction(@Nullable PsiElement element) {
     super(element);
   }

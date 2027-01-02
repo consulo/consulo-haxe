@@ -16,21 +16,28 @@
  */
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.intention.BaseIntentionAction;
-import consulo.language.editor.intention.preview.IntentionPreviewInfo;
-import consulo.language.editor.WriteCommandAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.fixer.HaxeSurroundFixer;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.codeEditor.Editor;
+import consulo.haxe.localize.HaxeLocalize;
+import consulo.language.Language;
+import consulo.language.editor.WriteCommandAction;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.language.editor.intention.IntentionExample;
+import consulo.language.editor.intention.SingleFixIntentionTool;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
-import org.jspecify.annotations.Nullable;
 import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * Switches a string literal between single and double quotes. One instance
@@ -38,24 +45,59 @@ import consulo.localize.LocalizeValue;
  * the calls: {@link #isAvailable} sets the label for the literal it found and
  * {@link #invoke} finds the literal again.
  */
-public class ConvertQuotesIntention extends BaseIntentionAction {
+public class ConvertQuotesIntention extends SingleFixIntentionTool {
   private static final String DOUBLE_QUOTES = "\"";
 
-  public ConvertQuotesIntention() {
-    setText(HaxeBundle.messageValue("haxe.intention.convert.quotes.family"));
+  @Override
+  public String getId() {
+    return "haxe.ConvertQuotesIntention";
+  }
+
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue[] getGroupPath() {
+    return new LocalizeValue[0];
+  }
+
+  @Override
+  public LocalizeValue getDescription() {
+    return HaxeLocalize.intentionConvertQuotesDescription();
+  }
+
+  @Override
+  public List<IntentionExample> getExamples() {
+    return List.of(new IntentionExample(
+      HaxeFileType.INSTANCE,
+      HaxeLocalize.intentionConvertQuotesBefore(),
+      HaxeLocalize.intentionConvertQuotesAfter()
+    ));
+  }
+
+  @Override
+  public LocalizeValue getName() {
+    return HaxeBundle.messageValue("haxe.intention.convert.quotes.family");
   }
 
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  @RequiredReadAction
+  protected @Nullable LocalizeValue getFixName(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     HaxeStringLiteralExpression expression = stringLiteralAt(editor, file);
-    if (expression == null) return false;
-    setText(labelFor(expression));
-    return true;
+    if (expression == null) return null;
+    return labelFor(expression);
   }
 
   @Override
-  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  protected void applyFix(IntentionContext context) {
+    Project project = context.project();
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     HaxeStringLiteralExpression expression = stringLiteralAt(editor, file);
     if (expression == null) return;
     String commandName = HaxeBundle.message("haxe.intention.convert.quotes.command");
@@ -63,8 +105,8 @@ public class ConvertQuotesIntention extends BaseIntentionAction {
   }
 
   @Override
-  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile psiFile) {
-    HaxeStringLiteralExpression expression = stringLiteralAt(editor, psiFile);
+  protected IntentionPreviewInfo generatePreview(IntentionContext previewContext) {
+    HaxeStringLiteralExpression expression = stringLiteralAt(previewContext.editor(), previewContext.file());
     if (expression == null) return IntentionPreviewInfo.EMPTY;
     HaxeSurroundFixer.exchangeQuoteType(expression).run();
     return IntentionPreviewInfo.DIFF;

@@ -1,11 +1,5 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.annotation.AnnotationHolder;
-import consulo.language.editor.annotation.Annotator;
-import consulo.language.editor.annotation.HighlightSeverity;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.ide.completion.HaxeCompletionUtil;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
@@ -20,10 +14,16 @@ import com.intellij.plugins.haxe.model.fixer.HaxeModifierRemoveFixer;
 import com.intellij.plugins.haxe.model.fixer.HaxeSimpleFixer;
 import com.intellij.plugins.haxe.model.type.HaxeMacroUtil;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
+import consulo.codeEditor.Editor;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
+import consulo.project.Project;
 
 import java.util.List;
 
@@ -132,11 +132,11 @@ public class HaxeMethodAnnotator implements Annotator {
       }
     };
   }
-   static IntentionAction createAddSuperFix(HaxeMethodModel methodModel) {
+   static LocalQuickFix createAddSuperFix(HaxeMethodModel methodModel) {
      return new HaxeSimpleFixer(HaxeBundle.message("haxe.inspections.insert.super")) {
        @Override
-       public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
-         insertSuper(editor, file, methodModel.getBodyPsi());
+       public void applyFix(Project project, ProblemDescriptor descriptor) {
+         insertSuper(descriptor.getEditor(), descriptor.getFile(), methodModel.getBodyPsi());
        }
 
        private void insertSuper(Editor editor, PsiFile file, PsiElement bodyPsi) {

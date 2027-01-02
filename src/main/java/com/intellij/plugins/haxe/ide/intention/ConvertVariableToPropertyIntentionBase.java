@@ -1,43 +1,52 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.intention.BaseIntentionAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.model.HaxeFieldModel;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.codeEditor.Editor;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.language.editor.intention.SingleFixIntentionTool;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-public abstract class ConvertVariableToPropertyIntentionBase extends BaseIntentionAction {
+public abstract class ConvertVariableToPropertyIntentionBase extends SingleFixIntentionTool {
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
-    if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
+  @RequiredReadAction
+  protected @Nullable LocalizeValue getFixName(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
+    if (file.getLanguage() != HaxeLanguage.INSTANCE) return null;
     HaxePsiField field = attemptToFindFieldDeclaration(editor, file);
 
-    if (field  == null) return false;
+    if (field  == null) return null;
 
-    if (field.getTypeTag() == null) return false;
-    if (field.getVarInit() != null) return false;
+    if (field.getTypeTag() == null) return null;
+    if (field.getVarInit() != null) return null;
     if (field.getModel() instanceof HaxeFieldModel model) {
-      if (model.hasModifier(HaxePsiModifier.INLINE)) return false;
-      if (model.isProperty()) return false;
+      if (model.hasModifier(HaxePsiModifier.INLINE)) return null;
+      if (model.isProperty()) return null;
     }else {
-      return false;
+      return null;
     }
 
-    return true;
+    return getName();
   }
 
 
   @Override
-  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  protected void applyFix(IntentionContext context) {
+    Project project = context.project();
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     HaxePsiField field = attemptToFindFieldDeclaration(editor, file);
     if (field!= null) {
       HaxePsiField element = getTempProperty(project, field);

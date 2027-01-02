@@ -18,21 +18,17 @@
  */
 package com.intellij.plugins.haxe.model.fixer;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.language.psi.PsiFile;
-import consulo.language.util.IncorrectOperationException;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.localize.LocalizeValue;
+import consulo.project.Project;
 
 /**
  * Both an intention (annotator path) and a local quick fix (inspection path):
  * the same fixer instance serves whichever pass reported the problem.
  */
-abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runnable {
+abstract public class HaxeFixer implements LocalQuickFix, Runnable {
   @FunctionalInterface
   public interface IntentionCallback {
     void run();
@@ -61,7 +57,7 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
   }
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     return LocalizeValue.of(this.text);
   }
 
@@ -71,12 +67,12 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
     return true;
   }
 
   @Override
-  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
     run();
   }
 
@@ -85,20 +81,10 @@ abstract public class HaxeFixer implements IntentionAction, LocalQuickFix, Runna
     return true;
   }
 
-  @Override
-  public LocalizeValue getName() {
-    return getText();
-  }
-
-  @Override
-  public void applyFix(Project project, ProblemDescriptor descriptor) {
-    run();
-  }
-
   /**
    * Fixers mutate the real document directly, which the quick-fix preview
    * machinery cannot replay on a file copy; subclasses wanting a preview
-   * override the IntentionAction-side generatePreview.
+   * override the LocalQuickFix-side generatePreview.
    */
   @Override
   public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {

@@ -17,22 +17,21 @@
  */
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.v2.buildtools.info.HaxeDefineContextService;
-import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineEffect;
 import com.intellij.plugins.haxe.v2.buildtools.settings.DefineOverride;
+import com.intellij.plugins.haxe.v2.buildtools.settings.HaxeIdeOverridesStore;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.psi.PsiFile;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import consulo.virtualFileSystem.VirtualFile;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.jspecify.annotations.Nullable;
-import consulo.localize.LocalizeValue;
 
 /**
  * Toggles a conditional-compilation flag by editing the IDE overrides of the
@@ -43,7 +42,7 @@ import consulo.localize.LocalizeValue;
  * drops the override. The store mutation publishes the build-settings topic,
  * which drives the reparse and the tool window refresh.
  */
-public class HaxeDefineIntention implements IntentionAction {
+public class HaxeDefineIntention implements LocalQuickFix {
   private final String myWord;
   private final boolean isDefined;
   /** The build the toggle edits, named in the text; found by {@link #isAvailable}. */
@@ -55,7 +54,7 @@ public class HaxeDefineIntention implements IntentionAction {
   }
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     if (buildFileName == null) {
       return HaxeBundle.messageValue(isDefined ? "haxe.intention.undefine" : "haxe.intention.define", myWord);
     }
@@ -69,7 +68,9 @@ public class HaxeDefineIntention implements IntentionAction {
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
+    Project project = descriptor.getProject();
+    PsiFile file = descriptor.getFile();
     // invoke() edits the IDE overrides of the build defining the file; without one it would silently do nothing
     if (HaxeDefineContextService.isCompilerIdentityDefine(myWord)) return false;
     VirtualFile buildFile = definingBuildFile(project, file);
@@ -78,7 +79,8 @@ public class HaxeDefineIntention implements IntentionAction {
   }
 
   @Override
-  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
+    PsiFile file = descriptor.getFile();
     VirtualFile buildFile = definingBuildFile(project, file);
     if (buildFile == null) return;
 

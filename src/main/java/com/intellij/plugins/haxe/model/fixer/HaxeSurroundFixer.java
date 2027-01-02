@@ -15,12 +15,12 @@
  */
 package com.intellij.plugins.haxe.model.fixer;
 
-import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeElementType;
 import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.StripSpaces;
+import consulo.document.util.TextRange;
 import consulo.language.psi.PsiElement;
 import lombok.CustomLog;
 import org.apache.commons.text.translate.CharSequenceTranslator;

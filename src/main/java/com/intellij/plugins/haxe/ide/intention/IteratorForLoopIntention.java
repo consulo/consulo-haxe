@@ -1,11 +1,7 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.CodeInsightUtilCore;
-import consulo.language.editor.intention.BaseIntentionAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.ide.refactoring.introduceVariable.HaxeIntroduceHandler;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -14,39 +10,81 @@ import com.intellij.plugins.haxe.model.evaluator.HaxeIterationProtocol;
 import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.UsefulPsiTreeUtil;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.codeEditor.Editor;
+import consulo.document.util.TextRange;
+import consulo.haxe.localize.HaxeLocalize;
+import consulo.language.Language;
+import consulo.language.editor.CodeInsightUtilCore;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.language.editor.intention.IntentionExample;
+import consulo.language.editor.intention.SingleFixIntentionTool;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiWhiteSpace;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.List;
-import consulo.localize.LocalizeValue;
 
-public class IteratorForLoopIntention extends BaseIntentionAction {
+public class IteratorForLoopIntention extends SingleFixIntentionTool {
+  @Override
+  public String getId() {
+    return "haxe.IteratorForLoopIntention";
+  }
 
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue[] getGroupPath() {
+    return new LocalizeValue[0];
+  }
+
+  @Override
+  public LocalizeValue getDescription() {
+    return HaxeLocalize.intentionIteratorForLoopDescription();
+  }
+
+  @Override
+  public List<IntentionExample> getExamples() {
+    return List.of(new IntentionExample(
+      HaxeFileType.INSTANCE,
+      HaxeLocalize.intentionIteratorForLoopBefore(),
+      HaxeLocalize.intentionIteratorForLoopAfter()
+    ));
+  }
 
   public IteratorForLoopIntention() {
   }
 
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     return HaxeBundle.messageValue("haxe.quickfix.create.loop");
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
-    if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
+  @RequiredReadAction
+  protected @Nullable LocalizeValue getFixName(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
+    if (file.getLanguage() != HaxeLanguage.INSTANCE) return null;
     HaxeReference reference = attemptToFindIterableExpression(editor, file);
-    return hasIterator(reference);
+    return hasIterator(reference) ? getName() : null;
   }
 
 
   @Override
-  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  protected void applyFix(IntentionContext context) {
+    Project project = context.project();
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     HaxeReference reference = attemptToFindIterableExpression(editor, file);
     if (reference != null) {
       HaxeForStatement itr = HaxeElementGenerator.createForInLoop(project, "itr", reference.getText());

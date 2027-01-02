@@ -1,11 +1,7 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.inspection.ProblemHighlightType;
-import consulo.document.Document;
-import consulo.document.util.TextRange;
-import consulo.virtualFileSystem.VirtualFile;
 import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.display.protocol.Diagnostic;
 import com.intellij.plugins.haxe.display.protocol.DiagnosticKind;
 import com.intellij.plugins.haxe.display.protocol.InitializeResult;
@@ -14,14 +10,18 @@ import com.intellij.plugins.haxe.ide.annotator.semantics.HaxeSyntaxMigrationFixe
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevelUtil;
 import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
+import consulo.annotation.component.ExtensionImpl;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
+import consulo.language.Language;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.psi.PsiFile;
+import consulo.virtualFileSystem.VirtualFile;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.intellij.plugins.haxe.HaxeLanguage;
-import consulo.language.Language;
-import consulo.annotation.component.ExtensionImpl;
 
 /**
  * Error highlighting from the compiler's {@code display/diagnostics}, one
@@ -81,8 +81,8 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
       case DEPRECATION_WARNING -> ProblemHighlightType.LIKE_DEPRECATED;
       default -> null;
     };
-    List<IntentionAction> fixes = new ArrayList<>();
-    IntentionAction modernize = modernizeFixFor(file, diagnostic, range);
+    List<LocalQuickFix> fixes = new ArrayList<>();
+    LocalQuickFix modernize = modernizeFixFor(file, diagnostic, range);
     if (modernize != null) {
       fixes.add(modernize);
     }
@@ -96,7 +96,7 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
    * correction per unresolved-identifier suggestion, and one fix adding the
    * listed members per missing-fields entry.
    */
-  static List<IntentionAction> compilerFixesFor(Document document, Diagnostic diagnostic,
+  static List<LocalQuickFix> compilerFixesFor(Document document, Diagnostic diagnostic,
                                                TextRange range) {
     return switch (diagnostic.kind()) {
       case UNRESOLVED_IDENTIFIER -> suggestionFixes(document, diagnostic, range);
@@ -105,9 +105,9 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
     };
   }
 
-  private static List<IntentionAction> suggestionFixes(Document document, Diagnostic diagnostic,
+  private static List<LocalQuickFix> suggestionFixes(Document document, Diagnostic diagnostic,
                                                        TextRange range) {
-    List<IntentionAction> fixes = new ArrayList<>();
+    List<LocalQuickFix> fixes = new ArrayList<>();
     String currentText = document.getText(range);
     for (Diagnostic.IdentifierSuggestion suggestion : diagnostic.suggestionArgs()) {
       if (suggestion.isImportCandidate()) {
@@ -121,10 +121,10 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
     return fixes;
   }
 
-  private static List<IntentionAction> missingFieldFixes(Diagnostic diagnostic) {
+  private static List<LocalQuickFix> missingFieldFixes(Diagnostic diagnostic) {
     MissingFields missing = diagnostic.missingFieldsArg();
     if (missing == null) return List.of();
-    List<IntentionAction> fixes = new ArrayList<>();
+    List<LocalQuickFix> fixes = new ArrayList<>();
     for (MissingFields.Entry entry : missing.entries()) {
       fixes.add(new HaxeImplementMissingFieldsQuickFix(missing.typeName(), entry));
     }
@@ -138,7 +138,7 @@ public class HaxeCompilerDiagnosticsAnnotator extends HaxeCompilerDiagnosticsAnn
    * decides what counts as a deprecation, for the filter and this fix alike.
    */
   @Nullable
-  private static IntentionAction modernizeFixFor(PsiFile file, Diagnostic diagnostic,
+  private static LocalQuickFix modernizeFixFor(PsiFile file, Diagnostic diagnostic,
                                                  TextRange range) {
     if (!HaxeDiagnosticMessageFilter.isDeprecationWarning(diagnostic, connectedHaxeVersion(file))) return null;
     return HaxeSyntaxMigrationFixes.modernizeFixAt(file, range);

@@ -1,10 +1,5 @@
 package com.intellij.plugins.haxe.ide.inspections.intentions;
 
-import consulo.localize.LocalizeValue;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
-import consulo.language.editor.intention.preview.IntentionPreviewInfo;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.lang.psi.impl.HaxeReferenceImpl;
@@ -21,13 +16,18 @@ import com.intellij.plugins.haxe.model.type.ResultHolder;
 import com.intellij.plugins.haxe.model.type.SpecificHaxeClassReference;
 import com.intellij.plugins.haxe.util.HaxeNameKind;
 import com.intellij.plugins.haxe.util.HaxeNameSuggesterUtil;
+import consulo.codeEditor.Editor;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.editor.inspection.EditorQuickFixOnPsiElement;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiParserFacade;
 import consulo.language.psi.SmartPointerManager;
 import consulo.language.psi.SmartPsiElementPointer;
-import consulo.language.codeStyle.CodeStyleManager;
 import consulo.language.psi.util.PsiTreeUtil;
+import consulo.project.Project;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -37,7 +37,7 @@ import java.util.Set;
 
 import static com.intellij.plugins.haxe.util.HaxeResolveUtil.getLeftReference;
 
-public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> extends LocalQuickFixAndIntentionActionOnPsiElement {
+public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> extends EditorQuickFixOnPsiElement {
 
   protected final SmartPsiElementPointer<T> myPsiElementPointer;
 
@@ -69,7 +69,9 @@ public abstract class HaxeUnresolvedSymbolIntentionBase<T extends PsiElement> ex
   }
 
   @Override
-  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile file) {
+  public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
+    Editor editor = previewDescriptor.getEditor();
+    PsiFile file = previewDescriptor.getFile();
     if (myPsiElementPointer.getElement() == null) return IntentionPreviewInfo.EMPTY;
     PsiElement target = getTargetPsi();
     PsiElement copy = target == null ? null : copyFileAndReturnClonedPsiElement(target);

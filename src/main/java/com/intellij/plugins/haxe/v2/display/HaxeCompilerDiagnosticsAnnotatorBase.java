@@ -1,26 +1,25 @@
 package com.intellij.plugins.haxe.v2.display;
 
+import com.intellij.plugins.haxe.display.protocol.Diagnostic;
+import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
+import consulo.codeEditor.Editor;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
 import consulo.language.editor.annotation.AnnotationBuilder;
 import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.language.editor.annotation.ExternalAnnotator;
-import consulo.document.Document;
-import consulo.codeEditor.Editor;
-import consulo.document.util.TextRange;
-import com.intellij.plugins.haxe.display.protocol.Diagnostic;
-import com.intellij.plugins.haxe.v2.compiler.settings.HaxeCompilerSettings;
+import consulo.language.editor.annotation.HighlightSeverity;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.scheme.InspectionManager;
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.intention.IntentionWrapper;
-import consulo.language.editor.annotation.HighlightSeverity;
 import consulo.language.psi.PsiFile;
 import consulo.localize.LocalizeValue;
 import lombok.CustomLog;
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
-import org.jspecify.annotations.Nullable;
 
 /**
  * Base class of the compiler-diagnostics external annotators. An annotator
@@ -49,7 +48,7 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
                            @Nullable String tooltip,
                            TextRange range,
                            @Nullable ProblemHighlightType highlightType,
-                           List<IntentionAction> fixes) {
+                           List<LocalQuickFix> fixes) {
   }
 
   /** Whether this annotator's own toggle is on; it counts only under the master switch. */
@@ -95,7 +94,7 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
       if (finding.highlightType() != null) {
         builder = builder.highlightType(finding.highlightType());
       }
-      for (IntentionAction fix : finding.fixes()) {
+      for (LocalQuickFix fix : finding.fixes()) {
         builder = builder.withFix(fix);
       }
       builder.create();
@@ -118,9 +117,7 @@ abstract class HaxeCompilerDiagnosticsAnnotatorBase
       ProblemHighlightType highlightType = finding.highlightType() != null
                                            ? finding.highlightType()
                                            : ProblemHighlightType.from(finding.severity());
-      LocalQuickFix[] fixes = finding.fixes().stream()
-        .map(fix -> fix instanceof LocalQuickFix quickFix ? quickFix : new IntentionWrapper(fix, file))
-        .toArray(LocalQuickFix[]::new);
+      LocalQuickFix[] fixes = finding.fixes().toArray(LocalQuickFix.EMPTY_ARRAY);
       problems.add(manager.newProblemDescriptor(LocalizeValue.of(finding.message()))
                      .range(file, finding.range())
                      .highlightType(highlightType)

@@ -1,12 +1,10 @@
 package com.intellij.plugins.haxe.model.fixer;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.language.psi.PsiFile;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.localize.LocalizeValue;
 
-abstract public class HaxeSimpleFixer implements IntentionAction {
+abstract public class HaxeSimpleFixer implements LocalQuickFix {
 
   private final String text;
 
@@ -15,7 +13,7 @@ abstract public class HaxeSimpleFixer implements IntentionAction {
   }
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     return LocalizeValue.of(this.text);
   }
 
@@ -25,7 +23,7 @@ abstract public class HaxeSimpleFixer implements IntentionAction {
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
     return true;
   }
 

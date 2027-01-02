@@ -1,34 +1,32 @@
 package com.intellij.plugins.haxe.ide.actions;
 
-import consulo.language.editor.hint.HintManager;
-import consulo.language.editor.hint.QuestionAction;
-import consulo.language.editor.intention.HintAction;
-import consulo.language.editor.inspection.LocalQuickFix;
-import consulo.language.editor.inspection.ProblemDescriptor;
-import consulo.language.inject.InjectedLanguageManager;
-import consulo.application.ApplicationManager;
-import consulo.undoRedo.CommandProcessor;
-import consulo.language.editor.WriteCommandAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
-import com.intellij.plugins.haxe.HaxeFileType;
-import com.intellij.plugins.haxe.model.FullyQualifiedInfo;
 import com.intellij.plugins.haxe.model.HaxeMemberModel;
 import com.intellij.plugins.haxe.model.HaxeModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
+import consulo.application.Application;
+import consulo.application.ApplicationManager;
+import consulo.codeEditor.Editor;
+import consulo.document.util.TextRange;
+import consulo.language.editor.WriteCommandAction;
+import consulo.language.editor.hint.HintManager;
+import consulo.language.editor.hint.QuestionAction;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.intention.HintAction;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
+import consulo.language.inject.InjectedLanguageManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.language.psi.resolve.PsiElementProcessor;
 import consulo.language.psi.PsiUtilCore;
-import consulo.language.util.IncorrectOperationException;
+import consulo.language.psi.resolve.PsiElementProcessor;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import consulo.undoRedo.CommandProcessor;
 
 import java.util.List;
-import consulo.localize.LocalizeValue;
-import consulo.application.Application;
-import consulo.language.editor.ui.navigation.PsiTargetNavigationService;
 
 
 public class HaxeStaticMemberAddImportIntentionAction implements HintAction, QuestionAction, LocalQuickFix {
@@ -45,12 +43,12 @@ public class HaxeStaticMemberAddImportIntentionAction implements HintAction, Que
   public boolean showHint(Editor editor) {
     myEditor = editor;
     TextRange range = InjectedLanguageManager.getInstance(myReference.getProject()).injectedToHost(myReference, myReference.getTextRange());
-    HintManager.getInstance().showQuestionHint(editor, getText(), range.getStartOffset(), range.getEndOffset(), this);
+    HintManager.getInstance().showQuestionHint(editor, getName(), range.getStartOffset(), range.getEndOffset(), this);
     return true;
   }
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     if (candidates.size() > 1) {
       final HaxeMemberModel model = candidates.getFirst();
       return HaxeBundle.messageValue("add.import.multiple.candidates", model.getQualifiedInfo().toShortendImportReferenceString());
@@ -62,24 +60,15 @@ public class HaxeStaticMemberAddImportIntentionAction implements HintAction, Que
     return LocalizeValue.of("");
   }
 
-  @Override
-  public LocalizeValue getName() {
-    return getText();
-  }
-
 
   @Override
-  public void applyFix(Project project, ProblemDescriptor descriptor) {
-    invoke(project, myEditor, descriptor.getPsiElement().getContainingFile());
-  }
-
-  @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
     return myReference.isValid();
   }
 
   @Override
-  public void invoke(final Project project, final Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
+    Editor editor = descriptor.getEditor() != null ? descriptor.getEditor() : myEditor;
     if (candidates.size() > 1) {
       PsiElement[] psiElements = candidates.stream().map(haxeMemberModel -> haxeMemberModel.getNamedComponentPsi()).toArray(PsiElement[]::new);
       PsiElementProcessor<PsiElement> processor = element -> {
@@ -124,7 +113,8 @@ public class HaxeStaticMemberAddImportIntentionAction implements HintAction, Que
   @Override
   public boolean execute() {
     final PsiFile containingFile = myReference.getContainingFile();
-    invoke(containingFile.getProject(), myEditor, containingFile);
+    Project project = containingFile.getProject();
+    applyFix(project, IntentionContext.of(project, myEditor, containingFile).createDescriptor(this));
     return true;
   }
 }

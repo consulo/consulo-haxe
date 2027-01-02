@@ -1,21 +1,17 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.inspection.LocalQuickFix;
-import consulo.language.editor.inspection.ProblemDescriptor;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeFile;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.util.HaxeAddImportHelper;
-import consulo.language.psi.PsiElement;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
 
 import java.util.regex.Pattern;
-import consulo.localize.LocalizeValue;
 
 /**
  * Imports the type the compiler suggested for an unresolved identifier,
@@ -23,7 +19,7 @@ import consulo.localize.LocalizeValue;
  * imports. Implements both fix interfaces, because Inspect Code keeps an
  * annotation's fix only when it is a {@link LocalQuickFix}.
  */
-final class HaxeCompilerImportQuickFix implements IntentionAction, LocalQuickFix {
+final class HaxeCompilerImportQuickFix implements LocalQuickFix {
   private final String qualifiedName;
 
   HaxeCompilerImportQuickFix(String qualifiedName) {
@@ -31,13 +27,8 @@ final class HaxeCompilerImportQuickFix implements IntentionAction, LocalQuickFix
   }
 
   @Override
-  public LocalizeValue getText() {
-    return HaxeBundle.messageValue("haxe.diagnostics.fix.import", qualifiedName);
-  }
-
-  @Override
   public LocalizeValue getName() {
-    return getText();
+    return HaxeBundle.messageValue("haxe.diagnostics.fix.import", qualifiedName);
   }
 
 
@@ -46,21 +37,15 @@ final class HaxeCompilerImportQuickFix implements IntentionAction, LocalQuickFix
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
+    PsiFile file = descriptor.getFile();
     return file instanceof HaxeFile && !alreadyImported(file);
   }
 
   @Override
-  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
-    HaxeAddImportHelper.addImport(qualifiedName, file);
-  }
-
-  @Override
   public void applyFix(Project project, ProblemDescriptor descriptor) {
-    PsiElement element = descriptor.getPsiElement();
-    if (element != null) {
-      HaxeAddImportHelper.addImport(qualifiedName, element.getContainingFile());
-    }
+    PsiFile file = descriptor.getFile();
+    HaxeAddImportHelper.addImport(qualifiedName, file);
   }
 
   @Override

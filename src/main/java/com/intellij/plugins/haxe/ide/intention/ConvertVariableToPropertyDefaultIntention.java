@@ -1,19 +1,51 @@
 package com.intellij.plugins.haxe.ide.intention;
 
 import com.intellij.plugins.haxe.HaxeBundle;
-
-import java.util.List;
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.HaxeLanguage;
+import consulo.haxe.localize.HaxeLocalize;
+import consulo.language.Language;
+import consulo.language.editor.intention.IntentionExample;
 import consulo.localize.LocalizeValue;
 
-public class ConvertVariableToPropertyDefaultIntention extends ConvertVariableToPropertyIntentionBase {
+import java.util.List;
 
+public class ConvertVariableToPropertyDefaultIntention extends ConvertVariableToPropertyIntentionBase {
+  @Override
+  public String getId() {
+    return "haxe.ConvertVariableToPropertyDefaultIntention";
+  }
+
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue[] getGroupPath() {
+    return new LocalizeValue[0];
+  }
+
+  @Override
+  public LocalizeValue getDescription() {
+    return HaxeLocalize.intentionConvertVariableToPropertyDefaultDescription();
+  }
+
+  @Override
+  public List<IntentionExample> getExamples() {
+    return List.of(new IntentionExample(
+      HaxeFileType.INSTANCE,
+      HaxeLocalize.intentionConvertVariableToPropertyDefaultBefore(),
+      HaxeLocalize.intentionConvertVariableToPropertyDefaultAfter()
+    ));
+  }
 
   public String getFamilyName() {
     return HaxeBundle.message("haxe.quickfix.var.to.property");
   }
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     return HaxeBundle.messageValue("haxe.quickfix.var.to.property.default");
   }
 

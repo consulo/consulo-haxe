@@ -18,47 +18,88 @@
  */
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeImportStatement;
 import com.intellij.plugins.haxe.model.HaxeModel;
 import com.intellij.plugins.haxe.model.HaxeModelTarget;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
 import com.intellij.plugins.haxe.util.HaxeImportUtil;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.codeEditor.Editor;
+import consulo.haxe.localize.HaxeLocalize;
+import consulo.language.Language;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.language.editor.intention.IntentionExample;
+import consulo.language.editor.intention.SingleFixIntentionTool;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
-import consulo.localize.LocalizeValue;
 
 /**
  * Created by as3boyan on 04.10.14.
  */
-public class ReplaceImportStatementWithWildcardWithSingleClassImports implements IntentionAction {
+public class ReplaceImportStatementWithWildcardWithSingleClassImports extends SingleFixIntentionTool {
   @Override
-  public LocalizeValue getText() {
-    return LocalizeValue.of("Replace with single class imports");
+  public String getId() {
+    return "haxe.ReplaceImportStatementWithWildcardWithSingleClassImports";
+  }
+
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue[] getGroupPath() {
+    return new LocalizeValue[0];
+  }
+
+  @Override
+  public LocalizeValue getDescription() {
+    return HaxeLocalize.intentionReplaceImportStatementWithWildcardWithSingleClassImportsDescription();
+  }
+
+  @Override
+  public List<IntentionExample> getExamples() {
+    return List.of(new IntentionExample(
+      HaxeFileType.INSTANCE,
+      HaxeLocalize.intentionReplaceImportStatementWithWildcardWithSingleClassImportsBefore(),
+      HaxeLocalize.intentionReplaceImportStatementWithWildcardWithSingleClassImportsAfter()
+    ));
+  }
+
+  @Override
+  public LocalizeValue getName() {
+    return HaxeLocalize.intentionReplaceImportStatementWithWildcardWithSingleClassImportsName();
   }
 
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  @RequiredReadAction
+  protected @Nullable LocalizeValue getFixName(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     PsiElement elementAt = file.findElementAt(editor.getCaretModel().getOffset());
     HaxeImportStatement importStatement = PsiTreeUtil.getParentOfType(elementAt, HaxeImportStatement.class);
 
     return importStatement != null &&
            importStatement.getWildcard() != null &&
            HaxeImportUtil.getExternalReferences(file).stream()
-             .anyMatch(element -> HaxeImportUtil.isStatementExposesReference(importStatement, element));
+             .anyMatch(element -> HaxeImportUtil.isStatementExposesReference(importStatement, element)) ? getName() : null;
   }
 
   @Override
-  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  protected void applyFix(IntentionContext context) {
+    Project project = context.project();
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     PsiElement elementAt = file.findElementAt(editor.getCaretModel().getOffset());
     HaxeImportStatement importStatement = PsiTreeUtil.getParentOfType(elementAt, HaxeImportStatement.class);
 

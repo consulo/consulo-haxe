@@ -1,6 +1,13 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.intention.BaseIntentionAction;
+import consulo.language.editor.intention.SingleFixIntentionTool;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.annotation.access.RequiredReadAction;
+import org.jspecify.annotations.Nullable;
+import consulo.haxe.localize.HaxeLocalize;
+import consulo.language.Language;
+import com.intellij.plugins.haxe.HaxeFileType;
+import consulo.language.editor.intention.IntentionExample;
 import consulo.codeEditor.Editor;
 import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
@@ -19,27 +26,57 @@ import com.intellij.plugins.haxe.model.type.SpecificTypeReference;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
 
 import java.util.List;
 
 import static com.intellij.plugins.haxe.util.HaxeElementGenerator.createTypeTag;
 import consulo.localize.LocalizeValue;
 
-public class AddTypeTagToFieldIntention extends BaseIntentionAction {
+public class AddTypeTagToFieldIntention extends SingleFixIntentionTool {
+  @Override
+  public String getId() {
+    return "haxe.AddTypeTagToFieldIntention";
+  }
+
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue[] getGroupPath() {
+    return new LocalizeValue[0];
+  }
+
+  @Override
+  public LocalizeValue getDescription() {
+    return HaxeLocalize.intentionAddTypeTagToFieldDescription();
+  }
+
+  @Override
+  public List<IntentionExample> getExamples() {
+    return List.of(new IntentionExample(
+      HaxeFileType.INSTANCE,
+      HaxeLocalize.intentionAddTypeTagToFieldBefore(),
+      HaxeLocalize.intentionAddTypeTagToFieldAfter()
+    ));
+  }
 
   public AddTypeTagToFieldIntention() {
   }
 
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     return HaxeBundle.messageValue("haxe.quickfix.add.type.tag");
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
-    if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
+  @RequiredReadAction
+  protected @Nullable LocalizeValue getFixName(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
+    if (file.getLanguage() != HaxeLanguage.INSTANCE) return null;
 
 
 
@@ -47,14 +84,17 @@ public class AddTypeTagToFieldIntention extends BaseIntentionAction {
     boolean isMissingTypeTag = field != null && field.getTypeTag() == null;
     if (isMissingTypeTag) {
       ResultHolder type = HaxeExpressionEvaluator.evaluate(field, new HaxeExpressionEvaluatorContext(field), null).result;
-      return !(type == null || type.isUnknown());
+      return !(type == null || type.isUnknown()) ? getName() : null;
     }
-    return false;
+    return null;
   }
 
 
   @Override
-  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  protected void applyFix(IntentionContext context) {
+    Project project = context.project();
+    Editor editor = context.editor();
+    PsiFile file = context.file();
 
     HaxePsiField field = attemptToFindField(editor, file);;
     boolean isMissingTypeTag = field != null && field.getTypeTag() == null;

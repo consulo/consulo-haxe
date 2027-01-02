@@ -18,45 +18,87 @@
  */
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.document.util.TextRange;
+import com.intellij.plugins.haxe.HaxeFileType;
+import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.codeEditor.Editor;
+import consulo.document.util.TextRange;
+import consulo.haxe.localize.HaxeLocalize;
+import consulo.language.Language;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.language.editor.intention.IntentionExample;
+import consulo.language.editor.intention.SingleFixIntentionTool;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.language.codeStyle.CodeStyleManager;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
-import consulo.localize.LocalizeValue;
 
 /**
  * Created by as3boyan on 13.11.14.
  */
-public class SplitIntoDeclarationAndAssignment implements IntentionAction {
+public class SplitIntoDeclarationAndAssignment extends SingleFixIntentionTool {
   @Override
-  public LocalizeValue getText() {
-    return LocalizeValue.of("Split into declaration and assignment");
+  public String getId() {
+    return "haxe.SplitIntoDeclarationAndAssignment";
+  }
+
+  @Override
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue[] getGroupPath() {
+    return new LocalizeValue[0];
+  }
+
+  @Override
+  public LocalizeValue getDescription() {
+    return HaxeLocalize.intentionSplitIntoDeclarationAndAssignmentDescription();
+  }
+
+  @Override
+  public List<IntentionExample> getExamples() {
+    return List.of(new IntentionExample(
+      HaxeFileType.INSTANCE,
+      HaxeLocalize.intentionSplitIntoDeclarationAndAssignmentBefore(),
+      HaxeLocalize.intentionSplitIntoDeclarationAndAssignmentAfter()
+    ));
+  }
+
+  @Override
+  public LocalizeValue getName() {
+    return HaxeLocalize.intentionSplitIntoDeclarationAndAssignmentName();
   }
 
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  @RequiredReadAction
+  protected @Nullable LocalizeValue getFixName(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     PsiElement elementAt = file.findElementAt(editor.getCaretModel().getOffset());
     HaxeLocalVarDeclaration localVarDeclaration = PsiTreeUtil.getParentOfType(elementAt, HaxeLocalVarDeclaration.class);
     if (localVarDeclaration != null) {
       HaxeVarInit varInit = localVarDeclaration.getVarInit();
-      return varInit != null;
+      return varInit != null ? getName() : null;
     }
-    return false;
+    return null;
   }
 
   @Override
-  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  protected void applyFix(IntentionContext context) {
+    Project project = context.project();
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     PsiElement elementAt = file.findElementAt(editor.getCaretModel().getOffset());
     HaxeLocalVarDeclarationList localVarDeclarationList = PsiTreeUtil.getParentOfType(elementAt, HaxeLocalVarDeclarationList.class);
 

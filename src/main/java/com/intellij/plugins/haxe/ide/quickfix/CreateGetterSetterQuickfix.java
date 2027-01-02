@@ -15,24 +15,22 @@
  */
 package com.intellij.plugins.haxe.ide.quickfix;
 
-import consulo.language.editor.intention.BaseIntentionAction;
-import consulo.application.ApplicationManager;
-import consulo.language.editor.WriteCommandAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.ide.generation.GetterSetterMethodBuilder;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.model.*;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
+import consulo.application.ApplicationManager;
+import consulo.language.editor.WriteCommandAction;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiParserFacade;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import consulo.project.Project;
 
 import java.util.List;
-import consulo.localize.LocalizeValue;
 
-public class CreateGetterSetterQuickfix extends BaseIntentionAction {
+public class CreateGetterSetterQuickfix implements LocalQuickFix {
   private final HaxeModuleModel moduleModel;
   private final HaxeClassModel classModel;
   private final HaxeFieldModel field;
@@ -53,18 +51,18 @@ public class CreateGetterSetterQuickfix extends BaseIntentionAction {
   }
 
   @Override
-  public LocalizeValue getText() {
+  public LocalizeValue getName() {
     return LocalizeValue.of(generateGetter ? "Generate getter" : "Generate setter");
   }
 
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
     return true;
   }
 
   @Override
-  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  public void applyFix(Project project, ProblemDescriptor descriptor) {
     ApplicationManager.getApplication().invokeLater(() -> {
         if (classModel == null && moduleModel == null) return;
         if (classModel != null && classModel.getBodyPsi() == null) return;

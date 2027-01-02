@@ -1,39 +1,76 @@
 package com.intellij.plugins.haxe.ide.intention;
 
-import consulo.language.editor.intention.BaseIntentionAction;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
+import com.intellij.plugins.haxe.HaxeFileType;
 import com.intellij.plugins.haxe.HaxeLanguage;
 import com.intellij.plugins.haxe.lang.psi.HaxeLocalVarDeclaration;
 import com.intellij.plugins.haxe.lang.psi.HaxeLocalVarDeclarationList;
 import com.intellij.plugins.haxe.lang.psi.HaxePsiField;
+import consulo.annotation.access.RequiredReadAction;
+import consulo.codeEditor.Editor;
+import consulo.haxe.localize.HaxeLocalize;
+import consulo.language.Language;
+import consulo.language.editor.intention.IntentionContext;
+import consulo.language.editor.intention.IntentionExample;
+import consulo.language.editor.intention.SingleFixIntentionTool;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
+import consulo.localize.LocalizeValue;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
-import consulo.localize.LocalizeValue;
 
-public class RemoveTypeTagFromFieldIntention extends BaseIntentionAction {
-
+public class RemoveTypeTagFromFieldIntention extends SingleFixIntentionTool {
+  @Override
+  public String getId() {
+    return "haxe.RemoveTypeTagFromFieldIntention";
+  }
 
   @Override
-  public LocalizeValue getText() {
+  public Language getLanguage() {
+    return HaxeLanguage.INSTANCE;
+  }
+
+  @Override
+  public LocalizeValue[] getGroupPath() {
+    return new LocalizeValue[0];
+  }
+
+  @Override
+  public LocalizeValue getDescription() {
+    return HaxeLocalize.intentionRemoveTypeTagFromFieldDescription();
+  }
+
+  @Override
+  public List<IntentionExample> getExamples() {
+    return List.of(new IntentionExample(
+      HaxeFileType.INSTANCE,
+      HaxeLocalize.intentionRemoveTypeTagFromFieldBefore(),
+      HaxeLocalize.intentionRemoveTypeTagFromFieldAfter()
+    ));
+  }
+
+  @Override
+  public LocalizeValue getName() {
     return HaxeBundle.messageValue("haxe.quickfix.remove.type.tag");
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
-    if (file.getLanguage() != HaxeLanguage.INSTANCE) return false;
+  @RequiredReadAction
+  protected @Nullable LocalizeValue getFixName(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
+    if (file.getLanguage() != HaxeLanguage.INSTANCE) return null;
     HaxePsiField myField = attemptToFindField(editor, file);
-    return  myField != null && myField.getTypeTag() != null;
+    return myField != null && myField.getTypeTag() != null ? getName() : null;
   }
 
 
   @Override
-  public void invoke(final Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
+  protected void applyFix(IntentionContext context) {
+    Editor editor = context.editor();
+    PsiFile file = context.file();
     HaxePsiField myField = attemptToFindField(editor, file);
     if (myField != null && myField.getTypeTag() != null) {
       myField.getTypeTag().delete();

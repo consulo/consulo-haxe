@@ -1,18 +1,14 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import consulo.language.editor.intention.IntentionAction;
+import com.intellij.plugins.haxe.HaxeBundle;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
-import consulo.document.Document;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
-import consulo.document.util.TextRange;
-import com.intellij.plugins.haxe.HaxeBundle;
-import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
-import consulo.language.util.IncorrectOperationException;
-import org.jspecify.annotations.Nullable;
 import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Replaces a range a compiler diagnostic points at with new text, or removes
@@ -27,7 +23,7 @@ import consulo.localize.LocalizeValue;
  * fix only when it is a {@link LocalQuickFix}. The document comes from the
  * file, never the editor, since the batch path has no editor.
  */
-final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
+final class HaxeReplaceRangeQuickFix implements LocalQuickFix {
   private final String text;
   private final TextRange range;
   private final String expectedText;
@@ -42,11 +38,6 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
   }
 
   @Override
-  public LocalizeValue getText() {
-    return LocalizeValue.of(text);
-  }
-
-  @Override
   public LocalizeValue getName() {
     return LocalizeValue.of(text);
   }
@@ -57,24 +48,16 @@ final class HaxeReplaceRangeQuickFix implements IntentionAction, LocalQuickFix {
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
+    PsiFile file = descriptor.getFile();
     Document document = documentOf(file);
     return document != null && rangeStillMatches(document);
   }
 
   @Override
-  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
-    Document document = documentOf(file);
-    if (document != null) {
-      applyTo(document);
-    }
-  }
-
-  @Override
   public void applyFix(Project project, ProblemDescriptor descriptor) {
-    PsiElement element = descriptor.getPsiElement();
-    PsiFile file = element == null ? null : element.getContainingFile();
-    Document document = file == null ? null : documentOf(file);
+    PsiFile file = descriptor.getFile();
+    Document document = documentOf(file);
     if (document != null) {
       applyTo(document);
     }

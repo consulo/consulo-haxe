@@ -1,26 +1,23 @@
 package com.intellij.plugins.haxe.v2.display;
 
-import consulo.language.editor.FileModificationService;
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.inspection.LocalQuickFix;
-import consulo.language.editor.inspection.ProblemDescriptor;
-import consulo.language.ast.ASTNode;
-import consulo.codeEditor.Editor;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.display.protocol.MissingFields;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.HaxeClass;
 import com.intellij.plugins.haxe.lang.psi.HaxeNamedComponent;
 import com.intellij.plugins.haxe.util.HaxeElementGenerator;
+import consulo.language.ast.ASTNode;
+import consulo.language.codeStyle.CodeStyleManager;
+import consulo.language.editor.FileModificationService;
+import consulo.language.editor.inspection.LocalQuickFix;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiParserFacade;
-import consulo.language.codeStyle.CodeStyleManager;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.language.util.IncorrectOperationException;
-import org.jspecify.annotations.Nullable;
 import consulo.localize.LocalizeValue;
+import consulo.project.Project;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Adds the members a MISSING_FIELDS entry lists to the end of the class the
@@ -30,7 +27,7 @@ import consulo.localize.LocalizeValue;
  * class is gone. Implements both fix interfaces, because Inspect Code keeps
  * an annotation's fix only when it is a {@link LocalQuickFix}.
  */
-final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, LocalQuickFix {
+final class HaxeImplementMissingFieldsQuickFix implements LocalQuickFix {
   private final String text;
   private final String typeName;
   private final MissingFields.Entry entry;
@@ -52,11 +49,6 @@ final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, Local
   }
 
   @Override
-  public LocalizeValue getText() {
-    return LocalizeValue.of(text);
-  }
-
-  @Override
   public LocalizeValue getName() {
     return LocalizeValue.of(text);
   }
@@ -67,21 +59,15 @@ final class HaxeImplementMissingFieldsQuickFix implements IntentionAction, Local
   }
 
   @Override
-  public boolean isAvailable(Project project, Editor editor, PsiFile file) {
+  public boolean isAvailable(ProblemDescriptor descriptor) {
+    PsiFile file = descriptor.getFile();
     return targetClass(file) != null;
   }
 
   @Override
-  public void invoke(Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
-    addMembers(project, file);
-  }
-
-  @Override
   public void applyFix(Project project, ProblemDescriptor descriptor) {
-    PsiElement element = descriptor.getPsiElement();
-    if (element != null) {
-      addMembers(project, element.getContainingFile());
-    }
+    PsiFile file = descriptor.getFile();
+    addMembers(project, file);
   }
 
   @Override

@@ -1,12 +1,5 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.language.editor.annotation.AnnotationHolder;
-import consulo.language.editor.annotation.Annotator;
-import consulo.language.editor.annotation.HighlightSeverity;
-import consulo.codeEditor.Editor;
-import consulo.application.dumb.DumbAware;
-import consulo.project.Project;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.psi.HaxeAdditiveExpression;
 import com.intellij.plugins.haxe.lang.psi.HaxeExpression;
@@ -14,9 +7,12 @@ import com.intellij.plugins.haxe.lang.psi.HaxeStringLiteralExpression;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.model.fixer.HaxeStringEscapeUtil;
+import consulo.application.dumb.DumbAware;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.Annotator;
+import consulo.language.editor.annotation.HighlightSeverity;
+import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.psi.PsiElement;
-import consulo.language.psi.PsiFile;
-import consulo.language.psi.util.PsiTreeUtil;
 
 import java.util.List;
 
@@ -62,7 +58,7 @@ public class HaxeStringAnnotator implements Annotator, DumbAware {
     }
   }
 
-  private IntentionAction mergeStringsFix(HaxeAdditiveExpression additiveExpression) {
+  private LocalQuickFix mergeStringsFix(HaxeAdditiveExpression additiveExpression) {
     return new HaxeFixer(HaxeBundle.message("haxe.semantic.merge.concatenated.strings")) {
 
 

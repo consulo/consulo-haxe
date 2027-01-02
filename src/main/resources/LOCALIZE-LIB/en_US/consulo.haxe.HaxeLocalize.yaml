@@ -236,3 +236,7 @@ haxe.fix.optimize.imports:
   text: Optimize imports
 haxe.compilation.failed:
   text: Compilation failed
+intention.replace.import.statement.with.wildcard.with.single.class.imports.name:
+    text: Replace with single class imports
+intention.split.into.declaration.and.assignment.name:
+    text: Split into declaration and assignment

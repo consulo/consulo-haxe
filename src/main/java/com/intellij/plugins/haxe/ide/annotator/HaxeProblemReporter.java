@@ -1,21 +1,19 @@
 package com.intellij.plugins.haxe.ide.annotator;
 
-import consulo.language.editor.intention.IntentionAction;
+import consulo.document.util.TextRange;
+import consulo.language.editor.annotation.AnnotationBuilder;
+import consulo.language.editor.annotation.AnnotationHolder;
+import consulo.language.editor.annotation.HighlightSeverity;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.ProblemsHolder;
-import consulo.language.editor.annotation.AnnotationBuilder;
-import consulo.language.editor.annotation.AnnotationHolder;
-import consulo.language.editor.annotation.HighlightSeverity;
-import consulo.document.util.TextRange;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import consulo.language.editor.intention.IntentionWrapper;
 
 /**
  * One reporting seam for semantic checks, so the same check code can run as
@@ -60,7 +58,7 @@ public final class HaxeProblemReporter {
   public final class Problem {
     private final HighlightSeverity severity;
     private final String message;
-    private final List<IntentionAction> fixes = new ArrayList<>();
+    private final List<LocalQuickFix> fixes = new ArrayList<>();
     private PsiElement element;
     private TextRange textRange;
 
@@ -80,7 +78,7 @@ public final class HaxeProblemReporter {
       return this;
     }
 
-    public Problem withFix(IntentionAction fix) {
+    public Problem withFix(LocalQuickFix fix) {
       fixes.add(fix);
       return this;
     }
@@ -102,7 +100,7 @@ public final class HaxeProblemReporter {
       else if (element != null) {
         builder = builder.range(element);
       }
-      for (IntentionAction fix : fixes) {
+      for (LocalQuickFix fix : fixes) {
         builder = builder.withFix(fix);
       }
       builder.create();
@@ -125,13 +123,7 @@ public final class HaxeProblemReporter {
     }
 
     private LocalQuickFix[] quickFixes() {
-      return fixes.stream()
-        .map(Problem::asQuickFix)
-        .toArray(LocalQuickFix[]::new);
-    }
-
-    private static LocalQuickFix asQuickFix(IntentionAction fix) {
-      return fix instanceof LocalQuickFix quickFix ? quickFix : new IntentionWrapper(fix);
+      return fixes.toArray(LocalQuickFix.EMPTY_ARRAY);
     }
   }
 

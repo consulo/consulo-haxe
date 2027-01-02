@@ -1,8 +1,5 @@
 package com.intellij.plugins.haxe.ide.annotator.semantics;
 
-import consulo.language.editor.intention.IntentionAction;
-import consulo.document.Document;
-import consulo.document.util.TextRange;
 import com.intellij.plugins.haxe.HaxeBundle;
 import com.intellij.plugins.haxe.lang.lexer.HaxeTokenTypes;
 import com.intellij.plugins.haxe.lang.psi.*;
@@ -12,6 +9,9 @@ import com.intellij.plugins.haxe.metadata.util.HaxeMetadataUtils;
 import com.intellij.plugins.haxe.model.HaxeDocumentModel;
 import com.intellij.plugins.haxe.model.fixer.HaxeFixer;
 import com.intellij.plugins.haxe.v2.compiler.HaxeLanguageLevel;
+import consulo.document.Document;
+import consulo.document.util.TextRange;
+import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.util.PsiTreeUtil;
@@ -162,7 +162,7 @@ public final class HaxeSyntaxMigrationFixes {
    * std API reference; null when nothing recognizable is there.
    */
   @Nullable
-  public static IntentionAction modernizeFixAt(PsiFile file, TextRange range) {
+  public static LocalQuickFix modernizeFixAt(PsiFile file, TextRange range) {
     PsiElement at = file.findElementAt(range.getStartOffset());
     if (at == null) return null;
 
